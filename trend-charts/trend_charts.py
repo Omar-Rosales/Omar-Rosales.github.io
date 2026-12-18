@@ -596,8 +596,21 @@ class _Pen:
         return ax.text(x, y, words, size=size or self.body, color=color, family=self.font, clip_on=False, **how)
 
 
-def plot_trends(trends, title="", unit="Rate", source="", layout="auto", highlight=None, axis="auto", colors="color",
-                changes=True, width=7.0, text=9):
+# The words that the figure writes by itself
+WORDS = {
+    "en": {
+        "rate": "Rate", "observed": "Observed rate", "fitted": "Fitted trend", "not_sure": "Not significant", "some": "Some years", "and": " and ",
+        "out": ", left out of the trend", "change": "Percent change per year", "below": "The numbers under each chart are the percent change per year.",
+    },
+    "es": {
+        "rate": "Tasa", "observed": "Tasa observada", "fitted": "Tendencia estimada", "not_sure": "No significativo", "some": "Algunos años", "and": " y ",
+        "out": ", fuera de la tendencia", "change": "Cambio porcentual anual", "below": "Los números debajo de cada gráfica son el cambio porcentual anual.",
+    },
+}
+
+
+def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight=None, axis="auto", colors="color",
+                changes=True, width=7.0, text=9, language="en"):
     """Draws the rates, the fitted trends and the percent change per year. Returns a matplotlib figure.
 
     layout     "one" chart, or "many" small ones. With "auto", up to five groups share a chart
@@ -606,7 +619,11 @@ def plot_trends(trends, title="", unit="Rate", source="", layout="auto", highlig
     colors     "color" or "grey"
     changes    False leaves out the percent changes under the chart
     width      in inches. A journal page is 7, a column 3.5 (with text=8) and a slide 13.3 (with text=18)
+    language   "en" or "es", for the words that you do not write yourself
     """
+    if language not in WORDS:
+        raise ValueError('The language is "en" or "es".')
+    say = WORDS[language]
     groups = [(g, trends.yearly[trends.yearly.group == g], trends.segments[trends.segments.group == g]) for g in trends.groups]
     if highlight is not None and highlight not in trends.groups:
         raise ValueError(f"There is no group called {highlight}. The groups are {', '.join(trends.groups)}.")
@@ -632,13 +649,13 @@ def plot_trends(trends, title="", unit="Rate", source="", layout="auto", highlig
     told = [g for g in groups if highlight in (None, g[0])]
 
     # The words above and below
-    titles, units = pen.wrap(title, inner, pen.big, True), pen.wrap(unit, inner)
+    titles, units = pen.wrap(title, inner, pen.big, True), pen.wrap(say["rate"] if unit is None else unit, inner)
     head = len(titles) * pen.big * pen.line + (3 * u if titles else 0) + len(units) * pen.body * pen.line + 8 * u
     out = sorted({int(y) for _, yearly, _ in told for y in yearly.year[yearly.left_out]})
     stars = changes and any(q.significant.any() for _, _, q in told)
     hollow = changes and any(not q.significant.all() for _, _, q in told)
-    left = ("Some years" if len(out) > 3 else " and ".join(map(str, out)) if len(out) < 3 else ", ".join(map(str, out))) + ", left out of the trend"
-    key = [("dot", "Observed rate"), ("ring", left if out else ""), ("line", "Fitted trend"), ("open", "Not significant" if hollow else ""), ("", "* p < 0.05" if stars else "")]
+    left = (say["some"] if len(out) > 3 else (say["and"] if len(out) < 3 else ", ").join(map(str, out))) + say["out"]
+    key = [("dot", say["observed"]), ("ring", left if out else ""), ("line", say["fitted"]), ("open", say["not_sure"] if hollow else ""), ("", "* p < 0.05" if stars else "")]
     rows, x = [[]], 0.0
     for mark, words in key:
         if words:
@@ -739,7 +756,7 @@ def plot_trends(trends, title="", unit="Rate", source="", layout="auto", highlig
         y = top + high_up + years_room
         if changes:
             y += 10 * u
-            pen.put(pen.page, left, y + small * 0.8, "Percent change per year", pen.small, SOFT, va="baseline")
+            pen.put(pen.page, left, y + small * 0.8, say["change"], pen.small, SOFT, va="baseline")
             y += pen.small * pen.line + 3 * u
             for i in order:
                 middle = timeline(y + extra[i] / 2, left, wide, groups[i][2], look(i)[0])
@@ -756,7 +773,7 @@ def plot_trends(trends, title="", unit="Rate", source="", layout="auto", highlig
         tops = [max(len(n) for n in names[i * columns:(i + 1) * columns]) * body * 1.18 + 5 * u for i in range(lanes)]
         tall, under = max(84 * u, min(170 * u, wide * 0.72)), years_room + (4 * u + deep if changes else 6 * u)
         ticks = _rate_ticks(low, high, axis, max(2, min(4, int(tall / (2.6 * body)))))
-        note = pen.wrap("The numbers under each chart are the percent change per year.", inner - edge, pen.small) if changes else []
+        note = pen.wrap(say["below"], inner - edge, pen.small) if changes else []
         told_room = len(note) * pen.small * pen.line + 4 * u if note else 0
         pen.sheet(width, 2 * pad + head + sum(tops) + lanes * (tall + under) + told_room + foot)
         y = pad + head

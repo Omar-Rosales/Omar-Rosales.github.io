@@ -13,6 +13,7 @@ https://seer.cancer.gov/help/seerstat/equations-and-algorithms/rate-algorithms
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 
@@ -64,7 +65,11 @@ STANDARDS = {
 }
 
 OPEN = 999  # the last age of an open-ended group such as 85+
-EXCEL_DATES = {("jan", 4): (1, 4), ("may", 9): (5, 9), ("oct", 14): (10, 14)}
+# What Excel makes of 1-4, 5-9 and 10-14, also in Spanish and where people write the day first
+EXCEL_DATES = {
+    ("jan", 4): (1, 4), ("ene", 4): (1, 4), ("apr", 1): (1, 4), ("abr", 1): (1, 4),
+    ("may", 9): (5, 9), ("sep", 5): (5, 9), ("oct", 14): (10, 14),
+}
 
 
 @dataclass(frozen=True)
@@ -83,6 +88,7 @@ class Rate:
 def parse_age(label: object) -> tuple[int, int]:
     """Read a label such as "45-49 years", "<1" or "85+" as (first age, last age).
 
+    Labels in Spanish work too, such as "45 a 49 años", "Menores de 1 año" or "85 y más".
     Excel turns 1-4, 5-9 and 10-14 into dates (4-Jan, 9-May and 14-Oct). Those are read back as ages.
     """
     text = str(label).strip().lower()
@@ -90,20 +96,24 @@ def parse_age(label: object) -> tuple[int, int]:
         ages = EXCEL_DATES.get((day[2] or day[3], int(day[1] or day[4])))
         if ages:
             return ages
-    text = re.sub(r"\b(years?|yrs?|yo|old|of|ages?|aged|and|or)\b", "", text)
-    text = re.sub(r"[\u2010-\u2015\u2212]|\bto\b|\bthrough\b", "-", text)
-    text = re.sub(r"\s+", "", text)
+    text = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))  # no accents
+    text = re.sub(r"\bun (?=ano)", "1 ", text)
+    text = re.sub(r"\b(a partir de|desde)\b", "\u2265", text)
+    text = re.sub(r"\ben adelante\b", "+", text)
+    text = re.sub(r"\b(years?|yrs?|yo|old|of|ages?|aged|and|or|anos?|edad|de|y|o)\b", "", text)
+    text = re.sub(r"[\u2010-\u2015\u2212]|\b(to|through|a)\b", "-", text)
+    text = "" if re.search(r"\d\s+\d", text) else re.sub(r"\s+", "", text)  # "1 and 4" is not 14
 
     if m := re.fullmatch(r"(\d{1,3})-(\d{1,3})", text):
         first, last = int(m[1]), int(m[2])
         if first <= last:
             return first, last
-    elif m := re.fullmatch(r"(\d{1,3})(\+|plus|over|older|up|above|more)", text):
+    elif m := re.fullmatch(r"(\d{1,3})(\+|plus|over|older|up|above|more|mas|mayor(?:es)?)", text):
         return int(m[1]), OPEN
-    elif m := re.fullmatch(r"(>=|\u2265|>|over)(\d{1,3})", text):
-        return int(m[2]) + (m[1] in (">", "over")), OPEN
-    elif m := re.fullmatch(r"(<=|\u2264|upto|<|under|lessthan|below)(\d{1,3})", text):
-        last = int(m[2]) - (m[1] not in ("<=", "\u2264", "upto"))
+    elif m := re.fullmatch(r"(>=|\u2265|>|over|mas|mayor(?:es)?)(\d{1,3})", text):
+        return int(m[2]) + (m[1] not in (">=", "\u2265")), OPEN
+    elif m := re.fullmatch(r"(<=|\u2264|upto|hasta|<|under|lessthan|below|menos|menor(?:es)?)(\d{1,3})", text):
+        last = int(m[2]) - (m[1] not in ("<=", "\u2264", "upto", "hasta"))
         if last >= 0:
             return 0, last
     elif re.fullmatch(r"\d{1,3}", text):

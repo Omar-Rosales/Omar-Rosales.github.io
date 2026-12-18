@@ -8,14 +8,16 @@ css: calculator.css
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
-      <link rel="modulepreload" href="rates.js"><link rel="modulepreload" href="table.js">
+      <link rel="modulepreload" href="words.js"><link rel="modulepreload" href="rates.js"><link rel="modulepreload" href="table.js">
+      <link rel="alternate" hreflang="en" href="https://omar-rosales.github.io/rate-calculator/"><link rel="alternate" hreflang="es" href="https://omar-rosales.github.io/calculadora-de-tasas/"><link rel="alternate" hreflang="x-default" href="https://omar-rosales.github.io/rate-calculator/">
 ---
 
 ```{=html}
 <header class="quarto-title-block band sea calcband"><div class="wrap">
 <div class="calchead">
 <h1>Age-adjusted rate calculator</h1>
-<p class="lede">Paste case counts and populations by age. You get age-adjusted rates, confidence intervals and a warning when a count is too small to publish.</p>
+<div><p class="lede">Paste case counts and populations by age. You get age-adjusted rates, confidence intervals and a warning when a count is too small to publish.</p>
+<p class="otherlang"><a href="../calculadora-de-tasas/index.html" hreflang="es" lang="es">En español</a></p></div>
 </div>
 <noscript><p class="lede">The calculator needs JavaScript, which is turned off in this browser.</p></noscript>
 

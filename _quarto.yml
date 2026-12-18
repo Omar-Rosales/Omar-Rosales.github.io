@@ -7,6 +7,8 @@ project:
     - "projects/*.ipynb"
     - "rate-calculator/index.qmd"
     - "trend-charts/index.qmd"
+    - "calculadora-de-tasas/index.qmd"
+    - "graficas-de-tendencias/index.qmd"
   resources:
     - assets/img/share-card.png
     - omar-rosales-cv.pdf

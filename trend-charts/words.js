@@ -1,0 +1,220 @@
+// Every sentence that the chart maker makes itself, in English and in Spanish. The rest of the text is in the index.qmd of each page.
+// A new sentence needs both languages. tests/words.test.mjs checks that neither one lacks anything.
+
+// Mexico writes numbers the way the United States does, with a comma between thousands
+export const count = (n, one, many = one + 's') => n.toLocaleString('en-US') + ' ' + (n === 1 ? one : many);
+
+const english = {
+  and: _next => ' and ',
+  to: (a, b) => `${a} to ${b}`,
+  everyone: 'All',
+  noName: 'Unnamed group',
+  newGroup: n => `Group ${n}`,
+  tool: 'the Trend Chart Maker (omar-rosales.github.io/trend-charts)',
+
+  // the example that the page starts with
+  example: {
+    groups: ['Male', 'Female'],
+    title: 'Colorectal cancer has been falling more slowly since 2012',
+    unit: 'New cases per 100,000 people, age-adjusted',
+    source: 'Source: SEER registries, from the sample data for Joinpoint',
+    say: 'This is an example with colorectal cancer in the SEER registries. Bring your own rates to replace it.',
+  },
+
+  // the words inside the picture
+  observed: 'Observed rate', fitted: 'Fitted trend', notSure: 'Not significant', perYear: 'Percent change per year',
+  perYearBelow: 'The numbers under each chart are the percent change per year.',
+  leftOut: years => `${years ?? 'Some years'}, left out of the trend`,
+
+  // a table or a file that someone brings
+  rate: 'Rate', crudeRate: 'Crude rate per 100,000',
+  notATable: 'This does not look like a table of yearly rates. It needs a year and a rate in every row, and a standard error if you have it.',
+  noYears: 'There is no column with years, such as 2005.',
+  yearCodes: (title, code) => `The column “${title}” holds codes such as ${code} instead of years. Export it again with labels instead of numeric codes.`,
+  whichRate: 'It is not clear which column holds the rates. Give the table a header row with the words year, rate and standard error.',
+  twice: (name, year) => `${name || 'The table'} has two rows for ${year}. Add the column that tells them apart, or leave one of them out.`,
+  noRows: 'No row has both a year and a rate.',
+  didRead: (groups, from, to) => `Read ${groups > 1 ? count(groups, 'group') + ', ' : ''}${from} to ${to}.`,
+  didCrude: 'The rates are crude rates per 100,000, worked out from the cases and the population.',
+  errorsFromLimits: 'There is no standard error column, so it was worked out from the confidence limits.',
+  errorsFromCases: 'There is no standard error column, so it was estimated from the number of cases.',
+  noErrors: 'There are no standard errors, so every year counts the same.',
+  errorGaps: n => `${count(n, 'group has', 'groups have')} gaps in the standard errors. In those, every year counts the same.`,
+  noRate: n => `Skipped ${count(n, 'row')} without a rate.`,
+  noYear: n => `Skipped ${count(n, 'row')} without a single year, such as totals.`,
+  spreadsheet: 'That is a spreadsheet file. Save it as CSV first, or copy the cells and paste them.',
+  oneTable: 'Open one table of rates at a time.',
+
+  // Joinpoint's own files
+  straight: 'This run used a straight line model. The chart shows percent changes, so run it again in Joinpoint with the log transformation.',
+  needData: apc => `That is Joinpoint's ${apc ? 'APC' : 'results'} file. The chart also needs the one whose name ends in Export.Data.txt, which holds the rates. You can choose several files at once.`,
+  manyModels: 'This Joinpoint file has a column for each model. Export it again with only the final selected model.',
+  noColumns: 'This Joinpoint file does not have the columns for the observed rate, the model and the joinpoints. Export it again with those columns, or open the APC file with it.',
+  manyRows: (name, year) => `${name || 'The file'} has more than one row for ${year}. If it holds several models, export only the final selected model.`,
+  noRates: 'This Joinpoint file has no rates in it.',
+  otherRun: name => `The modeled rates for ${name || 'this run'} do not follow the trends in the APC file. Check that the files come from the same run. This page cannot draw Joinpoint's jump model yet.`,
+  jump: name => `The modeled rates for ${name || 'this run'} do not form one connected line, as happens with Joinpoint's jump model, which this page cannot draw yet. If you did not use that model, open the APC file too.`,
+  didJoinpoint: (groups, from, to) => `Read Joinpoint's results for ${groups > 1 ? count(groups, 'group') + ', ' : ''}${from} to ${to}. The trends are Joinpoint's own.`,
+  otherGroups: 'The APC file is for other groups, so there are no confidence intervals.',
+  openBoth: 'To get the confidence intervals too, open the files that end in Export.Data.txt and Export.APC.txt together.',
+  joinpointLeftOut: years => `Joinpoint left out ${listed(years)}.`,
+  joinpointHid: n => `Joinpoint left out ${n === 1 ? 'a year' : n + ' years'}, but the files do not say which. Type ${n === 1 ? 'it' : 'them'} in the chart options, under Years that Joinpoint left out.`,
+  noObserved: n => `Skipped ${count(n, 'row')} without an observed rate.`,
+  binary: 'That file only opens in Joinpoint. In its output window, choose Export and tick the data and the APC. Then open the text files it makes.',
+  oneRun: 'Open the files of one Joinpoint run at a time.',
+  firstOnes: (shown, all) => `The chart shows the first ${shown} of ${all} groups. Choose others in the chart options.`,
+
+  // fitting
+  tooShort: n => `It needs at least 4 years with a rate, and it has ${n}.`,
+  zero: (years, more) => `The rate is 0 in ${listed(more ? [...years, 'other years'] : years)}. The fit works on the logarithm of the rate, and 0 has none. Combine years or areas, or leave ${more || years.length > 1 ? 'those years' : 'that year'} out.`,
+  fitting: (i, n, part) => `Fitting ${n > 1 ? `trend ${i} of ${n}` : 'the trend'}${part ? `, this test ${part}%` : ''}`,
+  rules: {
+    wbic: ['the weighted BIC', 'the weighted Bayesian information criterion'],
+    shuffle: ['a permutation test', 'a permutation test with 4,499 permutations and an overall significance level of 0.05'],
+    bic: ['BIC', 'the Bayesian information criterion'],
+    bic3: ['BIC3', 'the BIC3 criterion'],
+  },
+
+  // the chart on the page
+  onPaper: (width, height, dots, points, tall) => `${+width.toFixed(1)} by ${+height.toFixed(1)} inches at ${dots} dots per inch, with ${points}-point text.${tall ? ' That is taller than a journal page, so show fewer groups.' : ''}`,
+  onScreen: (width, height, shape, full) => `${width} by ${height} dots. ${full ? `So many groups do not fit ${shape}, so show fewer of them.` : `It fills ${shape}.`}`,
+  slide: 'a slide', post: 'a square post', thisScreen: 'Drawn to fit this screen.', smaller: 'It is shown smaller here.',
+  noTrend: 'No group has a trend to draw yet. The reason is listed below.', noGroup: 'Choose at least one group to draw.',
+  picture: (title, unit, from, to, names, more) => `${title || 'Trend chart'}. ${unit || 'Rate'} from ${from} to ${to} for ${listed(more ? [...names, `${more} other groups`] : names)}. The table below has the same trends in numbers.`,
+  allSame: 'All the same',
+  tipObserved: v => `Observed ${v}`, tipTrend: v => `Trend ${v}`, tipBeyond: v => `The trend, continued ${v}`, tipOut: 'Left out of the trend',
+  tipChange: v => `${v}% per year`, tipRange: v => `95% interval ${v}`,
+  groupsTitle: 'Choose or rename the groups', groupsShown: (n, all) => ` (${n} of ${all})`, showGroup: name => `Show ${name}`, nameOf: name => `Name of ${name}`,
+  outTitle: 'Years to leave out of the trend', outHelp: 'SEER and CDC leave 2020 out of cancer incidence trends.',
+  outTitleJoinpoint: 'Years that Joinpoint left out', outHelpJoinpoint: 'They show as open circles. The trends do not change.',
+
+  // the trends in numbers
+  changed: years => `The trend changed in ${listed(years)}`, steady: 'One steady trend', mean: years => `Average, ${years}`, notSignificant: 'not significant',
+  columns: ['Years', 'Change per year', '95% interval', 'p'], allGroups: n => `Show all ${n} groups`,
+  closeMany: (n, name) => `For ${n} groups, such as ${name}, another number of joinpoints fits almost as well. Small changes in the rates could move the joinpoints.`,
+  close: list => `${listed(list.map(([name, a, b]) => `${name} fits almost as well with ${a} as with ${count(b, 'joinpoint')}`))}. Small changes in the rates could tip the choice.`,
+  short: (names, many, used) => `${listed(names)} ${many ? 'have' : 'has'} too few years for that many joinpoints, so the fit uses ${listed(used)}.`,
+
+  // the words for a paper
+  gone: (years, many) => `${years ? listed(years) : 'Some years'} ${!years || years.length > 1 ? 'were' : 'was'} left out of the ${many ? 'trends' : 'trend'}.`,
+  byJoinpoint: version => `These are the trends that Joinpoint${version ? ' ' + version : ''} found.`,
+  chosen: (rule, most) => `Joinpoints chosen by ${rule}, up to ${most}.`,
+  fixed: n => `Fitted with ${count(n, 'joinpoint')}.`,
+  caption: (unit, from, to, bars, star, hollow, rings, many) => `${unit}, ${from} to ${to}. Dots are observed rates and lines are joinpoint trends.${bars ? ` The numbers below the chart are the percent change per year in each period${star ? ', and an asterisk marks those that differ from zero (p < 0.05)' : ''}${hollow ? star ? '. Hollow bars mark the others' : '. None of them differ from zero' : ''}.` : ''}${rings ? ` Open circles were left out of the ${many ? 'trends' : 'trend'}.` : ''}`,
+  methodsJoinpoint: version => `Trends were fitted with the Joinpoint Regression Program${version ? `, version ${version}` : ''} (National Cancer Institute). The figure was drawn with ${english.tool}.`,
+  methods: (weighted, rule, most, set, least, spans, gone) => `Trends were fitted by joinpoint regression on the logarithm of the rates${weighted ? ', weighted by their standard errors' : ', with every year weighted equally'}. ${rule ? `Up to ${most.length > 1 ? `${Math.min(...most)} to ${Math.max(...most)} joinpoints` : count(most[0], 'joinpoint')} ${most.length === 1 && most[0] === 1 ? 'was' : 'were'} allowed, and the number was chosen with ${rule}` : `The number of joinpoints was set to ${set}`}. At least ${least} observations were required before, between and after joinpoints. The results are the annual percent change (APC) in each segment and the average annual percent change (AAPC) over ${listed(spans)}, with parametric 95% confidence intervals.${gone ? ' ' + gone : ''} The calculations follow the methods that the National Cancer Institute documents for its Joinpoint program and were done with ${english.tool}.`,
+
+  // what people take with them
+  saved: 'Saved', notSaved: 'Not saved', copied: 'Copied', blocked: 'Blocked by this browser', undo: 'Undo',
+  noPicture: 'The picture could not be drawn.', noPng: 'This browser could not make the picture.',
+  heads: ['Group', 'Years', 'From', 'To', 'Measure', 'Percent change per year', '95% CI', '95% CI low', '95% CI high', 'p'],
+  yearly: ['Group', 'Year', 'Observed rate', 'Standard error', 'Trend', 'Left out'], yes: 'yes',
+  file: 'trend-chart', trendsFile: '-trends.csv', yearlyFile: '-by-year.csv',
+};
+
+const spanish = {
+  // "y" turns into "e" before the same sound, as in "Puebla e Hidalgo"
+  and: next => /^h?[ií](?![aeouáéóú])/i.test(next) ? ' e ' : ' y ',
+  to: (a, b) => `${a} a ${b}`,
+  everyone: 'Total',
+  noName: 'Grupo sin nombre',
+  newGroup: n => `Grupo ${n}`,
+  tool: 'el Generador de gráficas de tendencias (omar-rosales.github.io/graficas-de-tendencias)',
+
+  example: {
+    groups: ['Hombres', 'Mujeres'],
+    title: 'El cáncer colorrectal baja más despacio desde 2012',
+    unit: 'Casos nuevos por 100,000 habitantes, ajustados por edad',
+    source: 'Fuente: registros SEER de Estados Unidos, datos de ejemplo de Joinpoint',
+    say: 'Este es un ejemplo con el cáncer colorrectal en los registros SEER de Estados Unidos. Trae tus propias tasas para reemplazarlo.',
+  },
+
+  observed: 'Tasa observada', fitted: 'Tendencia estimada', notSure: 'No significativo', perYear: 'Cambio porcentual anual',
+  perYearBelow: 'Los números debajo de cada gráfica son el cambio porcentual anual.',
+  leftOut: years => `${years ?? 'Algunos años'}, fuera de la tendencia`,
+
+  rate: 'Tasa', crudeRate: 'Tasa cruda por 100,000 habitantes',
+  notATable: 'Esto no parece una tabla de tasas anuales. Necesita un año y una tasa en cada fila, y el error estándar si lo tienes.',
+  noYears: 'No hay una columna con años, como 2005.',
+  yearCodes: (title, code) => `La columna “${title}” tiene códigos como ${code} en lugar de años. Expórtala otra vez con etiquetas en lugar de códigos numéricos.`,
+  whichRate: 'No queda claro qué columna tiene las tasas. Ponle a la tabla un encabezado con las palabras año, tasa y error estándar.',
+  twice: (name, year) => `Hay dos filas para ${year}${name ? ` en ${name}` : ''}. Agrega la columna que las distingue o quita una de ellas.`,
+  noRows: 'Ninguna fila tiene un año y una tasa.',
+  didRead: (groups, from, to) => `Se leyeron ${groups > 1 ? count(groups, 'grupo') + ', de ' : 'las tasas de '}${from} a ${to}.`,
+  didCrude: 'Son tasas crudas por 100,000 habitantes, calculadas con los casos y la población.',
+  errorsFromLimits: 'No hay columna de error estándar, así que se calculó con los límites de confianza.',
+  errorsFromCases: 'No hay columna de error estándar, así que se estimó con el número de casos.',
+  noErrors: 'No hay errores estándar, así que todos los años pesan lo mismo.',
+  errorGaps: n => `${n === 1 ? 'A 1 grupo le' : `A ${n} grupos les`} faltan algunos errores estándar. Ahí todos los años pesan lo mismo.`,
+  noRate: n => `Se ${n === 1 ? 'omitió' : 'omitieron'} ${count(n, 'fila')} sin tasa.`,
+  noYear: n => `Se ${n === 1 ? 'omitió' : 'omitieron'} ${count(n, 'fila')} sin un solo año, como los totales.`,
+  spreadsheet: 'Ese es un archivo de Excel o de otra hoja de cálculo. Guárdalo primero como CSV, o copia las celdas y pégalas.',
+  oneTable: 'Abre una sola tabla de tasas a la vez.',
+
+  straight: 'Este análisis usó un modelo de línea recta. La gráfica muestra cambios porcentuales, así que repítelo en Joinpoint con la transformación logarítmica.',
+  needData: apc => `Ese es el archivo de ${apc ? 'APC' : 'resultados'} de Joinpoint. La gráfica también necesita el que termina en Export.Data.txt, que tiene las tasas. Puedes elegir varios archivos a la vez.`,
+  manyModels: 'Este archivo de Joinpoint tiene una columna para cada modelo. Expórtalo otra vez solo con el modelo final.',
+  noColumns: 'Este archivo de Joinpoint no tiene las columnas de la tasa observada, el modelo y los joinpoints. Expórtalo otra vez con esas columnas, o abre también el archivo de APC.',
+  manyRows: (name, year) => `Hay más de una fila para ${year}${name ? ` en ${name}` : ''}. Si el archivo tiene varios modelos, exporta solo el modelo final.`,
+  noRates: 'Este archivo de Joinpoint no tiene tasas.',
+  otherRun: name => `Las tasas del modelo${name ? ` en ${name}` : ''} no siguen las tendencias del archivo de APC. Revisa que los archivos sean del mismo análisis. Esta página todavía no puede dibujar el modelo de salto (jump model) de Joinpoint.`,
+  jump: name => `Las tasas del modelo${name ? ` en ${name}` : ''} no forman una sola línea continua, como pasa con el modelo de salto (jump model) de Joinpoint, que esta página todavía no puede dibujar. Si no usaste ese modelo, abre también el archivo de APC.`,
+  didJoinpoint: (groups, from, to) => `Se leyeron los resultados de Joinpoint${groups > 1 ? ` para ${count(groups, 'grupo')}` : ''}, de ${from} a ${to}. Las tendencias son las que calculó Joinpoint.`,
+  otherGroups: 'El archivo de APC es de otros grupos, así que no hay intervalos de confianza.',
+  openBoth: 'Para tener también los intervalos de confianza, abre juntos los archivos que terminan en Export.Data.txt y Export.APC.txt.',
+  joinpointLeftOut: years => `Joinpoint excluyó ${listed(years)}.`,
+  joinpointHid: n => `Joinpoint excluyó ${n === 1 ? 'un año' : n + ' años'}, pero los archivos no dicen ${n === 1 ? 'cuál' : 'cuáles'}. ${n === 1 ? 'Escríbelo' : 'Escríbelos'} en las opciones de la gráfica, en Años que Joinpoint excluyó.`,
+  noObserved: n => `Se ${n === 1 ? 'omitió' : 'omitieron'} ${count(n, 'fila')} sin tasa observada.`,
+  binary: 'Ese archivo solo se abre en Joinpoint. En su ventana de resultados elige Export y marca los datos (Data) y el APC. Después abre aquí los archivos de texto.',
+  oneRun: 'Abre los archivos de un solo análisis de Joinpoint a la vez.',
+  firstOnes: (shown, all) => `La gráfica muestra los primeros ${shown} de ${all} grupos. Elige otros en las opciones de la gráfica.`,
+
+  tooShort: n => `Necesita al menos 4 años con tasa, y tiene ${n}.`,
+  zero: (years, more) => `La tasa es 0 en ${listed(more ? [...years, 'otros años'] : years)}. El ajuste usa el logaritmo de la tasa, y el 0 no tiene logaritmo. Combina años o zonas, o excluye ${more || years.length > 1 ? 'esos años' : 'ese año'}.`,
+  fitting: (i, n, part) => `Ajustando ${n > 1 ? `la tendencia ${i} de ${n}` : 'la tendencia'}${part ? `, prueba al ${part}%` : ''}`,
+  rules: {
+    wbic: ['el BIC ponderado', 'el criterio de información bayesiano ponderado'],
+    shuffle: ['una prueba de permutación', 'una prueba de permutación con 4,499 permutaciones y un nivel de significancia global de 0.05'],
+    bic: ['el BIC', 'el criterio de información bayesiano'],
+    bic3: ['el BIC3', 'el criterio BIC3'],
+  },
+
+  onPaper: (width, height, dots, points, tall) => `${+(width * 2.54).toFixed(1)} por ${+(height * 2.54).toFixed(1)} cm a ${dots} puntos por pulgada, con letra de ${points} puntos.${tall ? ' Es más alta que una página de revista, así que muestra menos grupos.' : ''}`,
+  onScreen: (width, height, shape, full) => `${width} por ${height} pixeles. ${full ? `Tantos grupos no caben en ${shape}, así que muestra menos.` : `Llena ${shape}.`}`,
+  slide: 'una diapositiva', post: 'una publicación cuadrada', thisScreen: 'Dibujada para esta pantalla.', smaller: 'Aquí se ve más pequeña.',
+  noTrend: 'Todavía no hay una tendencia que dibujar. La razón está abajo.', noGroup: 'Elige al menos un grupo.',
+  picture: (title, unit, from, to, names, more) => `${title || 'Gráfica de tendencias'}. ${unit || 'Tasa'}, de ${from} a ${to}, para ${listed(more ? [...names, `${more} grupos más`] : names)}. La tabla de abajo tiene las mismas tendencias en números.`,
+  allSame: 'Todos iguales',
+  tipObserved: v => `Observada ${v}`, tipTrend: v => `Tendencia ${v}`, tipBeyond: v => `Tendencia prolongada ${v}`, tipOut: 'Fuera de la tendencia',
+  tipChange: v => `${v}% anual`, tipRange: v => `Intervalo de 95%, ${v}`,
+  groupsTitle: 'Elegir o renombrar los grupos', groupsShown: (n, all) => ` (${n} de ${all})`, showGroup: name => `Mostrar ${name}`, nameOf: name => `Nombre de ${name}`,
+  outTitle: 'Años que quieres excluir de la tendencia', outHelp: 'SEER y los CDC excluyen 2020 de sus tendencias de incidencia de cáncer.',
+  outTitleJoinpoint: 'Años que Joinpoint excluyó', outHelpJoinpoint: 'Se ven como círculos vacíos. Las tendencias no cambian.',
+
+  changed: years => `La tendencia cambió en ${listed(years)}`, steady: 'Una sola tendencia constante', mean: years => `Promedio, ${years}`, notSignificant: 'no significativo',
+  columns: ['Años', 'Cambio anual', 'Intervalo de 95%', 'p'], allGroups: n => `Mostrar los ${n} grupos`,
+  closeMany: (n, name) => `En ${n} grupos, como ${name}, otro número de puntos de inflexión se ajusta casi igual de bien. Cambios pequeños en las tasas podrían mover esos puntos.`,
+  close: list => `${listed(list.map(([name, a, b], i) => `${i ? 'en' : 'En'} ${name}, ${a} y ${b} puntos de inflexión se ajustan casi igual de bien`))}. Cambios pequeños en las tasas podrían inclinar la elección.`,
+  short: (names, many, used) => `${listed(names)} no ${many ? 'tienen' : 'tiene'} suficientes años para tantos puntos de inflexión, así que el ajuste usa ${listed(used)}.`,
+
+  gone: (years, many) => `Se ${!years || years.length > 1 ? 'excluyeron' : 'excluyó'} ${years ? listed(years) : 'algunos años'} de ${many ? 'las tendencias' : 'la tendencia'}.`,
+  byJoinpoint: version => `Estas son las tendencias que encontró Joinpoint${version ? ' ' + version : ''}.`,
+  chosen: (rule, most) => `Puntos de inflexión elegidos con ${rule}, hasta ${most}.`,
+  fixed: n => `Ajuste con ${count(n, 'punto', 'puntos')} de inflexión.`,
+  caption: (unit, from, to, bars, star, hollow, rings, many) => `${unit}, ${from} a ${to}. Los puntos son las tasas observadas y las líneas son las tendencias de la regresión joinpoint.${bars ? ` Los números debajo de la gráfica son el cambio porcentual anual en cada periodo${star ? ', y el asterisco marca los que difieren de cero (p < 0.05)' : ''}${hollow ? star ? '. Las barras huecas marcan los demás' : '. Ninguno difiere de cero' : ''}.` : ''}${rings ? ` Los círculos vacíos quedaron fuera de ${many ? 'las tendencias' : 'la tendencia'}.` : ''}`,
+  methodsJoinpoint: version => `Las tendencias se ajustaron con el programa Joinpoint Regression Program${version ? `, versión ${version}` : ''} (National Cancer Institute, Estados Unidos). La figura se hizo con ${spanish.tool}.`,
+  methods: (weighted, rule, most, set, least, spans, gone) => `Las tendencias se ajustaron con regresión joinpoint sobre el logaritmo de las tasas${weighted ? ', ponderada por sus errores estándar' : ', con el mismo peso para todos los años'}. ${rule ? `${most.length > 1 ? `Se permitieron hasta ${Math.min(...most)} a ${Math.max(...most)} puntos de inflexión` : most[0] === 1 ? 'Se permitió hasta 1 punto de inflexión' : `Se permitieron hasta ${most[0]} puntos de inflexión`} (joinpoints), y el número se eligió con ${rule}` : `El número de puntos de inflexión (joinpoints) se fijó en ${set}`}. Se requirieron al menos ${least} observaciones antes, entre y después de los puntos de inflexión. Los resultados son el cambio porcentual anual (APC) de cada segmento y el cambio porcentual anual promedio (AAPC) de ${listed(spans)}, con intervalos de confianza paramétricos de 95%.${gone ? ' ' + gone : ''} Los cálculos siguen los métodos que el National Cancer Institute documenta para su programa Joinpoint y se hicieron con ${spanish.tool}.`,
+
+  saved: 'Guardado', notSaved: 'No se guardó', copied: 'Copiado', blocked: 'El navegador lo bloqueó', undo: 'Deshacer',
+  noPicture: 'No se pudo dibujar la imagen.', noPng: 'Este navegador no pudo crear la imagen.',
+  heads: ['Grupo', 'Años', 'Desde', 'Hasta', 'Medida', 'Cambio porcentual anual', 'IC95%', 'IC95% inferior', 'IC95% superior', 'p'],
+  yearly: ['Grupo', 'Año', 'Tasa observada', 'Error estándar', 'Tendencia', 'Excluido'], yes: 'sí',
+  file: 'grafica-de-tendencias', trendsFile: '-tendencias.csv', yearlyFile: '-datos-anuales.csv',
+};
+
+export const LANGUAGES = { english, spanish };
+export let t = english;
+export const speak = language => { t = /^es/i.test(language || '') ? spanish : english; };
+speak(globalThis.document?.documentElement.lang);
+
+export const listed = words => words.length < 2 ? words.join('') : words.slice(0, -1).join(', ') + t.and(String(words.at(-1))) + words.at(-1);

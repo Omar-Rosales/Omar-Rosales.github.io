@@ -3,6 +3,8 @@
 // The formulas are the ones SEER*Stat documents:
 // https://seer.cancer.gov/help/seerstat/equations-and-algorithms/rate-algorithms
 
+import { t } from './words.js';
+
 export const OPEN = 999; // the last age of an open-ended group such as 85+
 
 // Standard populations, as published at https://seer.cancer.gov/stdpopulations/
@@ -48,29 +50,36 @@ export const STANDARDS = {
 
 // ---- age groups ----
 
-export const ageName = ([first, last]) => last === OPEN ? first + '+' : first === last ? (first ? String(first) : 'Under 1') : first + '–' + last;
+export const ageName = ([first, last]) => last === OPEN ? first + '+' : first === last ? (first ? String(first) : t.under1) : first + '–' + last;
 
 // Excel turns 1-4, 5-9 and 10-14 into dates. Read them back as ages.
-const EXCEL_DATES = { 'jan 4': [1, 4], 'may 9': [5, 9], 'oct 14': [10, 14] };
+// Where people write the day first, as in Mexico, the same three become 1 April, 5 September and October 2014.
+const EXCEL_DATES = { 'jan 4': [1, 4], 'ene 4': [1, 4], 'apr 1': [1, 4], 'abr 1': [1, 4], 'may 9': [5, 9], 'sep 5': [5, 9], 'oct 14': [10, 14] };
 export const excelDate = label => {
   const m = /^(?:(\d{1,2})-([a-z]{3})|([a-z]{3})-(\d{1,2}))$/.exec(String(label).trim().toLowerCase());
   return (m && EXCEL_DATES[(m[2] || m[3]) + ' ' + +(m[1] || m[4])]) || null;
 };
 
-// Reads a label such as "45-49 years", "<1" or "85+" as [first age, last age]. Gives null if it is not an age group.
+// Letters without their accents, so that "Población" and "Poblacion" are the same word
+export const noAccents = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+// Reads a label such as "45-49 years", "<1", "85+", "45 a 49 años" or "85 y más" as [first age, last age].
+// Gives null if it is not an age group.
 export function parseAge(label) {
   const date = excelDate(label);
   if (date) return date;
-  const text = String(label).trim().toLowerCase()
-    .replace(/\b(years?|yrs?|yo|old|of|ages?|aged|and|or)\b/g, '')
-    .replace(/[\u2010-\u2015\u2212]|\bto\b|\bthrough\b/g, '-')
-    .replace(/\s+/g, '');
+  const words = noAccents(label).trim().toLowerCase()
+    .replace(/\bun (?=ano)/g, '1 ').replace(/\b(a partir de|desde)\b/g, '≥')
+    .replace(/\b(years?|yrs?|yo|old|of|ages?|aged|and|or|anos?|edad|de|y|o|en adelante)\b/g, w => w === 'en adelante' ? '+' : '')
+    .replace(/[\u2010-\u2015\u2212]|\b(to|through|a)\b/g, '-');
+  if (/\d\s+\d/.test(words)) return null; // "1 and 4" is not 14
+  const text = words.replace(/\s+/g, '');
   let m;
   if ((m = /^(\d{1,3})-(\d{1,3})$/.exec(text))) return +m[1] <= +m[2] ? [+m[1], +m[2]] : null;
-  if ((m = /^(\d{1,3})(\+|plus|over|older|up|above|more)$/.exec(text))) return [+m[1], OPEN];
-  if ((m = /^(>=|≥|>|over)(\d{1,3})$/.exec(text))) return [+m[2] + (m[1] === '>' || m[1] === 'over' ? 1 : 0), OPEN];
-  if ((m = /^(<=|≤|upto|<|under|lessthan|below)(\d{1,3})$/.exec(text))) {
-    const last = +m[2] - (['<=', '≤', 'upto'].includes(m[1]) ? 0 : 1);
+  if ((m = /^(\d{1,3})(\+|plus|over|older|up|above|more|mas|mayor(?:es)?)$/.exec(text))) return [+m[1], OPEN];
+  if ((m = /^(>=|≥|>|over|mas|mayor(?:es)?)(\d{1,3})$/.exec(text))) return [+m[2] + (m[1] === '>=' || m[1] === '≥' ? 0 : 1), OPEN];
+  if ((m = /^(<=|≤|upto|hasta|<|under|lessthan|below|menos|menor(?:es)?)(\d{1,3})$/.exec(text))) {
+    const last = +m[2] - (['<=', '≤', 'upto', 'hasta'].includes(m[1]) ? 0 : 1);
     return last >= 0 ? [0, last] : null;
   }
   return /^\d{1,3}$/.test(text) ? [+text, +text] : null;
@@ -80,8 +89,8 @@ export function parseAge(label) {
 export function ageProblem(ages) {
   for (let i = 1; i < ages.length; i++) {
     const [a, b] = [ages[i - 1], ages[i]];
-    if (b[0] <= a[1]) return `Age groups ${ageName(a)} and ${ageName(b)} overlap.`;
-    if (b[0] > a[1] + 1) return `There is no age group between ${ageName(a)} and ${ageName(b)}.`;
+    if (b[0] <= a[1]) return t.overlap(ageName(a), ageName(b));
+    if (b[0] > a[1] + 1) return t.gap(ageName(a), ageName(b));
   }
   return '';
 }
@@ -121,8 +130,8 @@ export function ageAdjust(cases, population, standard, { per = 100000, level = .
 export function gammaQuantile(p, mean, variance) {
   const a = mean * mean / variance, scale = variance / mean, lnG = lnGamma(a);
   // A good first guess (Wilson and Hilferty), or the curve near zero when the shape is small
-  const t = Math.sqrt(-2 * Math.log(Math.min(p, 1 - p)));
-  const z = (t - (2.515517 + t * (.802853 + t * .010328)) / (1 + t * (1.432788 + t * (.189269 + t * .001308)))) * (p < .5 ? -1 : 1);
+  const q = Math.sqrt(-2 * Math.log(Math.min(p, 1 - p)));
+  const z = (q - (2.515517 + q * (.802853 + q * .010328)) / (1 + q * (1.432788 + q * (.189269 + q * .001308)))) * (p < .5 ? -1 : 1);
   let x = a * (1 - 1 / (9 * a) + z / (3 * Math.sqrt(a))) ** 3;
   if (!(x > 0) || a < .5) x = Math.min(Math.exp((Math.log(p) + lnG + Math.log(a)) / a), a + 10);
   // Newton steps toward the answer, kept between two values known to lie on either side of it
@@ -161,6 +170,6 @@ function gammaBelow(a, x, lnG) {
 function lnGamma(x) {
   if (x < .5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lnGamma(1 - x);
   const g = [676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
-  const s = g.reduce((sum, c, i) => sum + c / (x + i), .99999999999980993), t = x + 6.5;
-  return .5 * Math.log(2 * Math.PI) + (x - .5) * Math.log(t) - t + Math.log(s);
+  const s = g.reduce((sum, c, i) => sum + c / (x + i), .99999999999980993), top = x + 6.5;
+  return .5 * Math.log(2 * Math.PI) + (x - .5) * Math.log(top) - top + Math.log(s);
 }

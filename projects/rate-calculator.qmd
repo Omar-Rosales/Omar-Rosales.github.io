@@ -7,6 +7,7 @@ featured: true
 chart: true
 live: "rate-calculator/index.html"
 live-label: "Open the calculator"
+live-es: "calculadora-de-tasas/index.html"
 image: ../assets/img/rate-calculator-card.png
 image-alt: "Age-adjusted rate calculator, with a chart of rates and confidence intervals for four example counties."
 place: "Any place with case counts"
@@ -28,6 +29,7 @@ Here you paste the table and get rates that can be compared, with confidence int
 - Works with any age groups, and adjusts to the 2000 U.S. standard population or to two world standards.
 - Flags counts under 16, the limit in U.S. Cancer Statistics. The limits for Medicare data and CDC WONDER are in the settings.
 - Gives the results back as a table for Word or Excel, with the flagged numbers left out and a sentence for your methods section.
+- Works in English and in Spanish. The Spanish version starts with the WHO world standard and reads tables with Spanish titles.
 
 ## How it works
 

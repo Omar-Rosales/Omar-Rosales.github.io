@@ -1,0 +1,182 @@
+---
+pagetitle: "Generador de gráficas de tendencias"
+description: "Pega tasas anuales o abre tus resultados de Joinpoint. Obtienes una gráfica clara con el cambio porcentual anual, lista para un artículo, una presentación o una publicación. Es gratis y tus números no salen de tu navegador."
+lang: es-MX
+open-graph:
+  locale: es_MX
+image: ../assets/img/graficas-de-tendencias-card.png
+image-alt: "Generador de gráficas de tendencias, con las tasas de cáncer colorrectal en hombres y mujeres y el cambio porcentual anual en cada periodo."
+html-math-method: plain
+css: ../trend-charts/charts.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+      <link rel="modulepreload" href="../trend-charts/words.js"><link rel="modulepreload" href="../trend-charts/trends.js"><link rel="modulepreload" href="../trend-charts/figure.js"><link rel="modulepreload" href="../trend-charts/read.js"><link rel="modulepreload" href="../trend-charts/save.js"><link rel="modulepreload" href="../trend-charts/example.js">
+      <link rel="alternate" hreflang="es" href="https://omar-rosales.github.io/graficas-de-tendencias/"><link rel="alternate" hreflang="en" href="https://omar-rosales.github.io/trend-charts/"><link rel="alternate" hreflang="x-default" href="https://omar-rosales.github.io/trend-charts/">
+---
+
+```{=html}
+{{< include ../templates/menu-es.html >}}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Generador de gráficas de tendencias</h1>
+<div><p class="lede">Pega tasas anuales o abre tus resultados de Joinpoint. Obtienes una gráfica clara de cuándo cambió cada tendencia y a qué ritmo, lista para un artículo, una presentación o una publicación.</p>
+<p class="otherlang"><a href="../trend-charts/index.html" hreflang="en" lang="en">In English</a></p></div>
+</div>
+<noscript><p class="lede">El generador necesita JavaScript, que está desactivado en este navegador.</p></noscript>
+
+<div class="maker" id="maker">
+<section class="sheet" aria-labelledby="h-data">
+<h2 id="h-data">Tus datos</h2>
+<div class="say" id="say" role="status"></div>
+<div class="ways">
+<button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Pegar una tabla</button>
+<button type="button" id="open">Abrir archivos</button><input type="file" id="file" multiple accept=".txt,.csv,.tsv,text/csv,text/plain" hidden aria-label="Archivos con tasas o resultados de Joinpoint">
+</div>
+<div class="paste" id="drawer" hidden>
+<label for="paste">Pega aquí las celdas</label>
+<textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="Sexo&#9;Año&#9;Tasa&#9;EE&#10;Hombres&#9;2005&#9;58.4&#9;0.32&#10;Hombres&#9;2006&#9;56.0&#9;0.31"></textarea>
+<p class="help" id="paste-help">Cada fila necesita un año y una tasa. Agrega el error estándar (EE) si lo tienes, y una columna que separe los grupos.</p>
+</div>
+<p class="help">Si usas Joinpoint, abre juntos los archivos de datos y de APC que exportaste. Nada se sube a internet.</p>
+</section>
+
+<section class="picture" aria-labelledby="h-chart">
+<h2 class="sr" id="h-chart">La gráfica</h2>
+<div class="paper" id="paper"><div id="drawing"></div><div class="tip" id="tip" hidden></div><p class="busy" id="busy" hidden></p></div>
+<div class="takebar" id="takebar">
+<p class="size"><label for="s-size">Tamaño</label><select id="s-size"><option value="screen">Esta pantalla</option><option value="page">Página de revista, 17.8 cm</option><option value="column">Columna de revista, 8.9 cm</option><option value="slide">Diapositiva, 16 por 9</option><option value="post">Publicación cuadrada</option></select></p>
+<p class="buttons"><button type="button" class="btn-main" id="png">Descargar PNG</button><button type="button" class="btn-line" id="svg">SVG</button><button type="button" class="btn-line" id="copypic">Copiar imagen</button></p>
+<p class="help" id="sizesay"></p>
+</div>
+</section>
+
+<section class="looks" aria-labelledby="h-look">
+<h2 id="h-look">Opciones de la gráfica</h2>
+<div class="fields">
+<p class="whole"><label for="l-title">Título</label><input id="l-title" autocomplete="off"></p>
+<p class="whole"><label for="l-unit">Qué miden las tasas</label><input id="l-unit" autocomplete="off"></p>
+<p class="whole"><label for="l-source">Fuente</label><input id="l-source" autocomplete="off"></p>
+<p class="whole"><label for="f-out" id="out-label">Años que quieres excluir de la tendencia</label><input id="f-out" autocomplete="off" aria-describedby="out-help"><span class="hint" id="out-help">SEER y los CDC excluyen 2020 de sus tendencias de incidencia de cáncer.</span></p>
+<p id="layoutbox"><label for="l-layout">Grupos</label><select id="l-layout"><option value="auto">Automático</option><option value="one">En una gráfica</option><option value="many">Lado a lado</option></select></p>
+<p id="focusbox"><label for="l-focus">Resaltar</label><select id="l-focus"></select></p>
+<p><label for="l-axis">Eje de las tasas</label><select id="l-axis"><option value="auto">Automático</option><option value="zero">Desde cero</option><option value="fit">Según los datos</option><option value="log">Logarítmico</option></select></p>
+<p><label for="l-colors">Colores</label><select id="l-colors"><option value="color">A color</option><option value="grey">Blanco y negro</option></select></p>
+<p class="whole check"><label><input type="checkbox" id="l-timeline" checked> Mostrar los cambios debajo de la gráfica</label></p>
+</div>
+<details class="settings" id="groupsbox"><summary>Elegir o renombrar los grupos</summary>
+<p class="allnone" id="allnone"><button type="button" class="textbtn" value="all">Mostrar todos</button><button type="button" class="textbtn" value="none">No mostrar ninguno</button></p>
+<ul class="groups" id="groups"></ul>
+</details>
+<details class="settings" id="fitbox"><summary>Cambiar cómo se ajustan las tendencias</summary>
+<div class="fields">
+<p class="whole"><label for="f-choose">Número de puntos de inflexión (joinpoints)</label><select id="f-choose"><option value="wbic">Con el BIC ponderado</option><option value="shuffle">Con prueba de permutación</option><option value="bic">Con el BIC</option><option value="bic3">Con el BIC3</option><option value="0">Siempre 0</option><option value="1">Siempre 1</option><option value="2">Siempre 2</option><option value="3">Siempre 3</option><option value="4">Siempre 4</option></select><span class="hint" id="choose-help" hidden>Revuelve las tasas 4,499 veces. Con más de 40 años puede tardar un minuto.</span></p>
+<p class="whole" id="mostbox"><label for="f-most">Máximo de puntos de inflexión</label><select id="f-most"><option value="">El que sugiere Joinpoint</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></p>
+<p class="whole"><label for="f-least">Mínimo de años antes, entre y después de ellos</label><select id="f-least"><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+<p class="whole"><label for="f-recent">Cambio promedio de</label><select id="f-recent"><option value="">Todo el periodo</option><option value="5">Todo y los últimos 5 años</option><option value="10">Todo y los últimos 10 años</option></select></p>
+</div></details>
+</section>
+
+<section class="numbers" aria-labelledby="h-out">
+<h2 id="h-out">Las tendencias en números</h2>
+<p class="setline" id="setline"></p>
+<div id="table"></div>
+<div class="notes" id="notes"></div>
+<p class="actions" id="actions"><button type="button" class="btn-main" id="copy">Copiar la tabla</button><button type="button" class="btn-line" id="csv">CSV de tendencias</button><button type="button" class="btn-line" id="yearly">CSV anual</button></p>
+</section>
+
+<section class="take" id="take" aria-labelledby="h-words">
+<h2 class="sr" id="h-words">Texto para tu artículo</h2>
+<div class="cite"><h3>Para el pie de tu figura</h3><p id="caption"></p><button type="button" class="plainbtn" id="copycaption">Copiar este texto</button></div>
+<div class="cite"><h3>Para tu sección de métodos</h3><p id="methods"></p><button type="button" class="plainbtn" id="copymethods">Copiar este texto</button></div>
+</section>
+</div>
+</div></header>
+<script type="module" src="../trend-charts/page.js"></script>
+```
+
+## Qué muestra la gráfica
+
+Cada punto es la tasa de un año. La línea es la tendencia estimada, y solo puede cambiar de dirección en un punto de inflexión, o joinpoint. Las barras debajo de la gráfica muestran a qué ritmo subió o bajó la tasa entre un punto de inflexión y el siguiente, como cambio porcentual anual. Una barra hueca significa que el cambio podría deberse al azar.
+
+En el ejemplo, el cáncer colorrectal se ha vuelto menos frecuente en Estados Unidos desde 2000. Alrededor de 2012 el avance se hizo más lento, tanto en hombres como en mujeres.
+
+## Cómo traer tus propias tasas
+
+- Usa una fila para cada año, con la tasa y su error estándar. Otras columnas, como sexo o entidad, dan nombre a los grupos.
+- También sirve una columna de tasas para cada grupo, y las tablas copiadas de SEER*Stat.
+- Si no tienes errores estándar, todos los años pesan lo mismo.
+- Un año con tasa 0 no se puede ajustar, porque el método usa el logaritmo de la tasa. Combina años o zonas hasta que todos los años tengan casos.
+
+Si tus tasas todavía no están ajustadas por edad, empieza por la [calculadora de tasas](../calculadora-de-tasas/index.qmd).
+
+[SEER](https://seer.cancer.gov/data/covid-impact.html) y los [CDC](https://www.cdc.gov/united-states-cancer-statistics/public-use/cautionary-notes.html) excluyen 2020 de sus tendencias de incidencia de cáncer, porque ese año muchos diagnósticos se perdieron o se retrasaron. Escribe 2020 en las opciones de la gráfica para hacer lo mismo. El año se sigue viendo como un círculo vacío.
+
+## Cómo abrir resultados de Joinpoint
+
+El National Cancer Institute de Estados Unidos calcula sus tendencias de cáncer con el [programa Joinpoint](https://surveillance.cancer.gov/joinpoint/). Si tú también lo usas, esta página puede volver a dibujar sus resultados para un artículo o una presentación.
+
+1. En la ventana de resultados de Joinpoint, elige Export.
+2. Marca los datos (Data), el APC y el AAPC, y guárdalos como archivos de texto.
+3. Elige Abrir archivos en esta página y selecciona esos archivos juntos.
+
+Las tendencias quedan exactamente como las calculó Joinpoint.
+
+## Cómo se ajustan las tendencias
+
+La regresión joinpoint traza líneas rectas sobre el logaritmo de las tasas, así que cada línea es un cambio porcentual anual constante, y las líneas tienen que unirse. La página prueba todos los años en los que podrían unirse y se queda con la mejor combinación para cada número de puntos de inflexión.
+
+Después decide cuántos puntos de inflexión valen la pena. Empieza con el BIC ponderado, como lo hace Joinpoint desde la versión 5. La prueba de permutación y otras reglas están en las opciones. Los intervalos son los paramétricos de la [documentación del NCI](https://surveillance.cancer.gov/help/joinpoint).
+
+## Cómo se comprobó
+
+- Encuentra los mismos puntos de inflexión y los mismos cambios porcentuales que los [análisis de ejemplo](https://surveillance.cancer.gov/joinpoint/analyses.html) del NCI.
+- Se comparó con 303 tendencias que otros investigadores ajustaron con Joinpoint y compartieron en línea, sobre [muertes por drogas en Estados Unidos](https://github.com/mkiang/drug_mortality_2023) y [cáncer en el Reino Unido](https://github.com/UK-Generations-Study/UK-cancer-trends). Todos los puntos de inflexión son los mismos. Cada cambio porcentual, intervalo y valor p coincide hasta el último dígito impreso.
+- El BIC ponderado eligió el mismo número de puntos de inflexión en las 253 tendencias que lo usaron. La prueba de permutación eligió el mismo número en 48 de 50, y las otras dos estaban en el límite de la significancia.
+- La página y la versión en Python dan las mismas respuestas, y unas pruebas automáticas lo revisan con cada cambio.
+
+## Lo que todavía no hace
+
+No modela tasas que dependen del año anterior, lo que en estadística se llama autocorrelación. No tiene los intervalos por cuantiles empíricos con los que empiezan las versiones nuevas de Joinpoint, y no puede dibujar el modelo de salto (jump model). Para los dos primeros, usa Joinpoint y abre aquí sus resultados.
+
+Es una herramienta independiente. No es un producto del National Cancer Institute.
+
+## Lo mismo en Python
+
+La versión en Python trabaja con tablas de pandas, lee los archivos que exporta Joinpoint y dibuja la misma figura con matplotlib.
+
+```python
+import pandas as pd
+from trend_charts import fit_trends, plot_trends, read_joinpoint
+
+# La tabla tiene las columnas sexo, año, tasa y ee
+tasas = pd.read_csv("tasas.csv")
+tendencias = fit_trends(tasas, by="sexo", year="año", rate="tasa", se="ee",
+                        leave_out=[2020])
+tendencias.segments  # puntos de inflexión, cambios, intervalos y valores p
+
+figura = plot_trends(tendencias, title="Cáncer colorrectal", language="es",
+                     unit="Casos nuevos por 100,000 habitantes")
+figura.savefig("tendencias.png", dpi=600)
+
+# O dibuja lo que Joinpoint ya ajustó
+tendencias = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
+```
+
+<details class="code">
+<summary>Ver el módulo completo, con comentarios en inglés</summary>
+
+```{.python filename="trend_charts.py"}
+{{< include ../trend-charts/trend_charts.py >}}
+```
+
+</details>
+
+## Fuentes
+
+::: {.sources}
+- Kim HJ, Fay MP, Feuer EJ, Midthune DN. [Permutation tests for joinpoint regression with applications to cancer rates](https://doi.org/10.1002/%28SICI%291097-0258%2820000215%2919:3%3C335::AID-SIM336%3E3.0.CO;2-Z). *Stat Med.* 2000;19(3):335-351.
+- Kim HJ, Chen HS, Midthune D, y otros. [Data-driven choice of a model selection method in joinpoint regression](https://doi.org/10.1080/02664763.2022.2063265). *J Appl Stat.* 2023;50(9):1992-2013.
+- Clegg LX, Hankey BF, Tiwari R, Feuer EJ, Edwards BK. [Estimating average annual per cent change in trend analysis](https://doi.org/10.1002/sim.3733). *Stat Med.* 2009;28(29):3670-3682.
+- El ejemplo usa los [datos de muestra](https://surveillance.cancer.gov/joinpoint/example.html) que el NCI da con Joinpoint, de los registros SEER.
+:::

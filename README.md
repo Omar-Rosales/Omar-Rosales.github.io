@@ -15,6 +15,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | The rate calculator | the folder `rate-calculator/`, described below |
 | The trend chart maker | the folder `trend-charts/`, described below |
+| The two tools in Spanish | `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index.qmd`, described below |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |
 | Name and credentials at the top of every page | `title` under `navbar` in `_quarto.yml`. The CV has its own copy at the top of `cv.qmd` |
@@ -38,6 +39,7 @@ Copy a file in `projects/`, rename it, and change the lines between the two `---
 | `place` | the same area in words |
 | `themes` | the filters it appears under. Choose from Informatics, Modeling, Clinical data, Maps and Registries |
 | `live`, `live-label` | adds a button that opens a working version. Put that page in `dashboards/` |
+| `live-es` | adds a second button for the version in Spanish |
 | `chart: true`, `trend-chart: true` | shows the rate chart or the trend chart at the top instead of a map. Only the two tools use them |
 | `org`, `data`, `methods`, `tools` | the facts under the heading. Leave one out and it does not appear. Together with `themes`, they decide where the project sits on the home page map |
 
@@ -54,6 +56,7 @@ Everything is in `rate-calculator/`.
 | `rates.js` | the same arithmetic for the page |
 | `table.js` | reads a pasted table, finds its columns and explains mistakes |
 | `page.js` | everything people see and press, and the example with four made-up counties |
+| `words.js` | every sentence that the page makes itself, in English and in Spanish |
 | `calculator.css` | how it looks. The chart is styled in `styles/site.scss`, because the home page shows it too |
 | `tests/` | published answers, answers from the Python version, and tables in many layouts |
 
@@ -74,6 +77,7 @@ Everything is in `trend-charts/`.
 | `read.js` | reads tables of rates and the files that Joinpoint exports |
 | `save.js` | turns the drawing into PNG and SVG files |
 | `page.js` | everything people see and press |
+| `words.js` | every sentence that the page makes itself, in English and in Spanish |
 | `example.js` | the rates that the page starts with, from NCI's sample data |
 | `charts.css` | how the page looks |
 | `tests/` | NCI's published answers, answers from the Python version, tables in many layouts, and figures in every size |
@@ -81,6 +85,12 @@ Everything is in `trend-charts/`.
 These tests also run each time the site is published. To run them on your computer, use `node --test trend-charts/tests/*.test.mjs`.
 
 After changing the math in the Python, run `python trend-charts/tests/make_cases.py` and make the same change in `trends.js` until the tests pass. After changing `figure.js` or the example, run `node tools/make_trend_chart.mjs`, which redraws the chart on the home page.
+
+## The tools in Spanish
+
+The pages are `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index.qmd`. They hold the Spanish text and use the same scripts and styles as the English ones, so a fix in one language reaches the other.
+
+Sentences that the scripts make, such as messages and the methods paragraph, are side by side in `words.js`. If you add one in English and forget the Spanish, a test fails. The menu and the footer of the two pages are translated in `templates/menu-es.html`.
 
 ## Add a paper
 

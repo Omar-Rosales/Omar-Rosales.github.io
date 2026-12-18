@@ -7,6 +7,7 @@ featured: true
 trend-chart: true
 live: "trend-charts/index.html"
 live-label: "Open the chart maker"
+live-es: "graficas-de-tendencias/index.html"
 image: ../assets/img/trend-charts-card.png
 image-alt: "Trend chart maker, with a chart of colorectal cancer rates for men and women and the percent change per year in each period."
 place: "Any place with yearly rates"
@@ -28,6 +29,7 @@ Here you paste a table of yearly rates, or open the results from NCI's Joinpoint
 - Puts those numbers on a timeline under the chart, so that nobody has to match line colors to a table.
 - Draws up to eight groups in one chart, or a small chart for each state, county or cancer.
 - Saves the figure for a journal page, a journal column, a slide or a LinkedIn post. It also writes the caption and a paragraph for the methods section.
+- Works in English and in Spanish, from the column titles it reads to the words in the figure.
 
 ## How it works
 

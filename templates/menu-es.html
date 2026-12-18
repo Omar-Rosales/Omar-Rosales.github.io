@@ -1,0 +1,14 @@
+<script>
+// The two tools in Spanish get their menu and footer in Spanish too. The pages that the menu opens are in English.
+(() => {
+  const words = { Projects: 'Proyectos', Publications: 'Publicaciones', Experience: 'Experiencia', About: 'Sobre mí', 'Get in touch': 'Contacto' };
+  const translate = where => document.querySelectorAll(where).forEach(el => {
+    const es = words[el.textContent.trim()]; if (!es) return;
+    el.textContent = es; const a = el.closest('a'); if (a) { a.hreflang = 'en'; a.title = 'En inglés'; }
+  });
+  translate('#quarto-header .menu-text');
+  document.querySelector('#quarto-header nav')?.setAttribute('aria-label', 'Sitio');
+  document.querySelector('.navbar-toggler')?.setAttribute('aria-label', 'Abrir o cerrar el menú');
+  addEventListener('DOMContentLoaded', () => translate('footer p'));
+})();
+</script>

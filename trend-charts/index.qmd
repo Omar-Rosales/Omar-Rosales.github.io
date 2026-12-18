@@ -8,14 +8,16 @@ css: charts.css
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
-      <link rel="modulepreload" href="trends.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="read.js"><link rel="modulepreload" href="save.js"><link rel="modulepreload" href="example.js">
+      <link rel="modulepreload" href="words.js"><link rel="modulepreload" href="trends.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="read.js"><link rel="modulepreload" href="save.js"><link rel="modulepreload" href="example.js">
+      <link rel="alternate" hreflang="en" href="https://omar-rosales.github.io/trend-charts/"><link rel="alternate" hreflang="es" href="https://omar-rosales.github.io/graficas-de-tendencias/"><link rel="alternate" hreflang="x-default" href="https://omar-rosales.github.io/trend-charts/">
 ---
 
 ```{=html}
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Trend chart maker</h1>
-<p class="lede">Paste yearly rates or open your Joinpoint results. You get a clear chart of when each trend changed and how fast it moved, ready for a paper, a slide or a post.</p>
+<div><p class="lede">Paste yearly rates or open your Joinpoint results. You get a clear chart of when each trend changed and how fast it moved, ready for a paper, a slide or a post.</p>
+<p class="otherlang"><a href="../graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p></div>
 </div>
 <noscript><p class="lede">The chart maker needs JavaScript, which is turned off in this browser.</p></noscript>
 

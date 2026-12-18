@@ -83,14 +83,14 @@ include-in-header:
 <div>
 <h2>Try the rate calculator</h2>
 <p>Crude cancer rates mostly show which place is older. This free tool adjusts your rates for age, adds the confidence intervals and warns you when a count is too small to publish.</p>
-<p class="actions"><a class="btn-main" href="rate-calculator/index.html">Open the calculator</a></p>
+<p class="actions"><a class="btn-main" href="rate-calculator/index.html">Open the calculator</a><a class="btn-line" href="calculadora-de-tasas/index.html" hreflang="es" lang="es">En español</a></p>
 </div>
 {{< include templates/rate-chart.html >}}
 </div><div class="wrap">
 <div>
 <h2>Draw a trend chart</h2>
 <p>When did a rate change course, and how fast is it moving now? Paste yearly rates or open your results from NCI’s Joinpoint program, and this free tool draws a chart that is ready for a paper.</p>
-<p class="actions"><a class="btn-main" href="trend-charts/index.html">Open the chart maker</a></p>
+<p class="actions"><a class="btn-main" href="trend-charts/index.html">Open the chart maker</a><a class="btn-line" href="graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p>
 </div>
 {{< include templates/trend-chart.html >}}
 </div></div>

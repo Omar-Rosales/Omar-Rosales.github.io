@@ -53,6 +53,7 @@
 .cells table { width: 100%; margin-top: 14px; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
 .cells th, .cells td { padding: 1.5px 0 1.5px 6px; line-height: 1.3; }
 .cells th:first-child { width: 5.1em; padding-left: 0; text-align: left; font-weight: 400; white-space: nowrap; }
+:lang(es) .cells th:first-child { width: 5.9em; }
 .cells thead th { padding-bottom: 6px; color: var(--soft); font-size: .9rem; font-weight: 400; text-align: right; } .cells thead th:nth-child(n + 2):nth-child(-n + 3) { padding-right: 11px; }
 .cells thead th:nth-child(2) { width: 24%; } .cells thead th:last-child { width: 4.6em; }
 .cells td input { text-align: right; }
@@ -116,6 +117,7 @@ details.code pre { max-height: 560px; overflow: auto; }
   .out .btn-main, .out .btn-line { flex: 1 1 100%; }
   .menu > div { max-width: calc(100vw - 60px); }
 }
+@media (max-width: 480px) { :lang(es) .cells th:first-child { width: 80px; font-size: .9rem; } }
 @media (max-width: 380px) {
   .cells td input { padding-inline: 4px; } .cells th:first-child { width: 4.1em; } .cells thead th:nth-child(2) { width: 21%; } .cells thead th:last-child { width: 4em; }
   .cells thead th:nth-child(n + 2):nth-child(-n + 3), .cells tfoot td:nth-child(2):not([colspan]), #sum td:nth-child(3) { padding-right: 5px; }
