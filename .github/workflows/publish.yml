@@ -26,10 +26,10 @@ jobs:
       - name: Get the files
         uses: actions/checkout@v7
 
-      # The two tools have to give the right answers before anything goes online
-      - name: Check the calculator and the trend charts
+      # The tools have to give the right answers before anything goes online
+      - name: Check the calculator, the trend charts and the flu forecast
         run: |
-          node --test rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs
+          node --test rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs
 
       - name: Find the web address
         id: pages

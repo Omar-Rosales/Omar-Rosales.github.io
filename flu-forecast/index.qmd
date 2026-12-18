@@ -1,0 +1,132 @@
+---
+pagetitle: "Flu forecast"
+description: "How many people will be hospitalized with the flu in the next four weeks? A forecast for every state that updates each week and shows how the earlier ones turned out."
+image: ../assets/img/flu-forecast-card.png
+image-alt: "Flu forecast for Colorado, with the weekly hospital admissions of this season and the likely range for the next four weeks."
+html-math-method: plain
+css: flu.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="modulepreload" href="words.js"><link rel="modulepreload" href="figure.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Flu forecast</h1>
+<p class="lede">How many people will be hospitalized with the flu in the next four weeks? A new forecast for every state appears here each week, when CDC’s new counts come out. The old ones stay, next to what really happened.</p>
+</div>
+<noscript><p class="lede">This is the forecast for Colorado. To choose another state, turn on JavaScript in this browser.</p></noscript>
+
+<div class="flu" id="flu">
+<section class="sheet" aria-labelledby="h-now">
+<h2 id="h-now">The next four weeks</h2>
+<p class="pick"><label for="place">In</label><select id="place"><option value="08">Colorado</option></select></p>
+<div id="now" aria-live="polite">
+{{< include ../templates/flu-now.html >}}
+</div>
+</section>
+
+<section class="picture" aria-labelledby="h-chart">
+<div class="paper" id="paper">
+<h2 id="h-chart">Flu hospital admissions per week in <span id="where">Colorado</span></h2>
+<p class="legend"><span><i class="k-known"></i>Counted</span><span><i class="k-late"></i>With late reports</span><span><i class="k-forecast"></i>Forecast</span><span><i class="k-past"></i>Earlier seasons</span><span id="k-came" class="off"><i class="k-came"></i>What happened</span></p>
+<div id="drawing" role="img" aria-label="The season so far and the forecast">
+{{< include ../templates/flu-chart.html >}}
+</div>
+<div class="tip" id="tip" hidden></div>
+</div>
+</section>
+
+<section class="look" aria-labelledby="h-look">
+<h2 id="h-look">Look back at earlier forecasts</h2>
+<div class="controls">
+<p><label for="season">Season</label><select id="season"></select></p>
+<div class="slide"><label for="when">Forecast</label><div><button type="button" id="earlier" aria-label="One week earlier">‹</button><input type="range" id="when" min="0" max="1" value="1" step="1"><button type="button" id="later" aria-label="One week later">›</button></div></div>
+<p class="play"><button type="button" class="btn-line" id="play">Play the season</button></p>
+</div>
+<p class="verdict" id="verdict" role="status"></p>
+<div id="results"></div>
+</section>
+
+<section class="map" aria-labelledby="h-map">
+<h2 id="h-map">Where it is heading</h2>
+<p id="mapsay"></p>
+<div class="tiles" id="tiles" role="group" aria-labelledby="h-map"></div>
+<ul class="steps" id="steps"></ul>
+</section>
+</div>
+</div></header>
+<script type="module" src="page.js"></script>
+```
+
+## How good it is
+
+A forecast is only worth something if you can see how it did. So this one was remade for 94 past weeks, each time with only the counts that CDC had in that week, and compared with what happened.
+
+```{=html}
+<div class="chips onwhite" id="whose" role="group" aria-label="Show the scores of">
+<button type="button" value="states" aria-pressed="true">All states</button>
+<button type="button" value="place" aria-pressed="false">Colorado</button>
+</div>
+<div id="score" aria-live="polite">
+{{< include ../templates/flu-score.html >}}
+</div>
+```
+
+The baseline expects every coming week to look like the last one. The combined forecast takes the middle of what the forecasting teams send to CDC. It was better than this one in 2023–24, when this model had a single earlier winter to learn from. In 2024–25 the two were about even, and in 2025–26 this one had the smaller error. For the country as a whole, the combined forecast was better in every season but 2025–26.
+
+The model was designed with these seasons in view, so they flatter it a little. The fair test is the live one, which began in December 2026.
+
+## How it works
+
+1. CDC collects the number of people hospitalized with confirmed flu in every state and shares the new counts on Wednesdays. A job on GitHub checks for them, makes the forecast and updates this page.
+2. The newest count is usually too low, because some hospitals report late. The model raises it by what was missing from earlier ones. When a state has hardly reported at all, it keeps the count of the week before.
+3. Two models learn from every state and every week since 2022 how admissions move next. One is made of decision trees and the other is a linear model. The best guess is their average.
+4. The likely range comes from how far both models missed in seasons that they had not seen. It is wider for small states, for later weeks and around the holidays.
+
+Each forecast is saved before the real counts arrive, and it is never changed afterwards. [The saved files](https://github.com/Omar-Rosales/omar-rosales.github.io/commits/main/flu-forecast/forecasts) have their dates on GitHub.
+
+## What it cannot tell you
+
+- It counts people who were admitted to a hospital with the flu. Most people who catch it never go to one.
+- It has seen only a few winters. A new strain, or a season unlike the others, can surprise it.
+- It knows nothing about a single hospital, city or county.
+- Counts change for weeks after they first come out, so a past forecast can move in or out of the likely range.
+
+This is an independent project. It is not a CDC product, and it is not medical advice.
+
+## The code
+
+The model is written in Python with pandas and LightGBM. You can make any week’s forecast on your own computer in a few seconds. First get [the folder with the model](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/flu-forecast/model) and the part of CDC’s files that it needs.
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/cdcepi/FluSight-forecast-hub
+git -C FluSight-forecast-hub sparse-checkout set target-data auxiliary-data
+```
+
+```python
+from forecast import Examples, History, forecast, read_places, read_versions
+
+hub = "FluSight-forecast-hub"
+places = read_places(hub)
+history = History(read_versions(hub, places.index), places.population)
+
+# The newest forecast for Colorado, with 23 quantiles for each of the four weeks
+table = forecast(Examples(history), history.versions[-1])
+table.xs("08", level="location")
+```
+
+<details class="code">
+<summary>Show the model</summary>
+
+```{.python filename="forecast.py"}
+{{< include model/forecast.py >}}
+```
+
+</details>
+
+## Data and credit
+
+The counts come from CDC’s [National Healthcare Safety Network](https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/mpgq-jmmr/about_data), in the version that CDC prepares for [FluSight](https://github.com/cdcepi/FluSight-forecast-hub), its yearly forecasting exercise. The baseline and the combined forecast are FluSight’s own, and the error is the weighted interval score that FluSight uses, per 100,000 people.

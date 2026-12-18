@@ -7,6 +7,7 @@ project:
     - "projects/*.ipynb"
     - "rate-calculator/index.qmd"
     - "trend-charts/index.qmd"
+    - "flu-forecast/index.qmd"
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
   resources:
@@ -18,6 +19,8 @@ project:
     - dashboards/*.html
     - rate-calculator/*.js
     - trend-charts/*.js
+    - flu-forecast/*.js
+    - flu-forecast/data/*.json
     - robots.txt
     - .nojekyll
 

@@ -15,6 +15,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | The rate calculator | the folder `rate-calculator/`, described below |
 | The trend chart maker | the folder `trend-charts/`, described below |
+| The flu forecast | the folder `flu-forecast/`, described below. It updates itself each week |
 | The two tools in Spanish | `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index.qmd`, described below |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |
@@ -86,6 +87,27 @@ These tests also run each time the site is published. To run them on your comput
 
 After changing the math in the Python, run `python trend-charts/tests/make_cases.py` and make the same change in `trends.js` until the tests pass. After changing `figure.js` or the example, run `node tools/make_trend_chart.mjs`, which redraws the chart on the home page.
 
+## The flu forecast
+
+Everything is in `flu-forecast/`. A job on GitHub, `.github/workflows/flu-forecast.yml`, looks for CDC's new counts on Wednesdays and a few more times in the days after. When there is a new week it makes the forecast, saves it, rewrites the page's data and publishes the site. You can also start it by hand from the Actions tab, under Update the flu forecast.
+
+| File | What it does |
+|---|---|
+| `index.qmd` | the words on the page |
+| `model/forecast.py` | the model, shown in full on the page |
+| `model/update.py` | the weekly job. It stops, and nothing changes online, if a forecast cannot be right |
+| `model/score.py` | compares forecasts with what happened, and with CDC's baseline and combined forecast |
+| `model/backtest.py` | remakes the forecast for every past week and scores it |
+| `model/tested.csv.gz`, `model/tested-scores.json` | what the backtest found |
+| `forecasts/` | one file for each live forecast, from the day it was made. Do not change these, they are the record |
+| `data/` | what the page reads. The weekly job writes it |
+| `figure.js`, `words.js`, `page.js`, `flu.css` | the chart, the sentences, what people press, and how it looks |
+| `tests/` | the model on made-up seasons, the chart and the sentences, and the data files |
+
+After changing the model, run `python flu-forecast/model/backtest.py HUB`, where `HUB` is a copy of [CDC's folder](https://github.com/cdcepi/FluSight-forecast-hub). It takes about five minutes. Then update the numbers in the text of `flu-forecast/index.qmd` and `projects/flu-forecast.qmd`. After changing `figure.js` or `words.js`, run `node tools/make_flu_chart.mjs`, which redraws the parts on the home page.
+
+From June to September there are no forecasts, and the page says so. The job starts again by itself in October. If CDC moves its files, the job fails and GitHub shows it in red under Actions.
+
 ## The tools in Spanish
 
 The pages are `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index.qmd`. They hold the Spanish text and use the same scripts and styles as the English ones, so a fix in one language reaches the other.
@@ -106,4 +128,4 @@ The download is made from `cv.qmd`, which reuses the text and lists above. It is
 
 ## Credits
 
-Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The Colorado dashboard uses [Source Sans](https://github.com/adobe-fonts/source-sans), under the same license. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/).
+Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The Colorado dashboard uses [Source Sans](https://github.com/adobe-fonts/source-sans), under the same license. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/). The flu forecast uses counts, the baseline and the combined forecast from CDC's [FluSight forecast hub](https://github.com/cdcepi/FluSight-forecast-hub).

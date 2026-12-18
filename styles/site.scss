@@ -344,7 +344,7 @@ main .dots a:hover i { background: #fff; }
   .rates .axis > div { grid-column: 1 / -1; }
   .rates .axis .start { transform: none; } .rates .axis .end { transform: translateX(-100%); }
 }
-// The two tools on the home page
+// The forecast and the two tools on the home page
 .tryit .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(28px, 5vw, 80px); align-items: center; }
 .tryit p { color: #e5e0f6; } .tryit h2 { margin-bottom: 16px; } .tryit .actions { margin-top: 26px; }
 .tryit .wrap + .wrap { margin-top: clamp(64px, 8vw, 116px); }
@@ -352,6 +352,7 @@ main .dots a:hover i { background: #fff; }
 .otherlang { margin: 10px 0 0; } .otherlang a { color: #fff; font-weight: 600; text-decoration-color: var(--bright); text-decoration-thickness: 2px; text-underline-offset: 4px; } .otherlang a:hover { color: var(--bright); }
 // The trend chart on a white sheet, drawn once for wide places and once for narrow ones
 .sheetchart { min-width: 0; padding: 20px 22px 12px; border-radius: 16px; background: #fff; container-type: inline-size; }
+.sheetchart p { margin: 0 0 10px; font-weight: 600; line-height: 1.35; color: var(--ink); } .sheetchart p span { display: block; margin-top: 3px; font-weight: 400; font-size: .92rem; color: var(--soft); }
 .sheetchart svg { width: 100%; height: auto; } .sheetchart .wide { display: none; } .sheetchart .narrow { display: block; }
 @container (min-width: 470px) { .sheetchart .wide { display: block; } .sheetchart .narrow { display: none; } }
 .phead figure.chart { min-width: 0; }

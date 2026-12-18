@@ -1,0 +1,22 @@
+# Tests the flu forecast's model and page each time their code changes.
+name: Check the flu forecast
+
+on:
+  push:
+    paths: ["flu-forecast/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet -r flu-forecast/model/requirements.txt
+      - run: python flu-forecast/tests/test_model.py
+      - run: node --test flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs
