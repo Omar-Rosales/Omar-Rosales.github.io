@@ -13,6 +13,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | A project | its file in `projects/` |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |
+| Name and credentials at the top of every page | `title` under `navbar` in `_quarto.yml`. The CV has its own copy at the top of `cv.qmd` |
 | Email and links in the footer | `_quarto.yml`. The CV has its own copy at the top of `cv.qmd` |
 | Colors and fonts | the top of `styles/site.scss` |
 | Photo | replace `assets/img/omar-rosales.jpg` and keep the name |

@@ -26,7 +26,7 @@ website:
   page-navigation: false
   navbar:
     pinned: false
-    title: "Omar Rosales"
+    title: "Omar Rosales, MPH, MS"
     right:
       - text: "Projects"
         href: projects.qmd

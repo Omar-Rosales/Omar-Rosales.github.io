@@ -27,8 +27,8 @@ include-in-header:
 
 ```{=html}
 <header class="quarto-title-block phead cvhead"><div class="wrap">
-<div><h1>Omar Rosales</h1>
-<p class="lede">MPH, MS. Biomedical informatician and epidemiologist.</p></div>
+<div><h1>Omar Rosales, MPH, MS</h1>
+<p class="lede">Biomedical informatician and epidemiologist</p></div>
 <ul>
 <li><a href="mailto:omar.rosales@cuanschutz.edu">omar.rosales@cuanschutz.edu</a></li>
 <li><a href="https://omar-rosales.github.io">omar-rosales.github.io</a></li>
