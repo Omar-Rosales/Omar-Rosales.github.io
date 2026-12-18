@@ -12,6 +12,8 @@ let index, entry, place, at, picture, timer, whose = 'states';
 
 const seasonAt = n => seasonOf(day(place.made[n].ref));
 const inSeason = s => place.made.map((_, n) => n).filter(n => seasonAt(n) === s);
+// This season opens at the newest forecast, and earlier ones around New Year, when most happened
+const opening = s => { const all = inSeason(s), off = n => Math.abs(day(place.made[n].ref) - Date.UTC(s + 1, 0, 1)); return all.includes(place.made.length - 1) ? all.at(-1) : all.reduce((a, n) => off(n) < off(a) ? n : a); };
 
 function drawChart() {
   const width = Math.floor($('drawing').clientWidth); if (!width || !place) return;
@@ -33,7 +35,7 @@ function show(n) {
 function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play the season'; }
 function play() {
   if (timer) return stop();
-  const all = inSeason(seasonAt(at)); $('play').textContent = 'Stop'; show(at === all.at(-1) ? all[0] : at);
+  const all = inSeason(seasonAt(at)); $('play').textContent = 'Stop'; show(all[0]);
   timer = setInterval(() => { if (at >= all.at(-1)) return stop(); show(at + 1); if (at === all.at(-1)) stop(); }, 450);
 }
 
@@ -84,7 +86,7 @@ async function start() {
   $('place').addEventListener('change', event => choose(event.target.value));
   $('tiles').addEventListener('click', event => { const tile = event.target.closest('button'); if (tile) choose(tile.value); });
   $('when').addEventListener('input', event => { stop(); show(+event.target.value); });
-  $('season').addEventListener('change', event => { stop(); show(inSeason(+event.target.value).at(-1)); });
+  $('season').addEventListener('change', event => { stop(); show(opening(+event.target.value)); });
   $('earlier').addEventListener('click', () => { stop(); show(at - 1); }); $('later').addEventListener('click', () => { stop(); show(at + 1); });
   $('play').addEventListener('click', play);
   $('whose').addEventListener('click', event => { const b = event.target.closest('button'); if (b) { whose = b.value; showScore(); } });
