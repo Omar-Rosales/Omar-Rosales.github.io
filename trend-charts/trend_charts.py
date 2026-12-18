@@ -438,7 +438,7 @@ def read_joinpoint(data, apc=None, aapc=None, left_out=()):
     data      the file that ends in Export.Data.txt
     apc       the file that ends in Export.APC.txt, for intervals and p-values
     aapc      the file that ends in Export.AAPC.txt, for the averages
-    left_out  years that Joinpoint left out of the fit, to show as open circles
+    left_out  years that Joinpoint left out of the fit, if the files do not tell. They show as open circles
     """
     head, rows = _open(data)
     if _find(head, r"Slope\b.*") is not None:
@@ -474,8 +474,10 @@ def read_joinpoint(data, apc=None, aapc=None, left_out=()):
         if segments is None:
             raise ValueError(f"The modeled rates for {name} do not follow " + ("the trends in the APC file. Check that the files come from the same run." if models else
                              "one connected line. If the run did not use the jump model, give the APC file too."))
-        beyond = ~points.year.between(segments["from"].iloc[0], segments["to"].iloc[-1])
-        yearly = points[["year", "rate", "se"]].assign(trend=trend_at(segments, points.year), left_out=points.gone | beyond | points.year.isin(left_out))
+        beyond, empty = ~points.year.between(segments["from"].iloc[0], segments["to"].iloc[-1]), points.change.map(_number).isna()
+        # A year without a percent change that is not a joinpoint was left out. Version 6.0.0 leaves the changes of whole groups out.
+        alone = empty & ~points.year.isin([*segments["from"], *segments["to"]]) & (empty.mean() < 0.5)
+        yearly = points[["year", "rate", "se"]].assign(trend=trend_at(segments, points.year), left_out=points.gone | beyond | alone | points.year.isin(left_out))
         parts.append((name, segments, pd.DataFrame(means.get(name, []), columns=["from", "to", "aapc", "low", "high", "p"]), yearly))
     return _gather(parts)
 

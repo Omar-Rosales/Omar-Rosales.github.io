@@ -155,7 +155,7 @@ test('a year that Joinpoint left out', async () => {
     const { fits, files, sizes } = await without2020(how), r = readFiles(files), say = JSON.stringify(how); close(r, fits, say);
     assert.equal(r.groups[0].points.length, EXAMPLE[0].points.length, say);
     for (const p of r.groups[0].points) assert.ok(Math.abs(rateAt(r.groups[0].segments, p.year) / rateAt(fits.Male.segments, p.year) - 1) < 1e-4, say);
-    if (how.remark === 'Excluded') { assert.deepEqual(r.leftOut, [2020]); assert.match(r.notes.join(' '), /Joinpoint left out 2020\./); }
+    if (how.changes !== false) { assert.deepEqual(r.leftOut, [2020]); assert.match(r.notes.join(' '), /Joinpoint left out 2020\./); }
     else { assert.deepEqual(r.leftOut, []); assert.match(readFiles([...files, sizes]).notes.join(' '), /Joinpoint left out a year, but the files do not say which/); }
   }
   // The data file alone, and a year that has no height of the line
@@ -172,7 +172,8 @@ test('years that were left out at the end lie beyond the line', async () => {
 test('an APC file that holds every model, and a data file that lost its joinpoints', async () => {
   const { fits, data, apc } = await exported(6.1), [head, ...rows] = cells(apc), other = Object.keys(fits).flatMap(name => [[name, 0, 0, 2000, 2021, '-9.0000', '-9.5000', '-8.5000', 1, '0.000001', '-9.9']]);
   const all = as(apc, [head, ...other, ...rows]), lost = as(data, cells(data).map(r => r.slice(0, 7).map((c, i) => /^Joinpoint \d/.test(c) ? 'NA' : c)));
-  close(readFiles([data, all]), fits, 'every model'); close(readFiles([lost, all]), fits, 'lost'); // as in version 6.0.0
+  const bare = as(data, cells(data).map((r, i) => r.slice(0, 7).map((c, j) => i && j > 4 ? 'NA' : c))); // as in version 6.0.0
+  for (const [f, say] of [[data, 'every model'], [lost, 'no flags'], [bare, 'no changes']]) { const r = readFiles([f, all]); close(r, fits, say); assert.deepEqual(r.leftOut, [], say); }
   assert.throws(() => readFiles([lost]), /If you did not use that model, open the APC file too/);
 });
 

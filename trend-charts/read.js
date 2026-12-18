@@ -243,7 +243,9 @@ function readJoinpoint(parts) {
     let found; for (const own of models) if ((found = lay(own)).fine) break;
     if (!found.fine) throw new Error(known ? `The modeled rates for ${name || 'this run'} do not follow the trends in the APC file. Check that the files come from the same run. This page cannot draw Joinpoint's jump model yet.` : `The modeled rates for ${name || 'this run'} do not form one connected line, as happens with Joinpoint's jump model, which this page cannot draw yet. If you did not use that model, open the APC file too.`);
     const { edges, segments, inside } = found, beyond = q => q.year < edges[0] || q.year > edges.at(-1);
-    for (const q of points) if (q.skipped || beyond(q)) skipped.add(q.year);
+    // A year without a percent change that is not a joinpoint was left out. Version 6.0.0 leaves the changes of whole groups out.
+    const empty = q => Number.isNaN(q.apc), told = fit.filter(empty).length < fit.length / 2;
+    for (const q of points) if (q.skipped || beyond(q) || (told && empty(q) && !edges.includes(q.year))) { q.skipped = true; skipped.add(q.year); }
     matched ||= !!known; unknown = Math.max(unknown, inside.filter(q => !q.skipped).length - (used.get(name) ?? Infinity));
     return { name, points: points.map(q => ({ year: q.year, rate: q.rate, se: q.se, out: beyond(q) })), segments, averages: means.get(name) || [] };
   });
