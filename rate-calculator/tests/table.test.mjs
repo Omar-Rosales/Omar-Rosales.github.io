@@ -95,6 +95,46 @@ test('a row that is missing for one place stays empty', () => {
   assert.deepEqual(t.groups[1].cases, ['3', '']);
 });
 
+test('an age that cannot be read stops the table, wherever it stands', () => {
+  const top = 'Age,Cases,Population\n', odd = /Row \d says “[^”]+” where an age group should be/;
+  for (const rows of ['0-44,2,5000\n45-64,5,1000\n65-84,9,900\neighty five up,20,800', 'babies,2,500\n1-44,5,1000\n45-84,9,900\n85+,20,800',
+    '0-44,2,5000\n45-64,5,1000\nmiddle,9,900\n65+,20,800', '65+,20,800\n45-64,5,1000\nyoung adults,1,3446\n0-14,0,1672', 'Children (0-17),2,5000\nAdults (18-64),5,1000\n65+,20,800',
+    '0-44,2,5000\n45+,5,1000\nCombined,7,6000', '0-44,2,5000\n45-64,5,1000\nelderly,*,*', 'Alder,,\n0-64,2,5000\nelderly,5,1000\nBirch,,\n0-64,9,900\n65+,20,800'])
+    says(top + rows, odd);
+  says('County,Age,Cases,Population\nA,0-64,2,5000\nA,65+,5,1000\nB,0-64,9,900\nB,elderly,20,800', /Row 5 says “elderly”/);
+  says('Age,Sex,Cases,Population\n0-64,Male,2,5000\n,Female,3,5100\n65+,Male,20,800\n,Female,22,900', /Row 3 has numbers but no age group/);
+});
+
+test('a place on a line of its own, above its ages', () => {
+  const block = (name, a, b, c) => `${name}\n0-44,${a},5000\n45-64,${b},1000\n65+,${c},800\n`, want = [['Alder', 'Birch'], [3, 6, 22]];
+  const layouts = {
+    'nothing beside it': ['Alder,,', 'Birch,,'], 'its totals': ['Alder,27,6800', 'Birch,31,6800'], 'only its population': ['Alder,,6800', 'Birch,,6800'],
+    'totals that count unknown ages too': ['Alder,30,6900', 'Birch,40,7000'], 'dashes': ['Alder,-,-', 'Birch,-,-'], 'the titles again': ['Alder,,\nAge,Cases,Population', 'Birch,,\nAge,Cases,Population'],
+  };
+  for (const [what, [one, two]] of Object.entries(layouts)) {
+    const t = read('Age,Cases,Population\n' + block(one, 2, 5, 20) + block(two, 3, 6, 22));
+    assert.deepEqual([t.names, t.get('Birch', 'cases')], want, what);
+  }
+  const old = read('Age,Cases,Population\nAlder,27,6800\n65+,20,800\n45-64,5,1000\n0-44,2,5000\nBirch,31,6800\n65+,22,800\n45-64,6,1000\n0-44,3,5000');
+  assert.deepEqual([old.names, old.get('Birch', 'cases')], want);
+});
+
+test('merged cells, where the name is only on the first row', () => {
+  const t = read('County,Age,Cases,Population\nAlder,0-64,2,5000\n,65+,20,800\nBirch,0-64,3,5200\n,65+,22,700');
+  assert.deepEqual([t.names, t.get('Birch', 'cases')], [['Alder', 'Birch'], [3, 22]]);
+  assert.match(t.notes.join(' '), /took the name from the row above/);
+  const both = read('County,Sex,Age,Cases,Population\nAlder,Male,0-64,2,50\n,,65+,20,8\n,Female,0-64,3,51\n,,65+,21,9\nBirch,Male,0-64,4,52\n,,65+,22,7\n,Female,0-64,5,53\n,,65+,23,6');
+  assert.deepEqual([both.names, both.get('Birch, Female', 'cases')], [['Alder, Male', 'Alder, Female', 'Birch, Male', 'Birch, Female'], [5, 23]]);
+  // Here the empty cell is a place without a name, because its ages come twice otherwise
+  assert.deepEqual(readTable('County,Age,Cases,Population\nAlder,0-64,2,5000\nAlder,65+,20,800\n,0-64,3,5200\n,65+,22,700').groups.map(g => g.name), ['Alder', '']);
+});
+
+test('rows of totals without an age', () => {
+  const t = read('County,Age,Cases,Population\nAlder,0-64,2,5000\nAlder,65+,20,800\nAlder,,22,5800\nBirch,0-64,3,5200\nBirch,65+,22,700\nBirch,,25,5900\n,,47,11700');
+  assert.deepEqual([t.names, t.get('Alder', 'cases')], [['Alder', 'Birch'], [2, 20]]);
+  assert.match(t.notes.join(' '), /Left out 3 rows of totals/);
+});
+
 test('mistakes get an explanation', () => {
   says('hello', /does not look like a table/);
   says('', /does not look like a table/);

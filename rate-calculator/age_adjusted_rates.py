@@ -210,6 +210,7 @@ def adjusted_rates(
     """Work out an age-adjusted rate for each group in a table with one row per age group.
 
     Rows for the same group and age are added together, which is how to combine several years or both sexes.
+    A missing count or population stops the calculation, because a hidden count is not the same as 0 cases.
     `too_few` marks counts under 16, the limit in U.S. Cancer Statistics. For Medicare data, where 1 to 10
     cannot be shown, use `flag_below=11, flag_zero=False`.
     """
@@ -221,13 +222,22 @@ def adjusted_rates(
     people = standard_population(groups, standard)
 
     first_age = data[age].map(lambda label: ages[label][0])
+    unnamed = int(data[by].isna().any(axis=1).sum()) if by else 0
+    if unnamed:
+        raise ValueError(f"The {' or '.join(map(str, by))} is empty on {unnamed} of the rows. "
+                         "Fill it in, for example with ffill() if the cells were merged.")
     parts = data.groupby(by, sort=False) if by else [((), data)]
     rows = []
     for key, part in parts:
+        name = ", ".join(map(str, key)) or "The table"
+        blank = set(first_age[part.index[part[[cases, population]].isna().any(axis=1)]])
+        if blank:
+            listed = ", ".join(age_name(g) for g in groups if g[0] in blank)
+            raise ValueError(f"{name} is missing a number for ages {listed}. Write 0 if there were no cases. "
+                             "If the count is hidden, combine years, places or ages until none is.")
         sums = part[[cases, population]].groupby(first_age).sum()
         missing = [age_name(g) for g in groups if g[0] not in sums.index]
         if missing:
-            name = ", ".join(map(str, key)) or "The table"
             raise ValueError(f"{name} has no row for ages {', '.join(missing)}. Add one, with 0 cases if there were none.")
         rate = age_adjust(sums[cases], sums[population], people, per=per, level=level, method=method)
         too_few = rate.cases < flag_below and (rate.cases > 0 or flag_zero)

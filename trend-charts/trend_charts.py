@@ -272,6 +272,10 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
     recent     also average the change over this many of the last years
     """
     by, leave_out, parts = [by] if isinstance(by, str) else list(by or []), list(leave_out), []
+    unnamed = int(data[by].isna().any(axis=1).sum()) if by else 0
+    if unnamed:
+        raise ValueError(f"The {' or '.join(map(str, by))} is empty on {unnamed} of the rows. "
+                         "Fill it in, for example with ffill() if the cells were merged.")
     names = data[by].astype(str).agg(", ".join, axis=1) if by else pd.Series("All", data.index)
     for name, rows in data[data[rate].notna()].groupby(names, sort=False):
         rows = rows.sort_values(year)

@@ -11,8 +11,6 @@ const OTHER = /rate|ratio|percent|%|\bper\b|\bstd|standard|error|\bse\b|\bci\b|l
 const AGE = /\bage(s|grp|cat|group)?\b|\bedad(es)?\b|\bgrupos? (etario|quinquenal)/;
 const PEOPLE = [/\bpop(s|ulations?)?\b|\bpob(lacion(es)?)?\b/, /\bperson years?\b|\bpy\b|\banos persona\b/, /\b(denominator|denom|persons?|people|residents|at risk|births|denominador|personas|habitantes|residentes|en riesgo|nacimientos)\b/];
 const CASES = [/\b(cases?|casos?)\b/, /\b(counts?|conteos?)\b/, /\b(deaths?|defuncion(es)?|muertes?|fallecimientos?|decesos?)\b/, /\b(events?|numerator|diagnos[ie]s|incident|observed|obs|eventos?|numerador|diagnosticos?|incidentes|observados)\b/, /\b(n|number|num|no|numero)\b/, /\b(cancers?|tumou?rs?|canceres|tumores)\b/];
-// An age in words that cannot be read. Leaving that row out in silence would make every rate wrong.
-const ODD_AGE = /^[<>≤≥]?\s*\d{1,3}\b|^\w{3}-\d\d?$|^(?=.*\d).*\b(years?|yrs?|old(er)?|young(er)?|over|under|age[ds]?|anos?|edad|mayor(es)?|menor(es)?)\b/;
 
 // "1,234" to 1234, or NaN when it is not a count
 export const toNumber = value => {
@@ -51,6 +49,20 @@ function cut(text, separator) {
   }
   end();
   return quoted ? cut(text.replaceAll('"', ''), separator) : rows;
+}
+
+// Merged cells hold a name only on the first of its rows. The rows below get it too, unless two rows would then be
+// the same, because in that table an empty cell means something else. Says whether it changed anything.
+function fillDown(rows, names, id) {
+  let above = [];
+  const full = rows.map(cells => {
+    const own = names.findIndex(i => cells[i]);
+    return above = names.map((i, k) => cells[i] || (own < 0 || k < own ? above[k] : '') || '');
+  });
+  const changed = rows.some((cells, r) => names.some((i, k) => full[r][k] !== (cells[i] || '')));
+  if (!changed || new Set(full.map((name, r) => [...name, id(rows[r])].join('\u0001'))).size < rows.length) return false;
+  rows.forEach((cells, r) => names.forEach((i, k) => { cells[i] = full[r][k]; }));
+  return true;
 }
 
 // A line copied from a PDF or a web page, where only spaces separate the columns
@@ -117,19 +129,36 @@ export function readTable(text) {
     if (!repeatsAge && !rowNumber && kinds([...names, i]) > (names.length ? kinds(names) : 1)) names.push(i);
   }
   names.sort((a, b) => a - b);
+  const filled = fillDown(kept.map(r => r.cells), names, cells => cells[age]);
 
   // ---- rows ----
-  const groups = new Map(), ages = new Map();
+  const groups = new Map(), ages = new Map(), everyAge = range => range[0] === 0 && range[1] === OPEN && kept.length > 1;
   let heading = '', totals = 0, unknown = 0, repeats = 0, dates = 0;
-  for (const { cells, line } of rows) {
-    const label = cells[age] || '', numbers = [cases, people].map(i => cells[i] || '');
+  // A place can have a line of its own above its age groups, with its totals on it. Then the ages start again
+  // below it, and together they are no larger than the totals. Any other label beside numbers is an age that
+  // cannot be read, and leaving it out in silence would make the rates wrong.
+  const isPlace = at => {
+    const below = [], seen = groups.get(heading);
+    for (let i = at + 1; i < rows.length; i++) {
+      const { cells } = rows[i], label = cells[age] || '', range = parseAge(label);
+      if (range) { if (!everyAge(range)) below.push([range.join(), cells]); }
+      else if (label && ![TOTAL, UNKNOWN].some(p => p.test(word(label))) && !AGE.test(plain(label))) break;
+    }
+    const sum = i => below.reduce((s, [, cells]) => s + (toNumber(cells[i] || '') || 0), 0);
+    return !names.length && below.length > 0 && (!seen || below.some(([id]) => seen.has(id))) && [cases, people].every(i => !(toNumber(rows[at].cells[i] || '') < .9 * sum(i)));
+  };
+  // A row with a name that no row with an age has, such as Female below a merged age cell
+  const isNew = cells => rest.some(i => cells[i] && words(i) && !TOTAL.test(word(cells[i])) && !kept.some(r => r.cells[i] === cells[i]));
+  for (const [at, { cells, line }] of rows.entries()) {
+    const label = cells[age] || '', numbers = [cases, people].map(i => cells[i] || ''), counts = numbers.some(c => isNumber(c) || /^[^a-z\d]+$|^[<>]/i.test(c)); // or a mark such as * or <16
     let range = parseAge(label);
-    if (range && range[0] === 0 && range[1] === OPEN && kept.length > 1) { totals++; continue; }
+    if (range && everyAge(range)) { totals++; continue; }
     if (!range) {
+      if (!label && numbers.every(isNumber) && isNew(cells)) throw new Error(t.noAge(line));
       if (TOTAL.test(word(label)) || (!label && numbers.every(isNumber))) totals++;
       else if (UNKNOWN.test(word(label))) unknown++;
-      else if (ODD_AGE.test(word(label)) && numbers.some(isNumber)) throw new Error(t.badAge(line, label));
-      else if (label && !names.length) heading = label; // a place name on a line of its own, above its age groups
+      else if (label && counts && !isPlace(at)) throw new Error(t.badAge(line, label));
+      else if (label && !names.length && (counts || !AGE.test(plain(label)))) heading = label; // but not the titles, which can come again above each place
       continue;
     }
     if (excelDate(label)) dates++;
@@ -153,6 +182,7 @@ export function readTable(text) {
   // ---- what happened, in plain words ----
   const notes = [t.didRead(result.length, order.length, result.length > 1 && hasHeader ? names.map(i => titles[i].toLowerCase()) : [])];
   if (totals || unknown) notes.push(t.didSkip(totals, unknown));
+  if (filled) notes.push(t.didFillDown);
   if (repeats) notes.push(t.didAdd);
   if (dates) notes.push(t.didDates);
   if (points) notes.push(t.didPoints(...points));

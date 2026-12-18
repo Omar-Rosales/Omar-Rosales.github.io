@@ -54,14 +54,29 @@ function table(text) {
 
 // ---- a plain table of rates ----
 
+// Merged cells hold a name only on the first of its rows. The rows below get it too, unless two rows would then be
+// the same, because in that table an empty cell means something else. Says whether it changed anything.
+function fillDown(rows, names, id) {
+  let above = [];
+  const full = rows.map(cells => {
+    const own = names.findIndex(i => cells[i]);
+    return above = names.map((i, k) => cells[i] || (own < 0 || k < own ? above[k] : '') || '');
+  });
+  const changed = rows.some((cells, r) => names.some((i, k) => full[r][k] !== (cells[i] || '')));
+  if (!changed || new Set(full.map((name, r) => [...name, id(rows[r])].join('\u0001'))).size < rows.length) return false;
+  rows.forEach((cells, r) => names.forEach((i, k) => { cells[i] = full[r][k]; }));
+  return true;
+}
+
 function readRates(text) {
-  let rows = table(text);
+  let rows = table(text), filled = false;
   if (rows.filter(r => r.filter(isNumber).length > 1).length < 3) throw new Error(t.notATable);
   // Years across the top instead of down the side
   const wideTop = rows.findIndex(r => r.filter(isYear).length > 3 && r.filter(isYear).length >= r.filter(Boolean).length - 4);
   if (wideTop >= 0 && rows.slice(wideTop + 1).some(r => r.filter(isNumber).length > 3 && !r.every(isNumber))) {
-    const top = rows[wideTop], names = top.map((c, i) => isYear(c) ? -1 : i).filter(i => i >= 0);
-    rows = [['Group', 'Year', 'Rate'], ...rows.slice(wideTop + 1).flatMap(r => top.map((c, i) => isYear(c) ? [names.map(n => r[n]).filter(Boolean).join(', '), c, r[i] ?? ''] : null).filter(Boolean))];
+    const top = rows[wideTop], names = top.map((c, i) => isYear(c) ? -1 : i).filter(i => i >= 0), below = rows.slice(wideTop + 1);
+    filled = fillDown(below.filter(r => r.filter(isNumber).length > 1), names, () => '');
+    rows = [['Group', 'Year', 'Rate'], ...below.flatMap(r => top.map((c, i) => isYear(c) ? [names.map(n => r[n]).filter(Boolean).join(', '), c, r[i] ?? ''] : null).filter(Boolean))];
   }
   const first = rows.findIndex(r => r.filter(isNumber).length > 1), above = rows.slice(0, first).filter(r => r.filter(Boolean).length > 1);
   const top = above.findLast(r => r.some(c => YEAR.test(plain(c)))) || above.at(-1), titles = top || [], heads = titles.map(plain);
@@ -99,6 +114,7 @@ function readRates(text) {
   let names = [];
   if (!wide.length) for (const i of [...words, ...free().filter(i => !OTHER.test(head(i)) && kinds([i]) < data.length / 2 && column(i).every(c => /^\d{0,4}$/.test(c)))]) if (kinds([...names, i]) > (names.length ? kinds(names) : 1) && kinds([year, i]) > kinds([year])) names.push(i);
   names.sort((a, b) => a - b);
+  filled = fillDown(data.filter(r => isYear(r[year] ?? '')), names, r => r[year]) || filled;
 
   const groups = new Map(), notes = [];
   let blank = 0, ranges = 0, noError = 0;
@@ -128,6 +144,7 @@ function readRates(text) {
   if (weighted && se === undefined && !wide.length) notes.push(low !== undefined && high !== undefined ? t.errorsFromLimits : t.errorsFromCases);
   if (!weighted) notes.push(t.noErrors);
   else if (noError) notes.push(t.errorGaps(noError));
+  if (filled) notes.push(t.didFillDown);
   if (blank) notes.push(t.noRate(blank));
   if (ranges) notes.push(t.noYear(ranges));
   const called = rate === undefined || !top ? '' : String(titles[rate]).trim();

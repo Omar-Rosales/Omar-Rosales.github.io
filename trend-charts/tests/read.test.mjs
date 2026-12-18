@@ -59,6 +59,16 @@ test('groups named by numbers, by two columns, or by nothing', () => {
   assert.deepEqual(names(read(table(['Year', 'Rate'], (y, i) => [y, 60 - i]))), ['Rate']);
 });
 
+test('merged cells, where the name is only on the first row', () => {
+  const r = read(['County,Sex,Year,Rate,SE', ...['Alder', 'Birch'].flatMap((c, n) => ['Male', 'Female'].flatMap((s, k) => years.map((y, i) => [k || i ? '' : c, i ? '' : s, y, 60 - i - 9 * k - n, .5].join(','))))].join('\n'));
+  assert.deepEqual([names(r), r.groups[3].points[11].rate], [['Alder, Male', 'Alder, Female', 'Birch, Male', 'Birch, Female'], 39]);
+  assert.match(r.notes.join(' '), /took the name from the row above/);
+  const across = read(['County,Sex,' + years, 'Alder,Male,' + years.map((_, i) => 60 - i), ',Female,' + years.map((_, i) => 50 - i), 'Birch,Male,' + years.map((_, i) => 40 - i), ',Female,' + years.map((_, i) => 30 - i)].join('\n'));
+  assert.deepEqual(names(across), ['Alder, Male', 'Alder, Female', 'Birch, Male', 'Birch, Female']);
+  // Here the empty cell is a group without a name, because its years come twice otherwise
+  assert.deepEqual(names(read(['Sex,Year,Rate', ...['Male', ''].flatMap((s, k) => years.map((y, i) => `${s},${y},${60 - i - 9 * k}`))].join('\n'))), ['Male', '']);
+});
+
 test('clear words when something is wrong', () => {
   const wrong = (text, say) => assert.throws(() => read(text), e => say.test(e.message), text.slice(0, 40));
   wrong('Dear Omar,\nthis is a letter.', /does not look like a table/);
