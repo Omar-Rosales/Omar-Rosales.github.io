@@ -17,7 +17,7 @@ Data analyst for several investigators and program leaders at once, working with
 
 ::: {.job}
 ::: {.when}
-March 2024 to April 2026
+March 2024 to January 2027
 :::
 ::: {.what}
 ### Data Science Intern
@@ -38,6 +38,8 @@ December 2020 to May 2026
 [Baylor College of Medicine, Section of Epidemiology and Population Sciences, Houston, Texas]{.org}
 
 Started as a research technician and moved up through research assistant to research associate in December 2025. Analyst on studies of kidney care, extreme heat, air pollution, cancer and neighborhood health, many of them with Texas Children's Hospital.
+
+Created nearly all of the [extreme heat analysis](projects/houston-heat.qmd) for the Houston area, which finds heat waves on a 1\ kilometer grid and was presented at ISES-ISEE 2025.
 
 Built cohorts from claims and registries, geocoded addresses, linked area measures such as the Area Deprivation Index, wrote procedures, and prepared maps, tables and methods text for papers. Co-supervised five undergraduate interns.
 :::

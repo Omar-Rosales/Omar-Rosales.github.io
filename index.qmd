@@ -148,7 +148,7 @@ include-in-header:
 <div class="head"><h2>Experience</h2><p class="links"><a class="more" href="experience.qmd">Full experience</a><a class="more" href="omar-rosales-cv.pdf" download>Download CV (PDF)</a></p></div>
 <ul class="rows tight">
 <li><p>2026 to present</p><div><h3>Senior Professional Research Associate</h3><p class="where">University of Colorado Cancer Center</p></div></li>
-<li><p>2024 to 2026</p><div><h3>Data Science Intern</h3><p class="where">Quest Diagnostics</p></div></li>
+<li><p>2024 to 2027</p><div><h3>Data Science Intern</h3><p class="where">Quest Diagnostics</p></div></li>
 <li><p>2020 to 2026</p><div><h3>Research Associate</h3><p class="where">Baylor College of Medicine</p></div></li>
 </ul>
 ```

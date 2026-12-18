@@ -25,7 +25,7 @@ listing:
 
 I started out talking with people about their health. I was a peer health educator at UT Dallas while I studied biology, and a health advocate at a community clinic in Houston during my MPH.
 
-From there I moved toward the data. I was project director for [MINDSET](projects/mindset.qmd), a clinic tool for people with epilepsy that works in English and Spanish, the two languages I speak. Then I spent more than five years at Baylor College of Medicine, working on kidney care, cancer, heat and neighborhood health. I also interned at Quest Diagnostics, where I built a [pipeline that forecasts disease rates by county](projects/county-forecasting.qmd).
+From there I moved toward the data. I was project director for [MINDSET](projects/mindset.qmd), a clinic tool for people with epilepsy that works in English and Spanish, the two languages I speak. Then I spent more than five years at Baylor College of Medicine, working on kidney care, cancer, [extreme heat](projects/houston-heat.qmd) and neighborhood health. As an intern at Quest Diagnostics, I built a [pipeline that forecasts disease rates by county](projects/county-forecasting.qmd).
 
 In 2026 I joined the University of Colorado Cancer Center. I already knew the campus, because I had spent the summer of 2018 there at the Colorado Summer Institute in Biostatistics.
 
