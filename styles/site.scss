@@ -268,6 +268,8 @@ pre.sourceCode { font-size: .86rem; padding: 14px 16px; }
   .navbar .navbar-brand { max-width: none; }
   .navbar .nav-link { margin-left: 0; border-bottom: 0; padding: 11px 0 !important; border-top: 1px solid #10292c26; }
 }
+// Between tablet and laptop widths the headline shrinks so the name stays on one line.
+@media (min-width: 860.02px) and (max-width: 1200px) { .hero h1 { font-size: min(4.02vw, 2.85rem); } }
 @media (max-width: 860px) {
   .hero { padding-block: 8px 36px; }
   .hero .wrap, .phead .wrap, .pindex .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -295,7 +297,7 @@ pre.sourceCode { font-size: .86rem; padding: 14px 16px; }
   .bars div { grid-template-columns: minmax(0, 1fr) 3.2em; } .bars span { grid-column: 1 / -1; margin-bottom: -8px; }
   .actions a { flex: 1 1 100%; justify-content: center; }
 }
-@media (max-width: 359.98px) { .navbar-title { font-size: 1.1rem; } }
+@media (max-width: 359.98px) { .navbar-title { font-size: 1.1rem; } .hero h1 { font-size: 1.9rem; } }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
