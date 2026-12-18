@@ -1,0 +1,34 @@
+---
+title: "Finding low vaccine uptake in Houston"
+short: "Vaccine uptake"
+description: "Mapping COVID-19 vaccine uptake by neighborhood to decide where outreach should go."
+order: 7
+org: "Baylor College of Medicine"
+area: "harris"
+place: "Harris County, Texas"
+number: "865"
+number-label: "people reached at three events, and 205 got a vaccine or booster"
+themes: [Maps]
+data: "Census tract vaccination data from Harris County Public Health"
+methods: "Global Moran's I, Getis-Ord Gi* hot spots, Poisson regression"
+tools: "ArcGIS Pro"
+---
+
+## The question
+
+In fall 2021, COVID-19 vaccine uptake was uneven across Houston. The team wanted to find the neighborhoods that most needed outreach.
+
+## My part
+
+I mapped uptake by census tract and tested for clusters with Global Moran's I and Getis-Ord Gi* hot spot analysis. I also handled the data checks, left out tracts with unreliable numbers, and made the maps and short briefs used to plan the outreach.
+
+## What happened next
+
+The spatial analysis pointed to three communities with low uptake. After focus groups with local stakeholders, the team held two health fairs and a community festival in early 2022. In all, 865 people received vaccine education and 205 got a vaccine or booster.
+
+A second paper compared uptake across 774 census tracts by the kinds of jobs residents held. Tracts with more health care, business and science workers had higher uptake. Tracts with more construction, transportation and food service workers had lower uptake.
+
+## Papers
+
+- [Development, Implementation, and Evaluation of Three Outreach Events to Improve COVID-19 Vaccine Uptake Among Racial and Ethnic Minority Communities in Houston, Texas, 2022](https://doi.org/10.1177/00333549231213848). Public Health Reports, 2024.
+- [COVID-19 Vaccine Uptake among US Adults According to Standard Occupational Groups](https://doi.org/10.3390/vaccines10071000). Vaccines, 2022.

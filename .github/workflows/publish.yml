@@ -1,0 +1,64 @@
+# Builds the site and puts it online each time a change is saved to the main branch.
+# You can also start it by hand from the Actions tab.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v7
+
+      - name: Find the web address
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Put the web address in the settings
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          sed -i "s#^  site-url:.*#  site-url: \"$SITE\"#" _quarto.yml
+
+      - name: Install Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9
+
+      - name: Build the site
+        run: |
+          quarto render
+
+      # Prints cv.qmd to a PDF, so the download always matches the site.
+      # If this step ever fails, the copy saved in the repository is used instead.
+      - name: Make the CV
+        continue-on-error: true
+        run: |
+          google-chrome --headless=new --no-sandbox --disable-gpu --allow-file-access-from-files --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf="$PWD/cv.pdf" "file://$PWD/_site/cv.html"
+          test -s cv.pdf
+          mv cv.pdf _site/omar-rosales-cv.pdf
+
+      - name: Upload the pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v5

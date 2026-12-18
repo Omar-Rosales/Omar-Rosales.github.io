@@ -1,0 +1,47 @@
+---
+title: "Telemedicine in dialysis care"
+short: "Dialysis telehealth"
+description: "How kidney doctors used telemedicine for dialysis visits during the pandemic, measured in national Medicare claims."
+order: 2
+featured: true
+org: "Baylor College of Medicine"
+area: "us"
+place: "Medicare patients nationwide"
+number: "267,434"
+number-label: "Medicare patients in the first study"
+themes: [Clinical data, Maps]
+data: "Medicare claims and dialysis health records"
+methods: "Cohort building, regression, mapping"
+tools: "SAS, R, SQL, ArcGIS Pro"
+---
+
+## The question
+
+In March 2020, kidney doctors could be paid for the first time to see dialysis patients by telemedicine during treatment at a clinic. Our team asked who used it, where they used it, and whether care changed.
+
+## My part
+
+I helped build the patient cohorts and variables from claims, checked the code lists, mapped use over time, and produced the trend tables and regression results that went into the papers.
+
+## What we found
+
+Telemedicine use was highest at the start of the pandemic and then fell. It was more common in remote and disadvantaged areas.
+
+```{=html}
+<figure class="bars">
+<figcaption>Share of patient-months with a telemedicine visit</figcaption>
+<div style="--v:100%"><span>April 2020</span><i></i><b>9%</b></div>
+<div style="--v:22.2%"><span>June 2021</span><i></i><b>2%</b></div>
+</figure>
+```
+
+Among 1,881 providers who were clearly using it, more telemedicine went with a slightly higher rate of patients being seen four or more times a month. There was no significant link to hospital stays.
+
+In a linked file of health records and claims, patients whose providers used telemedicine more often had slightly better nutrition markers. Other dialysis outcomes were about the same.
+
+## Papers
+
+- [Use of Telemedicine and Surrogate Health Outcomes in In-Center Hemodialysis](https://doi.org/10.34067/KID.0000001368). Kidney360, 2026.
+- [Utilization of Telemedicine for Patients Receiving In-Center Hemodialysis in the United States](https://doi.org/10.1681/ASN.0000000619). Journal of the American Society of Nephrology, 2025.
+- [The Use of Telemedicine by US Nephrologists for In-Center Hemodialysis Care During the Pandemic: An Analysis of National Medicare Claims](https://doi.org/10.1016/j.xkme.2024.100798). Kidney Medicine, 2024.
+- [Facility Closures and Distance Traveled to Receive Dialysis Care in the United States](https://doi.org/10.2215/CJN.0000000000000274). Clinical Journal of the American Society of Nephrology, 2023.

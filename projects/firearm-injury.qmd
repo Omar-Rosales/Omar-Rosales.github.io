@@ -1,0 +1,31 @@
+---
+title: "Firearm injury and neighborhood disadvantage"
+short: "Firearm injury"
+description: "Linking trauma center and medical examiner records on children hurt by firearms to neighborhood conditions."
+order: 18
+org: "Baylor College of Medicine and Texas Children's Hospital"
+area: "harris"
+place: "Harris County, Texas"
+number: "324"
+number-label: "injuries to children, 2018 to 2020"
+themes: [Clinical data, Maps]
+data: "Trauma center and medical examiner records"
+methods: "Record linkage, geocoding, Area Deprivation Index, regression"
+tools: "ArcGIS Pro"
+---
+
+## The question
+
+Most studies of firearm injury in children count only deaths and do not separate injuries by intent. The team built one dataset of fatal and nonfatal injuries to see whether neighborhood disadvantage differs by intent.
+
+## My part
+
+I helped build the linked dataset, geocoded where the children lived, and linked each address to the Area Deprivation Index.
+
+## What we found
+
+Before adjustment, children from more disadvantaged areas were more likely to have been hurt by interpersonal violence than by self-harm. After accounting for age, gender, and race and ethnicity, the difference was no longer significant.
+
+## Paper
+
+- [Socioeconomic disparities based on shooting intent in pediatric firearm injury](https://doi.org/10.1097/TA.0000000000004269). Journal of Trauma and Acute Care Surgery, 2024.

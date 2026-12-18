@@ -1,0 +1,39 @@
+---
+title: "Neighborhoods and kidney transplants in children"
+short: "Kidney transplants"
+description: "Whether where a child lives is linked to getting a transplant from a living donor or before dialysis."
+order: 10
+org: "Baylor College of Medicine and Texas Children's Hospital"
+area: "houston"
+place: "Texas Children's Hospital, Houston"
+number: "34% to 10%"
+number-label: "share of transplants done before dialysis, from the least to the most disadvantaged areas"
+themes: [Clinical data, Maps]
+data: "Transplant registry records, 2000 to 2022"
+methods: "Geocoding, Area Deprivation Index linkage, group comparisons"
+tools: "ArcGIS Pro"
+---
+
+## The question
+
+Children do better when a kidney comes from a living donor, or when the transplant happens before they need dialysis. The team asked whether the neighborhood a child lives in is linked to either one.
+
+## My part
+
+I joined the transplant records to neighborhood deprivation measures, ran the quality checks, and made the maps and tables for the paper and for meetings of the National Kidney Foundation and the Pediatric Academic Societies.
+
+## What we found
+
+```{=html}
+<figure class="bars">
+<figcaption>Share of transplants done before dialysis</figcaption>
+<div style="--v:100%"><span>Least disadvantaged areas</span><i></i><b>34%</b></div>
+<div style="--v:29.3%"><span>Most disadvantaged areas</span><i></i><b>10%</b></div>
+</figure>
+```
+
+Transplants from deceased donors made up 59 percent of the total in the least disadvantaged areas and 84 percent in the most disadvantaged. The time from dialysis to transplant did not differ.
+
+## Paper
+
+- [Neighborhood Disadvantage and Inequities in Access to Preemptive and Living Kidney Transplantation](https://doi.org/10.34067/KID.0000000724). Kidney360, 2025.

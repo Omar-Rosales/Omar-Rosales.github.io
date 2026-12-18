@@ -1,0 +1,34 @@
+---
+pagetitle: "About"
+description: "Omar Rosales is a biomedical informatician and epidemiologist based in the Denver area."
+image: assets/img/share-card.png
+image-alt: "Omar Rosales. Data pipelines, maps and forecasts for health research."
+---
+
+```{=html}
+<header class="quarto-title-block phead"><div class="wrap">
+<div><h1>About</h1>
+<p class="lede">I work with health data, mostly at the stage where it is still messy, and get it ready for people who have to make decisions with it.</p></div>
+<img class="bigportrait" src="assets/img/omar-rosales.jpg" width="320" height="370" alt="Portrait of Omar Rosales">
+</div></header>
+```
+
+## Background
+
+I studied biology first, then epidemiology, and then computer science and biomedical informatics. I finished my MS in Biomedical Informatics at UTHealth Houston in December 2026, on top of an MPH in Epidemiology.
+
+I spent more than five years at Baylor College of Medicine in Houston, where much of my work was with Texas Children's Hospital. I also interned at Quest Diagnostics, where I built a pipeline that forecasts disease rates by county.
+
+In 2026 I moved to Colorado to join the Population Health Shared Resource at the University of Colorado Cancer Center. I had spent a summer on the same campus in 2018, in the Colorado Summer Institute in Biostatistics.
+
+## How I work
+
+I start with the definitions. Who counts as a patient, which codes mean a visit, and which years of census data match which addresses are questions that decide the answer long before a model does.
+
+I check the work as I go and write down what I did, so someone else can run it again. I use Python most of the time, and I also work in SQL, R, SAS and ArcGIS Pro.
+
+I speak English and Spanish, and I have worked on [a clinic tool built for both](projects/mindset.qmd).
+
+## What interests me
+
+I like problems where health data has to become something people use. That includes decision support, forecasting for public health teams, dashboards, and measuring the places where people live.

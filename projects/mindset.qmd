@@ -1,0 +1,36 @@
+---
+title: "MINDSET, a bilingual clinic tool for epilepsy"
+short: "Epilepsy tool"
+description: "Decision support in English and Spanish that helps people with epilepsy manage it between clinic visits."
+order: 4
+featured: true
+org: "UTHealth Houston School of Public Health"
+area: [arizona, texas]
+place: "Six neurology clinics in Arizona and Texas"
+number: "94"
+number-label: "patients in a randomized trial at six neurology clinics"
+themes: [Informatics, Clinical data]
+data: "Trial surveys and patient interviews"
+methods: "Randomized trial, qualitative interviews, pooled data analysis"
+tools: "SAS"
+---
+
+## What it is
+
+MINDSET is a decision support tool used during neurology visits. It works in English and Spanish and helps patients set goals for managing their epilepsy.
+
+## My part
+
+I worked on MINDSET at the UTHealth Houston School of Public Health, where I was a graduate research assistant and project director from 2018 to 2021. I am a coauthor of the trial paper and of a later paper on how patients experienced the app. I was also first author of a 2021 presentation on MINDSETPlus, which trains community health workers to use the tool.
+
+## What the team found
+
+In a randomized trial of 94 Hispanic adults, people who used MINDSET had higher adherence on 86 percent of the self-management behaviors measured. Five of those differences were statistically significant.
+
+In interviews, 42 patients described a positive experience overall. Better communication with their care team was one of the main themes.
+
+## Papers
+
+- [Experiences of using the MINDSET Self-Management mobile health app among Hispanic Patients: Results of a qualitative study](https://doi.org/10.1016/j.yebeh.2024.109702). Epilepsy and Behavior, 2024.
+- [Depression and suicidality among Hispanics with epilepsy: Findings from the Managing Epilepsy Well (MEW) Network integrated database](https://doi.org/10.1016/j.yebeh.2021.108388). A related analysis that pooled ten studies. Epilepsy and Behavior, 2021.
+- [MINDSET: Clinic-based decision support demonstrates longitudinal efficacy for increased epilepsy self-management adherence among Spanish speaking patients](https://doi.org/10.1016/j.yebeh.2020.107552). Epilepsy and Behavior, 2020.

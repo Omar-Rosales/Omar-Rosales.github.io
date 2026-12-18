@@ -1,0 +1,36 @@
+---
+title: "Forecasting disease rates by county"
+short: "County forecasts"
+description: "A Python pipeline that forecasts weekly test positivity in U.S. counties up to 13 weeks ahead."
+order: 1
+featured: true
+org: "Quest Diagnostics"
+area: "us"
+place: "Counties in all nine Census divisions"
+number: "13 weeks"
+number-label: "forecast window, tested in all nine Census divisions"
+themes: [Informatics, Modeling]
+data: "Quest laboratory test records"
+methods: "Empirical Bayes smoothing, clustering, ensemble forecasting, backtesting"
+tools: "Python, pandas, scikit-learn, AutoTS, GeoPandas, Plotly"
+---
+
+## The problem
+
+Public health teams fund clinics, contact tracing and outreach by county, but most disease surveillance is reported by state. County forecasts are hard to make because most counties run few tests, so their weekly rates jump around.
+
+## How the pipeline works
+
+1. **Read and aggregate.** Lab records are streamed in chunks and rolled up to weekly positivity for each county.
+2. **Smooth.** An Empirical Bayes step pulls noisy rates from small counties toward the overall rate and leaves large counties mostly alone.
+3. **Group.** Counties with a similar history are clustered inside each Census division. The features come only from weeks before the test window, so nothing leaks in from the future.
+4. **Forecast.** AutoTS searches for the best mix of models for divisions, clusters and single counties, and returns 90 percent prediction intervals.
+5. **Test.** The last 8 to 13 weeks in each division are held out, and the forecasts are scored against them.
+
+## Results
+
+In the best division, the average error was about 0.07 percentage points. In most divisions the pipeline beat simple baselines such as persistence, seasonal naive and linear trend.
+
+The finished work included the full Python pipeline, error metrics for each division, forecast files for each county, static and animated maps, interactive maps with a week slider, and a presentation for the analytics group.
+
+This project was also the practicum for my MS in Biomedical Informatics at UTHealth Houston.

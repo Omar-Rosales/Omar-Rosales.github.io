@@ -1,0 +1,35 @@
+---
+title: "Extreme heat in Houston"
+short: "Houston heat"
+description: "A method for finding heat waves on a 1 kilometer grid across the Houston area, from 1998 to 2018."
+order: 6
+featured: true
+org: "Baylor College of Medicine"
+area: "houston"
+place: "Houston metropolitan area"
+number: "1 km"
+number-label: "grid, for every day from 1998 to 2018"
+themes: [Maps, Informatics]
+data: "Daymet daily climate grids"
+methods: "Humidity estimation, heat index, seasonal thresholds, spatial analysis"
+tools: "Python, R, raster data"
+---
+
+## Why it matters
+
+Studies of heat and health need to know how hot it was where people lived, day by day. This project built that measure for the Houston metropolitan area.
+
+## How it works
+
+1. **Get the climate data.** Daily high and low temperatures come from Daymet on a 1 kilometer grid, and relative humidity is estimated from them.
+2. **Compute the heat index.** Temperature and humidity are combined into a daily heat index for every grid cell.
+3. **Set thresholds by season.** Each December is grouped with the following January and February, and days above the seasonal 90th and 95th percentiles are marked as extreme.
+4. **Find the heat waves.** Two or more extreme days in a row count as a heat wave. The method then measures how often heat waves happen, how long they last and how intense they are.
+
+## What it showed
+
+High-heat days clustered in the urban core and were less common in rural and coastal areas. Grouping the winter months together kept cold-season extremes from being split across two calendar years.
+
+I presented the method at the ISES-ISEE meeting in Atlanta in August 2025. I am also second author on a related study of ambient heat and birth defects in 1.7 million Houston births.
+
+![Poster from ISES-ISEE 2025, by Omar Rosales, Elyse Burgess, Jeremy Schraw and Abiodun Oluyomi](../assets/img/heat-poster.jpg){fig-alt="Conference poster titled A High-Resolution Methodological Approach for Identifying Extreme Heat Events and Heatwave Trends in the Houston Metropolitan Statistical Area, with a four-step workflow and maps of the heat index in summer and winter."}

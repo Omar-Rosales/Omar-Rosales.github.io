@@ -1,0 +1,31 @@
+---
+title: "Liver cancer trends by region"
+short: "Liver cancer trends"
+description: "Twenty years of liver cancer incidence, compared across the nine Census divisions."
+order: 15
+org: "Baylor College of Medicine"
+area: "us"
+place: "All nine Census divisions"
+number: "2.5%"
+number-label: "average yearly rise in national incidence, 2001 to 2021"
+themes: [Registries]
+data: "U.S. Cancer Statistics, 2001 to 2021 without 2020"
+methods: "Case definition with ICD-O-3 codes, joinpoint regression"
+tools: "NCI Joinpoint"
+---
+
+## The question
+
+Hepatocellular carcinoma is the most common form of liver cancer. The team updated the national trend and asked whether it looks the same in every part of the country.
+
+## My part
+
+I prepared the registry data, ran the joinpoint models, and built the tables and figures for the paper.
+
+## What we found
+
+National incidence rose by about 2.5 percent a year on average from 2001 to 2021, but it fell from 2018 to 2021. The recent drop was steepest in New England. Rates leveled off in the East South Central and West South Central divisions, and trends differed by race and ethnicity.
+
+## Paper
+
+- [Differences in Hepatocellular Carcinoma Incidence Trends Across US Census Divisions, 2001 to 2021](https://doi.org/10.3390/cancers17091431). Cancers, 2025.

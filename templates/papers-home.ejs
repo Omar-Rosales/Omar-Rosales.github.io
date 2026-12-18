@@ -1,0 +1,7 @@
+```{=html}
+<ul class="papers">
+<% for (const p of items.filter(p => p.home)) { %>
+<li><h3><a href="https://doi.org/<%- p.doi %>"><%- p.title %></a></h3><p class="by"><%- p.journal %>, <%- p.year %></p></li>
+<% } %>
+</ul>
+```

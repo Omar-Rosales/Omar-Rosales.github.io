@@ -1,0 +1,27 @@
+---
+title: "Modeling Chagas disease for military readiness"
+short: "Chagas model"
+description: "Markov models of how Chagas disease progresses in service members and military dogs near the U.S.-Mexico border."
+order: 9
+org: ""
+area: "border"
+place: "U.S.-Mexico border ports of entry"
+number: ""
+number-label: ""
+themes: [Modeling]
+data: ""
+methods: "Markov transition models, scenario analysis, sensitivity analysis"
+tools: ""
+---
+
+## The question
+
+Chagas disease is spread by insects found along the southern border, and it can go unnoticed for years. This project looked at what that could mean for service members and military dogs.
+
+## What I built
+
+I built Markov transition models that estimate how the disease progresses in service members and in military dogs. I kept track of every assumption, and scenario and sensitivity runs showed how much the results changed when an assumption did.
+
+## How it was used
+
+The results went into short briefs that support Department of Defense planning, with a focus on stronger surveillance of insects and people at border ports of entry.

@@ -1,0 +1,11 @@
+```{=html}
+<% const years = [...new Set(items.map(p => p.year))]; %>
+<% for (const y of years) { %>
+<div class="yeargroup split"><p class="yr"><%- y %></p>
+<ol class="papers">
+<% for (const p of items.filter(p => p.year === y)) { %>
+<li><h3><%- p.title %></h3><p class="by"><%= p.authors.replace(/Rosales O\b/, '<b>Rosales O</b>') %></p><p><%- p.meeting %></p></li>
+<% } %>
+</ol></div>
+<% } %>
+```

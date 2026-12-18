@@ -1,0 +1,213 @@
+# Journal articles, newest first. To add one, copy a block and paste it at the top.
+# Citation details come from PubMed. Add "home: true" to show a paper on the home page.
+
+- title: "Fine particulate matter and minimal residual disease in childhood acute lymphoblastic leukemia from the REDIAL Consortium"
+  authors: "Hoang TT, Hughes AE, Sok P, Rosales O, Ludwig KF, Klesse LJ, Huynh V, Heym KM, Erana R, Bernini JC, Sanchez D, Pruitt SL, Brown AL, Taylor OA, Gramatges MM, Zobeck M, Rabin KR, Lupo PJ, Scheurer ME, REDIAL Consortium"
+  journal: "JNCI Cancer Spectrum"
+  year: 2026
+  issue: "10(6):pkag116"
+  doi: "10.1093/jncics/pkag116"
+  pubmed: "42928613"
+  topics: [Cancer, Environment]
+
+- title: "Temporal Trends in Six Major Cancers: Implications for Lifestyle-Based Cancer Prevention and Early Detection Across the Life Course"
+  authors: "Sokale I, Rosales O, El-Serag H, Khalaf N, Thrift AP, Adekanmbi V, Oluyomi A"
+  journal: "Cancers"
+  year: 2026
+  issue: "18(19):3149"
+  doi: "10.3390/cancers18193149"
+  pubmed: "42882843"
+  topics: [Cancer]
+
+- title: "Use of Telemedicine and Surrogate Health Outcomes in In-Center Hemodialysis"
+  authors: "Niu J, Rosales O, Oluyomi A, Lew SQ, Chertow GM, Winkelmayer WC, Erickson KF"
+  journal: "Kidney360"
+  year: 2026
+  issue: "Published online September 8"
+  doi: "10.34067/KID.0000001368"
+  pubmed: "42709665"
+  home: true
+  topics: [Kidney care, Digital health]
+
+- title: "Clinical Outcomes and Patterns of Care Among Patients With Newly Diagnosed Classical Hodgkin Lymphoma in a Safety-Net Health System"
+  authors: "Nguyen TM, Lu J, Guffey D, Kim R, Oluyomi A, Rosales O, Bandyo R, Miller-Chism CN, Udden MM, Mims MP, Abuasab T, Diamond A, Teegavarapu PS, Nze C, Flowers CR, Li A, Jiang JY"
+  journal: "Clinical Lymphoma, Myeloma and Leukemia"
+  year: 2026
+  issue: "26(1):e12-e20.e5"
+  doi: "10.1016/j.clml.2025.08.009"
+  pubmed: "40946017"
+  topics: [Cancer]
+
+- title: "Race or Place: Neighborhood Determinants of Adolescent Obesity"
+  authors: "Onugha EA, Ernest DK, Banerjee A, Nobleza KJ, Nguyen DT, Rosales O, Oluyomi A, Dave JM, Samuels JAQ"
+  journal: "Journal of Adolescent Health"
+  year: 2025
+  issue: "77(4):685-691"
+  doi: "10.1016/j.jadohealth.2025.03.005"
+  pubmed: "40693988"
+  home: true
+  topics: [Neighborhoods]
+
+- title: "Differences in Hepatocellular Carcinoma Incidence Trends Across US Census Divisions, 2001 to 2021"
+  authors: "Sokale IO, Rosales O, Thrift AP, El-Serag HB, Burgess E, Oluyomi AO"
+  journal: "Cancers"
+  year: 2025
+  issue: "17(9):1431"
+  doi: "10.3390/cancers17091431"
+  pubmed: "40361358"
+  topics: [Cancer]
+
+- title: "Neighborhood Disadvantage and Inequities in Access to Preemptive and Living Kidney Transplantation"
+  authors: "Fairless BM, Fawole OA, Nguyen DT, Banerjee A, Nobleza KJ, Oluyomi AO, Rosales O, Dave JM, Onugha EA"
+  journal: "Kidney360"
+  year: 2025
+  issue: "6(6):1007-1019"
+  doi: "10.34067/KID.0000000724"
+  pubmed: "40117583"
+  topics: [Kidney care, Neighborhoods]
+
+- title: "The Impact of Social Inequities on Presentation of Juvenile-Onset Systemic Lupus Erythematosus at a Large Tertiary Center"
+  authors: "Beil EF, DeGuzman M, Ramirez A, Yildirim-Toruner C, Oluyomi A, Rosales O, Guffey D, Muscal E, Peckham-Gregory E"
+  journal: "Journal of Clinical Rheumatology"
+  year: 2025
+  issue: "31(5):e84-e90"
+  doi: "10.1097/RHU.0000000000002228"
+  pubmed: "40102018"
+  topics: [Neighborhoods]
+
+- title: "School neighborhood deprivation is associated with a higher prevalence of hypertension"
+  authors: "Onugha EA, Banerjee A, Nobleza KJ, Nguyen DT, Rosales O, Oluyomi A, Dave JM, Samuels J"
+  journal: "Annals of Epidemiology"
+  year: 2025
+  issue: "103:9-15"
+  doi: "10.1016/j.annepidem.2025.01.010"
+  pubmed: "39894185"
+  topics: [Neighborhoods]
+
+- title: "Utilization of Telemedicine for Patients Receiving In-Center Hemodialysis in the United States"
+  authors: "Niu J, Rosales O, Oluyomi A, Lew SQ, Chertow GM, Winkelmayer WC, Erickson KF"
+  journal: "Journal of the American Society of Nephrology"
+  year: 2025
+  issue: "36(7):1380-1390"
+  doi: "10.1681/ASN.0000000619"
+  pubmed: "39819660"
+  home: true
+  topics: [Kidney care, Digital health]
+
+- title: "Residential proximity to oil and gas developments and childhood cancer survival"
+  authors: "Hoang TT, Rathod RA, Rosales O, Castellanos MI, Schraw JM, Burgess E, Peckham-Gregory EC, Oluyomi AO, Scheurer ME, Hughes AE, Lupo PJ"
+  journal: "Cancer"
+  year: 2024
+  issue: "130(21):3724-3733"
+  doi: "10.1002/cncr.35449"
+  pubmed: "38922855"
+  topics: [Cancer, Environment]
+
+- title: "Clinical outcomes of patients with newly diagnosed large B-cell lymphoma in a safety-net hospital system"
+  authors: "Jiang JY, Nze C, Guffey D, Kim R, Oluyomi AO, Rosales O, Bandyo R, Miller-Chism CN, Udden MM, Mims MP, Ma H, Rivero GA, Diamond A, Teegavarapu PS, Li A, Flowers CR"
+  journal: "Blood Neoplasia"
+  year: 2024
+  issue: "1(3):100020"
+  doi: "10.1016/j.bneo.2024.100020"
+  pubmed: "40453060"
+  topics: [Cancer]
+
+- title: "Experiences of using the MINDSET Self-Management mobile health app among Hispanic Patients: Results of a qualitative study"
+  authors: "Sepulveda R, Chong J, Shegog R, Martin K, Begley C, Addy R, Rosales O, Nuño T, Soto S, Rosales C, Labiner D"
+  journal: "Epilepsy and Behavior"
+  year: 2024
+  issue: "153:109702"
+  doi: "10.1016/j.yebeh.2024.109702"
+  pubmed: "38412570"
+  topics: [Digital health, Epilepsy]
+
+- title: "The Use of Telemedicine by US Nephrologists for In-Center Hemodialysis Care During the Pandemic: An Analysis of National Medicare Claims"
+  authors: "Niu J, Rosales O, Oluyomi A, Lew SQ, Winkelmayer WC, Chertow GM, Erickson KF"
+  journal: "Kidney Medicine"
+  year: 2024
+  issue: "6(4):100798"
+  doi: "10.1016/j.xkme.2024.100798"
+  pubmed: "38645734"
+  topics: [Kidney care, Digital health]
+
+- title: "Socioeconomic disparities based on shooting intent in pediatric firearm injury"
+  authors: "Cain CM, Oluyomi AO, Levine N, Pompeii L, Rosales O, Naik-Mathuria B"
+  journal: "Journal of Trauma and Acute Care Surgery"
+  year: 2024
+  issue: "97(3):440-444"
+  doi: "10.1097/TA.0000000000004269"
+  pubmed: "38282248"
+  topics: [Neighborhoods]
+
+- title: "Development, Implementation, and Evaluation of Three Outreach Events to Improve COVID-19 Vaccine Uptake Among Racial and Ethnic Minority Communities in Houston, Texas, 2022"
+  authors: "Munoz-Lavanderos C, Oluyomi A, Rosales O, Hernandez N, Mensah-Bonsu N, Badr H"
+  journal: "Public Health Reports"
+  year: 2024
+  issue: "139(1 suppl):71S-80S"
+  doi: "10.1177/00333549231213848"
+  pubmed: "38140821"
+  home: true
+  topics: [COVID-19]
+
+- title: "Facility Closures and Distance Traveled to Receive Dialysis Care in the United States"
+  authors: "Niu J, Worsley M, Rosales O, Oluyomi A, Erickson KF"
+  journal: "Clinical Journal of the American Society of Nephrology"
+  year: 2023
+  issue: "18(12):1610-1612"
+  doi: "10.2215/CJN.0000000000000274"
+  pubmed: "37523171"
+  topics: [Kidney care]
+
+- title: "Clustering of Pediatric Brain Tumors in Texas, 2000-2017"
+  authors: "Hoang TT, Rosales O, Burgess E, Lupo PJ, Scheurer ME, Oluyomi AO"
+  journal: "Toxics"
+  year: 2023
+  issue: "11(4):351"
+  doi: "10.3390/toxics11040351"
+  pubmed: "37112578"
+  topics: [Cancer, Environment]
+
+- title: "Trends in Up-To-Date Colorectal Cancer Screening Among U.S. Adults Aged 50-75 Years and Variations by Race/Ethnicity and U.S. Census Bureau Divisions"
+  authors: "Sokale IO, Rosales O, Montealegre JR, Oluyomi AO, Thrift AP"
+  journal: "AJPM Focus"
+  year: 2023
+  issue: "2(1):100055"
+  doi: "10.1016/j.focus.2022.100055"
+  pubmed: "37789945"
+  topics: [Cancer]
+
+- title: "Patterns of venous thromboembolism risk, treatment, and outcomes among patients with cancer from uninsured and vulnerable populations"
+  authors: "da Costa WL, Guffey D, Oluyomi A, Bandyo R, Rosales O, Wallace CD, Granada C, Riaz N, Fitzgerald M, Garcia DA, Carrier M, Amos CI, Flowers CR, Li A"
+  journal: "American Journal of Hematology"
+  year: 2022
+  issue: "97(8):1044-1054"
+  doi: "10.1002/ajh.26623"
+  pubmed: "35638475"
+  topics: [Cancer]
+
+- title: "COVID-19 Vaccine Uptake among US Adults According to Standard Occupational Groups"
+  authors: "Sokale I, Alvarez J, Rosales O, Bakota E, Amos CI, Badr H, Oluyomi AO"
+  journal: "Vaccines"
+  year: 2022
+  issue: "10(7):1000"
+  doi: "10.3390/vaccines10071000"
+  pubmed: "35891163"
+  topics: [COVID-19]
+
+- title: "Depression and suicidality among Hispanics with epilepsy: Findings from the Managing Epilepsy Well (MEW) Network integrated database"
+  authors: "O'Kula SS, Briggs FBS, Brownrigg B, Sarna K, Rosales O, Shegog R, Fraser RT, Johnson EK, Quarells RC, Friedman D, Sajatovic M, Spruill TM"
+  journal: "Epilepsy and Behavior"
+  year: 2021
+  issue: "125:108388"
+  doi: "10.1016/j.yebeh.2021.108388"
+  pubmed: "34798558"
+  topics: [Epilepsy]
+
+- title: "MINDSET: Clinic-based decision support demonstrates longitudinal efficacy for increased epilepsy self-management adherence among Spanish speaking patients"
+  authors: "Shegog R, Begley C, Chong J, Sepulveda R, Addy R, Martin K, Rosales O, Halavacs N, Labiner D"
+  journal: "Epilepsy and Behavior"
+  year: 2020
+  issue: "113:107552"
+  doi: "10.1016/j.yebeh.2020.107552"
+  pubmed: "33242775"
+  topics: [Digital health, Epilepsy]

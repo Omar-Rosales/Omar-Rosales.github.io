@@ -1,0 +1,78 @@
+<script>
+// Filters and highlights. Plain script, no libraries.
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const tagged = (el, v) => !v || el.dataset.tags.split('|').includes(v);
+  const press = (bar, b) => $$('button', bar).forEach(x => x.setAttribute('aria-pressed', x === b));
+
+  // Totals written in the text
+  $$('[data-n]').forEach(s => { s.textContent = $$(s.dataset.n).length; });
+
+  // Home page honeycomb: light up one type of work
+  const pick = $('#combpick'), say = $('#combsay');
+  if (pick) {
+    const cells = $$('.comb a'), rest = say.textContent;
+    pick.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      press(pick, b);
+      cells.forEach(c => { c.classList.toggle('on', !!b.value && tagged(c, b.value)); c.classList.toggle('off', !tagged(c, b.value)); });
+      say.textContent = b.value ? cells.filter(c => tagged(c, b.value)).length + ' of ' + cells.length + ' projects' : rest;
+    });
+  }
+
+  // Filter buttons above the lists, and the hexagon charts that go with them
+  $$('[data-filter]').forEach(bar => {
+    const items = $$(bar.dataset.filter), count = $('#' + bar.dataset.count), places = $('.places'), marks = $$('.stack i, .places i');
+    const show = (keep, keepMark) => {
+      items.forEach(it => { it.hidden = !keep(it); });
+      marks.forEach(m => m.classList.toggle('off', !keepMark(m)));
+      $$('.yeargroup').forEach(g => { if ($('[data-tags]', g)) g.hidden = !$('[data-tags]:not([hidden])', g); });
+      const n = items.filter(it => !it.hidden).length;
+      if (count) count.textContent = n === items.length ? 'All ' + n : n + ' of ' + items.length;
+    };
+    show(() => true, () => true);
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      press(bar, b); if (places) press(places, null);
+      show(it => tagged(it, b.value), m => tagged(m, b.value));
+    });
+    if (places) places.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.getAttribute('aria-pressed') === 'true') return $('button', bar).click();
+      const ids = $$('i', b).map(i => i.dataset.for);
+      press(places, b); press(bar, null);
+      show(it => ids.includes(it.dataset.id), m => m.closest('button') === b);
+    });
+  });
+
+  // Projects page: pointing at a project lights up its hexagon
+  const plist = $('#plist');
+  if (plist) {
+    const light = id => $$('.places i').forEach(i => i.classList.toggle('on', i.dataset.for === id));
+    const on = e => { const li = e.target.closest('li'); light(li ? li.dataset.id : ''); }, off = () => light('');
+    plist.addEventListener('mouseover', on); plist.addEventListener('focusin', on);
+    plist.addEventListener('mouseleave', off); plist.addEventListener('focusout', off);
+  }
+
+  // Paper chart: a year that the filter has hidden comes back when it is chosen
+  const stack = $('.stack');
+  if (stack) stack.addEventListener('click', e => {
+    const a = e.target.closest('a'), g = a && $(a.getAttribute('href').replace(/^.*#/, '#'));
+    if (g && g.hidden) $('[data-filter] button').click();
+  });
+
+  // Project pages: zoom the small map in on the state, so the place fills the frame
+  const fig = $('.locator'), map = fig && $('.hexmap', fig);
+  if (map) {
+    const inside = { houston: 'texas', harris: 'texas' };
+    const want = [...fig.classList].filter(c => c.startsWith('at-')).map(c => c.slice(3)).map(a => inside[a] || a);
+    const box = $$('path', map).filter(p => want.some(w => p.dataset.areas.split(' ').includes(w))).map(p => p.getBBox());
+    const full = map.viewBox.baseVal;
+    if (box.length) {
+      const x0 = Math.min(...box.map(b => b.x)), y0 = Math.min(...box.map(b => b.y)), x1 = Math.max(...box.map(b => b.x + b.width)), y1 = Math.max(...box.map(b => b.y + b.height));
+      const w = Math.max((x1 - x0) * 1.3, (y1 - y0) * 1.16 * full.width / full.height, 260), h = w * full.height / full.width;
+      if (w < full.width * .7) { map.setAttribute('viewBox', [(x0 + x1 - w) / 2, (y0 + y1 - h) / 2, w, h].map(v => v.toFixed(1)).join(' ')); fig.classList.add('zoomed'); }
+    }
+  }
+})();
+</script>

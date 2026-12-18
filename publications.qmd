@@ -1,0 +1,73 @@
+---
+pagetitle: "Publications"
+description: "Peer-reviewed papers and conference presentations by Omar Rosales, with links to each article."
+html-math-method: plain
+listing:
+  - id: stack
+    contents: data/publications.yml
+    sort: false
+    template: templates/paper-stack.ejs
+  - id: papers
+    contents: data/publications.yml
+    sort: false
+    template: templates/publications.ejs
+  - id: talks
+    contents: data/presentations.yml
+    sort: false
+    template: templates/presentations.ejs
+---
+
+```{=html}
+<header class="quarto-title-block phead"><div class="wrap">
+```
+
+::: {}
+```{=html}
+<h1>Publications</h1>
+<p class="lede"><span data-n="#listing-papers .papers > li">23</span> peer-reviewed papers since 2020, on kidney care, digital health, neighborhoods, the environment and cancer, plus <a href="#presentations"><span data-n="#listing-talks .papers > li">34</span> conference presentations</a>. Each hexagon is one paper.</p>
+```
+:::
+
+::: {#stack}
+:::
+
+```{=html}
+</div></header>
+```
+
+::::: {.band .pubs}
+:::: {.wrap}
+```{=html}
+<div class="chips onwhite" role="group" aria-label="Filter papers by topic" data-filter=".papers > li[data-tags]" data-count="papercount">
+<button type="button" value="" aria-pressed="true">All topics</button>
+<button type="button" value="Digital health" aria-pressed="false">Digital health</button>
+<button type="button" value="Kidney care" aria-pressed="false">Kidney care</button>
+<button type="button" value="Neighborhoods" aria-pressed="false">Neighborhoods</button>
+<button type="button" value="Environment" aria-pressed="false">Environment</button>
+<button type="button" value="COVID-19" aria-pressed="false">COVID-19</button>
+<button type="button" value="Epilepsy" aria-pressed="false">Epilepsy</button>
+<button type="button" value="Cancer" aria-pressed="false">Cancer</button>
+</div>
+<p class="count" id="papercount" aria-live="polite">All 23</p>
+```
+
+::: {#papers}
+:::
+
+```{=html}
+<p class="count">Citation details come from PubMed.</p>
+```
+::::
+:::::
+
+::::: {.band .talks}
+:::: {.wrap}
+```{=html}
+<div class="head"><h2 id="presentations">Conference presentations</h2></div>
+```
+
+::: {#talks}
+:::
+
+::::
+:::::

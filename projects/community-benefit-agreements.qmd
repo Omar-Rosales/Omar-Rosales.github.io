@@ -1,0 +1,33 @@
+---
+title: "Community benefit agreements and displacement"
+short: "Community benefit agreements"
+description: "Comparing neighborhoods in seven cities to see whether agreements with developers limit displacement."
+order: 8
+org: "ACEND study, led by Washington University School of Medicine"
+area: "cities"
+place: "Seven U.S. cities"
+number: "7 cities"
+number-label: "with agreements that took effect between 2002 and 2008"
+themes: [Maps, Modeling]
+data: "Census tract measures over 10 to 20 years"
+methods: "Quasi-experimental comparison with matched tracts"
+tools: "Python"
+---
+
+## The question
+
+A community benefit agreement is a deal in which a developer promises local benefits in return for community support. The ACEND study asks how far these agreements soften the effects of residential segregation on Black communities.
+
+## The design
+
+The study compares census tracts covered by an agreement with similar tracts in the same city that had none, and follows both for 10 to 20 years. The cities are Denver, Los Angeles, Milwaukee, New York, Philadelphia, Pittsburgh and San Francisco. The outcomes include neighborhood disadvantage, gentrification, mobility and displacement.
+
+## My part
+
+I work on the neighborhood data in Python, from cleaning and linking census measures to mapping and charts.
+
+## Status
+
+The study is funded by Evidence for Action, a program of the Robert Wood Johnson Foundation. The grant began in June 2025 and runs for 36 months.
+
+[Read about the grant at Evidence for Action](https://evidenceforaction.org/grant/assessing-community-benefit-agreement-effects-neighborhood-characteristics-and-displacement).

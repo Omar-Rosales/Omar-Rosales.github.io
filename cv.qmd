@@ -1,0 +1,106 @@
+---
+pagetitle: "CV"
+description: "Curriculum vitae of Omar Rosales, MPH, MS."
+html-math-method: plain
+listing:
+  - id: cvpapers
+    contents: data/publications.yml
+    sort: false
+    template: templates/cv-papers.ejs
+  - id: cvtalks
+    contents: data/presentations.yml
+    sort: false
+    template: templates/cv-talks.ejs
+include-in-header:
+  - text: |
+      <meta name="robots" content="noindex">
+      <style>
+      /* Fixed-weight copies of the site's fonts, because PDF readers and job application systems handle them better */
+      @font-face { font-family: "CV Sans"; src: url("assets/fonts/cv/sans-400.woff2"); font-weight: 400; }
+      @font-face { font-family: "CV Sans"; src: url("assets/fonts/cv/sans-600.woff2"); font-weight: 600; }
+      @font-face { font-family: "CV Sans"; src: url("assets/fonts/cv/sans-700.woff2"); font-weight: 700; }
+      @font-face { font-family: "CV Head"; src: url("assets/fonts/cv/head-700.woff2"); font-weight: 700; }
+      @media print { body { font-family: "CV Sans", sans-serif; } h1, h2, h3 { font-family: "CV Head", "CV Sans", sans-serif; } }
+      @page { size: letter; margin: .7in .8in .75in; @bottom-left { content: "Omar Rosales"; font: 8pt "CV Sans", sans-serif; color: #4a6266; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "CV Sans", sans-serif; color: #4a6266; } }
+      </style>
+---
+
+```{=html}
+<header class="quarto-title-block phead cvhead"><div class="wrap">
+<div><h1>Omar Rosales</h1>
+<p class="lede">MPH, MS. Biomedical informatician and epidemiologist.</p></div>
+<ul>
+<li><a href="mailto:omar.rosales@cuanschutz.edu">omar.rosales@cuanschutz.edu</a></li>
+<li><a href="https://omar-rosales.github.io">omar-rosales.github.io</a></li>
+<li><a href="https://www.linkedin.com/in/omar-rosales-phd/">linkedin.com/in/omar-rosales-phd</a></li>
+<li><a href="https://orcid.org/0000-0002-7045-6447">orcid.org/0000-0002-7045-6447</a></li>
+<li>Denver area, Colorado</li>
+</ul>
+</div></header>
+```
+
+{{< include _work.qmd >}}
+
+::::: {.wrap .xsec .cvskills}
+```{=html}
+<h2>Skills</h2>
+```
+::: {.job}
+::: {.when}
+Data
+:::
+::: {.what}
+Medicare claims, health records, laboratory results, cancer and trauma registries, Census and American Community Survey, BRFSS, climate and air pollution grids
+:::
+:::
+::: {.job}
+::: {.when}
+Methods
+:::
+::: {.what}
+Time series forecasting and backtesting, spatial statistics, geocoding and drive-time analysis, regression and survival models, joinpoint trend analysis, quality checks and documentation
+:::
+:::
+::: {.job}
+::: {.when}
+Tools
+:::
+::: {.what}
+Python, SQL, R, SAS, Stata, SPSS, ArcGIS Pro, REDCap, SQL Server, Tableau, Power BI, R Shiny, Snowflake, Google Cloud, SEER\*Stat, NCI Joinpoint
+:::
+:::
+::: {.job}
+::: {.when}
+Languages
+:::
+::: {.what}
+English and Spanish
+:::
+:::
+:::::
+
+{{< include _service.qmd >}}
+
+::::: {.wrap .xsec}
+```{=html}
+<h2>Publications</h2>
+<p class="cvnote">Citation details come from PubMed.</p>
+```
+::: {#cvpapers}
+:::
+:::::
+
+::::: {.wrap .xsec .cvlast}
+```{=html}
+<h2>Conference presentations</h2>
+```
+::: {#cvtalks}
+:::
+:::::
+
+```{=html}
+<script>
+// The PDF is printed from this page, so links between pages of the site become plain text here.
+document.querySelectorAll('main a').forEach(a => { if (!/^(https?:|mailto:)/.test(a.getAttribute('href'))) a.replaceWith(...a.childNodes); });
+</script>
+```

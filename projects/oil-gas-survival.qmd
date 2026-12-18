@@ -1,0 +1,31 @@
+---
+title: "Oil and gas wells and childhood cancer survival"
+short: "Oil and gas wells"
+description: "Linking childhood cancer cases in the Texas registry to nearby oil and gas development."
+order: 13
+org: "Baylor College of Medicine and Texas Children's Hospital"
+area: "texas"
+place: "Texas, statewide"
+number: "29,730"
+number-label: "children in the registry, 1995 to 2017"
+themes: [Registries, Maps]
+data: "Texas Cancer Registry and geocoded well locations"
+methods: "Proximity measures, Cox regression"
+tools: "ArcGIS Pro, R, Python"
+---
+
+## The question
+
+Oil and gas development releases hazardous air pollutants. The team asked whether children with cancer who lived near wells had worse survival.
+
+## My part
+
+I linked registry cases to the locations of oil and gas wells, built the buffer, density and travel measures with scripts in ArcGIS, Python and R, and delivered the maps, tables and methods text for the paper.
+
+## What we found
+
+About 14 percent of the children lived within 1,000 meters of a well. Living that close was associated with a higher risk of death for acute myeloid leukemia and for hepatoblastoma, and the link was generally stronger at shorter distances. The opposite pattern appeared for Ewing sarcoma.
+
+## Paper
+
+- [Residential proximity to oil and gas developments and childhood cancer survival](https://doi.org/10.1002/cncr.35449). Cancer, 2024.

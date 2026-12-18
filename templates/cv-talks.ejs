@@ -1,0 +1,7 @@
+```{=html}
+<ol class="cvlist" reversed>
+<% for (const p of items) { %>
+<li><%= p.authors.replace(/Rosales O\b/, '<b>Rosales O</b>') %>. <%- p.title.replace(/[.?]$/, '') %>. <%- p.meeting %>.</li>
+<% } %>
+</ol>
+```

@@ -1,0 +1,29 @@
+---
+title: "Planning a study after the Arkema fire"
+short: "Arkema fire"
+description: "Mapping who lives near a chemical plant that burned after Hurricane Harvey, to plan a health study."
+order: 19
+org: "Baylor College of Medicine"
+area: "harris"
+place: "Crosby, Texas, near Houston"
+number: ""
+number-label: ""
+themes: [Maps]
+data: "Parcel records and county boundaries"
+methods: "Study area design, buffer analysis, exposure zones"
+tools: "ArcGIS Pro"
+---
+
+## The background
+
+After Hurricane Harvey in 2017, a fire at the Arkema chemical plant in Crosby, Texas raised concern about long-term health in nearby communities. The team is planning a study of cancer and chronic respiratory disease among people who live near the site.
+
+## My part
+
+I drew and refined the study area in GIS, counted parcels and county coverage inside candidate buffer distances, and helped design distance zones to guide sampling. The maps and counts went into the protocol and the ethics review submission.
+
+## Status
+
+This was planning work. Data collection had not started when it was written up, so there are no results yet.
+
+[Read the Chemical Safety Board's page on the fire](https://www.csb.gov/arkema-inc-chemical-plant-fire-/).

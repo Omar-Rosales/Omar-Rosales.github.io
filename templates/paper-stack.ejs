@@ -1,0 +1,8 @@
+```{=html}
+<% const years = {}; for (const p of items) { (years[p.year] = years[p.year] || []).push(p); } %>
+<ol class="stack" aria-label="Papers per year">
+<% for (const y of Object.keys(years).sort()) { %>
+<li><a href="#y<%- y %>" aria-label="<%- y %>, <%- years[y].length %> <%- years[y].length === 1 ? 'paper' : 'papers' %>"><% for (const p of years[y]) { %><i data-tags="<%- p.topics.join('|') %>" title="<%- p.title %>"></i><% } %><span><%- y %></span></a></li>
+<% } %>
+</ol>
+```

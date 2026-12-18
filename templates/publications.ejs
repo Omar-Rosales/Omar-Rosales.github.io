@@ -1,0 +1,15 @@
+```{=html}
+<% const years = [...new Set(items.map(p => p.year))]; %>
+<% for (const y of years) { %>
+<section class="yeargroup split" id="y<%- y %>"><h2><%- y %></h2>
+<ol class="papers">
+<% for (const p of items.filter(p => p.year === y)) { %>
+<li id="p<%- p.pubmed %>" data-tags="<%- p.topics.join('|') %>">
+<h3><a href="https://doi.org/<%- p.doi %>"><%- p.title %></a></h3>
+<p class="by"><%= p.authors.replace(/Rosales O\b/, '<b>Rosales O</b>') %></p>
+<p><i><%- p.journal %></i>. <%- p.year %>. <%- p.issue %>. <a href="https://pubmed.ncbi.nlm.nih.gov/<%- p.pubmed %>/">PubMed</a></p>
+</li>
+<% } %>
+</ol></section>
+<% } %>
+```

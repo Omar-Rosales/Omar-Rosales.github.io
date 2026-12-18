@@ -1,0 +1,28 @@
+<header class="quarto-title-block phead">
+<div class="wrap">
+<div>
+<p class="crumb"><a href="../projects.html">All projects</a></p>
+<h1 class="title">$title$</h1>
+<p class="lede">$description$</p>
+</div>
+$if(area)$
+<figure class="locator $for(area)$at-$area$$sep$ $endfor$" role="img" aria-label="Map with the study area highlighted. $place$.">
+$map.html()$
+</figure>
+$endif$
+</div>
+</header>
+$if(number)$
+<div class="facts"><div class="wrap split">
+<div><p class="big">$number$</p><p class="biglabel">$number-label$</p></div>
+$else$
+<div class="facts wide"><div class="wrap">
+$endif$
+<dl>
+$if(place)$<div><dt>Place</dt><dd>$place$</dd></div>$endif$
+$if(org)$<div><dt>With</dt><dd>$org$</dd></div>$endif$
+$if(data)$<div><dt>Data</dt><dd>$data$</dd></div>$endif$
+$if(methods)$<div><dt>Methods</dt><dd>$methods$</dd></div>$endif$
+$if(tools)$<div><dt>Tools</dt><dd>$tools$</dd></div>$endif$
+</dl>
+</div></div>

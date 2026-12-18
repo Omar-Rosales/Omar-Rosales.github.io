@@ -1,0 +1,27 @@
+---
+title: "Data on the area a cancer center serves"
+short: "Cancer center data"
+description: "One dataset on cancer, screening and population for the region served by a cancer center in Houston."
+order: 14
+org: "Dan L Duncan Comprehensive Cancer Center"
+area: "houston"
+place: "Houston area"
+number: ""
+number-label: ""
+themes: [Registries, Maps]
+data: "Registry incidence, BRFSS surveys, American Community Survey"
+methods: "Data harmonization, mapping, dashboard-ready tables"
+tools: ""
+---
+
+## The need
+
+Cancer centers designated by the National Cancer Institute have to describe the population they serve and the cancer burden in it. The numbers come from sources that use different years, areas and definitions.
+
+## My part
+
+I brought cancer incidence, screening behavior and population data into one dataset ready for dashboards. I also made the maps and charts of cancer burden and disparities that guided research outreach and reporting.
+
+## Where it went
+
+The work grew into a comparison with the University of Chicago, with joint presentations at the AACI CADEx conference and the AACR Annual Meeting in 2025.

@@ -1,0 +1,33 @@
+::::: {.wrap .xsec}
+:::: {.two}
+
+::: {}
+## Awards
+
+- SHPE Professional Scholarship, 2024
+- D. Bradley McWilliams Scholars Endowed Scholarship, UTHealth Houston, 2024
+- UTHealth*Leads* Fellowship, 2024
+- Dean's Excellence Scholarship, School of Biomedical Informatics, 2023
+- Dean's Excellence Award, School of Biomedical Informatics, 2022
+- Finalist, CDC and CSTE Applied Epidemiology Fellowship, 2021
+- Hispanic Scholarship Fund Scholar, 2017
+- H-E-B Partner Scholarship, 2017
+:::
+
+::: {}
+## Memberships and service
+
+- American Medical Informatics Association
+- Healthcare Information and Management Systems Society
+- American Health Information Management Association
+- International Society for Environmental Epidemiology
+- United States Geospatial Intelligence Foundation
+- Society of Hispanic Professional Engineers
+- American Association of Hispanics in Higher Education
+- Peer reviewer, JMIR Public Health and Surveillance
+- Volunteer COVID-19 contact tracer, Texas Department of State Health Services, 2020
+- College mentor, GRADcafe by Project GRAD Houston, 2019 to 2022
+:::
+
+::::
+:::::

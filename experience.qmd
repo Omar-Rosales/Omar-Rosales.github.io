@@ -1,0 +1,16 @@
+---
+pagetitle: "Experience"
+description: "Work history, education, awards and service for Omar Rosales, MPH, MS."
+---
+
+```{=html}
+<header class="quarto-title-block phead"><div class="wrap">
+<div><p class="printonly">Omar Rosales, MPH, MS</p><h1>Experience</h1>
+<p class="lede">Eight years in public health research, from clinic outreach to claims analysis and disease forecasting.</p>
+<p class="actions"><a class="btn-main" href="omar-rosales-cv.pdf" download>Download CV (PDF)</a></p></div>
+</div></header>
+```
+
+{{< include _work.qmd >}}
+
+{{< include _service.qmd >}}

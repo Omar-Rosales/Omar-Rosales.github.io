@@ -1,0 +1,58 @@
+---
+pagetitle: "Projects"
+description: "Projects in health informatics, forecasting, claims analysis, mapping and disease registries."
+html-math-method: plain
+listing:
+  - id: places
+    contents:
+      - "projects/*.qmd"
+      - "projects/*.ipynb"
+    sort: "order"
+    template: templates/places.ejs
+  - id: projects
+    contents:
+      - "projects/*.qmd"
+      - "projects/*.ipynb"
+    sort: "order"
+    template: templates/projects.ejs
+---
+
+```{=html}
+<header class="quarto-title-block phead"><div class="wrap">
+<div><h1>Projects</h1>
+<p class="lede">Work from Quest Diagnostics, Baylor College of Medicine, UTHealth Houston and the University of Colorado Cancer Center.</p></div>
+</div></header>
+```
+
+::::: {.band .pindex}
+:::: {.wrap}
+
+::: {.side}
+```{=html}
+<h2>Where they took place</h2>
+<p>Each hexagon is a project. Choose a place to see only its projects.</p>
+```
+
+::: {#places}
+:::
+:::
+
+::: {.listside}
+```{=html}
+<div class="chips onwhite" role="group" aria-label="Filter projects" data-filter="#plist > li" data-count="pcount">
+<button type="button" value="" aria-pressed="true">All</button>
+<button type="button" value="Informatics" aria-pressed="false">Informatics</button>
+<button type="button" value="Modeling" aria-pressed="false">Forecasts and models</button>
+<button type="button" value="Clinical data" aria-pressed="false">Claims and clinical data</button>
+<button type="button" value="Maps" aria-pressed="false">Maps</button>
+<button type="button" value="Registries" aria-pressed="false">Registries</button>
+</div>
+<p class="count" id="pcount" aria-live="polite">All 19</p>
+```
+
+::: {#projects}
+:::
+:::
+
+::::
+:::::

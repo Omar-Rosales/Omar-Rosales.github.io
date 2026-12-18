@@ -1,0 +1,66 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "projects/*.qmd"
+    - "projects/*.ipynb"
+  resources:
+    - assets/img/share-card.png
+    - omar-rosales-cv.pdf
+    - assets/fonts/cv/*.woff2
+    - robots.txt
+    - .nojekyll
+
+website:
+  title: "Omar Rosales"
+  site-url: "https://omar-rosales.github.io"
+  description: "Health informatics, data science and epidemiology. Projects, publications and experience."
+  favicon: assets/img/favicon.svg
+  image: assets/img/share-card.png
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
+  search: false
+  bread-crumbs: false
+  page-navigation: false
+  navbar:
+    pinned: false
+    title: "Omar Rosales"
+    right:
+      - text: "Projects"
+        href: projects.qmd
+      - text: "Publications"
+        href: publications.qmd
+      - text: "Experience"
+        href: experience.qmd
+      - text: "About"
+        href: about.qmd
+  page-footer:
+    border: false
+    left: |
+      Get in touch
+
+      [omar.rosales@cuanschutz.edu](mailto:omar.rosales@cuanschutz.edu)
+    right:
+      - text: "LinkedIn"
+        href: "https://www.linkedin.com/in/omar-rosales-phd/"
+      - text: "ORCID"
+        href: "https://orcid.org/0000-0002-7045-6447"
+      - text: "Google Scholar"
+        href: "https://scholar.google.com/citations?user=2Qm2_jUAAAAJ"
+      - text: "ResearchGate"
+        href: "https://www.researchgate.net/profile/Omar-Rosales"
+
+format:
+  html:
+    theme: styles/site.scss
+    page-layout: full
+    toc: false
+    anchor-sections: false
+    smooth-scroll: false
+    link-external-newwindow: false
+    code-copy: true
+    lang: en
+    include-after-body:
+      - assets/site-script.html

@@ -1,0 +1,26 @@
+```{=html}
+<%
+// One hexagon per project. The first project sits in the middle and the rest wind around it.
+// Phones get rows of three and four instead, so the names stay readable.
+const S = Math.sqrt(3), n = items.length;
+const wide = [[0, 0]];
+for (let k = 1; wide.length < n; k++) {
+  let q = 0, r = -k;
+  for (const [dq, dr] of [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]])
+    for (let i = 0; i < k && wide.length < n; i++) { wide.push([S * (q + r / 2), 1.5 * r]); q += dq; r += dr; }
+}
+const tall = [];
+for (let row = 0; tall.length < n; row++) { const c = row % 2 ? 4 : 3; for (let i = 0; i < c && tall.length < n; i++) tall.push([S * (i + (4 - c) / 2), 1.5 * row]); }
+const fit = p => {
+  const xs = p.map(a => a[0]), ys = p.map(a => a[1]), x0 = Math.min(...xs), y0 = Math.min(...ys);
+  const w = Math.max(...xs) - x0 + S, h = Math.max(...ys) - y0 + 2, f = v => +v.toFixed(3);
+  return { w: f(100 * S / w), ratio: f(w / h), at: p.map(a => [f(100 * (a[0] - x0) / w), f(100 * (a[1] - y0) / h)]) };
+};
+const A = fit(wide), B = fit(tall);
+%>
+<ul class="comb" style="--w1:<%- A.w %>;--r1:<%- A.ratio %>;--w2:<%- B.w %>;--r2:<%- B.ratio %>">
+<% items.forEach((p, i) => { %>
+<li style="--x1:<%- A.at[i][0] %>;--y1:<%- A.at[i][1] %>;--x2:<%- B.at[i][0] %>;--y2:<%- B.at[i][1] %>"><a href="<%= p.path %>" title="<%- p.title %>" data-tags="<%- (p.themes || []).join('|') %>"<% if (p.featured) { %> class="top"<% } %>><%- p.short || p.title %></a></li>
+<% }) %>
+</ul>
+```

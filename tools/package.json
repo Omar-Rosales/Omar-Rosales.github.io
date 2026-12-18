@@ -1,0 +1,10 @@
+{
+  "name": "site-map",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "d3-geo": "^3.1.1",
+    "topojson-client": "^3.1.0",
+    "us-atlas": "^3.0.1"
+  }
+}

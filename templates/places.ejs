@@ -1,0 +1,19 @@
+```{=html}
+<%
+// Counts projects by the area set on each project page. Counties and cities in one region share a row.
+const name = p => {
+  const a = [].concat(p.area || []);
+  if (!a.length) return 'Not place-based';
+  if (a.length > 1 || a[0] === 'cities' || a[0] === 'border') return 'Several states';
+  return { us: 'Nationwide', houston: 'Houston area', harris: 'Houston area', texas: 'Across Texas' }[a[0]] || a[0].split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+};
+const spots = {};
+for (const p of items) (spots[name(p)] ??= []).push(p);
+const rows = Object.entries(spots).sort((a, b) => (a[0] === 'Not place-based') - (b[0] === 'Not place-based') || b[1].length - a[1].length);
+%>
+<div class="places" role="group" aria-label="Show the projects in one place">
+<% for (const [k, list] of rows) { %>
+<button type="button" aria-pressed="false" value="<%- k %>"><span><%- k %></span><span class="hexes"><% for (const p of list) { %><i data-tags="<%- (p.themes || []).join('|') %>" data-for="<%- p.path %>" title="<%- p.short || p.title %>"></i><% } %></span><b><%- list.length %></b></button>
+<% } %>
+</div>
+```

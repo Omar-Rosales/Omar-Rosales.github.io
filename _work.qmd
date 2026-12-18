@@ -1,0 +1,148 @@
+::::: {.wrap .xsec}
+
+## Work
+
+::: {.job}
+::: {.when}
+March 2026 to present
+:::
+::: {.what}
+### Senior Professional Research Associate
+
+[University of Colorado Cancer Center, Population Health Shared Resource, Aurora, Colorado]{.org}
+
+Data analyst for several investigators and program leaders at once, working with registry, claims and health record data. Built the [Colorado cancer dashboard](projects/colorado-dashboard.qmd) for the outreach office.
+:::
+:::
+
+::: {.job}
+::: {.when}
+March 2024 to April 2026
+:::
+::: {.what}
+### Data Science Intern
+
+[Quest Diagnostics, Health Informatics, Healthcare Analytic Solutions]{.org}
+
+Built a [county-level disease forecasting pipeline](projects/county-forecasting.qmd) in Python from laboratory test records and tested it in all nine Census divisions.
+:::
+:::
+
+::: {.job}
+::: {.when}
+December 2020 to May 2026
+:::
+::: {.what}
+### Research Associate
+
+[Baylor College of Medicine, Section of Epidemiology and Population Sciences, Houston, Texas]{.org}
+
+Started as a research technician and moved up through research assistant to research associate in December 2025. Analyst on studies of kidney care, extreme heat, air pollution, cancer and neighborhood health, many of them with Texas Children's Hospital.
+
+Built cohorts from claims and registries, geocoded addresses, linked area measures such as the Area Deprivation Index, wrote procedures, and prepared maps, tables and methods text for papers. Co-supervised five undergraduate interns.
+:::
+:::
+
+::: {.job}
+::: {.when}
+June to September 2023
+:::
+::: {.what}
+### Graduate Research Assistant
+
+[UTHealth Houston, McWilliams School of Biomedical Informatics]{.org}
+:::
+:::
+
+::: {.job}
+::: {.when}
+December 2018 to March 2021
+:::
+::: {.what}
+### Graduate Research Assistant and Project Director
+
+[UTHealth Houston, School of Public Health]{.org}
+
+Worked on [MINDSET](projects/mindset.qmd), a bilingual decision support tool for people with epilepsy.
+:::
+:::
+
+::: {.job}
+::: {.when}
+June to September 2019
+:::
+::: {.what}
+### Health Advocate
+
+[Legacy Community Health, Santa Clara Clinic, Houston, Texas]{.org}
+:::
+:::
+
+::: {.job}
+::: {.when}
+August 2016 to May 2018
+:::
+::: {.what}
+### Peer Health Educator and College Mentor
+
+[The University of Texas at Dallas]{.org}
+:::
+:::
+
+:::::
+
+::::: {.wrap .xsec}
+
+## Education
+
+::: {.job}
+::: {.when}
+2026
+:::
+::: {.what}
+### MS in Biomedical Informatics
+
+[UTHealth Houston, McWilliams School of Biomedical Informatics]{.org}
+
+Practicum on forecasting disease rates by county at Quest Diagnostics.
+:::
+:::
+
+::: {.job}
+::: {.when}
+2022
+:::
+::: {.what}
+### AS in Computer Science
+
+[Houston City College]{.org}
+:::
+:::
+
+::: {.job}
+::: {.when}
+2020
+:::
+::: {.what}
+### MPH in Epidemiology, with a Graduate Certificate in Genomics and Bioinformatics
+
+[UTHealth Houston, School of Public Health]{.org}
+
+Thesis on the analysis and visualization of social determinants of health in a Houston community health center.
+:::
+:::
+
+::: {.job}
+::: {.when}
+2018
+:::
+::: {.what}
+### BS in Biology
+
+[The University of Texas at Dallas]{.org}
+
+Followed by a summer at the Colorado Summer Institute in Biostatistics on the CU Anschutz campus.
+:::
+:::
+
+:::::

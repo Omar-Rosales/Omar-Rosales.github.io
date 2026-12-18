@@ -1,0 +1,11 @@
+```{=html}
+<ol class="plist" id="plist">
+<% for (const p of items) { %>
+<li data-tags="<%- (p.themes || []).join('|') %>" data-id="<%- p.path %>">
+<h2><a href="<%= p.path %>"><%- p.title %></a></h2>
+<p><%- p.description %></p>
+<p class="where"><%- p.place || p.org %></p>
+</li>
+<% } %>
+</ol>
+```

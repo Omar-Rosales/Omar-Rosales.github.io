@@ -1,0 +1,146 @@
+---
+pagetitle: "Health informatics and data science"
+open-graph:
+  title: "Omar Rosales, health informatics and data science"
+twitter-card:
+  title: "Omar Rosales, health informatics and data science"
+description: "Biomedical informatician and epidemiologist in the Denver area. Data pipelines, maps and forecasts for health research."
+image: assets/img/share-card.png
+image-alt: "Omar Rosales. Data pipelines, maps and forecasts for health research."
+html-math-method: plain
+listing:
+  - id: comb
+    contents:
+      - "projects/*.qmd"
+      - "projects/*.ipynb"
+    sort: "order"
+    template: templates/honeycomb.ejs
+  - id: featured
+    contents:
+      - "projects/*.qmd"
+      - "projects/*.ipynb"
+    sort: "order"
+    template: templates/featured.ejs
+  - id: papers-home
+    contents: data/publications.yml
+    sort: false
+    template: templates/papers-home.ejs
+include-in-header:
+  - text: |
+      <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Omar Rosales","honorificSuffix":"MPH, MS","jobTitle":"Senior Professional Research Associate","worksFor":{"@type":"Organization","name":"University of Colorado Cancer Center"},"alumniOf":["UTHealth Houston","The University of Texas at Dallas","Houston City College"],"knowsAbout":["Health informatics","Epidemiology","Geospatial analysis","Time series forecasting"],"knowsLanguage":["English","Spanish"],"url":"https://omar-rosales.github.io","sameAs":["https://www.linkedin.com/in/omar-rosales-phd/","https://orcid.org/0000-0002-7045-6447","https://scholar.google.com/citations?user=2Qm2_jUAAAAJ","https://www.researchgate.net/profile/Omar-Rosales"]}
+      </script>
+---
+
+```{=html}
+<header class="quarto-title-block band sea hero"><div class="wrap">
+```
+
+::: {}
+```{=html}
+<img class="portrait" src="assets/img/omar-rosales.jpg" width="132" height="152" alt="Portrait of Omar Rosales">
+<h1><span class="keep">I’m Omar Rosales.</span> I build data pipelines, maps and forecasts for health research.</h1>
+<p class="lede">I am a biomedical informatician and epidemiologist in the Denver area. I turn claims, lab results, registries and climate data into tools that health teams can use.</p>
+<p class="actions"><a class="btn-main" href="projects.qmd">See the projects</a><a class="btn-line" href="publications.qmd">Read the papers</a></p>
+```
+:::
+
+::: {.combbox}
+::: {#comb}
+:::
+
+```{=html}
+<p class="combsay" id="combsay" aria-live="polite">Each hexagon is a project. The dark ones are a good place to start.</p>
+<div class="chips" id="combpick" role="group" aria-label="Light up one type of work">
+<button type="button" value="" aria-pressed="true">All work</button>
+<button type="button" value="Informatics" aria-pressed="false">Informatics</button>
+<button type="button" value="Maps" aria-pressed="false">Maps</button>
+<button type="button" value="Registries" aria-pressed="false">Registries</button>
+<button type="button" value="Modeling" aria-pressed="false">Forecasts and models</button>
+<button type="button" value="Clinical data" aria-pressed="false">Claims and clinical data</button>
+</div>
+```
+:::
+
+```{=html}
+</div></header>
+```
+
+::::: {.band}
+:::: {.wrap}
+```{=html}
+<div class="head"><h2>Selected projects</h2><a class="more" href="projects.qmd">All projects</a></div>
+```
+
+::: {#featured}
+:::
+
+::::
+:::::
+
+::::: {.band .deep}
+:::: {.wrap}
+
+```{=html}
+<h2>What I work with</h2>
+```
+
+::: {.kit}
+::: {}
+### Data
+- Medicare claims and health records
+- Laboratory test results
+- Cancer and trauma registries
+- Census and American Community Survey
+- Behavioral health surveys (BRFSS)
+- Daily climate and air pollution grids
+:::
+::: {}
+### Methods
+- Time series forecasting and backtesting
+- Spatial statistics and hot spot analysis
+- Geocoding and drive-time analysis
+- Regression and survival models
+- Joinpoint trend analysis
+- Quality checks and documentation
+:::
+::: {}
+### Tools
+- Python and SQL
+- R, SAS, Stata and SPSS
+- ArcGIS Pro
+- REDCap and SQL Server
+- Tableau, Power BI and R Shiny
+- Snowflake and Google Cloud
+:::
+:::
+
+::::
+:::::
+
+::::: {.band}
+:::: {.wrap}
+```{=html}
+<div class="head"><h2>Experience</h2><p class="links"><a class="more" href="experience.qmd">Full experience</a><a class="more" href="omar-rosales-cv.pdf" download>Download CV (PDF)</a></p></div>
+<ul class="rows tight">
+<li><p>2026 to present</p><div><h3>Senior Professional Research Associate</h3><p class="where">University of Colorado Cancer Center</p></div></li>
+<li><p>2024 to 2026</p><div><h3>Data Science Intern</h3><p class="where">Quest Diagnostics</p></div></li>
+<li><p>2020 to 2026</p><div><h3>Research Associate</h3><p class="where">Baylor College of Medicine</p></div></li>
+<li><p>2026</p><div><h3>MS in Biomedical Informatics</h3><p class="where">UTHealth Houston</p></div></li>
+<li><p>2020</p><div><h3>MPH in Epidemiology</h3><p class="where">UTHealth Houston</p></div></li>
+</ul>
+```
+::::
+:::::
+
+::::: {.band .next}
+:::: {.wrap}
+```{=html}
+<div class="head"><h2>Selected papers</h2><a class="more" href="publications.qmd">All publications</a></div>
+```
+
+::: {#papers-home}
+:::
+
+::::
+:::::

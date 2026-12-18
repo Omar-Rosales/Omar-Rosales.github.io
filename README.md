@@ -1,1 +1,53 @@
-# Omar-Rosales.github.io
+# Omar Rosales, personal website
+
+Source files for my website. It is built with [Quarto](https://quarto.org) and published to GitHub Pages. Every change saved to the `main` branch goes online in about two minutes.
+
+## Where things are
+
+| To change | Edit |
+|---|---|
+| Home and About pages | `index.qmd`, `about.qmd` |
+| Jobs and education, on the Experience page and the CV | `_work.qmd` |
+| Awards and memberships, on the Experience page and the CV | `_service.qmd` |
+| Skills on the CV | `cv.qmd` |
+| A project | its file in `projects/` |
+| Papers | `data/publications.yml` |
+| Conference presentations | `data/presentations.yml` |
+| Email and links in the footer | `_quarto.yml`. The CV has its own copy at the top of `cv.qmd` |
+| Colors and fonts | the top of `styles/site.scss` |
+| Photo | replace `assets/img/omar-rosales.jpg` and keep the name |
+
+You can edit any of these files on github.com. Open the file, choose the pencil, make the change and commit it.
+
+## Add a project
+
+Copy a file in `projects/`, rename it, and change the lines between the two `---` marks.
+
+| Line | What it does |
+|---|---|
+| `title`, `description` | the heading and the sentence under it |
+| `order` | position in the list, with 1 first. The first project sits in the middle of the home page hexagons |
+| `featured: true` | makes its hexagon dark and adds it to Selected projects, where it needs `number` and `number-label` |
+| `short` | the name inside its hexagon on the home page. Two or three short words fit best |
+| `area` | the place on the small map, and the row it counts toward on the Projects page. Use `us`, a state such as `new-mexico`, a list such as `[arizona, texas]`, or `houston`, `harris`, `border` or `cities` |
+| `place` | the same area in words |
+| `themes` | the filters it appears under. Choose from Informatics, Modeling, Clinical data, Maps and Registries |
+| `org`, `data`, `methods`, `tools` | the facts under the heading. Leave one out and it does not appear |
+
+A Jupyter notebook works too. Save it in `projects/` with its output, and put the same lines in a raw cell at the top.
+
+## Add a paper
+
+Copy an entry in `data/publications.yml` to the top of the list and fill it in. The page, the chart, the filters and the totals update themselves. Add `home: true` to show the paper on the home page.
+
+## See it on your computer first
+
+Install Quarto from [quarto.org](https://quarto.org/docs/get-started/), open a terminal in this folder and run `quarto preview`.
+
+## The CV
+
+The download is made from `cv.qmd`, which reuses the text and lists above. It is rebuilt each time the site is published, so it stays in step with the site.
+
+## Credits
+
+Fonts are [National Park](https://github.com/benhoepner/National-Park) and [Public Sans](https://github.com/uswds/public-sans), both under the SIL Open Font License. State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/).
