@@ -86,6 +86,13 @@ include-in-header:
 <p class="actions"><a class="btn-main" href="rate-calculator/index.html">Open the calculator</a></p>
 </div>
 {{< include templates/rate-chart.html >}}
+</div><div class="wrap">
+<div>
+<h2>Draw a trend chart</h2>
+<p>When did a rate change course, and how fast is it moving now? Paste yearly rates or open your results from NCI’s Joinpoint program, and this free tool draws a chart that is ready for a paper.</p>
+<p class="actions"><a class="btn-main" href="trend-charts/index.html">Open the chart maker</a></p>
+</div>
+{{< include templates/trend-chart.html >}}
 </div></div>
 ```
 

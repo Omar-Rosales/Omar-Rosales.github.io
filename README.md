@@ -14,6 +14,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | The picture on the About page | `data/timeline.yml` for jobs and degrees. Papers are added by themselves |
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | The rate calculator | the folder `rate-calculator/`, described below |
+| The trend chart maker | the folder `trend-charts/`, described below |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |
 | Name and credentials at the top of every page | `title` under `navbar` in `_quarto.yml`. The CV has its own copy at the top of `cv.qmd` |
@@ -37,7 +38,7 @@ Copy a file in `projects/`, rename it, and change the lines between the two `---
 | `place` | the same area in words |
 | `themes` | the filters it appears under. Choose from Informatics, Modeling, Clinical data, Maps and Registries |
 | `live`, `live-label` | adds a button that opens a working version. Put that page in `dashboards/` |
-| `chart: true` | shows the rate chart at the top instead of a map. Only the calculator uses it |
+| `chart: true`, `trend-chart: true` | shows the rate chart or the trend chart at the top instead of a map. Only the two tools use them |
 | `org`, `data`, `methods`, `tools` | the facts under the heading. Leave one out and it does not appear. Together with `themes`, they decide where the project sits on the home page map |
 
 A Jupyter notebook works too. Save it in `projects/` with its output, and put the same lines in a raw cell at the top.
@@ -59,6 +60,27 @@ Everything is in `rate-calculator/`.
 The tests run each time the site is published. If one fails, nothing goes online and GitHub sends an email. To run them on your computer, use `node --test rate-calculator/tests/*.test.mjs`.
 
 After changing the Python, run `python rate-calculator/tests/make_cases.py` and make the same change in `rates.js` until the tests pass. After changing the example, run `node tools/make_rate_chart.mjs`, which redraws the chart on the home page.
+
+## The trend chart maker
+
+Everything is in `trend-charts/`.
+
+| File | What it does |
+|---|---|
+| `index.qmd` | the words on the page |
+| `trend_charts.py` | the Python version, shown in full on the page. It also draws the figure with matplotlib |
+| `trends.js` | the same math for the page |
+| `figure.js` | draws the chart as one SVG, in any size |
+| `read.js` | reads tables of rates and the files that Joinpoint exports |
+| `save.js` | turns the drawing into PNG and SVG files |
+| `page.js` | everything people see and press |
+| `example.js` | the rates that the page starts with, from NCI's sample data |
+| `charts.css` | how the page looks |
+| `tests/` | NCI's published answers, answers from the Python version, tables in many layouts, and figures in every size |
+
+These tests also run each time the site is published. To run them on your computer, use `node --test trend-charts/tests/*.test.mjs`.
+
+After changing the math in the Python, run `python trend-charts/tests/make_cases.py` and make the same change in `trends.js` until the tests pass. After changing `figure.js` or the example, run `node tools/make_trend_chart.mjs`, which redraws the chart on the home page.
 
 ## Add a paper
 

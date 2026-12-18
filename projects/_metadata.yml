@@ -5,5 +5,6 @@ format:
       - ../templates/title-block.html
       - ../templates/map.html
       - ../templates/rate-chart.html
+      - ../templates/trend-chart.html
     include-after-body:
       - ../assets/more-projects.html

@@ -6,6 +6,7 @@ project:
     - "projects/*.qmd"
     - "projects/*.ipynb"
     - "rate-calculator/index.qmd"
+    - "trend-charts/index.qmd"
   resources:
     - assets/img/share-card.png
     - omar-rosales-cv.pdf
@@ -14,6 +15,7 @@ project:
     - assets/img/colorado-at-a-glance*
     - dashboards/*.html
     - rate-calculator/*.js
+    - trend-charts/*.js
     - robots.txt
     - .nojekyll
 

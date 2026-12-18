@@ -1,0 +1,22 @@
+# Makes sure that the trend chart maker's page and its Python version still give the same answers.
+name: Check the trend charts
+
+on:
+  push:
+    paths: ["trend-charts/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet pandas scipy matplotlib
+      - run: python trend-charts/tests/make_cases.py --check
+      - run: node --test trend-charts/tests/*.test.mjs

@@ -1,0 +1,117 @@
+/* The trend chart maker. Colors and fonts come from styles/site.scss. */
+.toolband { padding-block: clamp(18px, 2.6vw, 34px) clamp(44px, 6vw, 80px); }
+.toolhead { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 14px clamp(28px, 4vw, 48px); align-items: end; margin-bottom: clamp(24px, 3vw, 38px); }
+.toolhead h1 { font-size: clamp(2.1rem, 1.5rem + 2vw, 3rem); }
+.toolhead .lede { margin: 0; color: #e5e0f6; }
+.maker { display: grid; grid-template: "data picture" auto "looks picture" auto "looks numbers" 1fr "take take" auto / minmax(0, 24rem) minmax(0, 1fr); gap: 26px clamp(28px, 4vw, 48px); align-items: start; }
+.sheet { grid-area: data; } .picture { grid-area: picture; } .looks { grid-area: looks; } .numbers { grid-area: numbers; } .take { grid-area: take; }
+#quarto-content .maker section h2:first-of-type { margin: 0 0 8px; } .maker h2 { font-size: 1.36rem; }
+.maker button, .maker input, .maker select, .maker textarea { font: inherit; color: inherit; }
+.maker button { cursor: pointer; } .maker summary { color: inherit; }
+.maker [hidden] { display: none !important; }
+#quarto-content .maker .sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- the sheet that takes the numbers ---- */
+.sheet { padding: 24px 26px 20px; border-radius: 20px; background: #fff; color: var(--ink); transition: box-shadow .15s; }
+.sheet :focus-visible { outline-color: var(--teal); }
+.sheet.drop { box-shadow: 0 0 0 4px var(--bright); }
+.sheet p { margin: 0; }
+.say { font-size: .95rem; line-height: 1.45; }
+.say p + p { margin-top: 4px; }
+.say.bad { padding: 12px 14px; border-radius: 10px; background: #fdecef; color: #8c1230; }
+.textbtn, .plainbtn { padding: 6px 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sheet .textbtn:hover { color: var(--teal-text); }
+.say .textbtn { padding: 0; }
+.ways { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.ways button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 99px; background: var(--pale); font-weight: 600; font-size: .95rem; white-space: nowrap; transition: background .15s; }
+.ways button:hover { background: #e6e1f5; }
+.maker .ways .first { background: var(--night); color: #fff; } .maker .ways .first:hover { background: #34267a; }
+.paste { margin-top: 16px; }
+.paste label { font-weight: 600; }
+.paste textarea { display: block; width: 100%; height: 108px; margin-top: 6px; padding: 10px 14px; border: 1.5px dashed #a79dd3; border-radius: 12px; background: var(--pale); line-height: 1.55; white-space: pre; tab-size: 9; resize: vertical; }
+.paste textarea::placeholder { color: #6d6690; opacity: 1; }
+.sheet .help { margin-top: 12px; font-size: .9rem; line-height: 1.45; color: var(--soft); }
+
+/* ---- the chart, shown as it will be saved ---- */
+.paper { position: relative; min-height: 120px; padding: 8px; border-radius: 16px; background: #fff; color: var(--ink); }
+#drawing svg { display: block; width: 100%; height: auto; margin-inline: auto; }
+.paper.none #drawing { padding: 48px 28px; }
+.tip { position: absolute; z-index: 3; display: grid; width: max-content; max-width: 240px; padding: 8px 12px 9px; border-radius: 9px; background: var(--ink); color: #fff; font-size: .86rem; line-height: 1.42; font-variant-numeric: tabular-nums; pointer-events: none; }
+.tip b { font-weight: 600; } .tip span { color: #e5e0f6; }
+.busy { position: absolute; right: 12px; bottom: 12px; margin: 0; padding: 6px 14px; border-radius: 99px; background: var(--ink); color: #fff; font-size: .88rem; }
+.takebar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 20px; align-items: end; margin-top: 16px; }
+.takebar p { margin: 0; }
+.size { flex: 1 1 13rem; max-width: 17rem; }
+.size label, .fields label { display: block; margin-bottom: 4px; font-size: .93rem; color: var(--haze); }
+.size select, .fields select, .fields input:not([type="checkbox"]), .groups input:not([type="checkbox"]) { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #ffffff59; border-radius: 10px; background: var(--night); }
+.maker option { color: var(--ink); background: #fff; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.takebar .help { flex: 1 0 100%; margin-top: -4px; font-size: .93rem; line-height: 1.45; color: #e5e0f6; }
+.maker .btn-main, .maker .btn-line { min-height: 46px; padding: 0 22px; border: 0; border-radius: 99px; font-weight: 600; white-space: nowrap; transition: background .15s, color .15s, box-shadow .15s; }
+.maker .btn-main { background: var(--bright); color: var(--ink); } .maker .btn-main:hover { background: #fff; }
+.maker .btn-line { background: none; box-shadow: inset 0 0 0 1.5px #ffffff80; } .maker .btn-line:hover { background: #fff; color: var(--ink); box-shadow: none; }
+
+/* ---- the options ---- */
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.fields p { margin: 0; } .fields .whole { grid-column: 1 / -1; }
+.hint { display: block; margin-top: 5px; font-size: .88rem; line-height: 1.4; color: var(--haze); }
+.check label { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; margin: 0; font-size: 1rem; color: #fff; cursor: pointer; }
+.maker input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--bright); }
+.maker .settings { margin: 0; } .fields + .settings { margin-top: 8px; }
+.settings summary { display: inline-block; padding: 8px 0; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--bright); text-decoration-thickness: 2px; text-underline-offset: 4px; list-style: none; }
+.settings summary::-webkit-details-marker { display: none; }
+.settings summary:hover, .looks .textbtn:hover, .take .plainbtn:hover { color: var(--bright); }
+.settings > .fields { margin: 6px 0 10px; padding: 16px 18px 18px; border-radius: 14px; background: #ffffff12; }
+.looks .textbtn, .plainbtn { text-decoration-color: var(--bright); }
+.allnone { display: flex; gap: 22px; margin: 0 0 4px; }
+.groups { display: grid; gap: 6px; max-height: 330px; margin: 4px 0 10px; padding: 3px; overflow-y: auto; list-style: none; }
+.groups li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; }
+
+/* ---- the trends in numbers ---- */
+.numbers { padding-top: 10px; }
+.setline { margin: 0 0 14px; max-width: 60ch; font-size: .97rem; line-height: 1.5; color: #e5e0f6; }
+#table .trends { --bs-table-bg: transparent; --bs-table-color: #fff; width: 100%; margin: 0; border: 0; background: none; color: #fff; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.trends th, .trends td { padding: 7px 0 7px 14px; text-align: right; line-height: 1.35; font-weight: 400; vertical-align: baseline; }
+.trends th:first-child { padding-left: 0; text-align: left; }
+.trends thead th { padding-top: 0; font-size: .93rem; color: var(--haze); }
+.trends tbody { border-top: 1px solid #ffffff2e; }
+.trends .who th { padding: 14px 0 4px; } .trends .who b { margin-right: 12px; font-weight: 600; font-size: 1.08rem; } .trends .who span { font-size: .93rem; color: #e5e0f6; }
+.trends tbody tr:last-child > * { padding-bottom: 16px; }
+.trends td { white-space: nowrap; } .trends td:nth-child(2) { font-weight: 600; }
+.trends .mean > * { color: #fff; } .trends .mean th { color: var(--haze); }
+.numbers .textbtn { text-decoration-color: var(--bright); } .numbers .textbtn:hover { color: var(--bright); }
+.notes p { position: relative; max-width: 66ch; margin: 14px 0 0; padding-left: 18px; font-size: .97rem; line-height: 1.5; color: #fff; }
+.notes p::before { content: ""; position: absolute; left: 0; top: .3em; bottom: .3em; width: 4px; border-radius: 4px; background: var(--bright); }
+.maker .actions { gap: 8px; margin: 22px 0 0; }
+.take { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 18px clamp(28px, 4vw, 48px); align-items: start; }
+.cite { padding: 16px 20px 10px; border-radius: 14px; background: #ffffff12; }
+.cite h3 { font-size: 1.06rem; margin-bottom: 6px; } .cite p { margin: 0 0 4px; font-size: .95rem; line-height: 1.5; color: #e5e0f6; }
+
+/* ---- the text below ---- */
+main:has(.maker) section.level2 + section.level2 { padding-top: 0; }
+main:has(.maker) section.level2 ul { padding-left: 1.2em; max-width: 68ch; }
+main:has(.maker) section.level2 li { margin-bottom: .5em; } main:has(.maker) section.level2 li::marker { color: var(--teal-text); }
+main:has(.maker) .code-copy-outer-scaffold { max-width: 46rem; }
+details.code { margin: 0; } details.code summary { padding: 6px 0; color: inherit; font-weight: 600; cursor: pointer; }
+details.code pre { max-height: 560px; overflow: auto; }
+
+@media (max-width: 1099.98px) {
+  .toolhead, .maker { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
+  .take { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 899.98px) {
+  .toolhead { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .maker { grid-template: "data" "picture" "looks" "numbers" "take" / minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 620px) {
+  .sheet { padding: 22px 18px 16px; }
+  .sheet, .paper { margin-inline: calc(var(--gutter) * -.5); }
+  .size { max-width: none; } .buttons { flex: 1 1 100%; } .picture .btn-main { flex: 1 1 100%; } .picture .btn-line { flex: 1 1 30%; }
+  .numbers .btn-main { flex: 1 1 100%; } .numbers .btn-line { flex: 1 1 30%; padding-inline: 14px; }
+  .trends th, .trends td { padding-left: 8px; font-size: .95rem; } .trends .who span { display: block; margin-top: 2px; }
+}
+@media (pointer: coarse) {
+  .paste textarea, .fields select, .fields input, .size select, .groups input { font-size: 16px; }
+  .ways button { min-height: 44px; }
+}
+@media print { .sheet, .takebar, .looks, .maker .actions, .plainbtn { display: none; } }
