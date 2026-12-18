@@ -3,32 +3,63 @@ pagetitle: "About"
 description: "Omar Rosales is a biomedical informatician and epidemiologist based in the Denver area."
 image: assets/img/share-card.png
 image-alt: "Omar Rosales. Data pipelines, maps and forecasts for health research."
+html-math-method: plain
+listing:
+  - id: timeline
+    contents:
+      - data/timeline.yml
+      - data/publications.yml
+    sort: false
+    template: templates/timeline.ejs
 ---
 
 ```{=html}
-<header class="quarto-title-block phead"><div class="wrap">
-<div><h1>About</h1>
-<p class="lede">I work with health data, mostly at the stage where it is still messy, and get it ready for people who have to make decisions with it.</p></div>
+<header class="quarto-title-block phead me"><div class="wrap">
+<div><h1><span class="keep">From health education</span> to health data</h1>
+<p class="lede">I’m a biomedical informatician and epidemiologist in the Denver area. I take health data while it is still messy and get it ready for the people who make decisions with it.</p></div>
 <img class="bigportrait" src="assets/img/omar-rosales.jpg" width="320" height="370" alt="Portrait of Omar Rosales">
 </div></header>
 ```
 
-## Background
+## How I got here
 
-I studied biology first, then epidemiology, and then computer science and biomedical informatics. I finished my MS in Biomedical Informatics at UTHealth Houston in December 2026, on top of an MPH in Epidemiology.
+I started out talking with people about their health. I was a peer health educator at UT Dallas while I studied biology, and a health advocate at a community clinic in Houston during my MPH.
 
-I spent more than five years at Baylor College of Medicine in Houston, where much of my work was with Texas Children's Hospital. I also interned at Quest Diagnostics, where I built a pipeline that forecasts disease rates by county.
+From there I moved toward the data. I was project director for [MINDSET](projects/mindset.qmd), a clinic tool for people with epilepsy that works in English and Spanish, the two languages I speak. Then I spent more than five years at Baylor College of Medicine, working on kidney care, cancer, heat and neighborhood health. I also interned at Quest Diagnostics, where I built a [pipeline that forecasts disease rates by county](projects/county-forecasting.qmd).
 
-In 2026 I moved to Colorado to join the Population Health Shared Resource at the University of Colorado Cancer Center. I had spent a summer on the same campus in 2018, in the Colorado Summer Institute in Biostatistics.
+In 2026 I joined the University of Colorado Cancer Center. I already knew the campus, because I had spent the summer of 2018 there at the Colorado Summer Institute in Biostatistics.
+
+::::: {.band .sea .trail}
+:::: {.wrap}
+
+## Work and study, side by side
+
+I finished my last three degrees while working in research. Each dot at the bottom is a paper, and the [Experience page](experience.qmd) has the details.
+
+::: {#timeline}
+:::
+
+::::
+:::::
 
 ## How I work
 
-I start with the definitions. Who counts as a patient, which codes mean a visit, and which years of census data match which addresses are questions that decide the answer long before a model does.
+### Definitions come first
 
-I check the work as I go and write down what I did, so someone else can run it again. I use Python most of the time, and I also work in SQL, R, SAS and ArcGIS Pro.
+Who counts as a patient and which codes mean a visit decide the answer long before a model does. On the [dialysis studies](projects/dialysis-telemedicine.qmd) that meant building patient groups from Medicare claims and checking the code lists.
 
-I speak English and Spanish, and I have worked on [a clinic tool built for both](projects/mindset.qmd).
+### Records stay traceable
 
-## What interests me
+In the plan to move a [cancer registry to REDCap](projects/redcap-migration.qmd), I kept the raw values next to the cleaned ones, so any record can be followed back to where it started.
 
-I like problems where health data has to become something people use. That includes decision support, forecasting for public health teams, dashboards, and measuring the places where people live.
+### Someone else can run it
+
+I write down what I did as I go. The [Colorado dashboard](projects/colorado-at-a-glance.qmd) has a button that shows where the numbers in each chart came from. Most of my work is in Python, with SQL, R, SAS and ArcGIS Pro when a project needs them.
+
+## What I like working on
+
+I like problems where health data has to become something people use, whether that is a [forecast](projects/county-forecasting.qmd) for a county health team, a [tool](projects/mindset.qmd) for a clinic visit or a [page](projects/colorado-at-a-glance.qmd) that sums up a whole state.
+
+## Mentoring and service
+
+I have mentored college students through Project GRAD Houston and [co-supervised]{.nb} five undergraduate interns at Baylor. In 2020 I volunteered as a [COVID-19]{.nb} contact tracer for the state of Texas. I also review papers for JMIR Public Health and Surveillance.

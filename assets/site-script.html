@@ -5,6 +5,13 @@
   const tagged = (el, v) => !v || el.dataset.tags.split('|').includes(v);
   const press = (bar, b) => $$('button', bar).forEach(x => x.setAttribute('aria-pressed', x === b));
 
+  // About page timeline. The marks appear once, from the oldest to the newest, when it comes into view.
+  const path = $('.path');
+  if (path && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    path.classList.add('wait');
+    new IntersectionObserver((seen, eye) => { if (seen.some(e => e.isIntersecting)) { path.classList.remove('wait'); eye.disconnect(); } }, { threshold: .25 }).observe(path);
+  }
+
   // Totals written in the text
   $$('[data-n]').forEach(s => { s.textContent = $$(s.dataset.n).length; });
 

@@ -11,6 +11,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | Awards and memberships, on the Experience page and the CV | `_service.qmd` |
 | Skills on the CV | `cv.qmd` |
 | A project | its file in `projects/` |
+| The picture on the About page | `data/timeline.yml` for jobs and degrees. Papers are added by themselves |
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |

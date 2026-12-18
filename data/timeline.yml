@@ -1,0 +1,66 @@
+# The picture on the About page.
+# Work: start and end are "year-month". Use "present" for a job you still have.
+# Study: only a year. The papers come from publications.yml by themselves.
+# row only matters on wide screens, where entries that do not overlap can share a line.
+
+- title: "UT Dallas"
+  role: "Peer health educator"
+  start: "2016-08"
+  end: "2018-05"
+  row: 1
+
+- title: "UTHealth Houston"
+  role: "Project director, MINDSET"
+  start: "2018-12"
+  end: "2021-03"
+  row: 1
+
+- title: "Legacy Community Health"
+  role: "Health advocate"
+  start: "2019-06"
+  end: "2019-09"
+  row: 3
+
+- title: "Baylor College of Medicine"
+  role: "Research technician to research associate"
+  start: "2020-12"
+  end: "2026-05"
+  row: 2
+
+- title: "UTHealth Houston"
+  role: "Graduate research assistant"
+  start: "2023-06"
+  end: "2023-09"
+  row: 1
+
+- title: "Quest Diagnostics"
+  role: "Data science intern"
+  start: "2024-03"
+  end: "2026-04"
+  row: 1
+
+- title: "University of Colorado Cancer Center"
+  role: "Senior professional research associate"
+  start: "2026-03"
+  end: "present"
+  row: 3
+
+- title: "BS in Biology"
+  done: 2018
+  row: 1
+
+- title: "Summer institute at CU Anschutz"
+  done: 2018
+  row: 2
+
+- title: "MPH in Epidemiology"
+  done: 2020
+  row: 1
+
+- title: "AS in Computer Science"
+  done: 2022
+  row: 2
+
+- title: "MS in Biomedical Informatics"
+  done: 2026
+  row: 1

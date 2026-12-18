@@ -1,0 +1,32 @@
+```{=html}
+<%
+// Places every entry on one scale that runs from the middle of 2016 to the end of the current year
+const today = new Date(), months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const jobs = items.filter(p => p.start), degrees = items.filter(p => p.done), papers = {};
+for (const p of items) if (p.topics) (papers[p.year] = papers[p.year] || []).push(p);
+const at = (ym, after) => { if (ym === 'present') return today.getFullYear() + (today.getMonth() + 1) / 12; const [y, m] = ym.split('-').map(Number); return y + (m - 1 + (after ? 1 : 0)) / 12; };
+const say = ym => ym === 'present' ? 'now' : months[ym.split('-')[1] - 1] + ' ' + ym.split('-')[0];
+const from = Math.floor(Math.min(...jobs.map(j => at(j.start))) * 2) / 2, last = Math.max(today.getFullYear(), ...Object.keys(papers).map(Number)), to = last + 1;
+const pc = t => +((t - from) / (to - from) * 100).toFixed(2);
+// The same colors as the papers on the Publications page, with bluer steps for the years before them
+const ramp = ['#7a68c2','#6a6fc0','#5577b4','#4179a6','#347a98','#21918c','#20a386','#3dbc74','#75d054','#b8de29','#fde725'];
+const shade = y => ramp[Math.max(0, ramp.length - 1 - (last - y))];
+const years = []; for (let y = Math.ceil(from); y < to; y++) years.push(y);
+const grad = [Math.floor(from), ...years].filter((y, i, a) => a.indexOf(y) === i).map(y => shade(y) + ' ' + pc(y + .5) + '%').join(', ');
+%>
+<div class="path" style="--grad: linear-gradient(90deg, <%- grad %>)">
+<div class="years" aria-hidden="true"><% for (const y of years) { %><span style="--p: <%- pc(y) %>"><%- y %></span><% } %></div>
+<h3>Work</h3>
+<ul class="jobs"><% for (const j of jobs.sort((a, b) => at(a.start) - at(b.start))) { const s = pc(at(j.start)), e = pc(Math.min(to, at(j.end, true))); %>
+<li class="<%- j.end === 'present' ? 'now ' : '' %><%- (s + e) / 2 > 50 ? 'late ' : '' %><%- e - s < 6 && s > 50 || s > 80 ? 'end' : '' %>" style="--s: <%- s %>; --e: <%- j.end === 'present' ? 100 : e %>; --row: <%- j.row || 1 %>"><span class="t"><b><%= j.title %></b> <span><%= j.role %></span></span><span class="visually-hidden">, <%- say(j.start) %> to <%- say(j.end) %></span><i></i></li><% } %>
+</ul>
+<h3>Study</h3>
+<ul class="degrees"><% for (const d of degrees) { const p = pc(d.done + .5); %>
+<li class="<%- p > 50 ? 'late ' : '' %><%- p > 80 ? 'end' : '' %>" style="--p: <%- p %>; --c: <%- shade(d.done) %>; --row: <%- d.row || 1 %>"><i></i><span class="t"><%= d.title %></span><span class="visually-hidden">, <%- d.done %></span></li><% } %>
+</ul>
+<h3>Papers</h3>
+<ul class="dots" style="--n: <%- Math.max(...Object.values(papers).map(q => q.length)) %>"><% for (const y of Object.keys(papers).sort()) { %>
+<li style="--p: <%- pc(+y + .5) %>; --c: <%- shade(+y) %>"><a href="publications.html#y<%- y %>" aria-label="<%- papers[y].length %> <%- papers[y].length === 1 ? 'paper' : 'papers' %> in <%- y %>"><% for (const q of papers[y]) { %><i></i><% } %></a></li><% } %>
+</ul>
+</div>
+```
