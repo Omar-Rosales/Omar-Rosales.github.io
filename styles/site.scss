@@ -164,6 +164,7 @@ main .terrain a:hover { color: var(--bright); } .terrain a:hover i, .terrain a:f
 .where { color: var(--soft); font-size: .97rem; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px; margin-bottom: 40px; }
 .more { font-weight: 600; }
+.rows .try { margin: 12px 0 0; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0; }
 
 .kit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(28px, 4vw, 56px); margin-top: 36px; }
@@ -234,6 +235,11 @@ main .quarto-figure { margin: 22px 0 0; }
 main .quarto-figure figure > p, main .quarto-figure { text-align: left; }
 main:has(.facts) .quarto-figure img { max-width: min(100%, 571px); height: auto; border: 1px solid var(--rule); border-radius: 8px; }
 main:has(.facts) figcaption { font-size: .93rem; color: var(--soft); text-align: left; margin-top: 8px; }
+.shot { margin: 8px 0 0; }
+.shot.wide { margin-block: 0; padding-block: clamp(32px, 4vw, 56px) clamp(8px, 1.6vw, 20px); }
+.shot a { display: block; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid #cfc9e2; border-radius: 12px; transition: border-color .15s; }
+.shot a:hover img { border-color: var(--teal); }
 .back { padding-block: 10px 64px; }
 .wrap.back { max-width: 1280px; }
 

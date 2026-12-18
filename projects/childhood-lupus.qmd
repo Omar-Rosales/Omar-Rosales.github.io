@@ -2,10 +2,10 @@
 title: "Social conditions and childhood lupus"
 short: "Childhood lupus"
 description: "How neighborhood, insurance and access to care relate to how sick children are when lupus is diagnosed."
-order: 11
-org: "Baylor College of Medicine and Texas Children's Hospital"
+order: 12
+org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "houston"
-place: "Texas Children's Hospital, Houston"
+place: "Texas Children’s Hospital, Houston"
 number: "136"
 number-label: "children diagnosed between 2018 and 2022"
 themes: [Clinical data, Maps]

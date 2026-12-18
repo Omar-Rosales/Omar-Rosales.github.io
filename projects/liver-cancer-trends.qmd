@@ -2,7 +2,7 @@
 title: "Liver cancer trends by region"
 short: "Liver cancer trends"
 description: "Twenty years of liver cancer incidence, compared across the nine Census divisions."
-order: 15
+order: 16
 org: "Baylor College of Medicine"
 area: "us"
 place: "All nine Census divisions"

@@ -9,6 +9,9 @@ project:
     - assets/img/share-card.png
     - omar-rosales-cv.pdf
     - assets/fonts/cv/*.woff2
+    - assets/fonts/source-sans.woff2
+    - assets/img/colorado-at-a-glance*
+    - dashboards/*.html
     - robots.txt
     - .nojekyll
 

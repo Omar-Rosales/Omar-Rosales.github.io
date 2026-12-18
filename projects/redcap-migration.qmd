@@ -6,7 +6,7 @@ order: 3
 featured: true
 org: ""
 area: "houston"
-place: "Baylor St. Luke's Medical Center, Houston"
+place: "Baylor St. Luke’s Medical Center, Houston"
 number: "3 forms"
 number-label: "at the core of the new registry, for patients, encounters and consents"
 themes: [Informatics, Clinical data]

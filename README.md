@@ -11,6 +11,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | Awards and memberships, on the Experience page and the CV | `_service.qmd` |
 | Skills on the CV | `cv.qmd` |
 | A project | its file in `projects/` |
+| The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |
 | Name and credentials at the top of every page | `title` under `navbar` in `_quarto.yml`. The CV has its own copy at the top of `cv.qmd` |
@@ -33,6 +34,7 @@ Copy a file in `projects/`, rename it, and change the lines between the two `---
 | `area` | the place on the small map, and the row it counts toward on the Projects page. Use `us`, a state such as `new-mexico`, a list such as `[arizona, texas]`, or `houston`, `harris`, `border` or `cities` |
 | `place` | the same area in words |
 | `themes` | the filters it appears under. Choose from Informatics, Modeling, Clinical data, Maps and Registries |
+| `live`, `live-label` | adds a button that opens a working version. Put that page in `dashboards/` |
 | `org`, `data`, `methods`, `tools` | the facts under the heading. Leave one out and it does not appear. Together with `themes`, they decide where the project sits on the home page map |
 
 A Jupyter notebook works too. Save it in `projects/` with its output, and put the same lines in a raw cell at the top.
@@ -51,4 +53,4 @@ The download is made from `cv.qmd`, which reuses the text and lists above. It is
 
 ## Credits
 
-Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/).
+Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The Colorado dashboard uses [Source Sans](https://github.com/adobe-fonts/source-sans), under the same license. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/).

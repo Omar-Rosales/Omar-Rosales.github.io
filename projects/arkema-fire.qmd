@@ -2,7 +2,7 @@
 title: "Planning a study after the Arkema fire"
 short: "Arkema fire"
 description: "Mapping who lives near a chemical plant that burned after Hurricane Harvey, to plan a health study."
-order: 19
+order: 20
 org: "Baylor College of Medicine"
 area: "harris"
 place: "Crosby, Texas, near Houston"

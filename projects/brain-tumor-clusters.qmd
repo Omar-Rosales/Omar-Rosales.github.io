@@ -2,8 +2,8 @@
 title: "Clusters of childhood brain tumors in Texas"
 short: "Brain tumor clusters"
 description: "Searching the state for neighborhoods with more childhood brain tumors than expected."
-order: 17
-org: "Baylor College of Medicine and Texas Children's Hospital"
+order: 18
+org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "texas"
 place: "Texas, statewide"
 number: "4,305"

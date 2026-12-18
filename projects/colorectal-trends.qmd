@@ -2,7 +2,7 @@
 title: "Colorectal cancer trends in Texas"
 short: "Colorectal trends"
 description: "Two decades of colorectal cancer incidence in Texas by region, age, sex, and race and ethnicity."
-order: 16
+order: 17
 org: "Baylor College of Medicine"
 area: "texas"
 place: "Texas, by health service region"

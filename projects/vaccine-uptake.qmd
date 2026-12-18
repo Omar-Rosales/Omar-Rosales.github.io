@@ -2,7 +2,7 @@
 title: "Finding low vaccine uptake in Houston"
 short: "Vaccine uptake"
 description: "Mapping COVID-19 vaccine uptake by neighborhood to decide where outreach should go."
-order: 7
+order: 8
 org: "Baylor College of Medicine"
 area: "harris"
 place: "Harris County, Texas"
@@ -10,7 +10,7 @@ number: "865"
 number-label: "people reached at three events, and 205 got a vaccine or booster"
 themes: [Maps]
 data: "Census tract vaccination data from Harris County Public Health"
-methods: "Global Moran's I, Getis-Ord Gi* hot spots, Poisson regression"
+methods: "Global Moran’s I, Getis-Ord Gi* hot spots, Poisson regression"
 tools: "ArcGIS Pro"
 ---
 

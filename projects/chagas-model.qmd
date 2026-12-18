@@ -2,7 +2,7 @@
 title: "Modeling Chagas disease for military readiness"
 short: "Chagas model"
 description: "Markov models of how Chagas disease progresses in service members and military dogs near the U.S.-Mexico border."
-order: 9
+order: 10
 org: ""
 area: "border"
 place: "U.S.-Mexico border ports of entry"

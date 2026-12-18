@@ -2,10 +2,10 @@
 title: "Neighborhoods and kidney transplants in children"
 short: "Kidney transplants"
 description: "Whether where a child lives is linked to getting a transplant from a living donor or before dialysis."
-order: 10
-org: "Baylor College of Medicine and Texas Children's Hospital"
+order: 11
+org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "houston"
-place: "Texas Children's Hospital, Houston"
+place: "Texas Children’s Hospital, Houston"
 number: "34% to 10%"
 number-label: "share of transplants done before dialysis, from the least to the most disadvantaged areas"
 themes: [Clinical data, Maps]

@@ -11,7 +11,7 @@ March 2026 to present
 
 [University of Colorado Cancer Center, Population Health Shared Resource, Aurora, Colorado]{.org}
 
-Data analyst for several investigators and program leaders at once, working with registry, claims and health record data. Built the [Colorado cancer dashboard](projects/colorado-dashboard.qmd) for the outreach office.
+Data analyst for several investigators and program leaders at once, working with registry, claims and health record data. Built the [Colorado cancer dashboard](projects/colorado-dashboard.qmd) for the outreach office and designed [Colorado at a glance](projects/colorado-at-a-glance.qmd), a statewide summary for ECCO, the center's public cancer data map.
 :::
 :::
 

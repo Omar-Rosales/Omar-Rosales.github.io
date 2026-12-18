@@ -4,6 +4,9 @@
 <p class="crumb"><a href="../projects.html">All projects</a></p>
 <h1 class="title">$title$</h1>
 <p class="lede">$description$</p>
+$if(live)$
+<p class="actions"><a class="btn-main" href="../$live$">$live-label$</a></p>
+$endif$
 </div>
 $if(area)$
 <figure class="locator $for(area)$at-$area$$sep$ $endfor$" role="img" aria-label="Map with the study area highlighted. $place$.">

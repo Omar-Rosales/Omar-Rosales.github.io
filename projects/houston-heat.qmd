@@ -2,7 +2,7 @@
 title: "Extreme heat in Houston"
 short: "Houston heat"
 description: "A method for finding heat waves on a 1 kilometer grid across the Houston area, from 1998 to 2018."
-order: 6
+order: 7
 featured: true
 org: "Baylor College of Medicine"
 area: "houston"

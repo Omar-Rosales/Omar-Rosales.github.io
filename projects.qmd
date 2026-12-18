@@ -47,7 +47,7 @@ listing:
 <button type="button" value="Maps" aria-pressed="false">Maps</button>
 <button type="button" value="Registries" aria-pressed="false">Registries</button>
 </div>
-<p class="count" id="pcount" aria-live="polite">All 19</p>
+<p class="count" id="pcount" aria-live="polite">All 20</p>
 ```
 
 ::: {#projects}

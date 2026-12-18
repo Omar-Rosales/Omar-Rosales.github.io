@@ -1,0 +1,52 @@
+---
+title: "Colorado at a glance"
+short: "Colorado at a glance"
+description: "A one-page view of cancer in Colorado, designed for ECCO, the cancer center’s public data map."
+order: 5
+featured: true
+live: "dashboards/colorado-at-a-glance.html"
+live-label: "Open the dashboard"
+image: ../assets/img/colorado-at-a-glance-card.png
+image-alt: "The top of the dashboard, with the Colorado population of 5,862,189 and charts of sex and race and ethnicity."
+org: "University of Colorado Cancer Center"
+area: "colorado"
+place: "Colorado, statewide"
+number: "5.9 million"
+number-label: "Coloradans summarized on one page"
+themes: [Informatics, Registries]
+data: "U.S. Cancer Statistics, NCHS mortality data, American Community Survey, BRFSS"
+methods: "Age-adjusted rates, confidence intervals, small-count suppression, interactive charts"
+tools: "SEER*Stat, HTML, CSS, JavaScript"
+---
+
+```{=html}
+<figure class="wrap shot wide">
+<a href="../dashboards/colorado-at-a-glance.html"><picture><source media="(max-width: 620px)" srcset="../assets/img/colorado-at-a-glance-phone.webp" width="1160" height="1912"><img src="../assets/img/colorado-at-a-glance.webp" width="2170" height="1787" alt="Dashboard with a black and gold header. It shows the number of people in Colorado, new cancer cases and deaths per year, and charts below them."></picture></a>
+<figcaption>Select the picture to open the working version.</figcaption>
+</figure>
+```
+
+## Why it was needed
+
+ECCO, short for Exploring Cancer in Colorado, is the cancer center's [public map](https://coe-ecco.org/) of cancer data by county and census tract. The Office of Community Outreach and Engagement also wanted a simple page for the state as a whole, and I designed the template for it.
+
+## What I built
+
+The page opens with who lives in Colorado. It then pairs new cases with deaths and compares the state with the country. One menu changes six charts at once, for all cancers or any of the ten most common types. They cover ten years of trends, stage at diagnosis, age, race and ethnicity, and urban and rural counties. The page ends with screening and risk factors.
+
+```{=html}
+<figure class="shot">
+<a href="../dashboards/colorado-at-a-glance.html"><picture><source media="(max-width: 620px)" srcset="../assets/img/colorado-at-a-glance-lung-phone.webp" width="1048" height="1292"><img src="../assets/img/colorado-at-a-glance-lung.webp" width="1932" height="1434" loading="lazy" alt="A menu set to lung cancer above line charts. From 2014 to 2023 new cases fell from 43.3 to 33.1 per 100,000, and from 2015 to 2024 deaths fell from 28.4 to 18.4."></picture></a>
+<figcaption>The linked charts with lung cancer chosen.</figcaption>
+</figure>
+```
+
+## How it works
+
+It is one HTML file with no outside libraries. Every chart reads from a single block of data, so the numbers can be updated without touching the design.
+
+Rates are age-adjusted, small counts are marked as suppressed, and the trend lines show 95 percent confidence intervals. A button called Show build notes lists where the numbers in each chart come from and how they were prepared.
+
+## Where it stands
+
+This is a working mockup with real public data. It is not the official ECCO site. For a closer look at gaps between groups, the outreach office has the [Colorado cancer dashboard](colorado-dashboard.qmd).

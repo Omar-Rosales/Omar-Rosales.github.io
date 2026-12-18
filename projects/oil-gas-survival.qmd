@@ -2,8 +2,8 @@
 title: "Oil and gas wells and childhood cancer survival"
 short: "Oil and gas wells"
 description: "Linking childhood cancer cases in the Texas registry to nearby oil and gas development."
-order: 13
-org: "Baylor College of Medicine and Texas Children's Hospital"
+order: 14
+org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "texas"
 place: "Texas, statewide"
 number: "29,730"

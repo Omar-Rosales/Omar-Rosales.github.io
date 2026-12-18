@@ -2,7 +2,7 @@
 title: "Data on the area a cancer center serves"
 short: "Cancer center data"
 description: "One dataset on cancer, screening and population for the region served by a cancer center in Houston."
-order: 14
+order: 15
 org: "Dan L Duncan Comprehensive Cancer Center"
 area: "houston"
 place: "Houston area"

@@ -2,8 +2,8 @@
 title: "Firearm injury and neighborhood disadvantage"
 short: "Firearm injury"
 description: "Linking trauma center and medical examiner records on children hurt by firearms to neighborhood conditions."
-order: 18
-org: "Baylor College of Medicine and Texas Children's Hospital"
+order: 19
+org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "harris"
 place: "Harris County, Texas"
 number: "324"

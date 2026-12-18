@@ -2,8 +2,8 @@
 title: "Travel time to childhood cancer care"
 short: "Travel time to care"
 description: "Whether living far from a pediatric cancer center is linked to survival for children in Texas."
-order: 12
-org: "Baylor College of Medicine and Texas Children's Hospital"
+order: 13
+org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "texas"
 place: "Texas, statewide"
 number: "60 minutes"
