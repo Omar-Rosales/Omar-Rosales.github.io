@@ -19,9 +19,9 @@ include-in-header:
       @font-face { font-family: "CV Sans"; src: url("assets/fonts/cv/sans-400.woff2"); font-weight: 400; }
       @font-face { font-family: "CV Sans"; src: url("assets/fonts/cv/sans-600.woff2"); font-weight: 600; }
       @font-face { font-family: "CV Sans"; src: url("assets/fonts/cv/sans-700.woff2"); font-weight: 700; }
-      @font-face { font-family: "CV Head"; src: url("assets/fonts/cv/head-700.woff2"); font-weight: 700; }
+      @font-face { font-family: "CV Head"; src: url("assets/fonts/cv/head-600.woff2"); font-weight: 600; }
       @media print { body { font-family: "CV Sans", sans-serif; } h1, h2, h3 { font-family: "CV Head", "CV Sans", sans-serif; } }
-      @page { size: letter; margin: .7in .8in .75in; @bottom-left { content: "Omar Rosales"; font: 8pt "CV Sans", sans-serif; color: #4a6266; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "CV Sans", sans-serif; color: #4a6266; } }
+      @page { size: letter; margin: .7in .8in .75in; @bottom-left { content: "Omar Rosales"; font: 8pt "CV Sans", sans-serif; color: #5a5478; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt "CV Sans", sans-serif; color: #5a5478; } }
       </style>
 ---
 

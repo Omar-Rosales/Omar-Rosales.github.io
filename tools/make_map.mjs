@@ -1,4 +1,4 @@
-// Draws templates/map.html, the hexagon map of the lower 48 states.
+// Draws templates/map.html, the dot map of the lower 48 states.
 // You only need this to change the map itself. With Node installed:
 //   cd tools, npm install, node make_map.mjs
 // State and county lines come from the U.S. Census Bureau through the us-atlas package.
@@ -6,7 +6,7 @@ import fs from 'fs';
 import * as topojson from 'topojson-client';
 import { geoAlbersUsa } from 'd3-geo';
 
-const R = 8;                                   // hexagon size
+const R = 8;                                   // space around each dot
 const W = Math.sqrt(3) * R, H = 1.5 * R;       // spacing
 const topo = JSON.parse(fs.readFileSync('node_modules/us-atlas/counties-albers-10m.json'));
 const skip = new Set(['02', '15', '60', '66', '69', '72', '78']);
@@ -29,7 +29,7 @@ for (const f of [...states, ...counties]) { const pts = polys(f).flatMap(p => p[
 const find = (fs, x, y) => fs.find(f => x >= f.bb[0] && x <= f.bb[2] && y >= f.bb[1] && y <= f.bb[3] && inside(f, x, y));
 const outer = topojson.mesh(topo, topo.objects.counties, (a, b) => a === b && BORDER.has(a.id)).coordinates.flat();
 
-// Lay the grid and tag each hexagon with the areas it belongs to
+// Lay the grid and tag each dot with the areas it belongs to
 const [hx, hy] = proj(HOUSTON), cells = [];
 for (let row = 0; row * H < 620; row++) for (let col = 0; col * W < 985; col++) {
   const x = col * W + (row % 2 ? W / 2 : 0), y = row * H, s = find(states, x, y);
@@ -46,19 +46,20 @@ for (let row = 0; row * H < 620; row++) for (let col = 0; col * W < 985; col++) 
 const nearest = at => { const [p, q] = proj(at); return cells.reduce((m, c) => Math.hypot(c.x - p, c.y - q) < Math.hypot(m.x - p, m.y - q) ? c : m); };
 nearest(HOUSTON).a.add('harris').add('houston');
 CITIES.forEach(c => nearest(c).a.add('cities'));
-// Very small states still get one hexagon
+// Very small states still get one dot
 for (const s of states) { const k = slug(s.properties.name); if (cells.some(c => c.a.has(k))) continue; const x = (s.bb[0] + s.bb[2]) / 2, y = (s.bb[1] + s.bb[3]) / 2; cells.reduce((m, c) => Math.hypot(c.x - x, c.y - y) < Math.hypot(m.x - x, m.y - y) ? c : m).a.add(k); }
 
 // Write one path per combination of areas
-const f = n => (+n.toFixed(1)).toString(), r = R * 0.9, w = r * Math.sqrt(3) / 2;
-const hex = (x, y) => `M${f(x)} ${f(y - r)}l${f(w)} ${f(r / 2)}v${f(r)}l${f(-w)} ${f(r / 2)} ${f(-w)} ${f(-r / 2)}v${f(-r)}z`.replace(/ -/g, '-');
+// Each dot is a line of no length with round ends, which keeps the file small
+const f = n => (+n.toFixed(1)).toString();
+const dot = (x, y) => `M${f(x)} ${f(y)}h0`;
 const groups = {};
 for (const c of cells) (groups[[...c.a].join(' ')] ??= []).push(c);
 const ring = (at, size) => { const [x, y] = proj(at); return `<circle cx="${f(x)}" cy="${f(y)}" r="${size}"/>`; };
 const svg = `<svg class="hexmap" viewBox="20 14 945 596" aria-hidden="true">`
-  + Object.entries(groups).map(([k, v]) => `<path data-areas="${k}" d="${v.map(c => hex(c.x, c.y)).join('')}"/>`).join('')
+  + Object.entries(groups).map(([k, v]) => `<path data-areas="${k}" d="${v.map(c => dot(c.x, c.y)).join('')}"/>`).join('')
   + `<g class="ring" data-ring="houston">${ring(HOUSTON, 30)}</g><g class="ring" data-ring="harris">${ring(HOUSTON, 22)}</g>`
   + `<g class="ring" data-ring="cities">${CITIES.map(c => ring(c, 16)).join('')}</g></svg>\n`;
 fs.writeFileSync('../templates/map.html', svg);
-console.log(cells.length, 'hexagons,', Object.keys(groups).length, 'groups,', Math.round(svg.length / 1024), 'KB');
+console.log(cells.length, 'dots,', Object.keys(groups).length, 'groups,', Math.round(svg.length / 1024), 'KB');
 console.log([...new Set(cells.flatMap(c => [...c.a]))].sort().join(' '));

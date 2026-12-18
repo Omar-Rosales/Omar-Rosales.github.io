@@ -27,13 +27,13 @@ Copy a file in `projects/`, rename it, and change the lines between the two `---
 | Line | What it does |
 |---|---|
 | `title`, `description` | the heading and the sentence under it |
-| `order` | position in the list, with 1 first. The first project sits in the middle of the home page hexagons |
-| `featured: true` | makes its hexagon dark and adds it to Selected projects, where it needs `number` and `number-label` |
-| `short` | the name inside its hexagon on the home page. Two or three short words fit best |
+| `order` | position in the list, with 1 first |
+| `featured: true` | makes its point yellow on the home page map and adds it to Selected projects, where it needs `number` and `number-label` |
+| `short` | its name on the home page map. Two or three short words fit best |
 | `area` | the place on the small map, and the row it counts toward on the Projects page. Use `us`, a state such as `new-mexico`, a list such as `[arizona, texas]`, or `houston`, `harris`, `border` or `cities` |
 | `place` | the same area in words |
 | `themes` | the filters it appears under. Choose from Informatics, Modeling, Clinical data, Maps and Registries |
-| `org`, `data`, `methods`, `tools` | the facts under the heading. Leave one out and it does not appear |
+| `org`, `data`, `methods`, `tools` | the facts under the heading. Leave one out and it does not appear. Together with `themes`, they decide where the project sits on the home page map |
 
 A Jupyter notebook works too. Save it in `projects/` with its output, and put the same lines in a raw cell at the top.
 
@@ -51,4 +51,4 @@ The download is made from `cv.qmd`, which reuses the text and lists above. It is
 
 ## Credits
 
-Fonts are [National Park](https://github.com/benhoepner/National-Park) and [Public Sans](https://github.com/uswds/public-sans), both under the SIL Open Font License. State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/).
+Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/).

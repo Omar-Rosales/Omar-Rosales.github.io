@@ -24,7 +24,7 @@ listing:
 ::: {}
 ```{=html}
 <h1>Publications</h1>
-<p class="lede"><span data-n="#listing-papers .papers > li">23</span> peer-reviewed papers since 2020, on kidney care, digital health, neighborhoods, the environment and cancer, plus <a href="#presentations"><span data-n="#listing-talks .papers > li">34</span> conference presentations</a>. Each hexagon is one paper.</p>
+<p class="lede"><span data-n="#listing-papers .papers > li">23</span> peer-reviewed papers since 2020, on kidney care, digital health, neighborhoods, the environment and cancer, plus <a href="#presentations"><span data-n="#listing-talks .papers > li">34</span> conference presentations</a>. Each dot is one paper.</p>
 ```
 :::
 

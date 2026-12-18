@@ -6,7 +6,7 @@ twitter-card:
   title: "Omar Rosales, health informatics and data science"
 description: "Biomedical informatician and epidemiologist in the Denver area. Data pipelines, maps and forecasts for health research."
 image: assets/img/share-card.png
-image-alt: "Omar Rosales. Data pipelines, maps and forecasts for health research."
+image-alt: "Omar Rosales, MPH, MS. Data pipelines, maps and forecasts for health research."
 html-math-method: plain
 listing:
   - id: comb
@@ -14,7 +14,7 @@ listing:
       - "projects/*.qmd"
       - "projects/*.ipynb"
     sort: "order"
-    template: templates/honeycomb.ejs
+    template: templates/terrain.ejs
   - id: featured
     contents:
       - "projects/*.qmd"
@@ -50,7 +50,7 @@ include-in-header:
 :::
 
 ```{=html}
-<p class="combsay" id="combsay" aria-live="polite">Each hexagon is a project. The dark ones are a good place to start.</p>
+<p class="combsay" id="combsay" aria-live="polite">Each point is a project, and projects with similar data and methods sit near each other. The yellow ones are a good place to start.</p>
 <div class="chips" id="combpick" role="group" aria-label="Light up one type of work">
 <button type="button" value="" aria-pressed="true">All work</button>
 <button type="button" value="Informatics" aria-pressed="false">Informatics</button>

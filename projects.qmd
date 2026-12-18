@@ -30,7 +30,7 @@ listing:
 ::: {.side}
 ```{=html}
 <h2>Where they took place</h2>
-<p>Each hexagon is a project. Choose a place to see only its projects.</p>
+<p>Each dot is a project. Choose a place to see only its projects.</p>
 ```
 
 ::: {#places}

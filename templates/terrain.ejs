@@ -1,0 +1,78 @@
+```{=html}
+<%
+// One point per project. The template compares the themes, data, methods and tools written on each
+// project page, and puts projects that have more in common closer together. Add a project and it finds its own place.
+const alike = function(items) {
+  const stop = new Set('and with of in the for over to from on by an level without linked data analysis measures records'.split(' ')), n = items.length;
+  const words = s => String(s || '').toLowerCase().replace(/[^a-z* -]+/g, ' ').split(/[\s-]+/).filter(w => w.length > 2 && !stop.has(w)).map(w => w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1'));
+  const bags = items.map(p => { const b = {}, add = (k, w) => { b[k] = Math.max(b[k] || 0, w); };
+    [].concat(p.themes || []).forEach(t => add('theme ' + t, 1.6));
+    String(p.tools || '').toLowerCase().split(',').map(t => t.trim().replace(/\.js$/, '')).filter(Boolean).forEach(t => add('tool ' + t, 1.3));
+    words(p.methods).forEach(w => add(w, 1)); words(p.data).forEach(w => add(w, .8)); return b; });
+  const df = {}; bags.forEach(b => Object.keys(b).forEach(k => { df[k] = (df[k] || 0) + 1; }));
+  const vec = bags.map(b => { const v = {}; let s = 0; for (const k in b) { v[k] = b[k] * Math.log(1 + n / df[k]) * (df[k] === 1 ? .3 : 1); s += v[k] ** 2; } for (const k in v) v[k] /= Math.sqrt(s) || 1; return v; });
+  return vec.map(a => vec.map(b => { let s = 0; for (const k in a) if (b[k]) s += a[k] * b[k]; return s; }));
+}
+const place = function(items, sim, o) {
+  const n = items.length, { W, H, cw, lh, chars, r, big } = o, idx = items.map((_, i) => i);
+  const wrap = t => {
+    const w = t.split(' '), k = Math.min(w.length, Math.ceil(t.length / chars)); let best = [t];
+    if (k === 2) for (let i = 1; i < w.length; i++) { const c = [w.slice(0, i).join(' '), w.slice(i).join(' ')]; if (best.length === 1 || Math.max(...c.map(x => x.length)) < Math.max(...best.map(x => x.length))) best = c; }
+    return k > 2 ? w : best;
+  };
+  const box = items.map(p => { const ls = wrap(p.short || p.title), R = p.featured ? big : r; return { ls, R, w: Math.max(...ls.map(l => l.length)) * cw + o.padX, up: R + o.padY, dn: R + o.gap + ls.length * lh + o.padY }; });
+  const top = Math.max(...idx.flatMap(i => idx.filter(j => j !== i).map(j => sim[i][j])));
+  const far = idx.map(i => idx.map(j => i === j ? 0 : .22 + .9 * (1 - sim[i][j] / top) ** 1.6));
+  const order = idx.map(i => idx.filter(j => j !== i).sort((a, b) => sim[i][b] - sim[i][a]));
+  const run = (angle, flip) => {
+    // classical scaling gives a starting picture that never changes from build to build
+    const D = far.map(x => x.map(v => v * v)), rm = D.map(x => x.reduce((a, b) => a + b) / n), gm = rm.reduce((a, b) => a + b) / n, B = D.map((x, i) => x.map((v, j) => -.5 * (v - rm[i] - rm[j] + gm)));
+    const eig = M => { let v = idx.map(i => Math.sin(i * 1.7 + 1)), l = 0; for (let k = 0; k < 120; k++) { const u = M.map(q => q.reduce((s, x, j) => s + x * v[j], 0)); l = Math.hypot(...u) || 1; v = u.map(x => x / l); } return [l, v]; };
+    const [l1, v1] = eig(B), [l2, v2] = eig(B.map((q, i) => q.map((x, j) => x - l1 * v1[i] * v1[j])));
+    const c = Math.cos(angle), s = Math.sin(angle), P = idx.map(i => { const a = v1[i] * Math.sqrt(l1), b = v2[i] * Math.sqrt(l2) * flip; return [a * c - b * s, a * s + b * c]; });
+    const fit = (k, lo, hi) => { const a = Math.min(...P.map(p => p[k])), b = Math.max(...P.map(p => p[k])); return P.map(p => lo + (p[k] - a) / (b - a) * (hi - lo)); };
+    const X = fit(0, W * .12, W * .88), Y = fit(1, H * .06, H * .86), T = 420;
+    for (let t = 0; t < T; t++) {
+      const heat = .05 * (1 - t / T) + .002;
+      const gx = Array(n).fill(0), gy = Array(n).fill(0);
+      for (const i of idx) for (let j = i + 1; j < n; j++) {
+        const dx = (X[j] - X[i]) / W, dy = (Y[j] - Y[i]) / H, d = Math.hypot(dx, dy) || .01, k = (d - far[i][j] * o.spread) / d / far[i][j] ** 2;
+        gx[i] += k * dx * W; gy[i] += k * dy * H; gx[j] -= k * dx * W; gy[j] -= k * dy * H;
+      }
+      for (const i of idx) { X[i] += heat * gx[i] / 5; Y[i] += heat * gy[i] / 5; }
+      for (let rep = 0; rep < 3; rep++) {
+        for (const i of idx) for (let j = i + 1; j < n; j++) {
+          const a = box[i], b = box[j], ox = (a.w + b.w) / 2 - Math.abs(X[j] - X[i]), ca = Y[i] + (a.dn - a.up) / 2, cb = Y[j] + (b.dn - b.up) / 2, oy = (a.up + a.dn + b.up + b.dn) / 2 - Math.abs(cb - ca);
+          if (ox > 0 && oy > 0) { if (ox * .7 < oy) { const q = (X[j] >= X[i] ? 1 : -1) * ox / 2; X[i] -= q; X[j] += q; } else { const q = (cb >= ca ? 1 : -1) * oy / 2; Y[i] -= q; Y[j] += q; } }
+        }
+        for (const i of idx) {
+          const u = (X[i] - W / 2) / (W / 2 - box[i].w / 2), v = (Y[i] - (H + box[i].up - box[i].dn) / 2) / ((H - box[i].up - box[i].dn) / 2), q = (Math.abs(u) ** 3.2 + Math.abs(v) ** 3.2) ** (1 / 3.2);
+          if (q > 1) { X[i] = W / 2 + (X[i] - W / 2) / q; Y[i] = (H + box[i].up - box[i].dn) / 2 + (Y[i] - (H + box[i].up - box[i].dn) / 2) / q; }
+        }
+      }
+    }
+    // score: like projects near each other, no overlaps, no large hole
+    let rank = 0, over = 0, hole = 0;
+    for (const i of idx) { const near = idx.filter(j => j !== i).sort((a, b) => Math.hypot(X[a] - X[i], Y[a] - Y[i]) - Math.hypot(X[b] - X[i], Y[b] - Y[i])); order[i].slice(0, 3).forEach((j, q) => { rank += near.indexOf(j) * (1 - q * .2); }); }
+    for (const i of idx) for (let j = i + 1; j < n; j++) if ((box[i].w + box[j].w) / 2 - Math.abs(X[j] - X[i]) > 2 && Math.min(Y[i] + box[i].dn, Y[j] + box[j].dn) - Math.max(Y[i] - box[i].up, Y[j] - box[j].up) > 2) over++;
+    for (let x = W * .15; x < W * .86; x += W / 24) for (let y = H * .12; y < H * .86; y += H / 24) hole = Math.max(hole, Math.min(...idx.map(i => Math.hypot(Math.max(0, Math.abs(x - X[i]) - box[i].w / 2), Math.max(0, Y[i] - box[i].up - y, y - Y[i] - box[i].dn)))));
+    let flat = 0; for (const A of [X, Y]) for (const i of idx) if (idx.filter(j => j !== i && Math.abs(A[j] - A[i]) < 5).length > 1) flat++;
+    return { X, Y, rank: rank / n / 2.4, over, hole, flat, score: flat * .12 + rank / n / 2.4 + over * 5 + hole / Math.min(W, H) * o.holes };
+  };
+  let best; for (let a = 0; a < 12; a++) for (const f of [1, -1]) { const q = run(a * Math.PI / 6, f); if (!best || q.score < best.score) best = q; }
+  return { ...best, box };
+}
+const list = [...items], sim = alike(list), f = v => +v.toFixed(2);
+const A = place(list, sim, { W: 660, H: 600, cw: 7.1, lh: 16, chars: 14, r: 6, big: 10, padX: 16, padY: 8, gap: 7, spread: .6, holes: 5 });
+const B = place(list, sim, { W: 350, H: 590, cw: 6.3, lh: 14.5, chars: 14, r: 5, big: 8, padX: 8, padY: 6, gap: 5, spread: .66, holes: 5 });
+const near = i => sim[i].map((v, j) => [v, j]).filter(x => x[1] !== i).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]).join(' ');
+%>
+<div class="terrain">
+<canvas aria-hidden="true"></canvas>
+<ul>
+<% list.forEach((p, i) => { %>
+<li style="--x1:<%- f(A.X[i] / 6.6) %>;--y1:<%- f(A.Y[i] / 6) %>;--x2:<%- f(B.X[i] / 3.5) %>;--y2:<%- f(B.Y[i] / 5.9) %>"><a href="<%= p.path %>" title="<%- p.title %>" data-tags="<%- (p.themes || []).join('|') %>" data-near="<%- near(i) %>"<% if (p.featured) { %> class="top"<% } %>><i></i><span><% A.box[i].ls.forEach((l, k) => { %><% if (k) { %> <br><% } %><%- l %><% }) %></span></a></li>
+<% }) %>
+</ul>
+</div>
+```

@@ -8,19 +8,102 @@
   // Totals written in the text
   $$('[data-n]').forEach(s => { s.textContent = $$(s.dataset.n).length; });
 
-  // Home page honeycomb: light up one type of work
-  const pick = $('#combpick'), say = $('#combsay');
-  if (pick) {
-    const cells = $$('.comb a'), rest = say.textContent;
+  // Home page map. The contour lines show where projects crowd together, like a density plot.
+  // They are drawn here so they can follow the points: on load, when a type of work is chosen, and under the pointer.
+  const land = $('.terrain');
+  if (land) {
+    const cv = $('canvas', land), g = cv.getContext('2d'), pick = $('#combpick'), say = $('#combsay'), rest = say.textContent;
+    const nodes = $$('li', land), links = $$('a', land), name = a => $('span', a).textContent.replace(/\s+/g, ' ').trim();
+    const near = links.map(a => a.dataset.near.split(' ').map(Number)), base = links.map(a => a.classList.contains('top') ? 1.6 : 1);
+    const colors = ['#4b2f80', '#49408c', '#425392', '#386794', '#2d7a92', '#238d8f', '#22a286', '#42b972', '#78cd52', '#b5db32', '#ece41f'], levels = [.05, .13, .25, .4, .56, .735, .92, 1.16, 1.42, 1.7, 2.05];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let now = base.slice(), goal = base.slice(), hot = -1, glow = 0, grow = 1, born = 0, frame = 0, last = 0, home = [], size = {};
+
+    const measure = () => {
+      const W = land.clientWidth, w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+      size = { w, h, W, bw: Math.max(34, Math.min(54, W * .08)), step: w > 700 ? 7 : 6, d };
+      cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0);
+      home = nodes.map(li => [li.offsetLeft - cv.offsetLeft, li.offsetTop - cv.offsetTop]);
+    };
+    // Where each point is right now. On load they spread out from one crowd, the way similarity maps settle.
+    const ease = t => 1 - (1 - t) ** 3, spot = i => {
+      if (grow >= 1) return home[i];
+      const c = [cv.clientWidth / 2, cv.clientHeight / 2], t = ease(Math.max(0, Math.min(1, grow * 1.35 - i * .35 / nodes.length))), x = home[i][0] - c[0], y = home[i][1] - c[1], turn = (1 - t) * 1.1, k = .1 + .9 * t;
+      return [c[0] + k * (x * Math.cos(turn) - y * Math.sin(turn)), c[1] + k * (x * Math.sin(turn) + y * Math.cos(turn))];
+    };
+    const draw = () => {
+      const { w, h, bw, step } = size, nx = Math.ceil(w / step) + 1, ny = Math.ceil(h / step) + 1, F = new Float32Array(nx * ny), at = nodes.map((_, i) => spot(i)), soft = 2 * bw * bw;
+      at.forEach(([x, y], k) => {
+        const gx = new Float32Array(nx); for (let i = 0; i < nx; i++) gx[i] = Math.exp(-((i * step - x) ** 2) / soft);
+        for (let j = 0; j < ny; j++) { const q = now[k] * Math.exp(-((j * step - y) ** 2) / soft); if (q > .002) for (let i = 0, o = j * nx; i < nx; i++) F[o + i] += q * gx[i]; }
+      });
+      // Peaks and dips, so that specks too small to read as a ring can be left out
+      const ends = [];
+      for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
+        const o = j * nx + i, v = F[o]; if (v < .04) continue;
+        const round = [o - 1, o + 1, o - nx, o + nx, o - nx - 1, o - nx + 1, o + nx - 1, o + nx + 1].map(q => F[q]);
+        if (round.every(q => q <= v)) ends.push([i, j, v, 1]); else if (round.every(q => q >= v)) ends.push([i, j, v, -1]);
+      }
+      g.clearRect(0, 0, w, h); g.lineWidth = 1.25; g.lineJoin = g.lineCap = 'round';
+      levels.forEach((c, n) => {
+        g.beginPath(); g.strokeStyle = colors[n];
+        const skip = new Set();
+        for (const [i, j, v, up] of ends) {
+          if ((v - c) * up <= 0 || (v - c) * up > .12 * v) continue;
+          const seen = new Set([j * nx + i]), todo = [...seen];
+          while (todo.length && seen.size < 20) { const q = todo.pop(); for (const z of [q - 1, q + 1, q - nx, q + nx]) if (!seen.has(z) && (F[z] - c) * up > 0) { seen.add(z); todo.push(z); } }
+          if (!todo.length) seen.forEach(q => [q, q - 1, q - nx, q - nx - 1].forEach(z => skip.add(z)));
+        }
+        for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+          const o = j * nx + i, a = F[o], b = F[o + 1], e = F[o + nx], d = F[o + nx + 1], k = (a > c) * 8 | (b > c) * 4 | (d > c) * 2 | (e > c) * 1;
+          if (!k || k === 15 || skip.has(o)) continue;
+          const x = i * step, y = j * step, T = () => [x + step * (c - a) / (b - a), y], R = () => [x + step, y + step * (c - b) / (d - b)], B = () => [x + step * (c - e) / (d - e), y + step], L = () => [x, y + step * (c - a) / (e - a)];
+          const line = (p, q) => { g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); };
+          if (k === 1 || k === 14) line(L(), B()); else if (k === 2 || k === 13) line(B(), R()); else if (k === 3 || k === 12) line(L(), R()); else if (k === 4 || k === 11) line(T(), R());
+          else if (k === 6 || k === 9) line(T(), B()); else if (k === 7 || k === 8) line(L(), T()); else if (k === 5) { line(L(), T()); line(B(), R()); } else { line(T(), R()); line(L(), B()); }
+        }
+        g.stroke();
+      });
+      if (hot >= 0 && glow > .02) { g.strokeStyle = 'rgba(253,231,37,' + .85 * glow + ')'; g.lineWidth = 1.5; g.beginPath(); near[hot].forEach(j => { g.moveTo(...at[hot]); g.lineTo(...at[j]); }); g.stroke(); }
+      if (grow < 1) nodes.forEach((li, i) => { li.style.translate = (at[i][0] - home[i][0]) + 'px ' + (at[i][1] - home[i][1]) + 'px'; });
+    };
+    const tick = t => {
+      const dt = Math.min(50, t - (last || t)); last = t; const k = calm ? 1 : 1 - Math.exp(-dt / 110); let busy = false;
+      if (grow < 1) { born = born || t; grow = Math.min(1, (t - born) / 1700); busy = true; if (grow > .62) land.classList.remove('settling'); if (grow >= 1) nodes.forEach(li => { li.style.translate = ''; }); }
+      now = now.map((v, i) => { const d = goal[i] - v; if (Math.abs(d) < .004) return goal[i]; busy = true; return v + d * k; });
+      const lit = hot >= 0 ? 1 : 0; if (Math.abs(lit - glow) > .01) { glow += (lit - glow) * k; busy = true; } else glow = lit;
+      draw(); frame = busy ? requestAnimationFrame(tick) : 0; if (!busy) last = 0;
+    };
+    const go = () => { if (!frame) frame = requestAnimationFrame(tick); };
+
+    let kind = '';
+    const weigh = () => { goal = links.map((a, i) => (kind ? (tagged(a, kind) ? 1.9 : .3) : base[i]) + (i === hot ? .9 : 0)); go(); };
+    const words = () => kind ? links.filter(c => tagged(c, kind)).length + ' of ' + links.length + ' projects' : rest;
     pick.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      press(pick, b);
-      cells.forEach(c => { c.classList.toggle('on', !!b.value && tagged(c, b.value)); c.classList.toggle('off', !tagged(c, b.value)); });
-      say.textContent = b.value ? cells.filter(c => tagged(c, b.value)).length + ' of ' + cells.length + ' projects' : rest;
+      kind = b.value; press(pick, b);
+      links.forEach(c => { c.classList.toggle('on', !!kind && tagged(c, kind)); c.classList.toggle('off', !tagged(c, kind)); });
+      say.textContent = words(); weigh();
     });
+    const point = (i, speak) => { hot = i; if (speak) say.textContent = i < 0 ? words() : name(links[i]) + ' is most like ' + name(links[near[i][0]]) + ', ' + name(links[near[i][1]]) + ' and ' + name(links[near[i][2]]) + '.'; weigh(); };
+    links.forEach((a, i) => {
+      a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { glow = 0; point(i, true); } });
+      a.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') point(-1, true); });
+      a.addEventListener('focus', () => { glow = 0; point(i, false); }); a.addEventListener('blur', () => point(-1, false));
+    });
+
+    measure();
+    // Settle once, when the map first comes into view
+    if (!calm && 'IntersectionObserver' in window) {
+      grow = 0; land.classList.add('settling');
+      const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) { eye.disconnect(); go(); } }, { threshold: .2 });
+      eye.observe(land);
+      addEventListener('beforeprint', () => { grow = 1; land.classList.remove('settling'); nodes.forEach(li => { li.style.translate = ''; }); });
+    }
+    draw(); new ResizeObserver(() => { measure(); draw(); }).observe(land);
   }
 
-  // Filter buttons above the lists, and the hexagon charts that go with them
+  // Filter buttons above the lists, and the dot charts that go with them
   $$('[data-filter]').forEach(bar => {
     const items = $$(bar.dataset.filter), count = $('#' + bar.dataset.count), places = $('.places'), marks = $$('.stack i, .places i');
     const show = (keep, keepMark) => {
@@ -45,7 +128,7 @@
     });
   });
 
-  // Projects page: pointing at a project lights up its hexagon
+  // Projects page: pointing at a project lights up its dot
   const plist = $('#plist');
   if (plist) {
     const light = id => $$('.places i').forEach(i => i.classList.toggle('on', i.dataset.for === id));
