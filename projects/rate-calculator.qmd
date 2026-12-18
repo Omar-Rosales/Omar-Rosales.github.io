@@ -1,0 +1,44 @@
+---
+title: "Age-adjusted rate calculator"
+short: "Rate calculator"
+description: "A free web tool, with a Python twin, for comparing disease rates between younger and older places."
+order: 0
+featured: true
+chart: true
+live: "rate-calculator/index.html"
+live-label: "Open the calculator"
+image: ../assets/img/rate-calculator-card.png
+image-alt: "Age-adjusted rate calculator, with a chart of rates and confidence intervals for four example counties."
+place: "Any place with case counts"
+themes: [Informatics, Registries]
+data: "Case counts and populations that you bring"
+methods: "Direct age adjustment, gamma confidence intervals, small-count suppression"
+tools: "Python, pandas, SciPy, JavaScript"
+---
+
+## Why it is useful
+
+A county with many retirees will almost always have a higher cancer rate than a college town. That says more about age than about risk. Adjusting for age fixes the comparison, but for a table of your own it usually means writing code or trusting a spreadsheet.
+
+Here you paste the table and get rates that can be compared, with confidence intervals and a chart.
+
+## What it does
+
+- Reads tables from Excel, SEER*Stat or CDC WONDER, finds the right columns and tells you what it left out.
+- Works with any age groups, and adjusts to the 2000 U.S. standard population or to two world standards.
+- Flags counts under 16, the limit in U.S. Cancer Statistics. The limits for Medicare data and CDC WONDER are in the settings.
+- Gives the results back as a table for Word or Excel, with the flagged numbers left out and a sentence for your methods section.
+
+## How it works
+
+The page does all the arithmetic in the browser and uses no outside libraries. Health counts are never uploaded, because there is nowhere to upload them to.
+
+The Python version has the same functions for pandas tables, and automated tests keep the two in step. You can [read the code](../rate-calculator/index.qmd#the-same-thing-in-python) on the calculator's page.
+
+## How it was checked
+
+- It gives both answers in [SEER’s worked example](https://seer.cancer.gov/seerstat/tutorials/aarates/step3.html) of an age-adjusted rate.
+- It gives all five confidence intervals in the [1997 paper](https://wonder.cdc.gov/controller/pdf/FayFeuerConfidenceIntervals.pdf) that introduced the method.
+- It matches the epitools package for R on 300 random tables.
+
+This is an independent project. It is not a product of the National Cancer Institute or the CDC.

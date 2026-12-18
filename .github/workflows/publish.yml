@@ -26,6 +26,11 @@ jobs:
       - name: Get the files
         uses: actions/checkout@v7
 
+      # The calculator has to give the right answers before anything goes online
+      - name: Check the calculator
+        run: |
+          node --test rate-calculator/tests/*.test.mjs
+
       - name: Find the web address
         id: pages
         uses: actions/configure-pages@v6

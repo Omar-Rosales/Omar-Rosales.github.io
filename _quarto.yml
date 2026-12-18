@@ -5,6 +5,7 @@ project:
     - "*.qmd"
     - "projects/*.qmd"
     - "projects/*.ipynb"
+    - "rate-calculator/index.qmd"
   resources:
     - assets/img/share-card.png
     - omar-rosales-cv.pdf
@@ -12,6 +13,7 @@ project:
     - assets/fonts/source-sans.woff2
     - assets/img/colorado-at-a-glance*
     - dashboards/*.html
+    - rate-calculator/*.js
     - robots.txt
     - .nojekyll
 

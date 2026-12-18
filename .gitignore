@@ -6,3 +6,4 @@ node_modules/
 .idea/
 
 **/*.quarto_ipynb
+__pycache__/

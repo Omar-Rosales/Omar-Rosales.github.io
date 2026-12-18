@@ -12,6 +12,10 @@ $if(area)$
 <figure class="locator $for(area)$at-$area$$sep$ $endfor$" role="img" aria-label="Map with the study area highlighted. $place$.">
 $map.html()$
 </figure>
+$elseif(chart)$
+<figure class="chart">
+$rate-chart.html()$
+</figure>
 $endif$
 </div>
 </header>

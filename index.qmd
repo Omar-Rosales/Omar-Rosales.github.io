@@ -78,6 +78,17 @@ include-in-header:
 ::::
 :::::
 
+```{=html}
+<div class="band sea tryit"><div class="wrap">
+<div>
+<h2>Try the rate calculator</h2>
+<p>Crude cancer rates mostly show which place is older. This free tool adjusts your rates for age, adds the confidence intervals and warns you when a count is too small to publish.</p>
+<p class="actions"><a class="btn-main" href="rate-calculator/index.html">Open the calculator</a></p>
+</div>
+{{< include templates/rate-chart.html >}}
+</div></div>
+```
+
 ::::: {.band .deep}
 :::: {.wrap}
 

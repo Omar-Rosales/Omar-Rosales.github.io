@@ -5,12 +5,12 @@
   const tagged = (el, v) => !v || el.dataset.tags.split('|').includes(v);
   const press = (bar, b) => $$('button', bar).forEach(x => x.setAttribute('aria-pressed', x === b));
 
-  // About page timeline. The marks appear once, from the oldest to the newest, when it comes into view.
-  const path = $('.path');
-  if (path && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    path.classList.add('wait');
-    new IntersectionObserver((seen, eye) => { if (seen.some(e => e.isIntersecting)) { path.classList.remove('wait'); eye.disconnect(); } }, { threshold: .25 }).observe(path);
-  }
+  // Pictures that move once, when they come into view. On the About page timeline the marks appear from the oldest
+  // to the newest. In the rate chart the dots go from the crude rate to the age-adjusted one.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) $$('.path, .rates[data-once]').forEach(pic => {
+    pic.classList.add('wait');
+    new IntersectionObserver((seen, eye) => { if (seen.some(e => e.isIntersecting)) { eye.disconnect(); setTimeout(() => pic.classList.remove('wait'), pic.dataset.once === undefined ? 0 : 500); } }, { threshold: .25 }).observe(pic);
+  });
 
   // Totals written in the text
   $$('[data-n]').forEach(s => { s.textContent = $$(s.dataset.n).length; });

@@ -1,0 +1,141 @@
+---
+pagetitle: "Age-adjusted rate calculator"
+description: "Paste case counts and populations by age. Get age-adjusted rates, confidence intervals and a warning when a count is too small to publish. Free, and your numbers stay in your browser."
+image: ../assets/img/rate-calculator-card.png
+image-alt: "Age-adjusted rate calculator, with a chart of rates and confidence intervals for four example counties."
+html-math-method: plain
+css: calculator.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+      <link rel="modulepreload" href="rates.js"><link rel="modulepreload" href="table.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea calcband"><div class="wrap">
+<div class="calchead">
+<h1>Age-adjusted rate calculator</h1>
+<p class="lede">Paste case counts and populations by age. You get age-adjusted rates, confidence intervals and a warning when a count is too small to publish.</p>
+</div>
+<noscript><p class="lede">The calculator needs JavaScript, which is turned off in this browser.</p></noscript>
+
+<div class="calc" id="calc">
+<section class="sheet" aria-labelledby="h-data">
+<h2 id="h-data">Your data</h2>
+<div class="say" id="say" role="status"></div>
+
+<div class="ways">
+<button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Paste a table</button>
+<button type="button" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden aria-label="CSV file">
+<details class="menu" id="blank"><summary>Start blank</summary><div role="group" aria-label="Age groups for the blank table">
+<button type="button" value="18">18 groups, every 5 years</button>
+<button type="button" value="19">19 groups, with under 1 apart</button>
+<button type="button" value="20">20 groups, up to 90+</button>
+<button type="button" value="11">11 groups, every 10 years</button>
+</div></details>
+</div>
+<div class="paste" id="drawer" hidden>
+<label for="paste">Paste the cells here</label>
+<textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="County&#9;Age&#9;Cases&#9;Population&#10;Adams&#9;45-49&#9;12&#9;34,567&#10;Adams&#9;50-54&#9;19&#9;33,210"></textarea>
+<p class="help" id="paste-help">Copy them from Excel, SEER*Stat or any table. It needs an age, a cases and a population column.</p>
+</div>
+<p class="help">Nothing is uploaded. Your numbers stay in this browser.</p>
+
+<button type="button" class="textbtn" id="reveal" aria-expanded="false" aria-controls="numbers">See and edit the numbers</button>
+<div class="numbers" id="numbers"><div class="tabs" id="tabs"></div><div class="cells" id="grid"></div></div>
+</section>
+
+<section class="out" aria-labelledby="h-out">
+<div class="top"><h2 id="h-out">Results</h2><div class="chips" id="sort" role="group" aria-label="Order of the groups"><button type="button" value="" aria-pressed="true">As entered</button><button type="button" value="high" aria-pressed="false">Highest first</button></div></div>
+<p class="setline" id="setline"></p>
+<details class="settings" id="settings"><summary>Change the settings</summary>
+<div class="fields">
+<p><label for="o-standard">Standard population</label><select id="o-standard"><option value="us2000">2000 U.S. standard</option><option value="who">World, WHO 2000 to 2025</option><option value="segi">World, Segi 1960</option></select></p>
+<p><label for="o-rule">Flag small counts</label><select id="o-rule"><option value="uscs">Under 16, cancer statistics</option><option value="medicare">1 to 10, Medicare data</option><option value="wonder">1 to 9, CDC WONDER</option><option value="own">Another limit</option></select></p>
+<p id="ownbox" hidden><label for="o-own">Flag counts from 1 to</label><input id="o-own" inputmode="numeric" autocomplete="off" value="5"></p>
+<p><label for="o-per">Rates per</label><select id="o-per"><option value="1000">1,000 people</option><option value="10000">10,000 people</option><option value="100000" selected>100,000 people</option><option value="1000000">1,000,000 people</option></select></p>
+<p><label for="o-level">Confidence level</label><select id="o-level"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></p>
+<p><label for="o-method">Interval method</label><select id="o-method"><option value="tiwari">Tiwari and others, 2006</option><option value="fay-feuer">Fay and Feuer, 1997</option></select></p>
+</div></details>
+
+<p class="key"><span><i class="dot"></i><span id="key-level">Age-adjusted rate and 95% interval</span></span><span><i class="ring"></i>Crude rate</span></p>
+<div class="rates" id="forest"></div>
+<div class="notes" id="notes"></div>
+
+<div class="take" id="take">
+<p class="hide" id="hidebox"><label><input type="checkbox" id="hide" checked> Leave out the numbers of flagged groups</label></p>
+<p class="actions"><button type="button" class="btn-main" id="copy">Copy the table</button><button type="button" class="btn-line" id="save">Download CSV</button></p>
+<div class="cite"><h3>For your methods section</h3><p id="methods"></p><button type="button" class="plainbtn" id="copymethods">Copy this text</button></div>
+</div>
+<p class="sr" id="live" role="status"></p>
+</section>
+</div>
+</div></header>
+<script type="module" src="page.js"></script>
+```
+
+## Why adjust for age
+
+Cancer is mostly a disease of older people. A county with many retirees will have a high crude rate even when its residents are at ordinary risk for their age. Age adjustment asks what each rate would be if every place had the same mix of ages.
+
+In the example, Chestnut has the highest crude rate. Once age is taken into account it has the lowest rate of the three larger counties, and Alder, where many students live, moves to the top.
+
+## Getting your table ready
+
+- Use one row for each age group, with the cases and the population. Add a column for the county, sex or year if you have several groups.
+- Keep the rows with 0 cases. Those people still count in the population.
+- To combine years, leave out the year column. Rows for the same group and age are added together.
+- Any age groups work with the U.S. and WHO standards, such as 45-49, 18-64 or 65+. If some ages are left out, the rate covers only the ages you have.
+
+## How the numbers are worked out
+
+Each age group’s rate is multiplied by that group’s share of a standard population, and the results are added up. This is the direct method, with the [formulas that SEER*Stat documents](https://seer.cancer.gov/help/seerstat/equations-and-algorithms/rate-algorithms). The [standard populations](https://seer.cancer.gov/stdpopulations/) also come from SEER.
+
+The confidence intervals use the gamma method of Fay and Feuer, with the change that Tiwari and colleagues proposed in 2006. The original is in the settings. It gives wider intervals when a very small age group carries a lot of weight.
+
+## When a count is too small
+
+A rate based on a handful of cases can swing widely from year to year, and it can point to the people behind it. [U.S. Cancer Statistics](https://www.cdc.gov/united-states-cancer-statistics/technical-notes/suppression.html) does not show counts under 16 or the rates based on them, so that is the starting setting.
+
+Other sources have other limits. With [Medicare data](https://resdac.org/node/1506) you may not show a count from 1 to 10, and [CDC WONDER](https://wonder.cdc.gov/wonder/help/ucd-expanded.html) holds back 1 to 9 deaths. Your data agreement may be stricter, so check it before you publish.
+
+If only one group is held back and you also give a total, readers can subtract their way to the missing number. The calculator warns you when that could happen.
+
+## The same thing in Python
+
+The page has a Python twin that works on a pandas table and gives the same answers.
+
+```python
+import pandas as pd
+from age_adjusted_rates import adjusted_rates
+
+# The table has the columns county, age, cases and population
+counts = pd.read_csv("counts.csv")
+adjusted_rates(counts, by="county")
+```
+
+<details class="code">
+<summary>Show the whole module</summary>
+
+```{.python filename="age_adjusted_rates.py"}
+{{< include age_adjusted_rates.py >}}
+```
+
+</details>
+
+## How it was checked
+
+- It gives both answers in [SEER’s worked example](https://seer.cancer.gov/seerstat/tutorials/aarates/step3.html), 130.934 with 19 age groups and 130.998 with 20.
+- It gives all five rates and intervals in the table that introduced the gamma method (Fay and Feuer, 1997).
+- It matches the epitools package for R on 300 random tables.
+- The page and the Python version agree on 20,000 random tables.
+
+This is an independent tool. It is not a product of the National Cancer Institute or the CDC.
+
+## Sources
+
+::: {.sources}
+- Fay MP, Feuer EJ. [Confidence intervals for directly standardized rates: a method based on the gamma distribution](https://doi.org/10.1002/%28SICI%291097-0258%2819970415%2916:7%3C791::AID-SIM500%3E3.0.CO;2-%23). *Stat Med.* 1997;16(7):791-801. CDC has a [free copy](https://wonder.cdc.gov/controller/pdf/FayFeuerConfidenceIntervals.pdf).
+- Tiwari RC, Clegg LX, Zou Z. [Efficient interval estimation for age-adjusted cancer rates](https://doi.org/10.1177/0962280206070621). *Stat Methods Med Res.* 2006;15(6):547-569.
+- Standard populations from the [SEER Program](https://seer.cancer.gov/stdpopulations/). The 2000 U.S. standard is in single years of age, from Census report P25-1130.
+:::

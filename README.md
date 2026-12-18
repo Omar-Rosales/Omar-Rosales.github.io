@@ -13,6 +13,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | A project | its file in `projects/` |
 | The picture on the About page | `data/timeline.yml` for jobs and degrees. Papers are added by themselves |
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
+| The rate calculator | the folder `rate-calculator/`, described below |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |
 | Name and credentials at the top of every page | `title` under `navbar` in `_quarto.yml`. The CV has its own copy at the top of `cv.qmd` |
@@ -30,15 +31,34 @@ Copy a file in `projects/`, rename it, and change the lines between the two `---
 |---|---|
 | `title`, `description` | the heading and the sentence under it |
 | `order` | position in the list, with 1 first |
-| `featured: true` | makes its point yellow on the home page map and adds it to Selected projects, where it needs `number` and `number-label` |
+| `featured: true` | makes its point yellow on the home page map. With `number` and `number-label`, it also appears under Selected projects |
 | `short` | its name on the home page map. Two or three short words fit best |
 | `area` | the place on the small map, and the row it counts toward on the Projects page. Use `us`, a state such as `new-mexico`, a list such as `[arizona, texas]`, or `houston`, `harris`, `border` or `cities` |
 | `place` | the same area in words |
 | `themes` | the filters it appears under. Choose from Informatics, Modeling, Clinical data, Maps and Registries |
 | `live`, `live-label` | adds a button that opens a working version. Put that page in `dashboards/` |
+| `chart: true` | shows the rate chart at the top instead of a map. Only the calculator uses it |
 | `org`, `data`, `methods`, `tools` | the facts under the heading. Leave one out and it does not appear. Together with `themes`, they decide where the project sits on the home page map |
 
 A Jupyter notebook works too. Save it in `projects/` with its output, and put the same lines in a raw cell at the top.
+
+## The rate calculator
+
+Everything is in `rate-calculator/`.
+
+| File | What it does |
+|---|---|
+| `index.qmd` | the words on the page |
+| `age_adjusted_rates.py` | the Python version, shown in full on the page |
+| `rates.js` | the same arithmetic for the page |
+| `table.js` | reads a pasted table, finds its columns and explains mistakes |
+| `page.js` | everything people see and press, and the example with four made-up counties |
+| `calculator.css` | how it looks. The chart is styled in `styles/site.scss`, because the home page shows it too |
+| `tests/` | published answers, answers from the Python version, and tables in many layouts |
+
+The tests run each time the site is published. If one fails, nothing goes online and GitHub sends an email. To run them on your computer, use `node --test rate-calculator/tests/*.test.mjs`.
+
+After changing the Python, run `python rate-calculator/tests/make_cases.py` and make the same change in `rates.js` until the tests pass. After changing the example, run `node tools/make_rate_chart.mjs`, which redraws the chart on the home page.
 
 ## Add a paper
 

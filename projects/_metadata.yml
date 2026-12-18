@@ -4,5 +4,6 @@ format:
     template-partials:
       - ../templates/title-block.html
       - ../templates/map.html
+      - ../templates/rate-chart.html
     include-after-body:
       - ../assets/more-projects.html

@@ -302,6 +302,53 @@ main .dots a { display: flex; flex-direction: column-reverse; gap: 5px; height: 
 .dots i { width: 20px; height: 20px; border-radius: 50%; background: var(--c); }
 main .dots a:hover i { background: #fff; }
 
+// ---- rate chart ----
+// Used by the calculator, its project page and the home page. Every position is a percentage.
+.rates { --mark: #35b779; container-type: inline-size; }
+.rates .line, .rates .axis { display: grid; grid-template-columns: minmax(0, 10.6rem) minmax(0, 1fr) 7.4rem; column-gap: 22px; align-items: center; }
+.rates .line { min-height: 84px; border-top: 1px solid #ffffff24; } .rates .line:last-child { border-bottom: 1px solid #ffffff24; }
+.rates .what { display: grid; justify-items: start; gap: 2px; padding-block: 12px; line-height: 1.35; }
+.rates .who { font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+.rates .sub { font-size: .9rem; color: var(--haze); }
+.rates .why { font-size: .9rem; font-weight: 600; color: var(--bright); } .rates .why:empty { display: none; }
+.rates .num { text-align: right; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.rates .rate { display: block; font-size: 1.5rem; font-weight: 600; }
+.rates .range { font-size: .9rem; color: var(--haze); white-space: nowrap; }
+.rates .plot { position: relative; align-self: stretch; }
+.rates .plot i { position: absolute; transition: .6s cubic-bezier(.2, .7, .2, 1); transition-property: left, right, width; }
+.rates .ticks i { left: calc(var(--t) * 1%); top: 0; bottom: 0; width: 1px; background: #ffffff1f; transition: none; }
+.rates .shift { left: min(var(--c) * 1%, var(--p) * 1%); right: calc(100% - max(var(--c) * 1%, var(--p) * 1%)); top: calc(50% - .5px); height: 1px; background: #cbc3ea66; }
+.rates .iv { left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); top: calc(50% - 2.5px); height: 5px; border-radius: 5px; background: var(--mark); }
+.rates .plot .dot { left: calc(var(--p) * 1%); top: calc(50% - 8px); width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--mark); box-shadow: 0 0 0 3px var(--night); }
+.rates .plot .ring { left: calc(var(--c) * 1%); top: calc(50% - 7px); width: 14px; height: 14px; margin-left: -7px; border: 2px solid var(--haze); border-radius: 50%; background: var(--night); }
+// Before they move, the dots wait at the crude rate. That is what adjusting for age does.
+.rates .wait .dot, .rates.wait .plot .dot { left: calc(var(--c) * 1%); }
+.rates .wait .iv, .rates.wait .iv { left: calc(var(--c) * 1%); width: 0; }
+.rates .wait .shift, .rates.wait .shift { left: calc(var(--c) * 1%); right: calc(100% - var(--c) * 1%); }
+.rates .flag .iv { background: repeating-linear-gradient(90deg, #8d82bf 0 5px, transparent 5px 9px); border-radius: 0; }
+.rates .flag .dot { background: #8d82bf; } .rates .flag .rate { color: var(--haze); }
+.rates .none .what { grid-column: 1 / -1; } .rates .none .plot, .rates .none .num { display: none; }
+.rates .axis { margin-top: 8px; font-size: .9rem; color: var(--haze); font-variant-numeric: tabular-nums; } .rates .axis:first-child { margin: 0 0 4px; }
+.rates .axis > div { grid-column: 2; position: relative; height: 1.5em; }
+.rates .axis span { position: absolute; left: calc(var(--t) * 1%); transform: translateX(-50%); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 18px 0 12px; max-width: none; font-size: .93rem; color: #e5e0f6; }
+.key > span { display: flex; align-items: center; gap: 9px; } .key i { flex: none; }
+.key .dot { position: relative; width: 14px; height: 14px; border-radius: 50%; background: #35b779; margin-inline: 9px; }
+.key .dot::before { content: ""; position: absolute; left: -9px; right: -9px; top: 5px; height: 4px; border-radius: 4px; background: #35b779; }
+.key .ring { width: 13px; height: 13px; border: 2px solid var(--haze); border-radius: 50%; }
+// When the chart itself is narrow, the name and the rate share a line and the plot goes under them
+@container (max-width: 540px) {
+  .rates .line, .rates .axis { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+  .rates .line { padding-block: 12px 14px; } .rates .what { padding-block: 0; } .rates .num { grid-area: 1 / 2; align-self: start; }
+  .rates .plot { grid-column: 1 / -1; height: 34px; margin-top: 6px; }
+  .rates .axis > div { grid-column: 1 / -1; }
+  .rates .axis .start { transform: none; } .rates .axis .end { transform: translateX(-100%); }
+}
+// The calculator on the home page
+.tryit .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(28px, 5vw, 80px); align-items: center; }
+.tryit p { color: #e5e0f6; } .tryit h2 { margin-bottom: 16px; } .tryit .actions { margin-top: 26px; }
+.phead figure.chart { min-width: 0; }
+
 // ---- CV (cv.qmd, printed to the PDF that visitors download) ----
 .cvhead ul { list-style: none; margin: 0; padding: 0; justify-self: end; }
 .cvhead a { color: inherit; text-decoration-color: var(--bright); } .cvhead a:hover { color: var(--bright); }
@@ -352,7 +399,7 @@ pre.sourceCode { font-size: .86rem; padding: 14px 16px; }
 }
 @media (max-width: 860px) {
   .hero { padding-block: 12px 44px; }
-  .phead .wrap, .me .wrap, .pindex .wrap { grid-template-columns: minmax(0, 1fr); }
+  .tryit .wrap, .phead .wrap, .me .wrap, .pindex .wrap { grid-template-columns: minmax(0, 1fr); }
   .portrait { width: 80px; height: 80px; margin-bottom: 20px; }
   .split, section.level2, .rows.tight > li, .job, footer.footer div.nav-footer { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   section.level2 { row-gap: 0; }
@@ -360,7 +407,7 @@ pre.sourceCode { font-size: .86rem; padding: 14px 16px; }
   section.level2 > h2 { margin-bottom: 12px; }
   .kit, .two { grid-template-columns: minmax(0, 1fr); }
   .facts dl, .facts.wide dl { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .phead figure { max-width: 420px; }
+  .phead figure:not(.chart) { max-width: 420px; }
   .stack { justify-content: flex-start; }
   .pindex .side { position: static; margin-bottom: 26px; padding: 20px; }
   .bigportrait { justify-self: start; width: min(100%, 420px); aspect-ratio: 1.06; object-position: 50% 0; border-radius: 20px; }

@@ -1,0 +1,22 @@
+# Makes sure that the calculator's page and its Python version still give the same answers.
+name: Check the calculator
+
+on:
+  push:
+    paths: ["rate-calculator/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet pandas scipy
+      - run: python rate-calculator/tests/make_cases.py --check
+      - run: node --test rate-calculator/tests/*.test.mjs
