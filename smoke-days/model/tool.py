@@ -35,7 +35,7 @@ def add_smoke(df, place, date, window=(0, 0), kind=None, census=None, source=SIT
     first, last = pd.Timestamp(book["first"], 1, 1), pd.Timestamp(book["through"])
     as_it_came, df = df.index, df.reset_index(drop=True)
     kind, codes, note = _codes(df[place], kind, source)
-    days = _dates(df[date])
+    days = _dates(df[date])[0]
     ids = codes if kind == "county" else _tracts_2020(codes, kind, census, source)
     where = pd.Series("counties", ids.index) if kind == "county" else ids.str[:2]
     out = pd.DataFrame({c: pd.Series(pd.NA, df.index, "Int64") for c in COLUMNS[:4] + COLUMNS[6:7]}, columns=COLUMNS)

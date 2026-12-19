@@ -93,9 +93,11 @@ def _digits(text):
     return text if text.isdecimal() else ""
 
 
-def _zip(text):
-    """The five digits of a ZIP code, also from 80045-1234 and from one that lost its first zeros"""
-    m = re.fullmatch(r"(\d{3,5})(\.0+)?|(\d{5})-\d{4}", str(text).strip())
+def _five(text):
+    """The five digits of a county or a ZIP code. It also reads 80045-1234, 0500000US08031, 860Z200US80045 and the G0800310 of NHGIS."""
+    text = re.sub(r"^\w*US(?=\d{5}$)", "", str(text).strip(), flags=re.I)
+    text = re.sub(r"^G(\d\d)0(\d{3})0$", r"\1\2", text, flags=re.I)
+    m = re.fullmatch(r"(\d{3,5})(\.0+)?|(\d{5})-\d{4}", text)
     return (m[1] or m[3]).zfill(5) if m else ""
 
 
@@ -112,11 +114,16 @@ def _codes(column, kind, source):
     if longest == 11 and sum(d[:2] in STATES for d in real) < len(real) / 2:
         level, longest = "block_group", 12           # eleven digits that only make sense as block groups without their zero
     if kind is None and len(found):
-        five = [z for z in map(_zip, found) if z]
+        five = [z for z in map(_five, found) if z]
+        starts = lambda pattern: any(re.match(pattern, str(c).strip(), re.I) for c in found)
         if level in ("tract", "block_group"):
             kind = level
         elif len(five) < .6 * len(found):
             raise ValueError(f"The column {column.name} does not hold codes of census tracts, block groups, counties or ZIP codes")
+        elif starts(r"86\w*US"):
+            kind = "zip"
+        elif starts(r"050\w*US|G\d{7}$"):
+            kind = "county"
         elif re.search(r"zip|zcta|postal", str(column.name), re.I):
             kind = "zip"
         elif re.search(r"fips|county|cnty|geo_? ?id", str(column.name), re.I):
@@ -126,7 +133,7 @@ def _codes(column, kind, source):
             kind = "county" if sum(z in known for z in five) >= .97 * len(found) else "zip"
     kind = kind or "tract"
     if kind == "zip":
-        codes = column.map({c: _zip(c) for c in found})
+        codes = column.map({c: _five(c) for c in found})
     else:
         full = 5 if kind == "county" else 15 if longest > 12 else 12 if kind == "block_group" else 11
         whole = lambda d: d.zfill(full)[:11] if len(d) in (full, full - 1) else ""
@@ -191,6 +198,8 @@ def _day(text, day_first):
         y, month, d = century(m[3]), MONTHS.index(m[2].lower()) + 1, int(m[1])
     elif (m := re.fullmatch(r"([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})", text, re.I)) and m[1].lower() in MONTHS:
         y, month, d = int(m[3]), MONTHS.index(m[1].lower()) + 1, int(m[2])
+    elif re.fullmatch(r"\d{5}(\.0+)?", text) and 28000 < float(text) < 48000:              # the day numbers of Excel
+        return pd.Timestamp("1899-12-30") + pd.Timedelta(days=int(float(text)))
     else:
         return pd.NaT
     try:
@@ -199,17 +208,17 @@ def _day(text, day_first):
         return pd.NaT
 
 
-def _dates(column):
-    """The days of a column. The month comes first, as in 7/4/2015, unless more of the dates make sense the other way around."""
-    if pd.api.types.is_datetime64_any_dtype(column):
-        return column.dt.tz_localize(None).dt.normalize()
-    seen = column.dropna().unique()
-    if all(hasattr(v, "year") for v in seen):
-        return pd.to_datetime(column).dt.normalize()
-    read = [{v: _day(v, first) for v in seen} for first in (False, True)]
-    lost = [column.map(r).isna() & column.notna() for r in read]
-    best = lost[0].sum() > .02 * column.notna().sum() and lost[1].sum() < lost[0].sum()
-    return pd.to_datetime(column.map(read[best]))
+def _dates(*columns):
+    """The days of one or more columns. The month comes first, as in 7/4/2015, unless more of the dates make sense the other way around."""
+    read, day_first = {}, False
+    for k, column in enumerate(columns):
+        seen = column.dropna().unique()
+        if not pd.api.types.is_datetime64_any_dtype(column) and not all(hasattr(v, "year") for v in seen):
+            read[k] = [column.map({v: _day(v, first) for v in seen}) for first in (False, True)]
+            lost = [(r.isna() & column.notna()).sum() for r in read[k]]
+            day_first |= bool(lost[0] > .02 * column.notna().sum() and lost[1] < lost[0])
+    out = [pd.to_datetime(read[k][day_first] if k in read else column) for k, column in enumerate(columns)]
+    return [(c.dt.tz_localize(None) if c.dt.tz is not None else c).dt.normalize() for c in out]
 
 
 def _tracts_2020(codes, kind, census, source):
@@ -300,9 +309,9 @@ def move_numbers(df, tract, to, counts=(), rates=(), by=(), frm=None, connecticu
     source                a folder with a copy of the website's files, for computers without internet
 
     Two columns are added. estimated_share says how much of a number was divided between tracts, in percent, and
-    people_covered says how many of the people of the new tract come from tracts with a number in the table. Where some
-    columns have more gaps than others, the one with the most gaps counts. Text such as 1,234 is read as a number, and
-    anything else, such as <16, is a gap.
+    people_covered says how many of the people of the new tract come from tracts with a number in the table. Where the
+    columns have different gaps, it is the lowest share of them. Text such as 1,234 is read as a number, and anything
+    else, such as <16, is a gap.
     """
     counts, rates, by = [[c] if isinstance(c, str) else list(c) for c in (counts, rates, by)]
     if not counts and not rates:
@@ -335,7 +344,8 @@ def move_numbers(df, tract, to, counts=(), rates=(), by=(), frm=None, connecticu
         out[c] = s["_x"] / s["_w"]
     s = g[["_people", "_cut"]].sum()
     out["estimated_share"] = s["_cut"] / s["_people"] * 100
-    known = pd.concat([d["_people"].where(d[c].notna(), 0).groupby([d[k] for k in keys]).sum() for c in (*counts, *rates)], axis=1).min(axis=1)
+    known = [d[d[c].notna()].drop_duplicates([*keys, "_tract"]).groupby(keys)["_people"].sum() for c in (*counts, *rates)]
+    known = pd.concat([k.reindex(out.index) for k in known], axis=1).min(axis=1).fillna(0)
     out["people_covered"] = (known / everyone.reindex(known.index.get_level_values(1)).to_numpy()).clip(upper=1) * 100
     out = out.reset_index(level=1).reset_index(drop=True)
     name = _free(df.drop(columns=[c for c in df.columns if c not in (*by, *counts, *rates)]), [f"tract_{to}"])[f"tract_{to}"]

@@ -67,9 +67,9 @@ def move_numbers(df, tract, to, counts=(), rates=(), by=(), frm=None, connecticu
     source                a folder with a copy of the website's files, for computers without internet
 
     Two columns are added. estimated_share says how much of a number was divided between tracts, in percent, and
-    people_covered says how many of the people of the new tract come from tracts with a number in the table. Where some
-    columns have more gaps than others, the one with the most gaps counts. Text such as 1,234 is read as a number, and
-    anything else, such as <16, is a gap.
+    people_covered says how many of the people of the new tract come from tracts with a number in the table. Where the
+    columns have different gaps, it is the lowest share of them. Text such as 1,234 is read as a number, and anything
+    else, such as <16, is a gap.
     """
     counts, rates, by = [[c] if isinstance(c, str) else list(c) for c in (counts, rates, by)]
     if not counts and not rates:
@@ -102,7 +102,8 @@ def move_numbers(df, tract, to, counts=(), rates=(), by=(), frm=None, connecticu
         out[c] = s["_x"] / s["_w"]
     s = g[["_people", "_cut"]].sum()
     out["estimated_share"] = s["_cut"] / s["_people"] * 100
-    known = pd.concat([d["_people"].where(d[c].notna(), 0).groupby([d[k] for k in keys]).sum() for c in (*counts, *rates)], axis=1).min(axis=1)
+    known = [d[d[c].notna()].drop_duplicates([*keys, "_tract"]).groupby(keys)["_people"].sum() for c in (*counts, *rates)]
+    known = pd.concat([k.reindex(out.index) for k in known], axis=1).min(axis=1).fillna(0)
     out["people_covered"] = (known / everyone.reindex(known.index.get_level_values(1)).to_numpy()).clip(upper=1) * 100
     out = out.reset_index(level=1).reset_index(drop=True)
     name = _free(df.drop(columns=[c for c in df.columns if c not in (*by, *counts, *rates)]), [f"tract_{to}"])[f"tract_{to}"]

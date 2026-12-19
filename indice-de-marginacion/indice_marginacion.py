@@ -15,6 +15,7 @@ Copyright (c) 2026 Omar Rosales. Licencia MIT, https://github.com/Omar-Rosales/o
 """
 import gzip
 import json
+import re
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -74,6 +75,17 @@ def _limpiar(serie):
     return t, nivel, rota
 
 
+def _anio(texto):
+    """El año de 2015, 2015-03-01, 01/03/2015, 20150301 o 01/03/15"""
+    t = re.sub(r"\.0+$", "", str(texto).strip())
+    for forma in (r"^(\d{4})$", r"^(\d{4})[-/.]\d", r"[-/. ,A-Za-z](\d{4})$", r"^(\d{4})\d{4}$", r"\b((?:19|20)\d{2})\b"):
+        if m := re.search(forma, t):
+            return float(m[1]) if 1900 <= int(m[1]) <= 2100 else np.nan
+    if m := re.fullmatch(r"\d{1,2}[-/]\d{1,2}[-/](\d{2})", t):
+        return int(m[1]) + (1900.0 if int(m[1]) > 50 else 2000.0)
+    return np.nan
+
+
 def agregar_marginacion(tabla, clave, anio=None, usar=None, fuente=SITIO):
     """Regresa la tabla con las columnas im, im_normalizado, im_grado, im_quintil, im_anio e im_nota.
 
@@ -84,6 +96,7 @@ def agregar_marginacion(tabla, clave, anio=None, usar=None, fuente=SITIO):
 
     Las localidades y las AGEB solo tienen el índice de 2020.
     """
+    como_llego, tabla = tabla.index, tabla.reset_index(drop=True)
     texto, nivel, rota = _limpiar(tabla[clave])
     cual = nivel.value_counts().idxmax() if nivel.notna().any() else "municipio"
     claves = texto.where(nivel == cual).str.zfill(LARGO[cual])
@@ -94,7 +107,8 @@ def agregar_marginacion(tabla, clave, anio=None, usar=None, fuente=SITIO):
     out.loc[claves.isna(), "im_nota"] = "clave no encontrada"
     out.loc[rota, "im_nota"] = "clave dañada por una hoja de cálculo"
     if anio is not None and usar is None:
-        de = pd.to_numeric(tabla[anio].astype("string").str.extract(r"\b((?:19|20)\d{2})(?!\d)")[0], errors="coerce")
+        fechas = pd.api.types.is_datetime64_any_dtype(tabla[anio])
+        de = tabla[anio].dt.year.astype(float) if fechas else tabla[anio].map({v: _anio(v) for v in tabla[anio].dropna().unique()}).astype(float)
         out.loc[de.isna() & (out.im_nota == ""), "im_nota"] = "año no encontrado"
     else:
         de = pd.Series(float(usar or 2020), tabla.index)
@@ -129,4 +143,4 @@ def agregar_marginacion(tabla, clave, anio=None, usar=None, fuente=SITIO):
             n, k = f"{c}_{k}", k + 1
         usados.add(n)
         nuevos[c] = n
-    return tabla.join(out.rename(columns=nuevos))
+    return tabla.join(out.rename(columns=nuevos)).set_axis(como_llego)

@@ -8,36 +8,41 @@ import { W } from './words.js';
 
 const HEAD = { zip: /\b(zip\w*|zcta\w*|postal|cp)\b/i, code: /\b(geo ?id\w*|fips|tract\w*|census|ct|bg|block|gisjoin|county ?(code|fips|id)|cve\w*|clave\w*|mun\w*|ageb)\b/i, year: /\b(year|yr|date|dt|dx\w*|diag\w*|admi\w+|birth|dob|visit|event|onset|a(n|ñ)o|fecha)\b/i };
 const spaced = s => String(s).normalize('NFC').replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/[^A-Za-z0-9ñ]+/g, ' ');
-const isZip = v => /^\d{3,5}(\.0+)?$/.test(String(v).trim()) || /^\d{5}-\d{4}$/.test(String(v).trim());
-export const zipCode = v => isZip(v) ? { code: String(v).trim().replace(/\.0+$/, '').slice(0, 5).padStart(5, '0') } : { note: 'code' };
+// The five digits of a county or a ZIP code. It also reads 80045-1234, 0500000US08031, 860Z200US80045 and the G0800310 of NHGIS.
+const five = v => { const s = String(v).trim().replace(/^\w*US(?=\d{5}$)/i, '').replace(/^G(\d\d)0(\d{3})0$/i, '$1$2'); return (/^(\d{3,5})(\.0+)?$/.exec(s) ?? /^(\d{5})-\d{4}$/.exec(s))?.[1].padStart(5, '0') ?? null; };
+const zipCode = v => { const code = five(v); return code ? { code } : { note: 'code' }; };
 
 // What the codes of a column can be in the United States: { level, long } for tracts and block groups, and counties or ZIP codes for five digits
 export const american = {
   kind(title, values, known) {
     const k = kindOf(values), full = values.filter(Boolean); if (!full.length) return null;
     if (k && k.level !== 'county') return { ways: ['2020', '2010', '2000'], level: 'tract', long: k.long, from: k.level };
-    if (!full.slice(0, 2000).every(isZip) && full.slice(0, 2000).filter(isZip).length / Math.min(full.length, 2000) < .6) return null;
+    const some = full.slice(0, 2000), codes = some.map(five).filter(Boolean), starts = test => some.some(v => test.test(v.trim())); if (codes.length < some.length * .6) return null;
     // Five digits can be a county or a ZIP code. The title settles it, and without one the counties win only if nearly every code is one.
-    const share = full.slice(0, 2000).filter(v => known?.has(zipCode(v).code) || zipCode(v).code in COUNTIES).length / Math.min(full.length, 2000), zip = HEAD.zip.test(spaced(title)) ? true : /\b(fips|county|cnty|geo ?id)\b/i.test(spaced(title)) ? false : share < .97;
+    const share = codes.filter(c => known?.has(c) || c in COUNTIES).length / some.length, zip = starts(/^86\w*US/i) ? true : starts(/^050\w*US|^G\d{7}$/i) ? false : HEAD.zip.test(spaced(title)) ? true : /\b(fips|county|cnty|geo ?id)\b/i.test(spaced(title)) ? false : share < .97;
     return { ways: zip ? ['zip', 'county'] : ['county', 'zip'], level: 'five', share };
   },
   code: (text, kind, way) => way === 'zip' ? zipCode(text) : way === 'county' ? oldCounty(codeOf(text, { level: 'county', long: 5 })) : kind.from === 'block_group' ? cutBlock(codeOf(text, { level: 'block_group', long: kind.long })) : codeOf(text, { level: 'tract', long: kind.long }),
   // Which census the tracts come from: the one that knows the most of them
-  async census(codes) { const list = Object.fromEntries(await Promise.all([2000, 2010, 2020].map(async c => [c, await areas(c)]))), found = censusOf(codes.map(old), list); return { best: String(found.best), share: Object.fromEntries(Object.entries(found.share)) }; },
+  async census(codes) { const list = Object.fromEntries(await Promise.all([2000, 2010, 2020].map(async c => [c, await areas(c)]))), found = censusOf(codes.map(c => old(c)), list); return { best: String(found.best), share: Object.fromEntries(Object.entries(found.share)) }; },
 };
 // Counties that changed, each with the county of 2020 that holds the same people
 const COUNTIES = { ...CHANGED, '02261': '02063', '02270': '02158' };
 const oldCounty = c => c.code in COUNTIES ? { ...c, code: COUNTIES[c.code] } : c;
 const cutBlock = c => c.code ? { ...c, code: c.code.slice(0, 11) } : c;
 // Connecticut has had planning regions instead of counties since 2022, but its tracts kept their six digits. Every other code stays as it is.
-let regions; export const loadRegions = async () => { regions ??= new Map((await areas(2020)).filter(c => c.startsWith('09')).map(c => [c.slice(5), c])); };
-export const old = c => c.startsWith('091') && c.length === 11 ? regions?.get(c.slice(5)) ?? c : c;
+let regions; export const loadRegions = async () => { regions ??= new Map((await areas(2020)).filter(c => c.startsWith('090')).map(c => [c.slice(5), c])); };
+// Tracts that got another code after 2010, each with the one that it had in that census. The American Community Survey uses the new ones.
+export const RENAMED = { '02158000100': '02270000100', '04019002704': '04019002701', '04019002906': '04019002903', '04019004118': '04019410501', '04019004121': '04019410502', '04019004125': '04019410503', '04019005200': '04019470400', '04019005300': '04019470500', '06037137000': '06037930401',
+  36053030101: '36053940101', 36053030102: '36053940102', 36053030103: '36053940103', 36053030200: '36053940200', 36053030300: '36053940300', 36053030401: '36053940401', 36053030402: '36053940700', 36053030403: '36053940403', 36053030600: '36053940600', 36065024700: '36065940100', 36065024800: '36065940000', 36065024900: '36065940200', 46102940500: '46113940500', 46102940800: '46113940800', 46102940900: '46113940900', 51019050100: '51515050100' };
+// The code that a tract had in its census. way: that census, 2020 if it is left out
+export const old = (c, way = 2020) => +way === 2010 ? RENAMED[c] ?? c : +way === 2020 && c.startsWith('091') && c.length === 11 ? regions?.get(c.slice(5)) ?? c : c;
 
 // The tract of 2020 for the code of any census or a ZIP code
 export async function toTracts(rows, way) {
   if (way === 'zip') { const z = await zips(); return rows.map(r => r.note ? null : z.get(r.code) ?? null); }
   const now = await areas(2020), place = new Map(now.map((c, i) => [c, i])); if (way === '2020') return rows.map(r => r.note ? null : place.has(old(r.code)) ? old(r.code) : null);
-  const [list, to] = await Promise.all([areas(+way), newer(way)]), at = new Map(list.map((c, i) => [c, i])); return rows.map(r => { const i = r.note ? undefined : at.get(r.code); return i === undefined || to[i] < 0 ? null : now[to[i]]; });
+  const [list, to] = await Promise.all([areas(+way), newer(way)]), at = new Map(list.map((c, i) => [c, i])); return rows.map(r => { const i = r.note ? undefined : at.get(old(r.code, way)); return i === undefined || to[i] < 0 ? null : now[to[i]]; });
 }
 
 // config: { join(rows) can add a column made of others, example, when: 'year' or 'date', first, last, options: [ids], need, run({ rows, kind, way, one, say }) which sets cells or note, columns(), head(), preview(row), summary(rows), methods({ way }), file, codes }
