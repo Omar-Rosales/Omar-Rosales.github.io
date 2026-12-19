@@ -1,0 +1,60 @@
+2011 365 days, {'medium': 6.17, 'heavy': 0.99, 'any': 31.95} without a file: []
+2012 366 days, {'medium': 6.7, 'heavy': 0.67, 'any': 39.14} without a file: ['2012-10-07']
+2013 365 days, {'medium': 3.86, 'heavy': 0.44, 'any': 27.37} without a file: []
+2014 365 days, {'medium': 4.51, 'heavy': 0.94, 'any': 18.48} without a file: []
+2015 365 days, {'medium': 7.06, 'heavy': 1.92, 'any': 24.42} without a file: ['2015-06-02', '2015-08-20']
+2016 366 days, {'medium': 2.04, 'heavy': 0.2, 'any': 20.11} without a file: ['2016-03-06', '2016-11-12']
+2017 365 days, {'medium': 5.15, 'heavy': 1.55, 'any': 31.55} without a file: []
+2018 365 days, {'medium': 9.47, 'heavy': 3.53, 'any': 31.74} without a file: []
+2019 365 days, {'medium': 5.33, 'heavy': 1.19, 'any': 31.21} without a file: []
+2020 366 days, {'medium': 14.72, 'heavy': 6.67, 'any': 42.23} without a file: []
+2021 365 days, {'medium': 27.63, 'heavy': 9.41, 'any': 82.53} without a file: []
+2022 365 days, {'medium': 13.36, 'heavy': 0.62, 'any': 104.63} without a file: []
+2023 365 days, {'medium': 39.51, 'heavy': 7.03, 'any': 147.08} without a file: []
+2024 366 days, {'medium': 14.4, 'heavy': 1.45, 'any': 121.01} without a file: []
+2025 365 days, {'medium': 11.28, 'heavy': 1.98, 'any': 89.65} without a file: []
+2026 352 days, {'medium': 22.04, 'heavy': 2.47, 'any': 110.82} without a file: []
+smoke-days-counties 50,288 rows, 0.3 MB
+smoke-days-tracts 1,341,568 rows, 5.2 MB
+smoke-days-daily 3,457,703 rows, 8.9 MB
+total 14128
+-rw-r--r-- 1 runner runner  285100 Dec 19 07:16 smoke-days-counties.zip
+-rw-r--r-- 1 runner runner 8932082 Dec 19 07:16 smoke-days-daily.zip
+-rw-r--r-- 1 runner runner 5243411 Dec 19 07:16 smoke-days-tracts.zip
+      529  2026-12-19 07:16   data-dictionary.csv
+     2081  2026-12-19 07:16   read-me.txt
+---------                     -------
+ 57698282                     18 files
+﻿WILDFIRE SMOKE BY U.S. COUNTY AND DAY, 2011 TO 2026
+
+Every county and day with wildfire smoke overhead, as seen from satellites. One row is one county on one day.
+A county and day that is not in the table had no smoke, or NOAA has no file for that day.
+
+THE FILES
+- smoke-days-daily-2011.csv and the 15 like it: one file for each year, so that Excel can open them
+- data-dictionary.csv: what every column means, with its unit, its possible values and an example
+- read-me.txt: this page
+
+GOOD TO KNOW
+- A place counts as under smoke on a day when at least half of its people lived under a plume that NOAA's analysts drew from satellite pictures.
+- The pictures show smoke anywhere above the ground. The air that people breathe can be clean under a plume, most of all under light smoke.
+- Light smoke has been drawn much more often since about 2021, partly because newer satellites show it better. Medium and heavy smoke compare better over the years.
+- NOAA has no file for these days: 2012-10-07, 2015-06-02, 2015-08-20, 2016-03-06, 2016-11-12.
+- Tract codes are those of the 2020 census. Counties are those of 2020, so Connecticut has its eight old counties.
+
+HOW TO OPEN IT
+- Excel: choose Data, then From Text/CSV, and set fips to Text. Otherwise the codes lose a zero at the start.
+- Python, all years: pd.concat(pd.read_csv(f, dtype={"fips": str}) for f in sorted(glob.glob("smoke-days-daily-*.csv")))
+- R, all years: readr::read_csv(Sys.glob("smoke-days-daily-*.csv"), col_types = readr::cols(fips = "c"))
+
+WHERE IT COMES FROM
+- Smoke: Hazard Mapping System Fire and Smoke Product, NOAA National Environmental Satellite, Data, and Information Service.
+- People: centers of population of the block groups, 2020 census, U.S. Census Bureau.
+- How it was made and checked: https://omar-rosales.github.io/smoke-days/
+
+HOW TO CITE IT
+Rosales O. Wildfire smoke by U.S. county and day, 2011 to 2026. 2026. Accessed December 19, 2026. https://omar-rosales.github.io/smoke-days/
+
+QUESTIONS
+Omar Rosales, omar.rosales@cuanschutz.edu
+https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/smoke
