@@ -1,0 +1,29 @@
+# Approved by Omar on Dec 18, 2026. Runs only on the side branch heat-build and does not touch the live site.
+# It reads public climate data and keeps daily numbers for every county.
+name: Heat data
+on:
+  push:
+    branches: [heat-build]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet numpy pandas scipy netCDF4 && pip list 2>/dev/null | grep -iE "^(numpy|pandas|scipy|netcdf4) "
+      - name: Data for the checks
+        run: mkdir -p work && python checks/get_checks.py 2>&1 | tee work/log-checks.txt
+      - name: Daily numbers for every county
+        run: cd heat-waves/model && python build.py 1979 2026 2>&1 | tee ../../work/log-build.txt
+      - name: Save them on the side branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls -la work work/days | head -80; du -sh work
+          git add work && git commit -q -m "Daily heat numbers for every county" && git push -q
