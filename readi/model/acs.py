@@ -49,7 +49,7 @@ CALLED = {
     "B19001 4": "$15,000 to $19,999", "B19001 14": "$100,000 to $124,999", "B17017 2": "Income in the past 12 months below poverty",
     "C17002 5": "1.25 to 1.49", "B15003 16": "12th grade, no diploma", "B15003 22": "Bachelor's degree", "B23025 5": "Unemployed",
     "B23025 3": "Civilian labor force", "B25088 2": "with a mortgage", "B25003 2": "Owner occupied", "B25044 3": "No vehicle available",
-    "B25044 10": "No vehicle available", "B25049 4": "Lacking complete plumbing", "B25049 7": "Lacking complete plumbing",
+    "B25044 10": "No vehicle available", "B25049 4": "Lacking plumbing", "B25049 7": "Lacking plumbing",
     "B25014 5": "1.01 to 1.50 occupants", "B25014 11": "1.01 to 1.50 occupants", "B28002 13": "No Internet access",
     "B11012 10": "With own children", "B11012 15": "With own children", "B11005 6": "Male householder",
     "B11005 7": "Female householder", "B25043 7": "No telephone service", "B25043 16": "No telephone service",
@@ -115,10 +115,13 @@ def exists(year):
 
 
 def check_names(names, needed):
+    wrong = []
     for cell, words in CALLED.items():
         table, (line,) = lines(cell)
         if (table, line) in needed and words.lower() not in names.get((table, line), "").lower():
-            raise RuntimeError(f"{cell} is now called {names.get((table, line))!r}, not {words!r}")
+            wrong.append(f"{cell} is called {names.get((table, line))!r}, not {words!r}")
+    if wrong:
+        raise RuntimeError("; ".join(wrong))
 
 
 def add_up(get_cell, spec):
