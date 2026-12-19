@@ -27,8 +27,10 @@ WORK = Path(os.environ.get("HEAT_WORK", HERE.parent.parent / "work"))
 TEMP = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
 NOAA = "https://noaa-nclimgrid-daily-pds.s3.amazonaws.com/access/grids/{0}/ncdd-{0}{1:02d}-grd-{2}.nc"
 GRIDMET = "https://www.northwestknowledge.net/metdata/data/{}.nc"
-# gridMET's own elevation file, from its THREDDS server and from the address on its website
-HEIGHTS = ("https://www.reacchpna.org/thredds/fileServer/MET/elev/metdata_elevationdata.nc", "https://climate.northwestknowledge.net/METDATA/data/metdata_elevationdata.nc")
+# The height of the land from NOAA's ETOPO 2022, in steps of one minute
+HEIGHTS = ("https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.nc?z%5B(24.0):1:(50.0)%5D%5B(234.5):1:(294.0)%5D",
+           "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ETOPO_2022_v1_15s.nc?z%5B(24.0):4:(50.0)%5D%5B(-125.5):4:(-66.0)%5D",
+           "https://www.ngdc.noaa.gov/thredds/fileServer/global/ETOPO2022/60s/60s_surface_elev_netcdf/ETOPO_2022_v1_60s_N90W180_surface.nc")
 CENSUS = "https://www2.census.gov/geo/docs/"
 NOT_LOWER_48 = {"02", "15", "60", "66", "69", "72", "78"}
 
@@ -71,28 +73,39 @@ def nearest_cell(lat, lon, has_data, lats, lons, reach=35):
     return row, col
 
 
+def land_height(lats, lons):
+    """Mean height in meters of the squares around these latitudes and longitudes, with the sea as zero"""
+    for address in HEIGHTS:
+        try:
+            f, path = open_grid(get(address, 2), "height.nc")
+            break
+        except RuntimeError as problem:
+            print(problem, flush=True)
+    else:
+        raise RuntimeError("No source for the height of the land")
+    y, x = (next(f[k][:].data.astype(float) for k in names if k in f.variables) for names in (("latitude", "lat"), ("longitude", "lon")))
+    z = next(v for v in f.variables.values() if v.ndim == 2)
+    a, b = np.flatnonzero((y > 23.9) & (y < 50.1)), np.flatnonzero((x > (234 if x.max() > 200 else -126)) & (x < (294.5 if x.max() > 200 else -65.5)))
+    z, y, x = np.ma.filled(z[a[0]:a[-1] + 1, b[0]:b[-1] + 1].astype(float), 0).clip(0), y[a], (x[b] + 180) % 360 - 180
+    f.close(); path.unlink()
+    print("land heights from", address.split("/")[2], z.shape, "highest", z.max(), flush=True)
+    total, n = np.zeros((len(lats), len(lons))), 5
+    near = lambda at, grid: np.rint((at - grid[0]) / (grid[1] - grid[0])).astype(int).clip(0, len(grid) - 1)
+    for i in range(n):
+        for j in range(n):
+            total += z[np.ix_(near(lats + ((i + .5) / n - .5) / 24, y), near(lons + ((j + .5) / n - .5) / 24, x))]
+    return total / n**2
+
+
 def both_grids():
     """Where NOAA and gridMET have data, and the air pressure at the height of each gridMET square"""
     f, path = open_grid(get(NOAA.format(2024, 7, "scaled")), "noaa.nc")
-    noaa = ~np.ma.getmaskarray(f["tmax"][0]) & np.isfinite(np.ma.filled(f["tmax"][0], np.nan)), f["lat"][:].data.astype(float), f["lon"][:].data.astype(float)
+    noaa = np.isfinite(np.ma.filled(f["tmax"][0], np.nan)), f["lat"][:].data.astype(float), f["lon"][:].data.astype(float)
     f.close(); path.unlink()
     f, path = open_grid(get(GRIDMET.format("sph_2024")), "moist.nc")
     moist = ~np.ma.getmaskarray(f["specific_humidity"][0]), f["lat"][:].data.astype(float), f["lon"][:].data.astype(float)
     f.close(); path.unlink()
-    try:
-        heights = get(HEIGHTS[0], 2)
-    except RuntimeError:
-        heights = get(HEIGHTS[1])
-    f, path = open_grid(heights, "height.nc")
-    print("heights:", {k: v.shape for k, v in f.variables.items()}, flush=True)
-    height = np.ma.filled(np.squeeze(f["elevation"][:]).astype(float), np.nan)
-    if height.shape == moist[0].shape[::-1] and height.shape != moist[0].shape:
-        height = height.T
-    if height.shape != moist[0].shape or np.abs(f["lat"][:] - moist[1]).max() > 0.01 or np.abs(f["lon"][:] - moist[2]).max() > 0.01:
-        raise ValueError("The heights are not on the same grid as the moisture")
-    f.close(); path.unlink()
-    print("heights missing where there is moisture:", int((moist[0] & ~np.isfinite(height)).sum()), "lowest, highest:", np.nanmin(height[moist[0]]), np.nanmax(height[moist[0]]), flush=True)
-    return noaa, (moist[0] & np.isfinite(height), moist[1], moist[2]), 1013 * ((293 - 0.0065 * height) / 293)**5.26
+    return noaa, moist, 1013 * ((293 - 0.0065 * land_height(*moist[1:])) / 293)**5.26
 
 
 def make_places(points=None):
