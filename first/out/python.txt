@@ -1,0 +1,90 @@
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 6, in wrap
+    try: f()
+         ~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 12, in _
+    from heat_exposure import add_heat
+ModuleNotFoundError: No module named 'heat_exposure'
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 6, in wrap
+    try: f()
+         ~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 19, in _
+    from smoke_days import add_smoke
+ModuleNotFoundError: No module named 'smoke_days'
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 6, in wrap
+    try: f()
+         ~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 24, in _
+    from light_at_night import add_light
+ModuleNotFoundError: No module named 'light_at_night'
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 6, in wrap
+    try: f()
+         ~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 29, in _
+    from deprivation import add_deprivation
+ModuleNotFoundError: No module named 'deprivation'
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 6, in wrap
+    try: f()
+         ~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 34, in _
+    from tract_converter import add_tract, move_numbers
+ModuleNotFoundError: No module named 'tract_converter'
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 6, in wrap
+    try: f()
+         ~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 40, in _
+    from drive_times import add_drive_time
+ModuleNotFoundError: No module named 'drive_times'
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 6, in wrap
+    try: f()
+         ~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 45, in _
+    from age_adjusted_rates import adjusted_rates
+ModuleNotFoundError: No module named 'age_adjusted_rates'
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 6, in wrap
+    try: f()
+         ~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 50, in _
+    from trend_charts import compare_trends, fit_trends, plot_trends
+ModuleNotFoundError: No module named 'trend_charts'
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 6, in wrap
+    try: f()
+         ~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 56, in _
+    from hot_spots import find_hot_spots, neighbors_of
+ModuleNotFoundError: No module named 'hot_spots'
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 6, in wrap
+    try: f()
+         ~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/python_check.py", line 63, in _
+    from indice_marginacion import agregar_marginacion
+ModuleNotFoundError: No module named 'indice_marginacion'
+
+#### heat
+
+#### smoke
+
+#### light
+
+#### deprivation
+
+#### tract converter
+
+#### drive times
+
+#### rates
+
+#### trends
+
+#### hot spots
+
+#### Mexico
