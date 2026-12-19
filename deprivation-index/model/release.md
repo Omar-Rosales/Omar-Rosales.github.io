@@ -6,3 +6,5 @@ An area deprivation index for every county, census tract and block group in the 
 - The files that begin with **build** are for the job that adds new releases. You do not need them.
 
 Look up a place, or add the index to your own list: https://omar-rosales.github.io/deprivation-index/
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may use, change and share these files, also in commercial work, if you give credit and say what you changed.

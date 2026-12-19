@@ -10,6 +10,8 @@ light is in nanowatts per square centimeter and steradian, light_rank is the sha
 light_quintile cuts that rank into fifths. How it was made: https://omar-rosales.github.io/light-at-night/
 Please cite: Rosales O. Light at night finder. 2026. https://omar-rosales.github.io/light-at-night/
 and Elvidge CD and others. Remote Sens. 2021;13(5):922. https://doi.org/10.3390/rs13050922
+
+Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
 import gzip
 import json

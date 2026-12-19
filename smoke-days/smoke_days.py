@@ -9,6 +9,8 @@
 Every row gets the densest smoke on its date (0 none, 1 light, 2 medium, 3 heavy) and the number of smoke days in the window.
 The smoke comes from NOAA's Hazard Mapping System. How it was made: https://omar-rosales.github.io/smoke-days/
 Please cite: Rosales O. Smoke day finder. 2026. https://omar-rosales.github.io/smoke-days/
+
+Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
 import gzip
 import json

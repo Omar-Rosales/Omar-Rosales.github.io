@@ -106,6 +106,7 @@ def read_me(level, files, years):
              "WHERE IT COMES FROM", "- Data: the summary files of the American Community Survey, U.S. Census Bureau. The Census Bureau has not reviewed this index.",
              "- Method: the Reproducible Area Deprivation Index of Gladish, Phillips and Rehkopf, which Stanford University hosts. They posted two releases, 2011-2015 and 2018-2022. These files were made from the Census data with new code that follows their method. They did not make or review these files.",
              f"- How it was made and checked: {ADDRESS}", "",
+             "LICENSE", "- These files are under Creative Commons Attribution 4.0 International (CC BY 4.0). You may use, change and share them, also in commercial work, if you give credit as below and say what you changed. https://creativecommons.org/licenses/by/4.0/", "",
              "HOW TO CITE IT", "Please cite the method and these files:",
              "- Gladish N, Phillips RL, Rehkopf DH. Estimation of mortality via the Neighborhood Atlas and reproducible area deprivation indices. JAMA Netw Open. 2026;9(1):e2546800. https://doi.org/10.1001/jamanetworkopen.2025.46800",
              f"- Rosales O. {title}. {day.year}. Accessed {today}. {ADDRESS}", "",

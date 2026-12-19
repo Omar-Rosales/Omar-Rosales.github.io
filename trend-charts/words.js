@@ -10,7 +10,7 @@ const english = {
   everyone: 'All',
   noName: 'Unnamed group',
   newGroup: n => `Group ${n}`,
-  tool: 'the Trend Chart Maker (Rosales, 2026, omar-rosales.github.io/trend-charts)',
+  tool: 'the Joinpoint Trend Chart Maker (Rosales, 2026, omar-rosales.github.io/trend-charts)',
 
   // the example that the page starts with
   example: {
@@ -136,7 +136,7 @@ const spanish = {
   everyone: 'Total',
   noName: 'Grupo sin nombre',
   newGroup: n => `Grupo ${n}`,
-  tool: 'el Generador de gráficas de tendencias (Rosales, 2026, omar-rosales.github.io/graficas-de-tendencias)',
+  tool: 'el Generador de gráficas de tendencias joinpoint (Rosales, 2026, omar-rosales.github.io/graficas-de-tendencias)',
 
   example: {
     groups: ['Hombres', 'Mujeres'],

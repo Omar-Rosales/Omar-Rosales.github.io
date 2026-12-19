@@ -8,6 +8,8 @@
 
 The formulas are the ones SEER*Stat documents:
 https://seer.cancer.gov/help/seerstat/equations-and-algorithms/rate-algorithms
+
+Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
 
 from __future__ import annotations

@@ -2,4 +2,6 @@ How long people drive to the closest NCI-designated cancer center, for every U.S
 
 How it was made, and a tool that adds these numbers to your own list: https://omar-rosales.github.io/drive-times/
 
-Streets © OpenStreetMap contributors, under the Open Database License (https://www.openstreetmap.org/copyright).
+License: [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), because the streets come from OpenStreetMap (© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)). You may use, change and share these files if you name both sources, and a database that you make from them has to keep the same license.
+
+The file drive-times-router.zip is for updates of the site. You do not need it.

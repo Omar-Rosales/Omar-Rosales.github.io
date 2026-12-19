@@ -4,3 +4,5 @@ How it was made, and how to add it to your own list of places and years: https:/
 
 Please cite: Rosales O. Light at night finder. 2026. https://omar-rosales.github.io/light-at-night/
 Please cite the source of the light as well. The read-me in each file says which one.
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You may use, change and share these files, also in commercial work, if you give credit and say what you changed.
