@@ -11,8 +11,9 @@ export const dictionaryCsv = list => toCsv([['column', 'what_it_means', 'unit_or
 export const LICENSE = 'These files are under Creative Commons Attribution 4.0 International (CC BY 4.0). You may use, change and share them, also in commercial work, if you give credit as below and say what you changed. https://creativecommons.org/licenses/by/4.0/';
 
 // codes are the columns that have to stay text, because they can begin with a zero
-export function readMe({ title, about, know, sources, name, path, codes, license, also = [] }, day = new Date()) {
-  const cite = reference({ title, path, kind: 'data', year: String(day.getFullYear()), key: name }, day, false).first;
+// tool is the name of the tool when the file holds somebody's own results. Then the tool is cited, and not the results.
+export function readMe({ title, about, know, sources, name, path, codes, license, tool, also = [] }, day = new Date()) {
+  const cite = reference({ title: tool ?? title, path, kind: tool ? 'tool' : 'data', year: String(day.getFullYear()), key: name }, day, false).first;
   const list = lines => lines.map(l => `- ${l}`);
   return [title.toUpperCase(), '', ...about, '',
     'THE FILES', `- ${name}.csv: the data`, '- data-dictionary.csv: what every column means, with its unit, its possible values and an example', '- read-me.txt: this page', '',
@@ -21,7 +22,7 @@ export function readMe({ title, about, know, sources, name, path, codes, license
       `Python: pd.read_csv("${name}.csv", dtype={${codes.map(c => `"${c}": str`).join(', ')}})`, `R: readr::read_csv("${name}.csv", col_types = readr::cols(${codes.map(c => `${c} = "c"`).join(', ')}))`]), '',
     'WHERE IT COMES FROM', ...list(sources), `- How it was made and checked: https://omar-rosales.github.io/${path}`, '',
     ...(license ? ['LICENSE', `- ${license}`, ''] : []),
-    'HOW TO CITE IT', cite, ...(also.length ? ['Please cite these as well:', ...list(also)] : []), '',
+    tool ? 'HOW TO CITE THE TOOL' : 'HOW TO CITE IT', cite, ...(also.length ? ['Please cite these as well:', ...list(also)] : []), '',
     'QUESTIONS', 'Omar Rosales, omar.rosales@cuanschutz.edu', ''].join('\r\n');
 }
 
@@ -31,9 +32,10 @@ export async function bundle({ csv, dictionary, words }) {
 
 // Shows the dictionary on the page
 export function showDictionary(box, dictionary) {
+  const spanish = box.closest('[lang]')?.lang.startsWith('es');
   box.replaceChildren(...dictionary.flatMap(d => {
     const name = document.createElement('dt'), text = document.createElement('dd'), code = Object.assign(document.createElement('code'), { textContent: d.column }), more = document.createElement('span');
-    name.append(code); more.textContent = [d.unit, d.values, d.example !== undefined && d.example !== '' ? `for example ${d.example}` : ''].filter(Boolean).join(', '); text.append(d.meaning, more);
+    name.append(code); more.textContent = [d.unit, d.values, d.example !== undefined && d.example !== '' ? `${spanish ? 'por ejemplo' : 'for example'} ${d.example}` : ''].filter(Boolean).join(', '); text.append(d.meaning, more);
     return [name, text];
   }));
 }

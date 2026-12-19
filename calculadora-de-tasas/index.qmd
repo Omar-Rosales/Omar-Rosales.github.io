@@ -1,6 +1,6 @@
 ---
 pagetitle: "Calculadora de tasas ajustadas por edad"
-description: "Pega los casos y la población por edad. Obtienes tasas ajustadas por edad, intervalos de confianza y un aviso cuando un conteo es muy pequeño para publicarse. Es gratis y tus números no salen de tu navegador."
+description: "Pega los casos y la población por edad. Obtienes tasas ajustadas por edad, intervalos de confianza y un aviso cuando un conteo es demasiado pequeño para publicarse. Es gratis y tus números no salen de tu navegador."
 lang: es-MX
 open-graph:
   locale: es_MX
@@ -20,7 +20,7 @@ include-in-header:
 <header class="quarto-title-block band sea calcband"><div class="wrap">
 <div class="calchead">
 <h1>Calculadora de tasas ajustadas por edad</h1>
-<div><p class="lede">Pega los casos y la población por edad. Obtienes tasas ajustadas por edad, intervalos de confianza y un aviso cuando un conteo es muy pequeño para publicarse.</p>
+<div><p class="lede">Pega los casos y la población por edad. Obtienes tasas ajustadas por edad, intervalos de confianza y un aviso cuando un conteo es demasiado pequeño para publicarse.</p>
 <p class="otherlang"><a href="../rate-calculator/index.html" hreflang="en" lang="en">In English</a></p></div>
 </div>
 <noscript><p class="lede">La calculadora necesita JavaScript, que está desactivado en este navegador.</p></noscript>
@@ -52,12 +52,12 @@ include-in-header:
 </section>
 
 <section class="out" aria-labelledby="h-out">
-<div class="top"><h2 id="h-out">Resultados</h2><div class="chips" id="sort" role="group" aria-label="Orden de los grupos"><button type="button" value="" aria-pressed="true">En su orden</button><button type="button" value="high" aria-pressed="false">De mayor a menor</button></div></div>
+<div class="top"><h2 id="h-out">Resultados</h2><div class="chips" id="sort" role="group" aria-label="Orden de los grupos"><button type="button" value="" aria-pressed="true">En el orden original</button><button type="button" value="high" aria-pressed="false">De mayor a menor</button></div></div>
 <p class="setline" id="setline"></p>
 <details class="settings" id="settings"><summary>Cambiar las opciones</summary>
 <div class="fields">
 <p><label for="o-standard">Población estándar</label><select id="o-standard"><option value="who">Mundial, OMS 2000 a 2025</option><option value="segi">Mundial, Segi 1960</option><option value="us2000">Estados Unidos, 2000</option></select></p>
-<p><label for="o-rule">Marcar conteos pequeños</label><select id="o-rule"><option value="uscs">Menores de 16</option><option value="medicare">De 1 a 10</option><option value="wonder">De 1 a 9</option><option value="own">Otro límite</option></select></p>
+<p><label for="o-rule">Marcar conteos pequeños</label><select id="o-rule"><option value="uscs">Menos de 16, estadísticas de cáncer</option><option value="medicare">De 1 a 10, datos de Medicare</option><option value="wonder">De 1 a 9, CDC WONDER</option><option value="own">Otro límite</option></select></p>
 <p id="ownbox" hidden><label for="o-own">Marcar conteos de 1 a</label><input id="o-own" inputmode="numeric" autocomplete="off" value="5"></p>
 <p><label for="o-per">Tasas por</label><select id="o-per"><option value="1000">1,000 habitantes</option><option value="10000">10,000 habitantes</option><option value="100000" selected>100,000 habitantes</option><option value="1000000">1,000,000 de habitantes</option></select></p>
 <p><label for="o-level">Nivel de confianza</label><select id="o-level"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></p>
@@ -82,7 +82,7 @@ include-in-header:
 
 ## Por qué ajustar por edad
 
-El cáncer es sobre todo una enfermedad de personas mayores. Un municipio con muchos jubilados tendrá una tasa cruda alta aunque sus habitantes tengan un riesgo normal para su edad. El ajuste por edad responde cuál sería la tasa si todos los lugares tuvieran la misma mezcla de edades.
+El cáncer es sobre todo una enfermedad de personas mayores. Un municipio con muchos jubilados tendrá una tasa cruda alta aunque sus habitantes tengan un riesgo normal para su edad. El ajuste por edad responde cuál sería la tasa si todos los lugares tuvieran la misma estructura por edad.
 
 En el ejemplo, Cedro tiene la tasa cruda más alta. Al tomar en cuenta la edad queda con la más baja de los tres municipios más grandes, y Ahuehuete, donde viven muchos estudiantes, pasa al primer lugar.
 
@@ -103,13 +103,13 @@ Esta página empieza con el estándar mundial de la OMS, que permite comparar co
 
 Los intervalos de confianza usan el método gamma de Fay y Feuer, con el cambio que propusieron Tiwari y colaboradores en 2006. El original está en las opciones. Da intervalos más amplios cuando un grupo de edad muy pequeño pesa mucho.
 
-## Cuándo un conteo es muy pequeño
+## Cuándo un conteo es demasiado pequeño
 
 Una tasa basada en unos cuantos casos puede cambiar mucho de un año a otro, y puede revelar quiénes son las personas detrás de ella. [U.S. Cancer Statistics](https://www.cdc.gov/united-states-cancer-statistics/technical-notes/suppression.html) no muestra conteos menores de 16 ni las tasas basadas en ellos, y ese es el límite con el que empieza la página.
 
-Otras fuentes tienen otros límites. [CDC WONDER](https://wonder.cdc.gov/wonder/help/ucd-expanded.html) reserva de 1 a 9 defunciones, y con [datos de Medicare](https://resdac.org/node/1506) no se puede mostrar un conteo de 1 a 10. Antes de publicar, revisa las reglas de la institución que te dio los datos.
+Otras fuentes tienen otros límites. [CDC WONDER](https://wonder.cdc.gov/wonder/help/ucd-expanded.html) oculta de 1 a 9 defunciones, y con [datos de Medicare](https://resdac.org/node/1506) no se puede mostrar un conteo de 1 a 10. Antes de publicar, revisa las reglas de la institución que te dio los datos.
 
-Si reservas un solo grupo y también das el total, los lectores pueden restar y averiguar el número que falta. La calculadora te avisa cuando eso puede pasar.
+Si ocultas un solo grupo y también das el total, los lectores pueden restar y averiguar el número que falta. La calculadora te avisa cuando eso puede pasar.
 
 ## Lo mismo en Python
 
@@ -148,7 +148,7 @@ Es una herramienta independiente. No es un producto del National Cancer Institut
 ::: {.sources}
 - Fay MP, Feuer EJ. [Confidence intervals for directly standardized rates: a method based on the gamma distribution](https://doi.org/10.1002/%28SICI%291097-0258%2819970415%2916:7%3C791::AID-SIM500%3E3.0.CO;2-%23). *Stat Med.* 1997;16(7):791-801. Los CDC tienen una [copia gratuita](https://wonder.cdc.gov/controller/pdf/FayFeuerConfidenceIntervals.pdf).
 - Tiwari RC, Clegg LX, Zou Z. [Efficient interval estimation for age-adjusted cancer rates](https://doi.org/10.1177/0962280206070621). *Stat Methods Med Res.* 2006;15(6):547-569.
-- Poblaciones estándar del [programa SEER](https://seer.cancer.gov/stdpopulations/). El estándar mundial de la OMS y el de Estados Unidos están por año de edad.
+- Poblaciones estándar del [programa SEER](https://seer.cancer.gov/stdpopulations/). El estándar mundial de la OMS y el de Estados Unidos están por edad desplegada, es decir, año por año.
 :::
 
 ## Cómo citar esta herramienta {#cite}

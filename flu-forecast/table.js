@@ -1,4 +1,5 @@
 // Every forecast in one table, next to the number that came. The flu page and the Tools page offer it as a zip file with a data dictionary.
+import { ask } from '../assets/ask.js';
 import { LICENSE, bundle } from '../assets/download.js';
 import { unzip } from '../heat-waves/data.js';
 import { toCsv } from '../trend-charts/save.js';
@@ -22,7 +23,7 @@ export const DICTIONARY = [
 const lines = text => text.trim().split(/\r?\n/).slice(1).map(l => l.split(','));
 const later = (day, weeks) => new Date(Date.parse(day) + weeks * 7 * 864e5).toISOString().slice(0, 10);
 
-export async function everyForecast(base = new URL('./', import.meta.url), get = url => fetch(url)) {
+export async function everyForecast(base = new URL('./', import.meta.url), get = ask) {
   const load = async name => { const a = await get(new URL(name, base)); if (!a.ok) throw new Error(`${name}: ${a.status}`); return a; };
   const [book, counts, remade] = await Promise.all([load('data/index.json').then(a => a.json()), load('data/counts.json').then(a => a.json()), load('model/tested.csv.gz').then(a => a.arrayBuffer()).then(unzip).then(b => new TextDecoder().decode(b))]);
   const live = await Promise.all(book.files.map(async f => [f, await (await load(`forecasts/${f}.csv`)).text()])), names = new Map(book.places.map(p => [p.id, p.id === 'US' ? 'United States' : p.name]));

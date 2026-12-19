@@ -192,7 +192,7 @@ const spanish = {
   tooShort: n => `Necesita al menos 4 años con tasa, y tiene ${n}.`,
   zero: (years, more) => `La tasa es 0 en ${listed(more ? [...years, 'otros años'] : years)}. El ajuste usa el logaritmo de la tasa, y el 0 no tiene logaritmo. Combina años o zonas, o excluye ${more || years.length > 1 ? 'esos años' : 'ese año'}.`,
   jumpEdge: first => `Para un salto en ${first} necesita al menos 2 años antes y 2 a partir de ese año.`,
-  fitting: (i, n, part) => `Ajustando ${n > 1 ? `la tendencia ${i} de ${n}` : 'la tendencia'}${part ? `, prueba al ${part}%` : ''}`,
+  fitting: (i, n, part) => `Ajustando ${n > 1 ? `la tendencia ${i} de ${n}` : 'la tendencia'}${part ? `, avance de la prueba, ${part}%` : ''}`,
   rules: {
     wbic: ['el BIC ponderado', 'el criterio de información bayesiano ponderado'],
     shuffle: ['una prueba de permutación', 'una prueba de permutación con 4,499 permutaciones y un nivel de significancia global de 0.05'],
@@ -224,7 +224,7 @@ const spanish = {
   verdict: (a, b, line, slopes, pLine, pSlopes, k) => [
     slopes ? `Las tasas de ${listed([a, b])} cambian a ritmos distintos (prueba de tendencias paralelas, p ${pSlopes}).` : `Los datos no muestran que las tasas de ${listed([a, b])} cambien a ritmos distintos (prueba de tendencias paralelas, p ${pSlopes}).`,
     line ? `No siguen la misma línea (prueba de tendencias coincidentes, p ${pLine}).` : `Una misma línea podría describir a los dos grupos (prueba de tendencias coincidentes, p ${pLine}).`,
-    `Las dos pruebas usan ${count(k, 'punto', 'puntos')} de inflexión en cada grupo y revuelven 4,499 veces lo que la tendencia común no explica.`,
+    `Las dos pruebas usan ${count(k, 'punto', 'puntos')} de inflexión en cada grupo y permutan 4,499 veces lo que la tendencia común no explica.`,
   ],
   short: (names, many, used) => `${listed(names)} no ${many ? 'tienen' : 'tiene'} suficientes años para tantos puntos de inflexión, así que el ajuste usa ${listed(used)}.`,
 

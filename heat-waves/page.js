@@ -7,6 +7,7 @@ import { finder, readDate, stateName, table, understand } from './list.js';
 import { HeatMap, ramp } from './map.js';
 import { fileName, handOver, toCsv, toPng } from './save.js';
 import { DICTIONARY, forDownload } from './table.js';
+import { ask } from '../assets/ask.js';
 import { downloadButton, showDictionary } from '../assets/download.js';
 import * as say from './words.js';
 
@@ -236,13 +237,13 @@ function settings() {
   for (const s of document.querySelectorAll('[data-like]')) s.onchange = () => [...$(s.dataset.like).children].find(b => b.value === s.value).click();
 }
 async function start() {
-  const ask = location.hash.slice(1), picture = fetch(new URL('map.json', import.meta.url)).then(a => a.json()); book = await store.index();
+  const wanted = location.hash.slice(1), picture = ask(new URL('map.json', import.meta.url)).then(a => a.json()); book = await store.index();
   const days = (Date.parse(book.through) - Date.UTC(book.last, 4, 1)) / 864e5; book.shown = days < 10 ? book.last - 1 : book.last; book.complete = book.through >= `${book.last}-09-30` ? book.last : book.last - 1;
   spans = [[book.first, book.first + 19], [book.complete - 19, book.complete]]; state.year = book.shown;
   find = finder(book.counties); names = book.counties.map(c => [plain(c.name).replace(/\bst\b/, 'st'), plain(stateName(c.state)), c.state.toLowerCase()]);
   for (const [i, s] of spans.entries()) $('spans').children[i + 1].textContent = `${s[0]} to ${s[1]}`;
   $('measure').replaceChildren(...Object.entries(MEASURES).map(([k, m]) => option(k, m.name))); $('year').min = book.first; $('year').max = book.shown; $('firstyear').textContent = book.first; $('lastyear').textContent = book.shown; $('scale').firstElementChild.style.background = ramp; $('through').textContent = say.longDate(book.through);
-  const where = new Map(book.counties.map(c => [c.fips, c.i])); map = new HeatMap($('map'), await picture, f => where.get(f)); state.county = book.counties[where.get(ask) ?? where.get('48201')]; $('county').value = say.full(state.county);
+  const where = new Map(book.counties.map(c => [c.fips, c.i])); map = new HeatMap($('map'), await picture, f => where.get(f)); state.county = book.counties[where.get(wanted) ?? where.get('48201')]; $('county').value = say.full(state.county);
   settings();
   $('measure').onchange = e => { state.measure = e.target.value; Promise.all([showMap(), showCounty()]).catch(failed); };
   $('year').oninput = e => { stop(); setYear(e.target.value, { wait: true }); }; $('play').onclick = play;

@@ -39,7 +39,7 @@ Here you paste the table and say which census you want.
 ## How it was checked
 
 - The people in the census blocks add up to the official count of all three censuses.
-- The Hispanic and the Black people of 2010 were moved to the tracts of 2020 from nothing but their numbers by tract, and compared with their true numbers. About 2% ended up in the wrong tract. Dividing the tracts by land area makes it about 5%.
+- The 2010 counts of Hispanic and of Black residents by tract were converted to the tracts of 2020, and compared with the true counts. About 2% of each ended up in the wrong tract. Dividing the tracts by land area makes it about 5%.
 - The page and the Python version are tested against each other each time the site is updated.
 
 You can read [more about the method and the limits](../tract-converter/index.qmd#how-it-works) on the tool's page.

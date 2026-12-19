@@ -39,8 +39,9 @@ def crosswalk(frm, to, states=None, source=SITE):
 
 
 def _prepare(df, tract, to, frm, source):
-    codes = _old_connecticut(_clean(df[tract], "tract"), source)
+    codes = _codes(df[tract], "tract", source)[1]
     frm = _census(codes, frm, source)
+    codes = _names_of(frm, codes, source)
     if frm == int(to):
         raise ValueError(f"These already are tracts of the {frm} census")
     known = {c[:2] for c in _areas(2020, source)}
@@ -66,16 +67,25 @@ def move_numbers(df, tract, to, counts=(), rates=(), by=(), frm=None, connecticu
     source                a folder with a copy of the website's files, for computers without internet
 
     Two columns are added. estimated_share says how much of a number was divided between tracts, in percent, and
-    people_covered says how many of the people of the new tract come from tracts that are in the table.
+    people_covered says how many of the people of the new tract come from tracts with a number in the table. Where some
+    columns have more gaps than others, the one with the most gaps counts. Text such as 1,234 is read as a number, and
+    anything else, such as <16, is a gap.
     """
     counts, rates, by = [[c] if isinstance(c, str) else list(c) for c in (counts, rates, by)]
     if not counts and not rates:
         raise ValueError("Name at least one column in counts or in rates")
+    df = df.reset_index(drop=True)
     codes, frm, walk = _prepare(df, tract, to, frm, source)
+    lost = ~codes.isin(walk.tract)
+    if lost.any():
+        warnings.warn(f"{lost.sum():,} of {len(df):,} rows have no tract of the {frm} census with people in it, such as {df[tract][lost].iloc[0]}. Their numbers are left out.", stacklevel=2)
     everyone = walk.groupby("other").people.sum()
     d = df[[*by, *counts, *rates]].copy()
     for c in (*counts, *rates):
-        d[c] = pd.to_numeric(d[c], errors="coerce").astype(float)
+        d[c] = _numbers(d[c])
+        odd = d[c].isna() & df[c].notna()
+        if odd.any():
+            warnings.warn(f"{odd.sum():,} cells of {c} are not numbers, such as {df[c][odd].iloc[0]}. They count as missing.", stacklevel=2)
     d["_tract"] = codes
     d["_order"] = d.groupby(by, sort=False, dropna=False).ngroup() if by else 0
     d = d.merge(walk.rename(columns={"tract": "_tract", "other": "_to", "share": "_share", "people": "_people"}), on="_tract")
@@ -92,7 +102,8 @@ def move_numbers(df, tract, to, counts=(), rates=(), by=(), frm=None, connecticu
         out[c] = s["_x"] / s["_w"]
     s = g[["_people", "_cut"]].sum()
     out["estimated_share"] = s["_cut"] / s["_people"] * 100
-    out["people_covered"] = (s["_people"] / everyone.reindex(s.index.get_level_values(1)).to_numpy()).clip(upper=1) * 100
+    known = pd.concat([d["_people"].where(d[c].notna(), 0).groupby([d[k] for k in keys]).sum() for c in (*counts, *rates)], axis=1).min(axis=1)
+    out["people_covered"] = (known / everyone.reindex(known.index.get_level_values(1)).to_numpy()).clip(upper=1) * 100
     out = out.reset_index(level=1).reset_index(drop=True)
     name = _free(df.drop(columns=[c for c in df.columns if c not in (*by, *counts, *rates)]), [f"tract_{to}"])[f"tract_{to}"]
     out = out.rename(columns={"_to": name})
@@ -104,10 +115,11 @@ def move_numbers(df, tract, to, counts=(), rates=(), by=(), frm=None, connecticu
 def add_tract(df, tract, to, frm=None, connecticut_regions=False, source=SITE):
     """Returns the table with two new columns: the tract of the other census where most of the people of each tract lived, and how
     many of them did, in percent."""
+    as_it_came, df = df.index, df.reset_index(drop=True)
     codes, frm, walk = _prepare(df, tract, to, frm, source)
     best = walk.sort_values("share", ascending=False, kind="stable").drop_duplicates("tract").set_index("tract")
     new = codes.map(best.other)
     if connecticut_regions and int(to) == 2020:
         new = new.where(new.isna(), _regions(new.fillna(""), source))
     columns = [f"tract_{to}", "tract_share"]
-    return df.join(pd.DataFrame({columns[0]: new, columns[1]: codes.map(best.share) * 100}).rename(columns=_free(df, columns)))
+    return df.join(pd.DataFrame({columns[0]: new, columns[1]: codes.map(best.share) * 100}).rename(columns=_free(df, columns))).set_axis(as_it_came)

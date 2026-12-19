@@ -70,7 +70,7 @@ include-in-header:
 </details>
 <details class="settings" id="fitbox"><summary>Cambiar cómo se ajustan las tendencias</summary>
 <div class="fields">
-<p class="whole"><label for="f-choose">Número de puntos de inflexión (joinpoints)</label><select id="f-choose"><option value="wbic">Con el BIC ponderado</option><option value="shuffle">Con prueba de permutación</option><option value="bic">Con el BIC</option><option value="bic3">Con el BIC3</option><option value="mbic">Con el BIC modificado</option><option value="data">Según los datos, BIC o BIC3</option><option value="0">Siempre 0</option><option value="1">Siempre 1</option><option value="2">Siempre 2</option><option value="3">Siempre 3</option><option value="4">Siempre 4</option></select><span class="hint" id="choose-help" hidden>Revuelve las tasas 4,499 veces. Con más de 40 años puede tardar un minuto.</span></p>
+<p class="whole"><label for="f-choose">Número de puntos de inflexión (joinpoints)</label><select id="f-choose"><option value="wbic">Con el BIC ponderado</option><option value="shuffle">Con prueba de permutación</option><option value="bic">Con el BIC</option><option value="bic3">Con el BIC3</option><option value="mbic">Con el BIC modificado</option><option value="data">Según los datos, BIC o BIC3</option><option value="0">Siempre 0</option><option value="1">Siempre 1</option><option value="2">Siempre 2</option><option value="3">Siempre 3</option><option value="4">Siempre 4</option></select><span class="hint" id="choose-help" hidden>Permuta las tasas 4,499 veces. Con más de 40 años puede tardar un minuto.</span></p>
 <p class="whole" id="mostbox"><label for="f-most">Máximo de puntos de inflexión</label><select id="f-most"><option value="">El que sugiere el NCI</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></p>
 <p class="whole"><label for="f-least">Mínimo de años antes, entre y después de ellos</label><select id="f-least"><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
 <p class="whole"><label for="f-intervals">Intervalos de 95%</label><select id="f-intervals"><option value="parametric">Con la fórmula usual</option><option value="resampled">Con 5,001 series remuestreadas</option></select><span class="hint">El programa del NCI los llama parametric y empirical quantile.</span></p>
@@ -81,10 +81,10 @@ include-in-header:
 <div class="fields">
 <p class="whole"><label for="f-scale">Mostrar el cambio por año como</label><select id="f-scale"><option value="log">Un porcentaje</option><option value="linear">Una cantidad, con líneas rectas sobre las tasas</option></select></p>
 <p class="whole jumps"><label for="f-jump">Primer año con otra forma de contar</label><input id="f-jump" inputmode="numeric" autocomplete="off" aria-describedby="jump-help"><span class="hint" id="jump-help">Ahí la tendencia puede dar un salto, como cuando un país cambia de la CIE-9 a la CIE-10 para las causas de muerte.</span></p>
-<p class="jumps"><label for="f-ratio">Conteo nuevo por cada uno anterior</label><input id="f-ratio" inputmode="decimal" autocomplete="off" placeholder="Estimado"></p>
+<p class="jumps"><label for="f-ratio">Razón de comparabilidad</label><input id="f-ratio" inputmode="decimal" autocomplete="off" placeholder="Estimado"></p>
 <p class="jumps"><label for="f-spread">Su error estándar</label><input id="f-spread" inputmode="decimal" autocomplete="off" placeholder="0"></p>
-<p class="whole jumps"><span class="hint">Si un estudio contó los mismos casos de las dos formas, escribe su razón de comparabilidad. Si no, el tamaño del salto se calcula con las tasas.</span></p>
-<p class="whole"><label for="f-phi">Errores al azar que pasan al año siguiente</label><select id="f-phi"><option value="0">Ninguno</option><option value="estimate">Estimados con las tasas</option><option value="0.1">Una correlación de 0.1</option><option value="0.2">Una correlación de 0.2</option><option value="0.3">Una correlación de 0.3</option><option value="0.4">Una correlación de 0.4</option><option value="0.5">Una correlación de 0.5</option></select></p>
+<p class="whole jumps"><span class="hint">Es el número de casos nuevos por cada caso anterior, de un estudio que contó los mismos casos de las dos formas. Sin ella, el tamaño del salto se calcula con las tasas.</span></p>
+<p class="whole"><label for="f-phi">Autocorrelación de los errores</label><select id="f-phi" aria-describedby="phi-help"><option value="0">Ninguno</option><option value="estimate">Estimados con las tasas</option><option value="0.1">Una correlación de 0.1</option><option value="0.2">Una correlación de 0.2</option><option value="0.3">Una correlación de 0.3</option><option value="0.4">Una correlación de 0.4</option><option value="0.5">Una correlación de 0.5</option></select><span class="hint" id="phi-help">Para tasas en las que a un año alto le suele seguir otro año alto.</span></p>
 <p class="whole"><label for="f-worth">Cambio mínimo para un punto de inflexión</label><input id="f-worth" inputmode="decimal" autocomplete="off" placeholder="Cualquiera" aria-describedby="worth-help"><span class="hint" id="worth-help">En puntos porcentuales por año. Con 0.5, pasar de −2.0% a −2.3% no cuenta.</span></p>
 <p class="whole"><label for="f-finer">Puntos de inflexión posibles</label><select id="f-finer"><option value="0">Solo en un año</option><option value="1">También a la mitad entre dos años</option><option value="3">En cada cuarto de año</option><option value="9">En cada décima de año</option></select></p>
 </div></details>
@@ -120,7 +120,7 @@ include-in-header:
 
 Cada punto es la tasa de un año. La línea es la tendencia estimada, y solo puede cambiar de dirección en un punto de inflexión, o joinpoint. Las barras debajo de la gráfica muestran a qué ritmo subió o bajó la tasa entre un punto de inflexión y el siguiente, como cambio porcentual anual. Una barra hueca significa que el cambio podría deberse al azar.
 
-En el ejemplo, el cáncer colorrectal se ha vuelto menos frecuente en Estados Unidos desde 2000. Alrededor de 2012 el avance se hizo más lento, tanto en hombres como en mujeres.
+En el ejemplo, el cáncer colorrectal se ha vuelto menos frecuente en Estados Unidos desde 2000. Alrededor de 2012 el descenso se hizo más lento, tanto en hombres como en mujeres.
 
 ## Cómo traer tus propias tasas
 
@@ -131,7 +131,7 @@ En el ejemplo, el cáncer colorrectal se ha vuelto menos frecuente en Estados Un
 
 Si tus tasas todavía no están ajustadas por edad, empieza por la [calculadora de tasas](../calculadora-de-tasas/index.qmd).
 
-[SEER](https://seer.cancer.gov/data/covid-impact.html) y los [CDC](https://www.cdc.gov/united-states-cancer-statistics/public-use/cautionary-notes.html) excluyen 2020 de sus tendencias de incidencia de cáncer, porque ese año muchos diagnósticos se perdieron o se retrasaron. Escribe 2020 en las opciones de la gráfica para hacer lo mismo. El año se sigue viendo como un círculo vacío.
+[SEER](https://seer.cancer.gov/data/covid-impact.html) y los [CDC](https://www.cdc.gov/united-states-cancer-statistics/public-use/cautionary-notes.html) excluyen 2020 de sus tendencias de incidencia de cáncer, porque ese año muchos diagnósticos no se hicieron o se retrasaron. Escribe 2020 en las opciones de la gráfica para hacer lo mismo. El año se sigue viendo como un círculo vacío.
 
 ## Cómo abrir resultados del programa del NCI
 
@@ -157,7 +157,7 @@ Las opciones siguen la [documentación del NCI](https://surveillance.cancer.gov/
 - **Los intervalos.** Salen de la fórmula usual o de ajustar otra vez 5,001 series remuestreadas, donde los puntos de inflexión también se pueden mover.
 - **El cambio promedio** de los últimos años o de los años que elijas.
 - **Un salto** en el año en que cambió la forma de contar. Su tamaño se calcula con las tasas o con una razón de comparabilidad que algún estudio haya medido.
-- **Errores relacionados,** para tasas donde a un año alto le suele seguir otro año alto.
+- **Errores autocorrelacionados,** para tasas donde a un año alto le suele seguir otro año alto.
 - **Una cantidad en lugar de un porcentaje,** con líneas rectas sobre las tasas mismas.
 - **Puntos de inflexión entre dos años,** y el cambio mínimo que justifica uno.
 - **Dos grupos.** Una prueba pregunta si los dos siguen la misma línea, y la otra si las dos líneas corren paralelas.
@@ -165,7 +165,7 @@ Las opciones siguen la [documentación del NCI](https://surveillance.cancer.gov/
 ## Cómo se comprobó
 
 - Encuentra los mismos puntos de inflexión y los mismos cambios porcentuales que los [análisis de ejemplo](https://surveillance.cancer.gov/joinpoint/analyses.html) del NCI.
-- Se comparó con 303 tendencias que otros investigadores ajustaron con el programa del NCI y compartieron en línea, sobre [muertes por drogas en Estados Unidos](https://github.com/mkiang/drug_mortality_2023) y [cáncer en el Reino Unido](https://github.com/UK-Generations-Study/UK-cancer-trends). Todos los puntos de inflexión son los mismos. Cada cambio porcentual, intervalo y valor p coincide hasta el último dígito impreso.
+- Se comparó con 303 tendencias que otros investigadores ajustaron con el programa del NCI y compartieron en línea, sobre [muertes por sobredosis en Estados Unidos](https://github.com/mkiang/drug_mortality_2023) y [cáncer en el Reino Unido](https://github.com/UK-Generations-Study/UK-cancer-trends). Con el mismo número de puntos de inflexión, todos caen en los mismos años, y cada cambio porcentual, intervalo y valor p coincide hasta el último dígito impreso.
 - Con el salto, encuentra los puntos de inflexión que muestra el NCI [para las muertes por melanoma](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 cuando el salto se estima y 2010 con la razón publicada. Estima la misma razón, 0.94.
 - El BIC ponderado eligió el mismo número de puntos de inflexión en las 253 tendencias que lo usaron. La prueba de permutación eligió el mismo número en 48 de 50, y las otras dos estaban en el límite de la significancia.
 - La página y la versión en Python dan las mismas respuestas con todas las opciones. Unas pruebas automáticas lo revisan en más de 100 series con cada cambio.

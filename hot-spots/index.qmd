@@ -78,7 +78,7 @@ include-in-header:
 <p class="soft">Red years were part of a hot spot and blue ones of a cold spot. The dotted line is the typical place. Click a place on the map to see it here.</p>
 </div>
 <div class="one">
-<h2>Take it along</h2>
+<h2>Save your results</h2>
 <p class="save"><button type="button" id="take">Download the results</button><button type="button" id="savemap">Save the map</button><button type="button" id="saveplace">Save the chart</button></p>
 <h3>For your methods section</h3>
 <p id="methods"></p>

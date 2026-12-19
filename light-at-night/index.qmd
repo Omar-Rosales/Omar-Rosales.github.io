@@ -32,7 +32,7 @@ include-in-header:
 <p class="answer" id="answer" role="status"></p>
 <p id="records"></p>
 <table class="weeks">
-<thead><tr id="spans"><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr></thead>
+<thead><tr id="spans"><td></td><th scope="col"></th><th scope="col"></th></tr></thead>
 <tbody id="numbers"><tr><th scope="row">Nanowatts</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Rank among Americans, 0 to 100</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Rank in the long record</th><td>&nbsp;</td><td></td></tr></tbody>
 </table>
 </section>
@@ -67,7 +67,7 @@ include-in-header:
 <section class="rules" aria-labelledby="h-rules">
 <h2 id="h-rules">What the number means</h2>
 <p>It is the light that a satellite sees at night where the average person of the place lives. The unit is the nanowatt per square centimeter and steradian, or nanowatt for short.</p>
-<p>For a feeling of the scale, half of all Americans live under less than 17 nanowatts. The Las Vegas Strip has more than 700.</p>
+<p>To give a sense of the scale, half of all Americans live under less than 17 nanowatts. The Las Vegas Strip has more than 700.</p>
 <p>A rank of 80 means that it is brighter there than where 80% of Americans live.</p>
 <p id="limit"></p>
 </section>
@@ -138,15 +138,17 @@ There are two records, because no satellite has worked the whole time.
 
 ```{=html}
 <table class="plain">
-<thead><tr><th scope="col"></th><th scope="col">Measured light</th><th scope="col">Long record</th></tr></thead>
+<thead><tr><td></td><th scope="col">Measured light</th><th scope="col">Long record</th></tr></thead>
 <tbody>
-<tr><th scope="row">Years</th><td>2012 to 2024</td><td>1992 to 2025</td></tr>
+<tr><th scope="row">Years</th><td>2012 to 2024</td><td>1992 to 2025, without 2009</td></tr>
 <tr><th scope="row">Size of a pixel</th><td>500 m</td><td>1 km</td></tr>
 <tr><th scope="row">Gives</th><td>Nanowatts and ranks</td><td>Ranks</td></tr>
 <tr><th scope="row">Good for</th><td>Most studies</td><td>Years before 2012</td></tr>
 </tbody>
 </table>
 ```
+
+The long record leaves out 2009. In the picture of that year, almost a third of all neighborhoods have the same highest value.
 
 ## How it was checked
 
@@ -159,7 +161,7 @@ There are two records, because no satellite has worked the whole time.
 
 - **The light in the bedroom.** Satellites do not see lamps, screens or curtains.
 - **Blue light.** The satellites of both records miss most of it. White LED street lights look darker to them than the old yellow ones. Part of the fall in Washington, D.C. and Chicago comes from new street lights, not from darker nights.
-- **Light alone.** Bright places also have more traffic, noise and dirty air. A review of 20 studies found [a 12% higher risk of breast cancer](https://doi.org/10.1016/j.scitotenv.2024.177059) with more light outside. In the Sister Study, with 47,145 women in the U.S., [no link was left](https://doi.org/10.1016/j.envint.2022.107495) once dirty air, noise and green space were counted in.
+- **Light alone.** Bright places also have more traffic, noise and dirty air. A review of 20 studies found [a 12% higher risk of breast cancer](https://doi.org/10.1016/j.scitotenv.2024.177059) with more light outside. In the Sister Study, with 47,145 women in the U.S., [no link was left](https://doi.org/10.1016/j.envint.2022.107495) once dirty air, noise and green space were taken into account.
 - **The hour.** The measured light is that of about 1:30 in the morning. The older satellites passed in the evening.
 
 ## The same thing in Python

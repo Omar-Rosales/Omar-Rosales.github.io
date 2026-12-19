@@ -13,7 +13,7 @@
   });
 
   // The menu shows which part of the site a page belongs to
-  const here = location.pathname, part = $('.crumb a[href$="tools.html"]') || /\/(heat-waves|flu-forecast|rate-calculator|trend-charts|calculadora-de-tasas|graficas-de-tendencias)\//.test(here) ? 'tools' : /\/projects\//.test(here) ? 'projects' : '';
+  const here = location.pathname, part = $('.crumb a[href$="tools.html"], script[src$="page.js"]') ? 'tools' : /\/projects\//.test(here) ? 'projects' : '';
   if (part) $(`#quarto-header .nav-link[href$="${part}.html"]`)?.classList.add('active');
 
   // Totals written in the text

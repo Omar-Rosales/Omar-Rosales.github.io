@@ -32,7 +32,7 @@ include-in-header:
 <p class="answer" id="answer" role="status"></p>
 <p id="records"></p>
 <table class="weeks">
-<thead><tr id="spans"><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr></thead>
+<thead><tr id="spans"><td></td><th scope="col"></th><th scope="col"></th></tr></thead>
 <tbody id="numbers"><tr><th scope="row">Average drive</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Average distance</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">More than an hour away</th><td>&nbsp;</td><td></td></tr></tbody>
 </table>
 </section>
@@ -70,7 +70,7 @@ include-in-header:
 <h2 id="h-rules">What the number means</h2>
 <p>It is the fastest drive from where people live to the main campus of the closest center, on today's streets and without traffic jams.</p>
 <p>Only the centers that were designated on December 31 of the chosen year count. So for somebody diagnosed in 2018, look at 2017.</p>
-<p>Designated is not the same as opened. The National Cancer Institute designates centers that do research of a high level. Many of them had treated cancer for decades before, and many good hospitals never applied.</p>
+<p>Designated is not the same as opened. The National Cancer Institute designates centers for their research. Many of them had treated cancer for decades before, and many good hospitals never applied.</p>
 </section>
 </div>
 </div></header>
@@ -136,19 +136,19 @@ Every zip file has the data, a data dictionary that explains every column, and a
 
 ## How it was checked
 
-- **Against another router.** The drives from all 9,511 census tracts of Colorado, Oklahoma and Texas were compared with [OSRM](https://project-osrm.org), which many people use. The two order the drives almost the same way, with a correlation of 0.999. The typical distance is the same to within 1% on long drives and 5% on short ones. For drives under an hour, the typical difference lies between 4 minutes less and 1 minute more. Longer drives take 11% to 18% less time here. OSRM drives at 80% of the posted limit everywhere, and this tool drives at the limit on highways in the country.
-- **Against a published study.** [Onega and colleagues](https://doi.org/10.1002/cncr.23229) measured travel times in the lower 48 states with the people of the 2000 census. They found 45% within an hour of a designated center, and a drive of 78 minutes in the middle. With the same people and the centers of 2004, this tool gets 44% and 72 minutes.
+- **Against another router.** The drives from all 9,511 census tracts of Colorado, Oklahoma and Texas were compared with [OSRM](https://project-osrm.org), which many people use. The two order the drives almost the same way, with a correlation of 0.999. The typical distance is the same to within 1% on long drives and 5% on short ones. For drives under an hour, the typical difference lies between 4 minutes less and 1 minute more. Longer drives take 11% to 18% less time here. OSRM drives at 80% of the posted limit everywhere, and this tool drives at the limit on rural highways.
+- **Against a published study.** [Onega and colleagues](https://doi.org/10.1002/cncr.23229) measured travel times in the lower 48 states with the people of the 2000 census. They found 45% within an hour of a designated center, and a median drive of 78 minutes. With the same people and the centers of 2004, this tool gets 44% and 72 minutes.
 - **The list of centers.** It has as many centers that treat patients as the National Cancer Institute listed on its own pages on five dates between 2008 and 2026.
 - **The page and the Python version** are tested against each other each time the site is updated.
 
 ## What it cannot tell you
 
-- **Every place that treats cancer.** Many hospitals without this designation treat cancer too, and they are often closer. The yearly Medicare files list which hospitals have radiation therapy, but they are too unreliable to use: in 2024 they say so for one in five of the smallest rural hospitals.
+- **Every place that treats cancer.** Many hospitals without this designation treat cancer too, and they are often closer. The yearly Medicare files list which hospitals have radiation therapy, but they are too unreliable to use: in 2024 they list it for one in five of the smallest rural hospitals.
 - **Other sites of a center.** Many centers also see patients in other towns. Only the main campus counts, and for the Mayo Clinic its three campuses.
-- **The streets of back then.** Today's streets count for every year. A few highways are new, and a few centers have moved within their city.
+- **The streets of earlier years.** Today's streets count for every year. A few highways are new, and a few centers have moved within their city.
 - **Traffic and breaks.** At rush hour a drive in a big city can take twice as long, and nobody drives ten hours without a stop.
 - **The exact year of a designation.** The day the grant began is what counts here. A center's own history can name the year before, when the decision was made. The one in Colorado is listed with 1987 and with 1988, and its grant began in March 1988. The list of grants starts with 1985, so centers that were designated earlier show as "1985 or earlier".
-- **Alaska and most of Hawaii.** No road leads from there to a center. Honolulu has one.
+- **Alaska and most of Hawaii.** The tool follows roads inside the United States only, so Alaska has no numbers. In Hawaii, only the island with Honolulu has them.
 - **Children.** St. Jude in Memphis is left out because it only treats children.
 
 ## The same thing in Python
@@ -182,7 +182,7 @@ This is an independent project. None of these groups made or reviewed it.
 
 If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please name OpenStreetMap as the source of the streets as well, which you find under [Data and credit](#data-and-credit).
 
-The drive times are under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), because the streets come from OpenStreetMap. You may use, change and share them if you name both sources, and a database that you make from them has to keep the same license. The code is under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE).
+The drive times are under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), because the streets come from OpenStreetMap. You may use, change and share them if you name both sources, and if you publish a database made from them, it has to keep the same license. The code is under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE).
 
 ```{=html}
 <div class="citing" data-title="Drive time finder" data-path="drive-times/" data-year="2026" data-key="rosales-drive-times">

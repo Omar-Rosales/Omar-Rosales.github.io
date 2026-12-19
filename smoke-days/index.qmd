@@ -32,7 +32,7 @@ include-in-header:
 <p class="answer" id="answer" role="status"></p>
 <p id="records"></p>
 <table class="weeks">
-<thead><tr id="spans"><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr></thead>
+<thead><tr id="spans"><td></td><th scope="col"></th><th scope="col"></th></tr></thead>
 <tbody id="numbers"><tr><th scope="row">Days of medium or heavy smoke a year</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Days of heavy smoke</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Days of any smoke, light included</th><td>&nbsp;</td><td></td></tr></tbody>
 </table>
 </section>

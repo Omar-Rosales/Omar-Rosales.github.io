@@ -1,4 +1,5 @@
 // The page itself: the county, its tracts, the country, the charts and the list that somebody brings
+import { ask } from '../assets/ask.js';
 import { showDictionary } from '../assets/download.js';
 import { table } from '../heat-waves/list.js';
 import { HeatMap } from '../heat-waves/map.js';
@@ -58,7 +59,7 @@ async function setView(view) {
   $('map').hidden = view !== 'county'; $('country').hidden = view !== 'country'; tip($('maptip'), '');
   if (view === 'county') { map.draw(); $('mapsay').textContent = say.mapText(state.county.name, inCounty(tracts)); }
   else {
-    if (!dots) { const picture = await (await fetch(new URL('../heat-waves/map.json', import.meta.url))).json(), codes = [...new Set(Object.values(picture.rows).flat().map(d => d[1]))], place = new Map(codes.map((f, i) => [f, i])); dots = { codes, where: new Map(book.counties.map(c => [c.fips, c.i])), map: new HeatMap($('country'), picture, f => place.get(f), color) }; }
+    if (!dots) { const picture = await (await ask(new URL('../heat-waves/map.json', import.meta.url))).json(), codes = [...new Set(Object.values(picture.rows).flat().map(d => d[1]))], place = new Map(codes.map((f, i) => [f, i])); dots = { codes, where: new Map(book.counties.map(c => [c.fips, c.i])), map: new HeatMap($('country'), picture, f => place.get(f), color) }; }
     drawCountry();
   }
   $('h-map').textContent = heading();
@@ -112,7 +113,7 @@ const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCas
 let names, zips, shown = [], active = -1;
 // ZIP codes come from the heat wave finder, which knows the county where most people of each one live
 const findZips = () => store.once('zips', async () => {
-  const base = new URL('../heat-waves/data/', import.meta.url), [list, places] = await Promise.all(['zips.json', 'index.json'].map(async f => (await fetch(new URL(f, base))).json())), out = new Map(), at = new Map(book.counties.map(c => [c.fips, c.i])); let z = 0, c = 0;
+  const base = new URL('../heat-waves/data/', import.meta.url), [list, places] = await Promise.all(['zips.json', 'index.json'].map(async f => (await ask(new URL(f, base))).json())), out = new Map(), at = new Map(book.counties.map(c => [c.fips, c.i])); let z = 0, c = 0;
   list.zip.forEach((step, k) => { z += step; c += list.county[k]; const f = places.counties[c][0], i = at.get(book.ranks[book.last][at.get(f)] >= 0 ? f : OLD[f]?.[0] ?? f); if (i !== undefined) out.set(String(z).padStart(5, '0'), i); });
   return out;
 });
@@ -237,8 +238,8 @@ async function showFiles() {
 
 // ---- start ----
 async function start() {
-  const ask = location.hash.slice(1); book = await store.index(); state.year = book.last; names = book.counties.map(c => [plain(c.name), plain(STATES[c.fips.slice(0, 2)][1]), c.state.toLowerCase()]);
-  const where = new Map(book.counties.map(c => [c.fips, c.i])); map = new TractMap($('map')); state.county = book.counties[where.get(ask) ?? where.get('08031')]; $('county').value = say.full(state.county);
+  const wanted = location.hash.slice(1); book = await store.index(); state.year = book.last; names = book.counties.map(c => [plain(c.name), plain(STATES[c.fips.slice(0, 2)][1]), c.state.toLowerCase()]);
+  const where = new Map(book.counties.map(c => [c.fips, c.i])); map = new TractMap($('map')); state.county = book.counties[where.get(wanted) ?? where.get('08031')]; $('county').value = say.full(state.county);
   $('year').max = book.releases.length - 1; $('firstyear').textContent = say.period(book.first); $('lastyear').textContent = say.period(book.last); $('scale').firstElementChild.style.background = ramp; showYear();
   $('one').replaceChildren(...[...book.releases].reverse().map(y => option(y, say.period(y))));
   $('year').oninput = e => { stop(); setYear(book.releases[+e.target.value]); }; $('play').onclick = play; for (const b of $('view').children) b.onclick = () => setView(b.value);

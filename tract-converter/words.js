@@ -30,7 +30,7 @@ export function remarks({ missing, blank, partly, unsure, totals, forward, b }) 
   const out = []; if (totals) out.push(totals);
   if (missing) out.push(`${missing.toLocaleString('en-US')} ${missing === 1 ? 'code is' : 'codes are'} not in that census, or nobody lived there. ${missing === 1 ? 'It was' : 'They were'} left out.`);
   if (blank) out.push(`${blank.toLocaleString('en-US')} ${blank === 1 ? 'cell is' : 'cells are'} empty or not a number, and ${blank === 1 ? 'counts' : 'count'} as missing.`);
-  if (partly) out.push(`For ${partly.toLocaleString('en-US')} ${partly === 1 ? 'tract' : 'tracts'}, some of the people come from tracts that your table does not have. The column people_covered says how many it has.`);
+  if (partly) out.push(`For ${partly.toLocaleString('en-US')} ${partly === 1 ? 'tract' : 'tracts'}, some of the people come from tracts without a number in your table. The column people_covered says how many it covers.`);
   if (unsure) out.push(`For ${unsure.toLocaleString('en-US')} ${unsure === 1 ? 'row' : 'rows'}, the old tract was divided so evenly that the choice of the new one is close to a coin toss. The column tract_share shows it.`);
   return out.join(' ');
 }

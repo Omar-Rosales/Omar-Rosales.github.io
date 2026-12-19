@@ -21,7 +21,7 @@ function show() {
   $('answer').innerHTML = di.respuesta(d.nombres[i], e, year, g); $('records').textContent = di.registros({ lugar: at('lugar'), de: de(), estatal: same.filter(j => at('im', j) <= at('im')).length, deEstado: same.length, e, anio: year, antes: first >= 0 ? { anio: d.anios[first], grado: d.grado[first][i] } : null });
   const row = (label, f) => { const r = document.createElement('tr'); r.append(Object.assign(document.createElement('th'), { scope: 'row', textContent: label }), ...d.anios.map((a, y) => Object.assign(document.createElement('td'), { className: a === year ? 'on' : '', textContent: d.im[y][i] === null ? '' : f(y) }))); return r; };
   $('numbers').replaceChildren(row('Grado', y => GRADOS[d.grado[y][i]]), row('Lugar en el país', y => d.lugar[y][i].toLocaleString('es-MX')), row('Índice de 0 a 1', y => (d.im[y][i] / d.tope[y]).toFixed(3)), row('Población', y => d.pob[y][i].toLocaleString('es-MX')));
-  for (const b of $('years').children) b.setAttribute('aria-pressed', +b.value === year); $('h-nine').textContent = `${d.nombres[i]}, indicador por indicador`; $('h-people').textContent = `Dónde vive la gente de ${e}, ${year}`; drawMap(); draw();
+  for (const b of $('years').children) b.setAttribute('aria-pressed', +b.value === year); $('h-nine').textContent = `${d.nombres[i]}, indicador por indicador`; $('h-people').textContent = `Dónde vive la gente ${di.de(e)}, ${year}`; drawMap(); draw();
 }
 function drawMap() {
   if (!shapes) return; const country = view === 'pais', at2 = new Map(d.claves.map((c, j) => [c, j])); map.chosen = d.claves[i]; map.show(shapes, country ? '' : st(), { get: id => { const j = at2.get(id); return j === undefined ? undefined : at('grado', j) ?? undefined; } });
@@ -32,7 +32,7 @@ const people = names => ({ partes: partes(mine(st())), pais: partes(d.claves.map
 function draw() {
   if (!d) return; const n = nine(), q = people();
   chart('nine', indicadores, n, w => w < 520 ? 560 : 400, `Gráfica de los nueve indicadores de ${d.nombres[i]} en ${year}: ${n.filas.map(f => `${f.nombre}, ${f.valores[k()] ?? 'sin dato'}%, en el país ${f.pais}%`).join('; ')}.`);
-  chart('people', grados, q, w => w < 460 ? 220 : 230, `Gráfica de la gente de ${estado()} según el grado de su municipio: ${q.partes.map((v, g) => `${GRADOS[g]} ${Math.round(v)}%`).join(', ')}.`);
+  chart('people', grados, q, w => w < 460 ? 220 : 230, `Gráfica de la gente ${di.de(estado())} según el grado de su municipio: ${q.partes.map((v, g) => `${GRADOS[g]} ${Math.round(v)}%`).join(', ')}.`);
 }
 function choose(j, keep = true) { i = j; $('county').value = `${d.nombres[i]}, ${estado()}`; tip($('maptip'), ''); if (keep) history.replaceState(null, '', '#' + d.claves[i]); show(); }
 const find = e => { const s = map.find(e), j = s ? d.claves.indexOf(s.id) : -1; return { s, j }; };
@@ -41,7 +41,7 @@ $('map').onpointerleave = leave($('maptip')); $('map').onclick = e => { const { 
 for (const b of $('view').children) b.onclick = () => { view = b.value; for (const c of $('view').children) c.setAttribute('aria-pressed', c === b); drawMap(); };
 for (const b of $('years').children) b.onclick = () => { year = +b.value; show(); };
 busy('saveyears', () => picture(indicadores, nine([d.nombres[i], 'País']), { title: `${d.nombres[i]}, ${estado()}, indicador por indicador`, about: `Los nueve indicadores del índice de marginación de CONAPO, en porcentaje. Grado de ${year}: ${(GRADOS[at('grado')] ?? 'sin dato').toLowerCase()}.`, source: di.FUENTE }, `marginacion ${d.nombres[i]} ${estado()}`));
-busy('savesecond', () => picture(grados, people([estado(), 'el país']), { title: `La gente de ${estado()} según la marginación de su municipio`, about: `Porcentaje de la población que vivía en municipios de cada grado en ${year}.`, source: di.FUENTE }, `marginacion ${estado()}`));
+busy('savesecond', () => picture(grados, people([estado(), 'el país']), { title: `La gente ${di.de(estado())} según la marginación de su municipio`, about: `Porcentaje de la población que vivía en municipios de cada grado en ${year}.`, source: di.FUENTE }, `marginacion ${estado()}`));
 busy('savenumbers', () => handOver(fileName(`marginacion ${d.nombres[i]} ${estado()}`, '.csv'), toCsv([['clave', 'municipio', 'estado', 'anio', 'poblacion', 'im', 'im_normalizado', 'im_grado', 'im_lugar', ...Object.values(di.NUEVE).map(v => v[1])], ...d.anios.flatMap((a, y) => d.im[y][i] === null ? [] : [[d.claves[i], d.nombres[i], estado(), a, d.pob[y][i], d.im[y][i], (d.im[y][i] / d.tope[y]).toFixed(4), GRADOS[d.grado[y][i]], d.lugar[y][i], ...Object.keys(di.NUEVE).map(n => d.indicadores[n][y][i])].map(String)])])));
 
 // ---- la lista ----

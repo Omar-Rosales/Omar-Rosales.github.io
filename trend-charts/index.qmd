@@ -77,10 +77,10 @@ include-in-header:
 <div class="fields">
 <p class="whole"><label for="f-scale">Show the change per year as</label><select id="f-scale"><option value="log">A percent</option><option value="linear">An amount, with straight lines through the rates</option></select></p>
 <p class="whole jumps"><label for="f-jump">First year with a new way of counting</label><input id="f-jump" inputmode="numeric" autocomplete="off" aria-describedby="jump-help"><span class="hint" id="jump-help">The trend can jump there. Causes of death in the United States changed to ICD-10 in 1999.</span></p>
-<p class="jumps"><label for="f-ratio">New counts per old one</label><input id="f-ratio" inputmode="decimal" autocomplete="off" placeholder="Estimated"></p>
+<p class="jumps"><label for="f-ratio">Comparability ratio</label><input id="f-ratio" inputmode="decimal" autocomplete="off" placeholder="Estimated"></p>
 <p class="jumps"><label for="f-spread">Its standard error</label><input id="f-spread" inputmode="decimal" autocomplete="off" placeholder="0"></p>
-<p class="whole jumps"><span class="hint">If a study counted the same cases both ways, type its comparability ratio. Otherwise the size of the jump comes from the rates.</span></p>
-<p class="whole"><label for="f-phi">Chance errors that carry over into the next year</label><select id="f-phi"><option value="0">None</option><option value="estimate">Estimated from the rates</option><option value="0.1">A correlation of 0.1</option><option value="0.2">A correlation of 0.2</option><option value="0.3">A correlation of 0.3</option><option value="0.4">A correlation of 0.4</option><option value="0.5">A correlation of 0.5</option></select></p>
+<p class="whole jumps"><span class="hint">The number of new counts for each old one, from a study that counted the same cases both ways. Without it, the size of the jump comes from the rates.</span></p>
+<p class="whole"><label for="f-phi">Autocorrelated errors</label><select id="f-phi" aria-describedby="phi-help"><option value="0">None</option><option value="estimate">Estimated from the rates</option><option value="0.1">A correlation of 0.1</option><option value="0.2">A correlation of 0.2</option><option value="0.3">A correlation of 0.3</option><option value="0.4">A correlation of 0.4</option><option value="0.5">A correlation of 0.5</option></select><span class="hint" id="phi-help">For rates where a high year tends to follow a high year.</span></p>
 <p class="whole"><label for="f-worth">Smallest change worth a joinpoint</label><input id="f-worth" inputmode="decimal" autocomplete="off" placeholder="Any" aria-describedby="worth-help"><span class="hint" id="worth-help">In percentage points per year. With 0.5, a change from −2.0% to −2.3% does not count.</span></p>
 <p class="whole"><label for="f-finer">Joinpoints can be</label><select id="f-finer"><option value="0">Only on a year</option><option value="1">Also halfway between two years</option><option value="3">At every quarter of a year</option><option value="9">At every tenth of a year</option></select></p>
 </div></details>
@@ -151,7 +151,7 @@ The options follow [NCI’s documentation](https://surveillance.cancer.gov/help/
 - **The intervals.** They come from the usual formula, or from fitting 5,001 resampled series again, where the joinpoints can move too.
 - **The average change** over the last years, or over any years that you choose.
 - **A jump** in a year when the way of counting changed. Its size comes from the rates, or from a comparability ratio that a study has measured.
-- **Linked errors,** for rates where a high year tends to follow a high year.
+- **Autocorrelated errors,** for rates where a high year tends to follow a high year.
 - **An amount instead of a percent,** with straight lines through the rates themselves.
 - **Joinpoints between two years,** and the smallest change that is worth one.
 - **Two groups.** One test asks whether both follow the same line, and the other whether the two lines run side by side.
@@ -159,7 +159,7 @@ The options follow [NCI’s documentation](https://surveillance.cancer.gov/help/
 ## How it was checked
 
 - It finds the same joinpoints and percent changes as NCI’s own [sample analyses](https://surveillance.cancer.gov/joinpoint/analyses.html).
-- It was compared with 303 trends that other researchers fitted with NCI’s program and shared online, for [U.S. drug deaths](https://github.com/mkiang/drug_mortality_2023) and [cancer in the UK](https://github.com/UK-Generations-Study/UK-cancer-trends). Every joinpoint is the same. Every percent change, interval and p-value agrees to the last printed digit.
+- It was compared with 303 trends that other researchers fitted with NCI’s program and shared online, for [U.S. drug overdose deaths](https://github.com/mkiang/drug_mortality_2023) and [cancer in the UK](https://github.com/UK-Generations-Study/UK-cancer-trends). With the same number of joinpoints, every joinpoint is the same, and every percent change, interval and p-value agrees to the last printed digit.
 - With the jump, it finds the joinpoints that NCI shows [for melanoma deaths](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 when the jump is estimated and 2010 with the published ratio. It estimates the same ratio, 0.94.
 - The weighted BIC picked the same number of joinpoints in all 253 trends that used it. The permutation test picked the same number in 48 of 50, and the other two were at the edge of significance.
 - The page and the Python version give the same answers with every option. Automated tests on more than 100 series keep it that way.

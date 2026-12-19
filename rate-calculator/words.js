@@ -143,13 +143,13 @@ const spanish = {
   spoken: (name, rate, range) => `${name}, tasa ajustada por edad ${rate}, ${range}.`,
   ages: (first, last) => last === null ? `personas de ${first} años o más` : `personas de ${first} a ${last} años`,
   onlyAges: ages => `Estas tasas solo abarcan a ${ages}. Compáralas solo con tasas de las mismas edades.`,
-  oneFlagged: name => `El único grupo marcado es ${name}. Si también das un total, los lectores pueden restar los otros grupos y averiguar su conteo. Omite el total o reserva también un segundo grupo.`,
+  oneFlagged: name => `El único grupo marcado es ${name}. Si también das un total, los lectores pueden restar los otros grupos y averiguar su conteo. Omite el total u oculta también un segundo grupo.`,
   swapped: name => `En ${name} hay un grupo de edad con más casos que personas. Revisa que las dos columnas no estén invertidas.`,
   methods: (per, standard, groups, ages, percent, tiwari, hidden) => `Las tasas son por ${per} habitantes y se ajustaron por edad con el método directo, con ${standard} y ${count(groups, 'grupo', 'grupos')} de edad${ages ? ', en ' + ages : ''}. Se calcularon con la Calculadora de tasas (Rosales, 2026, omar-rosales.github.io/calculadora-de-tasas). Los intervalos de confianza de ${percent} se calcularon con el método gamma de Fay y Feuer (1997)${tiwari ? ', con la modificación de Tiwari y colaboradores (2006)' : ''}.${hidden ? ` No se muestran los conteos ${hidden} ni las tasas basadas en ellos.` : ''}`,
 
   heads: (per, percent) => ['Grupo', 'Casos', 'Población', `Tasa cruda por ${per}`, `Tasa ajustada por edad por ${per}`, `IC${percent} inferior`, `IC${percent} superior`, 'Error estándar', 'Nota'],
   suppressed: 'Suprimido',
-  tooSmall: limit => `Los conteos ${limit} son muy pequeños para publicarse`,
+  tooSmall: limit => `Los conteos ${limit} son demasiado pequeños para publicarse`,
   file: 'tasas-ajustadas-por-edad.csv',
   copied: 'Copiado', noCopy: 'El navegador bloqueó la copia', saved: 'Guardado', notSaved: 'No se guardó',
 };

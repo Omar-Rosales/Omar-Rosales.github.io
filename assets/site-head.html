@@ -1,0 +1,12 @@
+<script>
+// When a part of a tool does not arrive, the page loads once more by itself. If that does not help, it says so.
+addEventListener('error', e => {
+  if (!/\/page\.js$/.test(e.target.src || '')) return;
+  const key = 'again ' + location.pathname, now = Date.now(); let last = now;
+  try { last = +sessionStorage.getItem(key) || 0; sessionStorage.setItem(key, now); } catch {}
+  if (now - last > 60000) return location.reload();
+  const p = document.createElement('p'); p.className = 'lede'; p.setAttribute('role', 'alert');
+  p.textContent = document.documentElement.lang.startsWith('es') ? 'La herramienta no cargó completa. Revisa la conexión y vuelve a cargar la página.' : 'The tool did not load completely. Check the connection and reload the page.';
+  document.querySelector('h1').after(p);
+}, true);
+</script>

@@ -11,7 +11,7 @@ export const since = (p, year) => { const s = p.spans.filter(([a]) => (a || '0')
 export const there = (p, year) => p.spans.some(([a, z]) => (a || '0') <= `${year}-12-31` && `${year}-12-31` <= (z || '9'));
 export const THE = name => /^(University|H\. Lee)/.test(name) ? `the ${name}` : name;
 
-export const answer = (name, measure, year, value, last) => value === null ? `At the end of ${year}, no road led from ${name} to a cancer center that the National Cancer Institute had designated.` : `${last ? `The average person in ${name} lives` : `At the end of ${year}, the average person in ${name} lived`} <b>${measure === 'miles' ? `${distance(value)} by road` : `${time(value)} by car`}</b> from the closest cancer center ${last ? 'designated by the National Cancer Institute' : 'that the National Cancer Institute had designated'}.`;
+export const answer = (name, measure, year, value, last) => value === null ? `At the end of ${year}, no road inside the United States led from ${name} to a cancer center that the National Cancer Institute had designated.` : `${last ? `The average person in ${name} lives` : `At the end of ${year}, the average person in ${name} lived`} <b>${measure === 'miles' ? `${distance(value)} by road` : `${time(value)} by car`}</b> from the closest cancer center ${last ? 'designated by the National Cancer Institute' : 'that the National Cancer Institute had designated'}.`;
 // list: the centers that are closest for somebody in the county: [{ place, share }], the largest share first
 export function records(list, year, national, measure) {
   if (!list.length) return `The national average was ${measure === 'miles' ? distance(national) : time(national)}.`; const [a, ...more] = list, p = a.place;

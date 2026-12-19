@@ -34,22 +34,20 @@ def add_light(df, place, year, years_before=0, record="light", kind=None, census
     year           the column with the years or dates
     years_before   0 for the year itself, or how many years before it to average, such as 5
     record         "light" for the measured record (2012 to 2024), "long" for the coarser one (1992 to 2025), which gives ranks only
-    kind           "tract", "block_group", "county" or "zip". It is worked out from the name of the column if you leave it out
+    kind           "tract", "block_group", "county" or "zip". It is worked out from the codes if you leave it out
     census         2000, 2010 or 2020. It is worked out from the codes if you leave it out
     source         a folder with a copy of the website's files, for computers without internet
     """
-    kind = kind or ("zip" if re.search("zip|zcta|postal", place, re.I) else "block_group" if re.search("block|bg", place, re.I) else "county" if re.search("county|fips", place, re.I) else "tract")
     book = json.loads(_get(PAGE + "index.json", source))
-    codes = _clean(df[place], kind)
+    as_it_came, df = df.index, df.reset_index(drop=True)
+    kind, codes, note = _codes(df[place], kind, source)
     if kind in ("tract", "block_group"):
-        codes = _old_connecticut(codes, source)
         census = _census(codes, census, source)
-    text = df[year].astype("string").str.extract(r"\b((?:19|20)\d{2})(?!\d)")[0]
-    years = pd.to_numeric(text, errors="coerce")
+        codes = _names_of(census, codes, source)
+    years = _years(df[year])
     columns = ["light"] * (record == "light") + ["light_rank", "light_quintile", "light_years", "light_years_used", "light_note"]
     out = pd.DataFrame({c: pd.Series(None, df.index, {"light": "float", "light_rank": "float", "light_quintile": "Int64", "light_years_used": "Int64"}.get(c, "object")) for c in columns})
-    out["light_note"] = ""
-    out.loc[codes.isna(), "light_note"] = "code not found"
+    out["light_note"] = note
     out.loc[years.isna() & (out.light_note == ""), "light_note"] = "year not found"
     good = out.index[out.light_note == ""]
     area = pd.Series("counties.gz" if kind == "county" else "zips.gz", good) if kind in ("county", "zip") else "tracts/" + str(census) + "/" + codes[good].str[:2] + ".gz"
@@ -81,4 +79,4 @@ def add_light(df, place, year, years_before=0, record="light", kind=None, census
         out.loc[rows, "light_quintile"] = np.minimum(5, np.floor(rank / 20) + 1).astype(int)
         out.loc[rows, "light_years_used"] = n[ok]
         out.loc[rows, "light_years"] = [str(a) if a == b else f"{a}-{b}" for a, b in zip(begin[ok], to[ok])]
-    return df.join(out.rename(columns=_free(df, columns)))
+    return df.join(out.rename(columns=_free(df, columns))).set_axis(as_it_came)

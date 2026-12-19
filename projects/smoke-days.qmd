@@ -13,7 +13,7 @@ image-alt: "Map of the United States made of dots. In 2020 the West Coast and th
 area: "us"
 place: "50 states and D.C."
 number: "40"
-number-label: "days of medium or heavy smoke for the average American in 2023, up from 6 in 2011"
+number-label: "days of medium or heavy smoke for the average American in 2023, the smokiest year since 2011"
 themes: [Maps, Informatics]
 data: "Satellite smoke outlines from NOAA, 2020 Census, air monitors of EPA"
 methods: "Overlay of smoke plumes and block groups, population weighting, daily exposure windows, comparison with fine particles on the ground"

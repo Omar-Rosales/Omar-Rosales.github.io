@@ -41,7 +41,7 @@ The Python version works on pandas tables and draws the same figure with matplot
 ## How it was checked
 
 - It gives the same joinpoints and percent changes as NCI's [sample analyses](https://surveillance.cancer.gov/joinpoint/analyses.html).
-- It matches Joinpoint on 303 trends that other researchers published, down to the last printed digit of every percent change, interval and p-value.
+- With the same number of joinpoints, it matches Joinpoint on 303 trends that other researchers published, down to the last printed digit of every percent change, interval and p-value. Left to choose the number, it picked the same one in 301 of them.
 - With NCI's example for a change in coding, it finds the same joinpoints and the same size of the jump.
 - The page and the Python version are tested against each other on more than 100 series each time the site is updated, with every option.
 

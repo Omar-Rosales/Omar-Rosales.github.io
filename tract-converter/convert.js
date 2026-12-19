@@ -28,12 +28,12 @@ export function moveNumbers(rows, kinds, walk) {
     const list = walk.get(r.code); if (!list) { missing.add(r.code); continue; }
     if (!out.has(r.group)) out.set(r.group, new Map()); const group = out.get(r.group);
     for (const [to, share, people] of list) {
-      let t = group.get(to); if (!t) group.set(to, t = { sum: kinds.map(() => 0), weight: kinds.map(() => 0), any: kinds.map(() => false), covered: 0, cut: 0 });
-      t.covered += people; if (share < WHOLE) t.cut += people;
-      r.values.forEach((v, k) => { if (v === null) return; t.any[k] = true; if (kinds[k] === 'count') t.sum[k] += v * share; else { t.sum[k] += v * people; t.weight[k] += people; } });
+      let t = group.get(to); if (!t) group.set(to, t = { sum: kinds.map(() => 0), weight: kinds.map(() => 0), any: kinds.map(() => false), known: kinds.map(() => 0), all: 0, cut: 0 });
+      t.all += people; if (share < WHOLE) t.cut += people;
+      r.values.forEach((v, k) => { if (v === null) return; t.any[k] = true; t.known[k] += people; if (kinds[k] === 'count') t.sum[k] += v * share; else { t.sum[k] += v * people; t.weight[k] += people; } });
     }
   }
-  const done = []; for (const [group, places] of out) for (const [code, t] of places) { const all = walk.people.get(code); done.push({ group, code, values: kinds.map((kind, k) => !t.any[k] ? null : kind === 'count' ? t.sum[k] : t.sum[k] / t.weight[k]), covered: Math.min(1, t.covered / all), estimated: t.cut / t.covered }); }
+  const done = []; for (const [group, places] of out) for (const [code, t] of places) { const all = walk.people.get(code); done.push({ group, code, values: kinds.map((kind, k) => !t.any[k] ? null : kind === 'count' ? t.sum[k] : t.sum[k] / t.weight[k]), covered: Math.min(1, Math.min(...t.known) / all), estimated: t.cut / t.all }); }
   const order = new Map([...out.keys()].map((g, i) => [g, i])); done.sort((a, b) => order.get(a.group) - order.get(b.group) || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0)); return { rows: done, missing: [...missing] };
 }
 

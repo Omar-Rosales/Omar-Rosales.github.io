@@ -1,4 +1,5 @@
 // The flu forecast page. update.py writes the files in data/ each week, and this shows them.
+import { ask } from '../assets/ask.js';
 import { about, count, day, draw, longDate, seasonName, seasonOf, shortDate, week } from './figure.js';
 import { HEADLINE, STEPS, describe, errors, heading, held, inPlace, nameOf, now, old, range, results, verdict } from './words.js';
 
@@ -7,7 +8,7 @@ const SPOTS = { US: [4, 0], AK: [0, 0], ME: [10, 0], VT: [9, 1], NH: [10, 1], WA
 
 const $ = id => document.getElementById(id), pen = document.createElement('canvas').getContext('2d'), files = {};
 const measure = (text, size) => { pen.font = `${size}px "Funnel Sans", "Segoe UI", system-ui, sans-serif`; return pen.measureText(text).width; };
-const get = name => files[name] ??= fetch(`data/${name}.json`, { cache: 'no-cache' }).then(answer => { if (!answer.ok) throw new Error(answer.status); return answer.json(); }).catch(error => { delete files[name]; throw error; });
+const get = name => files[name] ??= ask(`data/${name}.json`, { cache: 'no-cache' }).then(answer => { if (!answer.ok) throw new Error(answer.status); return answer.json(); }).catch(error => { delete files[name]; throw error; });
 let index, entry, place, at, picture, timer, whose = 'states';
 
 const seasonAt = n => seasonOf(day(place.made[n].ref));

@@ -274,7 +274,7 @@ The download is made from `cv.qmd`, which reuses the text and lists above. It is
 |---|---|
 | The code | [MIT](LICENSE). Anyone may use, change and share it, also in commercial work, as long as the copyright notice stays in it |
 | The data in this repository and in its [releases](https://github.com/Omar-Rosales/omar-rosales.github.io/releases) | [CC BY 4.0](LICENSE-DATA). Anyone may use, change and share them, also in commercial work, with credit and a note of what changed. The read-me of each download says how to cite it |
-| The drive times in `drive-times/data/` and in the release `drive` | [Open Database License](drive-times/LICENSE-DATA), because the streets come from OpenStreetMap. Credit goes to both, and a database made from them keeps the same license |
+| The drive times in `drive-times/data/` and in the release `drive` | [Open Database License](drive-times/LICENSE-DATA), because the streets come from OpenStreetMap. Credit goes to both, and whoever publishes a database made from them keeps the same license |
 
 These licenses do not cover the following.
 

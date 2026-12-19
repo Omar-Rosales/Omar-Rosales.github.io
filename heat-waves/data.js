@@ -1,4 +1,5 @@
 // Gets the files in data/ and unpacks them. model/finish.py writes them and explains how they are packed.
+import { ask } from '../assets/ask.js';
 import { SUMMER } from './exposure.js';
 
 export const SHORT = new Set(['days', 'waves']);   // measures that depend on how many hot days in a row make a heat wave
@@ -23,7 +24,7 @@ export function unpack(bytes, { order, parent }) {
 }
 
 export class Store {
-  constructor(base, get = url => fetch(url)) { this.base = base; this.get = get; this.kept = new Map(); }
+  constructor(base, get = ask) { this.base = base; this.get = get; this.kept = new Map(); }
   async load(name, options) {
     const answer = await this.get(new URL(name, this.base), options);
     if (!answer.ok) throw new Error(`${name}: ${answer.status}`);

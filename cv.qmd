@@ -43,6 +43,45 @@ include-in-header:
 
 ::::: {.wrap .xsec .cvskills}
 ```{=html}
+<h2>Free research tools</h2>
+<p class="cvnote">Web tools with open code and Python versions, at <a href="https://omar-rosales.github.io/tools.html">omar-rosales.github.io/tools.html</a></p>
+```
+::: {.job}
+::: {.when}
+Exposures
+:::
+::: {.what}
+Heat waves, wildfire smoke, light at night, neighborhood deprivation, and drive times to NCI-designated cancer centers by year of diagnosis, for U.S. counties, census tracts and ZIP codes
+:::
+:::
+::: {.job}
+::: {.when}
+Analysis
+:::
+::: {.what}
+Age-adjusted rates, joinpoint regression, hot spots in space and time, and conversion between the census tracts of 2000, 2010 and 2020
+:::
+:::
+::: {.job}
+::: {.when}
+Forecasts
+:::
+::: {.what}
+Weekly flu hospital admissions for every state, scored against CDC's baseline and combined forecasts
+:::
+:::
+::: {.job}
+::: {.when}
+In Spanish
+:::
+::: {.what}
+Mexico's marginalization index, age-adjusted rates and joinpoint trends
+:::
+:::
+:::::
+
+::::: {.wrap .xsec .cvskills}
+```{=html}
 <h2>Skills</h2>
 ```
 ::: {.job}

@@ -1,6 +1,6 @@
 ---
 pagetitle: "Buscador del índice de marginación"
-description: "El índice de marginación de CONAPO para cada municipio, localidad y AGEB de México. Busca un municipio o agrega el índice a tu propia lista. Es gratis y tus datos no salen de tu navegador."
+description: "El índice de marginación de CONAPO para cada municipio, localidad y AGEB urbana de México. Busca un municipio o agrega el índice a tu propia lista. Es gratis y tus datos no salen de tu navegador."
 lang: es-MX
 open-graph:
   locale: es_MX
@@ -24,7 +24,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Buscador del índice de marginación</h1>
-<p class="lede">El índice de CONAPO para cada municipio, localidad y AGEB de México. Busca un municipio, o <a href="#agregar">agrega el índice a tu propia lista</a> de pacientes, casos o lugares.</p>
+<p class="lede">El índice de CONAPO para cada municipio, localidad y AGEB urbana de México. Busca un municipio, o <a href="#agregar">agrega el índice a tu propia lista</a> de pacientes, casos o lugares.</p>
 </div>
 <noscript><p class="lede">La herramienta necesita JavaScript, que está desactivado en este navegador.</p></noscript>
 
@@ -35,7 +35,7 @@ include-in-header:
 <p class="answer" id="answer" role="status"></p>
 <p id="records"></p>
 <table class="weeks">
-<thead><tr><th scope="col"></th><th scope="col">2010</th><th scope="col">2015</th><th scope="col">2020</th></tr></thead>
+<thead><tr><td></td><th scope="col">2010</th><th scope="col">2015</th><th scope="col">2020</th></tr></thead>
 <tbody id="numbers"><tr><th scope="row">Grado</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">Lugar en el país</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">Índice de 0 a 1</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">Población</th><td>&nbsp;</td><td></td><td></td></tr></tbody>
 </table>
 </section>
@@ -139,6 +139,7 @@ El índice es del [Consejo Nacional de Población (CONAPO)](https://www.gob.mx/c
 - **Los tres índices se calculan aparte.** El valor de una AGEB no se compara con el de un municipio.
 - **Los ingresos en 2020.** El salario mínimo subió mucho entre 2015 y 2020. Por eso más gente gana ahora "menos de 2 salarios mínimos", aunque gane lo mismo o más que antes.
 - **2015 viene de una encuesta.** La Encuesta Intercensal es grande, pero sus porcentajes no son tan exactos como los de un censo.
+- **Localidades muy pequeñas.** Las que tienen una o dos viviendas no tienen índice propio. Están juntas en una sola por municipio, con una clave que termina en 9999.
 - **Municipios nuevos.** Los que se crearon después de 2020 no tienen índice, y en el mapa salen en gris. Los que se crearon entre 2010 y 2020 no tienen el de los años anteriores.
 - **Un grado bajo no es la ausencia de pobreza.** El índice cuenta carencias en la educación, la vivienda y los ingresos. No mide el acceso a los servicios de salud.
 
@@ -167,7 +168,7 @@ Descarga los datos de los estados de tu tabla, y nada de tu tabla sale de tu com
 - Límites de los municipios: [Marco Geoestadístico del INEGI](https://www.inegi.org.mx/temas/mg/).
 - Sobre la comparación entre años: [Peláez Herreros, 2023](https://doi.org/10.18381/eq.v20i1.7294).
 
-Este es un proyecto independiente. Ni CONAPO ni el INEGI lo hicieron o lo revisaron.
+Este es un proyecto independiente. Ni CONAPO ni el INEGI lo hicieron ni lo revisaron.
 
 ## Cita esta herramienta {#cite}
 
