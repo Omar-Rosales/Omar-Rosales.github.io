@@ -88,6 +88,7 @@ In the example, Chestnut has the highest crude rate. Once age is taken into acco
 - Keep the rows with 0 cases. Those people still count in the population.
 - To combine years, leave out the year column. Rows for the same group and age are added together.
 - Any age groups work with the U.S. and WHO standards, such as 45-49, 18-64 or 65+. If some ages are left out, the rate covers only the ages you have.
+- If nobody of some age lives in a place, the rate at that age counts as 0 and lowers the total. The page says so when it happens. To avoid it, join those ages with the group before.
 
 ## How the numbers are worked out
 

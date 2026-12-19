@@ -92,6 +92,7 @@ En el ejemplo, Cedro tiene la tasa cruda más alta. Al tomar en cuenta la edad q
 - Deja las filas con 0 casos. Esas personas también cuentan en la población.
 - Para juntar varios años, quita la columna del año. Las filas del mismo grupo y la misma edad se suman.
 - Con los estándares de la OMS y de Estados Unidos sirve cualquier grupo de edad, como 45-49, 18 a 64 u 85 y más. Si faltan edades, la tasa cubre solo las que tienes.
+- Si en un lugar no vive nadie de alguna edad, la tasa de esa edad cuenta como 0 y baja el total. La página lo avisa cuando pasa. Para evitarlo, junta esas edades con el grupo anterior.
 
 Para México, el INEGI publica los [registros de defunciones](https://www.inegi.org.mx/programas/edr/), y el CONAPO la [población de cada municipio](https://www.datos.gob.mx/dataset/proyecciones-de-poblacion) por sexo y grupos de edad.
 

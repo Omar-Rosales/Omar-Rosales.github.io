@@ -15,6 +15,7 @@ Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/om
 import gzip
 import json
 import math
+import warnings
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -22,6 +23,9 @@ import numpy as np
 import pandas as pd
 
 SITE = "https://omar-rosales.github.io/"
+# Counties that changed, each with the county of 2020 that holds the same people. The last nine are Connecticut's planning regions.
+COUNTIES = {"12025": "12086", "30113": "30031", "46113": "46102", "51515": "51019", "51560": "51005", "51780": "51083", "02261": "02063", "02270": "02158", "09110": "09003",
+            "09120": "09001", "09130": "09007", "09140": "09009", "09150": "09015", "09160": "09005", "09170": "09009", "09180": "09011", "09190": "09001"}
 
 
 def county_neighbors(source=SITE):
@@ -122,27 +126,36 @@ def smooth_rates(counts, people):
     return np.where(use, mean + c * (r - mean), np.nan)
 
 
-def find_hot_spots(df, place, time, value=None, count=None, population=None, neighbors=None, lag=1, all_years=True, alpha=0.05, correct=True, source=SITE):
+def find_hot_spots(df, place, time, value=None, count=None, population=None, neighbors=None, lag=1, all_years=None, alpha=0.05, correct=True, source=SITE):
     """Returns two tables: one row for each place, and one row for each place and year.
 
     place, time     the columns with the codes and the years (or any other steps that sort in order)
     value           the column with a rate or another number. Or give count and population instead, and the rates are smoothed
     neighbors       {code: [codes around it]}. Left out, the codes are those of U.S. counties
     lag             how many years before count as neighbors too
-    all_years       True compares with all places in all years, False only with the years of the neighborhood
+    all_years       True compares with all places in all years, so a change in the whole country makes nearly every place hot or
+                    cold. False compares with the years of the neighborhood. Left out, it is True for a value and False for counts
     alpha, correct  the level of the tests, and whether it is corrected for doing so many (false discovery rate)
+
+    Rows with the same place and time are added up if they are counts, and averaged if they are values.
     """
+    all_years = value is not None if all_years is None else all_years
     d = df.assign(**{place: df[place].astype(str).str.strip()})
     if neighbors is None:
         neighbors = county_neighbors(source)
-        d[place] = d[place].str.replace(r"\.0$", "", regex=True).str.zfill(5)
-    d = d[d[place].isin(neighbors)]
-    wide = lambda c: d.pivot_table(index=place, columns=time, values=c, aggfunc="first").astype(float)
+        d[place] = d[place].str.replace(r"\.0$", "", regex=True).str.zfill(5).replace(COUNTIES)
+    known = d[place].isin(neighbors)
+    if not known.all():
+        warnings.warn(f"{(~known).sum():,} of {len(d):,} rows have a place without neighbors, such as {d[place][~known].iloc[0]}. They are left out.", stacklevel=2)
+    d = d[known]
     if value is None:
-        counts, people = wide(count).align(wide(population))
+        # A row without a count says nothing about its people. One without people leaves the place out in that year.
+        g = d[d[count].notna()].groupby([place, time])
+        counts = g[count].sum().astype(float).unstack()
+        people = g[population].sum().astype(float).mask(g[population].count() < g.size()).unstack()
         x = pd.DataFrame(smooth_rates(counts.to_numpy(), people.to_numpy()) * 1e5, counts.index, counts.columns)
     else:
-        x = wide(value)
+        x = d.pivot_table(index=place, columns=time, values=value, aggfunc="mean").astype(float)
     row = {c: i for i, c in enumerate(x.index)}
     near = [[row[c] for c in neighbors[i] if c in row] for i in x.index]
     z = gi_star(x.to_numpy(), near, lag, all_years)

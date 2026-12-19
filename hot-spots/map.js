@@ -9,9 +9,13 @@ export function counties({ k: { scale, translate }, arcs, shapes, states }) {
   const lines = arcs.map(a => { const out = new Float32Array(a.length); let x = 0, y = 0; for (let i = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; out[i] = x * scale[0] + translate[0]; out[i + 1] = y * scale[1] + translate[1]; } return out; });
   return { lines, shapes: shapes.map(({ i, a }) => ({ id: i, rings: a })), borders: states.flat().flat() };
 }
-// states: [[code, outlines from unpackOutlines], ...] in longitude and latitude. ids: the places to keep
-export function tracts(states, ids) {
-  let low = 90, high = -90; const kept = states.map(([st, o]) => [o, o.shapes.filter(s => ids.has(st + s.id)).map(s => { low = Math.min(low, s.box[1]); high = Math.max(high, s.box[3]); return { id: st + s.id, rings: s.rings }; })]);
+// states: [[code, outlines from unpackOutlines], ...] in longitude and latitude. ids: the places to keep. before(code): the code that a tract had
+// in its census. The outlines have the newer codes, and a table can have the older ones.
+export function tracts(states, ids, before = c => c) {
+  let low = 90, high = -90; const kept = states.map(([st, o]) => {
+    const own = new Set(o.shapes.map(s => st + s.id)), code = s => { const c = st + s.id, was = before(c); return ids.has(c) ? c : ids.has(was) && !own.has(was) ? was : null; };
+    return [o, o.shapes.flatMap(s => { const id = code(s); if (!id) return []; low = Math.min(low, s.box[1]); high = Math.max(high, s.box[3]); return [{ id, rings: s.rings }]; })];
+  });
   const flat = Math.cos((low + high) / 2 * Math.PI / 180), lines = [], shapes = [];
   for (const [o, list] of kept) { const from = lines.length; for (const l of o.lines) { const out = new Float32Array(l.length); for (let i = 0; i < l.length; i += 2) { out[i] = l[i] * flat; out[i + 1] = -l[i + 1]; } lines.push(out); } for (const s of list) shapes.push({ id: s.id, rings: s.rings.map(r => r.map(a => a < 0 ? ~(~a + from) : a + from)) }); }
   return { lines, shapes, borders: [], apart: true };

@@ -226,7 +226,7 @@ function showResult() {
   $('preview').tHead.replaceChildren(row('th', head));
   $('preview').tBodies[0].replaceChildren(...done.rows.slice(0, 8).map(r => row('td', [r.county === undefined ? 'Not found' : say.full(book.counties[r.county]), spanText(r) || NOTES[r.note], ...(r.heat ? [r.heat.hotDays, r.heat.waves, r.heat.waveDays, `${Math.round(r.heat.maxHeat)} °F`] : ['', '', '', NOTES[r.note]])])));
   $('more').textContent = done.rows.length > 8 ? `These are the first 8 of ${done.rows.length.toLocaleString('en-US')} rows. The file has all of them, with ${COLUMNS.length} new columns.` : `The file has your columns and ${COLUMNS.length} new ones.`;
-  $('methods').textContent = say.methods({ through: book.through, level: state.level, shortest: state.shortest }); $('result').hidden = false;
+  $('methods').textContent = say.methods({ through: book.through, level: state.level, shortest: state.shortest, zip: JSON.parse($('place').value).kind === 'zip' }); $('result').hidden = false;
 }
 
 // ---- start ----

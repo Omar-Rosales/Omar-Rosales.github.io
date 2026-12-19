@@ -52,7 +52,7 @@ function work() {
     else if (nobody.length) r.problem = t.nobody(nobody);
     else if (!population.some(Boolean)) r.problem = t.noPeople;
     else {
-      Object.assign(r, ageAdjust(cases, population, people, settings));
+      Object.assign(r, ageAdjust(cases, population, people, settings), { without: where(i => population[i] === 0) });
       r.flag = r.cases >= from && r.cases < to + 1;
     }
     return r;
@@ -127,6 +127,8 @@ function update(arrive) {
   if (flagged.length === 1 && good.length > 1) notes.push(t.oneFlagged(flagged[0].name));
   const odd = results.filter(r => !r.problem && r.each.some(x => x > per));
   if (odd.length) notes.push(t.swapped(odd[0].name));
+  const gaps = good.filter(r => r.without.length);
+  if (gaps.length) { const { name, without } = gaps[0]; notes.push(t.without(name, gaps.length - 1, ...without.length > 4 ? [without.slice(0, 3), without.length - 3] : [without, 0])); }
   $('#notes').replaceChildren(...notes.map(n => make('p', {}, n)));
 
   $('#take').hidden = !good.length; $('#hidebox').hidden = !flagged.length;
