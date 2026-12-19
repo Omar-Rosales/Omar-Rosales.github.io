@@ -1,0 +1,31 @@
+name: Put the smoke days together
+on:
+  push:
+    branches: [more-tools]
+    paths: ["smoke-days/model/run.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  finish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download $(cat smoke-days/model/run.txt) --pattern "smoke-*" --dir got
+          pip install --quiet numpy pandas
+          python smoke-days/model/finish.py got smoke-days/data downloads 2>&1 | tee smoke-days/model/log.txt
+          ls -l downloads; du -sh smoke-days/data smoke-days/data/*
+      - uses: actions/upload-artifact@v6
+        with:
+          name: smoke-downloads
+          path: downloads
+          retention-days: 30
+      - run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add smoke-days; git commit -q -m "Add the smoke days"; for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done
