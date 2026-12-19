@@ -1,6 +1,10 @@
-0 75
-75 of 77 found
-                         name               street      city state
-9   Stanford Cancer Institute       300 Pasteur Dr  Stanford    CA
-43    Dartmouth Cancer Center  1 Medical Center Dr   Lebanon    NH
-
+875 Blake Wilbur Dr, Palo Alto, CA 94304 []
+300 Pasteur Dr, Palo Alto, CA 94304 [('300 PASTEUR DR, PALO ALTO, CA, 94304', {'x': -122.176482582295, 'y': 37.433392668045})]
+300 Pasteur Dr, Stanford, CA 94305 []
+1 Medical Center Dr, Lebanon, NH 03756 []
+1 Medical Center Dr, Hanover, NH 03755 []
+One Medical Center Drive, Lebanon, NH 03766 []
+Stanford Cancer Center, Blake Wilbur Drive, Palo Alto 200 [('Stanford Cancer Center, 875, Blake Wilbur Drive, Palo Alto, Santa Clara County, California', '37.4359108', '-122.1762440', 'yes')]
+Stanford Hospital, Pasteur Drive, Palo Alto 200 [('Stanford Hospital, 300, Pasteur Drive, Palo Alto, Santa Clara County, California, 94305, U', '37.4344064', '-122.1748921', 'hospital'), ('Stanford Hospital, 500, Pasteur Drive, Palo Alto, Santa Clara County, California, 94305, U', '37.4346584', '-122.1769854', 'hospital')]
+Dartmouth Hitchcock Medical Center, Lebanon, New Hampshire 200 [('Dartmouth-Hitchcock Medical Center, 1, Medical Center Drive, Sachem Village, Lebanon, Graf', '43.6756843', '-72.2701018', 'hospital')]
+Norris Cotton Cancer Center, Lebanon, New Hampshire 200 []
