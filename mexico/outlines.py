@@ -12,7 +12,7 @@ for e in range(1, 33):
         except Exception as error: print("again", e, type(error).__name__, str(error)[:100], flush=True); time.sleep(10 * (k + 1))
     f = d["features"]; print(f"{e:02d}", len(f), f"{len(a.content) / 1e6:.1f} MB", d["metadatos"].get("Fuente_informacion_vectorial"), flush=True)
     for x in f:
-        p = x["properties"]; rows.append((p["cvegeo"], p["nomgeo"], p["pob_total"], p["nom_cab"])); x["properties"] = {"id": p["cvegeo"]}
+        p = x["properties"]; rows.append((p["cvegeo"], p["nomgeo"], p.get("pob_total", ""), p.get("nom_cab", ""))); x["properties"] = {"id": p["cvegeo"]}
     (work / f"{e:02d}.json").write_text(json.dumps({"type": "FeatureCollection", "features": f}))
 with open(out / "claves.csv", "w", newline="") as f: w = csv.writer(f); w.writerow(["clave", "nombre", "poblacion_2020", "cabecera"]); w.writerows(rows)
 print(len(rows), "municipalities")
