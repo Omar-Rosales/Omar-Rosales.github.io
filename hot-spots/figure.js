@@ -1,0 +1,17 @@
+// The chart of one place: its number in every year, with the years in which it was hot or cold
+import { niceStep } from '../places/chart.js';
+export const BARS = { 1: '#e0482a', '-1': '#2b78c2', 0: '#b9b2d4' };
+const INK = '#1a1536', SOFT = '#5a5478', GRID = '#e6e2f1', AXIS = '#8f88b0';
+export const short = v => { const a = Math.abs(v); return a >= 1e4 ? Math.round(v).toLocaleString('en-US') : a >= 100 || Number.isInteger(v) ? String(Math.round(v)) : a >= 10 ? v.toFixed(1).replace(/\.0$/, '') : a >= 1 ? v.toFixed(2).replace(/\.?0+$/, '') : v === 0 ? '0' : v.toPrecision(2).replace(/(\.\d*?)0+$/, '$1'); };
+
+// years, values and spots (1, -1, 0, or 9 for a missing year), typical: the middle of all places in each year
+export function placeChart(p, { years, values, spots, typical, chosen, legend }, { x, y, width, height, size }, measure) {
+  const known = values.filter(v => !Number.isNaN(v)), high = Math.max(...known, ...typical.filter(v => !Number.isNaN(v)), 0), low = Math.min(0, ...known), gap = niceStep(high - low || 1, 5), top = Math.ceil(high / gap - 1e-9) * gap || gap, floor = Math.floor(low / gap + 1e-9) * gap, ticks = Array.from({ length: Math.round((top - floor) / gap) + 1 }, (_, i) => floor + i * gap), text = t => short(Math.abs(t) < gap / 1e6 ? 0 : t);
+  const left = x + Math.max(...ticks.map(t => measure(text(t), size))) + 10, right = x + width, head = y + size * 1.2, foot = y + height - size * (legend ? 4 : 1.9), each = (right - left) / years.length, at = v => foot - (v - floor) / (top - floor) * (foot - head), middle = t => left + (t + .5) * each, w = Math.max(2, each - Math.max(1, each * .22));
+  for (const t of ticks) { p.line(left, at(t), right, at(t), Math.abs(t) < gap / 1e6 ? AXIS : GRID); p.put(text(t), left - 8, at(t) + size * .35, { size, anchor: 'end', fill: SOFT }); }
+  values.forEach((v, t) => { if (Number.isNaN(v)) return; const a = at(Math.max(v, 0)), b = at(Math.min(v, 0)); p.box(middle(t) - w / 2, a, w, Math.max(1.5, b - a), BARS[spots[t]] ?? BARS[0]); if (t === chosen) p.out.push(`<rect x="${(middle(t) - w / 2 - 2).toFixed(1)}" y="${(a - 2).toFixed(1)}" width="${(w + 4).toFixed(1)}" height="${(Math.max(1.5, b - a) + 4).toFixed(1)}" fill="none" stroke="${INK}" stroke-width="1.6" rx="2"/>`); });
+  let path = ''; typical.forEach((v, t) => { if (!Number.isNaN(v)) path += `${path && !Number.isNaN(typical[t - 1]) ? 'L' : 'M'}${middle(t).toFixed(1)} ${at(v).toFixed(1)}`; }); p.out.push(`<path d="${path}" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`);
+  const wide = measure('2026', size) + size * .9, jump = [1, 2, 5, 10, 20].find(s => s * each >= wide) ?? 20; years.forEach((y, t) => { if (jump < 5 ? (years.length - 1 - t) % jump === 0 : y % jump === 0) p.put(y, middle(t), foot + size * 1.45, { size, anchor: 'middle', fill: SOFT }); });
+  if (legend) { let a = x; const b = y + height - size * .4; for (const [c, t] of [[BARS[1], 'Hot'], [BARS['-1'], 'Cold'], [BARS[0], 'Neither'], [null, 'Typical place']]) { if (c) p.box(a, b - size * .85, size, size, c, ' rx="3"'); else p.out.push(`<path d="M${a} ${b - size * .35}h${size * 1.6}" stroke="${INK}" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`); p.put(t, a + size * (c ? 1.45 : 2.1), b, { size, fill: SOFT }); a += size * (c ? 2.9 : 3.4) + measure(t, size); } }
+  return { find: px => Math.min(years.length - 1, Math.max(0, Math.floor((px - left) / each))), middle, at };
+}

@@ -28,7 +28,7 @@ const site = new URL('../', import.meta.url), shared = new Store(new URL('places
 export const readWith = get => { shared.get = other.get = get; };   // for the tests, which read the files from the disk
 export const counties = () => shared.json('counties.gz');                       // { ids, names, people }
 export const zips = () => shared.once('zips', async () => { const z = await shared.json('zips.gz'); let n = 0, map = new Map(); z.zip.forEach((step, i) => { n += step; map.set(String(n).padStart(5, '0'), z.tract[i]); }); return map; });   // ZIP code => the tract where most of its people live
-export const outlines = state => other.json(`shapes/2020/${state}.gz`);
+export const outlines = (state, census = 2020) => other.json(`shapes/${census}/${state}.gz`);
 export const areas = census => other.once(`areas ${census}`, async () => new TextDecoder().decode(await other.bytes(`areas/tract-${census}.gz`)).split('\n'));
 // The tract of 2020 where most people of an older tract live now
 export const newer = census => shared.json(`to-2020-from-${census}.gz`);

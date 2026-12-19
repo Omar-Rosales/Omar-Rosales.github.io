@@ -11,6 +11,8 @@ project:
     - "heat-waves/index.qmd"
     - "deprivation-index/index.qmd"
     - "smoke-days/index.qmd"
+    - "light-at-night/index.qmd"
+    - "hot-spots/index.qmd"
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
   resources:
@@ -36,6 +38,10 @@ project:
     - places/data/**
     - smoke-days/*.js
     - smoke-days/data/**
+    - light-at-night/*.js
+    - light-at-night/data/**
+    - hot-spots/*.js
+    - hot-spots/data/**
     - robots.txt
     - .nojekyll
 
