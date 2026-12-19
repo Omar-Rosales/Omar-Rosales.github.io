@@ -205,7 +205,7 @@ A job on GitHub, `.github/workflows/smoke-days.yml`, renews the current year of 
 | `streets.sh` | gets the streets and runs the router. It takes up to three hours, nearly all of it for the download |
 | `build.py` | picks the closest center of each year, and writes `data/` and the downloads, which are in the release `drive` |
 
-When a new center is designated, or one loses its designation, change `centers.csv`. If it is at a new place, run `streets.sh` again. Then run `build.py` and `tests/make_cases.py`. To add a year, change `LAST` in `build.py`.
+When a new center is designated, or a designation ends, change `centers.csv`. If the center is at a new place, run `streets.sh` again. Otherwise the drives to every center are already in `drive-times-router.zip` in the release `drive`. Then run `build.py` with them, and `tests/make_cases.py`. To add a year, change `LAST` in `build.py`.
 
 ## The hot spot tracker
 
