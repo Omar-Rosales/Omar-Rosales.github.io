@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If one of these tools or data files helped your work, please cite it. Each tool's page has a reference of its own at https://omar-rosales.github.io/tools.html."
 type: software
 title: "Free tools and data for health research"
-abstract: "Heat waves, wildfire smoke, light at night and deprivation for every U.S. county, a hot spot tracker, a rate calculator, a trend chart maker and a flu forecast, with the Python code and the data behind them."
+abstract: "Heat waves, wildfire smoke, light at night and deprivation for every U.S. county, Mexico's marginalization index, a hot spot tracker, a rate calculator, a trend chart maker and a flu forecast, with the Python code and the data behind them."
 authors:
   - family-names: Rosales
     given-names: Omar
@@ -10,4 +10,4 @@ authors:
 url: "https://omar-rosales.github.io/tools.html"
 repository-code: "https://github.com/Omar-Rosales/omar-rosales.github.io"
 date-released: "2026-12-19"
-keywords: [epidemiology, public health, environmental health, heat waves, wildfire smoke, light at night, deprivation index, hot spot analysis, age-adjusted rates, trend analysis, influenza forecasting]
+keywords: [epidemiology, public health, environmental health, heat waves, wildfire smoke, light at night, deprivation index, marginalization index, hot spot analysis, age-adjusted rates, trend analysis, influenza forecasting]

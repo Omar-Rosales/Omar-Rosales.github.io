@@ -26,6 +26,6 @@ test('every tool says how to cite it, with its own address', () => {
     assert.equal(box[2], `${folder}/`);
     assert.ok(page.includes(`Rosales O. ${box[1]}`) && page.includes(`https://omar-rosales.github.io/${folder}/</p>`), folder);
     const under = page.slice(page.indexOf('{#cite}')).match(/\]\(#([a-z-]+)\)/)[1];
-    assert.ok([...page.matchAll(/^## (.+)$/gm)].some(m => m[1].toLowerCase().replaceAll(' ', '-') === under), `${folder} points to #${under}`);
+    assert.ok([...page.matchAll(/^## (.+)$/gm)].some(m => (m[1].match(/\{#([a-z-]+)\}/)?.[1] ?? m[1].toLowerCase().replaceAll(' ', '-')) === under), `${folder} points to #${under}`);
   }
 });

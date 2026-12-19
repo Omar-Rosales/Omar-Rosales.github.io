@@ -16,6 +16,7 @@ project:
     - "tract-converter/index.qmd"
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
+    - "indice-de-marginacion/index.qmd"
   resources:
     - assets/img/share-card.png
     - assets/*.js
@@ -41,6 +42,8 @@ project:
     - smoke-days/data/**
     - light-at-night/*.js
     - light-at-night/data/**
+    - indice-de-marginacion/*.js
+    - indice-de-marginacion/data/**
     - hot-spots/*.js
     - hot-spots/data/**
     - tract-converter/*.js

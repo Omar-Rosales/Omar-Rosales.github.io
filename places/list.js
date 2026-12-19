@@ -40,7 +40,7 @@ export async function toTracts(rows, way) {
   const [list, to] = await Promise.all([areas(+way), newer(way)]), at = new Map(list.map((c, i) => [c, i])); return rows.map(r => { const i = r.note ? undefined : at.get(r.code); return i === undefined || to[i] < 0 ? null : now[to[i]]; });
 }
 
-// config: { example, when: 'year' or 'date', first, last, options: [ids], need, run({ rows, kind, way, one, say }) which sets cells or note, columns(), head(), preview(row), summary(rows), methods({ way }), file, codes }
+// config: { join(rows) can add a column made of others, example, when: 'year' or 'date', first, last, options: [ids], need, run({ rows, kind, way, one, say }) which sets cells or note, columns(), head(), preview(row), summary(rows), methods({ way }), file, codes }
 export class ListTool {
   constructor(config) {
     Object.assign(this, { codes: american }, config); this.seen = null; this.brought = null; let soon;
@@ -56,7 +56,7 @@ export class ListTool {
   async read() {
     const text = this.brought ?? $('list').value; $('result').hidden = true; $('listsay').textContent = ''; if (!text.trim()) { this.seen = null; $('columns').hidden = true; return; }
     if (/^PK/.test(text) && text.includes('\u0003')) { $('listsay').textContent = W.excel; $('columns').hidden = true; return; }
-    let rows = table(text); if (!rows.length) return; if (rows.every(r => r.length === 1) && text.trim().split('\n').length > rows.length) rows = text.trim().split('\n').map(l => [l.trim()]);
+    let rows = table(text); if (!rows.length) return; if (rows.every(r => r.length === 1) && text.trim().split('\n').length > rows.length) rows = text.trim().split('\n').map(l => [l.trim()]); if (this.join) rows = this.join(rows);
     const number = v => /\d{3}/.test(v) && !/[a-z]{3}/i.test(String(v).replace(/us\d|^g\d/i, '')), titled = !rows[0].some(number), width = Math.max(...rows.map(r => r.length)), titles = Array.from({ length: width }, (_, i) => titled && rows[0][i] || `${W.column} ${i + 1}`), body = titled ? rows.slice(1) : rows, some = body.slice(0, 400); if (!body.length) return;
     this.known ??= this.codes === american ? new Set((await counties()).ids) : null;
     const values = i => some.map(r => r[i] ?? ''), rate = (i, test) => { const v = values(i).filter(Boolean); return v.length ? v.filter(test).length / v.length : 0; }, cols = titles.map((_, i) => i), dated = v => this.when === 'date' ? !Number.isNaN(readDate(v)) || !Number.isNaN(readDate(v, true)) : (y => y >= 1900 && y <= 2060)(yearOf(v));
@@ -90,7 +90,7 @@ export class ListTool {
   show(rows, added) {
     const good = rows.filter(r => r.cells), row = (tag, list) => { const r = document.createElement('tr'); r.append(...list.map(t => Object.assign(document.createElement(tag), { textContent: t ?? '' }))); return r; };
     $('resultsay').textContent = `${W.got(good.length, rows.length)} ${good.length ? this.summary(good) : ''}`; const near = this.remark?.(good) ?? ''; $('nearsay').hidden = !near; $('nearsay').textContent = near;
-    $('preview').tHead.replaceChildren(row('th', this.head())); $('preview').tBodies[0].replaceChildren(...rows.slice(0, 8).map(r => row('td', r.cells ? this.preview(r) : [r.code ?? r.text ?? '', r.year ?? '', W.notes[r.note] ?? ''])));
+    $('preview').tHead.replaceChildren(row('th', this.head())); $('preview').tBodies[0].replaceChildren(...rows.slice(0, 8).map(r => { if (r.cells) return row('td', this.preview(r)); const line = row('td', [r.code ?? r.text ?? '', r.year ?? '', W.notes[r.note] ?? '']); Object.assign(line.lastChild, { colSpan: Math.max(1, this.head().length - 2), className: 'none' }); return line; }));
     $('more').textContent = rows.length > 8 ? W.first(rows.length, added) : W.every(added); $('methods').textContent = this.methods({ way: this.seen.way, same: $('when').value === '' }); $('result').hidden = false;
   }
 }

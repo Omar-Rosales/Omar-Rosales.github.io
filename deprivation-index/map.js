@@ -24,7 +24,7 @@ export class TractMap {
   // paint gives the color of what values holds
   constructor(canvas, paint = v => v ? PAINT[v.rank] : '#6b6396') { Object.assign(this, { canvas, paint }); }
   // state comes from unpackOutlines, county is the code without the state, and values gives { rank } for the code of a tract.
-  // over can hold the outlines of another census, whose borders go on top as white lines.
+  // over can hold the outlines of another census, whose borders go on top as white lines. this.marks can hold points [longitude, latitude].
   show(state, county, values, over = null) { const same = this.state === state && this.county === county && this.over === over; Object.assign(this, { state, county, values, over }); if (!same) this.fitted = null; this.draw(); }
   fit(width, height) {
     if (this.fitted?.width === width && this.fitted.height === height) return this.fitted;
@@ -38,7 +38,7 @@ export class TractMap {
     for (const [a, n] of uses) if (n === 1) { const l = lines[a]; border.moveTo(X(l[0]), Y(l[1])); for (let q = 2; q < l.length; q += 2) border.lineTo(X(l[q]), Y(l[q + 1])); }
     let older = null;
     if (this.over) { older = new Path2D(); const used = new Set(this.over.shapes.filter(s => s.id.startsWith(this.county)).flatMap(s => s.rings.flat().map(r => r < 0 ? ~r : r))); for (const a of used) { const l = this.over.lines[a]; older.moveTo(X(l[0]), Y(l[1])); for (let q = 2; q < l.length; q += 2) older.lineTo(X(l[q]), Y(l[q + 1])); } }
-    return this.fitted = { width, height, seen, border, older, count: mine.length };
+    return this.fitted = { width, height, seen, border, older, X, Y, count: mine.length };
   }
   draw() {
     const width = this.canvas.clientWidth, height = this.canvas.clientHeight; if (!width || !this.state) return;
@@ -49,6 +49,7 @@ export class TractMap {
     for (const mine of [false, true]) { pen.globalAlpha = mine ? 1 : .26; for (const s of seen) if (s.mine === mine) { pen.fillStyle = this.paint(this.values.get(s.id)); pen.fill(s.path, 'evenodd'); pen.stroke(s.path); } }
     pen.globalAlpha = 1; if (older) { pen.strokeStyle = '#fff'; pen.lineWidth = count > 600 ? .6 : count > 150 ? .9 : 1.3; pen.stroke(older); }
     pen.strokeStyle = '#1a1140'; pen.lineWidth = 4; pen.stroke(border); pen.strokeStyle = '#fff'; pen.lineWidth = 1.8; pen.stroke(border);
+    for (const [lon, lat] of this.marks ?? []) { pen.beginPath(); pen.arc(this.fitted.X(lon), this.fitted.Y(lat), 6, 0, 7); pen.fillStyle = '#ffb238'; pen.fill(); pen.strokeStyle = '#1a1140'; pen.lineWidth = 2; pen.stroke(); }
     const on = this.chosen && seen.find(s => s.id === this.chosen); if (on) { pen.strokeStyle = '#1a1140'; pen.lineWidth = 6; pen.stroke(on.path); pen.strokeStyle = '#fff'; pen.lineWidth = 3; pen.stroke(on.path); }
   }
   // The tract under a point of the page: { id, mine, middle }

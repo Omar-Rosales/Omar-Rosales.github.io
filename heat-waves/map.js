@@ -20,7 +20,7 @@ export class HeatMap {
       this.dots.push(dot); this.at.set(`${row},${col}`, dot);
     }
   }
-  // values holds one number for each county, and top is the one that gets the brightest color
+  // values holds one number for each county, and top is the one that gets the brightest color. this.marks can hold points [x, y] to go on top.
   draw(values, top, chosen) {
     Object.assign(this, { values, top, chosen });
     const width = this.canvas.clientWidth; if (!width) return;
@@ -36,6 +36,7 @@ export class HeatMap {
       pen.fill();
     });
     pen.strokeStyle = 'rgba(255,255,255,.3)'; pen.lineWidth = .8 / Math.max(k, .6); pen.stroke(this.lines);
+    for (const [x, y] of this.marks ?? []) { pen.beginPath(); pen.arc(x, y, Math.max(4, 3.4 / k), 0, 7); pen.fillStyle = '#ffb238'; pen.fill(); pen.strokeStyle = '#1d1447'; pen.lineWidth = 1.6 / Math.max(k, .5); pen.stroke(); }
     const c = chosen && this.centers[chosen];
     if (c) { const r = Math.max(8, 7 / k); for (const [line, thick] of [['#1d1447', 5.4], ['#fff', 2.4]]) { pen.strokeStyle = line; pen.lineWidth = thick / Math.max(k, .5); pen.beginPath(); pen.arc(c[0], c[1], r, 0, 7); pen.stroke(); } }
   }

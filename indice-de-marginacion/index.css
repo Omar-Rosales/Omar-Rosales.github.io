@@ -1,0 +1,5 @@
+/* Lo que el buscador del índice de marginación agrega a los estilos compartidos */
+.heat { --strong: #b04a12; } .key { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; padding: 0; list-style: none; font-size: .95rem; } .key li { display: flex; align-items: center; gap: 7px; margin: 0; } .key i { width: 15px; height: 15px; border-radius: 4px; flex: none; }
+.maphead .chips { flex-wrap: wrap; } .when { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 0; } .when .chips button { min-height: 44px; padding: 0 16px; } #nine { min-height: 400px; } #people { min-height: 220px; } .weeks td { white-space: nowrap; }
+.sheet .weeks td { font-weight: 400; } .sheet .weeks td.on { font-weight: 700; } .sheet .weeks :is(th, td) { padding-left: 8px; } .sheet .weeks :is(th, td):first-child { padding-left: 0; }
+@media (max-width: 575.98px) { #nine { min-height: 560px; } }
