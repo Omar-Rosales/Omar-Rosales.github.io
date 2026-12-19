@@ -119,7 +119,8 @@ def make_places(points=None):
     noaa, moist, pressure = both_grids()
     tracts["row"], tracts["col"] = nearest_cell(tracts.LATITUDE.values, tracts.LONGITUDE.values, *noaa)
     if (tracts.row < 0).any():
-        raise ValueError(f"No temperatures near {tracts[tracts.row < 0].fips.unique()}")
+        print("southmost temperatures:", noaa[1][np.nonzero(noaa[0])[0]].min())
+        raise ValueError(f"No temperatures near {tracts.loc[tracts.row < 0, ['fips', 'TRACTCE', 'LATITUDE', 'LONGITUDE', 'POPULATION']].to_string()}")
     people = tracts.groupby("fips").POPULATION.sum()
     cells = tracts.groupby(["fips", "row", "col"], as_index=False).POPULATION.sum()
     cells["share"] = cells.POPULATION / cells.fips.map(people)
