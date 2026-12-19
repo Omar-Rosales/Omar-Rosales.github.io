@@ -1,0 +1,28 @@
+name: Check the drive times
+on:
+  push:
+    branches: [readi-build]
+    paths: ["drive/check.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install --quiet numpy pandas requests
+          until [ "$(gh run view 50465452407 --json status -q .status)" = completed ]; do sleep 30; done
+          gh run download 50465452407 -n drive -D drive-data; ls -l drive-data
+          bash drive/check.sh 2>&1 | tee drive/check-log.txt
+      - if: always()
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add drive/check-log.txt; git commit -q -m "How the drive times compare"; for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done
