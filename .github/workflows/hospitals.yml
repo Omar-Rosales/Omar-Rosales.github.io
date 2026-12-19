@@ -1,0 +1,26 @@
+name: Find the hospitals
+on:
+  push:
+    branches: [readi-build]
+    paths: ["drive/hospitals.py"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50456116328 -n blocks -D blocks-data
+          pip install --quiet numpy pandas requests
+          python drive/hospitals.py blocks-data > drive/hospitals.txt 2>&1 || echo "It stopped with an error" >> drive/hospitals.txt
+          tail -c 2500 drive/hospitals.txt
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add drive; git commit -q -m "Where the hospitals are"; for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done
