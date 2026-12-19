@@ -1,11 +1,19 @@
-10.1111/j.1538-4632.1992.tb00261.x | The Analysis of Spatial Association by Use of Distance Statistics | Getis, Ord | Geographical Analysis 24 3 189-206 [[1992, 7]] | updates None
-10.1111/j.1538-4632.1995.tb00912.x | Local Spatial Autocorrelation Statistics: Distributional Issues and an Application | Ord, Getis | Geographical Analysis 27 4 286-306 [[1995, 10]] | updates None
-10.1111/j.2517-6161.1995.tb02031.x | Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing | Benjamini, Hochberg | Journal of the Royal Statistical Society Series B: Statistical Methodology 57 1 289-300 [[1995, 1, 1]] | updates None
-10.2307/2347593 | Mapping Disease and Mortality Rates Using Empirical Bayes Estimators | Marshall | Applied Statistics 40 2 283 [[1991]] | updates None
-10.3390/rs13050922 | Annual Time Series of Global VIIRS Nighttime Lights Derived from Monthly Averages: 2012 to 2019 | Elvidge, Zhizhin, Ghosh, Hsu, Taneja | Remote Sensing 13 5 922 [[2021, 3, 2]] | updates None
-10.1093/ej/ueaf134 | Illuminating the Global South | Chiovelli, Michalopoulos, Papaioannou, Regan | The Economic Journal 136 680 2822-2853 [[2026, 1, 12]] | updates None
-10.1093/ej/ueag015 | Creativity and AI | Charness, Grieco | The Economic Journal None None None [[2026, 1, 28]] | updates None
-10.5281/zenodo.17294744 200 {   "type": "dataset",   "id": "https://doi.org/10.5281/zenodo.17294744",   "categories": [     "Ligths at night",     "OpenLandMap",     "Urbanization",     "VIIRS"   ],   "language": "en",   "author": [     {       "family": "Hengl",       "given": "T."     }   ],   "issued": {     "date-parts": [       [         2025,         10,         8       ]     ]   },   "abstract": "The Annual Visible Night Light (VNL) V2 (VIIRS) images at 500-m spatial resolution for the period 2012 to 2024 (Elvidge et al., 2021) have been used to extrapolate the values backwards for years 2000–2011. This was done by fitting a logistic regression (per pixel) and then predicting the values for the previous years (s
-10.5281/zenodo.20558766 200 {   "type": "dataset",   "id": "https://doi.org/10.5281/zenodo.20558766",   "author": [     {       "family": "Chiovelli",       "given": "Giorgio"     },     {       "family": "Michalopoulos",       "given": "Stelios"     },     {       "family": "Papaioannou",       "given": "Elias"     },     {       "family": "Regan",       "given": "Tanner"     }   ],   "issued": {     "date-parts": [       [         2026,         6,         5       ]     ]   },   "abstract": "A harmonized series of annual nighttime lights, made temporally consistent across the DMSP-OLS (from 1992) and VIIRS satellite sensors, which are not directly comparable in their raw form. Provided as annual raster composites for 
-10.1016/j.scitotenv.2024.177059 | Indoor and outdoor artificial light-at-night (ALAN) and cancer risk: A systematic review and meta-analysis of multiple cancer sites and with a critical appraisal of exposure assessment | Palomar-Cros, Deprato, Papantoniou, Straif, Lacy, Maidstone, Adan, Haldar, Moitra, Navarro, Durrington, Moitra, Kogevinas, Harding | Science of The Total Environment 955 None 177059 [[2024, 12]] | updates None
-10.1016/j.envint.2022.107495 | Light at night and the risk of breast cancer: Findings from the Sister study | Sweeney, Nichols, Jones, Olshan, Keil, Engel, James, Jackson, Sandler, White | Environment International 169 None 107495 [[2022, 11]] | updates None
+https://www2.census.gov/geo/docs/maps-data/data/rel/t00t10/ 200 text/html;charset=ISO-8859-1 27967 b'<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">\n<htm'
+92 ['TAB2000_TAB2010_ST_10_v2.zip', 'TAB2000_TAB2010_ST_11_v2.zip', 'TAB2000_TAB2010_ST_12_v2.zip']
+TAB2000_TAB2010_ST_11_v2.zip 200 text/html; charset=utf-8 246 b'<html><head><title>Request Rejected</title></head><body>The '
+TAB2000_TAB2010_ST_11.zip 404 text/html 18933 b'<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n "h'
+TAB2010_TAB2000_ST_11_v2.zip 404 text/html 18933 b'<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n "h'
+TAB2000_TAB2010_ST_10_v2.zip 200 application/zip 379514 b'PK\x03\x04\x14\x00\x02\x00\x08\x00r\xbbY>\xed\x10rz\xbc\xc9\x05\x00\x0c\x80m\x00\x1c\x00\x00\x00TAB2000_TAB2010_ST_10_v2.txt\xe4\xfd'
+tab2000_tab2010_st_11_v2.zip 404 text/html 18933 b'<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"\n "h'
+TAB2000_TAB2010_ST_11_v2.zip?x=1 200 application/zip 89059 b'PK\x03\x04\x14\x00\x02\x00\x08\x00r\xbbY>\x1a+F\x10%[\x01\x00\xa0\xab\x1a\x00\x1c\x00\x00\x00TAB2000_TAB2010_ST_11_v2.txt\xe4\xfd'
+TAB2000_TAB2010_ST_11_v2.zip 200 text/html; charset=utf-8 246 b'<html><head><title>Request Rejected</title></head><body>The '
+TAB2000_TAB2010_ST_11_v2.zip 200 text/html; charset=utf-8 246 b'<html><head><title>Request Rejected</title></head><body>The '
+TAB2000_TAB2010_ST_11_v2.zip 200 text/html; charset=utf-8 246 b'<html><head><title>Request Rejected</title></head><body>The '
+TAB2000_TAB2010_ST_11_v2.zip 206 text/html; charset=utf-8 246 b'<html><head><title>Request Rejected</title></head><body>The '
+bytes 0-245/246
+TAB2000_TAB2010_ST_11_v2.zip 416 None 0 b''
+bytes */246
+TAB2000_TAB2010_ST_11_v2.zip 416 None 0 b''
+bytes */246
+TAB2000_TAB2010_ST_11_v2.zip 416 None 0 b''
+bytes */246
