@@ -41,11 +41,15 @@ The idea comes from my [pilot for the Houston area](houston-heat.qmd). This vers
 | | Houston pilot | Heat wave finder |
 |:---|:---|:---|
 | **Area** | Houston area | Every county in the lower 48 states |
+| **Detail** | Every square kilometer | Every county, from squares less than 3 miles wide |
 | **Years** | 1998 to 2018 | 1979 to now |
+| **Heat index** | Formula of the National Weather Service | The same formula |
 | **Limit for a hot day** | New for each season and year | The same for all years, so that years can be compared |
 | **Humidity** | Estimated from temperature | From a climate data set, corrected with airport records |
 | **Nights** | Not included | Hot nights as well |
 | **Updates** | None | By itself, every week in summer |
+
+Counties are what the page shows, and not a limit of the method. For a study that needs more detail, I can [fit it to finer data](../heat-waves/index.qmd#adapt), such as a 1 kilometer grid, your own sensors or satellite images.
 
 ## How it was checked
 

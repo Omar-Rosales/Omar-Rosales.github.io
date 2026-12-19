@@ -42,4 +42,6 @@ The heat index varied a lot within one metro area on the same day. On June 21, 2
 
 This was preliminary work, and it led to something larger. The [heat wave finder](heat-wave-finder.qmd) is a free tool that I built from scratch with public data. It covers every county in the lower 48 states since 1979, adds hot nights, and keeps the same limit for all years, so that a hot summer can be compared with a mild one.
 
+The finder shows one value for each county. If a study needs the detail of a 1\ kilometer grid, I can [run the method on one](../heat-waves/index.qmd#adapt).
+
 ![Poster from ISES-ISEE 2025, by Omar Rosales, Elyse Burgess, Jeremy Schraw and Abiodun Oluyomi](../assets/img/heat-poster.jpg){fig-alt="Conference poster titled A High-Resolution Methodological Approach for Identifying Extreme Heat Events and Heatwave Trends in the Houston Metropolitan Statistical Area, with a four-step workflow and maps of the heat index in summer and winter."}

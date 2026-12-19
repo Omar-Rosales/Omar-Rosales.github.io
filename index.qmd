@@ -143,7 +143,7 @@ include-in-header:
 <h3>Herramientas en español</h3>
 <p>Para quienes investigan en México, el <a href="indice-de-marginacion/index.html" hreflang="es">índice de marginación</a>, la <a href="calculadora-de-tasas/index.html" hreflang="es">calculadora de tasas</a> y las <a href="graficas-de-tendencias/index.html" hreflang="es">gráficas de tendencias joinpoint</a>.</p>
 </div>
-</div></div>
+</div><div class="wrap head"><h3>Do you have finer data, or another question?</h3><a class="more" href="tools.qmd#h-ask">I can fit a tool to your study</a></div></div>
 ```
 
 ::::: {.band .deep}

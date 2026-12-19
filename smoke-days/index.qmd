@@ -169,6 +169,16 @@ It does not work the other way around. A third of the days over 35 had no smoke 
 
 NOAA has no file for five days since 2011. They count as days without smoke in the yearly numbers, and as unknown in your list. On a few other days, such as June 3, 2017, its map is empty although there was smoke the day before and the day after. They count as days without smoke.
 
+## I can fit this to your data {#adapt}
+
+The page counts days under smoke for counties and census tracts. The steps behind it work with other places and other maps as well, so I can run them for your study:
+
+- **Air on the ground.** A daily grid of fine particles, or the readings of your own monitors, instead of the smoke that satellites see.
+- **Other places.** Addresses, school districts or the area that a clinic serves.
+- **Other rules.** Another window of days, or another limit for a smoke day.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Smoke%20day%20finder) with a few lines about your study. Please leave patient data out of the message.
+
 ## The same thing in Python
 
 Use the Python version for very long lists, or when your data may not be opened in a browser. Save [smoke_days.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/smoke-days/smoke_days.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.

@@ -170,6 +170,16 @@ NCI’s program also has methods for surveys with a complex design and for group
 
 This is an independent tool. It is not a product of the National Cancer Institute.
 
+## I can fit this to your data {#adapt}
+
+The page is made for a few groups at a time. If you have more than that, I can set it up for your study or your registry:
+
+- **Hundreds of trends at once.** Every cancer in every county, for example, with one table of results.
+- **Your style.** Charts in the colors and the type of your journal or your center.
+- **Your files.** Rates straight from the export of a registry or from a database.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Joinpoint%20trend%20chart%20maker) with a few lines about your study. Please leave patient data out of the message.
+
 ## The same thing in Python
 
 The Python version works on a pandas table, reads the files that NCI’s program exports and draws the same figure with matplotlib.

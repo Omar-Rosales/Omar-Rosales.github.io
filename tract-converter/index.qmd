@@ -138,6 +138,15 @@ All the pieces that two censuses share, for the whole country, with the shares t
 - **Medians to the dollar.** The average of two medians is close to the median of both, but not the same.
 - **Tracts before 2000.** They are not included.
 
+## I can fit this to other areas {#adapt}
+
+The pieces behind this page come from census blocks, which are about the size of a city block. They can be added up to other areas too, so I can make a converter for your study:
+
+- **Other areas.** ZIP codes, school districts, council districts or an area that you drew yourself.
+- **Other people.** Shares for adults, or for one group such as Hispanic residents, instead of everybody.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Census%20tract%20converter) with a few lines about your study. Please leave patient data out of the message.
+
 ## The same thing in Python
 
 Use the Python version for very large tables, or when your data may not be opened in a browser. Save [tract_converter.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/tract-converter/tract_converter.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.

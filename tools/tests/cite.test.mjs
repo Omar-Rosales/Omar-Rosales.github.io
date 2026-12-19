@@ -47,3 +47,13 @@ test('every Python file that people save has its copyright line', () => {
   assert.ok(files.length >= 11, String(files.length));
   for (const file of files) assert.match(read(file).slice(0, 2600), /\nCopyright \(c\) 2026 Omar Rosales\. (MIT License|Licencia MIT), https:\/\/github\.com\/Omar-Rosales\/omar-rosales\.github\.io\/blob\/main\/LICENSE\n"""/, file);
 });
+
+test('every tool says that it can be fitted to other data, and asks to leave patients out of the message', () => {
+  const folders = [...read('_quarto.yml').matchAll(/"([a-z-]+)\/index\.qmd"/g)].map(m => m[1]);
+  for (const folder of folders) {
+    const page = read(`${folder}/index.qmd`), part = page.match(/^## .+ \{#adapta?r?\}$([\s\S]+?)(?=^## )/m)?.[1];
+    assert.ok(part, folder);
+    assert.match(part, /\]\(mailto:omar\.rosales@cuanschutz\.edu\?subject=[\w%-]+\)/, folder);
+    assert.match(part, /leave patient data out|no pongas datos de pacientes/, folder);
+  }
+});

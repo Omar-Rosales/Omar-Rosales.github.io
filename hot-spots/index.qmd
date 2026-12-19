@@ -133,6 +133,16 @@ Your table stays in this browser. The page only asks this website for outlines.
 - **Short or small tables.** The patterns need about 10 years and 30 places.
 - **The same answer as ArcGIS in every case.** The rules are the same, but Esri does not publish every detail, such as the level of its trend test. ArcGIS also builds its neighborhoods from distances unless you choose otherwise.
 
+## I can fit this to your map {#adapt}
+
+The page knows U.S. counties and census tracts and goes year by year. The method works on any map, so I can set it up for your study:
+
+- **Another map.** ZIP codes, districts in another country or a fine grid over one city.
+- **Another step of time.** Months or weeks instead of years.
+- **Other neighbors.** Everything within 20 miles, for example, instead of the places that touch.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Hot%20spot%20tracker) with a few lines about your study. Please leave patient data out of the message.
+
 ## The same thing in Python
 
 Use the Python version for other maps, such as ZIP codes or places in another country. Save [hot_spots.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/hot-spots/hot_spots.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.

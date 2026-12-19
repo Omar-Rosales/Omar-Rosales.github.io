@@ -112,6 +112,16 @@ Otras fuentes tienen otros límites. [CDC WONDER](https://wonder.cdc.gov/wonder/
 
 Si ocultas un solo grupo y también das el total, los lectores pueden restar y averiguar el número que falta. La calculadora te avisa cuando eso puede pasar.
 
+## Puedo adaptarla a tus datos {#adaptar}
+
+La página está hecha para una tabla que pegas. Si tienes más que eso, la puedo adaptar a tu estudio o a tu registro:
+
+- **Muchas tablas a la vez.** Todos los estados, tipos de cáncer y años en una sola corrida.
+- **Otros estándares.** Otra población estándar, o tus propios grupos de edad.
+- **Tus reglas.** El límite para conteos pequeños que usa tu registro, y gráficas con el estilo de tus informes.
+
+[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Calculadora%20de%20tasas) con unas líneas sobre tu estudio. Por favor, no pongas datos de pacientes en el mensaje.
+
 ## Lo mismo en Python
 
 La página tiene una versión en Python que trabaja con tablas de pandas y da las mismas respuestas.

@@ -153,6 +153,16 @@ Every zip file has the data, a data dictionary that explains every column, and a
 - **Ferries.** A ferry counts only where OpenStreetMap says that it takes cars, with 15 minutes for getting on. The one from Bainbridge Island to Seattle lacks that mark, so its people drive around.
 - **Children.** St. Jude in Memphis is left out because it only treats children.
 
+## I can fit this to other places {#adapt}
+
+The page knows the designated cancer centers. The router behind it can drive to any other place as well, so I can run it for your study:
+
+- **Other places to go.** Trial sites, dialysis centers, trauma centers or the clinics of your own network.
+- **Other places to start.** Block groups or addresses instead of census tracts.
+- **Other questions.** The second closest center, for example, or how many people live within an hour of a new site.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Drive%20time%20finder) with a few lines about your study. Please leave patient data out of the message.
+
 ## The same thing in Python
 
 Use the Python version for very long lists, or when your data may not be opened in a browser. Save [drive_times.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/drive-times/drive_times.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.

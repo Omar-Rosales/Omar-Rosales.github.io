@@ -143,6 +143,16 @@ El índice es del [Consejo Nacional de Población (CONAPO)](https://www.gob.mx/c
 - **Municipios nuevos.** Los que se crearon después de 2020 no tienen índice, y en el mapa salen en gris. Los que se crearon entre 2010 y 2020 no tienen el de los años anteriores.
 - **Un grado bajo no es la ausencia de pobreza.** El índice de los municipios cuenta carencias en la educación, la vivienda y los ingresos, y no mide el acceso a los servicios de salud. El de las AGEB sí incluye a la población sin derechohabiencia.
 
+## Puedo adaptarlo a tus datos {#adaptar}
+
+El buscador trabaja con municipios, localidades y AGEB urbanas. Si tu estudio necesita otra cosa, lo puedo adaptar:
+
+- **Otras áreas.** Jurisdicciones sanitarias, distritos de salud o las colonias de una ciudad.
+- **Otro índice.** El de rezago social, por ejemplo.
+- **Direcciones en lugar de claves.** Si tus datos tienen calles o coordenadas, se puede encontrar la AGEB de cada una.
+
+[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Buscador%20del%20%C3%ADndice%20de%20marginaci%C3%B3n) con unas líneas sobre tu estudio. Por favor, no pongas datos de pacientes en el mensaje.
+
 ## Lo mismo en Python
 
 Usa la versión de Python para listas muy largas, o cuando tus datos no se puedan abrir en un navegador. Guarda [indice_marginacion.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/indice-de-marginacion/indice_marginacion.py) junto a tu programa. Necesita NumPy y pandas, y da los mismos números que esta página.

@@ -176,6 +176,16 @@ El programa del NCI también tiene métodos para encuestas con diseño complejo 
 
 Es una herramienta independiente. No es un producto del National Cancer Institute.
 
+## Puedo adaptarlas a tus datos {#adaptar}
+
+La página está hecha para unos cuantos grupos a la vez. Si tienes más que eso, la puedo adaptar a tu estudio o a tu registro:
+
+- **Cientos de tendencias a la vez.** Cada tipo de cáncer en cada estado, por ejemplo, con una sola tabla de resultados.
+- **Tu estilo.** Gráficas con los colores y la letra de tu revista o de tu centro.
+- **Tus archivos.** Tasas directamente de la exportación de un registro o de una base de datos.
+
+[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Gr%C3%A1ficas%20de%20tendencias%20joinpoint) con unas líneas sobre tu estudio. Por favor, no pongas datos de pacientes en el mensaje.
+
 ## Lo mismo en Python
 
 La versión en Python trabaja con tablas de pandas, lee los archivos que exporta el programa del NCI y dibuja la misma figura con matplotlib.
