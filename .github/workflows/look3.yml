@@ -1,0 +1,22 @@
+name: Look at the files of Mexico
+on:
+  push:
+    branches: [readi-build]
+    paths: ["look/three.py"]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install --quiet rasterio numpy pandas requests pyshp shapely openpyxl xlrd
+          python look/three.py > look/three.txt 2>&1 || echo "It stopped with an error" >> look/three.txt
+          tail -c 3000 look/three.txt
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add -A look && git commit -q -m "What the data look like" && git pull -q --rebase && git push -q
