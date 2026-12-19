@@ -1,62 +1,99 @@
-1991 no label for city ['city and state']
+1991 ['POS1991Data.txt', 'POS1991Data.zip', 'desc_pos1991.txt', 'pos1991.csv', 'pos1991.csv.zip', 'pos1991.dta', 'pos1991.dta.zip', 'pos1991.sas7bdat', 'pos1991.sas7bdat.zip', 'poscobol91.txt', 'poslayout91.txt', 'possas91.txt']
 1991 no label for state ['city and state', 'compliance: status', 'state code (ssa)', 'states region code', 'fips state code', 'clia lab program status', 'lab directors - state deemed', 'compliance: provider status']
-1991 no label for category ['category - subtype of provider', 'category of provider/supplier']
-1991 {'prov1680': 'number', 'prov0475': 'name', 'prov2720': 'street', 'prov2905': 'zip', 'prov0085': 'subtype', 'prov2805': 'end', 'prov2445': 'radiation'} [('prov0085', 'category - subtype of provider'), ('prov0075', 'category of provider/supplier'), ('prov0115', 'city and state'), ('prov0475', 'facility name'), ('prov2700', 'state code (ssa)'), ('prov2710', 'states region code'), ('fipstate', 'fips state code'), ('prov0680', 'multi-facility organization name'), ('prov0850', 'lab directors - state deemed')]
-1991 failed ValueError max() iterable argument is empty
-1992 no label for name ['* facility name', 'multi-facility organization name']
-1992 no label for street ['* street address']
-1992 no label for category ['category - subtype of provider', 'category of provider/supplier']
-1992 failed ValueError max() iterable argument is empty
-1993 no label for category ['category - subtype of provider', 'category of provider/supplier']
-1993 failed ValueError max() iterable argument is empty
-1994 no label for category ['category - subtype of provider', 'category of provider/supplier']
-1994 failed ValueError max() iterable argument is empty
-1995 no label for category ['category - subtype of provider', 'category of provider/supplier']
-1995 failed ValueError max() iterable argument is empty
-1996 no label for category ['category - subtype of provider', 'category of provider/supplier']
-1996 failed ValueError max() iterable argument is empty
-1997 no label for category ['category - subtype of provider', 'category of provider/supplier', '* certificate mailed date 1', '* multiple site certificate indicate']
-1997 failed ValueError max() iterable argument is empty
-1998 no label for category ['category - subtype of provider', 'category of provider/supplier', 'certificate mailed date 1', 'multiple site certificate indicate']
-1998 failed ValueError max() iterable argument is empty
-1999 no label for category ['category - subtype of provider', 'category of provider/supplier', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-1999 failed ValueError max() iterable argument is empty
-2000 no label for category ['category - subtype of provider', 'category of provider/supplier', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2000 {'prov1680': 'number', 'prov0475': 'name', 'prov2720': 'street', 'prov3225': 'city', 'prov3230': 'state', 'prov2905': 'zip', 'prov0085': 'subtype', 'prov4770': 'end', 'prov2445': 'radiation'} [('prov0085', 'category - subtype of provider'), ('prov0075', 'category of provider/supplier'), ('prov3225', 'city'), ('prov0475', 'facility name'), ('prov3230', 'state abbreviation'), ('prov2700', 'state code (ssa)'), ('prov2710', 'states region code'), ('fipstate', 'fips state code'), ('prov0680', 'multi-facility organization name')]
-2000 failed ValueError max() iterable argument is empty
-2001 no label for category ['category - subtype of provider', 'category of provider/supplier', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2001 failed ValueError max() iterable argument is empty
-2002 no label for category ['category - subtype of provider', 'category of provider/supplier', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2002 failed ValueError max() iterable argument is empty
-2003 no label for category ['category - subtype of provider', 'category of provider/supplier', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2003 failed ValueError max() iterable argument is empty
-2004 no label for category ['category - subtype of provider', 'category of provider/supplier', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2004 failed ValueError max() iterable argument is empty
-2005 no label for category ['category - subtype of provider', 'category of provider/supplier', 'srv: emergency dept (dedicated)', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2005 failed ValueError max() iterable argument is empty
-2006 no label for category ['category - subtype of provider', 'category of provider/supplier', 'srv: emergency dept (dedicated)', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2006 failed ValueError max() iterable argument is empty
-2007 no label for category ['category - subtype of provider', 'category of provider/supplier', 'srv: emergency dept (dedicated)', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2007 failed ValueError max() iterable argument is empty
-2008 no label for category ['category - subtype of provider', 'category of provider/supplier', 'srv: emergency dept (dedicated)', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2008 failed ValueError max() iterable argument is empty
-2009 no label for category ['category - subtype of provider', 'category of provider/supplier', 'srv: emergency dept (dedicated)', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2009 failed ValueError max() iterable argument is empty
-2010 no label for category ['category - subtype of provider', 'category of provider/supplier', 'srv: emergency dept (dedicated)', 'certificate mailed date 1', 'multiple site certificate ind', 'survey certificate schedule code']
-2010 {'prov1680': 'number', 'prov0475': 'name', 'prov2720': 'street', 'prov3225': 'city', 'prov3230': 'state', 'prov2905': 'zip', 'prov0085': 'subtype', 'prov4770': 'end', 'prov2445': 'radiation'} [('prov0085', 'category - subtype of provider'), ('prov0075', 'category of provider/supplier'), ('prov3225', 'city'), ('prov0475', 'facility name'), ('prov3230', 'state abbreviation'), ('prov2700', 'state code (ssa)'), ('prov2710', 'state region code'), ('fipstate', 'fips state code'), ('prov0680', 'multi-facility organization name')]
-2010 failed ValueError max() iterable argument is empty
-2011 138,586 rows, 12,056 hospitals, 7,197 active; radiation {'0': 3669, '1': 1582, nan: 973, '2': 541, '3': 432} subtypes {'01': 3554, '11': 1330, '04': 510, '02': 437, '05': 236, '20': 231, '06': 92, '03': 18}
-2012 141,342 rows, 12,130 hospitals, 7,206 active; radiation {'0': 3629, '1': 1598, nan: 980, '2': 515, '3': 484} subtypes {'01': 3533, '11': 1332, '04': 524, '02': 437, '05': 241, '20': 238, '06': 95, '03': 17}
-2013 133,879 rows, 12,205 hospitals, 7,193 active; radiation {'0': 3579, '1': 1615, nan: 983, '3': 527, '2': 489} subtypes {'01': 3508, '11': 1331, '04': 534, '02': 432, '05': 245, '20': 241, '06': 97, '03': 15}
-2014 136,502 rows, 12,286 hospitals, 7,181 active; radiation {'0': 3544, '1': 1617, nan: 983, '3': 557, '2': 480} subtypes {'01': 3482, '11': 1332, '04': 550, '02': 422, '05': 253, '20': 240, '06': 98, '03': 15}
-2015 138,803 rows, 12,375 hospitals, 7,168 active; radiation {'0': 3487, '1': 1605, nan: 980, '3': 598, '2': 498} subtypes {'01': 3448, '11': 1336, '04': 556, '02': 426, '05': 264, '20': 240, '06': 99, '03': 16}
-2016 141,557 rows, 12,461 hospitals, 7,175 active; radiation {'0': 3464, '1': 1602, nan: 982, '3': 630, '2': 497} subtypes {'01': 3423, '11': 1343, '04': 568, '02': 423, '05': 276, '20': 242, '06': 99, '03': 18}
-2017 144,110 rows, 12,523 hospitals, 7,164 active; radiation {'0': 3418, '1': 1599, nan: 997, '3': 661, '2': 489} subtypes {'1': 3399, '11': 1346, '4': 584, '2': 411, '5': 282, '20': 242, '6': 98, '3': 18}
-2018 146,696 rows, 12,583 hospitals, 7,120 active; radiation {'0': 3391, '1': 1584, nan: 997, '3': 677, '2': 471} subtypes {'1': 3354, '11': 1351, '4': 598, '2': 386, '5': 293, '20': 243, '6': 97, '3': 15}
-2019 149,206 rows, 12,656 hospitals, 7,063 active; radiation {'0': 3330, '1': 1589, nan: 994, '3': 688, '2': 462} subtypes {'01': 3297, '11': 1355, '04': 605, '02': 371, '05': 302, '20': 240, '06': 95, '03': 15}
-2020 152,080 rows, 12,981 hospitals, 7,241 active; radiation {'0': 3395, '1': 1576, nan: 1115, '3': 700, '2': 455} subtypes {'01': 3483, '11': 1352, '04': 613, '02': 351, '05': 313, '20': 236, '06': 94, '03': 15}
-2021 155,262 rows, 13,137 hospitals, 7,298 active; radiation {'0': 3435, '1': 1580, nan: 1129, '3': 697, '2': 457} subtypes {'01': 3516, '11': 1355, '04': 622, '02': 345, '05': 332, '20': 239, '06': 91, '03': 14}
-2022 157,649 rows, 13,204 hospitals, 7,270 active; radiation {'0': 3404, '1': 1582, nan: 1110, '3': 715, '2': 459} subtypes {'01': 3468, '11': 1359, '04': 633, '05': 348, '02': 341, '20': 240, '06': 92, '03': 13}
-2023 114,047 rows, 13,321 hospitals, 7,044 active; radiation {'0': 3306, '1': 1580, nan: 984, '3': 730, '2': 444} subtypes {'01': 3190, '11': 1365, '04': 642, '05': 374, '02': 338, '20': 238, '06': 92, '28': 17}
-2024 115,647 rows, 13,430 hospitals, 7,038 active; radiation {'0': 3308, '1': 1570, nan: 981, '3': 736, '2': 443} subtypes {'01': 3141, '11': 1368, '04': 653, '05': 395, '02': 329, '20': 234, '06': 94, '28': 35}
-(177348, 12) ['subtype', 'category', 'city', 'name', 'number', 'state', 'street', 'end', 'zip', 'radiation', 'active', 'year']
+1991 {'prov1680': 'number', 'prov0475': 'name', 'prov2720': 'street', 'prov0115': 'city', 'fipstate': 'fips', 'prov2695': 'county', 'prov2905': 'zip', 'prov0075': 'category', 'prov0085': 'subtype', 'prov2805': 'end', 'prov2810': 'endday', 'prov1565': 'start', 'prov2445': 'radiation'}
+   pos1991.csv 200 73532758
+1991 81,041 rows, 9,038 hospitals, 7,490 active; radiation {'0': 4157, '1': 1478, nan: 1012, '2': 715, '3': 128} subtypes {'01': 6443, '04': 708, '05': 152, '02': 91, '06': 66, '03': 22}
+1992 ['POS1992Data.txt', 'POS1992Data.zip', 'desc_pos1992.txt', 'pos1992.csv', 'pos1992.csv.zip', 'pos1992.dta', 'pos1992.dta.zip', 'pos1992.sas7bdat', 'pos1992.sas7bdat.zip', 'poscobol92.txt', 'poslayout92.txt', 'possas92.txt', 'tail.txt']
+   pos1992.csv 200 108885788
+1992 82,392 rows, 8,530 hospitals, 7,456 active; radiation {'0': 4110, '1': 1496, nan: 1015, '2': 704, '3': 131} subtypes {'01': 6370, '04': 714, '05': 167, '02': 102, '06': 68, '03': 19}
+1993 ['1993input.txt', 'POS1993Data.txt', 'POS1993Data.zip', 'deduped_layout.dta', 'desc_pos1993.txt', 'fiedler_email.txt', 'head.txt', 'input.txt', 'input1993.txt', 'pos1993.csv', 'pos1993.csv.zip', 'pos1993.dta', 'pos1993.dta.zip', 'pos1993.sas7bdat', 'pos1993.sas7bdat.zip', 'poscobol93.txt', 'poslayout93.txt', 'possas93.txt', 'short_layout.dta', 'short_layout.txt', 'snip.txt']
+   pos1993.csv 200 89972213
+1993 86,978 rows, 8,651 hospitals, 7,433 active; radiation {'0': 4074, '1': 1487, nan: 1025, '2': 704, '3': 143} subtypes {'01': 6303, '04': 713, '05': 184, '02': 117, '06': 70, '03': 17}
+1994 ['desc_pos1994.txt', 'from_layoutfile.txt', 'from_sasfile.txt', 'pos1994.csv', 'pos1994.csv.zip', 'pos1994.dta', 'pos1994.dta.zip', 'pos1994.sas7bdat', 'pos1994.sas7bdat.zip', 'pos94data.txt', 'pos94data.txt.zip', 'pos94data.zip', 'poscobol94.txt', 'poslayout94.txt', 'possas94.txt']
+1994 no label for endday []
+   pos1994.csv 200 96186893
+1994 92,894 rows, 8,794 hospitals, 7,447 active; radiation {'0': 4040, '1': 1518, nan: 1031, '2': 707, '3': 151} subtypes {'01': 6270, '04': 710, '05': 195, '02': 148, '06': 72, '03': 17}
+1995 ['desc_pos1995.txt', 'from_layout1995.txt', 'pos1995.csv', 'pos1995.csv.zip', 'pos1995.dta', 'pos1995.dta.zip', 'pos1995.sas7bdat', 'pos1995.sas7bdat.zip', 'pos95data.txt', 'pos95data.txt.zip', 'poscobol95.txt', 'poslayout95.txt', 'possas95.txt']
+1995 no label for endday []
+   pos1995.csv 200 100073073
+1995 96,723 rows, 8,872 hospitals, 7,433 active; radiation {'0': 4021, '1': 1509, nan: 1037, '2': 701, '3': 165} subtypes {'01': 6247, '04': 692, '05': 190, '02': 175, '06': 71, '03': 17}
+1996 ['POS96DATA.TXT.zip', 'desc_pos1996.txt', 'pos1996.csv', 'pos1996.csv.zip', 'pos1996.dta', 'pos1996.dta.zip', 'pos1996.sas7bdat', 'pos1996.sas7bdat.zip', 'poscobol96.txt', 'poslayout96.txt', 'possas96.txt']
+1996 no label for endday []
+1996 {'prov1680': 'number', 'prov0475': 'name', 'prov2720': 'street', 'prov3225': 'city', 'prov3230': 'state', 'fipstate': 'fips', 'prov2695': 'county', 'prov2905': 'zip', 'prov0075': 'category', 'prov0085': 'subtype', 'prov4770': 'end', 'prov1565': 'start', 'prov2445': 'radiation'}
+   pos1996.csv 200 84551548
+1996 84,663 rows, 8,949 hospitals, 7,317 active; radiation {'0': 3900, '1': 1516, nan: 1045, '2': 674, '3': 182} subtypes {'01': 6163, '04': 646, '05': 188, '02': 184, '06': 70, '03': 17}
+1997 ['POS97CLEA.TXT.zip', 'POS97OTHER.TXT.zip', 'desc_pos1997.txt', 'desc_posclia1997.txt', 'pos1997.csv', 'pos1997.csv.zip', 'pos1997.dta', 'pos1997.dta.zip', 'pos1997.sas7bdat', 'pos1997.sas7bdat.zip', 'pos1997clia.dta', 'pos1997clia.sas7bdat', 'posclia1997.csv', 'posclia1997.csv.zip', 'posclia1997.dta', 'posclia1997.dta.zip', 'posclia1997.sas7bdat', 'posclia1997.sas7bdat.zip', 'poscobol97.txt', 'poslayout97.txt', 'possas97.txt']
+1997 no label for endday []
+   pos1997.csv 200 95747869
+1997 89,140 rows, 9,032 hospitals, 7,241 active; radiation {'0': 3815, '1': 1518, nan: 1047, '2': 678, '3': 183} subtypes {'01': 6080, '04': 625, '02': 199, '05': 197, '06': 70, '03': 16}
+1998 ['POS98CLEA.TXT.zip', 'POS98CLEA.zip', 'POS98OTHER.TXT.zip', 'POS98OTHER.zip', 'desc_pos1998.txt', 'desc_posclia1998.txt', 'pos1998.csv', 'pos1998.csv.zip', 'pos1998.dta', 'pos1998.dta.zip', 'pos1998.sas7bdat', 'pos1998.sas7bdat.zip', 'posclia1998.csv', 'posclia1998.csv.zip', 'posclia1998.dta', 'posclia1998.dta.zip', 'posclia1998.sas7bdat', 'posclia1998.sas7bdat.zip', 'poscobol98.txt', 'poslayout98.txt', 'possas98.txt']
+1998 no label for endday []
+   pos1998.csv 200 98458370
+1998 91,904 rows, 9,137 hospitals, 7,175 active; radiation {'0': 3773, '1': 1513, nan: 1043, '2': 665, '3': 181} subtypes {'01': 6009, '04': 602, '02': 209, '05': 195, '06': 72, '03': 20, '11': 17, '07': 9}
+1999 ['1999-04.zip', 'POS99CLIA.txt', 'POS99CLIA.txt.zip', 'POS99OTHER.txt.zip', 'desc_pos1999.txt', 'desc_posclia1999.txt', 'pos1999.csv', 'pos1999.csv.zip', 'pos1999.dta', 'pos1999.dta.zip', 'pos1999.sas7bdat', 'pos1999.sas7bdat.zip', 'posclia1999.csv', 'posclia1999.csv.zip', 'posclia1999.dta', 'posclia1999.dta.zip', 'posclia1999.sas7bdat', 'posclia1999.sas7bdat.zip', 'poscobol99.txt', 'poslayout99.txt', 'poslayout99.zip', 'possas99.txt']
+1999 no label for endday []
+   pos1999.csv 200 101203685
+1999 94,568 rows, 9,313 hospitals, 7,101 active; radiation {'0': 3750, '1': 1503, nan: 1020, '2': 637, '3': 191} subtypes {'01': 5866, '04': 570, '02': 232, '05': 194, '11': 98, '06': 72, '03': 20}
+2000 ['POS00CLIA.txt.zip', 'POS00OTHER.txt.zip', 'desc_pos2000.txt', 'desc_posclia2000.txt', 'pos2000.csv', 'pos2000.csv.zip', 'pos2000.dta', 'pos2000.dta.zip', 'pos2000.sas7bdat', 'pos2000.sas7bdat.zip', 'posclia2000.csv', 'posclia2000.csv.zip', 'posclia2000.dta', 'posclia2000.dta.zip', 'posclia2000.sas7bdat', 'posclia2000.sas7bdat.zip', 'poscobol00.txt', 'poslayout00.txt', 'possas00.txt']
+2000 no label for endday []
+   pos2000.csv 200 103483714
+2000 96,987 rows, 9,580 hospitals, 7,045 active; radiation {'0': 3691, '1': 1504, nan: 1014, '2': 628, '3': 208} subtypes {'01': 5653, '04': 519, '11': 285, '02': 249, '05': 202, '06': 74}
+2001 ['DEC01.zip', 'DEC01other.zip', 'desc_pos2001.txt', 'desc_posclia2001.txt', 'pos2001.csv', 'pos2001.csv.zip', 'pos2001.dta', 'pos2001.dta.zip', 'pos2001.sas7bdat', 'pos2001.sas7bdat.zip', 'posclia2001.csv', 'posclia2001.csv.zip', 'posclia2001.dta', 'posclia2001.dta.zip', 'posclia2001.sas7bdat', 'posclia2001.sas7bdat.zip', 'poscobol01.txt', 'poslayout01.txt', 'poslayout01.zip', 'possas01.txt']
+2001 no label for endday []
+   pos2001.csv 200 106135682
+2001 99,429 rows, 9,961 hospitals, 7,020 active; radiation {'0': 3672, '1': 1493, nan: 998, '2': 638, '3': 219} subtypes {'01': 5360, '11': 528, '04': 494, '02': 269, '05': 215, '06': 76, '03': 15}
+2002 ['desc_pos2002.txt', 'pos2002.csv', 'pos2002.csv.zip', 'pos2002.dta', 'pos2002.dta.zip', 'pos2002.sas7bdat', 'pos2002.sas7bdat.zip', 'poscobol.txt', 'posotherdec02.txt.zip', 'posreclout.txt', 'possas.txt']
+2002 no label for endday []
+   pos2002.csv 200 109028243
+2002 102,269 rows, 10,275 hospitals, 6,995 active; radiation {'0': 3665, '1': 1489, nan: 971, '2': 633, '3': 237} subtypes {'01': 5133, '11': 713, '04': 487, '02': 286, '05': 216, '06': 80, '03': 15}
+2003 ['DEC03.zip', 'DEC03other.zip', 'desc_pos2003.txt', 'desc_posclia2003.txt', 'pos2003.csv', 'pos2003.csv.zip', 'pos2003.dta', 'pos2003.dta.zip', 'pos2003.sas7bdat', 'pos2003.sas7bdat.zip', 'posclia2003.csv', 'posclia2003.csv.zip', 'posclia2003.dta', 'posclia2003.dta.zip', 'posclia2003.sas7bdat', 'posclia2003.sas7bdat.zip', 'poscobol.dec03.txt', 'poscobolother.dec03.txt', 'poscobolother.dec03.zip', 'posrlout.dec03.txt', 'posrloutother.dec03.txt', 'possas.dec03.txt', 'possasother.dec03.txt', 'term.txt']
+2003 no label for endday []
+   pos2003.csv 200 112548401
+2003 105,487 rows, 10,585 hospitals, 7,037 active; radiation {'0': 3641, '1': 1526, nan: 975, '2': 633, '3': 262} subtypes {'01': 4999, '11': 858, '04': 478, '02': 317, '05': 216, '06': 80, '03': 15}
+2004 ['DEC04.zip', 'DEC04other.zip', 'desc_pos2004.txt', 'desc_posclia2004.txt', 'pos2004.csv', 'pos2004.csv.zip', 'pos2004.dta', 'pos2004.dta.zip', 'pos2004.sas7bdat', 'pos2004.sas7bdat.zip', 'pos404cobol.dec04.txt', 'pos404cobol.dec04.zip', 'pos404rlout.dec04.txt', 'pos404sas.dec04.txt', 'posclia2004.csv', 'posclia2004.csv.zip', 'posclia2004.dta', 'posclia2004.dta.zip', 'posclia2004.sas7bdat', 'posclia2004.sas7bdat.zip']
+2004 no label for endday []
+   pos2004.csv 200 115741269
+2004 108,700 rows, 10,856 hospitals, 7,097 active; radiation {'0': 3653, '1': 1563, nan: 978, '2': 635, '3': 268} subtypes {'01': 3948, '11': 1034, '04': 470, '02': 353, '05': 218, '06': 80, '03': 16}
+2005 ['DEC05.zip', 'DEC05other.zip', 'cobol.dec05.txt', 'cobol.dec05.zip', 'dec05.sas7bdat', 'dec05_1.sas7bdat', 'dec05_2.sas7bdat', 'desc_pos2005.txt', 'desc_posclia2005.txt', 'pos2005.csv', 'pos2005.csv.zip', 'pos2005.dta', 'pos2005.dta.zip', 'pos2005.sas7bdat', 'pos2005.sas7bdat.zip', 'posclia2005.csv', 'posclia2005.csv.zip', 'posclia2005.dta', 'posclia2005.dta.zip', 'posclia2005.sas7bdat', 'posclia2005.sas7bdat.zip', 'provider_data1.sas7bdat', 'rlout.dec05.txt', 'sas.dec05.txt']
+2005 no label for endday []
+   pos2005.csv 200 122544208
+2005 111,952 rows, 11,093 hospitals, 6,982 active; radiation {'0': 3733, '1': 1556, nan: 788, '2': 631, '3': 274} subtypes {'01': 3790, '11': 1217, '04': 473, '02': 385, '05': 218, '06': 81, '03': 16}
+2006 ['06supp.zip', 'COBOL.txt', 'DEC06.zip', 'DEC06_CLIA_CSV.zip', 'DEC06_CLIA_FLAT.zip', 'DEC06_OTHER_CSV.zip', 'DEC06_OTHER_FLAT.zip', 'DEC06other.zip', 'POSCLIA.DEC06.txt', 'POSOTHER.DEC06.txt', 'POS_CLIA_DEC06.csv', 'POS_OTHER_DEC06.csv', 'Record%20Layout.txt', 'Record_Layout.txt', 'SAS.txt', 'desc_pos2006.txt', 'desc_posclia2006.txt', 'pos2006.csv', 'pos2006.csv.zip', 'pos2006.dta', 'pos2006.dta.zip', 'pos2006.sas7bdat', 'pos2006.sas7bdat.zip', 'pos2006clia.sas7bdat', 'posclia2006.csv', 'posclia2006.csv.zip', 'posclia2006.dta', 'posclia2006.dta.zip', 'posclia2006.sas7bdat', 'posclia2006.sas7bdat.zip']
+2006 no label for endday []
+   pos2006.csv 200 126730673
+2006 114,968 rows, 11,260 hospitals, 6,981 active; radiation {'0': 3724, '1': 1572, nan: 788, '2': 616, '3': 281} subtypes {'01': 3703, '11': 1284, '04': 482, '02': 392, '05': 218, '06': 81, '03': 16}
+2007 ['DEC07_CLIA_CSV.zip', 'DEC07_CLIA_FLAT.zip', 'DEC07_OTHER_CSV.zip', 'DEC07_OTHER_FLAT.zip', 'POSCLIA.DEC07.txt', 'POSOTHER.DEC07.txt', 'POS_CLIA_DEC07.csv', 'POS_OTHER_DEC07.csv', 'clia.dec07.zip', 'cobol.dec07.txt', 'desc_pos2007.txt', 'desc_posclia2007.txt', 'other.dec07.zip', 'pos2007.csv', 'pos2007.csv.zip', 'pos2007.dta', 'pos2007.dta.zip', 'pos2007.sas7bdat', 'pos2007.sas7bdat.zip', 'pos2007clia.sas7bdat', 'posclia2007.csv', 'posclia2007.csv.zip', 'posclia2007.dta', 'posclia2007.dta.zip', 'posclia2007.sas7bdat', 'posclia2007.sas7bdat.zip', 'rlout.dec07.txt', 'sas.dec07.txt']
+2007 no label for endday []
+   pos2007.csv 200 129432923
+2007 117,712 rows, 11,388 hospitals, 6,958 active; radiation {'0': 3728, '1': 1562, nan: 765, '2': 598, '3': 305} subtypes {'01': 3676, '11': 1288, '04': 490, '02': 396, '05': 220, '06': 79, '03': 16}
+2008 ['CliaDec08.zip', 'DEC08_CLIA_CSV.zip', 'DEC08_CLIA_FLAT.zip', 'DEC08_OTHER_CSV.zip', 'DEC08_OTHER_FLAT.zip', 'OtherDec08.zip', 'POSCLIA.DEC08.txt', 'POSOTHER.DEC08.txt', 'POS_CLIA_DEC08.csv', 'POS_OTHER_DEC08.csv', 'RLOUT_DEC08.txt', 'cobol_dec08.txt', 'desc_pos2008.txt', 'desc_posclia2008.txt', 'pos2008.csv', 'pos2008.csv.zip', 'pos2008.dta', 'pos2008.dta.zip', 'pos2008.sas7bdat', 'pos2008.sas7bdat.zip', 'pos2008clia.sas7bdat', 'posclia2008.csv', 'posclia2008.csv.zip', 'posclia2008.dta', 'posclia2008.dta.zip', 'posclia2008.sas7bdat', 'posclia2008.sas7bdat.zip', 'sas_DEC08.txt']
+2008 no label for endday []
+   pos2008.csv 200 130903568
+2008 120,282 rows, 11,515 hospitals, 6,964 active; radiation {'0': 3735, '1': 1551, nan: 762, '2': 588, '3': 328} subtypes {'01': 3659, '11': 1302, '04': 491, '02': 402, '05': 223, '06': 78, '03': 17}
+2009 ['DEC09_CLIA_CSV.zip', 'DEC09_CLIA_FLAT.zip', 'DEC09_OTHER_CSV.zip', 'DEC09_OTHER_FLAT.zip', 'EXTRACT.POSQ.CLIA.DEC09.txt', 'EXTRACT.POSQ.OTHER.DEC09.txt', 'POS.CLIA.Annual09.zip', 'POS.OTHER.Annual09.zip', 'POS_CLIA_DEC09.csv', 'POS_OTHER_DEC09.csv', 'RLOUT_Dec09.txt', 'RLOUT_YR09.txt', 'cobol_Dec09.txt', 'cobol_YR09.txt', 'desc_pos2009.txt', 'desc_posclia2009.txt', 'pos2009.csv', 'pos2009.csv.zip', 'pos2009.dta', 'pos2009.dta.zip', 'pos2009.sas7bdat', 'pos2009.sas7bdat.zip', 'posclia2009.csv', 'posclia2009.csv.zip', 'posclia2009.dta', 'posclia2009.dta.zip', 'posclia2009.sas7bdat', 'posclia2009.sas7bdat.zip', 'sas_Dec09.txt', 'sas_YR09.txt']
+2009 no label for endday []
+   pos2009.csv 200 133723743
+2009 122,973 rows, 11,632 hospitals, 6,969 active; radiation {'0': 3714, '1': 1560, nan: 759, '2': 583, '3': 353} subtypes {'01': 3609, '11': 1311, '04': 506, '02': 427, '05': 227, '06': 78, '03': 17}
+2010 ['DEC10_CLIA_CSV.zip', 'DEC10_CLIA_FLAT.zip', 'DEC10_OTHER_CSV.zip', 'DEC10_OTHER_FLAT.zip', 'EXTRACT.POSQ.CLIA.DEC10.txt', 'EXTRACT.POSQ.OTHER.DEC10.txt', 'EXTRACT.POSY.CLIA.YR10.zip', 'EXTRACT.POSY.OTHER.YR10.zip', 'POS_CLIA_DEC10.csv', 'POS_OTHER_DEC10.csv', 'RLOUT_Dec10.txt', 'RLOUT_YR10.txt', 'cobol_Dec10.txt', 'cobol_YR10.txt', 'desc_pos2010.txt', 'desc_posclia2010.txt', 'pos2010.csv', 'pos2010.csv.zip', 'pos2010.dta', 'pos2010.dta.zip', 'pos2010.sas7bdat', 'pos2010.sas7bdat.zip', 'posclia2010.csv', 'posclia2010.csv.zip', 'posclia2010.dta', 'posclia2010.dta.zip', 'posclia2010.sas7bdat', 'posclia2010.sas7bdat.zip', 'sas_Dec10.txt', 'sas_YR10.txt']
+2010 no label for endday []
+2010 {'prov1680': 'number', 'prov0475': 'name', 'prov2720': 'street', 'prov3225': 'city', 'prov3230': 'state', 'fipstate': 'fips', 'prov2695': 'county', 'prov2905': 'zip', 'prov0075': 'category', 'prov0085': 'subtype', 'prov4770': 'end', 'prov1565': 'start', 'prov2445': 'radiation'}
+   pos2010.csv 200 137886320
+2010 125,821 rows, 11,736 hospitals, 6,965 active; radiation {'0': 3690, '1': 1581, nan: 745, '2': 554, '3': 395} subtypes {'01': 3569, '11': 1325, '04': 511, '02': 438, '05': 235, '06': 77, '03': 17}
+(200197, 16) ['subtype', 'category', 'city', 'county', 'name', 'start', 'number', 'street', 'end', 'endday', 'zip', 'fips', 'radiation', 'active', 'year', 'state']
+                            96059                              41206                      19176                             73496                                  129372
+subtype                         01                                 01                         01                                01                                     05
+category                        01                                 01                         01                                01                                     01
+city                      BELHAVEN                           PORTLAND               DELRAY BEACH                          DANVILLE                                 MARTIN
+county                         060                                250                        490                               310                                    910
+name       PUNGO DISTRICT HOSPITAL  PORTLAND ADVENTIST MEDICAL CENTER  DELRAY COMMUNITY HOSPITAL      HENDRICKS COMMUNITY HOSPITAL  HEALTHSOUTH CANE CREEK REHAB HOSPITAL
+start                     19660701                             660701                     821015                          19660701                               20011009
+number                      340089                             380060                     100258                            150005                                 443030
+street              210 E FROMT ST                    10123 SE MARKET           5352 LINTON BLVD  1000 EAST MAIN STREET PO BOX 409                      180 MT PELIA ROAD
+end                             00                                 00                          0                                00                                     00
+endday                         NaN                                NaN                        NaN                               NaN                                    NaN
+zip                          27810                              97216                      33445                             46122                                  38237
+fips                            37                                 41                         12                                18                                     47
+radiation                        0                                  1                          0                                 0                                      0
+active                        True                               True                       True                              True                                   True
+year                          2001                               1995                       1993                              1999                                   2004
+state                           NC                                 OR                         FL                                IN                                     TN
