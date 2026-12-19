@@ -1,19 +1,6 @@
-1979: 365 days, 41 s
-1998: 365 days, 40 s
-2012: 366 days, 41 s
-2026: 344 days, 40 s
+1979: 365 days, 35 s
+2012: 366 days, 35 s
+2026: 344 days, 36 s
 1979 (365, 3108) (365, 3108)
-Traceback (most recent call last):
-  File "<stdin>", line 5, in <module>
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 753, in savez_compressed
-    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
-    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 779, in _savez
-    zipf = zipfile_factory(file, mode="w", compression=compression)
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
-    return zipfile.ZipFile(file, *args, **kwargs)
-           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/zipfile/__init__.py", line 1414, in __init__
-    self.fp = io.open(file, filemode)
-              ~~~~~~~^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/out/days_1979.npz'
+2012 (366, 3108) (366, 3108)
+2026 (344, 3108) (344, 3108)
