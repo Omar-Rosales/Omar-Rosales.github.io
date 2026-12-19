@@ -4,7 +4,7 @@ name: Build the deprivation index
 on:
   push:
     branches: [readi-build]
-    paths: ["readi/model/**", ".github/workflows/readi.yml"]
+    paths: ["readi/run.txt"]
 
 permissions:
   contents: write
