@@ -142,8 +142,7 @@ def main(results):
     for_the_map(tables["tract"])
     typical = for_the_counties(tables["county"], facts)
     index = {"releases": sorted(facts), "levels": {level: sorted(t) for level, t in tables.items()}, "measures": list(NAMES.values()), "typical": typical,
-             "areas": {y: {level: {k: a[k] for k in ("all", "empty", "ranked")} | {"gaps": a["gaps"], "left_out": len(a["left_out"])}
-                           for level, a in f["areas"].items()} for y, f in facts.items()},
+             "areas": {y: {level: {"ranked": len(tables[level][y]), "gaps": a["gaps"]} for level, a in f["areas"].items()} for y, f in facts.items()},
              "census": {y: census(y) for y in facts}, "weights": {y: {level: [list(a["loadings"].values()), list(a["weights"].values())] for level, a in f["areas"].items()} for y, f in facts.items()}}
     (PAGE / "data/index.json").write_text(json.dumps(index, separators=(",", ":")) + "\n")
     checks(tables, facts)
