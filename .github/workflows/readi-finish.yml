@@ -17,15 +17,9 @@ jobs:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: readi/model/requirements.txt
-      - id: from
-        run: echo "run=$(cat readi/finish.txt)" >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: readi-*
-          path: results
-          merge-multiple: true
-          run-id: ${{ steps.from.outputs.run }}
-          github-token: ${{ github.token }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: for run in $(cat readi/finish.txt); do gh run download $run --pattern "readi-*" --dir results; done
       - run: |
           pip install --quiet -r readi/model/requirements.txt
           rm -rf readi/data/areas readi/data/ranks readi/data/states readi/data/counties readi/data/counties.gz

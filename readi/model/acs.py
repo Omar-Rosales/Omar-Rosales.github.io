@@ -112,6 +112,10 @@ class Pace:
 pace = Pace(.25)
 
 
+class Refused(RuntimeError):
+    """The firewall in front of the files turns a few of them down every time, whoever asks."""
+
+
 def get(url, tries=8):
     """The content of a file, or None if there is no such file. A busy server can answer with a page instead of the file."""
     for n in range(tries):
@@ -125,6 +129,8 @@ def get(url, tries=8):
             r.raise_for_status()
             if not url.endswith("/") and r.content[:200].lstrip().lower().startswith((b"<!doctype", b"<html")):
                 words = re.sub(r"<[^>]+>|\s+", " ", r.text)[:200].strip()
+                if "Request Rejected" in words and n:
+                    raise Refused(f"{url} was refused")
                 raise requests.RequestException(f"a page came instead: {words}")
             return r.content
         except (requests.RequestException, ConnectionError) as e:
@@ -226,11 +232,25 @@ def from_states(year, spec, workers=8):
     top = f"{BASE}{year}/data/5_year_seq_by_state/"
     folders = {x.lower(): x for x in re.findall(r'href="(\w+)/"', need(top).decode("utf-8", "replace"))}     # not spelled alike in every release
 
+    packages, opening = {}, threading.Lock()
+
+    def package(st, group):
+        """The same numbers also come in one large file for each state, which takes over where a small one is refused."""
+        with opening:
+            if (st, group) not in packages:
+                print(f"   taking {STATES[st]} {group} from the large file", flush=True)
+                packages[st, group] = need(f"{BASE}{year}/data/5_year_by_state/{folders[STATES[st].lower()]}_{group}.zip")
+            return packages[st, group]
+
     def one(job):
         st, group, number = job
-        raw = need(f"{top}{folders[STATES[st].lower()]}/{group}/{year}5{st}{number:04d}000.zip")
+        name = f"{year}5{st}{number:04d}000"
+        try:
+            raw = need(f"{top}{folders[STATES[st].lower()]}/{group}/{name}.zip")
+        except Refused:
+            raw = package(st, group)
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
-            text = z.read(next(n for n in z.namelist() if n.startswith("e")))
+            text = z.read(next(n for n in z.namelist() if n.endswith(f"e{name}.txt")))
         if not text.strip():
             return None
         columns = {place[c][1]: f"{c[0]} {c[1]}" for c in files[number]}

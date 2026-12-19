@@ -10,14 +10,24 @@ permissions:
   contents: write
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      years: ${{ steps.years.outputs.years }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: years
+        run: echo "years=$(cat readi/run.txt)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
-        year: [2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+        year: ${{ fromJSON(needs.plan.outputs.years) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -34,27 +44,3 @@ jobs:
           name: readi-${{ matrix.year }}
           path: results
           retention-days: 14
-
-  finish:
-    needs: build
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: readi/model/requirements.txt
-      - uses: actions/download-artifact@v7
-        with:
-          pattern: readi-*
-          path: results
-          merge-multiple: true
-      - run: |
-          pip install --quiet -r readi/model/requirements.txt
-          python readi/model/finish.py results | tee readi/checks.txt
-          du -sh readi/data/*
-          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add readi/data readi/checks.txt && git commit -q -m "Save the index for every release" && git push -q

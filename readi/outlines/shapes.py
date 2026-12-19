@@ -68,6 +68,7 @@ def names():
         for k, i in enumerate(ids):
             if i not in found and f["NAME"][k]:
                 found[i] = f[label][k] if label else f"{f['NAME'][k]}|{f.get('LSAD', [''] * len(ids))[k]}"
+    OUT.mkdir(exist_ok=True)
     (OUT / "names.json").write_text(json.dumps(dict(sorted(found.items())), ensure_ascii=False, separators=(",", ":")) + "\n")
     print(len(found), "counties;", [v for v in found.values() if "|" in v])
 
