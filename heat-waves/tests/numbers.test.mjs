@@ -4,7 +4,8 @@ import fs from 'node:fs/promises';
 import { Store } from '../data.js';
 import { HOT, NIGHT, SUMMER, waves } from '../exposure.js';
 import { finder } from '../list.js';
-import { COLUMNS, everyCounty } from '../table.js';
+import { COLUMNS, everyCounty, forDownload } from '../table.js';
+import { unzip } from '../../tools/tests/unzip.mjs';
 
 // Looks at the numbers that are online, so that a broken update never gets there
 const store = new Store(new URL('../data/', import.meta.url), async url => { try { const b = await fs.readFile(url); return { ok: true, json: async () => JSON.parse(b), arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) }; } catch { return { ok: false, status: 404 }; } });
@@ -42,10 +43,16 @@ test('the newest days fit the newest summer', async () => {
 });
 
 test('the file with every county', async () => {
-  const { name, file, rows } = await everyCounty(store), [head, ...all] = rows; assert.match(name, /^heat-waves-by-county-1979-20\d\d\.csv$/);
+  const { name, csv, rows, dictionary } = await everyCounty(store), [head, ...all] = rows; assert.match(name, /^heat-waves-by-county-1979-20\d\d$/);
   assert.equal(all.length, n * book.years); assert.ok(all.every(r => r.length === head.length && r.every(v => v && v !== 'undefined' && v !== 'NaN')));
   const c = find48(book.counties), row = all.find(r => r[0] === c.fips && r[3] === '2011'), get = await store.county(c);
   for (const [title, measure] of COLUMNS) assert.equal(+row[head.indexOf(title)], get(measure)[2011 - book.first], title);
-  const text = await file.text(); assert.equal(text.split('\r\n').length, rows.length + 1); assert.ok(text.includes(`${c.fips},"${c.name}"`) || text.includes(`${c.fips},${c.name},`));
+  const text = await csv.text(); assert.equal(text.split('\r\n').length, rows.length + 1); assert.ok(text.includes(`${c.fips},"${c.name}"`) || text.includes(`${c.fips},${c.name},`));
+  // The dictionary explains every column, in the same order, with a real example
+  assert.deepEqual(dictionary.map(d => d.column), head); assert.ok(dictionary.every(d => d.meaning.length > 20 && d.unit && d.example));
+  const example = all.find(r => r[0] === dictionary[0].example && r[3] === dictionary[3].example); assert.deepEqual(dictionary.map(d => d.example), example);
+  const pack = await forDownload(store), files = unzip(Buffer.from(await pack.file.arrayBuffer())); assert.equal(pack.name, `${name}.zip`);
+  assert.deepEqual([...files.keys()], [`${name}.csv`, 'data-dictionary.csv', 'read-me.txt']); assert.equal(files.get(`${name}.csv`).replace(/^\uFEFF/, ''), text.replace(/^\uFEFF/, ''));
+  assert.equal(files.get('data-dictionary.csv').trim().split('\r\n').length, head.length + 1); assert.match(files.get('read-me.txt'), /HOW TO CITE IT\r\nRosales O\. Heat waves by county, 1979 to 20\d\d\. 20\d\d\. Accessed/);
 });
 const find48 = list => list.find(c => c.fips === '48201');

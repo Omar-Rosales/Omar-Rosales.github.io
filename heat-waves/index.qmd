@@ -152,10 +152,11 @@ This is an independent project. It is not a NOAA product, and it is not medical 
 
 ## Every county in one file
 
-This table has every county and every summer since 1979, with the usual definition of a heat wave. That is the hottest 5% of days, and two or more of them in a row.
+This table has every county and every summer since 1979, with the usual definition of a heat wave. That is the hottest 5% of days, and two or more of them in a row. It comes as a zip file with a data dictionary, which explains every column, and a read-me with the sources and how to cite them.
 
 ```{=html}
-<p class="save"><button type="button" id="whole">Download the table</button><span class="soft">CSV, 9 MB</span></p>
+<p class="save"><button type="button" id="whole">Download the table</button><span class="soft" id="wholesay" role="status">Zip file, 1.4 MB</span></p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
 ```
 
 ## The same thing in Python

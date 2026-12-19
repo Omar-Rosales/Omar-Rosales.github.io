@@ -6,7 +6,8 @@ import { COLORS, days as drawDays, onPage, summers as drawSummers, toSave } from
 import { finder, readDate, stateName, table, understand } from './list.js';
 import { HeatMap, ramp } from './map.js';
 import { fileName, handOver, toCsv, toPng } from './save.js';
-import { everyCounty } from './table.js';
+import { DICTIONARY, forDownload } from './table.js';
+import { downloadButton, showDictionary } from '../assets/download.js';
 import * as say from './words.js';
 
 const $ = id => document.getElementById(id), store = new Store(new URL('data/', import.meta.url)), { MEASURES } = say;
@@ -249,7 +250,7 @@ async function start() {
   $('summers').onpointermove = overSummers; $('summers').onpointerleave = leave('summers', 'yeartip'); $('summers').onclick = e => { const y = bars?.find(e.clientX - $('summers').getBoundingClientRect().left); if (y) { stop(); setYear(y); overSummers(e); } };
   $('days').onpointermove = overDays; $('days').onpointerdown = overDays; $('days').onpointerleave = leave('days', 'daytip');
   const box = $('county'); box.oninput = () => suggest(); box.onkeydown = searchKeys; box.onfocus = () => box.select(); box.onclick = () => { if ($('options').hidden) setTimeout(() => box.select()); }; box.onblur = () => { closeList(); box.value = say.full(state.county); };
-  busy('savesummers', saveSummers); busy('savedays', saveDays); busy('summernumbers', saveSummerNumbers); busy('daynumbers', saveDayNumbers); busy('whole', async () => { const { name, file } = await everyCounty(store); await handOver(name, file); });
+  busy('savesummers', saveSummers); busy('savedays', saveDays); busy('summernumbers', saveSummerNumbers); busy('daynumbers', saveDayNumbers); downloadButton($('whole'), $('wholesay'), () => forDownload(store)); showDictionary($('dictionary'), DICTIONARY);
   let soon; $('list').oninput = () => { brought = null; $('opened').textContent = ''; clearTimeout(soon); soon = setTimeout(readList, 250); }; for (const id of ['place', 'start', 'end', 'before', 'dayfirst']) $(id).onchange = checkList;
   $('open').onclick = () => $('file').click(); $('file').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;

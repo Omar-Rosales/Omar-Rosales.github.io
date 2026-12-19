@@ -13,7 +13,7 @@ project:
     - "graficas-de-tendencias/index.qmd"
   resources:
     - assets/img/share-card.png
-    - assets/cite.js
+    - assets/*.js
     - omar-rosales-cv.pdf
     - assets/fonts/cv/*.woff2
     - assets/fonts/source-sans.woff2
