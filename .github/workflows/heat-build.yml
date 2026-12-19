@@ -10,19 +10,13 @@ defaults:
   run:
     shell: bash
 jobs:
-  checks:
+  look:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install --quiet numpy pandas scipy netCDF4
-      - name: Airport and NOAA data for the checks
-        run: mkdir -p work && python checks/get_checks.py all 2>&1 | tee work/log-checks.txt
-      - name: Save them on the side branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add work/airport_days.csv.gz work/noaa_* work/log-checks.txt && git commit -q -m "Airport and NOAA data for the checks" && git pull -q --rebase && git push -q
+      - run: python checks/look_noaa.py
