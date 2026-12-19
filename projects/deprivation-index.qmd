@@ -30,6 +30,7 @@ Here it is for every period that the survey behind it has, made in the same way,
 
 - Shows the rank of any county in every period, with a map of its census tracts and the 17 measures behind the rank.
 - Adds the index to a list of census tracts, block groups or counties. Each row gets the years around its own year, and a paragraph for the methods section comes with it.
+- Gives every place its rank, quartile, quintile and decile, compared with the whole country and with its own state.
 - Works out which census the codes come from, and repairs codes that lost their first zero in a spreadsheet.
 - Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
 - Offers all of the data as files, with a data dictionary and a read-me.

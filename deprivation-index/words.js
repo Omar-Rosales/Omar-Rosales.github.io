@@ -41,11 +41,12 @@ export function change(ranks, year) {
 }
 // tracts: [{ rank }] of the county
 export const share = (tracts, test) => tracts.length ? `${Math.round(100 * tracts.filter(test).length / tracts.length)}%` : '';
-export const TOP = t => t.rank >= 80, BOTTOM = t => t.rank < 20;
+export const TOP = t => t.groups[1] === 5, BOTTOM = t => t.groups[1] === 1;   // the fifths of the country
 export const mapText = (name, tracts) => !tracts.length ? `No tract of ${name} is ranked in these years.` : tracts.length === 1 ? `${name} is a single census tract. It ranks ${tracts[0].rank} out of 100 among all tracts in the country.` : `Each shape is a census tract, a neighborhood of about 4,000 people. ${name} has ${count(tracts.length, 'tract')}. ${tracts.filter(TOP).length === 0 ? 'None of them is' : tracts.filter(TOP).length === 1 ? 'One of them is' : `${tracts.filter(TOP).length} of them are`} among the most deprived fifth of the country.`;
 export const countryText = year => `Each dot has the color of the county under it, ${period(year)}. Choose one to see its census tracts.`;
 export function tractName(code) { const n = code.slice(-6); return `${+n.slice(0, 4)}${n.slice(4) === '00' ? '' : '.' + n.slice(4)}`; }
-export const tractText = (code, v) => `<b>Census tract ${tractName(code)}</b><br>${v ? `Ranks ${v.rank} out of 100 in the country<br>In tenth ${v.tenth} of 10 in the state` : 'Not ranked, because nobody lives there'}<br>Code ${code}`;
+// The note over the map. The numbers stand in two columns, so that the country and the state can be compared.
+export const tractText = (code, v, state) => `<b>Census tract ${tractName(code)}</b>${v ? `<table><thead><tr><th></th><th scope="col">U.S.</th><th scope="col">${state}</th></tr></thead><tbody>${[['Rank, 0 to 100', v.rank, v.stateRank], ...['Quartile', 'Quintile', 'Decile'].map((name, i) => [name, v.groups[i], v.stateGroups[i]])].map(([name, a, b]) => `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>` : '<br>Not ranked, because nobody lives there<br>'}Code ${code}`;
 
 export const SOURCE = 'Source: omar-rosales.github.io/deprivation-index, with data from the American Community Survey and the ReADI method of Gladish and others (2026).';
 const LEVEL = { county: 'counties', tract: 'census tracts', block_group: 'census block groups' };

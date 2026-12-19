@@ -12,7 +12,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "model"))
-from deprivation import DeprivationData, add_deprivation, year_of
+from deprivation import GROUPS, DeprivationData, add_deprivation, year_of
 
 rng = np.random.default_rng(11)
 data = DeprivationData(HERE.parent / "data")
@@ -28,10 +28,10 @@ for level in ("tract", "block_group", "county"):
         for rule in ("around", "ending"):
             t = add_deprivation(pd.DataFrame({"code": codes, "year": years}), "code", "year", rule=rule, source=data)
             lists.append({"level": level, "census": census if level != "county" else None, "rule": rule, "codes": codes, "years": years,
-                          "answers": json.loads(t[["readi_rank", "readi_state_decile", "readi_score", "readi_years", "readi_note"]].to_json(orient="values"))})
+                          "answers": json.loads(t[[*GROUPS, "readi_score", "readi_years", "readi_note"]].to_json(orient="values"))})
         t = add_deprivation(pd.DataFrame({"code": codes}), "code", release=data.book["releases"][-1], source=data)
         lists.append({"level": level, "census": census if level != "county" else None, "release": data.book["releases"][-1], "codes": codes,
-                      "answers": json.loads(t[["readi_rank", "readi_state_decile", "readi_score", "readi_years", "readi_note"]].to_json(orient="values"))})
+                      "answers": json.loads(t[[*GROUPS, "readi_score", "readi_years", "readi_note"]].to_json(orient="values"))})
 texts = ["2015", "2015.0", "2015-03-01", "3/1/2015", "20150301", "3/1/15", "3/1/67", "March 1, 2015", "01MAR2015", "x", ""]
 (HERE / "example.json").write_text(json.dumps({"lists": lists, "years": [[t, None if np.isnan(y := year_of(t)) else y] for t in texts]}, separators=(",", ":")) + "\n")
 print(len(lists), "lists")

@@ -33,6 +33,7 @@ include-in-header:
 <thead><tr id="spans"><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr></thead>
 <tbody id="numbers">
 <tr data-row="rank"><th scope="row">Rank among counties</th><td>&nbsp;</td><td></td></tr>
+<tr data-row="state"><th scope="row">Rank within the state</th><td>&nbsp;</td><td></td></tr>
 <tr data-row="top"><th scope="row">Its tracts in the most deprived fifth of the country</th><td>&nbsp;</td><td></td></tr>
 <tr data-row="bottom"><th scope="row">Its tracts in the least deprived fifth</th><td>&nbsp;</td><td></td></tr>
 <tr data-row="median_income"><th scope="row">Median household income</th><td>&nbsp;</td><td></td></tr>
@@ -73,6 +74,7 @@ include-in-header:
 <p>A rank of 80 means that a place is more deprived than 80% of the others in the country. Counties are compared with counties, and tracts with tracts.</p>
 <p>The rank describes a place, not the people in it. Many people in a deprived neighborhood are not deprived themselves.</p>
 <p>Each rank belongs to its own five years. A place can move up because others moved down.</p>
+<p>For studies, every place also has a quartile, a quintile and a decile, compared with the whole country and with its own state. In all of them, 1 is the least deprived group. Point at a tract on the map to see its groups.</p>
 </section>
 </div>
 </div></header>
@@ -80,7 +82,7 @@ include-in-header:
 <section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
 <div class="say">
 <h2 id="h-add">Add it to your own data</h2>
-<p>Do you have patients, births or study sites with a census tract, block group or county code? Paste the list here. Every row gets the national rank, the tenth of its state and the score, for the years that fit.</p>
+<p>Do you have patients, births or study sites with a census tract, block group or county code? Paste the list here. Every row gets its rank, quartile, quintile and decile, in the country and in its state, for the years that fit.</p>
 <p>The page works out which census your codes come from, and it repairs codes that lost their first zero in a spreadsheet.</p>
 <p>Your list stays in this browser. The page only asks this website for the index of the years in it.</p>
 </div>
@@ -116,7 +118,7 @@ include-in-header:
 
 ## Download the whole index {#download}
 
-Every county, census tract and block group, with the rank, the score and the 17 measures behind them. Each zip file has the data, a data dictionary that explains every column, and a read-me.
+Every county, census tract and block group, with the rank, quartile, quintile and decile in the country and in the state, the score and the 17 measures behind it. Each zip file has the data, a data dictionary that explains every column, and a read-me.
 
 ```{=html}
 <div class="choose">
@@ -136,9 +138,11 @@ Every county, census tract and block group, with the rank, the score and the 17 
 2. **Seventeen measures** go in. They cover income, poverty, schooling, jobs, rent, home values, crowding, cars and internet. The chart above shows all of them for your county.
 3. **Gaps are filled.** In some places too few people answered to give a median. Those get the median of the neighbors in the same state.
 4. **A factor analysis** finds what the measures have in common, and how closely each one follows it. That gives every measure its weight.
-5. **The weighted sum is the score,** and the rank is the share of places with a lower score.
+5. **The weighted sum is the score,** and the rank is the share of places with a lower score. The state ranks put the same score in order within each state.
 
 Each five-year period is worked out on its own, and so are counties, tracts and block groups.
+
+Quartiles, quintiles and deciles cut the same order into 4, 5 and 10 equal groups. The cuts are those of the RANK command in SPSS with NTILES, the whole part of 1 + rank × groups / (places + 1).
 
 This is the method of the [Reproducible Area Deprivation Index](https://doi.org/10.1001/jamanetworkopen.2025.46800), ReADI for short, which Nicole Gladish, Robert Phillips and David Rehkopf published in 2026. Stanford University hosts it.
 

@@ -23,6 +23,7 @@ DIGITS = {"county": 5, "tract": 11, "block_group": 12}
 LEVEL = {4: "county", 5: "county", 10: "tract", 11: "tract", 12: "block_group", 14: "block_group", 15: "block_group"}
 STATES = set("01 02 04 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 44 45 46 47 48 49 50 51 53 54 55 56 72".split())
 NONE, EMPTY = 255, 254                           # not in this release, and without an index because nobody lives there
+GROUPS = [f"readi_{where}_{what}" for where in ("us", "state") for what in ("rank", "quartile", "quintile", "decile")]
 
 
 class DeprivationData:
@@ -46,10 +47,17 @@ class DeprivationData:
         return self.kept[name]
 
     def release(self, level, year):
-        """Rank, tenth of the state and score, in the order of `areas`"""
+        """The columns of one release, in the order of `areas`"""
         raw = gzip.decompress(self.read(f"ranks/{level}-{year}.gz"))
-        n = len(raw) // 4
-        return np.frombuffer(raw, "u1", n), np.frombuffer(raw, "u1", n, n), np.frombuffer(raw, "<i2", n, 2 * n) / 1000
+        n = len(raw) // 6
+        out = {"readi_score": np.frombuffer(raw, "<i2", n, 4 * n) / 1000}
+        for i, where in enumerate(("us", "state")):
+            rank, code = np.frombuffer(raw, "u1", n, 2 * i * n), np.frombuffer(raw, "u1", n, (2 * i + 1) * n)
+            out[f"readi_{where}_rank"] = np.where(rank < EMPTY, rank, np.nan)
+            # The twentieth of the country or the state, and 20 more for each kind of group that a small state does not have
+            for lost, (group, wide) in enumerate((("decile", 2), ("quintile", 4), ("quartile", 5))):
+                out[f"readi_{where}_{group}"] = np.where((code < EMPTY) & (code // 20 <= lost), code % 20 // wide + 1, np.nan)
+        return np.frombuffer(raw, "u1", n), out
 
 
 def digits(text):
@@ -81,7 +89,8 @@ def clean(codes):
 
 
 def add_deprivation(table, place, year=None, rule="around", release=None, census=None, source=SITE):
-    """Gives the table back with the index of every row.
+    """Gives the table back with the index of every row: the rank from 0 to 100, the quartile, the quintile and the decile, in
+    the country and in the state. A higher number always means more deprived.
 
     place    column with the codes of census tracts, block groups or counties
     year     column with a year or a date. Without it, every row gets the same release.
@@ -119,7 +128,7 @@ def add_deprivation(table, place, year=None, rule="around", release=None, census
             seen = code[good].drop_duplicates()
             census = max(sets, key=lambda c: (seen.isin(data.areas(level, c)).mean(), c)) if len(seen) else sets[-1]
         releases = [y for y in releases if data.census[y] == census]
-    out = pd.DataFrame({"readi_rank": np.nan, "readi_state_decile": np.nan, "readi_score": np.nan, "readi_years": ""}, table.index)
+    out = pd.DataFrame({**dict.fromkeys(GROUPS, np.nan), "readi_score": np.nan, "readi_years": ""}, table.index)
     tables = {}
     for want in wanted[good].unique():
         left = table.index[good & (wanted == want)]
@@ -128,7 +137,7 @@ def add_deprivation(table, place, year=None, rule="around", release=None, census
                 break
             if y not in tables:
                 tables[y] = data.release(level, y)
-            rank, tenth, score = tables[y]
+            rank, columns = tables[y]
             at = data.areas(level, data.census[y]).get_indexer(code[left])
             here = (at >= 0) & (rank[at] != NONE)
             rows, at, left = left[here], at[here], left[~here]
@@ -136,13 +145,12 @@ def add_deprivation(table, place, year=None, rule="around", release=None, census
             out.loc[rows, "readi_years"] = f"{y - 4}-{y}"
             note[rows[~lived]] = "nobody lives there"
             rows, at = rows[lived], at[lived]
-            out.loc[rows, "readi_rank"], out.loc[rows, "readi_score"] = rank[at], score[at]
-            out.loc[rows, "readi_state_decile"] = np.where(tenth[at] < EMPTY, tenth[at], np.nan)
+            for name, values in columns.items():
+                out.loc[rows, name] = values[at]
             if n or y != want:
                 note[rows] = "nearest years with this code"
         note[left] = "code not found"
-    whole = ["readi_rank", "readi_state_decile"]
-    return table.assign(**out.astype({c: "Int64" for c in whole}), readi_note=note).set_axis(rows_as_they_came)
+    return table.assign(**out.astype({c: "Int64" for c in GROUPS}), readi_note=note).set_axis(rows_as_they_came)
 
 
 def year_of(text):

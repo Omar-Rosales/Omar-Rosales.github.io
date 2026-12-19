@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import readi
 from build import NAMES
 
 PAGE = Path(__file__).resolve().parent.parent
@@ -42,20 +43,30 @@ MEASURES = [
 ]
 
 
+GROUPS = [f"readi_{where}_{what}" for where in ("us", "state") for what in ("rank", *readi.GROUPS)]
+
+
 def span(year):
     return f"{year - 4}-{year}"
 
 
 def dictionary(level, example):
     _, one, digits = WHAT[level]
+    all_of, few = one.replace("county", "countie") + "s", " It is empty where the state has fewer counties than groups." if level == "county" else ""
     head = [
         ("geoid", f"The Census code of the {one}. Use it to join this table to other data." + (" The first five digits are the county." if level != "county" else " The first two digits are the state."), f"text with {digits} digits", "", "GEOID", ""),
         ("state", "The state, in two letters.", "text", "the 50 states and DC", "State", ""),
         ("county", "The name of the county.", "text", "", "County", ""),
         ("years", "The five years of surveys that the row is made from.", "text", "2005-2009 to the newest release", "", ""),
         ("population", "People who live there.", "people", "1 or more", "", "B01003"),
-        ("readi_rank", f"The index. It is the share of all {one.replace('county', 'countie')}s in the country that are less deprived in the same five years. 0 is the least deprived and 100 the most.", "national percentile", "0 to 100", "ReADI_NR", ""),
-        ("readi_state_decile", f"The same within the state: all its {one.replace('county', 'countie')}s in ten equal groups. It is empty where a state has fewer than ten.", "tenth of the state", "1 (least deprived) to 10", "", ""),
+        ("readi_us_rank", f"The index. It is the share of all {all_of} in the country that are less deprived in the same five years. 0 is the least deprived and 100 the most.", "national percentile", "0 to 100", "ReADI_NR", ""),
+        ("readi_us_quartile", f"All {all_of} of the country in 4 equal groups.", "quarter of the country", "1 (least deprived) to 4", "", ""),
+        ("readi_us_quintile", f"All {all_of} of the country in 5 equal groups.", "fifth of the country", "1 (least deprived) to 5", "", ""),
+        ("readi_us_decile", f"All {all_of} of the country in 10 equal groups.", "tenth of the country", "1 (least deprived) to 10", "", ""),
+        ("readi_state_rank", f"The rank within the state: the share of the {all_of} of the same state that are less deprived. DC counts as a state.", "state percentile", "0 to 100", "", ""),
+        ("readi_state_quartile", f"All {all_of} of the state in 4 equal groups.{few}", "quarter of the state", "1 (least deprived) to 4", "", ""),
+        ("readi_state_quintile", f"All {all_of} of the state in 5 equal groups.{few}", "fifth of the state", "1 (least deprived) to 5", "", ""),
+        ("readi_state_decile", f"All {all_of} of the state in 10 equal groups.{few}", "tenth of the state", "1 (least deprived) to 10", "", ""),
         ("readi_score", "The score that the rank comes from. A higher score means more deprived. Compare scores only within the same five years.", "standard deviations", "about -3 to 5", "ReADI_Raw", ""),
         ("filled", "How many of the numbers from the Census were missing and came from the neighbors instead.", "count", "0 or more", "", ""),
     ]
@@ -65,7 +76,7 @@ def dictionary(level, example):
 
 def table(level, year, t, names):
     d = pd.DataFrame({"geoid": t.GEOID, "state": t.GEOID.str[:2].map(STATES), "county": t.GEOID.str[:5].map(names), "years": span(year), "population": t.population,
-                      "readi_rank": t.readi_rank.astype(int), "readi_state_decile": t.readi_state_decile.astype("Int64"), "readi_score": t.readi_score, "filled": t.filled})
+                      **{c: t[c].astype("Int64") for c in GROUPS}, "readi_score": t.readi_score.round(4), "filled": t.filled})
     for c in NAMES.values():
         d[c] = t[c].round().astype("Int64") if c.startswith("median_") else t[c].round(3)
     return d
@@ -81,6 +92,8 @@ def read_me(level, files, years):
              "GOOD TO KNOW",
              "- The index describes places, not people. Not everyone in a deprived neighborhood is deprived.",
              "- Ranks compare places within the same five years. A place can move up because others moved down.",
+             "- In the quartiles, quintiles and deciles, 1 is the least deprived group. They are cut like the RANK command in SPSS does with NTILES: the whole part of 1 + rank x groups / (areas + 1).",
+             "- Columns with us in their name compare a place with the whole country, and columns with state compare it with its own state.",
              "- The releases overlap. 2018-2022 and 2019-2023 share four of their five years. For change over time, compare periods that do not overlap, such as 2010-2014, 2015-2019 and 2020-2024.",
              "- Tract and block group codes change with every census. The release for 2005-2009 uses the tracts of 2000, the releases that end in 2010 to 2019 use those of 2010, and the newer ones use those of 2020.",
              "- Connecticut has planning regions instead of counties from 2018-2022 on, so its codes changed.",

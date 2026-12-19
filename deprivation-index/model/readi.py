@@ -88,5 +88,25 @@ def score(x, people):
     loadings *= np.sign(loadings[MEASURES.index("PL150")])       # higher means more deprived
     weights = np.linalg.solve(np.corrcoef(z.T), loadings)        # here every area counts the same, as in the published index
     raw = pd.Series(z @ weights, x.index)
-    rank = (100 * (raw.rank(method="min") - 1) / (len(raw) - 1)).round().astype(int)
+    rank = (100 * (raw.rank(method="min") - 1) / (len(raw) - 1)).round().astype(int)      # like percent_rank in R
     return raw, rank, pd.DataFrame({"loading": loadings, "weight": weights}, index=MEASURES)
+
+
+GROUPS = {"quartile": 4, "quintile": 5, "decile": 10}
+
+
+def ranks(score, states):
+    """The rank from 0 to 100 and the quartile, quintile and decile of every area, in the country and in its state.
+
+    In all of them a higher number means more deprived. The groups are those of the RANK command in SPSS with NTILES: the whole
+    part of 1 + rank x groups / (areas + 1), where equal scores share the average of their ranks. A state with fewer areas than
+    groups has no groups, and one with a single area has no rank.
+    """
+    out = pd.DataFrame(index=score.index)
+    for name, g in (("us", score.groupby(np.zeros(len(score)))), ("state", score.groupby(states))):
+        n, middle = g.transform("size"), g.rank(method="average")
+        out[f"readi_{name}_rank"] = (100 * (g.rank(method="min") - 1) / (n - 1).where(n > 1)).round().astype("Int64")
+        for group, k in GROUPS.items():
+            out[f"readi_{name}_{group}"] = (1 + middle * k // (n + 1)).where(n >= k).astype("Int64")
+        out[f"{name}_20"] = (middle * 20 // (n + 1)).astype(int)         # all three groups follow from this one, from 0 to 19
+    return out

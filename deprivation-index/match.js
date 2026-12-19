@@ -1,9 +1,10 @@
 // Adds the index to a list of places and years. Nothing here needs the network, and deprivation.py does the same in Python.
-import { EMPTY, NONE, STATES } from './data.js';
+import { EMPTY, groups, NONE, STATES } from './data.js';
 
 export const LEVELS = { county: ['county', 'counties', 5], tract: ['census tract', 'census tracts', 11], block_group: ['block group', 'block groups', 12] };
 export const COLUMNS = [
-  ['readi_rank', 'National rank, from 0 (least deprived) to 100 (most deprived)'], ['readi_state_decile', 'Tenth of the state, from 1 (least deprived) to 10 (most deprived)'],
+  ['readi_us_rank', 'Rank in the country, from 0 (least deprived) to 100 (most deprived)'], ['readi_us_quartile', 'Quarter of the country, from 1 (least deprived) to 4'], ['readi_us_quintile', 'Fifth of the country, from 1 to 5'], ['readi_us_decile', 'Tenth of the country, from 1 to 10'],
+  ['readi_state_rank', 'Rank in the state, from 0 to 100'], ['readi_state_quartile', 'Quarter of the state, from 1 to 4'], ['readi_state_quintile', 'Fifth of the state, from 1 to 5'], ['readi_state_decile', 'Tenth of the state, from 1 to 10'],
   ['readi_score', 'The score that the rank comes from. Compare it only within the same five years'], ['readi_years', 'The five years that the index describes'], ['readi_note', 'Why a row has no index, or why it has other years than the ones you asked for'],
 ];
 export const NOTES = { code: 'code not found', broken: 'code damaged by a spreadsheet', year: 'year not found', empty: 'nobody lives there', pr: 'Puerto Rico is not ranked', near: 'nearest years with this code' };
@@ -53,7 +54,7 @@ export function censusOf(codes, areas) {
   return { share, best: +Object.keys(share).sort((a, b) => share[b] - share[a] || b - a)[0] };
 }
 
-// rows: [{ code, year, note }]. releases: the ones that may be used. load(release) gives { list, rank, tenth, score }.
+// rows: [{ code, year, note }]. releases: the ones that may be used. load(release) gives { list } and what Store.release gives.
 export async function match(rows, { releases, rule, load, progress = () => {} }) {
   const open = new Map(), get = async y => { if (!open.has(y)) { open.set(y, await load(y)); progress(open.size); } return open.get(y); };
   for (const r of rows) {
@@ -62,7 +63,7 @@ export async function match(rows, { releases, rule, load, progress = () => {} })
     for (const y of nearest(releases, want)) {
       const t = open.get(y) ?? await get(y), k = place(t.list, r.code), rank = k < 0 ? NONE : t.rank[k];
       if (rank === NONE) { first = false; continue; }
-      if (rank === EMPTY) { r.note = 'empty'; r.used = y; } else Object.assign(r, { rank, tenth: t.tenth[k] >= EMPTY ? null : t.tenth[k], score: t.score[k] / 1000, used: y, near: !first || y !== want });
+      if (rank === EMPTY) { r.note = 'empty'; r.used = y; } else Object.assign(r, { rank, groups: groups(t.code[k]), stateRank: t.stateRank[k] >= EMPTY ? null : t.stateRank[k], stateGroups: groups(t.stateCode[k]), score: t.score[k] / 1000, used: y, near: !first || y !== want });
       found = true; break;
     }
     if (!found) r.note = 'code';
@@ -70,7 +71,7 @@ export async function match(rows, { releases, rule, load, progress = () => {} })
   return rows;
 }
 
-export const cells = r => r.rank === undefined ? ['', '', '', r.used ? span(r.used) : '', NOTES[r.note] ?? ''] : [String(r.rank), r.tenth === null ? '' : String(r.tenth), r.score.toFixed(3), span(r.used), r.near ? NOTES.near : ''];
+export const cells = r => r.rank === undefined ? [...Array(9).fill(''), r.used ? span(r.used) : '', NOTES[r.note] ?? ''] : [...[r.rank, ...r.groups, r.stateRank, ...r.stateGroups].map(v => v === null ? '' : String(v)), r.score.toFixed(3), span(r.used), r.near ? NOTES.near : ''];
 // The list as it came, with the new columns at the end. A title that is already taken gets a number.
 export function result(titles, body, rows) {
   const taken = new Set(titles.map(t => t.toLowerCase())), names = COLUMNS.map(([n]) => { let name = n, k = 2; while (taken.has(name)) name = `${n}_${k++}`; return name; });

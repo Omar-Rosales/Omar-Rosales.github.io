@@ -31,8 +31,8 @@ function drawNumbers() {
   const c = state.county, now = ranks.find(r => r.year === state.year), first = ranks[0].year;
   $('answer').innerHTML = say.answer(c.name, now.rank, state.year); $('records').textContent = say.change(ranks, state.year);
   const years = [first === state.year ? null : first, state.year], cells = $('spans').children; [1, 2].forEach(i => { cells[i].textContent = years[i - 1] ? say.period(years[i - 1]) : ''; });
-  const rows = { rank: y => ranks.find(r => r.year === y)?.rank, top: y => map.get && say.share(inCounty(map.get(y)), say.TOP), bottom: y => map.get && say.share(inCounty(map.get(y)), say.BOTTOM), median_income: y => value('median_income', y), poverty: y => value('poverty', y) };
-  for (const r of $('numbers').rows) [0, 1].forEach(i => { r.cells[i + 1].textContent = years[i] ? rows[r.dataset.row](years[i]) ?? '' : ''; });
+  const rows = { rank: y => ranks.find(r => r.year === y)?.rank, state: y => behind?.[y]?.stateRank, top: y => map.get && say.share(inCounty(map.get(y)), say.TOP), bottom: y => map.get && say.share(inCounty(map.get(y)), say.BOTTOM), median_income: y => value('median_income', y), poverty: y => value('poverty', y) };
+  for (const r of $('numbers').rows) { [0, 1].forEach(i => { r.cells[i + 1].textContent = years[i] ? rows[r.dataset.row](years[i]) ?? '' : ''; }); if (r.dataset.row === 'state') { r.cells[0].textContent = `Rank within ${STATES[c.fips.slice(0, 2)][1]}`; r.hidden = !!behind && behind[state.year]?.stateRank === null; } }
 }
 const value = (key, year) => behind?.[year] && say.MEASURES[key].say(behind[year].values[book.measures.indexOf(key)]);
 
@@ -144,7 +144,7 @@ const leave = note => e => { clearTimeout(note.later); if (e.pointerType === 'mo
 function overTracts(e) {
   const t = map.find(e), st = state.county.fips.slice(0, 2); $('map').style.cursor = t ? 'pointer' : ''; if (!t) return tip($('maptip'), '');
   const box = $('map').getBoundingClientRect(), other = t.mine ? '' : `<br>${say.full(book.counties.find(c => c.fips === st + t.id.slice(0, 3)) ?? state.county)}`;
-  tip($('maptip'), say.tractText(st + t.id, tracts.get(t.id)) + other, e.clientX - box.left, e.clientY - box.top);
+  tip($('maptip'), say.tractText(st + t.id, tracts.get(t.id), STATES[st][0]) + other, e.clientX - box.left, e.clientY - box.top);
 }
 function pickTract(e) {
   const t = map.find(e); if (!t) return;
@@ -162,8 +162,8 @@ async function picture(draw, data, words, name, size) { const f = toSave(draw, d
 const saveLine = () => picture(drawRanks, { ranks, year: state.year }, { title: `How deprived ${say.full(state.county)} is compared with other counties`, about: 'Rank among all U.S. counties in each five-year period, from 0 (least deprived) to 100 (most deprived).' }, `deprivation ${say.full(state.county)}`);
 const saveProfile = () => picture(profile, profileData(), { title: `What lies behind the deprivation index of ${say.full(state.county)}`, about: `Where the county stands among all U.S. counties on each measure, ${say.period(state.year)}.` }, `deprivation measures ${say.full(state.county)} ${span(state.year)}`, { width: 1280, height: 1060 });
 async function saveNumbers() {
-  const c = state.county, rows = ranks.map(r => [c.fips, say.full(c), span(r.year), r.rank, behind[r.year].people, ...behind[r.year].values].map(String));
-  await handOver(fileName(`deprivation ${say.full(c)}`, '.csv'), toCsv([['geoid', 'county', 'years', 'readi_rank', 'population', ...book.measures], ...rows]));
+  const c = state.county, rows = ranks.map(r => [c.fips, say.full(c), span(r.year), r.rank, behind[r.year].stateRank ?? '', behind[r.year].people, ...behind[r.year].values].map(String));
+  await handOver(fileName(`deprivation ${say.full(c)}`, '.csv'), toCsv([['geoid', 'county', 'years', 'readi_us_rank', 'readi_state_rank', 'population', ...book.measures], ...rows]));
 }
 const busy = (id, work) => { $(id).onclick = async () => { const b = $(id); b.disabled = true; try { await work(); } catch (error) { console.error(error); b.textContent = 'That did not work. Try again'; } b.disabled = false; }; };
 
@@ -212,12 +212,13 @@ async function runList() {
   $('go').textContent = 'Add the index'; $('go').disabled = false;
 }
 function showResult() {
-  const good = done.rows.filter(r => r.rank !== undefined), near = good.filter(r => r.near).length, top = good.filter(r => r.rank >= 80).length, one = $('when').value === '';
+  const good = done.rows.filter(r => r.rank !== undefined), near = good.filter(r => r.near).length, top = good.filter(say.TOP).length, one = $('when').value === '';
   $('resultsay').textContent = `${say.count(good.length, 'row')} of ${done.rows.length.toLocaleString('en-US')} got the index. ${good.length ? `${top === good.length && top > 1 ? 'All of them are' : `${top || 'None'} ${top === 1 ? 'is' : 'are'}`} in the most deprived fifth of the country.` : ''}`;
   $('nearsay').hidden = !near; $('nearsay').textContent = near ? `${say.count(near, 'row')} got the nearest years there are for their code. The column readi_years says which ones.` : '';
   const row = (tag, list) => { const r = document.createElement('tr'); r.append(...list.map(t => Object.assign(document.createElement(tag), { textContent: t }))); return r; };
-  $('preview').tHead.replaceChildren(row('th', ['Code', 'Year', 'National rank', 'Tenth of the state', 'Years of the index']));
-  $('preview').tBodies[0].replaceChildren(...done.rows.slice(0, 8).map((r, i) => row('td', [r.code ?? seen.body[i][+$('place').value] ?? '', one ? '' : r.year ?? '', r.rank ?? NOTES[r.note] ?? '', r.tenth ?? '', r.used ? say.period(r.used) : ''])));
+  const over = row('th', ['', '', 'In the country', 'In the state', '']); over.cells[2].colSpan = over.cells[3].colSpan = 4; over.className = 'over';
+  $('preview').tHead.replaceChildren(over, row('th', ['Code', 'Year', ...['', ''].flatMap(() => ['Rank', 'Quartile', 'Quintile', 'Decile']), 'Years']));
+  $('preview').tBodies[0].replaceChildren(...done.rows.slice(0, 8).map((r, i) => row('td', [r.code ?? seen.body[i][+$('place').value] ?? '', one ? '' : r.year ?? '', ...r.rank === undefined ? [NOTES[r.note] ?? ''] : [...[r.rank, ...r.groups, r.stateRank, ...r.stateGroups].map(v => v ?? ''), span(r.used)]])));
   $('more').textContent = done.rows.length > 8 ? `These are the first 8 of ${done.rows.length.toLocaleString('en-US')} rows. The file has all of them, with ${COLUMNS.length} new columns.` : `The file has your columns and ${COLUMNS.length} new ones.`;
   $('methods').textContent = say.methods({ level: seen.kind.level, rule: $('rule').value, one: one ? +$('one').value : null, census: done.census, first: book.levels[seen.kind.level][0], last: book.levels[seen.kind.level].at(-1) }); $('result').hidden = false;
 }

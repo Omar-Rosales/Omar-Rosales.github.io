@@ -42,22 +42,13 @@ def complete(year, level, t, tracts):
     return d.dropna().reset_index(drop=True), facts
 
 
-def deciles(scores, states):
-    """Tenths of each state's areas, from 1 for the least deprived to 10. States with fewer than 10 areas have none."""
-    g = scores.groupby(states)
-    n = g.transform("size")
-    return (10 * (g.rank(method="first") - 1) // n + 1).where(n >= 10).astype("Int64")
-
-
 def index(d):
     """The index twice: among the 50 states and D.C., and among them and Puerto Rico."""
     x, pr = d[readi.MEASURES], d.GEOID.str[:2] == "72"
     score, rank, weights = readi.score(x[~pr], d.people[~pr])
     score2, rank2, weights2 = readi.score(x, d.people)
     out = pd.DataFrame({"GEOID": d.GEOID, "population": d.people.astype(int), "readi_rank": rank.astype("Int64"),
-                        "readi_score": score.round(4), "readi_state_decile": deciles(score, d.GEOID[~pr].str[:2]),
-                        "readi_rank_with_pr": rank2, "readi_score_with_pr": score2.round(4), "filled": d.filled.astype(int)})
-    out.loc[pr, "readi_state_decile"] = deciles(score2[pr], d.GEOID[pr].str[:2])
+                        "readi_score": score.round(10), "readi_rank_with_pr": rank2, "readi_score_with_pr": score2.round(10), "filled": d.filled.astype(int)})
     return pd.concat([out, x.round(3).rename(columns=NAMES)], axis=1), weights, weights2
 
 
