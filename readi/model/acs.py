@@ -202,6 +202,7 @@ def from_tables(year, spec):
         want = [f"{table}_E{n:03d}" for t, n in sorted(needed) if t == table]
         raw = need(table_url(year, table))
         head, body = raw.split(b"\n", 1)
+        head = re.sub(rb"_(\d{3})([EM])\b", rb"_\2\1", head.lstrip(b"#"))            # 2014 to 2018 has other names for the columns
         keep = b"\n".join(x for x in body.split(b"\n") if x[:9].decode("ascii", "replace") in wanted)
         d = pd.read_csv(io.BytesIO(head + b"\n" + keep), sep="|", usecols=["GEO_ID", *want], dtype={"GEO_ID": str})
         return d.set_index("GEO_ID")[want].apply(pd.to_numeric, errors="coerce").where(lambda x: x >= 0)
