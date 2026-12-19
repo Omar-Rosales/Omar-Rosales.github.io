@@ -19,7 +19,7 @@ export function records(list, year, national, measure) {
 }
 export function mapText(name, year, tracts) {
   const people = tracts.reduce((a, t) => a + t.people, 0), far = h => tracts.filter(t => t.value === null || t.value > h).reduce((a, t) => a + t.people, 0) / people * 100; if (!people) return ''; const share = v => v >= 99.5 ? 'everybody' : v < .5 ? 'nobody' : `${Math.round(v)}% of the people`;
-  return `At the end of ${year}, ${share(far(60))} in ${name} lived more than an hour away, and ${share(far(120)).replace('% of the people', '%')} more than two hours.`;
+  return `At the end of ${year}, ${share(far(60))} in ${name} lived more than an hour away${far(60) < .5 ? '' : `, and ${share(far(120)).replace('% of the people', '%')} more than two hours`}.`;
 }
 export const countryText = (year, count, bands) => `Every dot has the color of the county under it, and the ${count} points are the centers at the end of ${year}. ${Math.round(bands[0] + bands[1])}% of Americans lived within an hour of one, and ${Math.round(bands[6])}% more than four hours away.`;
 export const tractText = (name, minutes, miles, place) => `<b>Census tract ${name}</b><br>${minutes === null ? 'No road to a center' : `${short(minutes)}, ${distance(miles)}<br>${place.name}, ${place.city}`}`;

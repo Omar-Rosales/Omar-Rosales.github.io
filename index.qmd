@@ -92,7 +92,7 @@ include-in-header:
 <p>The drive time finder knows which centers the National Cancer Institute had designated in each year since 1985. Somebody diagnosed in 2017 gets the closest center of that time, and not one that came later.</p>
 <p class="actions"><a class="btn-main" href="drive-times/index.html">Open the drive time finder</a></p>
 </div>
-<figure class="tractmap"><img src="assets/img/drive-times.webp" alt="DRIVE_ALT" width="920" height="DRIVE_HEIGHT" loading="lazy"><figcaption>The bright areas are close to a designated cancer center, which the orange points mark.</figcaption></figure>
+<figure class="tractmap"><img src="assets/img/drive-times.webp" alt="Map of the United States made of dots. The areas around the cancer centers are bright. The northern Plains, much of the Mountain West and the lower Mississippi valley are dark." width="920" height="576" loading="lazy"><figcaption>The bright areas are close to a designated cancer center, which the orange points mark.</figcaption></figure>
 </div><div class="wrap">
 <div>
 <h3>Find out how deprived a neighborhood is</h3>

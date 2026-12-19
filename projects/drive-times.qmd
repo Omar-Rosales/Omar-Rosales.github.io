@@ -5,11 +5,11 @@ description: "How long people in every U.S. county and census tract drive to the
 order: 0.105
 tool: true
 still: "../assets/img/drive-times.webp"
-still-alt: "DRIVE_ALT"
+still-alt: "Map of the United States made of dots. The areas around the cancer centers are bright. The northern Plains, much of the Mountain West and the lower Mississippi valley are dark."
 live: "drive-times/index.html"
 live-label: "Open the drive time finder"
 image: ../assets/img/drive-times-card.png
-image-alt: "DRIVE_ALT"
+image-alt: "Map of the United States made of dots. The areas around the cancer centers are bright. The northern Plains, much of the Mountain West and the lower Mississippi valley are dark."
 area: "us"
 place: "50 states and D.C."
 number: "42"

@@ -26,5 +26,6 @@ export function changes(tracts, book) {
     const moved = new Map(); for (const t of tracts) { const now = t.at(y), was = t.at(y - 1); if (now === was) continue; for (const [k, came] of [[now, true], [was, false]]) if (k !== null && there(book.places[k], y) === came && there(book.places[k], y - 1) !== came) { const key = `${k} ${came}`; moved.set(key, (moved.get(key) || 0) + t.people); } }
     for (const [key, people] of moved) { const [k, came] = key.split(' '); out.push({ year: y, came: came === 'true', place: +k, share: people / all * 100, from: mean(y - 1), to: mean(y) }); }
   }
-  return out.filter(c => c.share >= 1).sort((a, b) => b.share * Math.abs((b.from ?? 999) - (b.to ?? 999)) - a.share * Math.abs((a.from ?? 999) - (a.to ?? 999)));
+  // Only what people would notice
+  return out.filter(c => c.share >= 1 && (c.share >= 25 || c.from === null || c.to === null || Math.abs(c.from - c.to) >= 1)).sort((a, b) => b.share * Math.abs((b.from ?? 999) - (b.to ?? 999)) - a.share * Math.abs((a.from ?? 999) - (a.to ?? 999)));
 }

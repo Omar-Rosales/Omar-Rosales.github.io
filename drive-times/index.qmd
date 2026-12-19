@@ -2,7 +2,7 @@
 pagetitle: "Drive time finder"
 description: "How long people in every U.S. county and census tract drive to the closest NCI-designated cancer center, for every year since 1985. Look up a place, or add drive times to your own list. Free, and your data stays in your browser."
 image: ../assets/img/drive-times-card.png
-image-alt: "IMAGE_ALT"
+image-alt: "Map of the United States made of dots. The areas around the cancer centers are bright. The northern Plains, much of the Mountain West and the lower Mississippi valley are dark."
 html-math-method: plain
 html-table-processing: none
 css:
