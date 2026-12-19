@@ -127,7 +127,7 @@ Everything is in `heat-waves/`. A job on GitHub, `.github/workflows/heat-waves.y
 |---|---|
 | `index.qmd` | the words on the page |
 | `model/places.py` | finds the squares of the climate grids where people live. It ran once, and `model/places/` holds the result |
-| `model/build.py` | gets the temperature and the humidity and works out the heat index of every county and day |
+| `model/build.py` | gets the temperature and the humidity and works out the heat index of every county and day. In NOAA's files a high belongs to the day before, and a low to its own date |
 | `model/moisture.py` | compares the humidity with airports. It ran once, for 2010 to 2026 |
 | `model/finish.py` | finds the limits, the hot days and the heat waves, and writes `data/` |
 | `model/update.py` | the weekly job |
