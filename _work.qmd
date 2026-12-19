@@ -95,14 +95,27 @@ Worked with clinical researchers and biostatisticians on an NIH-funded study of 
 
 ::: {.job}
 ::: {.when}
+May 2017 to May 2018
+:::
+::: {.what}
+### Peer Health Educator
+
+[The University of Texas at Dallas, Student Wellness Center]{.org}
+
+Gave talks to first-year students on mental health, suicide prevention, alcohol and drugs, sexual health, nutrition and fitness, and told students where to find help on campus and nearby.
+:::
+:::
+
+::: {.job}
+::: {.when}
 September 2016 to May 2018
 :::
 ::: {.what}
-### Peer Health Educator and College Mentor
+### College Mentor
 
-[The University of Texas at Dallas]{.org}
+[The University of Texas at Dallas, Department of Community Engagement]{.org}
 
-Helped high school students apply to college, mostly at their own schools. From May 2017, also taught first-year students about mental health, alcohol and drugs, nutrition and other health topics.
+Helped high school students apply to college, mostly at their own schools and at community sites.
 :::
 :::
 

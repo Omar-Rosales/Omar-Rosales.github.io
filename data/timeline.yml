@@ -4,10 +4,16 @@
 # row only matters on wide screens, where entries that do not overlap can share a line.
 
 - title: "UT Dallas"
-  role: "Peer educator and mentor"
+  role: "College mentor"
   start: "2016-09"
   end: "2018-05"
   row: 1
+
+- title: "UT Dallas"
+  role: "Peer health educator"
+  start: "2017-05"
+  end: "2018-05"
+  row: 3
 
 - title: "CU Anschutz"
   role: "Biostatistics intern"
