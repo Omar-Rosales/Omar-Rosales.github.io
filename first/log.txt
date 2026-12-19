@@ -1,4 +1,8 @@
    28 first/out/chromium.txt
    44 first/out/firefox.txt
+   29 first/out/monkey-firefox.txt
+   27 first/out/monkey-webkit.txt
+   17 first/out/race-firefox.txt
+   17 first/out/race-webkit.txt
    29 first/out/webkit.txt
-  101 total
+  191 total

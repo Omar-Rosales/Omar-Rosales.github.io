@@ -1,0 +1,27 @@
+smoke-days/ 1280: 148 actions in 31 s, 0 findings
+smoke-days/ 390: 146 actions in 32 s, 0 findings
+drive-times/ 1280: 150 actions in 38 s, 0 findings
+drive-times/ 390: 150 actions in 41 s, 1 findings
+    uncaught: ResizeObserver loop completed with undelivered notifications. | after ['start']
+light-at-night/ 1280: 150 actions in 41 s, 0 findings
+light-at-night/ 390: 149 actions in 40 s, 0 findings
+heat-waves/ 1280: 148 actions in 31 s, 0 findings
+heat-waves/ 390: 145 actions in 33 s, 0 findings
+deprivation-index/ 1280: 150 actions in 36 s, 0 findings
+deprivation-index/ 390: 149 actions in 36 s, 0 findings
+tract-converter/ 1280: 114 actions in 18 s, 2 findings
+    script: Cannot choose from an empty sequence | after ['click quarto-document-content 144,1894', 'point quarto-document-content 484,137', 'click quarto-document-content 1157,232']
+    script: Page.query_selector_all: Execution context was destroyed, most likely because of a navigation | after ['click quarto-document-content 144,1894', 'point quarto-document-content 484,137', 'click quarto-document-content 1157,232']
+tract-converter/ 390: 141 actions in 25 s, 1 findings
+    script: 'NoneType' object is not subscriptable | after ["paste 'sex,year,rate\\nM,2000,58\\nM,2001,54\\nM,2002'", "paste 'tract\\tdate\\n06037207400\\t2020-09-12\\n360610'", "type county '48201'"]
+hot-spots/ 1280: 148 actions in 43 s, 0 findings
+hot-spots/ 390: 139 actions in 41 s, 0 findings
+indice-de-marginacion/ 1280: 138 actions in 25 s, 0 findings
+indice-de-marginacion/ 390: 145 actions in 28 s, 0 findings
+flu-forecast/ 1280: 108 actions in 20 s, 0 findings
+flu-forecast/ 390: 106 actions in 21 s, 1 findings
+    script: 'NoneType' object is not subscriptable | after ['button CA\n▲', 'click None 126,442', 'button IN\n●']
+rate-calculator/ 1280: 108 actions in 18 s, 0 findings
+rate-calculator/ 390: 96 actions in 13 s, 0 findings
+trend-charts/ 1280: 119 actions in 18 s, 0 findings
+trend-charts/ 390: 109 actions in 18 s, 0 findings
