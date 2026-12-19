@@ -12,10 +12,12 @@ project:
     - "deprivation-index/index.qmd"
     - "smoke-days/index.qmd"
     - "light-at-night/index.qmd"
+    - "drive-times/index.qmd"
     - "hot-spots/index.qmd"
     - "tract-converter/index.qmd"
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
+    - "indice-de-marginacion/index.qmd"
   resources:
     - assets/img/share-card.png
     - assets/*.js
@@ -41,6 +43,10 @@ project:
     - smoke-days/data/**
     - light-at-night/*.js
     - light-at-night/data/**
+    - drive-times/*.js
+    - drive-times/data/**
+    - indice-de-marginacion/*.js
+    - indice-de-marginacion/data/**
     - hot-spots/*.js
     - hot-spots/data/**
     - tract-converter/*.js

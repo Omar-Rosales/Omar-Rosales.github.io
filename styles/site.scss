@@ -358,14 +358,14 @@ main .dots a:hover i { background: #fff; }
 .tryit .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(28px, 5vw, 80px); align-items: center; }
 .tryit p { color: #e5e0f6; } .tryit h2, .tryit h3 { margin-bottom: 16px; } .tryit h3 { font-size: clamp(1.45rem, 1.2rem + .9vw, 1.8rem); } .tryit .actions { margin-top: 26px; }
 .tryit .wrap + .wrap { margin-top: clamp(64px, 8vw, 116px); }
-.tryit .wrap.head { display: flex; align-items: baseline; margin-bottom: 0; } .tryit .head h2 { margin: 0; } .tryit .head + .wrap { margin-top: clamp(36px, 4.4vw, 60px); }
+.tryit .wrap.spanish { display: block; margin-top: clamp(34px, 4vw, 52px); } .tryit .spanish p { max-width: none; margin: 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .22); font-size: 1.08rem; } .tryit .wrap.head { display: flex; align-items: baseline; margin-bottom: 0; } .tryit .head h2 { margin: 0; } .tryit .head + .wrap { margin-top: clamp(36px, 4.4vw, 60px); }
 main .tryit .more, main .shelf .made a, main .shelf .jump a { color: #fff; text-decoration-color: var(--bright); } main .tryit .more:hover, main .shelf .made a:hover, main .shelf .jump a:hover { color: var(--bright); }
 .tryit .few { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(28px, 4vw, 64px); align-items: start; padding-top: 0; } .tryit .few h3 { margin-bottom: 8px; font-size: 1.28rem; } .tryit .few p { margin-bottom: 8px; }
 
 // ---- tools page ----
 .phead.shelf { padding-bottom: 0; } .band.shelf { padding-top: clamp(52px, 6vw, 92px); }
 main .phead .wrap.toolindex { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 34px clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(30px, 3.4vw, 48px); }
-.toolindex h2 { margin: 0 0 8px; font: 600 1rem/1.4 "Funnel Sans", sans-serif; letter-spacing: 0; color: var(--haze); } .toolindex ul { list-style: none; margin: 0; padding: 0; } .toolindex li { margin: 0; }
+.toolindex h2 { margin: 0 0 8px; font: 600 1rem/1.4 "Funnel Sans", sans-serif; letter-spacing: 0; color: var(--haze); } .toolindex ul { list-style: none; margin: 0; padding: 0; } .toolindex li { margin: 0; } .toolindex ul + h2 { margin-top: 22px; }
 .toolindex a { display: inline-block; padding: 6px 0; font-size: 1.12rem; font-weight: 600; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .28); text-decoration-thickness: 2px; text-underline-offset: 5px; } .toolindex a:hover { color: var(--bright); text-decoration-color: var(--bright); }
 .shelf .toolset { display: block; } .shelf .toolset > .head { display: block; margin: 0 0 clamp(34px, 4vw, 56px); } .shelf .toolset > .head h2 { margin: 0 0 10px; } .shelf .toolset > .head p { max-width: 38rem; margin: 0; }
 // Two tools side by side, with their pictures, words and buttons on the same lines. The last one takes the whole width when it is alone.

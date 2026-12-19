@@ -1,0 +1,46 @@
+---
+title: "Marginalization index of Mexico"
+short: "Marginalization index"
+description: "A tool in Spanish that adds Mexico's marginalization index to a list of patients or places, for every municipality, locality and urban neighborhood."
+order: 0.135
+tool: true
+still: "../assets/img/indice-de-marginacion.webp"
+still-alt: "Map of the municipalities of Mexico. The most marginalized ones, in yellow, lie in the western Sierra Madre and in the mountains of Guerrero, Oaxaca and Chiapas."
+live: "indice-de-marginacion/index.html"
+live-label: "Open the tool in Spanish"
+image: ../assets/img/indice-de-marginacion-card.png
+image-alt: "Map of the municipalities of Mexico. The most marginalized ones, in yellow, lie in the western Sierra Madre and in the mountains of Guerrero, Oaxaca and Chiapas."
+place: "Mexico"
+number: "2,469"
+number-label: "municipalities"
+themes: [Maps, Informatics]
+data: "CONAPO marginalization index 2010, 2015 and 2020, INEGI geostatistical framework"
+methods: "Record linkage by place code, population quintiles, checks against the published tables"
+tools: "Python, JavaScript, mapshaper"
+---
+
+## Why it is useful
+
+Mexico measures how marginalized its communities are with an index from the National Population Council (CONAPO). Researchers there use it the way we use a deprivation index in the United States. The numbers are public, but they come in several spreadsheets, and joining them to a list of patients takes time and goes wrong easily.
+
+This tool does it in the browser, in Spanish.
+
+## What it does
+
+- Shows the index of any municipality, its place in the country and in its state, and the nine indicators behind it, for 2010, 2015 and 2020.
+- Maps every state and the whole country.
+- Adds the index to a list with codes of municipalities, localities or urban neighborhoods (AGEB). If the state and the municipality are in two columns, as in the national death records, it puts them together.
+- Adds a quintile of the population, which CONAPO does not publish and which makes it easier to compare groups of the same size.
+- Offers all of the data as files, with a data dictionary in Spanish.
+- Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
+
+## How it was checked
+
+- The index of each place is the one that CONAPO published. The tool does not recalculate it.
+- The number of municipalities matches the published tables in all three years: 2,456, 2,457 and 2,469.
+- Each quintile holds a fifth of the people of the country.
+- The page and the Python version are tested against each other each time the site is updated.
+
+## Good to know
+
+A high value of the index means little marginalization, which surprises many people. The tool says so next to the number and always shows the grade in words. It also explains why the values of two years can only be compared roughly, and compares the rank and the nine indicators instead.

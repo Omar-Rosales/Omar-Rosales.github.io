@@ -88,6 +88,13 @@ include-in-header:
 {{< include templates/heat-maps.html >}}
 </div><div class="wrap">
 <div>
+<h3>See how far people live from a cancer center</h3>
+<p>The drive time finder knows which centers the National Cancer Institute had designated in each year since 1985. Somebody diagnosed in 2017 gets the closest center of that time, and not one that came later.</p>
+<p class="actions"><a class="btn-main" href="drive-times/index.html">Open the drive time finder</a></p>
+</div>
+<figure class="tractmap"><img src="assets/img/drive-times.webp" alt="DRIVE_ALT" width="920" height="DRIVE_HEIGHT" loading="lazy"><figcaption>The bright areas are close to a designated cancer center, which the orange points mark.</figcaption></figure>
+</div><div class="wrap">
+<div>
 <h3>Find out how deprived a neighborhood is</h3>
 <p>The deprivation index ranks every census tract in the country, in each five-year period since 2005. Look up a county, or add the index to your own list for the years that fit each person.</p>
 <p class="actions"><a class="btn-main" href="deprivation-index/index.html">Open the deprivation index</a></p>
@@ -123,14 +130,14 @@ include-in-header:
 <div>
 <h3>Compare rates between places</h3>
 <p>Age-adjusted rates with confidence intervals, and a warning when a count is too small to publish.</p>
-<p class="links"><a class="more" href="rate-calculator/index.html">Open the calculator</a><a class="more" href="calculadora-de-tasas/index.html" hreflang="es" lang="es">En español</a></p>
+<p class="links"><a class="more" href="rate-calculator/index.html">Open the calculator</a></p>
 </div>
 <div>
 <h3>Find out when a trend changed</h3>
 <p>Joinpoint regression right in the browser, with a chart that is ready for a paper.</p>
-<p class="links"><a class="more" href="trend-charts/index.html">Open the chart maker</a><a class="more" href="graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p>
+<p class="links"><a class="more" href="trend-charts/index.html">Open the chart maker</a></p>
 </div>
-</div></div>
+</div><div class="wrap spanish" lang="es"><p>En español: <a href="indice-de-marginacion/index.html" hreflang="es">índice de marginación de México</a>, <a href="calculadora-de-tasas/index.html" hreflang="es">calculadora de tasas</a> y <a href="graficas-de-tendencias/index.html" hreflang="es">gráficas de tendencias</a>.</p></div></div>
 ```
 
 ::::: {.band .deep}

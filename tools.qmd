@@ -1,6 +1,6 @@
 ---
 pagetitle: "Tools"
-description: "Free tools, data and Python code for health research. Add heat waves, wildfire smoke, light at night or deprivation to your own data, move numbers between census tracts, find hot spots, adjust rates for age, chart trends and follow the flu."
+description: "Free tools, data and Python code for health research. Add heat waves, wildfire smoke, light at night, deprivation or drive times to cancer centers to your own data, move numbers between census tracts, find hot spots, adjust rates for age, chart trends and follow the flu."
 image: assets/img/heat-waves-card.png
 image-alt: "Two maps of the United States made of glowing dots. The map of the last 20 summers is much brighter than the map of the 1980s and 1990s."
 html-math-method: plain
@@ -12,9 +12,9 @@ html-math-method: plain
 <p class="lede">Free tools, data and code for health research. The tools open in your browser, with nothing to install and no account to make.</p></div>
 </div>
 <nav class="wrap toolindex" aria-label="All tools">
-<div><h2>Add to your data</h2><ul><li><a href="heat-waves/index.html">Heat wave finder</a></li><li><a href="smoke-days/index.html">Smoke day finder</a></li><li><a href="light-at-night/index.html">Light at night finder</a></li><li><a href="deprivation-index/index.html">Deprivation index</a></li><li><a href="tract-converter/index.html">Census tract converter</a></li></ul></div>
+<div><h2>Add to your data</h2><ul><li><a href="heat-waves/index.html">Heat wave finder</a></li><li><a href="smoke-days/index.html">Smoke day finder</a></li><li><a href="light-at-night/index.html">Light at night finder</a></li><li><a href="deprivation-index/index.html">Deprivation index</a></li><li><a href="drive-times/index.html">Drive time finder</a></li><li><a href="tract-converter/index.html">Census tract converter</a></li></ul></div>
 <div><h2>Work with your numbers</h2><ul><li><a href="rate-calculator/index.html">Rate calculator</a></li><li><a href="trend-charts/index.html">Trend chart maker</a></li><li><a href="hot-spots/index.html">Hot spot tracker</a></li></ul></div>
-<div><h2>Look ahead</h2><ul><li><a href="flu-forecast/index.html">Flu forecast</a></li></ul></div>
+<div><h2>Look ahead</h2><ul><li><a href="flu-forecast/index.html">Flu forecast</a></li></ul><h2 lang="es">En español</h2><ul lang="es"><li><a href="indice-de-marginacion/index.html" hreflang="es">Índice de marginación</a></li><li><a href="calculadora-de-tasas/index.html" hreflang="es">Calculadora de tasas</a></li><li><a href="graficas-de-tendencias/index.html" hreflang="es">Gráficas de tendencias</a></li></ul></div>
 <div><h2>Take with you</h2><ul><li><a href="#data">Data to download</a></li><li><a href="#code">Python code</a></li></ul></div>
 </nav></header>
 <div class="band sea tryit shelf" id="toollist">
@@ -61,6 +61,16 @@ html-math-method: plain
 <div class="picture"><figure class="tractmap"><img src="assets/img/deprivation-map.webp" alt="Map of the census tracts of Harris County, Texas. The least deprived ones form a wedge from the west to the center, and the most deprived ones lie north and east of it." width="1038" height="768" loading="lazy"><figcaption>Harris County, Texas, 2020 to 2024. Yellow tracts are among the most deprived in the country.</figcaption></figure></div>
 <div class="go"><p class="actions"><a class="btn-main" href="deprivation-index/index.html">Open the deprivation index</a></p>
 <p class="made"><a href="projects/deprivation-index.html">How it was made</a></p></div>
+</section>
+<section aria-labelledby="t-drive">
+<div class="say">
+<h3 id="t-drive">Drive time finder</h3>
+<p>How long people drive to the closest NCI-designated cancer center, counting only the centers that were there in each year since 1985.</p>
+<dl><div><dt>You bring</dt><dd>A county or ZIP code, or a list of places and diagnosis years</dd></div><div><dt>You get</dt><dd>Minutes, miles and the name of the closest center of that time, with a paragraph for your methods section</dd></div></dl>
+</div>
+<div class="picture"><figure class="tractmap"><img src="assets/img/drive-times.webp" alt="DRIVE_ALT" width="920" height="DRIVE_HEIGHT" loading="lazy"><figcaption>The bright areas are close to a designated cancer center, which the orange points mark.</figcaption></figure></div>
+<div class="go"><p class="actions"><a class="btn-main" href="drive-times/index.html">Open the drive time finder</a></p>
+<p class="made"><a href="projects/drive-times.html">How it was made</a></p></div>
 </section>
 <section aria-labelledby="t-tracts">
 <div class="say">
@@ -125,6 +135,19 @@ html-math-method: plain
 <p class="made"><a href="projects/flu-forecast.html">How it was made</a></p></div>
 </section>
 </div></div>
+<div class="wrap toolset" id="espanol" lang="es"><div class="head over"><h2>En español</h2><p>Para quienes investigan en México. La <a href="calculadora-de-tasas/index.html" hreflang="es">calculadora de tasas</a> y las <a href="graficas-de-tendencias/index.html" hreflang="es">gráficas de tendencias</a> también están en español.</p></div>
+<div class="pairs">
+<section aria-labelledby="t-marginacion">
+<div class="say">
+<h3 id="t-marginacion">Buscador del índice de marginación</h3>
+<p>El índice de CONAPO para cada municipio, localidad y AGEB de México, y la forma de agregarlo a tus datos.</p>
+<dl><div><dt>Tú pones</dt><dd>Un municipio, o una lista con claves del INEGI y años</dd></div><div><dt>Obtienes</dt><dd>El índice, el grado y el quintil de cada lugar, con un párrafo para tu sección de métodos</dd></div></dl>
+</div>
+<div class="picture"><figure class="tractmap"><img src="assets/img/indice-de-marginacion.webp" alt="Mapa de los municipios de México. Los más marginados, en amarillo, están en la Sierra Tarahumara, en el Nayar y en las montañas de Guerrero, Oaxaca y Chiapas." width="920" height="579" loading="lazy"><figcaption>Grado de marginación de los municipios en 2020. El amarillo es muy alto.</figcaption></figure></div>
+<div class="go"><p class="actions"><a class="btn-main" href="indice-de-marginacion/index.html" hreflang="es">Abrir el buscador</a></p>
+<p class="made"><a href="projects/indice-de-marginacion.html" hreflang="en">Cómo se hizo (en inglés)</a></p></div>
+</section>
+</div></div>
 </div>
 
 <section class="band" id="data" aria-labelledby="h-data"><div class="wrap">
@@ -140,8 +163,12 @@ html-math-method: plain
 <li><div><h3>Deprivation index</h3></div><div><p>The rank, quartile, quintile and decile of every county, census tract and block group, in the country and in its state. It covers 16 five-year periods from 2005 to 2024, has the 17 measures behind the index, and follows the published ReADI method.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-counties.zip">Counties</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-tracts.zip">Census tracts</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-block-groups.zip">Block groups</a><span class="where">Zip files, 3, 75 and 208 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="deprivation-dictionary"></dl></details>
 <p class="where">For one period at a time, or to add it to your own list, use the <a href="deprivation-index/index.html#download">deprivation index</a>.</p></div></li>
+<li><div><h3>Drive times to cancer centers</h3></div><div><p>Minutes and miles to the closest NCI-designated cancer center of each year since 1985, for every county, census tract and ZIP code. The file with the counties also lists the centers, with the dates of their designation.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/drive/drive-times-counties.zip">Counties and centers</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/drive/drive-times-tracts-2020.zip">Tracts of 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/drive/drive-times-tracts-2010.zip">Tracts of 2010</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/drive/drive-times-tracts-2000.zip">Tracts of 2000</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/drive/drive-times-zip-codes.zip">ZIP codes</a><span class="where">Zip files, DRIVE_SIZES</span></p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="drive-dictionary"></dl></details></div></li>
 <li><div><h3>How census tracts fit together</h3></div><div><p>Every piece that the tracts of two censuses share, with its people and the share that you need to move a count in either direction.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2010-2020.zip">2010 and 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2000-2020.zip">2000 and 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2000-2010.zip">2000 and 2010</a><span class="where">Zip files, 1 to 2 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="tracts-dictionary"></dl></details></div></li>
+<li lang="es"><div><h3>Índice de marginación de México</h3></div><div><p>El índice de CONAPO por municipio para 2010, 2015 y 2020, y por localidad y AGEB urbana para 2020, con quintiles de la población.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/marginacion/marginacion-municipios.zip">Municipios</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/marginacion/marginacion-localidades-2020.zip">Localidades</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/marginacion/marginacion-ageb-2020.zip">AGEB</a><span class="where">Archivos zip, 0.3, 2 y 0.8 MB</span></p>
+<details class="dictionary"><summary>Ver el diccionario de datos</summary><dl id="mexico-dictionary"></dl></details></div></li>
 <li><div><h3>Flu forecasts by state</h3></div><div><p>Each forecast as 23 quantiles for each of the next four weeks, next to the number that came. New ones are saved every week before the real counts arrive. The older ones were remade with only what was known at the time.</p><p class="links"><button type="button" class="more" id="flu-table">Download the data</button><span class="where" id="flu-say" role="status">Zip file, 0.9 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="flu-dictionary"></dl></details></div></li>
 </ul>
@@ -154,10 +181,12 @@ html-math-method: plain
 <li><div><h3><code>smoke_days.py</code></h3></div><div><p>Adds wildfire smoke to a table of places and dates, for the day itself or for the days and weeks before it.</p><p class="links"><a class="more" href="smoke-days/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/smoke-days/smoke_days.py">The file</a></p></div></li>
 <li><div><h3><code>light_at_night.py</code></h3></div><div><p>Adds light at night to a table of places and years, for the year itself or for the years before it.</p><p class="links"><a class="more" href="light-at-night/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/light-at-night/light_at_night.py">The file</a></p></div></li>
 <li><div><h3><code>deprivation.py</code></h3></div><div><p>Adds the deprivation index to a table of census tracts, block groups or counties, for the years that fit each row.</p><p class="links"><a class="more" href="deprivation-index/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/deprivation-index/model/deprivation.py">The file</a></p></div></li>
+<li><div><h3><code>drive_times.py</code></h3></div><div><p>Adds the drive to the closest cancer center to a table of places and years, counting only the centers that were there by then.</p><p class="links"><a class="more" href="drive-times/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/drive-times/drive_times.py">The file</a></p></div></li>
 <li><div><h3><code>tract_converter.py</code></h3></div><div><p>Moves a table from the census tracts of 2000, 2010 or 2020 to those of another census, or gives each row of a list its new tract.</p><p class="links"><a class="more" href="tract-converter/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/tract-converter/tract_converter.py">The file</a></p></div></li>
 <li><div><h3><code>age_adjusted_rates.py</code></h3></div><div><p>Age-adjusted rates with gamma confidence intervals, for a pandas table of any size.</p><p class="links"><a class="more" href="rate-calculator/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/rate-calculator/age_adjusted_rates.py">The file</a></p></div></li>
 <li><div><h3><code>trend_charts.py</code></h3></div><div><p>Joinpoint regression on a pandas table. It finds the years when a trend changed, gives the percent change per year and draws the chart.</p><p class="links"><a class="more" href="trend-charts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/trend-charts/trend_charts.py">The file</a></p></div></li>
 <li><div><h3><code>hot_spots.py</code></h3></div><div><p>Finds hot and cold spots in a table of places and years, and gives each place one of 17 patterns.</p><p class="links"><a class="more" href="hot-spots/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/hot-spots/hot_spots.py">The file</a></p></div></li>
+<li lang="es"><div><h3><code>indice_marginacion.py</code></h3></div><div><p>Agrega el índice de marginación a una tabla con claves de municipio, localidad o AGEB.</p><p class="links"><a class="more" href="indice-de-marginacion/index.html#lo-mismo-en-python">Cómo se usa</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/indice-de-marginacion/indice_marginacion.py">El archivo</a></p></div></li>
 <li><div><h3><code>forecast.py</code></h3></div><div><p>The flu model. It corrects the newest counts for late reports, reads emergency visits and learns from all states at once.</p><p class="links"><a class="more" href="flu-forecast/index.html#the-code">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/flu-forecast/model/forecast.py">The file</a></p></div></li>
 </ul>
 </div></section>
@@ -179,7 +208,7 @@ async function offer(name, file) {
 }
 offer('heat', './heat-waves/table.js');
 offer('flu', './flu-forecast/table.js');
-for (const [name, file] of [['smoke', './smoke-days/dictionary.js'], ['light', './light-at-night/dictionary.js'], ['tracts', './tract-converter/dictionary.js']]) $(`${name}-dictionary`).closest('details').addEventListener('toggle', async () => (await kit).showDictionary($(`${name}-dictionary`), (await import(file)).default), { once: true });
+for (const [name, file] of [['smoke', './smoke-days/dictionary.js'], ['light', './light-at-night/dictionary.js'], ['tracts', './tract-converter/dictionary.js'], ['drive', './drive-times/dictionary.js'], ['mexico', './indice-de-marginacion/diccionario.js']]) $(`${name}-dictionary`).closest('details').addEventListener('toggle', async () => (await kit).showDictionary($(`${name}-dictionary`), (await import(file)).default), { once: true });
 $('deprivation-dictionary').closest('details').addEventListener('toggle', async () => (await kit).showDictionary($('deprivation-dictionary'), await (await fetch('deprivation-index/data/dictionary.json')).json()), { once: true });
 </script>
 ```
