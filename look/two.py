@@ -1,18 +1,33 @@
 import io, re, zipfile, requests, pandas as pd
 web = requests.Session(); web.headers["User-Agent"] = "omar-rosales.github.io drive times to cancer care"
-def links(url):
-    a = web.get(url, timeout=60); return [l for l in re.findall(r'href="([^"?]+)"', a.text) if not l.startswith("/")] if a.ok else [str(a.status_code)]
-for y in (1991, 2000, 2005, 2010):
-    print("\n", y, links(f"https://data.nber.org/pos/{y}/desc/")[:10])
-    for f in (f"poslayout{y % 100:02d}.txt", f"poscobol{y % 100:02d}.txt", f"desc_pos{y}.txt", "cobol_Dec10.txt", "RLOUT_Dec10.txt", "cobol.dec05.txt"):
-        a = web.get(f"https://data.nber.org/pos/{y}/{f}", timeout=60)
-        if not a.ok: continue
-        hits = [l for l in a.text.splitlines() if re.search(r"radiol|rdlgy|radthr|termin|X-?RAY|therap.*rad|street|zip", l, re.I)]
-        print("  ", f, len(a.text)); [print("      ", h[:160]) for h in hits[:24]]
-for y in (2011, 2018, 2019, 2020, 2022, 2024): print(y, links(f"https://data.nber.org/cms/pos/csv/{y}/"))
-for url in ("https://data.nber.org/cms/pos/csv/2024/", "https://data.nber.org/cms/pos/csv/2019/"):
-    for l in links(url):
-        if l.endswith((".csv", ".csv.zip")):
-            a = web.get(url + l, timeout=600); raw = a.content; print(l, a.status_code, len(raw))
-            if l.endswith("zip"): z = zipfile.ZipFile(io.BytesIO(raw)); raw = z.read(z.namelist()[0])
-            d = pd.read_csv(io.BytesIO(raw), dtype=str, nrows=200000, encoding="latin-1", low_memory=False); print(d.shape, [c for c in d.columns if re.search("rdlgy|trmntn|prvdr_num|fac_name|st_adr|zip|ctgry", c, re.I)]); break
+OLD = {"number": r"^provider number$|^medicare.*provider number|^provider number", "name": r"^facility name$|^provider name$", "street": r"^street address$", "city": r"^city( name)?$", "state": r"^state( code| abbreviation)?$|^provider state|^state abbrev", "zip": r"^zip code$", "category": r"^provider category$|^category$|^provider category code", "subtype": r"subtype", "end": r"^termination code( # ?1)?$", "radiation": r"radiology \(therapeutic\)"}
+NEW = {"prvdr_num": "number", "fac_name": "name", "st_adr": "street", "city_name": "city", "state_cd": "state", "zip_cd": "zip", "prvdr_ctgry_cd": "category", "prvdr_ctgry_sbtyp_cd": "subtype", "pgm_trmntn_cd": "end", "thrptc_rdlgy_srvc_cd": "radiation"}
+def read(url, use):
+    a = web.get(url, timeout=900)
+    if not a.ok: return None
+    raw = a.content
+    if raw[:2] == b"PK": z = zipfile.ZipFile(io.BytesIO(raw)); raw = z.read(max(z.namelist(), key=lambda n: z.getinfo(n).file_size))
+    return pd.read_csv(io.BytesIO(raw), dtype=str, encoding="latin-1", low_memory=False, usecols=lambda c: c.lower() in use)
+parts = []
+for y in range(1991, 2025):
+    try:
+        if y <= 2010:
+            a = web.get(f"https://data.nber.org/pos/{y}/desc_pos{y}.txt", timeout=60); labels = [(m[1], m[2].strip().lower()) for l in a.text.splitlines() if (m := re.match(r"\s+(\w+)\s+(?:str\d+|float|double|byte|int|long)\s+\S+\s+(.*)$", l))]
+            names = {}
+            for k, p in OLD.items():
+                hit = [c for c, t in labels if re.search(p, t)]
+                if hit: names[hit[0]] = k
+                else: print(y, "no label for", k, [t for _, t in labels if k[:4] in t][:8])
+            if y in (1991, 2000, 2010): print(y, names, [l for l in labels if re.search("city|state|category|name", l[1])][:24])
+            d = read(f"https://data.nber.org/pos/{y}/pos{y}.csv.zip", names); d = read(f"https://data.nber.org/pos/{y}/pos{y}.csv", names) if d is None else d
+        else:
+            names = NEW; base = f"https://data.nber.org/cms/pos/csv/{y}/"
+            for f in (f"posotherdec{y}.zip", f"posotherdec{y}.csv", f"pos{y}.csv.zip"):
+                d = read(base + f, names)
+                if d is not None: break
+        d.columns = [names[c.lower()] for c in d.columns]
+        n = len(d); d["category"] = d.category.str.extract(r"(\d+)")[0].str.zfill(2); h = d[d.category == "01"].copy(); h["active"] = h.end.fillna("0").str.strip().str.strip("0").eq("")
+        print(y, f"{n:,} rows, {len(h):,} hospitals, {h.active.sum():,} active;", "radiation", h[h.active].radiation.value_counts(dropna=False).to_dict(), "subtypes", h[h.active].subtype.value_counts().head(8).to_dict(), flush=True)
+        parts.append(h.assign(year=y))
+    except Exception as e: print(y, "failed", type(e).__name__, str(e)[:300], flush=True)
+d = pd.concat(parts, ignore_index=True); d.to_csv("look/hospitals.csv.gz", index=False); print(d.shape, list(d.columns))
