@@ -108,4 +108,5 @@ def ranks(score, states):
         out[f"readi_{name}_rank"] = (100 * (g.rank(method="min") - 1) / (n - 1).where(n > 1)).round().astype("Int64")
         for group, k in GROUPS.items():
             out[f"readi_{name}_{group}"] = (1 + middle * k // (n + 1)).where(n >= k).astype("Int64")
+        out[f"{name}_20"] = (middle * 20 // (n + 1)).astype(int)         # all three groups follow from this one, from 0 to 19
     return out

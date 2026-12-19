@@ -41,11 +41,22 @@ def save(path, raw):
     path.write_bytes(gzip.compress(raw if isinstance(raw, bytes) else json.dumps(raw, separators=(",", ":")).encode(), 9, mtime=0))
 
 
+def groups(d, where):
+    """The quartile, quintile and decile in one number from 0 to 79: the twentieth, from 0 to 19, plus 20 for each of the three
+    that a small state does not have."""
+    quartile, quintile, decile = (d[f"readi_{where}_{g}"].astype(float).to_numpy() for g in ("quartile", "quintile", "decile"))
+    lost = np.isnan(quartile).astype(int) + np.isnan(quintile) + np.isnan(decile)
+    return d[f"{where}_20"].astype(float).to_numpy() + 20 * lost
+
+
 def pack(d, areas):
-    """One byte for the rank, one for the tenth of the state and two for the score, in the order of the list of areas."""
+    """One byte each for the rank and the groups in the country and for the rank and the groups in the state, and two for the
+    score, in the order of the list of areas."""
     d = d.set_index("GEOID").reindex(areas)
-    small = lambda x: np.where(x.isna(), np.where(d.population.isna(), NONE, EMPTY), x.astype(float).fillna(0)).astype(np.uint8).tobytes()
-    return small(d.readi_rank) + small(d.readi_state_decile) + (d.readi_score.astype(float).fillna(0) * 1000).round().clip(-32767, 32767).astype("<i2").to_numpy().tobytes()
+    none = np.where(d.population.isna(), NONE, EMPTY)
+    small = lambda x: np.where(np.isnan(x), none, np.nan_to_num(x)).astype(np.uint8).tobytes()
+    return (small(d.readi_us_rank.astype(float).to_numpy()) + small(groups(d, "us")) + small(d.readi_state_rank.astype(float).to_numpy()) + small(groups(d, "state"))
+            + (d.readi_score.astype(float).fillna(0) * 1000).round().clip(-32767, 32767).astype("<i2").to_numpy().tobytes())
 
 
 def for_merging(tables):
@@ -60,10 +71,16 @@ def for_merging(tables):
 
 
 def for_the_map(tracts):
-    """The tracts of one state in every release. Each number is ten times the rank plus the tenth of the state, from 0 to 9."""
+    """The tracts of one state in every release. Each number holds the rank and the twentieth in the country and in the state:
+    (us x 303 + state), where both are the rank x 3, plus 1, plus how far the twentieth is from the one that the rank suggests."""
+    def both(t, where):
+        rank, part = t[f"readi_{where}_rank"].astype(int), t[f"{where}_20"].astype(int)
+        off = part - (rank // 5).clip(upper=19)
+        assert off.abs().max() <= 1
+        return rank * 3 + 1 + off
     states = {}
     for y, t in tracts.items():
-        t = t.assign(GEOID=today(t.GEOID), v=(t.readi_rank.astype(float) * 10 + t.readi_state_decile.astype(float).fillna(1) - 1).astype(int))
+        t = t.assign(GEOID=today(t.GEOID), v=both(t, "us") * 303 + both(t, "state"))
         for st, part in t.groupby(t.GEOID.str[:2]):
             states.setdefault(st, {}).setdefault(census(y), {})[y] = dict(zip(part.GEOID.str[2:], part.v))
     for st, parts in states.items():
@@ -83,10 +100,11 @@ def for_the_counties(counties, facts):
         sign = np.sign([facts[y]["areas"]["county"]["loadings"][m] for m in readi.MEASURES])
         stands = ((x * sign).rank(pct=True) * 100).round().astype(int)
         typical[y] = [round(float(v), 3) for v in x.median()]
-        every[y] = dict(zip(t.GEOID, t.readi_rank.astype(int).tolist()))
+        every[y] = dict(zip(t.GEOID, t.readi_us_rank.astype(int).tolist()))
         people |= dict(zip(t.GEOID, t.population.tolist()))
-        for g, n, rank, values, where in zip(t.GEOID, t.population, t.readi_rank, x.to_numpy(), stands.to_numpy()):
-            book.setdefault(g[:2], {}).setdefault(g, {})[y] = [int(n), int(rank), [float(f"{v:.4g}") if abs(v) < 1000 else round(float(v)) for v in values], where.tolist()]
+        inside = [None if pd.isna(r) else int(r) for r in t.readi_state_rank]
+        for g, n, rank, values, where, state in zip(t.GEOID, t.population, t.readi_us_rank, x.to_numpy(), stands.to_numpy(), inside):
+            book.setdefault(g[:2], {}).setdefault(g, {})[y] = [int(n), int(rank), [float(f"{v:.4g}") if abs(v) < 1000 else round(float(v)) for v in values], where.tolist(), state]
     for st, part in book.items():
         save(PAGE / f"data/counties/{st}.gz", part)
     ids = sorted(people)
@@ -100,7 +118,7 @@ def checks(tables, facts):
     for level, names in (("county", COUNTIES), ("tract", TRACTS | {"46113940500": "46102940500", "02270000100": "02158000100"})):
         for a, b in names.items():
             rows = {y: t[t.GEOID.isin([a, b])] for y, t in tables[level].items()}
-            rows = {y: (r.GEOID.iloc[0] == b, int(r.population.iloc[0]), int(r.readi_rank.iloc[0])) for y, r in rows.items() if len(r)}
+            rows = {y: (r.GEOID.iloc[0] == b, int(r.population.iloc[0]), int(r.readi_us_rank.iloc[0])) for y, r in rows.items() if len(r)}
             old, new = [y for y, r in rows.items() if not r[0]], [y for y, r in rows.items() if r[0]]
             if old and new:
                 print(f"{a} until {max(old)}: {rows[max(old)][1:]}, {b} from {min(new)}: {rows[min(new)][1:]}")
@@ -108,8 +126,8 @@ def checks(tables, facts):
     for level, years in tables.items():
         ys = sorted(years)
         for a, b in zip(ys, ys[1:]):
-            m = years[a].merge(years[b], on="GEOID", suffixes=("", "_2")).dropna(subset=["readi_rank", "readi_rank_2"])
-            off = (m.readi_rank - m.readi_rank_2).abs()
+            m = years[a].merge(years[b], on="GEOID", suffixes=("", "_2"))
+            off = (m.readi_us_rank - m.readi_us_rank_2).abs()
             print(f"{level} {a} to {b}: {len(years[a]):,} and {len(years[b]):,}, the same {len(m):,}; r {m.readi_score.corr(m.readi_score_2):.4f}, "
                   f"typical move {off.median():.0f}, more than 10 points {100 * (off > 10).mean():.1f}%, more than 25 {100 * (off > 25).mean():.2f}%")
     print("\nHow closely each measure follows deprivation (loadings), by release")
@@ -135,8 +153,10 @@ def main(results):
         t = pd.read_csv(f, dtype={"GEOID": str})
         if int(year) in (2015, 2022):
             with_puerto_rico(t, level, year)
-        t = t.drop(columns=["readi_rank_with_pr", "readi_score_with_pr"])
-        tables.setdefault(level, {})[int(year)] = t[t.readi_rank.notna()].reset_index(drop=True)         # Puerto Rico is not ranked
+        t = t[t.readi_rank.notna()].reset_index(drop=True)                                              # Puerto Rico is not ranked
+        t = t.join(readi.ranks(t.readi_score, t.GEOID.str[:2]))
+        assert (t.readi_us_rank == t.readi_rank).all()
+        tables.setdefault(level, {})[int(year)] = t.drop(columns=["readi_rank", "readi_rank_with_pr", "readi_score_with_pr"])
     facts = {y: json.loads(next(Path(results).rglob(f"facts-{y}.json")).read_text()) for y in sorted(tables["tract"])}
     for_merging(tables)
     for_the_map(tables["tract"])
