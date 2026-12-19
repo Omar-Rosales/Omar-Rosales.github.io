@@ -56,8 +56,8 @@ html-math-method: plain
 <section class="wrap" aria-labelledby="t-trends">
 <div>
 <h2 id="t-trends">Trend chart maker</h2>
-<p>When a rate changed course, and how fast it is moving now.</p>
-<dl><div><dt>You bring</dt><dd>Yearly rates, or your results from NCI’s Joinpoint program</dd></div><div><dt>You get</dt><dd>The percent change per year in each period, in a chart that is ready for a paper</dd></div></dl>
+<p>Joinpoint regression in your browser. It finds when a rate changed course, and how fast it is moving now.</p>
+<dl><div><dt>You bring</dt><dd>Yearly rates, or your results from NCI’s Joinpoint program</dd></div><div><dt>You get</dt><dd>The percent change per year in each period with confidence intervals, and a chart that is ready for a paper</dd></div></dl>
 <p class="actions"><a class="btn-main" href="trend-charts/index.html">Open the chart maker</a><a class="btn-line" href="graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p>
 <p class="made"><a href="projects/trend-charts.html">How it was made</a></p>
 </div>
@@ -85,7 +85,7 @@ html-math-method: plain
 <li><div><h3><code>heat_exposure.py</code></h3></div><div><p>Adds hot days and heat waves to a table of places and dates, such as births or hospital visits.</p><p class="links"><a class="more" href="heat-waves/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/model/heat_exposure.py">The file</a></p></div></li>
 <li><div><h3><code>deprivation.py</code></h3></div><div><p>Adds the deprivation index to a table of census tracts, block groups or counties, for the years that fit each row.</p><p class="links"><a class="more" href="deprivation-index/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/deprivation-index/model/deprivation.py">The file</a></p></div></li>
 <li><div><h3><code>age_adjusted_rates.py</code></h3></div><div><p>Age-adjusted rates with gamma confidence intervals, for a pandas table of any size.</p><p class="links"><a class="more" href="rate-calculator/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/rate-calculator/age_adjusted_rates.py">The file</a></p></div></li>
-<li><div><h3><code>trend_charts.py</code></h3></div><div><p>Finds the years when a trend changed, gives the percent change per year and draws the chart.</p><p class="links"><a class="more" href="trend-charts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/trend-charts/trend_charts.py">The file</a></p></div></li>
+<li><div><h3><code>trend_charts.py</code></h3></div><div><p>Joinpoint regression on a pandas table. It finds the years when a trend changed, gives the percent change per year and draws the chart.</p><p class="links"><a class="more" href="trend-charts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/trend-charts/trend_charts.py">The file</a></p></div></li>
 <li><div><h3><code>forecast.py</code></h3></div><div><p>The flu model. It corrects the newest counts for late reports, reads emergency visits and learns from all states at once.</p><p class="links"><a class="more" href="flu-forecast/index.html#the-code">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/flu-forecast/model/forecast.py">The file</a></p></div></li>
 </ul>
 </div></section>

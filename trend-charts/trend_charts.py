@@ -10,8 +10,8 @@
 
 This is joinpoint regression: straight lines on the log scale that meet at the
 joinpoints. It follows the methods that the National Cancer Institute documents
-for its Joinpoint program, with uncorrelated errors and parametric intervals.
-To draw results that Joinpoint has already worked out, use read_joinpoint.
+for its Joinpoint program. To draw results that Joinpoint has already worked out,
+use read_joinpoint.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ import pandas as pd
 from matplotlib.font_manager import FontProperties, fontManager
 from matplotlib.patches import Rectangle
 from matplotlib.textpath import TextPath
-from scipy import stats
+from scipy import special, stats
 
 
 # ---- where joinpoints can be ----
@@ -50,74 +50,175 @@ def room_for(n, ends=2, between=2):
 # ---- least squares ----
 
 class Series:
-    """One group's rates. With standard errors, surer rates count for more."""
+    """One group's rates, ready for the fit. With standard errors, surer rates count for more.
 
-    def __init__(self, years, rates, errors=None):
-        self.x = np.asarray(years, float)
-        rates = np.asarray(rates, float)
-        self.n, self.mid = len(self.x), self.x.mean()
-        self.root = np.ones(self.n) if errors is None else rates / np.asarray(errors, float)
-        self.z = np.log(rates) * self.root
-        self.straight = np.column_stack([np.ones(self.n), self.x - self.mid]) * self.root[:, None]
-        self.basis = np.linalg.qr(self.straight)[0]
+    scale   "log" for a percent change per year, "linear" for a change in the rate itself
+    phi     how much of one year's chance error is still there a year later, from 0 to 1
+    jump    the first year that was counted in a new way. The size of the jump is estimated
+    ratio   how many the new way counts for each one that the old way did, if that is known. spread is its standard error
+    finer   how many places between two years a joinpoint can have. With 0 it is always on a year
+    """
+
+    def __init__(self, years, rates, errors=None, scale="log", phi=0.0, jump=None, ratio=None, spread=0.0, finer=0):
+        self.x, rates = np.asarray(years, float), np.asarray(rates, float)
+        self.n, self.mid, self.linear = len(self.x), self.x.mean(), scale == "linear"
+        self.phi, self.jump, self.ratio, self.finer = phi, jump, ratio, finer
+        errors = None if errors is None else np.asarray(errors, float)
+        if ratio is not None:
+            old = self.x < jump
+            errors = None if errors is None else np.where(old, np.hypot(errors * ratio, rates * spread), errors)
+            rates = np.where(old, rates * ratio, rates)
+        self.root = np.ones(self.n) if errors is None else 1 / errors if self.linear else rates / errors
+        # Errors that carry over from year to year are taken apart first, so that the rest can treat them as independent
+        self.keep = phi ** np.diff(self.x) if phi else None
+        self.z = self.weigh(rates if self.linear else np.log(rates))
+        columns = [np.ones(self.n), self.x - self.mid]
+        if jump is not None and ratio is None:
+            columns.append((self.x >= jump).astype(float))
+        self.fixed = self.weigh(np.column_stack(columns))
+        self.parameters = len(columns)
+        self.basis = np.linalg.qr(self.fixed)[0]
+
+    def weigh(self, values):
+        shape = (-1,) + (1,) * (np.ndim(values) - 1)
+        values = values * self.root.reshape(shape)
+        if self.keep is not None:
+            keep = self.keep.reshape(shape)
+            values[1:] = (values[1:] - keep * values[:-1]) / np.sqrt(1 - keep ** 2)
+        return values
 
     def strip(self, values):
-        """Takes out whatever one straight line explains."""
+        """Takes out whatever one straight line explains, and the jump."""
         for _ in range(2):
             values = values - self.basis @ (self.basis.T @ values)
         return values
 
-    def hinges(self, at):
-        return np.clip(self.x[:, None] - self.x[list(at)], 0, None) * self.root[:, None]
+    def at(self, places):
+        """The year of a place. Place 5.5 is halfway between the sixth and the seventh year."""
+        return np.interp(np.asarray(places, float), np.arange(self.n), self.x)
+
+    def hinges(self, places):
+        return self.weigh(np.clip(self.x[:, None] - self.at(list(places)), 0, None))
 
 
 @dataclass
 class Model:
     k: int           # number of joinpoints
-    joins: tuple     # their positions among the points
+    joins: tuple     # their places among the points
     b: np.ndarray    # level, first slope and the change at each joinpoint
     sse: float       # what is left unexplained
     rest: np.ndarray
+    jump: float = None
+
+
+def fit_at(s, joins):
+    """The model with joinpoints at these places."""
+    k = len(joins)
+    design = np.column_stack([s.fixed[:, :2], s.hinges(joins), s.fixed[:, 2:]])
+    q, r = np.linalg.qr(design)
+    b = np.linalg.solve(r, q.T @ s.z)
+    rest = s.z - design @ b
+    return Model(k, tuple(joins), b[:k + 2], float(rest @ rest), rest, float(b[k + 2]) if s.parameters > 2 else None)
+
+
+TIE = 1e-10  # what can be a rounding error, as a share of all that is to be explained
+LIMIT = 3e7  # how many sets of joinpoints to try at most when they can also fall between two years
+
+
+class Grid:
+    """The places where joinpoints can be, and the sums for trying them together."""
+
+    def __init__(self, s, most, ends, between):
+        j = np.add.outer(np.arange(s.n - 1), np.arange(s.finer + 1) / (s.finer + 1)).ravel()
+        self.spots = j[(np.ceil(j) >= ends) & (s.n - np.floor(j) - 1 >= ends)]
+        # The first place after each one that leaves enough years in between
+        self.next = np.searchsorted(np.ceil(self.spots), np.floor(self.spots) + 1 + between)
+        self.most = min(most, room_for(s.n, ends, between))
+        self.h = s.strip(s.hinges(self.spots))
+        self.cross = self.h.T @ self.h
+
+    def affordable(self):
+        """With places between years there can be billions of sets, so that fewer joinpoints have to do."""
+        ways = np.ones(len(self.spots))
+        for k in range(self.most):
+            if k:
+                ways = np.r_[ways[::-1].cumsum()[::-1], 0][self.next]
+            if ways.sum() > LIMIT:
+                return k
+        return self.most
+
+    def places(self, path):
+        return tuple(int(v) if v % 1 == 0 else float(v) for v in self.spots[list(path)])
+
+    @staticmethod
+    def first(now, total):
+        """The best place for each series. Two places can explain exactly as much, such as a bend right before or right after
+        a jump. Then the earlier one counts."""
+        top = (now >= now.max(0) - TIE * total).argmax(0)
+        return top, now[top, np.arange(len(top))]
+
+    def walk(self, k, pull, take):
+        """Goes through every allowed set of up to k joinpoints. pull has one column for each series of rates.
+        take(path, start, now) gets how much each place from start on would explain together with the path."""
+        own = np.diag(self.cross)
+
+        def add(path, start, cross, pull, gain):
+            size = np.diag(cross).copy()
+            fine = size > 1e-12 * own[start:]
+            size[~fine] = np.inf  # says nothing that the others do not say already
+            now = gain + pull ** 2 / size[:, None]
+            take(path, start, now)
+            if len(path) + 1 < k:
+                for i in np.flatnonzero(fine):
+                    skip = self.next[start + i] - start
+                    if skip < len(size):
+                        c = cross[i, skip:]
+                        add(path + (start + i,), start + skip, cross[skip:, skip:] - np.outer(c, c / size[i]), pull[skip:] - np.outer(c, pull[i] / size[i]), now[i])
+
+        if k and len(self.spots):
+            add((), 0, self.cross, pull, 0.0)
 
 
 def search(s, most, ends=2, between=2):
     """Tries every allowed set of joinpoints and returns the best model of each size."""
-    most = min(most, room_for(s.n, ends, between))
-    spots, step = np.arange(ends, s.n - ends), between + 1
-    best, where = np.full(most + 1, -1.0), [()] + [None] * most
+    g, rest = Grid(s, most, ends, between), s.strip(s.z)
+    g.most = g.affordable() if s.finer else g.most
+    best, where, total = np.full(g.most + 1, -1.0), [()] + [None] * g.most, rest @ rest
 
-    def add(path, spots, cross, pull, gain):
-        size = np.diag(cross)
-        now = gain + pull ** 2 / size
-        d, top = len(path) + 1, now.argmax()
-        if now[top] > best[d]:
-            best[d], where[d] = now[top], path + (int(spots[top]),)
-        if d < most:
-            for i in range(len(spots) - step):
-                c, rest = cross[i, i + step:], slice(i + step, None)
-                add(path + (int(spots[i]),), spots[rest], cross[rest, rest] - np.outer(c, c / size[i]), pull[rest] - c * (pull[i] / size[i]), now[i])
+    def take(path, start, now):
+        d, (top, value) = len(path) + 1, g.first(now, total)
+        if value[0] > best[d] + TIE * total or where[d] is None:
+            best[d], where[d] = value[0], path + (start + int(top[0]),)
 
-    if most:
-        h = s.strip(s.hinges(spots))
-        add((), spots, h.T @ h, h.T @ s.strip(s.z), 0.0)
-    models = []
-    for k, joins in enumerate(where):
-        design = np.column_stack([s.straight, s.hinges(joins)]) if k else s.straight
-        q, r = np.linalg.qr(design)
-        b = np.linalg.solve(r, q.T @ s.z)
-        rest = s.z - design @ b
-        models.append(Model(k, joins, b, float(rest @ rest), rest))
-    return models
+    g.walk(g.most, (g.h.T @ rest)[:, None], take)
+    return [fit_at(s, g.places(path)) for path in where if path is not None]
 
 
 # ---- how many joinpoints ----
 
+def _span(columns):
+    """The directions that the columns span, without columns that say nothing new."""
+    basis = np.zeros((len(columns), 0))
+    for c in columns.T:
+        v = c - basis @ (basis.T @ c)
+        v = v - basis @ (basis.T @ v)
+        if v @ v > 1e-12 * (c @ c):
+            basis = np.column_stack([basis, v / np.sqrt(v @ v)])
+    return basis
+
+
+def _near(s, joins, i):
+    """The two segments around a joinpoint on their own, and what a straight line through both explains."""
+    edges = (-1, *joins, s.n - 1)
+    part = slice(floor(edges[i]) + 1, floor(edges[i + 2]) + 1)
+    return part, _span(s.fixed[part])
+
+
 def bend(s, joins):
     """How much of what is left in two neighboring segments a bend between them explains, from 0 to 1."""
-    edges, shares = (-1, *joins, s.n - 1), []
+    shares = []
     for i, j in enumerate(joins):
-        part = slice(edges[i] + 1, edges[i + 2] + 1)
-        q = np.linalg.qr(s.straight[part])[0]
+        part, q = _near(s, joins, i)
         y, z = s.z[part], s.hinges([j])[part, 0]
         y, z = y - q @ (q.T @ y), z - q @ (q.T @ z)
         shares.append((y @ z) ** 2 / ((y @ y) * (z @ z)))
@@ -125,22 +226,50 @@ def bend(s, joins):
 
 
 def score(s, models):
-    """BIC, the stricter BIC3, and the weighted BIC between them. The lowest score wins."""
-    cost, rows = log(s.n) / s.n, []
+    """BIC, the stricter BIC3, the weighted BIC between them and the modified BIC. The lowest score wins."""
+    n, p, cost, rows = s.n, s.parameters, log(s.n) / s.n, []
     for m in models:
-        base, weight = log(m.sse / s.n), bend(s, m.joins) if m.k else 0.0
-        rows.append(dict(joinpoints=m.k, sse=m.sse, weight=weight, bic=base + (2 * m.k + 2) * cost,
-                         bic3=base + (3 * m.k + 2) * cost, wbic=base + ((2 + weight) * m.k + 2) * cost))
+        base, weight = log(m.sse / n), bend(s, m.joins) if m.k else 0.0
+        bic, mbic = base + (2 * m.k + p) * cost, np.inf
+        if n - m.k - 3 > 0:
+            size = 2 * np.log(abs(np.diag(np.linalg.qr(np.column_stack([s.fixed, s.hinges(m.joins)]))[1]))).sum()
+            mbic = bic + size / n - 2 / n * special.gammaln((n - m.k - 3) / 2) - (m.k + 3) / n * log(m.sse)
+        rows.append(dict(joinpoints=m.k, sse=m.sse, weight=weight, bic=bic, bic3=base + (3 * m.k + p) * cost,
+                         wbic=base + ((2 + weight) * m.k + p) * cost, mbic=mbic))
     return pd.DataFrame(rows)
 
 
-def shuffles(n, draws, seed):
-    """Random orders of n points, one per column. The web page makes the same ones."""
-    t = np.uint32(seed) + np.arange(1, draws * (n - 1) + 1, dtype=np.uint32) * np.uint32(0x6D2B79F5)
+def choose_by_data(s, models):
+    """BIC finds small changes and BIC3 avoids false ones. Where they disagree, the data decide which of the two to trust."""
+    scores, largest = score(s, models), models[-1]
+    a, b = models[int(scores.bic.idxmin())], models[int(scores.bic3.idxmin())]
+    scatter = largest.sse / (s.n - s.parameters - 2 * largest.k)
+
+    def plainness(m):
+        """How plainly the weakest joinpoint shows, measured against the scatter around the largest model."""
+        shown = []
+        for i, j in enumerate(m.joins):
+            part, q = _near(s, m.joins, i)
+            z = s.hinges([j])[part, 0]
+            z = z - q @ (q.T @ z)
+            shown.append(m.b[i + 2] ** 2 * (z @ z) / scatter)
+        return min(shown, default=0.0)
+
+    one, two = plainness(a), plainness(b)
+    return a.k if a.k == b.k or max(one, two) <= 10 or abs(one - two) > 200 else b.k
+
+
+def dice(count, seed):
+    """Random numbers from 0 to 1, the same ones as on the web page."""
+    t = np.uint32(seed) + np.arange(1, count + 1, dtype=np.uint32) * np.uint32(0x6D2B79F5)
     t = (t ^ t >> 15) * (t | 1)
     t ^= t + (t ^ t >> 7) * (t | 61)
-    roll = ((t ^ t >> 14) / 2 ** 32).reshape(draws, n - 1)
-    order, rows = np.tile(np.arange(n), (draws, 1)), np.arange(draws)
+    return (t ^ t >> 14) / 2 ** 32
+
+
+def shuffles(n, draws, seed):
+    """Random orders of n points, one per column."""
+    roll, order, rows = dice(draws * (n - 1), seed).reshape(draws, n - 1), np.tile(np.arange(n), (draws, 1)), np.arange(draws)
     for step, i in enumerate(range(n - 1, 0, -1)):
         j = (roll[:, step] * (i + 1)).astype(int)
         order[rows, i], order[rows, j] = order[rows, j], order[rows, i]
@@ -150,20 +279,13 @@ def shuffles(n, draws, seed):
 def shuffle_test(s, small, big, ends=2, between=2, draws=4499, seed=7160, level=0.0):
     """Is the bigger model better than shuffled residuals would make it look? Returns p and the draws used."""
     y = s.strip((s.z - small.rest)[:, None] + small.rest[shuffles(s.n, draws, seed)])
-    h, step = s.strip(s.hinges(range(ends, s.n - ends))), between + 1
-    most = {small.k: np.zeros(draws), big.k: np.zeros(draws)}
+    g, most = Grid(s, big.k, ends, between), {small.k: np.zeros(draws), big.k: np.zeros(draws)}
 
-    def add(d, cross, pull, gain):
-        size = np.diag(cross)
-        now = gain + pull ** 2 / size[:, None]
-        if d in most:
-            np.maximum(most[d], now.max(0), out=most[d])
-        if d < big.k:
-            for i in range(len(size) - step):
-                c, rest = cross[i, i + step:], slice(i + step, None)
-                add(d + 1, cross[rest, rest] - np.outer(c, c / size[i]), pull[rest] - np.outer(c, pull[i] / size[i]), now[i])
+    def take(path, start, now):
+        if len(path) + 1 in most:
+            np.maximum(most[len(path) + 1], now.max(0), out=most[len(path) + 1])
 
-    add(1, h.T @ h, h.T @ y, 0.0)
+    g.walk(big.k, g.h.T @ y, take)
     total = (y ** 2).sum(0)
     over = (total - most[small.k] >= small.sse / big.sse * (1 - 1e-12) * (total - most[big.k])).cumsum()
     if level and (stop := np.flatnonzero(1 + over >= level * (draws + 1))).size:
@@ -189,36 +311,177 @@ def percent(slope):
     return 100 * np.expm1(slope)
 
 
-def describe(s, model):
-    """Change per year in each segment, with its interval. As in Joinpoint, the standard errors come from
-    separate lines for each segment, without the points that sit on the joinpoints."""
-    edges, slopes, spread, sse, df = (-1, *model.joins, s.n), np.cumsum(model.b[1:]), [], 0.0, 0
+def _apart(s, model):
+    """Standard errors of the slopes as in Joinpoint, from separate lines for each segment, without the points
+    that sit on the joinpoints."""
+    edges, sse, df, spread = (-1, *model.joins, s.n), 0.0, 0, []
     for a, b in zip(edges, edges[1:]):
-        part = slice(a + 1, b)
-        q, r = np.linalg.qr(s.straight[part])
-        y = s.z[part]
-        sse, df = sse + ((y - q @ (q.T @ y)) ** 2).sum(), df + len(y) - 2
-        spread.append(abs(r[1, 1]))
-    se = np.sqrt(sse / df) / np.array(spread)
-    turns, limit = s.x[[0, *model.joins, -1]], stats.t.ppf(0.975, df)
-    start = model.b[0] + model.b[1] * (s.x[0] - s.mid) + np.r_[0, np.cumsum(slopes * np.diff(turns))[:-1]]
-    return pd.DataFrame({"from": turns[:-1], "to": turns[1:], "apc": percent(slopes), "low": percent(slopes - limit * se),
-                         "high": percent(slopes + limit * se), "p": 2 * stats.t.sf(abs(slopes / se), df), "slope": slopes, "se": se, "start": start}).assign(
-                         significant=lambda q: q.p < 0.05)
+        part = slice(floor(a) + 1, ceil(b))
+        y, line, q = s.z[part], s.fixed[part, 1], _span(np.delete(s.fixed[part], 1, axis=1))
+        r = line - q @ (q.T @ line)
+        size = r @ r if len(y) > 1 and r @ r > 1e-12 * (line @ line) else 0.0
+        used = q.shape[1] + 1
+        if size:
+            q = np.column_stack([q, r / np.sqrt(size)])
+        sse, df = sse + ((y - q @ (q.T @ y)) ** 2).sum(), df + len(y) - min(used, len(y))
+        spread.append(size)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.sqrt(sse / df / np.array(spread)) if df else np.full(len(spread), np.nan), df
 
 
-def average(segments, start=None, end=None):
+def _at_once(s, model):
+    """Standard errors from the whole model at once. The slopes then share information, and links says how."""
+    v = np.linalg.inv(np.linalg.qr(np.column_stack([s.fixed[:, :2], s.hinges(model.joins), s.fixed[:, 2:]]))[1])
+    df, k = s.n - s.parameters - 2 * model.k, model.k
+    v = v @ v.T * model.sse / df
+    links = v[1:k + 2, 1:k + 2].cumsum(0).cumsum(1)
+    return np.sqrt(np.diag(links)), df, links, np.sqrt(v[-1, -1]) if s.parameters > 2 else None
+
+
+def describe(s, model):
+    """Change per year in each segment, with its interval. Returns the table of the segments, how the errors of their
+    slopes go together (None if they do not), and what is known about the jump."""
+    on_years = all(j % 1 == 0 for j in model.joins)
+    one = _apart(s, model) if not s.phi or on_years else None
+    whole = _at_once(s, model) if one is None or s.parameters > 2 else None
+    if one is not None and (s.parameters == 2 or (one[1] > 0 and np.isfinite(one[0]).all())):
+        (se, df), links = one, None
+    else:
+        se, df, links, _ = whole
+    slopes, per = np.cumsum(model.b[1:]), (lambda v: v) if s.linear else percent
+    turns, limit = np.r_[s.x[0], s.at(list(model.joins)), s.x[-1]], stats.t.ppf(0.975, df)
+    # With a known ratio the model is in the new way of counting, and the heights go back to the old one
+    level = model.b[0] + model.b[1] * (s.x[0] - s.mid) - (0 if s.ratio is None else log(s.ratio))
+    start = level + np.r_[0, np.cumsum(slopes * np.diff(turns))[:-1]]
+    table = pd.DataFrame({"from": turns[:-1], "to": turns[1:], "apc": per(slopes), "low": per(slopes - limit * se), "high": per(slopes + limit * se),
+                          "p": 2 * stats.t.sf(abs(slopes / se), df), "slope": slopes, "se": se, "start": start}).assign(significant=lambda q: q.p < 0.05)
+    jump = None
+    if s.jump is not None:
+        i = int(np.argmax(s.x >= s.jump))
+        jump = {"at": (s.x[i - 1] + s.x[i]) / 2, "first": s.x[i], "ratio": s.ratio, "low": np.nan, "high": np.nan, "p": np.nan}
+        if s.ratio is None:
+            far, size, wide = stats.t.ppf(0.975, whole[1]), model.jump, whole[3]
+            jump |= {"ratio": np.exp(size), "low": np.exp(size - far * wide), "high": np.exp(size + far * wide), "p": 2 * stats.t.sf(abs(size / wide), whole[1])}
+    return table, links, jump
+
+
+def average(segments, start=None, end=None, links=None, linear=False):
     """Average change per year over any stretch of years."""
     start = segments["from"].iloc[0] if start is None else start
     end = segments["to"].iloc[-1] if end is None else end
-    years = (segments["to"].clip(upper=end) - segments["from"].clip(lower=start)).clip(lower=0)
-    if (years > 0).sum() == 1:
-        one = segments[years > 0].iloc[0]
+    years = (segments["to"].clip(upper=end) - segments["from"].clip(lower=start)).clip(lower=0).to_numpy()
+    if (years > 1e-9).sum() == 1:
+        one = segments[years > 1e-9].iloc[0]
         return {"from": start, "to": end, "aapc": one.apc, "low": one.low, "high": one.high, "p": one.p}
-    share = years / (end - start)
-    b, se = (share * segments.slope).sum(), np.sqrt(((share * segments.se) ** 2).sum())
+    share, per = years / (end - start), (lambda v: v) if linear else percent
+    b = share @ segments.slope.to_numpy()
+    se = np.sqrt(share @ links @ share if links is not None else ((share * segments.se.to_numpy()) ** 2).sum())
     z = stats.norm.ppf(0.975)
-    return {"from": start, "to": end, "aapc": percent(b), "low": percent(b - z * se), "high": percent(b + z * se), "p": 2 * stats.norm.sf(abs(b / se))}
+    return {"from": start, "to": end, "aapc": per(b), "low": per(b - z * se), "high": per(b + z * se), "p": 2 * stats.norm.sf(abs(b / se))}
+
+
+def place_intervals(s, model, ends=2, between=2, level=0.95):
+    """From the first to the last place that each joinpoint has in the sets that fit about as well as the best one."""
+    if not model.k:
+        return []
+    g, rest = Grid(s, model.k, ends, between), s.strip(s.z)
+    df, total, low, high = s.n - s.parameters - 2 * model.k, rest @ rest, list(model.joins), list(model.joins)
+    least = total - model.sse * (1 + model.k / df * stats.f.ppf(level, model.k, df)) - 1e-12 * total
+
+    def take(path, start, now):
+        good = np.flatnonzero(now[:, 0] >= least) if len(path) + 1 == model.k else []
+        if len(good):
+            for i, spot in enumerate(path):
+                low[i], high[i] = min(low[i], g.spots[spot]), max(high[i], g.spots[spot])
+            low[-1], high[-1] = min(low[-1], g.spots[start + good[0]]), max(high[-1], g.spots[start + good[-1]])
+
+    g.walk(model.k, (g.h.T @ rest)[:, None], take)
+    return [{"year": a, "low": b, "high": c} for a, b, c in zip(s.at(list(model.joins)), s.at(low), s.at(high))]
+
+
+def _best_of_many(s, k, y, ends, between):
+    """The best k joinpoints for every column of y. Returns what is left unexplained, and the places."""
+    g, y = Grid(s, k, ends, between), s.strip(y)
+    best, won, total = np.zeros(y.shape[1]), np.zeros((k, y.shape[1]), int), (y ** 2).sum(0)
+
+    def take(path, start, now):
+        if len(path) + 1 == k:
+            top, value = g.first(now, total)
+            better = value > best + TIE * total
+            best[better] = value[better]
+            for i, spot in enumerate(path):
+                won[i, better] = spot
+            won[-1, better] = start + top[better]
+
+    g.walk(k, g.h.T @ y, take)
+    return total - best, g.spots[won] if k else np.zeros((0, y.shape[1]))
+
+
+def resample(s, model, ranges=(), ends=2, between=2, draws=5001, seed=10000):
+    """Intervals from resampling. Draws new residuals from the ones that the model left, fits the model again with its
+    joinpoints wherever they fall now, and takes the middle 95% of the answers. Joinpoint calls this the empirical
+    quantile method. Returns low, high and p for the slopes, the places, the averages over the ranges and the jump."""
+    n, k, rest = s.n, model.k, np.sort(model.rest)
+    room = np.log(3 + np.log(n)) * np.subtract(*np.quantile(rest, [0.75, 0.25]))
+    # The residuals as a smooth curve from the smallest to the largest, with a little room beyond both
+    y = (s.z - model.rest)[:, None] + np.interp(dice(draws * n, seed) * (n + 1), np.arange(n + 2), np.r_[rest[0] - room, rest, rest[-1] + room]).reshape(draws, n).T
+    places = _best_of_many(s, k, y, ends, between)[1]
+    b = np.empty((s.parameters + k, draws))
+    sets, which = np.unique(places, axis=1, return_inverse=True)  # the same places give the same equations
+    for i, joins in enumerate(sets.T if k else [()]):
+        here = which.ravel() == i if k else np.ones(draws, bool)
+        q, r = np.linalg.qr(np.column_stack([s.fixed[:, :2], s.hinges(joins), s.fixed[:, 2:]]))
+        b[:, here] = np.linalg.solve(r, q.T @ y[:, here])
+    slopes = b[1:k + 2].cumsum(0)
+    turns = np.vstack([np.full(draws, s.x[0]), s.at(places) if k else np.zeros((0, draws)), np.full(draws, s.x[-1])])
+
+    def say(values):
+        under = (values < 0).sum()
+        return {"low": np.quantile(values, 0.025), "high": np.quantile(values, 0.975), "p": min(1.0, 2 * min(under, draws - under) / draws)}
+
+    means = [(slopes * (np.minimum(b, turns[1:]) - np.maximum(a, turns[:-1])).clip(0)).sum(0) / (b - a) for a, b in ranges]
+    return [say(v) for v in slopes], [say(v) for v in turns[1:-1]], [say(v) for v in means], say(b[-1]) if s.parameters > 2 else None
+
+
+def carry_over(model):
+    """How much of one year's error is still there in the next year, from what the largest model leaves."""
+    return float(np.clip(model.rest[1:] @ model.rest[:-1] / (model.rest @ model.rest), 0, 0.95))
+
+
+# ---- comparing two groups ----
+
+class _Pair:
+    """Two groups as one model: the same line for both, or lines that run side by side."""
+
+    def __init__(self, a, b, parallel):
+        self.pair, self.n, self.x, self.finer, self.at = (a, b), a.n, a.x, a.finer, a.at
+        self.z, self.fixed = np.r_[a.z, b.z], np.vstack([a.fixed, b.fixed])
+        if parallel:
+            self.fixed = np.column_stack([self.fixed, np.r_[np.zeros(a.n), b.fixed[:, 0]]])
+        self.parameters, self.basis = self.fixed.shape[1], np.linalg.qr(self.fixed)[0]
+
+    strip = Series.strip
+
+    def hinges(self, places):
+        return np.vstack([s.hinges(places) for s in self.pair])
+
+
+def compare(a, b, test="parallel", k=0, ends=2, between=2, draws=4499, seed=7160):
+    """Do two series have the same trend? test is "same" for one line for both and "parallel" for lines with the same
+    slopes. All models have k joinpoints. Returns the joinpoints that they share, F and p."""
+    if a.n != b.n or (a.x != b.x).any():
+        raise ValueError("Both groups need the same years.")
+    c, n, rules = _Pair(a, b, test == "parallel"), a.n, dict(ends=ends, between=between)
+    more, df = 2 * (2 * k + a.parameters) - (2 * k + c.parameters), 2 * n - 2 * (2 * k + a.parameters)
+    model = fit_at(c, _best_of_many(c, k, c.z[:, None], **rules)[1][:, 0])
+
+    def f(y):
+        shared, apart = _best_of_many(c, k, y, **rules)[0], _best_of_many(a, k, y[:n], **rules)[0] + _best_of_many(b, k, y[n:], **rules)[0]
+        return (shared - apart) / more / (apart / df)
+
+    seen = f(c.z[:, None])[0]
+    drawn = f((c.z - model.rest)[:, None] + model.rest[shuffles(2 * n, draws, seed)])
+    return {"test": test, "joinpoints": a.at(list(model.joins)).tolist(), "f": seen, "p": (1 + (drawn >= seen * (1 - 1e-9)).sum()) / (draws + 1)}
 
 
 # ---- tables in, tables out ----
@@ -226,90 +489,170 @@ def average(segments, start=None, end=None):
 @dataclass
 class Trends:
     """What fit_trends and read_joinpoint give back. Each part is a table."""
-    segments: pd.DataFrame   # group, from, to, apc, low, high, p, slope, se, start, significant
-    averages: pd.DataFrame   # group, from, to, aapc, low, high, p
-    yearly: pd.DataFrame     # group, year, rate, se, trend, left_out
+    segments: pd.DataFrame    # group, from, to, apc, low, high, p, slope, se, start, significant
+    averages: pd.DataFrame    # group, from, to, aapc, low, high, p
+    yearly: pd.DataFrame      # group, year, rate, se, trend, left_out
+    joinpoints: pd.DataFrame = None   # group, year, low, high
+    jumps: pd.DataFrame = None        # group, at, first, ratio, low, high, p, if the counting changed
+    scale: str = "log"                # with "linear", the changes are in the rate itself
 
     @property
     def groups(self):
         return list(self.segments.group.unique())
 
+    def jump(self, group):
+        """Where the rates of a group jump and by how much, or None."""
+        rows = self.jumps[self.jumps.group == group] if self.jumps is not None and len(self.jumps) else ()
+        return rows.iloc[0] if len(rows) else None
 
-def trend_at(segments, years):
+
+def trend_at(segments, years, jump=None, linear=False):
     """The height of the fitted line in any years."""
     heights = []
     for year in years:
         here = segments[segments["to"] >= year]
         row = here.iloc[0] if len(here) else segments.iloc[-1]
-        heights.append(np.exp(row.start + row.slope * (year - row["from"])))
+        height = row.start + row.slope * (year - row["from"])
+        heights.append(height if linear else np.exp(height) * (jump["ratio"] if jump is not None and year > jump["at"] else 1))
     return np.array(heights)
 
 
-def _gather(parts):
-    """Puts the tables of all groups under each other. Each part is a name and its three tables."""
+def _gather(parts, scale="log"):
+    """Puts the tables of all groups under each other. Each part is a name and its tables."""
     if not parts:
         raise ValueError("No group has a trend to show.")
     tables = []
-    for i in (1, 2, 3):
-        tables.append(pd.concat([part[i].assign(group=part[0]) for part in parts], ignore_index=True))
+    for i in range(1, len(parts[0])):
+        rows = [part[i].assign(group=part[0]) for part in parts if len(part[i])] or [parts[0][i].assign(group=[])]
+        tables.append(pd.concat(rows, ignore_index=True))
         tables[-1].insert(0, "group", tables[-1].pop("group"))
-        for column in {"from", "to", "year"} & set(tables[-1]):
-            if (tables[-1][column] % 1 == 0).all():
+        for column in {"from", "to", "year", "low_year", "first"} & set(tables[-1]):
+            if len(tables[-1]) and (tables[-1][column] % 1 == 0).all():
                 tables[-1][column] = tables[-1][column].astype(int)
-    return Trends(*tables)
+    return Trends(*tables, scale=scale)
+
+
+def _named(data, by):
+    """The name of the group on every row."""
+    by = [by] if isinstance(by, str) else list(by or [])
+    unnamed = int(data[by].isna().any(axis=1).sum()) if by else 0
+    if unnamed:
+        raise ValueError(f"The {' or '.join(map(str, by))} is empty on {unnamed} of the rows. "
+                         "Fill it in, for example with ffill() if the cells were merged.")
+    return data[by].astype(str).agg(", ".join, axis=1) if by else pd.Series("All", data.index)
 
 
 def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), choose="wbic", most=None, least=2,
-               recent=None, alpha=0.05, seed=7160):
+               recent=None, periods=(), alpha=0.05, seed=7160, scale="log", intervals="parametric", phi=0.0,
+               jump=None, ratio=None, ratio_se=0.0, finer=0, worth=0.0, draws=None):
     """Fits the trends of every group in a table and returns them as Trends.
 
     by         the column, or columns, that name the groups
     se         the column with standard errors. Without it, every year counts the same
     leave_out  years that stay out of the fit, such as [2020]
-    choose     "wbic", "shuffle" for the permutation test, "bic", "bic3" or a number of joinpoints
+    choose     "wbic", "shuffle" for the permutation test, "data" for the data-driven choice between BIC and BIC3,
+               "bic", "bic3", "mbic" or a number of joinpoints
     most       the most joinpoints allowed. The usual limit grows with the number of years
     least      the fewest years before, between and after joinpoints
     recent     also average the change over this many of the last years
+    periods    also average the change over these years, such as [(2010, 2019)]
+    scale      "log" for percent changes, or "linear" for changes in the rate itself
+    intervals  "parametric", or "resampled" for the empirical quantile method
+    phi        how much of one year's chance error is still there a year later, or "estimate"
+    jump       the first year that was counted in a new way, such as 1999 for causes of death under ICD-10
+    ratio      how many the new way counts for each one that the old way did, with its standard error in ratio_se.
+               Without it, the size of the jump is estimated
+    finer      how many places between two years a joinpoint can have. With 0 it is always on a year
+    worth      the smallest change of the trend that is worth a joinpoint, such as 0.5 for half a percentage point a year
+    draws      how often to shuffle or to resample. The usual numbers are 4,499 and 5,001, as in Joinpoint
     """
-    by, leave_out, parts = [by] if isinstance(by, str) else list(by or []), list(leave_out), []
-    unnamed = int(data[by].isna().any(axis=1).sum()) if by else 0
-    if unnamed:
-        raise ValueError(f"The {' or '.join(map(str, by))} is empty on {unnamed} of the rows. "
-                         "Fill it in, for example with ffill() if the cells were merged.")
-    names = data[by].astype(str).agg(", ".join, axis=1) if by else pd.Series("All", data.index)
+    rules = ("wbic", "bic", "bic3", "mbic", "data", "shuffle")
+    if not isinstance(choose, (int, np.integer)) and choose not in rules:
+        raise ValueError(f"choose is a number of joinpoints or one of {', '.join(rules)}.")
+    if scale not in ("log", "linear") or intervals not in ("parametric", "resampled"):
+        raise ValueError('scale is "log" or "linear", and intervals is "parametric" or "resampled".')
+    if scale == "linear" and jump is not None:
+        raise ValueError("The jump is a ratio, so it needs the log scale.")
+    leave_out, parts, names = list(leave_out), [], _named(data, by)
     for name, rows in data[data[rate].notna()].groupby(names, sort=False):
         rows = rows.sort_values(year)
         use = rows[~rows[year].isin(leave_out)]
-        n, zero, twice = len(use), use.loc[use[rate] <= 0, year], use.loc[use[year].duplicated(), year]
+        n, zero, twice = len(use), use.loc[use[rate] <= 0, year] if scale == "log" else (), use.loc[use[year].duplicated(), year]
         if len(twice):
             raise ValueError(f"{name} has two rows for {twice.iloc[0]}. Add the column that tells them apart to by.")
         if n < 4 or len(zero):
             reason = "needs at least 4 years with a rate" if n < 4 else f"has a rate of 0 in {zero.iloc[0]}, which has no logarithm"
             warnings.warn(f"{name} {reason}, so it was skipped.", stacklevel=2)
             continue
+        if jump is not None and not 2 <= (use[year] < jump).sum() <= n - 2:
+            raise ValueError(f"{name} needs at least 2 years before {jump} and 2 from then on.")
 
         weighted = se in use and (use[se] > 0).all()
-        s = Series(use[year], use[rate], use[se] if weighted else None)
-        room = max(0, min(room_for(n, least, least), (n - 3) // 3))
-        fixed = isinstance(choose, int)
-        models = search(s, min(room, choose if fixed else usual_most(n) if most is None else most), least, least)
+        model = lambda phi: Series(use[year], use[rate], use[se] if weighted else None, scale, phi, jump, ratio, ratio_se, finer)
+        s = model(0.0 if phi == "estimate" else phi)
+        room = max(0, min(room_for(n, least, least), (n - s.parameters - 1) // 3))
+        fixed, rule = isinstance(choose, (int, np.integer)), dict(ends=least, between=least)
+        limit = min(room, choose if fixed else usual_most(n) if most is None else most)
+        if phi == "estimate":
+            s = model(carry_over(search(s, min(room, usual_most(n) if most is None else most), least, least)[-1]))
+        models = search(s, limit, least, least)
         if fixed:
             k = models[-1].k
         elif choose == "shuffle":
-            k, _ = choose_by_shuffling(s, models, alpha, seed, ends=least, between=least)
+            k, _ = choose_by_shuffling(s, models, alpha, seed, draws=draws or 4499, **rule)
         else:
-            k = int(score(s, models)[choose].idxmin())
+            k = choose_by_data(s, models) if choose == "data" else int(score(s, models)[choose].idxmin())
+        while worth and not fixed and k and (describe(s, models[k])[0].apc.diff().abs() < worth).any():
+            k -= 1
 
-        segments = describe(s, models[k])
-        averages, since = [average(segments)], s.x[-1] - (recent or 1) + 1
+        (segments, links, gap), linear = describe(s, models[k]), scale == "linear"
+        stretches, since = [(s.x[0], s.x[-1])], s.x[-1] - (recent or 1) + 1
         if recent and since > s.x[0]:
-            averages.append(average(segments, since))
+            stretches.append((since, s.x[-1]))
+        for start, end in periods:
+            if not s.x[0] <= start < end <= s.x[-1]:
+                raise ValueError(f"{name} has no trend from {start} to {end}.")
+            stretches.append((start, end))
+        averages = pd.DataFrame([average(segments, *years, links, linear) for years in stretches])
+        places = pd.DataFrame(place_intervals(s, models[k], **rule), columns=["year", "low", "high"])
+        if intervals == "resampled":
+            per, parts_of = (lambda v: v) if linear else percent, resample(s, models[k], stretches, draws=draws or 5001, **rule)
+            for table, column, found in ((segments, per, parts_of[0]), (places, None, parts_of[1]), (averages, per, parts_of[2])):
+                for side in ("low", "high"):
+                    table[side] = [column(v[side]) if column else v[side] for v in found]
+                if column:
+                    table["p"] = [v["p"] for v in found]
+            segments["significant"] = segments.p < 0.05
+            if parts_of[3]:
+                gap |= {"low": np.exp(parts_of[3]["low"]), "high": np.exp(parts_of[3]["high"]), "p": parts_of[3]["p"]}
         yearly = pd.DataFrame({
             "year": rows[year], "rate": rows[rate], "se": rows[se] if se in rows else np.nan,
-            "trend": trend_at(segments, rows[year]), "left_out": rows[year].isin(leave_out),
+            "trend": trend_at(segments, rows[year], gap, linear), "left_out": rows[year].isin(leave_out),
         })
-        parts.append((name, segments, pd.DataFrame(averages), yearly))
-    return _gather(parts)
+        parts.append((name, segments, averages, yearly, places, pd.DataFrame([gap] if gap else [], columns=["at", "first", "ratio", "low", "high", "p"])))
+    return _gather(parts, scale)
+
+
+def compare_trends(data, by, first, second, joinpoints, year="year", rate="rate", se="se", leave_out=(), least=2,
+                   scale="log", phi=0.0, draws=4499, seed=7160):
+    """Do two groups have the same trend? Returns a table with two tests, each with F and p.
+
+    same      one line for both groups
+    parallel  lines that run side by side, so that both rates change equally fast
+    joinpoints is how many both groups get, such as the larger of the two numbers that fit_trends found.
+    """
+    names, pair = _named(data, by), []
+    for name in (first, second):
+        rows = data[(names == name) & data[rate].notna() & ~data[year].isin(list(leave_out))].sort_values(year)
+        if rows.empty:
+            raise ValueError(f"There is no group called {name}. The groups are {', '.join(names.unique())}.")
+        pair.append(rows)
+    shared = sorted(set(pair[0][year]) & set(pair[1][year]))
+    pair = [rows[rows[year].isin(shared)] for rows in pair]
+    weighted = all(se in rows and (rows[se] > 0).all() for rows in pair)
+    a, b = (Series(rows[year], rows[rate], rows[se] if weighted else None, scale, phi) for rows in pair)
+    k = min(joinpoints, room_for(a.n, least, least))
+    return pd.DataFrame([compare(a, b, test, k, least, least, draws, seed) for test in ("same", "parallel")])
 
 
 # ---- results from Joinpoint ----
@@ -482,7 +825,8 @@ def read_joinpoint(data, apc=None, aapc=None, left_out=()):
         # A year without a percent change that is not a joinpoint was left out. Version 6.0.0 leaves the changes of whole groups out.
         alone = empty & ~points.year.isin([*segments["from"], *segments["to"]]) & (empty.mean() < 0.5)
         yearly = points[["year", "rate", "se"]].assign(trend=trend_at(segments, points.year), left_out=points.gone | beyond | alone | points.year.isin(left_out))
-        parts.append((name, segments, pd.DataFrame(means.get(name, []), columns=["from", "to", "aapc", "low", "high", "p"]), yearly))
+        turns = pd.DataFrame({"year": segments["from"].iloc[1:].to_numpy()}).assign(low=np.nan, high=np.nan)
+        parts.append((name, segments, pd.DataFrame(means.get(name, []), columns=["from", "to", "aapc", "low", "high", "p"]), yearly, turns, pd.DataFrame()))
     return _gather(parts)
 
 
@@ -495,9 +839,9 @@ MARKERS = ["o", "s", "^", "D"]
 INK, SOFT, LINE, REST, MID = "#1b1b1f", "#5d5d66", "#e3e3e8", "#c9c9d1", "#8f8f99"
 
 
-def signed(value):
+def signed(value, digits=1):
     """One decimal, with a real minus sign."""
-    return ("\u2212" if round(value, 1) < 0 else "") + f"{abs(value):.1f}"
+    return ("\u2212" if round(value, digits) < 0 else "") + f"{abs(value):.{digits}f}"
 
 
 def _rate_ticks(low, high, kind, most):
@@ -605,10 +949,12 @@ WORDS = {
     "en": {
         "rate": "Rate", "observed": "Observed rate", "fitted": "Fitted trend", "not_sure": "Not significant", "some": "Some years", "and": " and ",
         "out": ", left out of the trend", "change": "Percent change per year", "below": "The numbers under each chart are the percent change per year.",
+        "slope": "Change in the rate per year", "slope_below": "The numbers under each chart are the change in the rate per year.", "new_way": "Counted in a new way from ",
     },
     "es": {
         "rate": "Tasa", "observed": "Tasa observada", "fitted": "Tendencia estimada", "not_sure": "No significativo", "some": "Algunos años", "and": " y ",
         "out": ", fuera de la tendencia", "change": "Cambio porcentual anual", "below": "Los números debajo de cada gráfica son el cambio porcentual anual.",
+        "slope": "Cambio de la tasa por año", "slope_below": "Los números debajo de cada gráfica son el cambio de la tasa por año.", "new_way": "Otra forma de contar desde ",
     },
 }
 
@@ -629,6 +975,10 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
         raise ValueError('The language is "en" or "es".')
     say = WORDS[language]
     groups = [(g, trends.yearly[trends.yearly.group == g], trends.segments[trends.segments.group == g]) for g in trends.groups]
+    linear, jumps = trends.scale == "linear", {g: trends.jump(g) for g in trends.groups}
+    height = lambda g, years: trend_at(g[2], years, jumps[g[0]], linear)
+    # Percent changes have one decimal. A change in the rate itself can be small, so it gets as many as the largest one needs.
+    digits = min(5, max(1, 1 - floor(log10(trends.segments.apc.abs().max() or 1)))) if linear else 1
     if highlight is not None and highlight not in trends.groups:
         raise ValueError(f"There is no group called {highlight}. The groups are {', '.join(trends.groups)}.")
     many = layout == "many" or (layout == "auto" and highlight is None and len(groups) > 5)
@@ -659,7 +1009,8 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
     stars = changes and any(q.significant.any() for _, _, q in told)
     hollow = changes and any(not q.significant.all() for _, _, q in told)
     left = (say["some"] if len(out) > 3 else (say["and"] if len(out) < 3 else ", ").join(map(str, out))) + say["out"]
-    key = [("dot", say["observed"]), ("ring", left if out else ""), ("line", say["fitted"]), ("open", say["not_sure"] if hollow else ""), ("", "* p < 0.05" if stars else "")]
+    cuts = sorted({int(jumps[g[0]]["first"]) for g in told if jumps[g[0]] is not None})
+    key = [("dot", say["observed"]), ("ring", left if out else ""), ("line", say["fitted"]), ("cut", say["new_way"] + ", ".join(map(str, cuts)) if cuts else ""), ("open", say["not_sure"] if hollow else ""), ("", "* p < 0.05" if stars else "")]
     rows, x = [[]], 0.0
     for mark, words in key:
         if words:
@@ -694,14 +1045,21 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
             at = min(max(at, half - over), wide - half + over)
             pen.page.plot([left + (year - first + edge) / (last - first + 2 * edge) * wide] * 2, [top + tall + 3 * u, top + tall + 7 * u], color=MID, lw=0.75 * text / 9)
             pen.put(pen.page, left + at, top + tall + 9 * u + body * 0.8, str(int(year)), color=SOFT, ha="center", va="baseline")
-        for _, _, segments in behind:
-            fine = np.linspace(first, last, 80)
-            fine = fine[(fine >= segments["from"].iloc[0]) & (fine <= segments["to"].iloc[-1])]
-            ax.plot(fine, trend_at(segments, fine), color=REST, lw=0.9 * text / 9, zorder=1)
-        for (name, yearly, segments), (color, dash, marker) in shown:
-            pale = color == REST
+        def line(g, **look):
+            """The fitted trend. A jump breaks it in two."""
+            segments, jump = g[2], jumps[g[0]]
             fine = np.unique(np.r_[np.linspace(segments["from"].iloc[0], segments["to"].iloc[-1], 120), segments["from"]])
-            ax.plot(fine, trend_at(segments, fine), color=color, ls=dash, lw=(1.1 if pale else 1.75) * text / 9, zorder=2 if pale else 3, solid_capstyle="round", label=name)
+            parts = [fine] if jump is None else [np.r_[fine[fine < jump["at"]], jump["at"]], np.r_[jump["at"] + 1e-9, fine[fine > jump["at"]]]]
+            for i, part in enumerate(parts):
+                ax.plot(part, height(g, part), **look, **({"label": g[0]} if not i and look["color"] != REST else {}))
+
+        for g in behind:
+            line(g, color=REST, lw=0.9 * text / 9, zorder=1)
+        for at in {jumps[g[0]]["at"] for g, (color, *_) in shown if color != REST and jumps[g[0]] is not None}:
+            ax.axvline(at, color=MID, lw=0.75 * text / 9, ls=(0, (5, 3)), zorder=1)
+        for g, (color, dash, marker) in shown:
+            yearly, pale = g[1], color == REST
+            line(g, color=color, ls=dash, lw=(1.1 if pale else 1.75) * text / 9, zorder=2 if pale else 3, solid_capstyle="round")
             dense = min(1, wide / max(1, last - first) / (13 * u))
             size = 4.1 * (0.55 + 0.45 * dense) * text / 9
             dots, rings = yearly[~yearly.left_out], yearly[yearly.left_out]
@@ -711,13 +1069,13 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
         own = [g for g, (color, *_) in shown if color != REST]
         if len(own) == 1 and changes:  # with one group in color, a thin line leads from each joinpoint to its year
             turns = own[0][2]["from"].iloc[1:]
-            ax.vlines(turns, ticks[1], trend_at(own[0][2], turns), color=MID, lw=0.75 * text / 9, ls=(0, (2, 2.5)), zorder=1)
+            ax.vlines(turns, ticks[1], height(own[0], turns), color=MID, lw=0.75 * text / 9, ls=(0, (2, 2.5)), zorder=1)
         return ax
 
     def timeline(top, left, wide, segments, color):
         """When the trend changed, and the percent change per year in between. Returns the middle of the bars."""
         at = lambda year: left + inside + (year - first) / max(1, last - first) * (wide - 2 * inside)
-        labels = [signed(a) + ("*" if star else "") for a, star in zip(segments.apc, segments.significant)]
+        labels = [signed(a, digits) + ("*" if star else "") for a, star in zip(segments.apc, segments.significant)]
         start, end = left + inside - 6 * u, left + wide - inside + 6 * u
         size = pen.body if sum(pen.width(t, bold=True) + 5 * u for t in labels) <= end - start else pen.small
         base, y = top + body * 0.84, top + body * 0.84 + 5 * u
@@ -727,8 +1085,8 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
             rim = 0 if q.significant else 0.6 * u
             pen.page.add_patch(Rectangle((a + rim, y + rim), b - a - 2 * rim, bar - 2 * rim, facecolor=color if q.significant else "white", edgecolor=color, lw=0 if q.significant else 1.2 * u * 72))
             pen.put(pen.page, middle, base, words, size, ha="center", va="baseline", weight="bold")
-        turns = [str(int(t)) for t in segments["from"].iloc[1:]]
-        for words, middle in zip(turns, _spread([at(int(t)) for t in turns], [pen.width(t, pen.small) for t in turns], start, end, 4 * u)):
+        turns = [f"{t:.5g}" for t in segments["from"].iloc[1:]]
+        for words, middle in zip(turns, _spread([at(float(t)) for t in segments["from"].iloc[1:]], [pen.width(t, pen.small) for t in turns], start, end, 4 * u)):
             pen.put(pen.page, middle, y + bar + small * 1.02, words, pen.small, SOFT, ha="center", va="baseline")
         return y + bar / 2
 
@@ -736,7 +1094,7 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
         single = len(groups) == 1
         names = [[] if single else pen.wrap(g[0], max(inner * 0.2, min(inner * 0.3, 150 * u))) for g in groups]
         name_room = 4 * u if single else max(pen.width(line, bold=highlight == g[0]) for g, lines in zip(groups, names) for line in lines) + 12 * u
-        ends = [trend_at(g[2], [g[2]["to"].iloc[-1]])[0] for g in groups]
+        ends = [height(g, [g[2]["to"].iloc[-1]])[0] for g in groups]
         order = [i for i in np.argsort(ends)[::-1] if highlight in (None, groups[i][0])]
         extra = [max(0, len(n) * body * 1.12 + 6 * u - deep) for n in names]
         under = years_room + (13 * u + pen.small * pen.line + sum(deep + extra[i] for i in order) if changes else 0)
@@ -760,7 +1118,7 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
         y = top + high_up + years_room
         if changes:
             y += 10 * u
-            pen.put(pen.page, left, y + small * 0.8, say["change"], pen.small, SOFT, va="baseline")
+            pen.put(pen.page, left, y + small * 0.8, say["slope" if linear else "change"], pen.small, SOFT, va="baseline")
             y += pen.small * pen.line + 3 * u
             for i in order:
                 middle = timeline(y + extra[i] / 2, left, wide, groups[i][2], look(i)[0])
@@ -777,7 +1135,7 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
         tops = [max(len(n) for n in names[i * columns:(i + 1) * columns]) * body * 1.18 + 5 * u for i in range(lanes)]
         tall, under = max(84 * u, min(170 * u, wide * 0.72)), years_room + (4 * u + deep if changes else 6 * u)
         ticks = _rate_ticks(low, high, axis, max(2, min(4, int(tall / (2.6 * body)))))
-        note = pen.wrap(say["below"], inner - edge, pen.small) if changes else []
+        note = pen.wrap(say["slope_below" if linear else "below"], inner - edge, pen.small) if changes else []
         told_room = len(note) * pen.small * pen.line + 4 * u if note else 0
         pen.sheet(width, 2 * pad + head + sum(tops) + lanes * (tall + under) + told_room + foot)
         y = pad + head
@@ -814,6 +1172,8 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
                 pen.page.plot(pad + x + 8 * u, middle, "o", ms=4.2 * text / 9, color=tint, mfc=tint if mark == "dot" else "white", mec=tint, mew=0 if mark == "dot" else text / 9)
             elif mark == "line":
                 pen.page.plot([pad + x, pad + x + 15 * u], [middle, middle], color=tint, lw=1.75 * text / 9, solid_capstyle="round")
+            elif mark == "cut":
+                pen.page.plot([pad + x + 8 * u] * 2, [middle - small * 0.62, middle + small * 0.62], color=MID, lw=0.75 * text / 9, ls=(0, (5, 3)))
             elif mark == "open":
                 pen.page.add_patch(Rectangle((pad + x + 0.6 * u, middle - bar / 2 + 0.6 * u), 14 * u, bar - 1.2 * u, facecolor="white", edgecolor=tint, lw=1.2 * u * 72))
             pen.put(pen.page, pad + x + (20 * u if mark else 0), y + small * 0.84, words, pen.small, SOFT, va="baseline")

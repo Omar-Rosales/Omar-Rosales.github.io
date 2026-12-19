@@ -1,5 +1,6 @@
 // Draws the figure as one SVG, at any size. The same drawing is shown on the page and saved to a file.
 // Under the rates, a timeline shows when each group's trend changed and the percent change per year in between.
+import { rateAt as height } from './trends.js';
 import { t } from './words.js';
 
 export const COLORS = ['#2b50c8', '#d95f02', '#00998a', '#4a148c', '#8e1526', '#9b6ef3', '#55555f', '#0f2a5c'];
@@ -12,6 +13,8 @@ const r1 = v => +v.toFixed(2);
 export const signed = (v, digits = 1) => { const size = Math.abs(v).toFixed(digits); return (v < 0 && +size ? '\u2212' : '') + size; };
 const year = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
 export const sure = q => q.sure ?? q.p < .05;
+// Percent changes have one decimal. A change in the rate itself can be small, so it gets as many as the largest one needs.
+export const digitsOf = segments => { const big = Math.max(0, ...segments.filter(q => q.linear).map(q => Math.abs(q.apc))); return big ? Math.min(5, Math.max(1, 1 - Math.floor(Math.log10(big)))) : 1; };
 
 // ---- scales ----
 
@@ -80,7 +83,7 @@ function spread(items, from, to, gap) {
 
 // ---- the drawing ----
 
-// groups: [{ name, points: [{ year, rate, out }], segments: [{ from, to, start, slope, apc, p }] }]
+// groups: [{ name, points: [{ year, rate, out }], segments: [{ from, to, start, slope, apc, p, linear }], jump: { at, first, ratio } }]
 // look: { title, unit, source, layout: 'one' | 'many', axis: 'auto' | 'zero' | 'fit' | 'log', colors: 'color' | 'grey', focus, timeline, key }
 // size: { width, height, text, least, share }, where a missing height means as tall as the drawing needs.
 // share is how much of a fixed height the chart itself should get
@@ -105,7 +108,7 @@ function compose(groups, look, size, measure) {
 
   // ---- what the scales have to cover ----
   const shown = groups.flatMap(g => g.points), years = shown.map(p => p.year), from = Math.min(...years), to = Math.max(...years);
-  const endOf = g => rateAt(g, Math.min(to, g.segments.at(-1).to)), rateAt = (g, y) => { const q = g.segments.find(q => y <= q.to + 1e-9) || g.segments.at(-1); return Math.exp(q.start + q.slope * (y - q.from)); };
+  const endOf = g => rateAt(g, Math.min(to, g.segments.at(-1).to)), rateAt = (g, y) => height(g.segments, y, g.jump), linear = groups.some(g => g.segments.some(q => q.linear)), places = digitsOf(groups.flatMap(g => g.segments));
   const heights = [...shown.map(p => p.rate), ...groups.flatMap(g => g.segments.flatMap(q => [rateAt(g, q.from), rateAt(g, q.to)]))].filter(v => v > 0), lo = Math.min(...heights), hi = Math.max(...heights);
 
   // ---- top: the title and the unit ----
@@ -119,7 +122,8 @@ function compose(groups, look, size, measure) {
   const told = focus ? groups.filter(g => g.name === focus) : groups, star = told.some(g => g.segments.some(sure)), hollow = told.some(g => g.segments.some(q => !sure(q)));
   const left = [...new Set(told.flatMap(g => g.points.filter(p => p.out).map(p => p.year)))].sort((a, b) => a - b);
   const leftText = t.leftOut(left.length > 3 ? null : left.map(year).join(left.length === 2 ? t.and('') : ', '));
-  const key = look.key === false ? [] : [['dot', t.observed], left.length && ['ring', leftText], ['line', t.fitted], look.timeline !== false && hollow && ['open', t.notSure], look.timeline !== false && star && ['', '* p < 0.05']].filter(Boolean);
+  const cuts = [...new Set(told.filter(g => g.jump).map(g => g.jump.first))];
+  const key = look.key === false ? [] : [['dot', t.observed], left.length && ['ring', leftText], ['line', t.fitted], cuts.length && ['cut', t.newWay(cuts.length > 1 ? null : year(cuts[0]))], look.timeline !== false && hollow && ['open', t.notSure], look.timeline !== false && star && ['', '* p < 0.05']].filter(Boolean);
   const keyRows = [[]]; let x = 0;
   for (const [mark, text] of key) { const w = (mark ? 20 * s : 0) + measure(text, small) + 16 * s; if (x && x + w - 16 * s > W) { keyRows.push([]); x = 0; } keyRows.at(-1).push({ mark, text, x }); x += w; }
   const source = look.source ? wrap(look.source, W, small, false, measure, 4) : [];
@@ -128,7 +132,7 @@ function compose(groups, look, size, measure) {
   // ---- the timeline of one group ----
   const timeline = look.timeline !== false, bar = 4.2 * s, rowTall = b * 1.02 + 4 * s + bar + small * 1.25 + 8 * s;
   function row(g, p, x0, x1, at, top) {
-    const right = x1 + 6 * s, leftEdge = x0 - 6 * s, text = q => signed(q.apc) + (sure(q) ? '*' : ''), z = g.segments.reduce((sum, q) => sum + measure(text(q), b, true) + 5 * s, 0) > right - leftEdge ? small : b;
+    const right = x1 + 6 * s, leftEdge = x0 - 6 * s, text = q => signed(q.apc, places) + (sure(q) ? '*' : ''), z = g.segments.reduce((sum, q) => sum + measure(text(q), b, true) + 5 * s, 0) > right - leftEdge ? small : b;
     const base = top + b * .84, barY = base + 5 * s;
     const labels = spread(g.segments.map(q => ({ q, at: (at(q.from) + at(q.to)) / 2, size: measure(text(q), z, true) })), leftEdge, right, 5 * s);
     g.segments.forEach((q, i) => {
@@ -152,13 +156,22 @@ function compose(groups, look, size, measure) {
       if (labelsLeft) put(tickText(v), x0 - 6 * s, up(v) + b * .34, { anchor: 'end', fill: SOFT });
     }
     for (const y of yearsShown) { const xt = at(y); out.push(`<path d="M${r1(xt)} ${r1(bottom + 3 * s)}v${r1(4 * s)}" stroke="#8f8f99" stroke-width="${r1(s)}"/>`); const w = measure(year(y), b) / 2, over = tight ? 0 : 10 * s; put(year(y), Math.min(Math.max(xt, x0 + w - over), x1 - w + over), bottom + 9 * s + b * .8, { anchor: 'middle', fill: SOFT }); }
-    const curve = g => g.segments.map(q => { const n = Math.max(1, Math.ceil((q.to - q.from) * 2)), pts = []; for (let i = 0; i <= n; i++) { const yy = q.from + (q.to - q.from) * i / n; pts.push(`${r1(at(yy))} ${r1(up(Math.exp(q.start + q.slope * (yy - q.from))))}`); } return pts.join('L'); }).join('L');
+    // A jump breaks the line in two
+    const curve = g => {
+      const parts = [[]], cut = g.jump?.at, dot = (v, rate) => { if (rate > 0 || look.axis !== 'log') parts.at(-1).push(`${r1(at(v))} ${r1(up(rate))}`); };
+      for (const q of g.segments) {
+        const n = Math.max(1, Math.ceil((q.to - q.from) * 2)), list = Array.from({ length: n + 1 }, (_, i) => q.from + (q.to - q.from) * i / n);
+        for (const [i, v] of list.entries()) { if (i && cut > list[i - 1] && cut <= v) { const was = rateAt(g, cut); dot(cut, was); parts.push([]); dot(cut, was * g.jump.ratio); if (cut === v) continue; } dot(v, rateAt(g, v)); }
+      }
+      return parts.filter(p => p.length).map(p => 'M' + p.join('L')).join('');
+    };
+    for (const cut of new Set(list.filter(([g, p]) => g.jump && !p.off).map(([g]) => g.jump.at))) out.push(`<path d="M${r1(at(cut))} ${r1(top)}V${r1(bottom)}" stroke="#8f8f99" stroke-width="${r1(s)}" stroke-dasharray="${r1(5 * s)} ${r1(3 * s)}"/>`);
     // With one group in color, a thin line leads from each joinpoint down to its year
     const bold = list.filter(([, p]) => !p.off);
     if (bold.length === 1 && timeline) for (const q of bold[0][0].segments.slice(1)) { const xt = r1(at(q.from)); out.push(`<path d="M${xt} ${r1(up(rateAt(bold[0][0], q.from)))}V${r1(bottom)}" stroke="#8f8f99" stroke-width="${r1(s)}" stroke-dasharray="${r1(2 * s)} ${r1(2.5 * s)}"/>`); }
-    for (const g of behind) out.push(`<path d="M${curve(g)}" fill="none" stroke="${REST}" stroke-width="${r1(1.2 * s)}"/>`);
+    for (const g of behind) out.push(`<path d="${curve(g)}" fill="none" stroke="${REST}" stroke-width="${r1(1.2 * s)}"/>`);
     const order = [...list].sort((a, b) => !!b[1].off - !!a[1].off);
-    for (const [g, p] of order) out.push(`<path d="M${curve(g)}" fill="none" stroke="${p.color}" stroke-width="${r1((p.off ? 1.5 : 2.3) * s)}" stroke-linejoin="round" stroke-linecap="round"${p.dash ? ` stroke-dasharray="${p.dash.split(' ').map(d => r1(d * s)).join(' ')}"` : ''}/>`);
+    for (const [g, p] of order) out.push(`<path d="${curve(g)}" fill="none" stroke="${p.color}" stroke-width="${r1((p.off ? 1.5 : 2.3) * s)}" stroke-linejoin="round" stroke-linecap="round"${p.dash ? ` stroke-dasharray="${p.dash.split(' ').map(d => r1(d * s)).join(' ')}"` : ''}/>`);
     // Dots shrink when there are many years, so that the line stays visible between them
     const dense = Math.min(1, (x1 - x0) / (to - from || 1) / (13 * s)), ringed = dense < .75 ? 0 : .9 * s;
     for (const [g, p] of order) for (const o of g.points) {
@@ -194,7 +207,7 @@ function compose(groups, look, size, measure) {
     }
     y = bottom + yearRoom;
     if (timeline) {
-      y += 10 * s; put(t.perYear, x0, y + small * .8, { size: small, fill: SOFT }); y += small * line + 3 * s;
+      y += 10 * s; put(linear ? t.slopePerYear : t.perYear, x0, y + small * .8, { size: small, fill: SOFT }); y += small * line + 3 * s;
       for (const [g, p] of rows) {
         const more = extra(g), mid = row(g, p, x0 + inside, x1 - inside, at, y + more / 2);
         if (!single) { const n = names.find(n => n.g === g); n.lines.forEach((l, i) => put(l, x1 + 10 * s, mid + (i - (n.lines.length - 1) / 2) * b * 1.12 + b * .34, { bold: !!focus })); }
@@ -207,7 +220,7 @@ function compose(groups, look, size, measure) {
     let columns = fits; for (let c = fits; c >= Math.max(1, Math.ceil(fits * .6)); c--) if (waste(c) < waste(columns)) columns = c;
     const lanes = Math.ceil(list.length / columns), wide = (W - x0 - gap * (columns - 1)) / columns, names = list.map(g => wrap(g.name, wide, b, true, measure, 3));
     const heads = Array.from({ length: lanes }, (_, l) => Math.max(...names.slice(l * columns, (l + 1) * columns).map(n => n.length)) * b * 1.18 + 5 * s), under = yearRoom + (timeline ? 4 * s + rowTall : 6 * s);
-    const note = timeline ? wrap(t.perYearBelow, W - x0, small, false, measure) : [], heading = note.length ? note.length * small * line + 4 * s : 0, free = size.height ? size.height - y - foot - heading : 0, tall = size.height ? Math.max(50 * s, (free - heads.reduce((a, h) => a + h, 0)) / lanes - under) : Math.max(84 * s, Math.min(170 * s, wide * .72));
+    const note = timeline ? wrap(linear ? t.slopePerYearBelow : t.perYearBelow, W - x0, small, false, measure) : [], heading = note.length ? note.length * small * line + 4 * s : 0, free = size.height ? size.height - y - foot - heading : 0, tall = size.height ? Math.max(50 * s, (free - heads.reduce((a, h) => a + h, 0)) / lanes - under) : Math.max(84 * s, Math.min(170 * s, wide * .72));
     const scale = rateScale(lo, hi, look.axis, Math.max(2, Math.min(4, Math.floor(tall / (2.6 * b)))));
     plot = tall * lanes;
     list.forEach((g, i) => {
@@ -230,6 +243,7 @@ function compose(groups, look, size, measure) {
       if (k.mark === 'dot') out.push(mark(0, k.x + 8 * s, cy, 2.8 * s, keyColor, '#fff', 0));
       if (k.mark === 'ring') out.push(mark(0, k.x + 8 * s, cy, 2.9 * s, '#fff', keyColor, 1.3 * s));
       if (k.mark === 'line') out.push(`<path d="M${r1(k.x)} ${r1(cy)}h${r1(15 * s)}" stroke="${keyColor}" stroke-width="${r1(2.3 * s)}" stroke-linecap="round"/>`);
+      if (k.mark === 'cut') out.push(`<path d="M${r1(k.x + 8 * s)} ${r1(cy - small * .62)}v${r1(small * 1.24)}" stroke="#8f8f99" stroke-width="${r1(s)}" stroke-dasharray="${r1(5 * s)} ${r1(3 * s)}"/>`);
       if (k.mark === 'open') out.push(`<rect x="${r1(k.x + .6 * s)}" y="${r1(cy - bar / 2 + .6 * s)}" width="${r1(14 * s)}" height="${r1(bar - 1.2 * s)}" rx="${r1(.6 * s)}" fill="#fff" stroke="${keyColor}" stroke-width="${r1(1.2 * s)}"/>`);
       put(k.text, k.x + (k.mark ? 20 * s : 0), y + small * .84, { size: small, fill: SOFT });
     }

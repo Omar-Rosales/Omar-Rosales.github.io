@@ -22,7 +22,7 @@ function beta(x, a, b) {
 }
 // log of the gamma function at whole and half numbers, the only ones a t distribution needs
 const halves = [NaN, Math.log(Math.PI) / 2, 0];
-function logGamma(a) { const k = Math.round(a * 2); for (let i = halves.length; i <= k; i++) halves[i] = halves[i - 2] + Math.log((i - 2) / 2); return halves[k]; }
+export function logGamma(a) { const k = Math.round(a * 2); for (let i = halves.length; i <= k; i++) halves[i] = halves[i - 2] + Math.log((i - 2) / 2); return halves[k]; }
 const logBeta = (a, b) => logGamma(a) + logGamma(b) - logGamma(a + b);
 // Chance of a t value, or a normal value, at least this far from zero in either direction
 export const tTail = (t, df) => beta(df / (df + t * t), df / 2, .5);
@@ -38,6 +38,9 @@ function inverse(tail, p) {
   for (let i = 0; i < 200 && hi - lo > 1e-14 * hi; i++) { const mid = (lo + hi) / 2; if (tail(mid) > p) lo = mid; else hi = mid; }
   return (lo + hi) / 2;
 }
+// Chance of an F value at least this large, and the value that only a share of 1 - level goes over
+export const fTail = (f, a, b) => f <= 0 ? 1 : beta(b / (b + a * f), b / 2, a / 2);
+export const fLimit = (a, b, level = .95) => inverse(f => fTail(f, a, b), 1 - level);
 const known = new Map();
 export const tLimit = (df, level = .95) => { const k = df + '/' + level; if (!known.has(k)) known.set(k, inverse(t => tTail(t, df), 1 - level)); return known.get(k); };
 const Z95 = 1.959963984540054;
@@ -64,46 +67,74 @@ function solve(columns, y) {
 }
 const hinge = (x, at) => x.map(v => Math.max(0, v - at));
 
-// Gets a series ready. With standard errors, each point counts according to how sure its rate is.
-export function prepare(years, rates, errors) {
-  const x = Float64Array.from(years), mid = x.reduce((a, b) => a + b, 0) / x.length, n = x.length;
-  const root = Float64Array.from(rates, (r, i) => errors ? r / errors[i] : 1), y = Float64Array.from(rates, Math.log);
-  const weigh = v => Float64Array.from(v, (a, i) => a * root[i]), ones = weigh(x.map(() => 1)), line = weigh(x.map(v => v - mid)), z = weigh(y);
-  const basis = [unit(ones)]; basis.push(unit(strip(line, basis)));
-  return { n, x, y, z, mid, root, weigh, ones, line, basis };
+// Gets a series ready. With standard errors, each point counts according to how sure its rate is. The options:
+// scale   "log" for a percent change per year, "linear" for a change in the rate itself
+// phi     how much of one year's chance error is still there a year later, from 0 to 1
+// jump    the first year that was counted in a new way. The size of the jump is estimated
+// ratio   how many the new way counts for each one that the old way did, when it is known, and spread, its standard error
+// finer   how many places between two years a joinpoint can have. With 0 it is always on a year
+export function prepare(years, rates, errors, { scale = 'log', phi = 0, jump, ratio, spread = 0, finer = 0 } = {}) {
+  const x = Float64Array.from(years), mid = x.reduce((a, b) => a + b, 0) / x.length, n = x.length, linear = scale === 'linear';
+  const old = i => ratio !== undefined && x[i] < jump, rate = i => old(i) ? rates[i] * ratio : rates[i];
+  const error = i => old(i) ? Math.hypot(errors[i] * ratio, rates[i] * spread) : errors[i];
+  const root = Float64Array.from(rates, (r, i) => !errors ? 1 : linear ? 1 / error(i) : rate(i) / error(i)), y = Float64Array.from(rates, (r, i) => linear ? rate(i) : Math.log(rate(i)));
+  // Errors that carry over from year to year are taken apart first, so that everything below can treat them as independent
+  const keep = Float64Array.from(x, (v, i) => i && phi ? phi ** (v - x[i - 1]) : 0);
+  const weigh = v => { const w = Float64Array.from(v, (a, i) => a * root[i]); if (phi) for (let i = n - 1; i > 0; i--) w[i] = (w[i] - keep[i] * w[i - 1]) / Math.sqrt(1 - keep[i] ** 2); return w; };
+  const ones = weigh(x.map(() => 1)), line = weigh(x.map(v => v - mid)), z = weigh(y), fixed = [ones, line];
+  if (jump !== undefined && ratio === undefined) fixed.push(weigh(x.map(v => v >= jump ? 1 : 0)));
+  const basis = []; for (const c of fixed) basis.push(unit(strip(c, basis)));
+  // A place between two years has a number between theirs, such as 5.5
+  const at = j => { const i = Math.floor(j); return j === i ? x[i] : x[i] + (j - i) * (x[i + 1] - x[i]); };
+  return { n, x, y, z, mid, root, weigh, ones, line, fixed, basis, at, finer, linear, phi, jump, ratio, hinge: j => weigh(hinge(x, at(j))), parameters: fixed.length };
 }
+// The years strictly before and after a place
+const before = j => Math.ceil(j), after = j => Math.floor(j) + 1;
+
+// Two sets can explain exactly as much, such as a bend right before or right after a jump. Then the earlier one counts,
+// so a set has to be better than the best one so far by more than rounding errors.
+const TIE = 1e-10;
 
 // Tries every allowed set of joinpoints and keeps the best one of each size.
 // Adding a joinpoint to a set takes only a few sums, because the sums for the rest of the set are kept.
 function grid(s, most, ends, between) {
-  const first = ends, last = s.n - 1 - ends, m = Math.max(0, last - first + 1);
-  const h = Array.from({ length: m }, (_, i) => strip(s.weigh(hinge(s.x, s.x[first + i])), s.basis));
-  const cross = h.map(a => Float64Array.from(h, b => dot(a, b)));
-  return { first, m, h, cross, step: between + 1, most: Math.min(most, roomFor(s.n, ends, between)) };
+  const spots = []; for (let i = 0; i < s.n - 1; i++) for (let f = 0; f <= s.finer; f++) { const j = i + f / (s.finer + 1); if (before(j) >= ends && s.n - after(j) >= ends) spots.push(j); }
+  const m = spots.length, h = spots.map(j => strip(s.hinge(j), s.basis)), cross = h.map(a => Float64Array.from(h, b => dot(a, b)));
+  // The first place after each one that leaves enough years in between
+  const next = spots.map(j => { let k = 0; while (k < m && before(spots[k]) - after(j) < between) k++; return k; });
+  return { spots, m, h, cross, next, most: Math.min(most, roomFor(s.n, ends, between)) };
+}
+// How many sets of each size there are. With places between years there can be billions, so that fewer joinpoints have to do.
+const LIMIT = 3e7;
+function affordable(g) {
+  let ways = new Array(g.m).fill(1), k = 0;
+  for (; k < g.most; k++) { if (k) { const sum = new Array(g.m + 1).fill(0); for (let i = g.m - 1; i >= 0; i--) sum[i] = sum[i + 1] + ways[i]; ways = g.next.map(j => sum[j]); } if (ways.reduce((a, b) => a + b, 0) > LIMIT) break; }
+  return k;
 }
 export function search(s, most, ends = 2, between = 2) {
-  const g = grid(s, most, ends, between), { m, cross, step } = g, rest = strip(s.z, s.basis), total = dot(rest, rest);
+  const g = grid(s, most, ends, between); if (s.finer) g.most = affordable(g); const { m, cross, next, spots } = g, rest = strip(s.z, s.basis), total = dot(rest, rest);
   const t = h => dot(h, rest), t0 = Float64Array.from(g.h, t), best = Array(g.most + 1).fill(-1), at = Array(g.most + 1).fill(null), rows = Array.from({ length: g.most }, () => new Float64Array(m)), u = [], path = [];
   best[0] = 0; at[0] = [];
-  (function add(d, from, gain) {
+  if (g.most) (function add(d, from, gain) {
     for (let i = from; i < m; i++) {
       let left = cross[i][i], v = t0[i];
       for (let l = 0; l < d; l++) { const r = rows[l][i]; left -= r * r; v -= r * u[l]; }
       if (!(left > 1e-12 * cross[i][i])) continue;
       const scale = Math.sqrt(left), now = gain + v * v / left; path[d] = i;
-      if (now > best[d + 1]) { best[d + 1] = now; at[d + 1] = path.slice(0, d + 1); }
-      if (d + 1 < g.most && i + step < m) {
+      if (now > best[d + 1] + TIE * total || !at[d + 1]) { best[d + 1] = now; at[d + 1] = path.slice(0, d + 1); }
+      if (d + 1 < g.most && next[i] < m) {
         const row = rows[d];
-        for (let j = i + step; j < m; j++) { let c = cross[i][j]; for (let l = 0; l < d; l++) c -= rows[l][i] * rows[l][j]; row[j] = c / scale; }
-        u[d] = v / scale; add(d + 1, i + step, now);
+        for (let j = next[i]; j < m; j++) { let c = cross[i][j]; for (let l = 0; l < d; l++) c -= rows[l][i] * rows[l][j]; row[j] = c / scale; }
+        u[d] = v / scale; add(d + 1, next[i], now);
       }
     }
   })(0, 0, 0);
-  return at.map((set, k) => {
-    if (!set) return null;
-    const joins = set.map(i => i + g.first), f = solve([s.ones, s.line, ...joins.map(i => s.weigh(hinge(s.x, s.x[i])))], s.z);
-    return { k, joins, b: f.b, sse: k ? f.sse : total, rest: f.rest };
-  }).filter(Boolean);
+  return at.map((set, k) => set && fitAt(s, set.map(i => spots[i]), k ? undefined : total)).filter(Boolean);
+}
+// The model with joinpoints at these places. b is the level, the first slope, the change of the slope at each joinpoint, and the jump
+export function fitAt(s, joins, total) {
+  const k = joins.length, f = solve([s.ones, s.line, ...joins.map(j => s.hinge(j)), ...s.fixed.slice(2)], s.z);
+  return { k, joins, b: f.b.slice(0, k + 2), jump: f.b[k + 2], sse: total ?? f.sse, rest: f.rest };
 }
 
 // ---- how many joinpoints ----
@@ -112,18 +143,36 @@ export function search(s, most, ends = 2, between = 2) {
 function bend(s, joins) {
   const edges = [-1, ...joins, s.n - 1];
   return Math.max(...joins.map((j, i) => {
-    const take = v => v.slice(edges[i] + 1, edges[i + 2] + 1), a = unit(take(s.ones)), basis = [a, unit(strip(take(s.line), [a]))];
-    const y = strip(take(s.z), basis), z = strip(take(s.weigh(hinge(s.x, s.x[j]))), basis);
+    const { basis, take } = near(s, edges, i), y = strip(take(s.z), basis), z = strip(take(s.hinge(j)), basis);
     return dot(y, z) ** 2 / (dot(y, y) * dot(z, z));
   }));
 }
-// BIC, the stricter BIC3, and the weighted BIC that sits between them. The lowest score wins.
+// The two segments around a joinpoint on their own, and what a straight line through both explains
+function near(s, edges, i) {
+  const take = v => v.slice(after(edges[i]), after(edges[i + 2])), basis = []; for (const c of s.fixed) { const v = strip(take(c), basis); if (dot(v, v) > 1e-12 * dot(take(c), take(c))) basis.push(unit(v)); }
+  return { take, basis };
+}
+// How plainly the weakest joinpoint of a model shows, measured against the scatter around the largest model
+function plainness(s, fit, scatter) {
+  const edges = [-1, ...fit.joins, s.n - 1];
+  return fit.k ? Math.min(...fit.joins.map((j, i) => { const { basis, take } = near(s, edges, i), z = strip(take(s.hinge(j)), basis); return fit.b[i + 2] ** 2 * dot(z, z) / scatter; })) : 0;
+}
+// BIC, the stricter BIC3, the weighted BIC that sits between them, and the modified BIC. The lowest score wins.
 export function score(s, fits) {
-  const cost = Math.log(s.n) / s.n;
+  const cost = Math.log(s.n) / s.n, p = s.parameters;
   return fits.map(f => {
-    const base = Math.log(f.sse / s.n), weight = f.k ? bend(s, f.joins) : 0;
-    return { ...f, weight, bic: base + (2 * f.k + 2) * cost, bic3: base + (3 * f.k + 2) * cost, wbic: base + ((2 + weight) * f.k + 2) * cost };
+    const base = Math.log(f.sse / s.n), weight = f.k ? bend(s, f.joins) : 0, bic = base + (2 * f.k + p) * cost, basis = []; let size = 0;
+    for (const c of [...s.fixed, ...f.joins.map(j => s.hinge(j))]) { const v = strip(c, basis); size += Math.log(dot(v, v)); basis.push(unit(v)); }
+    const mbic = s.n - f.k - 3 > 0 ? bic + size / s.n - 2 / s.n * logGamma((s.n - f.k - 3) / 2) - (f.k + 3) / s.n * Math.log(f.sse) : Infinity;
+    return { ...f, weight, bic, bic3: base + (3 * f.k + p) * cost, wbic: base + ((2 + weight) * f.k + p) * cost, mbic };
   });
+}
+const least = (fits, by) => fits.reduce((a, b) => b[by] < a[by] - 1e-12 ? b : a);
+// BIC finds small changes and BIC3 avoids false ones. Where they disagree, the data decide which of the two to trust.
+export function chooseByData(s, fits) {
+  const a = least(fits, 'bic'), b = least(fits, 'bic3'); if (a.k === b.k) return a.k;
+  const largest = fits.at(-1), scatter = largest.sse / (s.n - s.parameters - 2 * largest.k), one = plainness(s, a, scatter), two = plainness(s, b, scatter);
+  return Math.max(one, two) <= 10 || Math.abs(one - two) > 200 ? a.k : b.k;
 }
 
 // The same random numbers on every computer and in the Python version
@@ -131,9 +180,9 @@ export const dice = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.i
 
 // Is the bigger model better than shuffled residuals would make it look? Runs in small steps so that a page stays awake.
 export async function shuffleTest(s, small, big, { ends = 2, between = 2, draws = 4499, seed = 7160, level = 0, pause } = {}) {
-  const g = grid(s, big.k, ends, between), { m, cross, step } = g, want = small.sse / big.sse * (1 - 1e-12);
+  const g = grid(s, big.k, ends, between), { m, cross, next } = g, want = small.sse / big.sse * (1 - 1e-12);
   const fit = Float64Array.from(s.z, (v, i) => v - small.rest[i]), roll = dice(seed), order = Array(s.n);
-  let sets = 0; (function count(d, from) { if (d === big.k) { sets++; return; } for (let i = from; i < m; i++) count(d + 1, i + step); })(0, 0);
+  let sets = 0; (function count(d, from) { if (d === big.k) { sets++; return; } for (let i = from; i < m; i++) count(d + 1, next[i]); })(0, 0);
   const block = Math.max(8, Math.min(draws, 1024, Math.round(4e7 / (sets || 1))));
   // Room for the sums at every depth, made once because making it again and again takes most of the time
   const space = Array.from({ length: big.k }, () => ({ t: Array.from({ length: m }, () => new Float64Array(block)), gain: new Float64Array(block), u: new Float64Array(block) })), rows = Array.from({ length: big.k }, () => new Float64Array(m));
@@ -150,22 +199,22 @@ export async function shuffleTest(s, small, big, { ends = 2, between = 2, draws 
     }
     const best = (into, gain, t, u, r, size) => { for (let q = 0; q < p; q++) { const v = t[q] - r * u[q], now = gain[q] + v * v / size; if (now > into[q]) into[q] = now; } };
     (function add(d, from) {
-      const { t, gain, u } = space[d], last = d + 1 === big.k, next = space[d + 1];
+      const { t, gain, u } = space[d], last = d + 1 === big.k, deeper = space[d + 1];
       for (let i = from; i < m; i++) {
         let left = cross[i][i]; for (let l = 0; l < d; l++) left -= rows[l][i] ** 2;
         if (!(left > 1e-12 * cross[i][i])) continue;
         if (last) { best(many, gain, t[i], u, 0, left); continue; }
-        const scale = Math.sqrt(left), row = rows[d], ti = t[i], sum = next.gain;
+        const scale = Math.sqrt(left), row = rows[d], ti = t[i], sum = deeper.gain;
         for (let c = 0; c < p; c++) { u[c] = ti[c] / scale; sum[c] = gain[c] + u[c] * u[c]; }
         if (d + 1 === small.k) for (let c = 0; c < p; c++) if (sum[c] > few[c]) few[c] = sum[c];
-        for (let j = i + step; j < m; j++) {
+        for (let j = next[i]; j < m; j++) {
           let c = cross[i][j]; for (let l = 0; l < d; l++) c -= rows[l][i] * rows[l][j];
           const r = row[j] = c / scale;
           // The last joinpoint needs no sums of its own, only the best answer
           if (d + 2 === big.k) { let size = cross[j][j]; for (let l = 0; l <= d; l++) size -= rows[l][j] ** 2; if (size > 1e-12 * cross[j][j]) best(many, sum, t[j], u, r, size); continue; }
-          const was = t[j], to = next.t[j]; for (let q = 0; q < p; q++) to[q] = was[q] - r * u[q];
+          const was = t[j], to = deeper.t[j]; for (let q = 0; q < p; q++) to[q] = was[q] - r * u[q];
         }
-        if (d + 2 < big.k && i + step < m) add(d + 1, i + step);
+        if (d + 2 < big.k && next[i] < m) add(d + 1, next[i]);
       }
     })(0, 0);
     for (let c = 0; c < p; c++) {
@@ -192,44 +241,183 @@ export async function chooseByShuffling(s, fits, options = {}) {
 
 // Change per year in each segment, with its interval. As in Joinpoint, the standard errors come from separate
 // lines for each segment, without the points that sit on the joinpoints.
-export function describe(s, fit) {
-  const edges = [-1, ...fit.joins, s.n], slopes = [], spread = [];
-  let sse = 0, df = 0, slope = 0;
+function apart(s, fit) {
+  const edges = [-1, ...fit.joins, s.n], spread = []; let sse = 0, df = 0;
   for (let i = 0; i <= fit.k; i++) {
-    slope += fit.b[i + 1]; slopes.push(slope);
-    const take = v => v.slice(edges[i] + 1, edges[i + 1]), o = take(s.ones), l = take(s.line), y = take(s.z), a = unit(o);
-    const r = y.length > 1 ? strip(l, [a]) : new Float64Array(1), size = dot(r, r);
-    sse += dot(strip(y, y.length > 1 ? [a, unit(r)] : [a]), y); df += y.length - Math.min(2, y.length); spread.push(size);
+    const take = v => v.slice(after(edges[i]), before(edges[i + 1])), y = take(s.z), basis = [unit(take(s.ones))], line = take(s.line);
+    for (const c of s.fixed.slice(2)) { const v = take(c), r = strip(v, basis); if (dot(r, r) > 1e-12 * dot(v, v)) basis.push(unit(r)); }
+    const r = y.length > 1 ? strip(line, basis) : new Float64Array(1), size = dot(r, r), any = size > 1e-12 * dot(line, line);
+    sse += dot(strip(y, any ? [...basis, unit(r)] : basis), y); df += y.length - Math.min(basis.length + 1, y.length); spread.push(any ? size : 0);
   }
-  const square = sse / df, limit = tLimit(df), turn = [0, ...fit.joins, s.n - 1], pct = v => 100 * Math.expm1(v);
-  const segments = slopes.map((b, i) => {
-    const se = Math.sqrt(square / spread[i]);
-    return { from: s.x[turn[i]], to: s.x[turn[i + 1]], slope: b, se, apc: pct(b), low: pct(b - limit * se), high: pct(b + limit * se), p: tTail(b / se, df) };
-  });
-  // The height of each segment, so that rate = exp(start + slope * (year - from))
-  let height = fit.b[0] + fit.b[1] * (s.x[0] - s.mid);
-  for (const g of segments) { g.start = height; height += g.slope * (g.to - g.from); }
-  return { segments, df };
+  return { errors: spread.map(size => Math.sqrt(sse / df / size)), df };
 }
-// Average change per year over any stretch of years
-export function average(segments, df, from = segments[0].from, to = segments.at(-1).to) {
-  const parts = segments.map(g => [g, Math.min(to, g.to) - Math.max(from, g.from)]).filter(([, w]) => w > 1e-9);
+// Where a segment is too short for a line of its own next to a jump, the errors come from the whole model at once. Then
+// the segments share information, and links says how the errors of their slopes go together.
+function allAtOnce(s, fit) {
+  const v = covariance([s.ones, s.line, ...fit.joins.map(s.hinge), ...s.fixed.slice(2)]), df = s.n - s.parameters - 2 * fit.k, square = fit.sse / df, each = [...Array(fit.k + 1).keys()];
+  const upTo = (i, j) => { let t = 0; for (let a = 1; a <= i + 1; a++) for (let b = 1; b <= j + 1; b++) t += v[a][b]; return square * t; }, links = each.map(i => each.map(j => upTo(i, j)));
+  return { errors: each.map(i => Math.sqrt(links[i][i])), df, links, jump: s.fixed.length > 2 ? Math.sqrt(square * v[fit.k + 2][fit.k + 2]) : undefined };
+}
+export function describe(s, fit) {
+  const slopes = []; let slope = 0; for (let i = 0; i <= fit.k; i++) { slope += fit.b[i + 1]; slopes.push(slope); }
+  const onYears = fit.joins.every(Number.isInteger), one = !s.phi || onYears ? apart(s, fit) : null, whole = !one || s.fixed.length > 2 ? allAtOnce(s, fit) : null, use = one && (s.fixed.length === 2 || one.df > 0 && one.errors.every(Number.isFinite)) ? one : whole, { errors, df, links } = use;
+  const limit = tLimit(df), turn = [0, ...fit.joins, s.n - 1], per = s.linear ? v => v : v => 100 * Math.expm1(v);
+  const segments = slopes.map((b, i) => ({ from: s.at(turn[i]), to: s.at(turn[i + 1]), slope: b, se: errors[i], apc: per(b), low: per(b - limit * errors[i]), high: per(b + limit * errors[i]), p: tTail(b / errors[i], df), ...(s.linear ? { linear: true } : {}) }));
+  // The height of each segment, so that rate = exp(start + slope * (year - from)), or without exp on the linear scale.
+  // With a known ratio the model is in the new way of counting, and the heights go back to the old one.
+  let height = fit.b[0] + fit.b[1] * (s.x[0] - s.mid) - (s.ratio === undefined ? 0 : Math.log(s.ratio));
+  for (const g of segments) { g.start = height; height += g.slope * (g.to - g.from); }
+  const out = { segments, df }; if (links) out.links = links;
+  if (s.jump !== undefined) {
+    const i = s.x.findIndex(v => v >= s.jump), at = (s.x[i - 1] + s.x[i]) / 2, known = s.ratio !== undefined, se = known ? undefined : whole.jump, far = tLimit(whole?.df ?? df);
+    out.jump = known ? { at, first: s.x[i], ratio: s.ratio, known } : { at, first: s.x[i], ratio: Math.exp(fit.jump), se: Math.exp(fit.jump) * se, low: Math.exp(fit.jump - far * se), high: Math.exp(fit.jump + far * se), p: tTail(fit.jump / se, whole.df) };
+  }
+  return out;
+}
+// How unsure the numbers of a model are, apart from the size of the scatter
+function covariance(columns) {
+  const q = [], r = columns.map(() => []), n = columns.length;
+  columns.forEach((c, j) => { const v = strip(c, q), size = Math.sqrt(dot(v, v)); q.forEach((u, i) => { r[i][j] = dot(u, c); }); r[j][j] = size; q.push(v.map(x => x / size)); });
+  const back = columns.map(() => Array(n).fill(0));
+  for (let j = 0; j < n; j++) { back[j][j] = 1 / r[j][j]; for (let i = j - 1; i >= 0; i--) { let t = 0; for (let l = i + 1; l <= j; l++) t += r[i][l] * back[l][j]; back[i][j] = -t / r[i][i]; } }
+  return back.map(a => back.map(b => dot(a, b)));
+}
+// Average change per year over any stretch of years. links says how the errors of the slopes go together, if they do.
+export function average(segments, df, from = segments[0].from, to = segments.at(-1).to, links) {
+  const parts = segments.map((g, i) => [g, Math.min(to, g.to) - Math.max(from, g.from), i]).filter(([, w]) => w > 1e-9);
   if (!parts.length) return null;
   if (parts.length === 1) { const [g] = parts[0]; return { from, to, aapc: g.apc, low: g.low, high: g.high, p: g.p }; }
-  const b = parts.reduce((t, [g, w]) => t + g.slope * w, 0) / (to - from), se = Math.sqrt(parts.reduce((t, [g, w]) => t + (g.se * w) ** 2, 0)) / (to - from), pct = v => 100 * Math.expm1(v);
-  return { from, to, aapc: pct(b), low: pct(b - Z95 * se), high: pct(b + Z95 * se), p: zTail(b / se) };
+  const b = parts.reduce((t, [g, w]) => t + g.slope * w, 0) / (to - from), per = segments[0].linear ? v => v : v => 100 * Math.expm1(v);
+  const square = links ? parts.reduce((t, [, w, i]) => t + parts.reduce((u, [, v, j]) => u + w * v * links[i][j], 0), 0) : parts.reduce((t, [g, w]) => t + (g.se * w) ** 2, 0), se = Math.sqrt(square) / (to - from);
+  return { from, to, aapc: per(b), low: per(b - Z95 * se), high: per(b + Z95 * se), p: zTail(b / se) };
 }
-export function rateAt(segments, year) { const g = segments.find(g => year <= g.to) || segments.at(-1); return Math.exp(g.start + g.slope * (year - g.from)); }
+export function rateAt(segments, year, jump) {
+  const g = segments.find(g => year <= g.to) || segments.at(-1), v = g.start + g.slope * (year - g.from);
+  return g.linear ? v : Math.exp(v) * (jump && year > jump.at ? jump.ratio : 1);
+}
 
-// Everything for one group. "choose" is wbic, bic, bic3, shuffle or a number of joinpoints.
-export async function trend({ years, rates, errors }, { choose = 'wbic', most, ends = 2, between = 2, ...options } = {}) {
-  const s = prepare(years, rates, errors), room = roomFor(s.n, ends, between);
+// ---- where the joinpoints could also be ----
+
+// Every set of joinpoints that fits about as well as the best one, by the F distribution. The interval of a joinpoint
+// goes from the first to the last place that it has in any of these sets.
+export function placeIntervals(s, fit, { ends = 2, between = 2, level = .95 } = {}) {
+  if (!fit.k) return [];
+  const g = grid(s, fit.k, ends, between), { m, cross, next, spots } = g, rest = strip(s.z, s.basis), total = dot(rest, rest), df = s.n - s.parameters - 2 * fit.k;
+  const least = total - fit.sse * (1 + fit.k / df * fLimit(fit.k, df, level)) - 1e-12 * total, t0 = g.h.map(h => dot(h, rest)), rows = Array.from({ length: fit.k }, () => new Float64Array(m)), u = [], path = [], low = fit.joins.slice(), high = fit.joins.slice();
+  (function add(d, from, gain) {
+    for (let i = from; i < m; i++) {
+      let left = cross[i][i], v = t0[i]; for (let l = 0; l < d; l++) { const r = rows[l][i]; left -= r * r; v -= r * u[l]; }
+      if (!(left > 1e-12 * cross[i][i])) continue; const now = gain + v * v / left; path[d] = i;
+      if (d + 1 === fit.k) { if (now >= least) path.forEach((q, l) => { low[l] = Math.min(low[l], spots[q]); high[l] = Math.max(high[l], spots[q]); }); continue; }
+      const scale = Math.sqrt(left), row = rows[d]; for (let j = next[i]; j < m; j++) { let c = cross[i][j]; for (let l = 0; l < d; l++) c -= rows[l][i] * rows[l][j]; row[j] = c / scale; }
+      u[d] = v / scale; add(d + 1, next[i], now);
+    }
+  })(0, 0, 0);
+  return fit.joins.map((j, i) => ({ at: s.at(j), low: s.at(low[i]), high: s.at(high[i]) }));
+}
+
+// ---- many series at once ----
+
+// The best k joinpoints for every column of y, where y[i] holds the i-th number of all columns
+function bestOfMany(s, g, k, y, columns) {
+  const { m, cross, next, h, spots } = g, t0 = Array.from({ length: m }, () => new Float64Array(columns)), best = new Float64Array(columns), won = Array.from({ length: k }, () => new Int32Array(columns));
+  const total = new Float64Array(columns), n = y.length, clean = y.map(r => Float64Array.from(r));
+  for (let pass = 0; pass < 2; pass++) for (const q of s.basis) { const c = new Float64Array(columns); for (let i = 0; i < n; i++) { const v = q[i], r = clean[i]; for (let p = 0; p < columns; p++) c[p] += v * r[p]; } for (let i = 0; i < n; i++) { const v = q[i], r = clean[i]; for (let p = 0; p < columns; p++) r[p] -= v * c[p]; } }
+  for (const r of clean) for (let p = 0; p < columns; p++) total[p] += r[p] * r[p];
+  for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const v = h[j][i], r = clean[i], t = t0[j]; if (v) for (let p = 0; p < columns; p++) t[p] += v * r[p]; }
+  const rows = Array.from({ length: k }, () => new Float64Array(m)), path = [], space = Array.from({ length: k }, (_, d) => ({ t: d ? Array.from({ length: m }, () => new Float64Array(columns)) : t0, gain: new Float64Array(columns), u: new Float64Array(columns) }));
+  if (k) (function add(d, from) {
+    const { t, gain, u } = space[d], deeper = space[d + 1];
+    for (let i = from; i < m; i++) {
+      let left = cross[i][i]; for (let l = 0; l < d; l++) left -= rows[l][i] ** 2;
+      if (!(left > 1e-12 * cross[i][i])) continue; path[d] = i; const ti = t[i];
+      if (d + 1 === k) { for (let p = 0; p < columns; p++) { const now = gain[p] + ti[p] * ti[p] / left; if (now > best[p] + TIE * total[p]) { best[p] = now; for (let l = 0; l < k; l++) won[l][p] = path[l]; } } continue; }
+      const scale = Math.sqrt(left), row = rows[d], sum = deeper.gain; for (let p = 0; p < columns; p++) { u[p] = ti[p] / scale; sum[p] = gain[p] + u[p] * u[p]; }
+      for (let j = next[i]; j < m; j++) { let c = cross[i][j]; for (let l = 0; l < d; l++) c -= rows[l][i] * rows[l][j]; const r = row[j] = c / scale, was = t[j], to = deeper.t[j]; for (let p = 0; p < columns; p++) to[p] = was[p] - r * u[p]; }
+      if (next[i] < m) add(d + 1, next[i]);
+    }
+  })(0, 0);
+  return { sse: total.map((v, p) => v - best[p]), joins: p => won.map(w => spots[w[p]]) };
+}
+// How many columns fit into one round without taking too much memory or time
+const perRound = (g, k, draws) => { let sets = 0; (function count(d, from) { if (d === k) { sets++; return; } for (let i = from; i < g.m; i++) count(d + 1, g.next[i]); })(0, 0); return Math.max(8, Math.min(draws, 1024, Math.round(4e7 / (sets || 1)))); };
+
+// ---- intervals from resampling ----
+
+// Draws new residuals from the ones that the model left, fits the model again with its joinpoints wherever they fall now, and
+// takes the middle 95% of the answers. Joinpoint calls this the empirical quantile method.
+export async function resample(s, fit, { ends = 2, between = 2, draws = 5001, seed = 10000, ranges = [], pause } = {}) {
+  const g = grid(s, fit.k, ends, between), roll = dice(seed), n = s.n, rest = Float64Array.from(fit.rest).sort(), fitted = Float64Array.from(s.z, (v, i) => v - fit.rest[i]), block = perRound(g, fit.k, draws);
+  // The residuals as a smooth curve from the smallest to the largest, with a little room beyond both
+  const quantile = q => { const at = q * (n - 1), i = Math.floor(at); return rest[i] + (at - i) * ((rest[i + 1] ?? rest[i]) - rest[i]); }, room = Math.log(3 + Math.log(n)) * (quantile(.75) - quantile(.25)), steps = Float64Array.from([rest[0] - room, ...rest, rest[n - 1] + room]);
+  const draw = () => { const u = roll() * (n + 1), i = Math.min(n, Math.floor(u)); return steps[i] + (u - i) * (steps[i + 1] - steps[i]); };
+  const slopes = Array.from({ length: fit.k + 1 }, () => []), places = Array.from({ length: fit.k }, () => []), means = ranges.map(() => []), jumps = [];
+  for (let done = 0; done < draws;) {
+    const columns = Math.min(block, draws - done), y = Array.from({ length: n }, () => new Float64Array(columns));
+    for (let p = 0; p < columns; p++) for (let i = 0; i < n; i++) y[i][p] = fitted[i] + draw();
+    const found = bestOfMany(s, g, fit.k, y, columns);
+    for (let p = 0; p < columns; p++) {
+      const joins = found.joins(p), f = solve([s.ones, s.line, ...joins.map(s.hinge), ...s.fixed.slice(2)], y.map(r => r[p])); let b = 0; const turn = [s.x[0], ...joins.map(s.at), s.x[n - 1]], each = joins.concat(0).map((_, i) => b += f.b[i + 1]);
+      each.forEach((v, i) => slopes[i].push(v)); joins.forEach((j, i) => places[i].push(s.at(j))); if (s.fixed.length > 2) jumps.push(f.b[fit.k + 2]);
+      ranges.forEach(([from, to], r) => { let t = 0; each.forEach((v, i) => { t += v * Math.max(0, Math.min(to, turn[i + 1]) - Math.max(from, turn[i])); }); means[r].push(t / (to - from)); });
+    }
+    done += columns; if (pause) await pause(done / draws);
+  }
+  // The 2.5% and 97.5% points, and how often the answers fall on the other side of zero
+  const say = list => { const v = Float64Array.from(list).sort(), at = q => { const a = q * (v.length - 1), i = Math.floor(a); return v[i] + (a - i) * ((v[i + 1] ?? v[i]) - v[i]); }, down = v.findIndex(x => x >= 0), under = down < 0 ? v.length : down; return { low: at(.025), high: at(.975), p: Math.min(1, 2 * Math.min(under, v.length - under) / v.length) }; };
+  return { slopes: slopes.map(say), places: places.map(say), means: means.map(say), jump: jumps.length ? say(jumps) : null, draws };
+}
+
+// ---- comparing two groups ----
+
+// Two groups as one model: the same line for both, or lines that run side by side
+function together(a, b, parallel) {
+  const join = (u, v) => { const w = new Float64Array(u.length + v.length); w.set(u); w.set(v, u.length); return w; }, none = new Float64Array(a.n), fixed = a.fixed.map((c, i) => join(c, b.fixed[i])); if (parallel) fixed.push(join(none, b.ones));
+  const basis = []; for (const c of fixed) basis.push(unit(strip(c, basis)));
+  return { n: a.n, x: a.x, z: join(a.z, b.z), at: a.at, finer: a.finer, basis, fixed, ones: fixed[0], line: fixed[1], hinge: j => join(a.hinge(j), b.hinge(j)), parameters: fixed.length };
+}
+// Do two groups have the same trend? test is "same" for one line for both and "parallel" for lines with the same slopes.
+// k is the number of joinpoints in all models. The chance comes from shuffling what the shared model leaves.
+export async function compare(a, b, { test = 'parallel', k, ends = 2, between = 2, draws = 4499, seed = 7160, pause } = {}) {
+  if (a.n !== b.n || a.x.some((v, i) => v !== b.x[i])) throw new Error('Both groups need the same years');
+  const c = together(a, b, test === 'parallel'), gc = grid(c, k, ends, between), ga = grid(a, k, ends, between), gb = grid(b, k, ends, between), n = a.n, all = 2 * n, more = 2 * (2 * k + a.parameters) - (2 * k + c.parameters), df = all - 2 * (2 * k + a.parameters);
+  const one = z => Array.from(z, v => Float64Array.of(v)), f = (shared, apart) => (shared - apart) / more / (apart / df), shared = bestOfMany(c, gc, k, one(c.z), 1), joins = shared.joins(0), model = fitAt(c, joins);
+  const apart = bestOfMany(a, ga, k, one(a.z), 1).sse[0] + bestOfMany(b, gb, k, one(b.z), 1).sse[0], seen = f(model.sse, apart), fitted = Float64Array.from(c.z, (v, i) => v - model.rest[i]), roll = dice(seed), order = Array(all), block = perRound(gc, k, draws);
+  let over = 0;
+  for (let done = 0; done < draws;) {
+    const columns = Math.min(block, draws - done), y = Array.from({ length: all }, () => new Float64Array(columns));
+    for (let p = 0; p < columns; p++) { for (let i = 0; i < all; i++) order[i] = i; for (let i = all - 1; i > 0; i--) { const j = Math.floor(roll() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } for (let i = 0; i < all; i++) y[i][p] = fitted[i] + model.rest[order[i]]; }
+    const s0 = bestOfMany(c, gc, k, y, columns).sse, s1 = bestOfMany(a, ga, k, y.slice(0, n), columns).sse, s2 = bestOfMany(b, gb, k, y.slice(n), columns).sse;
+    for (let p = 0; p < columns; p++) if (f(s0[p], s1[p] + s2[p]) >= seen * (1 - 1e-9)) over++;
+    done += columns; if (pause) await pause(done / draws);
+  }
+  return { test, k, joins: joins.map(a.at), f: seen, p: (1 + over) / (draws + 1), draws };
+}
+
+// How much of one year's error is still there in the next year, from what the largest model leaves
+export function carryOver(s, fit) { let a = 0, b = 0; for (let i = 0; i < s.n; i++) { b += fit.rest[i] ** 2; if (i) a += fit.rest[i] * fit.rest[i - 1]; } return Math.max(0, Math.min(.95, a / b)); }
+
+// Everything for one group. "choose" is wbic, bic, bic3, mbic, data, shuffle or a number of joinpoints. ranges are stretches of
+// years for the average change. intervals is "parametric" or "resampled". worth is the smallest change of the trend that is worth
+// a joinpoint, in the unit of the results. The other options are those of prepare().
+export async function trend({ years, rates, errors }, { choose = 'wbic', most, ends = 2, between = 2, scale, phi = 0, jump, ratio, spread, finer, ranges = [], intervals = 'parametric', worth = 0, draws, seed, ...options } = {}) {
+  const ready = phi => prepare(years, rates, errors, { scale, phi, jump, ratio, spread, finer }); let s = ready(phi === 'estimate' ? 0 : phi); const room = roomFor(s.n, ends, between);
   const limit = typeof choose === 'number' ? Math.min(choose, room) : Math.min(most ?? usualMost(s.n), room);
+  if (phi === 'estimate') { const largest = search(s, Math.min(most ?? usualMost(s.n), room), ends, between).at(-1); s = ready(carryOver(s, largest)); }
   const fits = score(s, search(s, limit, ends, between));
   let k, tests;
-  if (typeof choose === 'number') k = limit;
+  if (typeof choose === 'number') k = fits.at(-1).k;
   else if (choose === 'shuffle') ({ k, tests } = await chooseByShuffling(s, fits, { ends, between, ...options }));
-  else k = fits.reduce((a, b) => b[choose] < a[choose] - 1e-12 ? b : a).k;
-  const fit = fits.find(f => f.k === k), { segments, df } = describe(s, fit);
-  return { k, most: limit, fits, tests, segments, df, overall: average(segments, df) };
+  else k = choose === 'data' ? chooseByData(s, fits) : least(fits, choose).k;
+  if (worth && typeof choose !== 'number') while (k && describe(s, fits[k]).segments.some((g, i, list) => i && Math.abs(g.apc - list[i - 1].apc) < worth)) k--;
+  const fit = fits.find(f => f.k === k), said = describe(s, fit), { segments, df, links } = said, whole = [s.x[0], s.x[s.n - 1]], all = [whole, ...ranges], means = all.map(([from, to]) => average(segments, df, from, to, links));
+  const places = placeIntervals(s, fit, { ends, between });
+  if (intervals === 'resampled') {
+    const r = await resample(s, fit, { ends, between, ranges: all, pause: options.pause, ...(draws ? { draws } : {}), ...(seed ? { seed } : {}) }), per = s.linear ? v => v : v => 100 * Math.expm1(v);
+    segments.forEach((g, i) => Object.assign(g, { low: per(r.slopes[i].low), high: per(r.slopes[i].high), p: r.slopes[i].p })); means.forEach((m, i) => Object.assign(m, { low: per(r.means[i].low), high: per(r.means[i].high), p: r.means[i].p }));
+    places.forEach((q, i) => Object.assign(q, { low: r.places[i].low, high: r.places[i].high })); if (r.jump) Object.assign(said.jump, { low: Math.exp(r.jump.low), high: Math.exp(r.jump.high), p: r.jump.p });
+  }
+  const out = { k, most: fits.at(-1).k, fits, tests, segments, df, overall: means[0] };
+  if (ranges.length) out.ranges = means.slice(1); if (places.length) out.places = places; if (said.jump) out.jump = said.jump; if (s.phi || phi === 'estimate') out.phi = s.phi; if (s.linear) out.linear = true;
+  return out;
 }

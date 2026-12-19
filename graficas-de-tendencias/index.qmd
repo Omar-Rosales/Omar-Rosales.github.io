@@ -1,6 +1,6 @@
 ---
 pagetitle: "Generador de gráficas de tendencias"
-description: "Pega tasas anuales o abre tus resultados de Joinpoint. Obtienes una gráfica clara con el cambio porcentual anual, lista para un artículo, una presentación o una publicación. Es gratis y tus números no salen de tu navegador."
+description: "Regresión joinpoint en tu navegador. Pega tasas anuales y obtén los años en que cambió cada tendencia, el cambio porcentual anual y una gráfica lista para un artículo. Es gratis y tus números no salen de tu navegador."
 lang: es-MX
 open-graph:
   locale: es_MX
@@ -20,7 +20,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Generador de gráficas de tendencias</h1>
-<div><p class="lede">Pega tasas anuales o abre tus resultados de Joinpoint. Obtienes una gráfica clara de cuándo cambió cada tendencia y a qué ritmo, lista para un artículo, una presentación o una publicación.</p>
+<div><p class="lede">Regresión joinpoint en tu navegador, con gráficas listas para un artículo. Pega tasas anuales y mira cuándo cambió cada tendencia y a qué ritmo. También vuelve a dibujar los resultados del programa Joinpoint del NCI.</p>
 <p class="otherlang"><a href="../trend-charts/index.html" hreflang="en" lang="en">In English</a></p></div>
 </div>
 <noscript><p class="lede">El generador necesita JavaScript, que está desactivado en este navegador.</p></noscript>
@@ -70,10 +70,23 @@ include-in-header:
 </details>
 <details class="settings" id="fitbox"><summary>Cambiar cómo se ajustan las tendencias</summary>
 <div class="fields">
-<p class="whole"><label for="f-choose">Número de puntos de inflexión (joinpoints)</label><select id="f-choose"><option value="wbic">Con el BIC ponderado</option><option value="shuffle">Con prueba de permutación</option><option value="bic">Con el BIC</option><option value="bic3">Con el BIC3</option><option value="0">Siempre 0</option><option value="1">Siempre 1</option><option value="2">Siempre 2</option><option value="3">Siempre 3</option><option value="4">Siempre 4</option></select><span class="hint" id="choose-help" hidden>Revuelve las tasas 4,499 veces. Con más de 40 años puede tardar un minuto.</span></p>
+<p class="whole"><label for="f-choose">Número de puntos de inflexión (joinpoints)</label><select id="f-choose"><option value="wbic">Con el BIC ponderado</option><option value="shuffle">Con prueba de permutación</option><option value="bic">Con el BIC</option><option value="bic3">Con el BIC3</option><option value="mbic">Con el BIC modificado</option><option value="data">Según los datos, BIC o BIC3</option><option value="0">Siempre 0</option><option value="1">Siempre 1</option><option value="2">Siempre 2</option><option value="3">Siempre 3</option><option value="4">Siempre 4</option></select><span class="hint" id="choose-help" hidden>Revuelve las tasas 4,499 veces. Con más de 40 años puede tardar un minuto.</span></p>
 <p class="whole" id="mostbox"><label for="f-most">Máximo de puntos de inflexión</label><select id="f-most"><option value="">El que sugiere Joinpoint</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></p>
 <p class="whole"><label for="f-least">Mínimo de años antes, entre y después de ellos</label><select id="f-least"><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
-<p class="whole"><label for="f-recent">Cambio promedio de</label><select id="f-recent"><option value="">Todo el periodo</option><option value="5">Todo y los últimos 5 años</option><option value="10">Todo y los últimos 10 años</option></select></p>
+<p class="whole"><label for="f-intervals">Intervalos de 95%</label><select id="f-intervals"><option value="parametric">Con la fórmula usual</option><option value="resampled">Con 5,001 series remuestreadas</option></select><span class="hint">Joinpoint los llama parametric y empirical quantile.</span></p>
+<p class="whole"><label for="f-recent">Cambio promedio de</label><select id="f-recent"><option value="">Todo el periodo</option><option value="5">Todo y los últimos 5 años</option><option value="10">Todo y los últimos 10 años</option><option value="own">Todo y los años que yo elija</option></select></p>
+<p class="whole" id="spanbox" hidden><label for="f-span">Qué años</label><input id="f-span" autocomplete="off" placeholder="2010 a 2019"></p>
+</div></details>
+<details class="settings" id="specialbox"><summary>Opciones para casos especiales</summary>
+<div class="fields">
+<p class="whole"><label for="f-scale">Mostrar el cambio por año como</label><select id="f-scale"><option value="log">Un porcentaje</option><option value="linear">Una cantidad, con líneas rectas sobre las tasas</option></select></p>
+<p class="whole jumps"><label for="f-jump">Primer año con otra forma de contar</label><input id="f-jump" inputmode="numeric" autocomplete="off" aria-describedby="jump-help"><span class="hint" id="jump-help">Ahí la tendencia puede dar un salto, como cuando un país cambia de la CIE-9 a la CIE-10 para las causas de muerte.</span></p>
+<p class="jumps"><label for="f-ratio">Conteo nuevo por cada uno anterior</label><input id="f-ratio" inputmode="decimal" autocomplete="off" placeholder="Estimado"></p>
+<p class="jumps"><label for="f-spread">Su error estándar</label><input id="f-spread" inputmode="decimal" autocomplete="off" placeholder="0"></p>
+<p class="whole jumps"><span class="hint">Si un estudio contó los mismos casos de las dos formas, escribe su razón de comparabilidad. Si no, el tamaño del salto se calcula con las tasas.</span></p>
+<p class="whole"><label for="f-phi">Errores al azar que pasan al año siguiente</label><select id="f-phi"><option value="0">Ninguno</option><option value="estimate">Estimados con las tasas</option><option value="0.1">Una correlación de 0.1</option><option value="0.2">Una correlación de 0.2</option><option value="0.3">Una correlación de 0.3</option><option value="0.4">Una correlación de 0.4</option><option value="0.5">Una correlación de 0.5</option></select></p>
+<p class="whole"><label for="f-worth">Cambio mínimo para un punto de inflexión</label><input id="f-worth" inputmode="decimal" autocomplete="off" placeholder="Cualquiera" aria-describedby="worth-help"><span class="hint" id="worth-help">En puntos porcentuales por año. Con 0.5, pasar de −2.0% a −2.3% no cuenta.</span></p>
+<p class="whole"><label for="f-finer">Puntos de inflexión posibles</label><select id="f-finer"><option value="0">Solo en un año</option><option value="1">También a la mitad entre dos años</option><option value="3">En cada cuarto de año</option><option value="9">En cada décima de año</option></select></p>
 </div></details>
 </section>
 
@@ -82,6 +95,14 @@ include-in-header:
 <p class="setline" id="setline"></p>
 <div id="table"></div>
 <div class="notes" id="notes"></div>
+<details class="settings" id="comparebox"><summary>Comparar dos grupos</summary>
+<div class="fields">
+<p><label for="c-one">Este grupo</label><select id="c-one"></select></p>
+<p><label for="c-two">Y este otro</label><select id="c-two"></select></p>
+</div>
+<p class="actions"><button type="button" class="btn-line" id="compare">Comparar sus tendencias</button></p>
+<div id="verdict" role="status"></div>
+</details>
 <p class="actions" id="actions"><button type="button" class="btn-main" id="copy">Copiar la tabla</button><button type="button" class="btn-line" id="csv">CSV de tendencias</button><button type="button" class="btn-line" id="yearly">CSV anual</button></p>
 </section>
 
@@ -126,18 +147,32 @@ Las tendencias quedan exactamente como las calculó Joinpoint.
 
 La regresión joinpoint traza líneas rectas sobre el logaritmo de las tasas, así que cada línea es un cambio porcentual anual constante, y las líneas tienen que unirse. La página prueba todos los años en los que podrían unirse y se queda con la mejor combinación para cada número de puntos de inflexión.
 
-Después decide cuántos puntos de inflexión valen la pena. Empieza con el BIC ponderado, como lo hace Joinpoint desde la versión 5. La prueba de permutación y otras reglas están en las opciones. Los intervalos son los paramétricos de la [documentación del NCI](https://surveillance.cancer.gov/help/joinpoint).
+Después decide cuántos puntos de inflexión valen la pena. Empieza con el BIC ponderado, como lo hace Joinpoint desde la versión 5. El intervalo de 95% de un punto de inflexión tiene los años en los que también podría estar.
+
+## Lo que puedes cambiar
+
+Las opciones siguen la [documentación del NCI](https://surveillance.cancer.gov/help/joinpoint) sobre su propio programa.
+
+- **El número de puntos de inflexión.** El BIC ponderado, el BIC, el BIC3, el BIC modificado, una elección entre BIC y BIC3 según los datos, una prueba de permutación o un número que tú pongas.
+- **Los intervalos.** Salen de la fórmula usual o de ajustar otra vez 5,001 series remuestreadas, donde los puntos de inflexión también se pueden mover.
+- **El cambio promedio** de los últimos años o de los años que elijas.
+- **Un salto** en el año en que cambió la forma de contar. Su tamaño se calcula con las tasas o con una razón de comparabilidad que algún estudio haya medido.
+- **Errores relacionados,** para tasas donde a un año alto le suele seguir otro año alto.
+- **Una cantidad en lugar de un porcentaje,** con líneas rectas sobre las tasas mismas.
+- **Puntos de inflexión entre dos años,** y el cambio mínimo que justifica uno.
+- **Dos grupos.** Una prueba pregunta si los dos siguen la misma línea, y la otra si las dos líneas corren paralelas.
 
 ## Cómo se comprobó
 
 - Encuentra los mismos puntos de inflexión y los mismos cambios porcentuales que los [análisis de ejemplo](https://surveillance.cancer.gov/joinpoint/analyses.html) del NCI.
 - Se comparó con 303 tendencias que otros investigadores ajustaron con Joinpoint y compartieron en línea, sobre [muertes por drogas en Estados Unidos](https://github.com/mkiang/drug_mortality_2023) y [cáncer en el Reino Unido](https://github.com/UK-Generations-Study/UK-cancer-trends). Todos los puntos de inflexión son los mismos. Cada cambio porcentual, intervalo y valor p coincide hasta el último dígito impreso.
+- Con el salto, encuentra los puntos de inflexión que muestra el NCI [para las muertes por melanoma](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 cuando el salto se estima y 2010 con la razón publicada. Estima la misma razón, 0.94.
 - El BIC ponderado eligió el mismo número de puntos de inflexión en las 253 tendencias que lo usaron. La prueba de permutación eligió el mismo número en 48 de 50, y las otras dos estaban en el límite de la significancia.
-- La página y la versión en Python dan las mismas respuestas, y unas pruebas automáticas lo revisan con cada cambio.
+- La página y la versión en Python dan las mismas respuestas con todas las opciones. Unas pruebas automáticas lo revisan en más de 100 series con cada cambio.
 
-## Lo que todavía no hace
+## Lo que no hace
 
-No modela tasas que dependen del año anterior, lo que en estadística se llama autocorrelación. No tiene los intervalos por cuantiles empíricos con los que empiezan las versiones nuevas de Joinpoint, y no puede dibujar el modelo de salto (jump model). Para los dos primeros, usa Joinpoint y abre aquí sus resultados.
+Joinpoint también tiene métodos para encuestas con diseño complejo y para agrupar edades que comparten una tendencia. Esta página no los tiene, y no puede leer los resultados del modelo de salto (jump model) de Joinpoint. Los intervalos por remuestreo difieren un poco de los de Joinpoint, porque los números aleatorios son otros.
 
 Es una herramienta independiente. No es un producto del National Cancer Institute.
 
@@ -147,7 +182,7 @@ La versión en Python trabaja con tablas de pandas, lee los archivos que exporta
 
 ```python
 import pandas as pd
-from trend_charts import fit_trends, plot_trends, read_joinpoint
+from trend_charts import compare_trends, fit_trends, plot_trends, read_joinpoint
 
 # La tabla tiene las columnas sexo, año, tasa y ee
 tasas = pd.read_csv("tasas.csv")
@@ -158,6 +193,14 @@ tendencias.segments  # puntos de inflexión, cambios, intervalos y valores p
 figura = plot_trends(tendencias, title="Cáncer colorrectal", language="es",
                      unit="Casos nuevos por 100,000 habitantes")
 figura.savefig("tendencias.png", dpi=600)
+
+# Un salto en 1998, intervalos por remuestreo y el promedio de 2010 a 2019
+muertes = fit_trends(tasas, by="sexo", year="año", rate="tasa", se="ee",
+                     jump=1998, intervals="resampled", periods=[(2010, 2019)])
+
+# ¿Dos grupos tienen la misma tendencia?
+compare_trends(tasas, "sexo", "Hombres", "Mujeres", joinpoints=2,
+               year="año", rate="tasa", se="ee")
 
 # O dibuja lo que Joinpoint ya ajustó
 tendencias = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
@@ -178,6 +221,10 @@ tendencias = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
 - Kim HJ, Fay MP, Feuer EJ, Midthune DN. [Permutation tests for joinpoint regression with applications to cancer rates](https://doi.org/10.1002/%28SICI%291097-0258%2820000215%2919:3%3C335::AID-SIM336%3E3.0.CO;2-Z). *Stat Med.* 2000;19(3):335-351.
 - Kim HJ, Chen HS, Midthune D, y otros. [Data-driven choice of a model selection method in joinpoint regression](https://doi.org/10.1080/02664763.2022.2063265). *J Appl Stat.* 2023;50(9):1992-2013.
 - Clegg LX, Hankey BF, Tiwari R, Feuer EJ, Edwards BK. [Estimating average annual per cent change in trend analysis](https://doi.org/10.1002/sim.3733). *Stat Med.* 2009;28(29):3670-3682.
+- Chen HS, Zeichner S, Anderson RN, Espey DK, Kim HJ, Feuer EJ. [The joinpoint-jump and joinpoint-comparability ratio model for trend analysis with applications to coding changes in health statistics](https://doi.org/10.2478/jos-2020-0003). *J Off Stat.* 2020;36(1):49-62.
+- Kim HJ, Fay MP, Yu B, Barrett MJ, Feuer EJ. [Comparability of segmented line regression models](https://doi.org/10.1111/j.0006-341X.2004.00256.x). *Biometrics.* 2004;60(4):1005-1014.
+- Kim HJ, Luo J, Chen HS, y otros. [Improved confidence interval for average annual percent change in trend analysis](https://doi.org/10.1002/sim.7344). *Stat Med.* 2017;36(19):3059-3074.
+- Zhang NR, Siegmund DO. [A modified Bayes information criterion with applications to the analysis of comparative genomic hybridization data](https://doi.org/10.1111/j.1541-0420.2006.00662.x). *Biometrics.* 2007;63(1):22-32.
 - El ejemplo usa los [datos de muestra](https://surveillance.cancer.gov/joinpoint/example.html) que el NCI da con Joinpoint, de los registros SEER.
 :::
 

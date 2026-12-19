@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { average, chooseByShuffling, describe, prepare, rateAt, roomFor, score, search, trend, usualMost } from '../trends.js';
+import { average, chooseByShuffling, compare, describe, prepare, rateAt, roomFor, score, search, trend, usualMost } from '../trends.js';
 import { readFiles } from '../read.js';
 import { EXAMPLE } from '../example.js';
 
@@ -20,7 +20,7 @@ test('the same answers as the Python version', async () => {
     assert.equal(fits.length, c.answer.models.length, `series ${i}`);
     fits.forEach((f, k) => {
       const { segments, df } = describe(s, f), want = c.answer.models[k], last = c.years.at(-1);
-      [f.sse, f.weight, f.bic, f.bic3, f.wbic].forEach((v, j) => near(v, c.answer.scores[k][j], `series ${i}, ${k} joinpoints, score ${j}:`));
+      [f.sse, f.weight, f.bic, f.bic3, f.wbic, f.mbic].forEach((v, j) => near(v, c.answer.scores[k][j], `series ${i}, ${k} joinpoints, score ${j}:`));
       assert.equal(segments.length, want.segments.length);
       segments.forEach((q, j) => [q.from, q.to, q.apc, q.low, q.high, q.p].forEach((v, m) => near(v, want.segments[j][m], `series ${i}, ${k} joinpoints, segment ${j}, number ${m}:`)));
       [average(segments, df), average(segments, df, last - 4, last)].forEach((a, j) => [a.from, a.to, a.aapc, a.low, a.high, a.p].forEach((v, m) => near(v, want.averages[j][m], `series ${i}, average ${j}, number ${m}:`)));
@@ -31,6 +31,26 @@ test('the same answers as the Python version', async () => {
     }
   }
   assert.ok(shuffled > 5);
+});
+
+test('every option gives the same answers as the Python version', async () => {
+  const saved = JSON.parse(fs.readFileSync(new URL('options.json', import.meta.url))); assert.ok(saved.length >= 25);
+  for (const [i, c] of saved.entries()) {
+    const r = await trend(c, c.options), name = `series ${i} with ${JSON.stringify(c.options)},`, same = (list, want, what) => { assert.equal(list.length, want.length, `${name} ${what}`); list.forEach((row, j) => row.forEach((v, m) => near(v, want[j][m], `${name} ${what} ${j}, number ${m}:`))); };
+    same(r.segments.map(g => [g.from, g.to, g.apc, g.low, g.high, g.p]), c.answer.segments, 'segment');
+    same([r.overall, ...r.ranges].map(a => [a.from, a.to, a.aapc, a.low, a.high, a.p]), c.answer.averages, 'average');
+    same((r.places ?? []).map(p => [p.at, p.low, p.high]), c.answer.places, 'joinpoint');
+    same([c.years.map(y => rateAt(r.segments, y, r.jump))], [c.answer.trend], 'trend');
+    if (c.answer.jump) same([[r.jump.at, r.jump.ratio, r.jump.low, r.jump.high, r.jump.p]], [c.answer.jump], 'jump');
+  }
+});
+
+test('comparing two groups gives the same answers as the Python version', async () => {
+  const file = open('nci_sex_1975_2009.csv');
+  for (const c of JSON.parse(fs.readFileSync(new URL('pairs.json', import.meta.url)))) {
+    const [a, b] = c.names.map(name => { const p = file.find(g => g.name === name).points; return prepare(p.map(q => q.year), p.map(q => q.rate), p.map(q => q.se), { phi: c.phi }); });
+    for (const [i, test] of ['same', 'parallel'].entries()) { const r = await compare(a, b, { test, k: c.joinpoints, draws: 499 }); assert.deepEqual(r.joins, c.answer.joins[i]); near(r.f, c.answer.f[i], 'F'); near(r.p, c.answer.p[i], 'p'); }
+  }
 });
 
 test('NCI’s sample analyses', async () => {

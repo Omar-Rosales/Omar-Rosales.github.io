@@ -26,6 +26,14 @@ test('every size, layout and axis gives a whole picture', () => {
   }
 });
 
+test('a jump breaks the line, and changes in the rate itself keep their digits', async () => {
+  const years = Array.from({ length: 24 }, (_, i) => 1992 + i), rates = years.map((y, i) => (y < 1999 ? 3 : 2.7) * Math.exp(.01 * i) * (1 + .004 * Math.sin(i * 2.3))), points = years.map((y, i) => ({ year: y, rate: rates[i] })), words = f => [...f.svg.matchAll(/>([^<>]+)<\/text>/g)].map(m => m[1]);
+  const a = await trend({ years, rates }, { jump: 1999 }), jumped = [{ name: 'All', points, segments: a.segments, jump: a.jump }, { name: 'Other', points, segments: a.segments, jump: a.jump }];
+  for (const look of [{ layout: 'one' }, { layout: 'many' }, { layout: 'one', axis: 'log' }, { layout: 'one', focus: 'All' }]) for (const list of [jumped, jumped.slice(0, 1)]) { const f = draw(list, look, SIZES.page, measure); assert.ok(!/NaN|undefined|Infinity/.test(f.svg)); assert.ok(words(f).includes('Counted in a new way from 1999')); assert.ok([...f.svg.matchAll(/<path d="(M[^"]+)" fill="none" stroke="#2b50c8"/g)].some(m => m[1].match(/M/g).length === 2), JSON.stringify(look)); }
+  assert.ok(Math.abs(a.jump.ratio - .9) < .01); const f = draw(jumped.slice(0, 1), { layout: 'one' }, SIZES.page, measure); for (const h of f.hits) assert.ok(Math.abs(h.trend / h.rate - 1) < .03);
+  const b = await trend({ years, rates: rates.map(r => r / 100) }, { scale: 'linear', choose: 0 }), g = draw([{ name: 'All', points: points.map(p => ({ ...p, rate: p.rate / 100 })), segments: b.segments }], { layout: 'one' }, SIZES.page, measure); assert.ok(words(g).some(w => /^.?0\.0000?\d+\*?$/.test(w)) && words(g).includes('Change in the rate per year'), words(g).join('|'));
+});
+
 test('names cannot add markup to the page', () => {
   const f = draw([{ ...groups[0], name: '<img src=x onerror=alert(1)>' }, groups[1]], { title: '"><script>', unit: '&', source: "'", layout: 'one' }, SIZES.page, measure);
   assert.ok(!/<(img|script)/.test(f.svg) && f.svg.includes('&quot;&gt;&lt;script&gt;'));

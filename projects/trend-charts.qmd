@@ -1,7 +1,7 @@
 ---
 title: "Trend chart maker"
 short: "Trend charts"
-description: "A free web tool, with a Python twin, that finds when a disease rate changed course and draws a chart ready for a paper."
+description: "Joinpoint regression in the browser, with a Python twin. It finds when a disease rate changed course and draws a chart ready for a paper."
 order: 0.5
 tool: true
 trend-chart: true
@@ -13,19 +13,20 @@ image-alt: "Trend chart maker, with a chart of colorectal cancer rates for men a
 place: "Any place with yearly rates"
 themes: [Informatics, Registries]
 data: "Yearly rates that you bring, or results from NCI's Joinpoint program"
-methods: "Joinpoint regression, weighted BIC, permutation tests, annual percent change"
+methods: "Joinpoint regression, model selection with BIC and permutation tests, resampled intervals, jump models, tests for parallel trends"
 tools: "Python, pandas, matplotlib, JavaScript"
 ---
 
 ## Why it is useful
 
-Cancer registries ask the same question every year. Did the rate change course, when, and how fast is it moving now? Joinpoint regression answers it, but turning the output into a figure usually means an afternoon of plotting code.
+Cancer registries ask the same question every year. Did the rate change course, when, and how fast is it moving now? Joinpoint regression answers it. NCI's program for it asks for a registration and an installation, and turning its output into a figure for a paper usually means an afternoon of plotting code.
 
-Here you paste a table of yearly rates, or open the results from NCI's Joinpoint program, and the figure is done.
+Here you paste a table of yearly rates and both are done, the analysis and the figure. Results from NCI's program can be opened as well.
 
 ## What it does
 
 - Finds the years when each trend changed and the percent change per year in between, with confidence intervals.
+- Handles the hard cases too, such as a jump when the way of counting changed, errors that carry over from year to year, and tests of whether two groups have the same trend.
 - Puts those numbers on a timeline under the chart, so that nobody has to match line colors to a table.
 - Draws up to eight groups in one chart, or a small chart for each state, county or cancer.
 - Saves the figure for a journal page, a journal column, a slide or a LinkedIn post. It also writes the caption and a paragraph for the methods section.
@@ -41,6 +42,7 @@ The Python version works on pandas tables and draws the same figure with matplot
 
 - It gives the same joinpoints and percent changes as NCI's [sample analyses](https://surveillance.cancer.gov/joinpoint/analyses.html).
 - It matches Joinpoint on 303 trends that other researchers published, down to the last printed digit of every percent change, interval and p-value.
-- The page and the Python version are tested against each other on 70 series each time the site is updated.
+- With NCI's example for a change in coding, it finds the same joinpoints and the same size of the jump.
+- The page and the Python version are tested against each other on more than 100 series each time the site is updated, with every option.
 
 This is an independent project. It is not a product of the National Cancer Institute.

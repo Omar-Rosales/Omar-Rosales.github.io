@@ -1,8 +1,8 @@
 // The trend chart maker's page, in English and in Spanish. The math is in trends.js, the drawing in figure.js,
 // reading tables and Joinpoint files in read.js, saving pictures in save.js, and every sentence in words.js.
 // The language is the one that the page itself is written in.
-import { average, rateAt, roomFor, trend, usualMost } from './trends.js';
-import { FONT, draw, signed, sure } from './figure.js';
+import { compare, prepare, rateAt, roomFor, trend, usualMost } from './trends.js';
+import { digitsOf, draw, FONT, signed, sure } from './figure.js';
 import { readFiles } from './read.js';
 import { detail, fileName, handOver, toCsv, toPng, toSvg } from './save.js';
 import { EXAMPLE } from './example.js';
@@ -11,7 +11,7 @@ import { listed, t } from './words.js';
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
 const value = id => $('#' + id).value, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MANY = 12, SHUFFLES = 4499;
+const MANY = 12, SHUFFLES = 4499, RESAMPLES = 5001;
 
 let data, results = [], figure = null, longTable = false, turn = 0, before = null, nextId = 1;
 
@@ -22,26 +22,42 @@ function leftOut() {
   for (const [, a, b] of value('f-out').matchAll(/(\d{4})(?:\s*(?:-|\u2013|to|a)\s*(\d{4}))?/g)) for (let y = +a; y <= +(b || a) && years.size < 200; y++) years.add(y);
   return years;
 }
+// The options for special cases. Numbers may be written with a decimal comma.
+const number = id => { const v = parseFloat(value(id).replace(',', '.')); return v > 0 ? v : undefined; };
+function special() {
+  const scale = value('f-scale'), jump = scale === 'log' ? /^\s*(\d{4})\s*$/.exec(value('f-jump'))?.[1] : undefined, ratio = jump && number('f-ratio'), phi = value('f-phi');
+  return { scale, finer: +value('f-finer'), intervals: value('f-intervals'), ...number('f-worth') ? { worth: number('f-worth') } : {}, ...phi !== '0' ? { phi: phi === 'estimate' ? phi : +phi } : {}, ...jump ? { jump: +jump } : {}, ...ratio ? { ratio, spread: number('f-spread') ?? 0 } : {} };
+}
+// The extra stretch of years for the average change
+function span(first, last) {
+  const pick = value('f-recent'), own = /(\d{4})\D+(\d{4})/.exec(value('f-span')), since = last - (+pick - 1);
+  if (pick === 'own') return own && +own[1] >= first && +own[1] < +own[2] && +own[2] <= last ? [[+own[1], +own[2]]] : [];
+  return pick && since > first ? [[since, last]] : [];
+}
 const fitted = new Map(); // results that are already known, so that only new questions take time
 async function work(g, pause) {
   const out = leftOut(), points = g.points.map(p => ({ ...p, out: !!p.out || out.has(p.year) })), r = { id: g.id, name: g.name.trim() || t.noName, points };
   if (data.from === 'joinpoint') return Object.assign(r, { segments: g.segments, averages: g.averages });
   const use = points.filter(p => !p.out), zero = use.filter(p => !(p.rate > 0)).map(p => p.year), n = use.length;
   if (n < 4) return Object.assign(r, { problem: t.tooShort(n) });
-  if (zero.length) return Object.assign(r, { problem: zero.length > 4 ? t.zero(zero.slice(0, 3), true) : t.zero(zero) });
+  const extra = special(), before = use.filter(p => p.year < extra.jump).length;
+  if (zero.length && extra.scale === 'log') return Object.assign(r, { problem: zero.length > 4 ? t.zero(zero.slice(0, 3), true) : t.zero(zero) });
+  if (extra.jump && (before < 2 || n - before < 2)) return Object.assign(r, { problem: t.jumpEdge(extra.jump) });
 
-  const weighted = use.every(p => p.se > 0), least = +value('f-least'), method = value('f-choose'), room = Math.max(0, Math.min(roomFor(n, least, least), Math.floor((n - 3) / 3)));
+  const weighted = use.every(p => p.se > 0), least = +value('f-least'), method = value('f-choose'), room = Math.max(0, Math.min(roomFor(n, least, least), Math.floor((n - (extra.jump && !extra.ratio ? 4 : 3)) / 3)));
   const choose = method in t.rules ? method : Math.min(+method, room), most = Math.min(room, value('f-most') === '' ? usualMost(n) : +value('f-most'));
-  const key = JSON.stringify([use.map(p => [p.year, p.rate, weighted ? p.se : 0]), choose, most, least]);
-  if (!fitted.has(key)) fitted.set(key, await trend({ years: use.map(p => p.year), rates: use.map(p => p.rate), errors: weighted ? use.map(p => p.se) : null }, { choose, most, ends: least, between: least, draws: SHUFFLES, pause }));
-  const f = fitted.get(key), last = use.at(-1).year, since = last - (+value('f-recent') - 1);
-  Object.assign(r, { weighted, k: f.k, most: f.most, segments: f.segments, averages: [f.overall, ...value('f-recent') && since > use[0].year ? [average(f.segments, f.df, since, last)] : []] });
+  const ranges = span(use[0].year, use.at(-1).year), series = { years: use.map(p => p.year), rates: use.map(p => p.rate), errors: weighted ? use.map(p => p.se) : null };
+  const key = JSON.stringify([series, choose, most, least, extra, ranges]);
+  if (!fitted.has(key)) fitted.set(key, await trend(series, { choose, most, ends: least, between: least, ...extra, ranges, pause }));
+  const f = fitted.get(key);
+  Object.assign(r, { series, weighted, k: f.k, most: f.most, segments: f.segments, averages: [f.overall, ...f.ranges ?? []], places: f.places, jump: f.jump, phi: f.phi });
   if (method in t.rules && f.fits.length > 1) r.close = closeCall(f, method, n);
   else if (!(method in t.rules) && +method > room) r.short = room;
   return r;
 }
 // Tells when another number of joinpoints would have been almost as good
 function closeCall({ k, fits, tests }, method, n) {
+  if (method === 'data') return null;
   if (method === 'shuffle') { const near = tests.find(x => Math.abs(x.p - x.level) < .2 * x.level); return near ? [near.few, near.many] : null; }
   const next = fits.filter(f => f.k !== k).reduce((a, b) => b[method] < a[method] ? b : a), best = fits.find(f => f.k === k);
   return n * (next[method] - best[method]) < 1 ? [k, next.k].sort((a, b) => a - b) : null;
@@ -86,7 +102,7 @@ function sizeNow() {
   return SIZES[value('s-size')] || { width: w - 16, text: 13, pad: 8, scale: 3, dpi: 288, say: () => t.thisScreen };
 }
 function show() {
-  const good = results.filter(r => !r.problem), groups = good.map(r => ({ name: r.name, points: r.points, segments: r.segments }));
+  const good = results.filter(r => !r.problem), groups = good.map(r => ({ name: r.name, points: r.points, segments: r.segments, jump: r.jump }));
   // Eight colors are as many as people can tell apart, so a bigger group chart highlights one of them
   let focus = good.findIndex(r => r.id === +value('l-focus')), layout = value('l-layout');
   if (layout === 'auto') layout = good.length > 5 && focus < 0 ? 'many' : 'one';
@@ -114,14 +130,14 @@ function chooseFocus(good, forced) {
 // Point at a dot or tap it to see its numbers. The bars under the chart answer too.
 const round = v => { const d = Math.abs(v) >= 100 ? 1 : Math.abs(v) >= 1 ? 2 : 3; return v.toFixed(d); };
 const pText = p => Number.isNaN(p) ? '' : p < .001 ? '<0.001' : p.toFixed(p < .0995 && p > .0005 ? 3 : 2);
-const range = (low, high) => Number.isNaN(low) || Number.isNaN(high) ? '' : t.to(signed(low), signed(high));
+const range = (low, high, digits = 1) => Number.isNaN(low) || Number.isNaN(high) ? '' : t.to(signed(low, digits), signed(high, digits));
 const chance = q => !Number.isNaN(q.p) ? pText(q.p) : q.sure === undefined ? '' : q.sure ? '<0.05' : t.notSignificant;
 function point(e) {
   const svg = $('#drawing svg'); if (!svg || !figure) return;
   const b = svg.getBoundingClientRect(), k = b.width / figure.width, x = (e.clientX - b.left) / k - figure.pad, y = (e.clientY - b.top) / k - figure.pad, reach = 22 / k;
   let best = null, near = reach;
   for (const h of figure.hits) { const d = Math.hypot(h.x - x, h.y - y); if (d < near) { near = d; best = { x: h.x, y: h.y, lines: [`${h.group}, ${h.year}`, t.tipObserved(round(h.rate)), t[h.beyond ? 'tipBeyond' : 'tipTrend'](round(h.trend)), ...h.out ? [t.tipOut] : []] }; } }
-  if (!best) for (const h of figure.bars) if (x >= h.x0 - 2 && x <= h.x1 + 2 && y >= h.y0 && y <= h.y1) { const q = results.find(r => !r.problem && r.name === h.group).segments[h.i], i = range(q.low, q.high), p = chance(q); best = { x: (h.x0 + h.x1) / 2, y: h.y0, lines: [`${h.group}, ${spell(q)}`, t.tipChange(signed(q.apc)), ...i ? [t.tipRange(i)] : [], ...p ? [/^\D+$/.test(p) ? t.notSure : `p ${p.startsWith('<') ? '< ' + p.slice(1) : '= ' + p}`] : []] }; }
+  if (!best) for (const h of figure.bars) if (x >= h.x0 - 2 && x <= h.x1 + 2 && y >= h.y0 && y <= h.y1) { const own = results.find(r => !r.problem && r.name === h.group).segments, q = own[h.i], d = digitsOf(own), i = range(q.low, q.high, d), p = chance(q); best = { x: (h.x0 + h.x1) / 2, y: h.y0, lines: [`${h.group}, ${spell(q)}`, (q.linear ? t.tipSlope : t.tipChange)(signed(q.apc, d)), ...i ? [t.tipRange(i)] : [], ...p ? [/^\D+$/.test(p) ? t.notSure : `p ${p.startsWith('<') ? '< ' + p.slice(1) : '= ' + p}`] : []] }; }
   tip.hidden = !best; if (!best) return;
   tip.replaceChildren(...best.lines.map((l, i) => make(i ? 'span' : 'b', {}, l)));
   const p = paper.getBoundingClientRect(), left = b.left - p.left + (best.x + figure.pad) * k, top = b.top - p.top + (best.y + figure.pad) * k, w = tip.offsetWidth, h = tip.offsetHeight;
@@ -136,9 +152,11 @@ paper.addEventListener('click', point);
 const spell = q => t.to(q.from, q.to);
 function numbers() {
   const box = $('#table'), body = r => {
-    const turns = (r.segments || []).slice(1).map(q => q.from), head = make('th', { colSpan: 4, scope: 'rowgroup' }, make('b', {}, r.name), make('span', {}, r.problem || (turns.length ? t.changed(turns) : t.steady)));
-    const row = (q, change, label, mean) => { const th = make('th', { scope: 'row' }, label); return make('tr', { className: mean ? 'mean' : '' }, th, make('td', {}, `${signed(change)}%`), make('td', {}, range(q.low, q.high)), make('td', {}, chance(q))); };
-    return make('tbody', {}, make('tr', { className: 'who' + (r.problem ? ' none' : '') }, head), ...r.problem ? [] : [...r.segments.map(q => row(q, q.apc, spell(q))), ...r.averages.filter((a, i) => r.segments.length > 1 || i).map(a => row(a, a.aapc, t.mean(spell(a)), true))]);
+    const turns = (r.segments || []).slice(1).map(q => q.from), head = make('th', { colSpan: 4, scope: 'rowgroup' }, make('b', {}, r.name), make('span', {}, r.problem || (!turns.length ? t.steady : r.places ? t.changedWithin(r.places.map(p => [year(p.at), year(p.low), year(p.high)])) : t.changed(turns))));
+    const d = digitsOf(r.segments || []), mark = r.segments?.[0].linear ? '' : '%';
+    const row = (q, change, label, mean) => { const th = make('th', { scope: 'row' }, label); return make('tr', { className: mean ? 'mean' : '' }, th, make('td', {}, `${signed(change, d)}${mark}`), make('td', {}, range(q.low, q.high, d)), make('td', {}, chance(q))); };
+    const part = v => v === undefined ? NaN : 100 * (v - 1), leap = r.jump && { low: part(r.jump.low), high: part(r.jump.high), p: r.jump.p ?? NaN };
+    return make('tbody', {}, make('tr', { className: 'who' + (r.problem ? ' none' : '') }, head), ...r.problem ? [] : [...r.segments.map(q => row(q, q.apc, spell(q))), ...leap ? [row(leap, part(r.jump.ratio), t.jumpOnce(r.jump.first), true)] : [], ...r.averages.filter((a, i) => r.segments.length > 1 || i).map(a => row(a, a.aapc, t.mean(spell(a)), true))]);
   };
   const th = label => make('th', { scope: 'col' }, label);
   const table = make('table', { className: 'trends' }, make('thead', {}, make('tr', {}, ...t.columns.map(th))), ...(longTable ? results : results.slice(0, MANY)).map(body)); table.setAttribute('aria-labelledby', 'h-out');
@@ -146,24 +164,49 @@ function numbers() {
   box.replaceChildren(...results.length ? [table] : [], ...results.length > MANY && !longTable ? [rest] : []);
   for (const s of ['#actions', '#take']) $(s).hidden = !results.some(r => !r.problem);
 
-  const notes = [], close = results.filter(r => r.close), short = results.filter(r => r.short !== undefined);
+  const notes = [], close = results.filter(r => r.close), short = results.filter(r => r.short !== undefined), tangled = results.filter(r => r.jump && !r.jump.known && r.segments.slice(1).some(q => Math.abs(q.from - r.jump.at) <= 2));
+  if (tangled.length) notes.push(t.tangled(tangled.slice(0, 3).map(r => r.name)));
+  if (value('f-recent') === 'own' && results.some(r => r.series) && !results.some(r => r.averages?.length > 1)) notes.push(t.noSpan);
   if (close.length) notes.push(close.length > 3 ? t.closeMany(close.length, close[0].name) : t.close(close.map(r => [r.name, ...r.close])));
   if (short.length) notes.push(t.short(short.slice(0, 3).map(r => r.name), short.length > 1, [...new Set(short.map(r => r.short))]));
   $('#notes').replaceChildren(...notes.map(n => make('p', {}, n)));
+  toCompare();
 }
+const year = v => Number.isInteger(v) ? String(v) : String(+v.toFixed(1));
+
+// ---- do two groups have the same trend? ----
+
+const fits = () => results.filter(r => r.series);
+function toCompare() {
+  const list = fits(), was = [value('c-one'), value('c-two')]; $('#comparebox').hidden = list.length < 2; $('#verdict').replaceChildren();
+  ['#c-one', '#c-two'].forEach((s, i) => { $(s).replaceChildren(...list.map(r => make('option', { value: r.id }, r.name))); $(s).value = list.some(r => String(r.id) === was[i]) ? was[i] : String((list[i] ?? list[0])?.id ?? ''); });
+  if (value('c-one') === value('c-two') && list.length > 1) $('#c-two').value = String(list.find(r => String(r.id) !== value('c-one')).id);
+}
+$('#compare').onclick = async e => {
+  const box = $('#verdict'), [a, b] = ['c-one', 'c-two'].map(id => fits().find(r => String(r.id) === value(id))), mine = turn, extra = special(), least = +value('f-least'); if (!a || a === b) return box.replaceChildren(make('p', {}, t.twoGroups));
+  const years = a.series.years.filter(y => b.series.years.includes(y)), weighted = a.weighted && b.weighted;
+  const ready = r => { const keep = r.series.years.map((y, i) => i).filter(i => years.includes(r.series.years[i])), pick = v => keep.map(i => v[i]); return prepare(pick(r.series.years), pick(r.series.rates), weighted ? pick(r.series.errors) : null, { ...extra, phi: extra.phi === 'estimate' ? Math.max(a.phi, b.phi) : extra.phi }); };
+  const k = Math.min(Math.max(a.k, b.k), roomFor(years.length, least, least)), out = []; let last = performance.now(); e.target.disabled = true;
+  try {
+    for (const [i, test] of ['parallel', 'same'].entries()) out.push(await compare(ready(a), ready(b), { test, k, ends: least, between: least, draws: SHUFFLES, pause: async part => { if (performance.now() - last < 60) return; box.replaceChildren(make('p', {}, t.comparing(Math.round(50 * (i + part))))); await new Promise(go => setTimeout(go)); last = performance.now(); if (mine !== turn) throw STALE; } }));
+    const [side, same] = out, p = v => v.p < .001 ? '< 0.001' : '= ' + pText(v.p);
+    box.replaceChildren(...t.verdict(a.name, b.name, same.p < .05, side.p < .05, p(same), p(side), k).map(text => make('p', {}, text)));
+  } catch (error) { if (error !== STALE) throw error; } finally { e.target.disabled = false; }
+};
 
 // ---- the words that go with the figure ----
 
 function words() {
   const good = results.filter(r => !r.problem), joinpoint = data.from === 'joinpoint', out = [...leftOut()].filter(y => good.some(r => r.points.some(p => p.year === y))), gone = out.length ? t.gone(out.length > 6 ? null : out, good.length > 1) : '';
   const years = good.flatMap(r => r.points.map(p => p.year)), from = Math.min(...years), to = Math.max(...years), star = good.some(r => r.segments.some(sure)), hollow = good.some(r => r.segments.some(q => !sure(q)));
-  $('#fitbox').hidden = joinpoint;
+  $('#fitbox').hidden = $('#specialbox').hidden = joinpoint;
+  const extra = joinpoint ? {} : special(), linear = extra.scale === 'linear', jumped = good.filter(r => r.jump); if (jumped.length === 1) extra.found = jumped[0].jump; if (good.length === 1) extra.phiFound = good[0].phi; extra.draws = RESAMPLES;
   const most = [...new Set(good.map(r => r.most))], method = value('f-choose'), open = method in t.rules, weighted = good.every(r => r.weighted);
   $('#setline').textContent = !good.length ? '' : joinpoint ? t.byJoinpoint(data.version) : (open ? t.chosen(t.rules[method][0], Math.max(...most)) : t.fixed(+method)) + (gone ? ' ' + gone : '');
   if (!good.length) return;
   const rings = good.some(r => r.points.some(p => p.out));
-  $('#caption').textContent = t.caption(value('l-unit').trim() || t.rate, from, to, $('#l-timeline').checked, star, hollow, rings, good.length > 1);
-  $('#methods').textContent = joinpoint ? t.methodsJoinpoint(data.version) : t.methods(weighted, open ? t.rules[method][1] : '', most, good[0].k, +value('f-least'), good[0].averages.map(spell), gone);
+  $('#caption').textContent = t.caption(value('l-unit').trim() || t.rate, from, to, $('#l-timeline').checked, star, hollow, rings, good.length > 1, linear, jumped[0]?.jump.first);
+  $('#methods').textContent = joinpoint ? t.methodsJoinpoint(data.version) : t.methods(weighted, open ? t.rules[method][1] : '', most, good[0].k, +value('f-least'), good[0].averages.map(spell), gone, extra);
 }
 
 // ---- taking it away ----
@@ -186,18 +229,20 @@ async function copy(button, text, html) {
 }
 // The same rows for Word and for a CSV file, rounded for reading or with every digit
 function rows(pretty) {
-  const n = v => Number.isNaN(v) || v === undefined ? '' : pretty ? signed(v) : String(+v.toFixed(5));
-  const line = (r, kind, q, change) => [r.name, pretty ? spell(q) : q.from, ...pretty ? [] : [q.to], kind, n(change), ...pretty ? [range(q.low, q.high)] : [n(q.low), n(q.high)], pretty ? chance(q) : Number.isNaN(q.p) ? '' : q.p === 0 ? '<0.001' : String(+q.p.toPrecision(5))];
-  const [group, years, from, to, measure, change, interval, low, high, p] = t.heads;
+  const n = (v, d) => Number.isNaN(v) || v === undefined ? '' : pretty ? signed(v, d) : String(+v.toFixed(5));
+  const line = (r, kind, q, change, d = digitsOf(r.segments)) => [r.name, pretty ? spell(q) : q.from, ...pretty ? [] : [q.to], kind, n(change, d), ...pretty ? [range(q.low, q.high, d)] : [n(q.low), n(q.high)], pretty ? chance(q) : Number.isNaN(q.p) || q.p === undefined ? '' : q.p === 0 ? '<0.001' : String(+q.p.toPrecision(5))];
+  // A joinpoint has years in the columns of its interval, and a jump has the ratio of the new counts to the old ones
+  const more = r => [...(r.places ?? []).map(p => [r.name, year(p.at), ...pretty ? [] : [year(p.at)], t.joinpoint, '', ...pretty ? [t.to(year(p.low), year(p.high))] : [year(p.low), year(p.high)], '']), ...r.jump ? [line(r, t.jumpRatio, { from: r.jump.first, to: r.jump.first, low: r.jump.low ?? NaN, high: r.jump.high ?? NaN, p: r.jump.p ?? NaN }, r.jump.ratio, 3)] : []];
+  const [group, years, from, to, measure, percent, interval, low, high, p] = t.heads, linear = results.some(r => r.segments?.[0].linear), [own, mean] = linear ? t.slopes : ['APC', 'AAPC'], change = linear ? t.slopePerYear : percent;
   return [[group, ...pretty ? [years] : [from, to], measure, change, ...pretty ? [interval] : [low, high], p],
-    ...results.filter(r => !r.problem).flatMap(r => [...r.segments.map(q => line(r, 'APC', q, q.apc)), ...r.averages.map(q => line(r, 'AAPC', q, q.aapc))])];
+    ...results.filter(r => !r.problem).flatMap(r => [...r.segments.map(q => line(r, own, q, q.apc)), ...r.averages.map(q => line(r, mean, q, q.aapc)), ...more(r)])];
 }
 $('#copy').onclick = e => {
   const list = rows(true), safe = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   copy(e.target, list.map(r => r.join('\t')).join('\n'), '<table>' + list.map((r, i) => '<tr>' + r.map(c => i ? `<td>${safe(c)}</td>` : `<th>${safe(c)}</th>`).join('') + '</tr>').join('') + '</table>');
 };
 $('#csv').onclick = e => give(e.target, named(t.trendsFile), toCsv(rows(false)));
-$('#yearly').onclick = e => give(e.target, named(t.yearlyFile), toCsv([t.yearly, ...results.filter(r => !r.problem).flatMap(r => r.points.map(p => [r.name, p.year, p.rate, p.se > 0 ? p.se : '', +rateAt(r.segments, p.year).toPrecision(8), p.out ? t.yes : '']))]));
+$('#yearly').onclick = e => give(e.target, named(t.yearlyFile), toCsv([t.yearly, ...results.filter(r => !r.problem).flatMap(r => r.points.map(p => [r.name, p.year, p.rate, p.se > 0 ? p.se : '', +rateAt(r.segments, p.year, r.jump).toPrecision(8), p.out ? t.yes : '']))]));
 $('#copycaption').onclick = e => copy(e.target, $('#caption').textContent);
 $('#copymethods').onclick = e => copy(e.target, $('#methods').textContent);
 
@@ -217,17 +262,17 @@ $('#allnone').addEventListener('click', e => { const b = e.target.closest('butto
 
 // ---- putting numbers in ----
 
-const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-least', 'f-recent', 's-size'];
+const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-least', 'f-intervals', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-phi', 'f-finer', 'f-worth', 's-size'];
 const snapshot = () => JSON.stringify({ data, controls: Object.fromEntries(CONTROLS.map(id => [id, value(id)])), timeline: $('#l-timeline').checked });
 function restore(text) {
   const s = JSON.parse(text, (k, v) => v === null ? NaN : v); // JSON writes a missing number as null
   data = s.data; nextId = 1 + Math.max(0, ...data.groups.map(g => g.id));
   $('#l-focus').replaceChildren(make('option', { value: s.controls['l-focus'] }));
-  for (const id of CONTROLS) $('#' + id).value = s.controls[id];
+  for (const id of CONTROLS) if (s.controls[id] !== undefined) $('#' + id).value = s.controls[id];
   $('#l-timeline').checked = s.timeline;
   setUp(); return update();
 }
-const choosing = () => { $('#mostbox').hidden = !(value('f-choose') in t.rules); $('#choose-help').hidden = value('f-choose') !== 'shuffle'; };
+const choosing = () => { $('#mostbox').hidden = !(value('f-choose') in t.rules); $('#choose-help').hidden = value('f-choose') !== 'shuffle'; $('#spanbox').hidden = value('f-recent') !== 'own'; for (const p of $$('.jumps')) p.hidden = value('f-scale') !== 'log'; };
 // Joinpoint has already fitted the trends, so there a year can only be marked as left out
 function setUp() {
   const ready = data.from === 'joinpoint';
@@ -244,7 +289,7 @@ function tell(lines, undo, bad) {
 function start(table, controls) {
   longTable = false;
   data = { from: table.from, version: table.version || '', parts: table.parts, groups: table.groups.map((g, i) => ({ ...g, id: nextId++, on: i < MANY })) };
-  for (const [id, v] of Object.entries({ 'l-title': '', 'l-source': '', 'l-unit': table.unit || t.rate, 'l-layout': 'auto', 'l-focus': '', 'l-axis': 'auto', 'f-out': (table.leftOut || []).join(', '), 'f-most': '', ...controls })) $('#' + id).value = v;
+  for (const [id, v] of Object.entries({ 'l-title': '', 'l-source': '', 'l-unit': table.unit || t.rate, 'l-layout': 'auto', 'l-focus': '', 'l-axis': 'auto', 'f-out': (table.leftOut || []).join(', '), 'f-most': '', 'f-span': '', 'f-jump': '', 'f-ratio': '', 'f-spread': '', 'f-worth': '', ...controls })) $('#' + id).value = v;
   setUp(); return update();
 }
 function take(files) {
@@ -288,8 +333,7 @@ sheet.addEventListener('drop', e => { sheet.classList.remove('drop'); const { fi
 const redraw = () => { show(); words(); };
 for (const id of ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'l-timeline', 's-size']) $('#' + id).addEventListener('input', redraw);
 $('#l-layout').addEventListener('input', () => { if (value('l-layout') === 'many') { $('#l-focus').value = ''; redraw(); } });
-for (const id of ['f-out', 'f-choose', 'f-most', 'f-least', 'f-recent']) $('#' + id).addEventListener('input', update);
-$('#f-choose').addEventListener('input', choosing);
+for (const id of CONTROLS.filter(id => id.startsWith('f-'))) $('#' + id).addEventListener('input', () => { choosing(); update(); });
 
 let wide = 0;
 new ResizeObserver(() => { const w = paper.clientWidth; if (w === wide || !data) return; wide = w; if (results.length) show(); }).observe(paper);

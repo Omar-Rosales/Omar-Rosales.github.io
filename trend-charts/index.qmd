@@ -1,6 +1,6 @@
 ---
 pagetitle: "Trend chart maker"
-description: "Paste yearly rates or open your Joinpoint results. Get a clear trend chart with the percent change per year, ready for a paper, a slide or a post. Free, and your numbers stay in your browser."
+description: "Joinpoint regression in your browser. Paste yearly rates and get the years when each trend changed, the percent change per year and a chart ready for a paper. Free, and your numbers stay with you."
 image: ../assets/img/trend-charts-card.png
 image-alt: "Trend chart maker, with a chart of colorectal cancer rates for men and women and the percent change per year in each period."
 html-math-method: plain
@@ -16,7 +16,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Trend chart maker</h1>
-<div><p class="lede">Paste yearly rates or open your Joinpoint results. You get a clear chart of when each trend changed and how fast it moved, ready for a paper, a slide or a post.</p>
+<div><p class="lede">Joinpoint regression in your browser, with charts that are ready for a paper. Paste yearly rates and see when each trend changed and how fast it moved. It also redraws results from NCI’s Joinpoint program.</p>
 <p class="otherlang"><a href="../graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p></div>
 </div>
 <noscript><p class="lede">The chart maker needs JavaScript, which is turned off in this browser.</p></noscript>
@@ -66,10 +66,23 @@ include-in-header:
 </details>
 <details class="settings" id="fitbox"><summary>Change how the trends are fitted</summary>
 <div class="fields">
-<p class="whole"><label for="f-choose">Number of joinpoints</label><select id="f-choose"><option value="wbic">Chosen by weighted BIC</option><option value="shuffle">Chosen by permutation test</option><option value="bic">Chosen by BIC</option><option value="bic3">Chosen by BIC3</option><option value="0">Always 0</option><option value="1">Always 1</option><option value="2">Always 2</option><option value="3">Always 3</option><option value="4">Always 4</option></select><span class="hint" id="choose-help" hidden>This shuffles the rates 4,499 times. With more than 40 years it can take a minute.</span></p>
+<p class="whole"><label for="f-choose">Number of joinpoints</label><select id="f-choose"><option value="wbic">Chosen by weighted BIC</option><option value="shuffle">Chosen by permutation test</option><option value="bic">Chosen by BIC</option><option value="bic3">Chosen by BIC3</option><option value="mbic">Chosen by modified BIC</option><option value="data">Chosen by the data, BIC or BIC3</option><option value="0">Always 0</option><option value="1">Always 1</option><option value="2">Always 2</option><option value="3">Always 3</option><option value="4">Always 4</option></select><span class="hint" id="choose-help" hidden>This shuffles the rates 4,499 times. With more than 40 years it can take a minute.</span></p>
 <p class="whole" id="mostbox"><label for="f-most">Most joinpoints allowed</label><select id="f-most"><option value="">As Joinpoint suggests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></p>
 <p class="whole"><label for="f-least">Fewest years before, between and after them</label><select id="f-least"><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
-<p class="whole"><label for="f-recent">Average change over</label><select id="f-recent"><option value="">The whole period</option><option value="5">The whole period and the last 5 years</option><option value="10">The whole period and the last 10 years</option></select></p>
+<p class="whole"><label for="f-intervals">95% intervals</label><select id="f-intervals"><option value="parametric">From the usual formula</option><option value="resampled">From fitting 5,001 resampled series</option></select><span class="hint">Joinpoint calls these two parametric and empirical quantile.</span></p>
+<p class="whole"><label for="f-recent">Average change over</label><select id="f-recent"><option value="">The whole period</option><option value="5">The whole period and the last 5 years</option><option value="10">The whole period and the last 10 years</option><option value="own">The whole period and years that I choose</option></select></p>
+<p class="whole" id="spanbox" hidden><label for="f-span">Which years</label><input id="f-span" autocomplete="off" placeholder="2010 to 2019"></p>
+</div></details>
+<details class="settings" id="specialbox"><summary>Options for special cases</summary>
+<div class="fields">
+<p class="whole"><label for="f-scale">Show the change per year as</label><select id="f-scale"><option value="log">A percent</option><option value="linear">An amount, with straight lines through the rates</option></select></p>
+<p class="whole jumps"><label for="f-jump">First year with a new way of counting</label><input id="f-jump" inputmode="numeric" autocomplete="off" aria-describedby="jump-help"><span class="hint" id="jump-help">The trend can jump there. Causes of death in the United States changed to ICD-10 in 1999.</span></p>
+<p class="jumps"><label for="f-ratio">New counts per old one</label><input id="f-ratio" inputmode="decimal" autocomplete="off" placeholder="Estimated"></p>
+<p class="jumps"><label for="f-spread">Its standard error</label><input id="f-spread" inputmode="decimal" autocomplete="off" placeholder="0"></p>
+<p class="whole jumps"><span class="hint">If a study counted the same cases both ways, type its comparability ratio. Otherwise the size of the jump comes from the rates.</span></p>
+<p class="whole"><label for="f-phi">Chance errors that carry over into the next year</label><select id="f-phi"><option value="0">None</option><option value="estimate">Estimated from the rates</option><option value="0.1">A correlation of 0.1</option><option value="0.2">A correlation of 0.2</option><option value="0.3">A correlation of 0.3</option><option value="0.4">A correlation of 0.4</option><option value="0.5">A correlation of 0.5</option></select></p>
+<p class="whole"><label for="f-worth">Smallest change worth a joinpoint</label><input id="f-worth" inputmode="decimal" autocomplete="off" placeholder="Any" aria-describedby="worth-help"><span class="hint" id="worth-help">In percentage points per year. With 0.5, a change from −2.0% to −2.3% does not count.</span></p>
+<p class="whole"><label for="f-finer">Joinpoints can be</label><select id="f-finer"><option value="0">Only on a year</option><option value="1">Also halfway between two years</option><option value="3">At every quarter of a year</option><option value="9">At every tenth of a year</option></select></p>
 </div></details>
 </section>
 
@@ -78,6 +91,14 @@ include-in-header:
 <p class="setline" id="setline"></p>
 <div id="table"></div>
 <div class="notes" id="notes"></div>
+<details class="settings" id="comparebox"><summary>Compare two groups</summary>
+<div class="fields">
+<p><label for="c-one">This group</label><select id="c-one"></select></p>
+<p><label for="c-two">And this one</label><select id="c-two"></select></p>
+</div>
+<p class="actions"><button type="button" class="btn-line" id="compare">Compare their trends</button></p>
+<div id="verdict" role="status"></div>
+</details>
 <p class="actions" id="actions"><button type="button" class="btn-main" id="copy">Copy the table</button><button type="button" class="btn-line" id="csv">Trends CSV</button><button type="button" class="btn-line" id="yearly">Yearly CSV</button></p>
 </section>
 
@@ -120,18 +141,32 @@ The trends stay exactly as Joinpoint fitted them.
 
 Joinpoint regression draws straight lines through the logarithm of the rates, so each line is a steady percent change per year, and the lines have to meet. The page tries every set of years where they could meet and keeps the best one for each number of joinpoints.
 
-Then it decides how many joinpoints are worth having. It starts with the weighted BIC, as Joinpoint does since version 5. The permutation test and other rules are in the options. The intervals are the parametric ones in [NCI’s documentation](https://surveillance.cancer.gov/help/joinpoint).
+Then it decides how many joinpoints are worth having. It starts with the weighted BIC, as Joinpoint does since version 5. The 95% interval of a joinpoint holds the years where it could also be.
+
+## What you can change
+
+The options follow [NCI’s documentation](https://surveillance.cancer.gov/help/joinpoint) of its own program.
+
+- **The number of joinpoints.** The weighted BIC, BIC, BIC3, the modified BIC, a choice between BIC and BIC3 that depends on the data, a permutation test, or a number that you set.
+- **The intervals.** They come from the usual formula, or from fitting 5,001 resampled series again, where the joinpoints can move too.
+- **The average change** over the last years, or over any years that you choose.
+- **A jump** in a year when the way of counting changed. Its size comes from the rates, or from a comparability ratio that a study has measured.
+- **Linked errors,** for rates where a high year tends to follow a high year.
+- **An amount instead of a percent,** with straight lines through the rates themselves.
+- **Joinpoints between two years,** and the smallest change that is worth one.
+- **Two groups.** One test asks whether both follow the same line, and the other whether the two lines run side by side.
 
 ## How it was checked
 
 - It finds the same joinpoints and percent changes as NCI’s own [sample analyses](https://surveillance.cancer.gov/joinpoint/analyses.html).
 - It was compared with 303 trends that other researchers fitted with Joinpoint and shared online, for [U.S. drug deaths](https://github.com/mkiang/drug_mortality_2023) and [cancer in the UK](https://github.com/UK-Generations-Study/UK-cancer-trends). Every joinpoint is the same. Every percent change, interval and p-value agrees to the last printed digit.
+- With the jump, it finds the joinpoints that NCI shows [for melanoma deaths](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 when the jump is estimated and 2010 with the published ratio. It estimates the same ratio, 0.94.
 - The weighted BIC picked the same number of joinpoints in all 253 trends that used it. The permutation test picked the same number in 48 of 50, and the other two were at the edge of significance.
-- The page and the Python version give the same answers, and automated tests keep it that way.
+- The page and the Python version give the same answers with every option. Automated tests on more than 100 series keep it that way.
 
-## What it does not do yet
+## What it does not do
 
-It does not model rates that depend on the year before, which statisticians call autocorrelation. It does not have the empirical quantile intervals that new versions of Joinpoint start with, and it cannot draw the jump model. For the first two, run Joinpoint and open its results here.
+Joinpoint also has methods for surveys with a complex design and for grouping ages that share a trend. This page does not have those, and it cannot read the results of Joinpoint’s jump model. Intervals from resampling differ a little from Joinpoint’s, because the random numbers are different.
 
 This is an independent tool. It is not a product of the National Cancer Institute.
 
@@ -141,7 +176,7 @@ The Python version works on a pandas table, reads the files that Joinpoint expor
 
 ```python
 import pandas as pd
-from trend_charts import fit_trends, plot_trends, read_joinpoint
+from trend_charts import compare_trends, fit_trends, plot_trends, read_joinpoint
 
 # The table has the columns sex, year, rate and se
 rates = pd.read_csv("rates.csv")
@@ -151,6 +186,13 @@ trends.segments  # joinpoints, percent changes, intervals and p-values
 figure = plot_trends(trends, title="Colorectal cancer",
                      unit="New cases per 100,000 people")
 figure.savefig("trends.png", dpi=600)
+
+# A jump in 1999, intervals from resampling and the average from 2010 to 2019
+deaths = fit_trends(rates, by="sex", jump=1999, intervals="resampled",
+                    periods=[(2010, 2019)])
+
+# Do two groups have the same trend?
+compare_trends(rates, "sex", "Male", "Female", joinpoints=2)
 
 # Or draw what Joinpoint has already fitted
 trends = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
@@ -171,6 +213,10 @@ trends = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
 - Kim HJ, Fay MP, Feuer EJ, Midthune DN. [Permutation tests for joinpoint regression with applications to cancer rates](https://doi.org/10.1002/%28SICI%291097-0258%2820000215%2919:3%3C335::AID-SIM336%3E3.0.CO;2-Z). *Stat Med.* 2000;19(3):335-351.
 - Kim HJ, Chen HS, Midthune D, and others. [Data-driven choice of a model selection method in joinpoint regression](https://doi.org/10.1080/02664763.2022.2063265). *J Appl Stat.* 2023;50(9):1992-2013.
 - Clegg LX, Hankey BF, Tiwari R, Feuer EJ, Edwards BK. [Estimating average annual per cent change in trend analysis](https://doi.org/10.1002/sim.3733). *Stat Med.* 2009;28(29):3670-3682.
+- Chen HS, Zeichner S, Anderson RN, Espey DK, Kim HJ, Feuer EJ. [The joinpoint-jump and joinpoint-comparability ratio model for trend analysis with applications to coding changes in health statistics](https://doi.org/10.2478/jos-2020-0003). *J Off Stat.* 2020;36(1):49-62.
+- Kim HJ, Fay MP, Yu B, Barrett MJ, Feuer EJ. [Comparability of segmented line regression models](https://doi.org/10.1111/j.0006-341X.2004.00256.x). *Biometrics.* 2004;60(4):1005-1014.
+- Kim HJ, Luo J, Chen HS, and others. [Improved confidence interval for average annual percent change in trend analysis](https://doi.org/10.1002/sim.7344). *Stat Med.* 2017;36(19):3059-3074.
+- Zhang NR, Siegmund DO. [A modified Bayes information criterion with applications to the analysis of comparative genomic hybridization data](https://doi.org/10.1111/j.1541-0420.2006.00662.x). *Biometrics.* 2007;63(1):22-32.
 - The example uses the [sample data](https://surveillance.cancer.gov/joinpoint/example.html) that NCI gives with Joinpoint, from the SEER registries.
 :::
 

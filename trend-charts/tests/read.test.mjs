@@ -184,7 +184,7 @@ test('an APC file that holds every model, and a data file that lost its joinpoin
   const all = as(apc, [head, ...other, ...rows]), lost = as(data, cells(data).map(r => r.slice(0, 7).map((c, i) => /^Joinpoint \d/.test(c) ? 'NA' : c)));
   const bare = as(data, cells(data).map((r, i) => r.slice(0, 7).map((c, j) => i && j > 4 ? 'NA' : c))); // as in version 6.0.0
   for (const [f, say] of [[data, 'every model'], [lost, 'no flags'], [bare, 'no changes']]) { const r = readFiles([f, all]); close(r, fits, say); assert.deepEqual(r.leftOut, [], say); }
-  assert.throws(() => readFiles([lost]), /If you did not use that model, open the APC file too/);
+  assert.throws(() => readFiles([lost]), /If not, open the APC file too/);
 });
 
 test('numbers written with a decimal comma', async () => {

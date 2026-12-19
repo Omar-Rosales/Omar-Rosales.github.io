@@ -22,6 +22,15 @@ test('both languages have the same sentences', () => {
   assert.equal(english.example.groups.length, EXAMPLE.length);
 });
 
+test('the sentences for the special options are whole, in both languages', () => {
+  const found = { ratio: .9446, low: .9213, high: .9685 };
+  for (const say of Object.values(LANGUAGES)) for (const x of [{}, { scale: 'linear' }, { intervals: 'resampled', draws: 5001 }, { jump: 1999, found }, { jump: 1999 }, { jump: 1999, ratio: .9677, spread: .0032 }, { phi: .2 }, { phi: 'estimate', phiFound: .13 }, { phi: 'estimate' }, { finer: 3 }, { worth: .5 }, { worth: .5, scale: 'linear' }]) {
+    const text = [say.methods(true, say.rules.data[1], [3], 1, 2, ['1992 to 2022'], '', x), say.caption('Rate', 1992, 2022, true, true, true, false, false, x.scale === 'linear', x.jump), ...say.verdict('A', 'B', true, false, '< 0.001', '= 0.31', 1), say.changedWithin([[2009, 2008, 2011], [2012, 2012, 2012]]), say.tangled(['A']), say.jumpEdge(1999), say.jumpOnce(1999), say.newWay(1999), say.newWay(null)].join(' ');
+    assert.ok(!/undefined|NaN|null|\$\{| {2}|\.\./.test(text), text); for (const q of ['jump', 'ratio']) if (x[q]) assert.ok(text.includes(String(x[q]))); if (x.found) assert.ok(text.includes('0.945'));
+  }
+  assert.equal(LANGUAGES.english.changedWithin([[2003, 2002, 2005], [2012, 2010, 2014]]), 'The trend changed in 2003 (95% interval 2002 to 2005) and 2012 (2010 to 2014)');
+});
+
 spanish('tables with Spanish titles', () => {
   const a = read(['Sexo\tAño\tTasa ajustada por edad\tError estándar', ...['Hombres', 'Mujeres'].flatMap((s, k) => years.map((y, i) => `${s}\t${y}\t${50 - i - 9 * k}.5\t0.${k + 3}`))].join('\n'));
   assert.deepEqual(names(a), ['Hombres', 'Mujeres']); assert.deepEqual(first(a), { year: 2005, rate: 50.5, se: .3 }); assert.equal(a.unit, 'Tasa ajustada por edad'); assert.deepEqual(a.notes, ['Se leyeron 2 grupos, de 2005 a 2016.']);
