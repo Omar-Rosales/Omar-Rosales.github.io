@@ -30,7 +30,7 @@ def files(record):
     for k in range(20):
         a = web.get(f"https://zenodo.org/api/records/{record}", timeout=60)
         if a.ok and "json" in a.headers.get("content-type", ""):
-            return {f["key"]: f["size"] for f in a.json()["files"]}
+            return a.json()["id"], {f["key"]: f["size"] for f in a.json()["files"]}       # a newer version has a number of its own
         print("Zenodo is busy", a.status_code, flush=True)
         time.sleep(30)
     raise SystemExit("Zenodo does not answer")
@@ -94,17 +94,18 @@ def main(blocks, folder):
     folder.mkdir(parents=True, exist_ok=True)
     places = {c: Places(Path(blocks) / f"blocks-{c}.npz") for c in (2000, 2010, 2020)}
     print({c: {k: len(v[1]) for k, v in p.groups.items()} for c, p in places.items()}, flush=True)
-    sizes, name = files("20558766"), "bloomtopcode_fix.zip"
-    big = get("20558766", name, sizes[name], Path(name))
+    (record, sizes), name = files("20558766"), "bloomtopcode_fix.zip"
+    big = get(record, name, sizes[name], Path(name))
     with zipfile.ZipFile(big) as z:
         z.extractall("long")
     long = {int("".join(ch for ch in p.name if ch.isdigit())[:4]): p for p in sorted(Path("long").rglob("*.tif"))}
     print("long record", list(long)[0], "to", list(long)[-1], len(long), f"{time.time() - began:.0f} s", flush=True)
-    sizes = files("7750174")
+    record, sizes = files("7750174")
+    print("measured record is version", record)
     watt = {}
     for y in range(2012, 2025):
         name = next(n for n in sizes if n.startswith(f"nightlights.average_viirs.v21_m_500m_s_{y}0101_"))
-        watt[y] = get("7750174", name, sizes[name], Path(f"watt-{y}.tif"))
+        watt[y] = get(record, name, sizes[name], Path(f"watt-{y}.tif"))
     print("measured record", list(watt), f"{time.time() - began:.0f} s", flush=True)
     out = {(c, k): {} for c, p in places.items() for k in p.groups}
     for kind, record in (("long", long), ("watt", watt)):

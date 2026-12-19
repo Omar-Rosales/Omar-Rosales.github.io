@@ -1,0 +1,34 @@
+name: Fit the tracts together
+on:
+  push:
+    branches: [readi-build]
+    paths: ["blocks/older.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download $(cat blocks/older.txt) -n blocks -D blocks-data
+          pip install --quiet numpy pandas requests
+          python blocks/older.py blocks-data results 2>&1 | tee blocks/older-log.txt
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: tract-pairs
+          path: results
+          retention-days: 30
+      - if: always()
+        run: |
+          mkdir -p blocks/data; cp results/* blocks/data/; ls -l blocks/data
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add blocks; git commit -q -m "Save how the tracts of three censuses fit together"; for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done

@@ -23,6 +23,12 @@ jobs:
           gh run download $RUN -n blocks -D blocks-data; ls -l blocks-data
           pip install --quiet rasterio numpy requests
           python light/build.py blocks-data results 2>&1 | tee light/log.txt
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: light
+          path: results
+          retention-days: 30
       - if: always()
         run: |
           mkdir -p light/raw; cp results/* light/raw/; ls -l light/raw
