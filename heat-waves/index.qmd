@@ -118,4 +118,58 @@ include-in-header:
 
 ## How it works
 
-TEXT
+1. **The temperature** comes from NOAA. Its daily grid covers the lower 48 states in squares less than 3 miles wide, and it is made so that old and new years can be compared.
+2. **The humidity** comes from gridMET, which the University of California, Merced keeps up to date. Together they give the heat index, or what the air feels like in the shade, by the steps that the National Weather Service uses.
+3. **Each county counts where its people live.** Its value is the average of the squares around its census tracts, so an empty desert does not speak for a city.
+4. **Each county is compared with itself.** A day is hot when its heat index goes over a limit that only 5% of the county’s summer days went over from 1991 to 2020. That is 109 °F in Houston and 82 °F in San Francisco.
+5. **The limit never changes,** so a hot summer gets more hot days than a mild one. Two hot days in a row make a heat wave. Summer runs from May 1 to September 30.
+
+Hot nights work the same way, with the lowest temperature of the day.
+
+## How it was checked
+
+CHECKS
+
+## What it cannot tell you
+
+- It has one value for a whole county. A street without trees can be much hotter than a park nearby, and homes without cooling can be hotter than both.
+- The heat index is for the shade. It leaves out sun and wind.
+- Alaska, Hawaii and Puerto Rico are missing, because NOAA’s grid does not cover them.
+- A ZIP code can cross a county line. It gets the county where most of its people live.
+- LIMITS
+
+This is an independent project. It is not a NOAA product, and it is not medical advice.
+
+## The same thing in Python
+
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [heat_exposure.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/model/heat_exposure.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+
+```python
+import pandas as pd
+from heat_exposure import add_heat
+
+births = pd.read_csv("births.csv", dtype={"county": str})
+
+# From conception to birth, with county codes
+births = add_heat(births, place="county", start="conception", end="birth")
+
+# The day of a visit and the six days before it, with ZIP codes
+visits = pd.read_csv("visits.csv", dtype={"zip": str})
+visits = add_heat(visits, place="zip", start="date", before=6, zip_codes=True)
+```
+
+It downloads the heat files of the states and years in your table, and nothing about your table leaves your computer. If that computer has no internet, copy the [data folder](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/heat-waves/data) to it once and add `source="path/to/data"`.
+
+The code that makes the numbers is [in the same place](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/heat-waves/model).
+
+## Data and credit
+
+- Temperature: NOAA nClimGrid-Daily, by [Durre and others, 2022](https://doi.org/10.1175/JTECH-D-22-0024.1).
+- Humidity: gridMET, by [Abatzoglou, 2013](https://doi.org/10.1002/joc.3413).
+- Heat index: the [steps of the National Weather Service](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml). [Anderson and others, 2013](https://doi.org/10.1289/ehp.1206273) compared 21 ways to compute it in health studies and built their software on this one.
+- People and places: 2020 Census, with centers of population for census tracts.
+- Airport records for the checks: [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/).
+
+For wet bulb globe temperature and other measures from 2000 to 2020, see [Spangler and others, 2022](https://doi.org/10.1038/s41597-022-01405-3).
+
+This tool grew out of my [pilot study of extreme heat in Houston](../projects/houston-heat.qmd).

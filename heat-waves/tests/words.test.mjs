@@ -7,7 +7,10 @@ const spans = [[1979, 1998], [2007, 2026]], plain = s => s.replace(/<\/?b>/g, ''
 test('what the numbers of a county say', () => {
   assert.equal(plain(say.answer('Harris County', 'days', { then: 3.1, now: 14.6, spans })), 'Harris County now has 15 days in a heat wave in an average summer. From 1979 to 1998 it had 3.');
   assert.equal(plain(say.answer('Ada County', 'hot', { then: 1.2, now: .9, spans })), 'Ada County has 1 hot day in an average summer, about as many as from 1979 to 1998.');
-  assert.match(plain(say.answer('Ada County', 'over-100', { then: 0, now: 1, spans })), /1 day that feels like 100 °F/);
+  assert.equal(plain(say.answer('Ada County', 'over-100', { then: 0, now: 1, spans })), 'Ada County now has 1 day that feels like 100 °F or more in an average summer. From 1979 to 1998 it had none.');
+  assert.equal(plain(say.answer('Ada County', 'over-100', { then: 0, now: 0, spans })), 'Ada County has no days that feel like 100 °F or more in an average summer, about as many as from 1979 to 1998.');
+  assert.equal(plain(say.answer('Ada County', 'over-100', { then: .1, now: .4, spans })), 'Ada County has less than one day that feels like 100 °F or more in an average summer, about as many as from 1979 to 1998.');
+  assert.equal(plain(say.answer('Ada County', 'night', { then: .2, now: 12.4, spans })), 'Ada County now has 12 hot nights in an average summer. From 1979 to 1998 it had less than one.');
   const years = [0, 4, 9, 2], r = (v, last = 1982, complete = 1982, m = 'days') => say.records(m, v, 1979, last, complete);
   assert.equal(r(years), 'The summer of 1982 had 2. The most was 9, in 1981.'); assert.equal(r([0, 0, 0, 0]), 'It has had none since 1979.'); assert.equal(r([1, 2, 3, 9]), 'The summer of 1982 had 9, the most since 1979.');
   assert.equal(r([1, 9, 3, 9]), 'The summer of 1982 had 9. No summer since 1979 had more.'); assert.equal(r([9, 9, 3, 0]), 'The summer of 1982 had none. The most was 9, in 1979 and 1980.'); assert.equal(r([9, 9, 9, 3], 1982, 1981), 'The summer of 1982 has had 3 so far. The most was 9, in 3 summers.');

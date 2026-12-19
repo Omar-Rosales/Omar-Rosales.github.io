@@ -24,8 +24,10 @@ export function answer(name, measure, { then, now, spans }) {
   const same = a === b, usual = 'in an average summer';
   if (measure === 'highest') return same ? `The heat index in ${name} peaks at ${b1(b + ' °F')} ${usual}, the same as from ${spans[0][0]} to ${spans[0][1]}.` : `The heat index in ${name} now peaks at ${b1(b + ' °F')} ${usual}. ${early} peaked at ${b1(a + ' °F')}.`;
   if (measure === 'longest') return same ? `The longest heat wave in ${name} lasts ${b1(count(b, 'day'))} ${usual}, the same as from ${spans[0][0]} to ${spans[0][1]}.` : `The longest heat wave in ${name} now lasts ${b1(count(b, 'day'))} ${usual}. ${early} lasted ${b1(a)}.`;
-  const what = { days: n => `${b1(count(n, 'day'))} in a heat wave`, hot: n => b1(count(n, 'hot day')), night: n => b1(count(n, 'hot night')), 'over-100': n => `${b1(count(n, 'day'))} that ${n === 1 ? 'feels' : 'feel'} like 100 °F or more` }[measure];
-  return same ? `${name} has ${what(b)} ${usual}, about as many as from ${spans[0][0]} to ${spans[0][1]}.` : `${name} now has ${what(b)} ${usual}. ${early} had ${b1(a)}.`;
+  // A rounded zero can still be a hot day every few years
+  const some = (v, one) => { const n = round(v); return n ? count(n, one) : v ? `less than one ${one}` : `no ${one}s`; }, many = v => v >= .5 && round(v) !== 1;
+  const what = { days: v => `${b1(some(v, 'day'))} in a heat wave`, hot: v => b1(some(v, 'hot day')), night: v => b1(some(v, 'hot night')), 'over-100': v => `${b1(some(v, 'day'))} that ${many(v) || !v ? 'feel' : 'feels'} like 100 °F or more` }[measure];
+  return same ? `${name} has ${what(now)} ${usual}, about as many as from ${spans[0][0]} to ${spans[0][1]}.` : `${name} now has ${what(now)} ${usual}. ${early} had ${b1(a || (then ? 'less than one' : 'none'))}.`;
 }
 // The latest summer and the one with the most
 export function records(measure, values, first, last, complete) {

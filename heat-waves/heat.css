@@ -3,7 +3,7 @@
 .toolhead { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 14px clamp(28px, 4vw, 48px); align-items: end; margin-bottom: clamp(24px, 3vw, 38px); }
 .toolhead h1 { font-size: clamp(2.1rem, 1.5rem + 2vw, 3rem); }
 .toolhead .lede { margin: 0; color: #e5e0f6; } .toolhead .lede a { color: #fff; text-decoration-color: var(--bright); } .toolhead .lede a:hover { color: var(--bright); }
-.heat { display: grid; grid-template: "county map" auto "rules paper" auto / minmax(0, 24rem) minmax(0, 1fr); gap: clamp(36px, 4vw, 52px) clamp(28px, 4vw, 48px); align-items: start; }
+.heat { display: grid; grid-template: "county map" auto "rules map" 1fr "rules paper" auto / minmax(0, 24rem) minmax(0, 1fr); gap: clamp(36px, 4vw, 52px) clamp(28px, 4vw, 48px); align-items: start; }
 .sheet { grid-area: county; } .country { grid-area: map; min-width: 0; } .heat > .paper { grid-area: paper; min-width: 0; } .rules { grid-area: rules; position: sticky; top: 92px; }
 #quarto-content .heat section h2 { margin: 0; font-size: 1.36rem; }
 .heat button, .heat select, .heat input, .adder button, .adder select, .adder input, .adder textarea { font: inherit; color: inherit; } .heat button, .adder button { cursor: pointer; } .heat button:disabled, .adder button:disabled { cursor: default; opacity: .55; }
