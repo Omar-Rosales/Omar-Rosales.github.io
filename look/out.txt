@@ -1,23 +1,63 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/models.py", line 1116, in json
-    return complexjson.loads(self.text, **kwargs)
-           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/__init__.py", line 352, in loads
-    return _default_decoder.decode(s)
-           ~~~~~~~~~~~~~~~~~~~~~~~^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py", line 345, in decode
-    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
-               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/json/decoder.py", line 363, in raw_decode
-    raise JSONDecodeError("Expecting value", s, err.value) from None
-json.decoder.JSONDecodeError: Expecting value: line 2 column 11 (char 11)
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/look/look.py", line 6, in <module>
-    r = requests.get(f"https://zenodo.org/api/records/{rec}", timeout=60).json(); m = r["metadata"]
-  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/models.py", line 1120, in json
-    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
-requests.exceptions.JSONDecodeError: Expecting value: line 2 column 11 (char 11)
-It stopped with an error
+20558766 Harmonized Nighttime Lights, 1992–2025 {'id': 'cc-by-4.0'} 1992-2025 2026-06-05 10.5281/zenodo.20558766
+<p class="font-claude-response-body break-words whitespace-normal">A harmonized series of annual nighttime lights, made temporally consistent across the DMSP-OLS (from 1992) and VIIRS satellite sensors, which are not directly comparable in their raw form. Provided as annual raster composites for long-run analysis of economic activity and development. The harmonization is validated in <a class="underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current" href="https://doi.org/10.1093/ej/ueaf134">Illuminating the Global South</a>.</p>
+<p class="font-claude-response-body break-words whitespace-normal"><span>Please use the citation below to cite the paper in any works using the data from this project:</span>&nbsp;Chiovelli, G., Michalopoulos, S., Papaioannou, E., &amp; Regan, T. (2026). Illuminating the Global South. The Economic Journal. <a class="underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current" href="https://doi.org/10.1093/ej/ueaf134">https://doi.org/10.1093/ej/ueaf134</a></p>
+   bloom_fix.zip 463.6 MB
+   bloomtopcode_fix.zip 833.7 MB
+   clean_dmsp.zip 660.4 MB
+   topcode_fix.zip 1223.4 MB
+7750174 Annual time series of global VIIRS nighttime lights for 2000-2024 at 500-m spatial resolution extrapolated using logistic regression {'id': 'cc-by-4.0'} v0.4 2025-10-08 10.5281/zenodo.17294744
+<p>The <a href="https://eogdata.mines.edu/products/vnl/"><strong>Annual Visible Night Light (VNL) V2</strong></a> (VIIRS) images at 500-m spatial resolution for the period 2012 to 2024 (Elvidge et al., 2021) have been used to extrapolate the values backwards for years 2000&ndash;2011. This was done by fitting a logistic regression (per pixel) and then predicting the values for the previous years (see nightlights_stack_500m.R). After consistent time-series have been produced, I also derived the difference between year 2024 and year 2000 (nightlights.difference_viirs.v21_m_500m_s_2000_2024_go_epsg4326_v20230318.tif): this shows average rate of change for the 25 years period. Use with caution: extrapolation of values can lead to artifacts. For most of the land surface, however, it appears that the growth of night lights follows exponential growth function and hence nights in the past can be represented accurately by fitting decay / logistic regression function.</p>
+<p>Original values from the Annual VNL V2 product have been converted from 0&ndash;200 to 0&ndash;2000 scale and are available as Cloud-Optimized GeoTIFFs.</p>
+<p>Principal components (PC1, PC2, PC3, PC4) were derived using SAGA GIS (sums-of-squares-and-cross-products matrix) method. The first PC1 usually matches the long-term mean value, PC2 matches the 1st derivation in values. File "nightlights_dmsp.v10_m_1km_s_19920101_20241231_go_epsg4326_v20251006.tif" contains 33 years 1992 to 2024, but at 1 km resolution.</p>
+<p>To cite the Annual VNL V2, please use:</p>
+<ul>
+<li>Elvidge, C. D., Zhizhin, M., Ghosh, T., Hsu, F. C., &amp; Taneja, J. (2021). <a href="https://doi.org/10.3390/rs13050922">Annual time series of global VIIRS nighttime lights derived from monthly averages: 2012 to 2019</a>. Remote Sensing, 13(5), 922. https://doi.org/10.3390/rs13050922</li>
+</ul>
+<p>Historic night light images (1 km resolution) are also available from <a href="https://doi.org/10.6084/m9.figshare.9828827.v10">Figshare</a>:</p>
+<ul>
+<li>Li, X., Zhou, Y., Zhao, M., &amp; Zhao, X. (2020). <a href="https://doi.org/10.1038/s41597-020-0510-y">A harmonized global nighttime light dataset 1992&ndash;2018</a>. Scientific data, 7(1), 168. https://doi.org/10.1038/s41597-020-0510-y</li>
+</ul>
+   nightlights.pc1_viirs.v21_m_500m_s_20110101_20241231_go_epsg4326_v20251006.tif 152.1 MB
+   nightlights.average_viirs.v21_m_500m_s_20000101_20001231_go_epsg4326_v20250904.tif 62.5 MB
+   nightlights.average_viirs.v21_m_500m_s_20200101_20201231_go_epsg4326_v20250904.tif 79.2 MB
+   nightlights.average_viirs.v21_m_500m_s_20130101_20131231_go_epsg4326_v20250904.tif 69.4 MB
+   nightlights.average_viirs.v21_m_500m_s_20220101_20221231_go_epsg4326_v20250904.tif 59.1 MB
+   nightlights.average_viirs.v21_m_500m_s_20060101_20061231_go_epsg4326_v20250904.tif 64.5 MB
+   nightlights.average_viirs.v21_m_500m_s_20090101_20091231_go_epsg4326_v20250904.tif 65.9 MB
+   nightlights.difference_viirs.v21_m_500m_s_2000_2024_go_epsg4326_v20250904.tif 488.4 MB
+   nightlights.average_viirs.v21_m_500m_s_20120101_20121231_go_epsg4326_v20250904.tif 66.0 MB
+   nightlights.average_viirs.v21_m_500m_s_20240101_20241231_go_epsg4326_v20250904.tif 63.7 MB
+   nightlights.average_viirs.v21_m_500m_s_20210101_20211231_go_epsg4326_v20250904.tif 83.9 MB
+   nightlights.average_viirs.v21_m_500m_s_20230101_20231231_go_epsg4326_v20250904.tif 62.1 MB
+   nightlights.average_viirs.v21_m_500m_s_20100101_20101231_go_epsg4326_v20250904.tif 66.2 MB
+   nightlights.average_viirs.v21_m_500m_s_20190101_20191231_go_epsg4326_v20250904.tif 76.5 MB
+   nightlights.average_viirs.v21_m_500m_s_20140101_20141231_go_epsg4326_v20250904.tif 68.1 MB
+   nightlights.average_viirs.v21_m_500m_s_20180101_20181231_go_epsg4326_v20250904.tif 76.3 MB
+   nightlights.average_viirs.v21_m_500m_s_20150101_20151231_go_epsg4326_v20250904.tif 67.4 MB
+   nightlights.average_viirs.v21_m_500m_s_20160101_20161231_go_epsg4326_v20250904.tif 67.1 MB
+   nightlights.average_viirs.v21_m_500m_s_20070101_20071231_go_epsg4326_v20250904.tif 64.9 MB
+   nightlights.average_viirs.v21_m_500m_s_20170101_20171231_go_epsg4326_v20250904.tif 75.4 MB
+   nightlights.average_viirs.v21_m_500m_s_20080101_20081231_go_epsg4326_v20250904.tif 65.4 MB
+   nightlights.average_viirs.v21_m_500m_s_20040101_20041231_go_epsg4326_v20250904.tif 63.7 MB
+   nightlights.average_viirs.v21_m_500m_s_20050101_20051231_go_epsg4326_v20250904.tif 64.1 MB
+   nightlights.average_viirs.v21_m_500m_s_20110101_20111231_go_epsg4326_v20250904.tif 66.5 MB
+   nightlights.average_dmsp.v10_m_1km_s_19920101_20241231_go_epsg4326_v20251006.tif 29.5 MB
+   nightlights.pc1_dmsp.v10_m_1km_s_19920101_20241231_go_epsg4326_v20251006.tif 85.6 MB
+   nightlights.pc2_dmsp.v10_m_1km_s_19920101_20241231_go_epsg4326_v20251006.tif 73.8 MB
+   nightlights.pc3_dmsp.v10_m_1km_s_19920101_20241231_go_epsg4326_v20251006.tif 64.0 MB
+   nightlights.average_viirs.v21_m_500m_s_20010101_20011231_go_epsg4326_v20250904.tif 62.8 MB
+   nightlights.average_viirs.v21_m_500m_s_20020101_20021231_go_epsg4326_v20250904.tif 63.1 MB
+   nightlights.average_viirs.v21_m_500m_s_20030101_20031231_go_epsg4326_v20250904.tif 63.4 MB
+   annual_lights.night_500m.R 0.0 MB
+   003_nightlights_Istanbul_2000_2021.gif 1.4 MB
+   global_tiling_system_500km.gpkg 0.4 MB
+   nightlights.pc2_viirs.v21_m_500m_s_20110101_20241231_go_epsg4326_v20251006.tif 128.7 MB
+   nightlights.std_dmsp.v10_m_1km_s_19920101_20241231_go_epsg4326_v20251006.tif 31.3 MB
+   nightlights.diff_dmsp.v10_m_1km_s_19920101_20241231_go_epsg4326_v20251006.tif 62.5 MB
+   nightlights_dmsp.v10_m_1km_s_19920101_20241231_go_epsg4326_v20251006.tif 725.9 MB
+   00_preview_lights_night.png 0.5 MB
+   landmask.tif 26.0 MB
+   nightlights.pc4_viirs.v21_m_500m_s_20110101_20241231_go_epsg4326_v20251006.tif 52.9 MB
+   nightlights.pc3_viirs.v21_m_500m_s_20110101_20241231_go_epsg4326_v20251006.tif 132.7 MB
+nightlights.pc1_viirs.v21_m_500m_s_20110101_20241231_go_epsg4326_v20251006.tif did not open: '/vsicurl/https://zenodo.org/api/records/7750174/files/nightlights.pc1_viirs.v21_m_500m_s_20110101_20241231_go_epsg4326_v20251006.tif/content' does not exist in the file system, and is not recognized as a supported dataset name.
+nightlights.pc3_viirs.v21_m_500m_s_20110101_20241231_go_epsg4326_v20251006.tif did not open: '/vsicurl/https://zenodo.org/api/records/7750174/files/nightlights.pc3_viirs.v21_m_500m_s_20110101_20241231_go_epsg4326_v20251006.tif/content' does not exist in the file system, and is not recognized as a supported dataset name.
