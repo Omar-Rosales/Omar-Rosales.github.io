@@ -35,11 +35,13 @@ def get(url, tries=6):
         try:
             answer = web.get(url, timeout=600)
             answer.raise_for_status()
+            if url.endswith(".zip") and not answer.content.startswith(b"PK"):
+                raise requests.RequestException(f"not a zip file but {answer.content[:200]}")
             return answer.content
         except requests.RequestException as error:
             if k == tries - 1:
                 raise
-            print("again:", url.rsplit("/", 1)[-1], str(error)[:100], flush=True)
+            print("again:", url.rsplit("/", 1)[-1], str(error)[:300], flush=True)
             time.sleep(20 * (k + 1))
 
 
