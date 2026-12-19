@@ -26,7 +26,7 @@ with sync_playwright() as p:
         phone = dict(is_mobile=True, has_touch=True, device_scale_factor=2) if w < 600 and KIND != "firefox" else {}
         return browser.new_context(viewport={"width": w, "height": 844 if w < 600 else 900}, accept_downloads=True, **phone)
     # 1. Every page
-    for w in (1280, 390):
+    for w in (1280, 390) if len(sys.argv) < 4 else ():
         c = context(w); heavy = []
         for u in urls:
             page = c.new_page(); problems = []; watch(page, problems)
@@ -41,6 +41,7 @@ with sync_playwright() as p:
 
     # 2. Every tool
     def tool(path, w, steps):
+        if len(sys.argv) > 3 and path not in sys.argv[3:]: return
         c = context(w); page = c.new_page(); problems = []; watch(page, problems); t0 = time.time(); said = []
         try:
             page.goto(BASE + path, timeout=60000); steps(page, lambda *a: said.append(" ".join(str(x).replace("\n", " / ") for x in a)[:420]))
@@ -79,9 +80,9 @@ with sync_playwright() as p:
         f = TMP / "trend.csv"; f.write_text("sex,year,rate,se\n" + "\n".join(f"{g},{y},{100 * k * (.98 ** (y - 2000)) * (1.06 ** max(0, y - 2012)):.3f},{1.1 * k}" for g, k in (("Men", 1.5), ("Women", 1)) for y in range(2000, 2023))); page.set_input_files("#file", str(f)); page.wait_for_timeout(3500); say(text(page, "table")[:300])
         for i in ("png", "svg", "csv", "yearly"): say(saved(page, i)[0])
     def flu(page, say):
-        page.wait_for_timeout(2500); say(text(page, "now")[:220]); page.select_option("#where", label="Texas"); page.wait_for_timeout(900); say(text(page, "now")[:220]); say(saved(page, "whole")[0] if page.query_selector("#whole") else "no whole")
+        page.wait_for_timeout(2500); say(text(page, "now")[:220]); page.select_option("#place", label="Texas"); page.wait_for_timeout(900); say(text(page, "now")[:220]); say(saved(page, "whole")[0] if page.query_selector("#whole") else "no whole")
     for w in (1280, 390):
-        for path, q in (("heat-waves/", ("Harris tex", "80045")), ("smoke-days/", ("Harris tex", "80045")), ("light-at-night/", ("Harris tex", "80045")), ("deprivation-index/", ("Harris tex", "80045")), ("drive-times/", ("Harris tex", "80045")), ("indice-de-marginacion/", ("monterrey", "batopilas"))): tool(path, w, place(q))
+        for path, q in (("heat-waves/", ("Maricopa", "80045")), ("smoke-days/", ("Harris tex", "80045")), ("light-at-night/", ("Harris tex", "80045")), ("deprivation-index/", ("Harris tex", "80045")), ("drive-times/", ("Harris tex", "80045")), ("indice-de-marginacion/", ("monterrey", "batopilas"))): tool(path, w, place(q))
         tool("tract-converter/", w, tracts); tool("hot-spots/", w, spots)
         for path in ("rate-calculator/", "calculadora-de-tasas/"): tool(path, w, rates)
         for path in ("trend-charts/", "graficas-de-tendencias/"): tool(path, w, trends)
