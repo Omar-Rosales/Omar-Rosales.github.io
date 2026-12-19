@@ -1,0 +1,7 @@
+01 11 0.4 MB INEGI. Marco Geoestadístico, diciembre de 2025
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/mexico/outlines.py", line 15, in <module>
+    p = x["properties"]; rows.append((p["cvegeo"], p["nomgeo"], p["pob_total"], p["nom_cab"])); x["properties"] = {"id": p["cvegeo"]}
+                                                                                ~^^^^^^^^^^^
+KeyError: 'nom_cab'
+It stopped with an error
