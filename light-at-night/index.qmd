@@ -2,7 +2,7 @@
 pagetitle: "Light at night finder"
 description: "How bright the nights are in every U.S. county and census tract, as satellites have seen them since 1992. Look up a place, or add light to your own list. Free, and your data stays in your browser."
 image: ../assets/img/light-at-night-card.png
-image-alt: "Map of the United States with bright cities in yellow and dark places in violet."
+image-alt: "Map of the census tracts of Travis County, Texas. Austin glows in yellow in the middle, and the hills west of it are dark violet."
 html-math-method: plain
 html-table-processing: none
 css:
