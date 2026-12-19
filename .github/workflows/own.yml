@@ -1,0 +1,32 @@
+name: Drive times
+on:
+  push:
+    branches: [readi-build]
+    paths: ["drive/own.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50456116328 -n blocks -D blocks-data; pip install --quiet numpy pandas
+          bash drive/own.sh 2>&1 | tee drive/own-log.txt
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: drive
+          path: results
+          retention-days: 30
+      - if: always()
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add drive/own-log.txt; git commit -q -m "How the drive times went"; for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done
