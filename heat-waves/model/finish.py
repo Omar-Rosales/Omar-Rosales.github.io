@@ -81,6 +81,15 @@ def pack(values, lowest, order, parent):
     return (np.array(rows) & 255).astype("u1").tobytes()
 
 
+def zip_codes(counties):
+    """Every ZIP code and its county as the steps from one to the next, which makes a small file"""
+    z = pd.read_csv(WORK / "zips.csv.gz", dtype={"zip": str, "fips": str}).sort_values("zip")
+    county = pd.Index(counties.fips).get_indexer(z.fips)
+    assert (county >= 0).all()
+    steps = lambda v: np.diff(v, prepend=0).tolist()
+    (OUT / "zips.json").write_text(json.dumps(dict(zip=steps(z.zip.astype(int).values), county=steps(county)), separators=(",", ":")))
+
+
 def main(only=None):
     counties = pd.read_csv(WORK / "counties.csv", dtype={"fips": str})
     years = sorted(int(p.stem) for p in (WORK / "days").glob("*.npz"))
@@ -92,6 +101,7 @@ def main(only=None):
         book = dict(first=years[0], baseline=[BASE[0], BASE[-1]], measures=MEASURES, states=chain,
                     counties=[[c.fips, c.name_, c.state, int(c.people), *map(int, l)] for c, l in zip(counties.rename(columns={"name": "name_"}).itertuples(), limits)])
         table = np.zeros((len(counties), len(years), len(MEASURES)), "u1")
+        zip_codes(counties)
     else:
         book = json.loads((OUT / "index.json").read_text())
         limits = np.array([c[4:8] for c in book["counties"]])

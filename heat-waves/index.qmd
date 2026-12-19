@@ -1,0 +1,116 @@
+---
+pagetitle: "Heat wave finder"
+description: "See every heat wave since 1979 in any county of the lower 48 states, or add heat to your own list of places and dates. Free, and your data stays in your browser."
+image: ../assets/img/heat-waves-card.png
+image-alt: "Map of the United States made of glowing dots that show the days each county spent in a heat wave."
+html-math-method: plain
+html-table-processing: none
+css: heat.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="preload" href="data/index.json" as="fetch" crossorigin><link rel="preload" href="map.json" as="fetch" crossorigin>
+      <link rel="modulepreload" href="data.js"><link rel="modulepreload" href="exposure.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="map.js"><link rel="modulepreload" href="list.js"><link rel="modulepreload" href="add.js"><link rel="modulepreload" href="words.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Heat wave finder</h1>
+<p class="lede">Every heat wave since 1979, for any county in the lower 48 states. Look one up, or <a href="#add">add heat to your own list</a> of places and dates.</p>
+</div>
+<noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
+
+<div class="heat" id="heat">
+<section class="sheet" aria-labelledby="h-county">
+<h2 id="h-county"><label for="county">Find a county</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County name or ZIP code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
+<p class="answer" id="answer" role="status"></p>
+<p id="records"></p>
+<table class="weeks">
+<thead><tr id="spans"><th scope="col">An average summer</th><th scope="col"></th><th scope="col"></th></tr></thead>
+<tbody id="numbers"></tbody>
+</table>
+</section>
+
+<section class="country" aria-labelledby="h-map">
+<div class="maphead">
+<h2 id="h-map">Summer of <span id="mapyear"></span></h2>
+<p class="drop"><label for="measure">Show</label><select id="measure"><option>Days in a heat wave</option></select></p>
+</div>
+<div class="mapbox"><canvas id="map" role="img" aria-label="Map of the lower 48 states. Each dot has the color of the county under it. The search box gives the same numbers in words."></canvas><div class="tip" id="maptip" hidden></div></div>
+<div class="scale" id="scale" aria-hidden="true"><i></i><ol></ol></div>
+<p id="mapsay" role="status"></p>
+<div class="years"><button type="button" class="btn-line" id="play" aria-label="Play all summers">Play</button>
+<div class="strip"><svg id="strip" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="year" min="1979" max="2026" value="2026" step="1" aria-label="Summer"><p aria-hidden="true"><span id="firstyear">1979</span><span id="lastyear">2026</span></p></div></div>
+</section>
+
+<section class="paper" aria-label="Charts of the county">
+<div class="one">
+<h2 id="h-summers">Days in a heat wave</h2>
+<p class="soft">Every bar is a summer. Choose one to see it on the map and day by day below.</p>
+<div class="plot"><div id="summers" role="img" aria-label="Every summer since 1979"></div><div class="tip" id="yeartip" hidden></div></div>
+<p class="save"><button type="button" id="savesummers">Save the picture</button><button type="button" id="summernumbers">Save the numbers</button></p>
+</div>
+<div class="one">
+<h2 id="h-days">Day by day</h2>
+<p class="soft" id="daysay" role="status"></p>
+<p class="legend"><span><i class="k-wave"></i>Heat wave</span><span><i class="k-hot"></i>Hot day on its own</span><span><i class="k-other"></i>Other day</span><span><i class="k-night"></i>Hot night</span></p>
+<div class="plot"><div id="days" role="img" aria-label="One summer, day by day"></div><div class="tip" id="daytip" hidden></div></div>
+<p class="soft">Each line goes from the low of the night up to the highest heat index of the day.</p>
+<p class="save"><button type="button" id="savedays">Save the picture</button><button type="button" id="daynumbers">Save the numbers</button></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">What counts as hot</h2>
+<p id="limit"></p>
+<p class="ask" id="ask-level">A day is hot when it is among</p>
+<div class="chips" id="level" role="group" aria-labelledby="ask-level"><button type="button" value="5" aria-pressed="true">The hottest 5%</button><button type="button" value="10" aria-pressed="false">The hottest 10%</button></div>
+<p class="ask" id="ask-shortest">A heat wave lasts at least</p>
+<div class="chips" id="shortest" role="group" aria-labelledby="ask-shortest"><button type="button" value="2" aria-pressed="true">2 days</button><button type="button" value="3" aria-pressed="false">3 days</button></div>
+<p class="fresh">The numbers go through <span id="through">the last update</span>. New ones come in every week in summer and every month after that.</p>
+</section>
+</div>
+</div></header>
+
+<section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
+<div class="say">
+<h2 id="h-add">Add heat to your own data</h2>
+<p>Do you have births, hospital visits, deaths or study sites, each with a place and a date? Paste the list here. Every row gets the hot days, the heat waves and the highest heat index of its county in that period.</p>
+<p>Your list stays in this browser. The page only asks this website for the heat files of the states and years in it.</p>
+</div>
+<div class="work">
+<p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
+<textarea id="list" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="id, county, start, end&#10;1, &quot;Harris County, TX&quot;, 2015-04-02, 2015-12-28"></textarea>
+<p class="open"><button type="button" class="second" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><span id="opened"></span></p>
+<p id="listsay" role="status"></p>
+<div id="columns" hidden>
+<div class="fields">
+<p><label for="place">Place</label><select id="place"></select></p>
+<p><label for="start">First day</label><select id="start"></select></p>
+<p><label for="end">Last day</label><select id="end"></select></p>
+<p id="window"><label for="before">Days to add before the date</label><input type="number" id="before" min="0" max="365" value="6" inputmode="numeric"></p>
+<p><label for="hotness">A hot day is among</label><select id="hotness" data-like="level"><option value="5">the hottest 5% of summer days</option><option value="10">the hottest 10% of summer days</option></select></p>
+<p><label for="length">A heat wave lasts at least</label><select id="length" data-like="shortest"><option value="2">2 days</option><option value="3">3 days</option></select></p>
+</div>
+<p class="tick" id="order" hidden><label><input type="checkbox" id="dayfirst"> The day comes before the month in my dates</label></p>
+<p><button type="button" class="go" id="go">Add the heat</button></p>
+</div>
+<div id="result" hidden>
+<h3 id="resultsay" role="status"></h3>
+<div class="scroll"><table id="preview"><thead></thead><tbody></tbody></table></div>
+<p id="more"></p>
+<p><button type="button" class="go" id="take">Download the file</button></p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p><button type="button" class="second" id="copy">Copy this text</button></p>
+</div>
+</div>
+</div></section>
+<script type="module" src="page.js"></script>
+```
+
+## How it works
+
+TEXT
