@@ -10,19 +10,18 @@ defaults:
   run:
     shell: bash
 jobs:
-  dew:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
-      - run: pip install --quiet numpy pandas scipy netCDF4
-      - run: python checks/get_dew_rest.py 2>&1 | tee work/log-dew-rest.txt
+      - run: pip install --quiet -r heat-waves/model/requirements.txt
+      - run: set -o pipefail; python heat-waves/model/build.py 2010 2026 2>&1 | tee work/log-build.txt
       - name: Save them on the side branch
-        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add work/airport_dew_rest.csv.gz work/log-dew-rest.txt && git commit -q -m "Dew points of the other airports" && git pull -q --rebase && git push -q
+          git add work/days work/log-build.txt && git commit -q -m "Daily heat numbers from 2010 with corrected humidity" && git pull -q --rebase && git push -q

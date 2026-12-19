@@ -1,13 +1,13 @@
 """Finds the months in which gridMET's moisture drifts away from the airports, and by how much. It only has to run once.
 
-From about 2010 on, gridMET is too dry or too humid over whole regions for months at a time. The largest error was in
-the Midwest in 2014. Two or three airports can be wrong as well, but not all airports of a region in the same month.
+From about 2010 on, gridMET is too dry or too humid over whole regions for months at a time. The largest errors were in
+the Midwest in 2012 and 2014. Two or three airports can be wrong as well, but not all airports of a region in the same month.
 So every airport is compared with gridMET month by month. Its own usual difference and its own slow drift, which come
 from its instruments, are taken out. What neighboring airports then have in common is the error of the grid.
 
     python places.py airports.csv      takes the squares at the airports too
     python build.py 1979 2026          writes gridMET's moisture there for every day
-    python moisture.py airports.csv    writes places/moisture.csv
+    python moisture.py airports.csv    writes places/moisture.csv.gz
     python build.py 2010 2026          uses it
 
 airports.csv has the columns station, state, lat and lon. The dew points come from the Iowa Environmental Mesonet.
@@ -58,8 +58,11 @@ def differences(dew, airports):
     return (table - drift).clip(-.5, .5)
 
 
-def spread(off, lat, lon, at_lat, at_lon, reach=250., pull=.5):
-    """What the airports around a place have in common. With few airports near, or when they disagree, it stays close to zero."""
+def spread(off, lat, lon, at_lat, at_lon, reach=200., pull=.5):
+    """What the airports around a place have in common. With few airports near, or when they disagree, it stays close to zero.
+
+    reach is in km. With each airport left out in turn, 150 to 200 km came closest to the airport that was missing.
+    """
     a, b, c, d = map(np.radians, (lat, lon, at_lat, at_lon))
     km = 6371 * np.arccos(np.clip(np.sin(c)[:, None] * np.sin(a) + np.cos(c)[:, None] * np.cos(a) * np.cos(d[:, None] - b), -1, 1))
     weight = np.exp(-.5 * (km / reach)**2) * np.isfinite(off)
@@ -72,4 +75,4 @@ if __name__ == "__main__":
     table = differences(dew_points(airports, years), airports)
     table = table[table.index.year >= FIRST]
     out = table.stack().rename("off").reset_index().merge(airports[["station", "lat", "lon"]], on="station")
-    out.assign(year=out.date.dt.year, month=out.date.dt.month)[["year", "month", "station", "lat", "lon", "off"]].round(4).to_csv(PLACES / "moisture.csv", index=False)
+    out.assign(year=out.date.dt.year, month=out.date.dt.month)[["year", "month", "station", "lat", "lon", "off"]].round(4).to_csv(PLACES / "moisture.csv.gz", index=False, compression=dict(method="gzip", mtime=0))

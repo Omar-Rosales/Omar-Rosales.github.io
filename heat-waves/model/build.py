@@ -116,7 +116,7 @@ def moisture(year, squares):
 
 def correction(year, squares, n):
     """Brings gridMET's moisture back to the airports in the months when it drifts away. moisture.py explains how."""
-    path = PLACES / "moisture.csv"
+    path = PLACES / "moisture.csv.gz"
     off = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=["year"])
     off = off[off.year == year]
     if off.empty:
@@ -124,9 +124,12 @@ def correction(year, squares, n):
     from moisture import spread
     lat, lon = 24.5625 + squares.row.values / 24, -124.6875 + squares.col.values / 24
     months = {m: spread(g.off.values, g.lat.values, g.lon.values, lat, lon) for m, g in off.groupby("month")}
-    # The airports were only read in summer. The other months get the one that is nearest.
-    when = pd.date_range(f"{year}-01-01", periods=n).month
-    return np.exp(np.stack([months[min(months, key=lambda m: abs(m - month))] for month in when]))
+    # The airports were read for the summers. Going away from a summer month, its error fades by three tenths a month.
+    out = []
+    for month in pd.date_range(f"{year}-01-01", periods=n).month:
+        nearest = min(months, key=lambda m: abs(m - month))
+        out.append(np.exp(months[nearest] * .7 ** abs(nearest - month)))
+    return np.stack(out)
 
 
 def saturation(temperature):
