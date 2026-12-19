@@ -1,0 +1,21 @@
+404 text/html 14860 Localidad/IML_DP2_2010.zip 
+404 text/html 14860 Localidad/IML_DP2_2010.xlsx 
+404 text/html 14860 Marginacion/IMU_DP2_2010.zip 
+404 text/html 14860 Marginacion/IMU_DP2_2010.xlsx 
+404 text/html 14860 Marginacion/IMU_2010.zip 
+404 text/html 14860 Localidad/IML_2010.zip 
+404 text/html 14860 Localidad/IML_2010_DP2.zip 
+404 text/html 14860 Marginacion/IMU_2010_DP2.zip 
+404 text/html 14860 AGEB/IMU_DP2_2010.zip 
+404 text/html 14860 Agebs/IMU_DP2_2010.zip 
+https://www.gob.mx/conapo/documentos/indices-de-marginacion-2020-284372 200 64652
+https://conapo.segob.gob.mx/work/models/CONAPO/Datos_Abiertos/Colonia/IMC_2020.zip
+https://conapo.segob.gob.mx/work/models/CONAPO/Datos_Abiertos/Entidad_Federativa/IME_DP2_2010.xlsx
+https://conapo.segob.gob.mx/work/models/CONAPO/Datos_Abiertos/Entidad_Federativa/IME_DP2_2015.xlsx
+https://conapo.segob.gob.mx/work/models/CONAPO/Datos_Abiertos/Localidad/IML_2020.zip
+https://conapo.segob.gob.mx/work/models/CONAPO/Datos_Abiertos/Marginacion/IMU_2020.zip
+https://conapo.segob.gob.mx/work/models/CONAPO/Datos_Abiertos/Municipio/IMM_2020.xlsx
+https://conapo.segob.gob.mx/work/models/CONAPO/Datos_Abiertos/Municipio/IMM_DP2_2010.xlsx
+https://conapo.segob.gob.mx/work/models/CONAPO/Datos_Abiertos/Municipio/IMM_DP2_2015.xlsx
+https://conapo.segob.gob.mx/es/CONAPO/Datos_Abiertos_del_Indice_de_Marginacion 404 9492
+
