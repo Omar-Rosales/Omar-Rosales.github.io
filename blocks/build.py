@@ -99,11 +99,25 @@ def main(folder):
         r["ta"], r["tb"] = r.a.str[:11], r.b.str[:11]
         pairs.append(r.groupby(["ta", "tb"], as_index=False)[["p10", "p20", "land"]].sum())
         print(ab, {c: f"{len(d[c]):,} blocks, {d[c].people.sum():,} people" for c in TOTALS}, f"{len(pairs[-1]):,} pairs, {r.p10.sum():,.0f} and {r.p20.sum():,.0f} people", f"{time.time() - began:.0f} s", flush=True)
+    raw = get(BASE + "geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tabblock20_natl.txt")
+    print("ZIP code areas", f"{len(raw):,} bytes", raw[:500].decode("utf-8-sig"))
+    z = pd.read_csv(io.BytesIO(raw), sep="|", dtype=str, encoding="utf-8-sig", usecols=["GEOID_ZCTA5_20", "GEOID_TABBLOCK_20"]).dropna()
+    z.columns = ["zip", "block"] if z.columns[0] == "GEOID_ZCTA5_20" else ["block", "zip"]
     for c, parts in kept.items():
         d = pd.concat(parts, ignore_index=True).sort_values("block", ignore_index=True)
         tract, tracts = pd.factorize(d.block.str[:11])
         print(c, f"{d.people.sum():,} people, the Census Bureau counted {TOTALS[c]:,};", f"{len(tracts):,} tracts with people; latitude {d.lat.min()} to {d.lat.max()}, longitude {d.lon.min()} to {d.lon.max()}, {d.isna().any(axis=1).sum()} without a location")
-        np.savez_compressed(folder / f"blocks-{c}.npz", tract=tract.astype(np.int32), tracts=np.array(tracts, "U11"), lat=d.lat.to_numpy(np.float32), lon=d.lon.to_numpy(np.float32), people=d.people.to_numpy(np.int32))
+        more = {}
+        if c == 2020:
+            d = d.merge(z, on="block", how="left")
+            assert len(d) == len(tract)
+            print("people without a ZIP code area", f"{d.people[d.zip.isna()].sum():,}")
+            more["zip"], zips = pd.factorize(d.zip, sort=True)
+            more = {"zip": more["zip"].astype(np.int32), "zips": np.array(zips, "U5")}
+            b = d.dropna().assign(tract=lambda q: q.block.str[:11]).groupby(["zip", "tract"], as_index=False).people.sum()
+            b.assign(of_zip=(b.people / b.groupby("zip").people.transform("sum")).round(6)).to_csv(folder / "pairs-zip-2020.csv.gz", index=False)
+            print(f"{len(b):,} pairs of ZIP codes and tracts, {b.zip.nunique():,} ZIP codes")
+        np.savez_compressed(folder / f"blocks-{c}.npz", block=d.block.astype(np.int64).to_numpy(), tract=tract.astype(np.int32), tracts=np.array(tracts, "U11"), lat=d.lat.to_numpy(np.float32), lon=d.lon.to_numpy(np.float32), people=d.people.to_numpy(np.int32), **more)
     d = pd.concat(pairs, ignore_index=True).groupby(["ta", "tb"], as_index=False).sum()
     d["of_2010"], d["of_2020"] = d.p10 / d.groupby("ta").p10.transform("sum"), d.p20 / d.groupby("tb").p20.transform("sum")
     d.rename(columns={"ta": "tract_2010", "tb": "tract_2020"}).round({"p10": 2, "p20": 2, "land": 0, "of_2010": 6, "of_2020": 6}).to_csv(folder / "pairs-2010-2020.csv.gz", index=False)
@@ -112,14 +126,7 @@ def main(folder):
         raw = get(BASE + url)
         (folder / name).write_bytes(raw)
         print(name, f"{len(raw):,} bytes", raw[:420].decode("latin-1").replace("\n", " / "))
-    raw = get(BASE + "geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_tabblock20_natl.txt")
-    print("ZIP code areas", f"{len(raw):,} bytes", raw[:500].decode("utf-8-sig"))
-    d = pd.read_csv(io.BytesIO(raw), sep="|", dtype=str, encoding="utf-8-sig", usecols=["GEOID_ZCTA5_20", "GEOID_TABBLOCK_20"]).dropna()
-    b = pd.concat(kept[2020])[["block", "people"]].merge(d, left_on="block", right_on="GEOID_TABBLOCK_20", how="left")
-    print("people without a ZIP code area", f"{b.people[b.GEOID_ZCTA5_20.isna()].sum():,}")
-    b = b.dropna().assign(tract=lambda q: q.block.str[:11]).groupby(["GEOID_ZCTA5_20", "tract"], as_index=False).people.sum().rename(columns={"GEOID_ZCTA5_20": "zip"})
-    b.assign(of_zip=(b.people / b.groupby("zip").people.transform("sum")).round(6)).to_csv(folder / "pairs-zip-2020.csv.gz", index=False)
-    print(f"{len(b):,} pairs of ZIP codes and tracts, {b.zip.nunique():,} ZIP codes, done after {time.time() - began:.0f} s")
+    print(f"done after {time.time() - began:.0f} s")
 
 
 if __name__ == "__main__":
