@@ -12,7 +12,7 @@ sizes, links = defaultdict(dict), {}
 for i in got:
     u = i["umm"]; name = u["GranuleUR"]; m = re.search(r"_(na|hi|pr)_(\w+?)_(\d{4})\.nc", name)
     if not m: continue
-    info = u.get("DataGranule", {}).get("ArchiveAndDistributionInformation", []); mb = max([x.get("SizeInBytes", 0) / 1e6 or x.get("Size", 0) * {"KB": 1e-3, "MB": 1, "GB": 1e3}.get(x.get("SizeUnit", "MB"), 1) for x in info] or [0])
+    info = u.get("DataGranule", {}).get("ArchiveAndDistributionInformation", []); mb = max([float(x.get("SizeInBytes") or 0) / 1e6 or float(x.get("Size") or 0) * {"KB": 1e-3, "MB": 1, "GB": 1e3}.get(x.get("SizeUnit", "MB"), 1) for x in info] or [0])
     sizes[m[1], m[2]][int(m[3])] = mb; links[m[1], m[2], int(m[3])] = [x["URL"] for x in u.get("RelatedUrls", []) if x.get("Type") in ("GET DATA", "USE SERVICE API")]
 for k, v in sorted(sizes.items()): print(k, f"{min(v)} to {max(v)}, {len(v)} years, {sum(v.values()) / 1e3:.0f} GB, one year {sorted(v.values())[len(v) // 2] / 1e3:.2f} GB")
 k = max(k for k in links if k[0] == "na" and k[1] == "tmax"); print(k, links[k][:4])
