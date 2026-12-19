@@ -1,6 +1,24 @@
 files in the catalog: 1176 1176
-Traceback (most recent call last):
-  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/daymet_look.py", line 15, in <module>
-    info = u.get("DataGranule", {}).get("ArchiveAndDistributionInformation", []); mb = max([x.get("SizeInBytes", 0) / 1e6 or x.get("Size", 0) * {"KB": 1e-3, "MB": 1, "GB": 1e3}.get(x.get("SizeUnit", "MB"), 1) for x in info] or [0])
-                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
-TypeError: unsupported operand type(s) for /: 'str' and 'float'
+('hi', 'dayl') 1980 to 2025, 46 years, 0 GB, one year 0.00 GB
+('hi', 'prcp') 1980 to 2025, 46 years, 0 GB, one year 0.01 GB
+('hi', 'srad') 1980 to 2025, 46 years, 1 GB, one year 0.02 GB
+('hi', 'swe') 1980 to 2025, 46 years, 0 GB, one year 0.00 GB
+('hi', 'tmax') 1980 to 2025, 46 years, 1 GB, one year 0.02 GB
+('hi', 'tmin') 1980 to 2025, 46 years, 1 GB, one year 0.02 GB
+('hi', 'vp') 1980 to 2025, 46 years, 1 GB, one year 0.03 GB
+('na', 'dayl') 1980 to 2025, 46 years, 60 GB, one year 1.29 GB
+('na', 'prcp') 1980 to 2025, 46 years, 178 GB, one year 3.81 GB
+('na', 'srad') 1980 to 2025, 46 years, 841 GB, one year 18.64 GB
+('na', 'swe') 1980 to 2025, 46 years, 398 GB, one year 8.69 GB
+('na', 'tmax') 1980 to 2025, 46 years, 547 GB, one year 11.63 GB
+('na', 'tmin') 1980 to 2025, 46 years, 536 GB, one year 11.31 GB
+('na', 'vp') 1980 to 2025, 46 years, 956 GB, one year 21.31 GB
+('pr', 'dayl') 1950 to 2025, 76 years, 0 GB, one year 0.00 GB
+('pr', 'prcp') 1950 to 2025, 76 years, 0 GB, one year 0.01 GB
+('pr', 'srad') 1950 to 2025, 76 years, 1 GB, one year 0.01 GB
+('pr', 'swe') 1950 to 2025, 76 years, 0 GB, one year 0.00 GB
+('pr', 'tmax') 1950 to 2025, 76 years, 1 GB, one year 0.01 GB
+('pr', 'tmin') 1950 to 2025, 76 years, 1 GB, one year 0.01 GB
+('pr', 'vp') 1950 to 2025, 76 years, 1 GB, one year 0.01 GB
+('na', 'tmax', 2025) ['https://data.ornldaac.earthdata.nasa.gov/protected/daymet/Daymet_Daily_V4R1/data/daymet_v4_daily_na_tmax_2025.nc', 'https://opendap.earthdata.nasa.gov/collections/C2532426483-ORNL_CLOUD/granules/Daymet_Daily_V4R1.daymet_v4_daily_na_tmax_2025.nc']
+answer without signing in: 303 https://d3o6w55j8uz1ro.cloudfront.net/head-d0f68fa49c8cba127
