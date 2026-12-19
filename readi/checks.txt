@@ -1,0 +1,111 @@
+How far the ranks of the same areas moved from one release to the next
+county 2009 to 2010: 3,143 and 3,143, the same 3,143; r 0.9907, typical move 2, more than 10 points 3.3%, more than 25 0.10%
+county 2010 to 2011: 3,143 and 3,143, the same 3,143; r 0.9925, typical move 2, more than 10 points 2.9%, more than 25 0.10%
+county 2011 to 2021: 3,143 and 3,143, the same 3,139; r 0.9502, typical move 4, more than 10 points 20.5%, more than 25 2.74%
+county 2021 to 2022: 3,143 and 3,144, the same 3,135; r 0.9909, typical move 2, more than 10 points 3.2%, more than 25 0.19%
+county 2022 to 2023: 3,144 and 3,144, the same 3,144; r 0.9913, typical move 2, more than 10 points 3.1%, more than 25 0.16%
+tract 2009 to 2010: 65,069 and 72,377, the same 51,647; r 0.9844, typical move 3, more than 10 points 5.2%, more than 25 0.20%
+tract 2010 to 2011: 72,377 and 72,420, the same 72,351; r 0.9846, typical move 2, more than 10 points 4.1%, more than 25 0.16%
+tract 2011 to 2021: 72,420 and 83,598, the same 60,948; r 0.9183, typical move 6, more than 10 points 29.8%, more than 25 4.05%
+tract 2021 to 2022: 83,598 and 83,613, the same 82,703; r 0.9835, typical move 2, more than 10 points 5.3%, more than 25 0.19%
+tract 2022 to 2023: 83,613 and 83,604, the same 83,591; r 0.9829, typical move 3, more than 10 points 5.8%, more than 25 0.16%
+block_group 2011 to 2021: 216,695 and 237,626, the same 169,898; r 0.8419, typical move 9, more than 10 points 43.3%, more than 25 11.64%
+block_group 2021 to 2022: 237,626 and 237,678, the same 234,877; r 0.9681, typical move 3, more than 10 points 12.5%, more than 25 0.97%
+block_group 2022 to 2023: 237,678 and 237,653, the same 237,609; r 0.9667, typical move 3, more than 10 points 13.2%, more than 25 1.06%
+
+How closely each measure follows deprivation (loadings), by release
+                   2009  2010  2011  2021  2022  2023
+median_income     -0.93 -0.94 -0.94 -0.94 -0.94 -0.94
+income_disparity   0.94  0.94  0.94  0.94  0.94  0.93
+poverty            0.82  0.82  0.82  0.80  0.80  0.80
+poverty_150        0.88  0.88  0.88  0.85  0.85  0.85
+no_diploma         0.72  0.72  0.72  0.64  0.63  0.61
+bachelors         -0.77 -0.78 -0.78 -0.82 -0.81 -0.82
+white_collar      -0.71 -0.73 -0.73 -0.73 -0.73 -0.73
+unemployment       0.44  0.43  0.42  0.40  0.38  0.36
+median_home_value -0.72 -0.72 -0.72 -0.76 -0.76 -0.76
+median_rent       -0.74 -0.73 -0.73 -0.76 -0.76 -0.76
+median_mortgage   -0.81 -0.80 -0.79 -0.79 -0.79 -0.79
+home_ownership    -0.05 -0.02 -0.02 -0.01 -0.02 -0.01
+single_parents     0.42  0.40  0.41  0.31  0.34  0.35
+no_vehicle         0.26  0.26  0.25  0.22  0.22  0.22
+no_connection      0.49  0.45  0.43  0.79  0.77  0.76
+no_plumbing        0.18  0.20  0.21  0.22  0.19  0.20
+crowding           0.21  0.18  0.19  0.11  0.10  0.09
+                   2009  2010  2011  2021  2022  2023
+median_income     -0.89 -0.89 -0.89 -0.89 -0.89 -0.89
+income_disparity   0.92  0.91  0.91  0.88  0.87  0.86
+poverty            0.82  0.82  0.82  0.78  0.78  0.77
+poverty_150        0.89  0.90  0.90  0.86  0.85  0.85
+no_diploma         0.74  0.75  0.75  0.65  0.64  0.63
+bachelors         -0.75 -0.76 -0.76 -0.79 -0.79 -0.79
+white_collar      -0.78 -0.79 -0.79 -0.78 -0.78 -0.78
+unemployment       0.56  0.57  0.57  0.42  0.40  0.39
+median_home_value -0.57 -0.57 -0.57 -0.58 -0.59 -0.60
+median_rent       -0.62 -0.61 -0.61 -0.65 -0.65 -0.65
+median_mortgage   -0.62 -0.61 -0.61 -0.65 -0.65 -0.65
+home_ownership    -0.51 -0.51 -0.51 -0.42 -0.42 -0.41
+single_parents     0.62  0.62  0.63  0.47  0.47  0.47
+no_vehicle         0.45  0.44  0.44  0.34  0.33  0.33
+no_connection      0.50  0.49  0.45  0.68  0.66  0.62
+no_plumbing        0.19  0.21  0.23  0.20  0.20  0.19
+crowding           0.37  0.39  0.39  0.30  0.29  0.29
+                   2011  2021  2022  2023
+median_income     -0.87 -0.86 -0.86 -0.86
+income_disparity   0.86  0.81  0.79  0.78
+poverty            0.77  0.71  0.70  0.70
+poverty_150        0.85  0.79  0.79  0.78
+no_diploma         0.69  0.59  0.57  0.56
+bachelors         -0.75 -0.76 -0.77 -0.77
+white_collar      -0.73 -0.70 -0.70 -0.69
+unemployment       0.46  0.31  0.29  0.28
+median_home_value -0.58 -0.57 -0.58 -0.59
+median_rent       -0.59 -0.62 -0.62 -0.62
+median_mortgage   -0.59 -0.64 -0.64 -0.64
+home_ownership    -0.50 -0.42 -0.42 -0.41
+single_parents     0.53  0.37  0.36  0.35
+no_vehicle         0.41  0.32  0.31  0.31
+no_connection      0.36  0.59  0.56  0.52
+no_plumbing        0.19  0.17  0.17  0.17
+crowding           0.35  0.25  0.24  0.24
+
+Gaps filled from the neighbors, by release
+                  median_value  median_rent  median_mortgage  no_plumbing  plumbing_homes  no_connection  connection_households  median_income
+county      2009             1            1                2           78              78              0                      0              0
+            2010             1            1                2           78              78              0                      0              0
+            2011             1            0                2           78              78              6                      6              0
+            2021             3            8                7            0               0              0                      0              1
+            2022             3           10                6            0               0              0                      0              1
+            2023             6           10                8            0               0              0                      0              2
+tract       2009          1006         1155             1386          822             822              0                      0            269
+            2010           939         1301             1253          884             884              0                      0            235
+            2011           954         1180             1282          890             890             22                     22            282
+            2021          2320         4513             2825            0               0              0                      0            754
+            2022          2344         4392             2796            0               0              0                      0            724
+            2023          2357         4333             2819            0               0              0                      0            698
+block_group 2011          6009        26885             9754         2535            2535             71                     71            681
+            2021         20964        64230            29408            0               0              0                      0          14618
+            2022         21260        65920            29910            0               0              0                      0          15042
+            2023         21745        68161            30624            0               0              0                      0          15759
+
+Averages of the measures, by release (tracts)
+                        2009       2010       2011       2021       2022       2023
+median_income       53797.40   55552.65   56512.55   74259.78   80611.41   84070.80
+income_disparity        4.84       4.69       4.62       3.69       3.45       3.34
+poverty                14.24      13.93      14.33      13.26      13.26      13.30
+poverty_150            24.37      24.13      24.85      22.08      21.88      21.67
+no_diploma             16.50      15.67      15.32      11.64      11.39      11.15
+bachelors              25.99      26.99      27.23      32.39      32.96      33.59
+white_collar           58.00      58.83      58.86      59.26      59.55      59.99
+unemployment            7.89       8.43       9.23       5.82       5.63       5.49
+median_home_value  236801.93  240071.40  233908.17  304947.97  350604.08  375135.46
+median_rent           865.34     909.20     939.25    1248.27    1358.49    1425.60
+median_mortgage      1550.13    1606.46    1640.63    1783.63    1913.11    1982.30
+home_ownership         65.43      65.85      65.27      64.36      64.57      64.78
+single_parents         11.81      11.64      11.68       6.53       6.39       6.32
+no_vehicle             10.00       9.45       9.57       8.57       8.54       8.54
+no_connection           4.50       3.84       3.19      11.10       9.78       8.39
+no_plumbing            -1.62      -1.65      -1.62      -1.87      -1.87      -1.86
+crowding                3.30       3.37       3.45       3.52       3.55       3.59
+
+Downloads: {'county': {'file': 'readi-counties.zip', 'bytes': 1251526, 'rows': 18860}, 'tract': {'file': 'readi-tracts.zip', 'bytes': 27647490, 'rows': 460681}, 'block_group': {'file': 'readi-block-groups.zip', 'bytes': 52737692, 'rows': 929652}}
