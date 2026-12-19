@@ -51,7 +51,7 @@ CALLED = {
     "B23025 3": "Civilian labor force", "B25088 2": "with a mortgage", "B25003 2": "Owner occupied", "B25044 3": "No vehicle available",
     "B25044 10": "No vehicle available", "B25049 4": "Lacking plumbing", "B25049 7": "Lacking plumbing",
     "B25014 5": "1.01 to 1.50 occupants", "B25014 11": "1.01 to 1.50 occupants", "B28002 13": "No Internet access",
-    "B11012 10": "With own children", "B11012 15": "With own children", "B11005 6": "Male householder",
+    "B11012 10": "under 18 years", "B11012 15": "under 18 years", "B11005 6": "Male householder",
     "B11005 7": "Female householder", "B25043 7": "No telephone service", "B25043 16": "No telephone service",
     "B15002 10": "12th grade, no diploma", "B15002 27": "12th grade, no diploma", "B15002 15": "Bachelor's degree",
     "B15002 35": "Doctorate degree", "C24010 3": "Management, ", "C24010 27": "Sales and office", "C24010 63": "Sales and office",
@@ -91,18 +91,29 @@ session.headers["User-Agent"] = "Mozilla/5.0 (omar-rosales.github.io, area depri
 
 
 def get(url, tries=6):
-    """The content of a page, or None if there is no such page."""
+    """The content of a file, or None if there is no such file. A busy server can answer with a page instead of the file."""
     for n in range(tries):
         try:
             r = session.get(url, timeout=300)
-            if r.status_code in (401, 403, 404):
+            if r.status_code == 404:
                 return None
             r.raise_for_status()
+            if not url.endswith("/") and r.content[:200].lstrip().lower().startswith((b"<!doctype", b"<html")):
+                words = re.sub(r"<[^>]+>|\s+", " ", r.text)[:200].strip()
+                raise requests.RequestException(f"a page came instead: {words}")
             return r.content
         except (requests.RequestException, ConnectionError) as e:
             if n == tries - 1:
                 raise RuntimeError(f"{url} did not come: {e}") from e
+            print(f"   again in {5 * 2 ** n} s: {url.removeprefix(BASE)} {str(e)[:200]}", flush=True)
             time.sleep(5 * 2 ** n)
+
+
+def need(url):
+    raw = get(url)
+    if raw is None:
+        raise RuntimeError(f"There is no {url}")
+    return raw
 
 
 def exists(year):
@@ -136,10 +147,10 @@ def table_url(year, table):
 
 def from_tables(year, spec):
     needed = {(t, n) for s in spec.values() for t, ns in [lines(s)] for n in ns}
-    page = get(f"{BASE}{year}/table-based-SF/documentation/").decode("utf-8", "replace")
+    page = need(f"{BASE}{year}/table-based-SF/documentation/").decode("utf-8", "replace")
     shells = next(f for f in re.findall(r'href="([^"?/][^"]*)"', page) if re.search(r"5.?YR.*shells.*\.txt$", f, re.I))
     names = {}
-    for row in csv.DictReader(io.StringIO(get(f"{BASE}{year}/table-based-SF/documentation/{shells}").decode("utf-8-sig")), delimiter="|"):
+    for row in csv.DictReader(io.StringIO(need(f"{BASE}{year}/table-based-SF/documentation/{shells}").decode("utf-8-sig")), delimiter="|"):
         row = {k.strip().lower(): (v or "").strip() for k, v in row.items() if k}
         if row["line"].replace(".0", "").isdigit():
             names[row["table id"], int(float(row["line"]))] = row["label"]
@@ -148,7 +159,7 @@ def from_tables(year, spec):
 
     def one(table):
         want = [f"{table}_E{n:03d}" for t, n in sorted(needed) if t == table]
-        raw = get(table_url(year, table))
+        raw = need(table_url(year, table))
         head, body = raw.split(b"\n", 1)
         keep = b"\n".join(x for x in body.split(b"\n") if x[:9].decode("ascii", "replace") in wanted)
         d = pd.read_csv(io.BytesIO(head + b"\n" + keep), sep="|", usecols=["GEO_ID", *want], dtype={"GEO_ID": str})
@@ -167,7 +178,7 @@ def lookup(year):
     folder = f"{BASE}{year}/documentation/" + ("5_year/user_tools/" if year < 2013 else "user_tools/")
     name = "Sequence_Number_and_Table_Number_Lookup.txt" if year < 2013 else "ACS_5yr_Seq_Table_Number_Lookup.txt"
     place, names, start = {}, {}, {}
-    for row in csv.reader(get(folder + name).decode("latin-1").splitlines()[1:]):
+    for row in csv.reader(need(folder + name).decode("latin-1").splitlines()[1:]):
         row = [x.strip() for x in row] + [""] * 9
         if row[4].isdigit():
             start[row[1]] = int(row[2]), int(row[4])
@@ -191,9 +202,7 @@ def from_states(year, spec, workers=12):
     def one(job):
         st, group, number = job
         folder = f"{BASE}{year}/data/5_year_seq_by_state/{STATES[st]}/{group}/"
-        raw = get(f"{folder}{year}5{st}{number:04d}000.zip")
-        if raw is None:
-            raise RuntimeError(f"No file {number} for {STATES[st]} in {year}")
+        raw = need(f"{folder}{year}5{st}{number:04d}000.zip")
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             text = z.read(next(n for n in z.namelist() if n.startswith("e")))
         if not text.strip():
@@ -203,7 +212,7 @@ def from_states(year, spec, workers=12):
         return d.assign(record=st + d.record).set_index("record").apply(pd.to_numeric, errors="coerce").where(lambda x: x >= 0)
 
     def geography(st):
-        raw = get(f"{BASE}{year}/data/5_year_seq_by_state/{STATES[st]}/Tracts_Block_Groups_Only/g{year}5{st}.txt").decode("latin-1")
+        raw = need(f"{BASE}{year}/data/5_year_seq_by_state/{STATES[st]}/Tracts_Block_Groups_Only/g{year}5{st}.txt").decode("latin-1")
         return [(st + x[13:20], x[8:11], x[178:218].strip().split("US")[1]) for x in raw.splitlines()
                 if x[8:11] in LEVELS.values() and x[11:13] == "00"]
 
