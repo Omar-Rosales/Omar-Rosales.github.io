@@ -7,6 +7,7 @@ import concurrent.futures as cf
 import csv
 import io
 import re
+import threading
 import time
 import zipfile
 
@@ -90,13 +91,37 @@ session = requests.Session()
 session.headers["User-Agent"] = "Mozilla/5.0 (omar-rosales.github.io, area deprivation index)"
 
 
-def get(url, tries=6):
+class Pace:
+    """Keeps to a few requests a second, and gives the server a rest when it says that it gets too many."""
+
+    def __init__(self, gap):
+        self.gap, self.free, self.lock = gap, 0., threading.Lock()
+
+    def wait(self):
+        with self.lock:
+            now = time.monotonic()
+            start = max(now, self.free)
+            self.free = start + self.gap
+        time.sleep(start - now)
+
+    def rest(self, seconds):
+        with self.lock:
+            self.free = max(self.free, time.monotonic() + seconds)
+
+
+pace = Pace(.25)
+
+
+def get(url, tries=8):
     """The content of a file, or None if there is no such file. A busy server can answer with a page instead of the file."""
     for n in range(tries):
         try:
+            pace.wait()
             r = session.get(url, timeout=300)
             if r.status_code == 404:
                 return None
+            if r.status_code == 429:
+                pace.rest(int(r.headers["Retry-After"]) if r.headers.get("Retry-After", "").isdigit() else 60)
             r.raise_for_status()
             if not url.endswith("/") and r.content[:200].lstrip().lower().startswith((b"<!doctype", b"<html")):
                 words = re.sub(r"<[^>]+>|\s+", " ", r.text)[:200].strip()
@@ -105,8 +130,8 @@ def get(url, tries=6):
         except (requests.RequestException, ConnectionError) as e:
             if n == tries - 1:
                 raise RuntimeError(f"{url} did not come: {e}") from e
-            print(f"   again in {5 * 2 ** n} s: {url.removeprefix(BASE)} {str(e)[:200]}", flush=True)
-            time.sleep(5 * 2 ** n)
+            print(f"   once more: {url.removeprefix(BASE)} {str(e)[:90]}", flush=True)
+            time.sleep(5 * (n + 1))
 
 
 def need(url):
@@ -189,7 +214,7 @@ def lookup(year):
     return place, names
 
 
-def from_states(year, spec, workers=12):
+def from_states(year, spec, workers=8):
     place, names = lookup(year)
     needed = {(t, n) for s in spec.values() for t, ns in [lines(s)] for n in ns}
     check_names(names, needed)
@@ -198,11 +223,12 @@ def from_states(year, spec, workers=12):
     files = {}
     for cell in needed:
         files.setdefault(place[cell][0], []).append(cell)
+    top = f"{BASE}{year}/data/5_year_seq_by_state/"
+    folders = {x.lower(): x for x in re.findall(r'href="(\w+)/"', need(top).decode("utf-8", "replace"))}     # not spelled alike in every release
 
     def one(job):
         st, group, number = job
-        folder = f"{BASE}{year}/data/5_year_seq_by_state/{STATES[st]}/{group}/"
-        raw = need(f"{folder}{year}5{st}{number:04d}000.zip")
+        raw = need(f"{top}{folders[STATES[st].lower()]}/{group}/{year}5{st}{number:04d}000.zip")
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
             text = z.read(next(n for n in z.namelist() if n.startswith("e")))
         if not text.strip():
@@ -212,7 +238,7 @@ def from_states(year, spec, workers=12):
         return d.assign(record=st + d.record).set_index("record").apply(pd.to_numeric, errors="coerce").where(lambda x: x >= 0)
 
     def geography(st):
-        raw = need(f"{BASE}{year}/data/5_year_seq_by_state/{STATES[st]}/Tracts_Block_Groups_Only/g{year}5{st}.txt").decode("latin-1")
+        raw = need(f"{top}{folders[STATES[st].lower()]}/Tracts_Block_Groups_Only/g{year}5{st}.txt").decode("latin-1")
         return [(st + x[13:20], x[8:11], x[178:218].strip().split("US")[1]) for x in raw.splitlines()
                 if x[8:11] in LEVELS.values() and x[11:13] == "00"]
 
