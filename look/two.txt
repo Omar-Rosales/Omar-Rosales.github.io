@@ -1,198 +1,238 @@
-
- 1991 ['pos1991/']
-   poslayout91.txt 640531
-          STREET ADDRESS                              38    163   200  C    PROV2720
-            STREET ADDRESS OF A PROVIDER THAT IS CERTIFIED TO
-            COBOL NAME: STREET-ADDRESS
-          TERMINATION CODE                            1     211   211  C    PROV2805
-            THE REASON A FACILITY HAS BEEN TERMINATED FROM THE
-          TERMINATION DATE                            6     212   217  C    PROV2810
-            THE EFFECTIVE DATE OF TERMINATION OF CERTIFICATION OF A
-                      3                   TERMINATION
-          ZIP CODE                                    5     221   225  C    PROV2905
-            COBOL NAME: ZIP-CD
-          ALCOHOL/DRUG UNIT TERMINATION CODE          1     258   258  C    PROV0055
-                      3                   RISK OF INVOLUNTARY TERMINATION
-          ALCOHOL/DRUG UNIT TERMINATION DATE          6     259   264  C    PROV0060
-            PROSPECTIVE PAYMENT SYSTEM IS TERMINATED.
-          PSYCHIATRIC UNIT TERMINATION CODE           1     422   422  C    PROV1705
-                      3                   RISK OF INVOLUNTARY TERMINATION
-          PSYCHIATRIC UNIT TERMINATION DATE           6     423   428  C    PROV1710
-          REHABILITATION UNIT TERMINAT CODE           1     449   449  C    PROV1745
-            REHABILITATION UNIT'S TERMINATION OF ITS EXCLUSION
-                      3                   RISK OF INVOLUNTARY TERMINATION
-          REHABILITATION UNIT TERMINAT DATE           6     450   455  C    PROV1750
-          SRV: RADIOLOGY (DIAGNOSTIC)                 1     508   508  C    PROV2440
-            INDICATES HOW DIAGNOSTIC RADIOLOGY SERVICES ARE
-            COBOL NAME: SP-RADIOLOGY-DIAG
-   poscobol91.txt 25913
-                  05  WS-STREET-ADDRESS               PIC X(38).
-                  05  WS-ZIP-CD                       PIC X(5).
-                  05  WS-SP-RADIOLOGY-DIAG            PIC X(1).
-                  05  WS-SP-RADIOLOGY-THERAPY         PIC X(1).
-                  05  WS-SP-DIAGN-XRAY                PIC X(1).
-                  05  WS-SP-RADIOLOGY                 PIC X(1).
-   desc_pos1991.txt 31943
-       prov2720        str38   %38s                  street address
-       prov2805        str1    %1s                   termination code
-       prov2810        str6    %6s                   termination date
-       prov2905        str5    %5s                   zip code
-       prov0055        str1    %1s                   alcohol/drug unit termination code
-       prov0060        str6    %6s                   alcohol/drug unit termination date
-       prov1705        str1    %1s                   psychiatric unit termination code
-       prov1710        str6    %6s                   psychiatric unit termination date
-       prov1745        str1    %1s                   rehabilitation unit terminat code
-       prov1750        str6    %6s                   rehabilitation unit terminat date
-       prov2440        str1    %1s                   srv: radiology (diagnostic)
-       prov2445        str1    %1s                   srv: radiology (therapeutic)
-       prov2125        str1    %1s                   srv: diagnostic x-ray
-       prov1515        float   %9.0g                 technologists - 2 year radiology
-       prov2435        str1    %1s                   srv: radiology
-
- 2000 ['pos2000/', 'posclia2000/']
-   poslayout00.txt 765400
-          STREET ADDRESS                              50    160   209  C    PROV2720
-            STREET ADDRESS OF A PROVIDER THAT IS CERTIFIED TO
-            COBOL NAME: STREET-ADDRESS
-          TERMINATION CODE # 1                        2     220   221  C    PROV4770
-            TERMINATION CODE #1, THE REASON A FACILITY HAS BEEN
-            TERMINATED FROM THE CLIA, MEDICARE AND/OR MEDICAID
-          TERMINATION DATE/EXPIRATION DATE 1          8     222   229  C    PROV4500
-            THE DATE THE LABORATORY'S CERTIFICATE TERMINATED OR
-            FACILITY WAS TERMINATED.
-                      3                   TERMINATION
-          ZIP CODE                                    5     233   237  C    PROV2905
-            COBOL NAME: ZIP-CD
-          ALCOHOL/DRUG UNIT TERMINATION CODE          1     276   276  C    PROV0055
-                      3                   RISK OF INVOLUNTARY TERMINATION
-          ALCOHOL/DRUG UNIT TERMINATION DATE          8     277   284  C    PROV0060
-            PROSPECTIVE PAYMENT SYSTEM IS TERMINATED.
-          PSYCHIATRIC UNIT TERMINATION CODE           1     455   455  C    PROV1705
-                      3                   RISK OF INVOLUNTARY TERMINATION
-          PSYCHIATRIC UNIT TERMINATION DATE           8     456   463  C    PROV1710
-          REHABILITATION UNIT TERMINAT CODE           1     493   493  C    PROV1745
-            REHABILITATION UNIT'S TERMINATION OF ITS EXCLUSION
-                      3                   RISK OF INVOLUNTARY TERMINATION
-          REHABILITATION UNIT TERMINAT DATE           8     494   501  C    PROV1750
-          SRV: RADIOLOGY (DIAGNOSTIC)                 1     557   557  C    PROV2440
-   poscobol00.txt 29777
-                  05  WS-STREET-ADDRESS               PIC X(50).
-                  05  WS-ZIP-CD                       PIC X(5).
-                  05  WS-SP-RADIOLOGY-DIAG            PIC X(1).
-                  05  WS-SP-RADIOLOGY-THERAPY         PIC X(1).
-                  05  WS-SP-DIAG-XRAY-OFF-RES         PIC X(1).
-                  05  WS-SP-DIAG-XRAY-ON-NON-RES      PIC X(1).
-                  05  WS-SP-DIAG-XRAY-ON-RES          PIC X(1).
-                  05  WS-SP-RADIOLOGY                 PIC X(1).
-   desc_pos2000.txt 36268
-       prov2720        str50   %50s                  street address
-       prov4770        str2    %2s                   termination code # 1
-       prov4500        str8    %8s                   termination date/expiration date 1
-       prov2905        str5    %5s                   zip code
-       prov0055        str1    %1s                   alcohol/drug unit termination code
-       prov0060        str8    %8s                   alcohol/drug unit termination date
-       prov1705        str1    %1s                   psychiatric unit termination code
-       prov1710        str8    %8s                   psychiatric unit termination date
-       prov1745        str1    %1s                   rehabilitation unit terminat code
-       prov1750        str8    %8s                   rehabilitation unit terminat date
-       prov2440        str1    %1s                   srv: radiology (diagnostic)
-       prov2445        str1    %1s                   srv: radiology (therapeutic)
-       prov3510        str1    %1s                   srv: xray-offsite-residents
-       prov3505        str1    %1s                   srv: xray-onsite-non residents
-       prov3500        str1    %1s                   srv: xray-onsite-residents
-       prov1515        float   %9.0g                 technologists - 2 year radiology
-       prov2435        str1    %1s                   srv: radiology
-       prov5805        str1    %1s                   termination code
-
- 2005 ['pos2005/', 'posclia2005/']
-   desc_pos2005.txt 37995
-       prov2720        str50   %50s                  street address
-       prov4770        str2    %2s                   termination code # 1
-       prov4500        str8    %8s                   termination date/expiration date 1
-       prov2905        str5    %5s                   zip code
-       prov1705        str1    %1s                   psychiatric unit termination code
-       prov1710        str8    %8s                   psychiatric unit termination date
-       prov6305        float   %9.0g                 radiology technicians (diagnostic)
-       prov1745        str1    %1s                   rehabilitation unit terminat code
-       prov1750        str8    %8s                   rehabilitation unit terminat date
-       prov2440        str1    %1s                   srv: radiology (diagnostic)
-       prov2445        str1    %1s                   srv: radiology (therapeutic)
-       prov3510        str1    %1s                   srv: xray-offsite-residents
-       prov3505        str1    %1s                   srv: xray-onsite-non residents
-       prov3500        str1    %1s                   srv: xray-onsite-residents
-       prov1515        float   %9.0g                 technologists - 2 year radiology
-       prov2435        str1    %1s                   srv: radiology
-       prov5805        str1    %1s                   * termination code
-   cobol.dec05.txt 31181
-                  05  WS-STREET-ADDRESS               PIC X(50).
-                  05  WS-ZIP-CD                       PIC X(5).
-                  05  WS-SP-RADIOLOGY-DIAG            PIC X(1).
-                  05  WS-SP-RADIOLOGY-THERAPY         PIC X(1).
-                  05  WS-SP-DIAG-XRAY-OFF-RES         PIC X(1).
-                  05  WS-SP-DIAG-XRAY-ON-NON-RES      PIC X(1).
-                  05  WS-SP-DIAG-XRAY-ON-RES          PIC X(1).
-                  05  WS-SP-RADIOLOGY                 PIC X(1).
-
- 2010 ['pos2010/', 'posclia2010/']
-   desc_pos2010.txt 39018
-       prov2720        str50   %50s                  STREET ADDRESS
-       prov4770        str2    %2s                   TERMINATION CODE # 1
-       prov4500        str8    %8s                   TERMINATION DATE/EXPIRATION DATE 1
-       prov2905        str5    %5s                   ZIP CODE
-       prov1705        str1    %1s                   PSYCHIATRIC UNIT TERMINATION CODE
-       prov1710        str8    %8s                   PSYCHIATRIC UNIT TERMINATION DATE
-       prov6305        double  %10.0g                RADIOLOGY TECHNICIANS (DIAGNOSTIC)
-       prov1745        str1    %1s                   REHABILITATION UNIT TERMINAT CODE
-       prov1750        str8    %8s                   REHABILITATION UNIT TERMINAT DATE
-       prov2440        str1    %1s                   SRV: RADIOLOGY (DIAGNOSTIC)
-       prov2445        str1    %1s                   SRV: RADIOLOGY (THERAPEUTIC)
-       prov3510        str1    %1s                   SRV: XRAY-OFFSITE-RESIDENTS
-       prov3505        str1    %1s                   SRV: XRAY-ONSITE-NON RESIDENTS
-       prov3500        str1    %1s                   SRV: XRAY-ONSITE-RESIDENTS
-       prov1515        double  %10.0g                TECHNOLOGISTS - 2 YEAR RADIOLOGY
-       prov2435        str1    %1s                   SRV: RADIOLOGY
-       prov5805        str1    %1s                   TERMINATION CODE
-   cobol_Dec10.txt 32054
-                  05  WS-STREET-ADDRESS               PIC X(50).
-                  05  WS-ZIP-CD                       PIC X(5).
-                  05  WS-SP-RADIOLOGY-DIAG            PIC X(1).
-                  05  WS-SP-RADIOLOGY-THERAPY         PIC X(1).
-                  05  WS-SP-DIAG-XRAY-OFF-RES         PIC X(1).
-                  05  WS-SP-DIAG-XRAY-ON-NON-RES      PIC X(1).
-                  05  WS-SP-DIAG-XRAY-ON-RES          PIC X(1).
-                  05  WS-SP-RADIOLOGY                 PIC X(1).
-   RLOUT_Dec10.txt 946875
-          STREET ADDRESS                              50    187   236  C    PROV2720
-            STREET ADDRESS OF A PROVIDER THAT IS CERTIFIED TO
-            COBOL NAME: STREET-ADDRESS
-          TERMINATION CODE # 1                        2     247   248  C    PROV4770
-            TERMINATION CODE #1, THE REASON A FACILITY HAS BEEN
-            TERMINATED FROM THE CLIA, MEDICARE AND/OR MEDICAID
-          TERMINATION DATE/EXPIRATION DATE 1          8     249   256  C    PROV4500
-            THE DATE THE LABORATORY'S CERTIFICATE TERMINATED OR
-            FACILITY WAS TERMINATED.
-                      3                   TERMINATION
-          ZIP CODE                                    5     260   264  C    PROV2905
-            COBOL NAME: ZIP-CD
-          PSYCHIATRIC UNIT TERMINATION CODE           1     447   447  C    PROV1705
-                      3                   RISK OF INVOLUNTARY TERMINATION
-          PSYCHIATRIC UNIT TERMINATION DATE           8     448   455  C    PROV1710
-          RADIOLOGY TECHNICIANS (DIAGNOSTIC)          7.2   463   469  N    PROV6305
-            NUMBER OF FULL TIME EQUIVALENT DIAGNOSTIC RADIOLOGY
-          REHABILITATION UNIT TERMINAT CODE           1     499   499  C    PROV1745
-            REHABILITATION UNIT'S TERMINATION OF ITS EXCLUSION
-                      3                   RISK OF INVOLUNTARY TERMINATION
-          REHABILITATION UNIT TERMINAT DATE           8     500   507  C    PROV1750
-          SRV: RADIOLOGY (DIAGNOSTIC)                 1     578   578  C    PROV2440
-            INDICATES HOW DIAGNOSTIC RADIOLOGY SERVICES ARE
-            COBOL NAME: SP-RADIOLOGY-DIAG
-2011 ['POS_CLIA_DEC11.csv', 'POS_OTHER_DEC11.csv', 'pos2011.csv', 'pos2011.csv.zip', 'pos201101.csv', 'pos201101.csv.zip', 'pos201102.csv', 'pos201102.csv.zip', 'pos201103.csv', 'pos201103.csv.zip', 'pos201104.csv', 'pos201104.csv.zip', 'pos201105.csv', 'pos201105.csv.zip', 'pos201106.csv', 'pos201106.csv.zip', 'pos201107.csv', 'pos201107.csv.zip', 'pos201108.csv', 'pos201108.csv.zip', 'pos201109.csv', 'pos201109.csv.zip', 'pos201110.csv', 'pos201110.csv.zip', 'pos201111.csv', 'pos201111.csv.zip', 'pos201112.csv', 'pos201112.csv.zip', 'pos201114.csv', 'pos201114.csv.zip', 'pos201115.csv', 'pos201115.csv.zip', 'pos201116.csv', 'pos201116.csv.zip', 'pos201117.csv', 'pos201117.csv.zip', 'pos201118.csv', 'pos201118.csv.zip', 'pos201119.csv', 'pos201119.csv.zip', 'pos201121.csv', 'pos201121.csv.zip', 'pos201122.csv', 'pos201122.csv.zip', 'posclia2011.csv', 'posclia2011.csv.zip', 'poscliadec2011.csv', 'poscliadec2011.zip', 'posotherdec2011.csv', 'posotherdec2011.zip']
-2018 ['POS_CLIA_DEC18.csv', 'POS_CLIA_JUN18.csv', 'POS_CLIA_MAR18.csv', 'POS_CLIA_SEP18.csv', 'POS_OTHER_DEC18.csv', 'POS_OTHER_JUN18.csv', 'POS_OTHER_MAR18.csv', 'POS_OTHER_SEP18.csv', 'pos2018.csv', 'pos2018.csv.zip', 'posclia2018.csv', 'posclia2018.csv.zip', 'poscliadec2018.csv', 'poscliadec2018.zip', 'posotherdec2018.csv', 'posotherdec2018.zip']
-2019 ['poscliadec2019.csv', 'poscliadec2019.zip', 'posotherdec2019.csv', 'posotherdec2019.zip']
-2020 ['poscliadec2020.csv', 'poscliadec2020.zip', 'posotherdec2020.csv', 'posotherdec2020.zip']
-2022 ['poscliadec2022.csv', 'poscliadec2022.zip', 'posotherdec2022.csv', 'posotherdec2022.zip']
-2024 ['posotherdec2024.csv']
-posotherdec2024.csv 200 111541376
-(115647, 488) ['prvdr_ctgry_sbtyp_cd', 'prvdr_ctgry_cd', 'fac_name', 'prvdr_num', 'st_adr', 'pgm_trmntn_cd', 'trmntn_exprtn_dt', 'zip_cd', 'rdlgy_srvc_cd', 'medicare_medicaid_prvdr_number', 'psych_unit_trmntn_cd', 'psych_unit_trmntn_dt', 'rehab_unit_trmntn_cd', 'rehab_unit_trmntn_dt', 'dgnstc_rdlgy_srvc_cd', 'thrptc_rdlgy_srvc_cd', 'rdlgy_tchncn_cnt', 'trmntn_exprtn_dt_str', 'psych_unit_trmntn_dt_str', 'rehab_unit_trmntn_dt_str']
-poscliadec2019.csv 200 214239464
-(200000, 119) ['prvdr_ctgry_sbtyp_cd', 'prvdr_ctgry_cd', 'fac_name', 'prvdr_num', 'st_adr', 'pgm_trmntn_cd', 'trmntn_exprtn_dt', 'zip_cd', 'addtnl_st_adr', 'clia_trmntn_cd', 'addtnl_fac_name', 'trmntn_exprtn_dt_str']
+1991 no label for number []
+1991 no label for name []
+1991 no label for street []
+1991 no label for city []
+1991 no label for state []
+1991 no label for zip []
+1991 no label for category []
+1991 no label for subtype []
+1991 no label for end []
+1991 no label for radiation []
+1991 {} []
+1991 failed ValueError max() iterable argument is empty
+1992 no label for number []
+1992 no label for name []
+1992 no label for street []
+1992 no label for city []
+1992 no label for state []
+1992 no label for zip []
+1992 no label for category []
+1992 no label for subtype []
+1992 no label for end []
+1992 no label for radiation []
+1992 failed ValueError max() iterable argument is empty
+1993 no label for number []
+1993 no label for name []
+1993 no label for street []
+1993 no label for city []
+1993 no label for state []
+1993 no label for zip []
+1993 no label for category []
+1993 no label for subtype []
+1993 no label for end []
+1993 no label for radiation []
+1993 failed ValueError max() iterable argument is empty
+1994 no label for number []
+1994 no label for name []
+1994 no label for street []
+1994 no label for city []
+1994 no label for state []
+1994 no label for zip []
+1994 no label for category []
+1994 no label for subtype []
+1994 no label for end []
+1994 no label for radiation []
+1994 failed ValueError max() iterable argument is empty
+1995 no label for number []
+1995 no label for name []
+1995 no label for street []
+1995 no label for city []
+1995 no label for state []
+1995 no label for zip []
+1995 no label for category []
+1995 no label for subtype []
+1995 no label for end []
+1995 no label for radiation []
+1995 failed ValueError max() iterable argument is empty
+1996 no label for number []
+1996 no label for name []
+1996 no label for street []
+1996 no label for city []
+1996 no label for state []
+1996 no label for zip []
+1996 no label for category []
+1996 no label for subtype []
+1996 no label for end []
+1996 no label for radiation []
+1996 failed ValueError max() iterable argument is empty
+1997 no label for number []
+1997 no label for name []
+1997 no label for street []
+1997 no label for city []
+1997 no label for state []
+1997 no label for zip []
+1997 no label for category []
+1997 no label for subtype []
+1997 no label for end []
+1997 no label for radiation []
+1997 failed ValueError max() iterable argument is empty
+1998 no label for number []
+1998 no label for name []
+1998 no label for street []
+1998 no label for city []
+1998 no label for state []
+1998 no label for zip []
+1998 no label for category []
+1998 no label for subtype []
+1998 no label for end []
+1998 no label for radiation []
+1998 failed ValueError max() iterable argument is empty
+1999 no label for number []
+1999 no label for name []
+1999 no label for street []
+1999 no label for city []
+1999 no label for state []
+1999 no label for zip []
+1999 no label for category []
+1999 no label for subtype []
+1999 no label for end []
+1999 no label for radiation []
+1999 failed ValueError max() iterable argument is empty
+2000 no label for number []
+2000 no label for name []
+2000 no label for street []
+2000 no label for city []
+2000 no label for state []
+2000 no label for zip []
+2000 no label for category []
+2000 no label for subtype []
+2000 no label for end []
+2000 no label for radiation []
+2000 {} []
+2000 failed ValueError max() iterable argument is empty
+2001 no label for number []
+2001 no label for name []
+2001 no label for street []
+2001 no label for city []
+2001 no label for state []
+2001 no label for zip []
+2001 no label for category []
+2001 no label for subtype []
+2001 no label for end []
+2001 no label for radiation []
+2001 failed ValueError max() iterable argument is empty
+2002 no label for number []
+2002 no label for name []
+2002 no label for street []
+2002 no label for city []
+2002 no label for state []
+2002 no label for zip []
+2002 no label for category []
+2002 no label for subtype []
+2002 no label for end []
+2002 no label for radiation []
+2002 failed ValueError max() iterable argument is empty
+2003 no label for number []
+2003 no label for name []
+2003 no label for street []
+2003 no label for city []
+2003 no label for state []
+2003 no label for zip []
+2003 no label for category []
+2003 no label for subtype []
+2003 no label for end []
+2003 no label for radiation []
+2003 failed ValueError max() iterable argument is empty
+2004 no label for number []
+2004 no label for name []
+2004 no label for street []
+2004 no label for city []
+2004 no label for state []
+2004 no label for zip []
+2004 no label for category []
+2004 no label for subtype []
+2004 no label for end []
+2004 no label for radiation []
+2004 failed ValueError max() iterable argument is empty
+2005 no label for number []
+2005 no label for name []
+2005 no label for street []
+2005 no label for city []
+2005 no label for state []
+2005 no label for zip []
+2005 no label for category []
+2005 no label for subtype []
+2005 no label for end []
+2005 no label for radiation []
+2005 failed ValueError max() iterable argument is empty
+2006 no label for number []
+2006 no label for name []
+2006 no label for street []
+2006 no label for city []
+2006 no label for state []
+2006 no label for zip []
+2006 no label for category []
+2006 no label for subtype []
+2006 no label for end []
+2006 no label for radiation []
+2006 failed ValueError max() iterable argument is empty
+2007 no label for number []
+2007 no label for name []
+2007 no label for street []
+2007 no label for city []
+2007 no label for state []
+2007 no label for zip []
+2007 no label for category []
+2007 no label for subtype []
+2007 no label for end []
+2007 no label for radiation []
+2007 failed ValueError max() iterable argument is empty
+2008 no label for number []
+2008 no label for name []
+2008 no label for street []
+2008 no label for city []
+2008 no label for state []
+2008 no label for zip []
+2008 no label for category []
+2008 no label for subtype []
+2008 no label for end []
+2008 no label for radiation []
+2008 failed ValueError max() iterable argument is empty
+2009 no label for number []
+2009 no label for name []
+2009 no label for street []
+2009 no label for city []
+2009 no label for state []
+2009 no label for zip []
+2009 no label for category []
+2009 no label for subtype []
+2009 no label for end []
+2009 no label for radiation []
+2009 failed ValueError max() iterable argument is empty
+2010 no label for number []
+2010 no label for name []
+2010 no label for street []
+2010 no label for city []
+2010 no label for state []
+2010 no label for zip []
+2010 no label for category []
+2010 no label for subtype []
+2010 no label for end []
+2010 no label for radiation []
+2010 {} []
+2010 failed ValueError max() iterable argument is empty
+2011 138,586 rows, 12,056 hospitals, 7,197 active; radiation {'0': 3669, '1': 1582, nan: 973, '2': 541, '3': 432} subtypes {'01': 3554, '11': 1330, '04': 510, '02': 437, '05': 236, '20': 231, '06': 92, '03': 18}
+2012 141,342 rows, 12,130 hospitals, 7,206 active; radiation {'0': 3629, '1': 1598, nan: 980, '2': 515, '3': 484} subtypes {'01': 3533, '11': 1332, '04': 524, '02': 437, '05': 241, '20': 238, '06': 95, '03': 17}
+2013 133,879 rows, 12,205 hospitals, 7,193 active; radiation {'0': 3579, '1': 1615, nan: 983, '3': 527, '2': 489} subtypes {'01': 3508, '11': 1331, '04': 534, '02': 432, '05': 245, '20': 241, '06': 97, '03': 15}
+2014 136,502 rows, 12,286 hospitals, 7,181 active; radiation {'0': 3544, '1': 1617, nan: 983, '3': 557, '2': 480} subtypes {'01': 3482, '11': 1332, '04': 550, '02': 422, '05': 253, '20': 240, '06': 98, '03': 15}
+2015 138,803 rows, 12,375 hospitals, 7,168 active; radiation {'0': 3487, '1': 1605, nan: 980, '3': 598, '2': 498} subtypes {'01': 3448, '11': 1336, '04': 556, '02': 426, '05': 264, '20': 240, '06': 99, '03': 16}
+2016 141,557 rows, 12,461 hospitals, 7,175 active; radiation {'0': 3464, '1': 1602, nan: 982, '3': 630, '2': 497} subtypes {'01': 3423, '11': 1343, '04': 568, '02': 423, '05': 276, '20': 242, '06': 99, '03': 18}
+2017 144,110 rows, 12,523 hospitals, 7,164 active; radiation {'0': 3418, '1': 1599, nan: 997, '3': 661, '2': 489} subtypes {'1': 3399, '11': 1346, '4': 584, '2': 411, '5': 282, '20': 242, '6': 98, '3': 18}
+2018 146,696 rows, 12,583 hospitals, 7,120 active; radiation {'0': 3391, '1': 1584, nan: 997, '3': 677, '2': 471} subtypes {'1': 3354, '11': 1351, '4': 598, '2': 386, '5': 293, '20': 243, '6': 97, '3': 15}
+2019 149,206 rows, 12,656 hospitals, 7,063 active; radiation {'0': 3330, '1': 1589, nan: 994, '3': 688, '2': 462} subtypes {'01': 3297, '11': 1355, '04': 605, '02': 371, '05': 302, '20': 240, '06': 95, '03': 15}
+2020 152,080 rows, 12,981 hospitals, 7,241 active; radiation {'0': 3395, '1': 1576, nan: 1115, '3': 700, '2': 455} subtypes {'01': 3483, '11': 1352, '04': 613, '02': 351, '05': 313, '20': 236, '06': 94, '03': 15}
+2021 155,262 rows, 13,137 hospitals, 7,298 active; radiation {'0': 3435, '1': 1580, nan: 1129, '3': 697, '2': 457} subtypes {'01': 3516, '11': 1355, '04': 622, '02': 345, '05': 332, '20': 239, '06': 91, '03': 14}
+2022 157,649 rows, 13,204 hospitals, 7,270 active; radiation {'0': 3404, '1': 1582, nan: 1110, '3': 715, '2': 459} subtypes {'01': 3468, '11': 1359, '04': 633, '05': 348, '02': 341, '20': 240, '06': 92, '03': 13}
+2023 114,047 rows, 13,321 hospitals, 7,044 active; radiation {'0': 3306, '1': 1580, nan: 984, '3': 730, '2': 444} subtypes {'01': 3190, '11': 1365, '04': 642, '05': 374, '02': 338, '20': 238, '06': 92, '28': 17}
+2024 115,647 rows, 13,430 hospitals, 7,038 active; radiation {'0': 3308, '1': 1570, nan: 981, '3': 736, '2': 443} subtypes {'01': 3141, '11': 1368, '04': 653, '05': 395, '02': 329, '20': 234, '06': 94, '28': 35}
+(177348, 12) ['subtype', 'category', 'city', 'name', 'number', 'state', 'street', 'end', 'zip', 'radiation', 'active', 'year']
