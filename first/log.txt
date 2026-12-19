@@ -1,40 +1,24 @@
-2011 109,054 county days with a measurement in 567 counties ['fips', 'date', 'pm', 'smoke_level', 'smoke_days', 'heavy_smoke_days', 'any_smoke_days', 'smoke_from', 'smoke_to', 'smoke_days_known', 'smoke_note']
-2012 113,533 county days with a measurement in 564 counties 
-2013 124,039 county days with a measurement in 585 counties 
-2014 132,312 county days with a measurement in 611 counties 
-2015 140,648 county days with a measurement in 628 counties 
-2016 147,110 county days with a measurement in 621 counties 
-2017 155,986 county days with a measurement in 621 counties 
-2018 169,603 county days with a measurement in 635 counties 
-2019 178,191 county days with a measurement in 632 counties 
-2020 181,749 county days with a measurement in 625 counties 
-2021 187,735 county days with a measurement in 627 counties 
-2022 193,341 county days with a measurement in 630 counties 
-2023 201,525 county days with a measurement in 636 counties 
-2024 212,487 county days with a measurement in 643 counties 
-2025 213,530 county days with a measurement in 643 counties 
-2026 50,274 county days with a measurement in 525 counties 
-{np.int64(0): 2053843, np.int64(1): 341763, np.int64(2): 75820, np.int64(3): 25198}
-all years 
-                 days   mean  median  over 35  over 12  more than on clear days of the same county and month
-smoke_level                                                                                                
-0            2053843   7.20     6.2     0.20    12.32                                                 -0.00
-1             341763   9.00     8.0     0.38    19.65                                                  2.29
-2              75820  12.93    10.6     2.97    40.76                                                  6.14
-3              25198  24.05    14.5    17.45    59.03                                                 15.82
-2011 to 2020 
-                 days   mean  median  over 35  over 12  more than on clear days of the same county and month
-smoke_level                                                                                                
-0            1311929   7.67     6.6     0.26    14.60                                                 -0.00
-1              97323   9.94     8.8     0.61    27.17                                                  2.27
-2              23089  12.89    10.3     3.37    39.45                                                  5.25
-3              10559  25.32    14.0    18.20    57.71                                                 16.31
-2021 on 
-                days   mean  median  over 35  over 12  more than on clear days of the same county and month
-smoke_level                                                                                               
-0            741914   6.39     5.5     0.09     8.30                                                 -0.00
-1            244440   8.63     7.7     0.29    16.66                                                  2.29
-2             52731  12.95    10.7     2.79    41.33                                                  6.58
-3             14639  23.14    14.9    16.91    59.98                                                 15.43
-days over 35 by smoke {np.int64(3): 0.364, np.int64(0): 0.342, np.int64(2): 0.186, np.int64(1): 0.107} 12067
-days over 55.4 by smoke {np.int64(3): 0.574, np.int64(2): 0.192, np.int64(0): 0.157, np.int64(1): 0.076} 3773
+2000 2010 82,739 pairs, 6,699 and 6,595 people in pieces that are left out
+{'old': 65225, 'new': 72604, 'kinds': {'same': [52862, 0.7259], 'split': [16410, 0.2316], 'merged': [1052, 0.0122], 'redrawn': [2280, 0.0302]}} 0.73 MB
+2010 2020 92,872 pairs, 5,023 and 5,052 people in pieces that are left out
+{'old': 72622, 'new': 83901, 'kinds': {'same': [58511, 0.7115], 'split': [22666, 0.2555], 'merged': [320, 0.0041], 'redrawn': [2404, 0.029]}} 0.81 MB
+2000 2020 102,416 pairs, 10,215 and 9,626 people in pieces that are left out
+{'old': 65246, 'new': 83925, 'kinds': {'same': [43279, 0.5195], 'split': [34878, 0.4146], 'merged': [1052, 0.011], 'redrawn': [4716, 0.0549]}} 0.90 MB
+tracts-2000-2010 82,739 rows, 1.2 MB
+tracts-2010-2020 92,872 rows, 1.4 MB
+tracts-2000-2020 102,416 rows, 1.6 MB
+total 4176
+-rw-r--r-- 1 runner runner 1239858 Dec 19 08:02 tracts-2000-2010.zip
+-rw-r--r-- 1 runner runner 1642944 Dec 19 08:02 tracts-2000-2020.zip
+-rw-r--r-- 1 runner runner 1386896 Dec 19 08:02 tracts-2010-2020.zip
+ M first/log.txt
+ M tract-converter/data/2000-2010/01.gz
+ M tract-converter/data/2000-2010/04.gz
+ M tract-converter/data/2000-2010/05.gz
+ M tract-converter/data/2000-2010/06.gz
+ M tract-converter/data/2000-2010/08.gz
+ M tract-converter/data/2000-2010/09.gz
+ M tract-converter/data/2000-2010/10.gz
+ M tract-converter/data/2000-2010/12.gz
+ M tract-converter/data/2000-2010/13.gz
+https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/tracts
