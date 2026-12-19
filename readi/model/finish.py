@@ -17,6 +17,18 @@ from build import NAMES
 
 PAGE = Path(__file__).resolve().parent.parent
 NONE, EMPTY = 255, 254                  # not in this release, and without an index because nobody lives there
+# Places that got another code and kept their borders. The page shows them under the new one in every release. The files for
+# merging and the downloads keep the code that the Census Bureau used at the time.
+COUNTIES = {"46113": "46102", "02270": "02158"}
+TRACTS = {"04019002701": "04019002704", "04019002903": "04019002906", "04019410501": "04019004118", "04019410502": "04019004121", "04019410503": "04019004125",
+          "04019470400": "04019005200", "04019470500": "04019005300", "06037930401": "06037137000", "36053940101": "36053030101", "36053940102": "36053030102",
+          "36053940103": "36053030103", "36053940200": "36053030200", "36053940300": "36053030300", "36053940401": "36053030401", "36053940403": "36053030403",
+          "36053940600": "36053030600", "36053940700": "36053030402", "36065940000": "36065024800", "36065940100": "36065024700", "36065940200": "36065024900"}
+
+
+def today(codes):
+    """The newest code of every county or tract"""
+    return codes.map(lambda g: TRACTS.get(g) or COUNTIES.get(g[:5], g[:5]) + g[5:])
 
 
 def census(year):
@@ -51,7 +63,7 @@ def for_the_map(tracts):
     """The tracts of one state in every release. Each number is ten times the rank plus the tenth of the state, from 0 to 9."""
     states = {}
     for y, t in tracts.items():
-        t = t.assign(v=(t.readi_rank.astype(float) * 10 + t.readi_state_decile.astype(float).fillna(1) - 1).astype(int))
+        t = t.assign(GEOID=today(t.GEOID), v=(t.readi_rank.astype(float) * 10 + t.readi_state_decile.astype(float).fillna(1) - 1).astype(int))
         for st, part in t.groupby(t.GEOID.str[:2]):
             states.setdefault(st, {}).setdefault(census(y), {})[y] = dict(zip(part.GEOID.str[2:], part.v))
     for st, parts in states.items():
@@ -66,6 +78,7 @@ def for_the_counties(counties, facts):
     """What lies behind the rank of each county, and where it stands on each measure from 0 (least deprived) to 100."""
     book, typical, every, names, people = {}, {}, {}, json.loads((PAGE / "data/names.json").read_text()), {}
     for y, t in counties.items():
+        t = t.assign(GEOID=today(t.GEOID))
         x = t[list(NAMES.values())]
         sign = np.sign([facts[y]["areas"]["county"]["loadings"][m] for m in readi.MEASURES])
         stands = ((x * sign).rank(pct=True) * 100).round().astype(int)
@@ -83,6 +96,14 @@ def for_the_counties(counties, facts):
 
 
 def checks(tables, facts):
+    print("\nPlaces with another code: people and rank before and after")
+    for level, names in (("county", COUNTIES), ("tract", TRACTS | {"46113940500": "46102940500", "02270000100": "02158000100"})):
+        for a, b in names.items():
+            rows = {y: t[t.GEOID.isin([a, b])] for y, t in tables[level].items()}
+            rows = {y: (r.GEOID.iloc[0] == b, int(r.population.iloc[0]), int(r.readi_rank.iloc[0])) for y, r in rows.items() if len(r)}
+            old, new = [y for y, r in rows.items() if not r[0]], [y for y, r in rows.items() if r[0]]
+            if old and new:
+                print(f"{a} until {max(old)}: {rows[max(old)][1:]}, {b} from {min(new)}: {rows[min(new)][1:]}")
     print("\nHow far the ranks of the same areas moved from one release to the next")
     for level, years in tables.items():
         ys = sorted(years)
