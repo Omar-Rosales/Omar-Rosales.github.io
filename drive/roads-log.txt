@@ -1,0 +1,79 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          12           0           2          14
+/dev/root       145G   59G   86G  41% /
+/dev/root       145G   59G   86G  41% /
+1.81971 GB us-northeast.pbf
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+107.635 MB us-northeast-roads.pbf
+us-northeast took 703 s
+2.55964 GB us-midwest.pbf
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+177.012 MB us-midwest-roads.pbf
+us-midwest took 505 s
+4.18352 GB us-south.pbf
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+279.127 MB us-south-roads.pbf
+us-south took 1739 s
+3.45195 GB us-west.pbf
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+191.871 MB us-west-roads.pbf
+us-west took 1082 s
+0.144509 GB alaska.pbf
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+2.52975 MB alaska-roads.pbf
+alaska took 36 s
+0.0278838 GB hawaii.pbf
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+1.81162 MB hawaii-roads.pbf
+hawaii took 9 s
+774.298 MB us.pbf
+               total        used        free      shared  buff/cache   available
+Mem:              15           0          12           0           2          14
+Swap:             26           0          26
+ghcr.io/project-osrm/osrm-backend:v5.27.1
+[2026-12-19T08:25:16.440854253] [info] Sorting edges by target   ... ok, after 2.74627s[0m
+[2026-12-19T08:25:25.590859656] [info] Sorting edges by renumbered start ... ok, after 2.80651s[0m
+[2026-12-19T08:25:28.948619533] [info] Writing used edges       ... ok, after 1.1307s -- Processed 64260794 edges[0m
+[2026-12-19T08:25:30.079426858] [info] Preparing traffic light signals for 372250 bidirectional, 144533 unidirectional nodes ...ok, after 0.53948s[0m
+[2026-12-19T08:25:30.673926103] [info] extraction finished after 155.842s[0m
+[2026-12-19T08:28:32.800719990] [info] Find segregated edges in node-based graph ...[0m
+[2026-12-19T08:28:46.411942623] [info] Segregated edges count = 357797[0m
+[2026-12-19T08:28:46.411960887] [info] Writing nodes for nodes-based and edges-based graphs ...[0m
+  compressed edges: 16974000
+[2026-12-19T08:28:50.350582514] [info] Generating edge expanded nodes ... [0m
+[2026-12-19T08:29:18.014519212] [info] Generated 7217165 nodes (0 of which are duplicates)  and 63398368 segments in edge-expanded graph[0m
+[2026-12-19T08:29:18.329082754] [info] Generating edge-expanded edges [0m
+[2026-12-19T08:29:18.609552385] [info] . 10% . 20% . 30% . 40% . 50% . 60% . 70% . 80% .[33m[2026-12-19T08:30:01.202524180] [warn] Turn is a u turn but not turning to the first connected edge of the intersection. Node ID: 55324913, OSM link: http://www.openstreetmap.org/?zoom=18&mlat=33.25335&mlon=-111.789512[0m
+[2026-12-19T08:30:05.455620966] [info] Node-based graph contains 7214944 edges[0m
+[2026-12-19T08:30:05.455660691] [info]   contains 12938404 edges[0m
+[2026-12-19T08:30:05.475607500] [info] Renumbering edges: 1.20803s[0m
+[2026-12-19T08:30:05.486439227] [info] Generating nodes: 27.9785s[0m
+[2026-12-19T08:30:05.486620427] [info] Generating edges: 47.1465s[0m
+[2026-12-19T08:31:03.813064145] [info]   on ramp: 152701 (1.05%)[0m
+[2026-12-19T08:31:03.813126853] [info]   off ramp: 139555 (0.96%)[0m
+[2026-12-19T08:31:26.446858945] [info] finished r-tree construction in 13.4422 seconds[0m
+[2026-12-19T08:31:26.610342570] [info] Writing edge-based-graph edges       ... [0m
+[2026-12-19T08:31:27.425504981] [info] Processed 12938404 edges[0m
+[2026-12-19T08:31:27.425523867] [info] Expansion: 186963 nodes/sec and 21703 edges/sec[0m
+[2026-12-19T08:31:54.699742277] [info] RAM: peak bytes used: 15672901632[0m
+[2026-12-19T08:35:13.425191406] [info] RAM: peak bytes used: 5501804544[0m
+[33m[2026-12-19T08:36:24.635268810] [warn] Level 1 unreachable boundary nodes per cell: 0.00392736 sources, 0.00337384 destinations[0m
+[33m[2026-12-19T08:36:24.643074817] [warn] Level 2 unreachable boundary nodes per cell: 0.0174838 sources, 0.0155834 destinations[0m
+[33m[2026-12-19T08:36:24.644969353] [warn] Level 3 unreachable boundary nodes per cell: 0.115607 sources, 0.138728 destinations[0m
+[33m[2026-12-19T08:36:24.645169832] [warn] Level 4 unreachable boundary nodes per cell: 0.222222 sources, 0.222222 destinations[0m
+[2026-12-19T08:36:27.097771152] [info] RAM: peak bytes used: 4540928000[0m
+7.35996 GB of files
+/dev/root       145G   90G   55G  63% /
