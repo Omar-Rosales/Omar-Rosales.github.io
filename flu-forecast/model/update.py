@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from forecast import AHEAD, QUANTILES, WEEK, Examples, History, forecast, read_places, read_versions
+from forecast import AHEAD, QUANTILES, VISITS, WEEK, Examples, History, forecast, read_places, read_versions
 from score import KEYS, against_baseline, read_team, scores
 
 PAGE = Path(__file__).resolve().parent.parent
@@ -71,7 +71,7 @@ def write(path, content):
 
 
 def publish(hub, history, places, page=PAGE):
-    """Writes data/index.json and one file for each place."""
+    """Writes data/index.json, one file for each place, and data/counts.json with all places for the download."""
     tested, live = read_forecasts(page)
     newest = history.versions[-1]
     counts = pd.DataFrame(history.seen[newest], index=history.weeks, columns=history.places)
@@ -98,14 +98,15 @@ def publish(hub, history, places, page=PAGE):
         write(page / f"data/{location}.json", {"weeks": {"first": f"{history.weeks[0]:%Y-%m-%d}", "counts": whole(counts[location])}, "made": made, "scores": record(location)})
         summary.append({"id": location, "ab": place.abbreviation, "name": place.location_name, "last": made[-1]["seen"], "full": made[-1]["full"], "q": made[-1]["q"]})
     write(page / "data/index.json", {"through": f"{newest:%Y-%m-%d}", "ref": f"{latest:%Y-%m-%d}", "live": f"{live.index.get_level_values('reference_date').min():%Y-%m-%d}" if len(live) else None,
-                                     "places": summary, "scores": record("states")})
+                                     "files": sorted(f.stem for f in (page / "forecasts").glob("*.csv")), "places": summary, "scores": record("states")})
+    write(page / "data/counts.json", {"first": f"{history.weeks[0]:%Y-%m-%d}", "places": {location: whole(counts[location]) for location in places.index}})
 
 
 def main(hub, today=None):
     places = read_places(hub)
     versions = read_versions(hub, list(places.index))
     places = places.loc[[p for p in places.index if versions[max(versions)][p].notna().any()]]
-    history = History(versions, places.population)
+    history = History(versions, places.population, read_versions(hub, list(places.index), VISITS))
     today = today or pd.Timestamp(datetime.now(timezone.utc).date())
     file = make(Examples(history), today)
     print(f"CDC's newest week is {history.versions[-1]:%Y-%m-%d}.", f"New forecast {file.name}." if file else "No new forecast is due.")

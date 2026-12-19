@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from forecast import WEEK, Examples, History, forecast, read_places, read_versions
+from forecast import VISITS, WEEK, Examples, History, forecast, read_places, read_versions
 from score import against_baseline, read_team, scores
 from update import SEASON, read_forecasts, rounded
 
@@ -39,7 +39,8 @@ def summary(rows):
 
 def main(hub, only_score=False):
     places = read_places(hub)
-    history = History(read_versions(hub, list(places.index)), places.population)
+    codes = list(places.index)
+    history = History(read_versions(hub, codes), places.population, read_versions(hub, codes, VISITS))
     if not only_score:
         remake(history).reset_index().to_csv(HERE / "tested.csv.gz", index=False, float_format="%.7g", compression={"method": "gzip", "mtime": 0})
     ours, _ = read_forecasts()

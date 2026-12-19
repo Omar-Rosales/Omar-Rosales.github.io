@@ -77,14 +77,17 @@ A forecast is only worth something if you can see how it did. So this one was re
 
 The baseline expects every coming week to look like the last one. The combined forecast takes the middle of what the forecasting teams send to CDC. It was better than this one in 2023–24, when this model had a single earlier winter to learn from. In 2024–25 the two were about even, and in 2025–26 this one had the smaller error. For the country as a whole, the combined forecast was better in every season but 2025–26.
 
-The model was designed with these seasons in view, so they flatter it a little. The fair test is the live one, which began in December 2026.
+The model was designed with these seasons in view, so they flatter it a little. The fair test is the live one, which began in December 2026. Its first forecast was made before emergency visits joined the model.
 
 ## How it works
 
 1. CDC collects the number of people hospitalized with confirmed flu in every state and shares the new counts on Wednesdays. A job on GitHub checks for them, makes the forecast and updates this page.
 2. The newest count is usually too low, because some hospitals report late. The model raises it by what was missing from earlier ones. When a state has hardly reported at all, it keeps the count of the week before.
 3. Two models learn from every state and every week since 2022 how admissions move next. One is made of decision trees and the other is a linear model. The best guess is their average.
-4. The likely range comes from how far both models missed in seasons that they had not seen. It is wider for small states, for later weeks and around the holidays.
+4. The models also see how many emergency visits are for the flu, because many people go there before they are admitted. CDC has shared these numbers week by week since November 2025. In the 39 weeks since then, they made the error 8.5% smaller.
+5. The likely range comes from how far both models missed in seasons that they had not seen. It is wider for small states, for later weeks and around the holidays.
+
+The time of year and the holidays are in the model as well. Temperature was tried and left out. On top of the emergency visits it changed the error by about 1%, which could be chance.
 
 Each forecast is saved before the real counts arrive, and it is never changed afterwards. [The saved files](https://github.com/Omar-Rosales/omar-rosales.github.io/commits/main/flu-forecast/forecasts) have their dates on GitHub.
 
@@ -97,6 +100,21 @@ Each forecast is saved before the real counts arrive, and it is never changed af
 
 This is an independent project. It is not a CDC product, and it is not medical advice.
 
+## Every forecast in one file
+
+This table has every forecast next to the number that came, for every place and week. It comes as a zip file with a data dictionary, which explains every column, and a read-me.
+
+```{=html}
+<p class="links"><button type="button" class="more" id="whole">Download the table</button><span class="where" id="wholesay" role="status">Zip file, 0.9 MB</span></p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+<script type="module">
+import { downloadButton, showDictionary } from '../assets/download.js';
+import { DICTIONARY, forDownload } from './table.js';
+const $ = id => document.getElementById(id);
+downloadButton($('whole'), $('wholesay'), () => forDownload()); showDictionary($('dictionary'), DICTIONARY);
+</script>
+```
+
 ## The code
 
 The model is written in Python with pandas and LightGBM. You can make any week’s forecast on your own computer in a few seconds. First get [the folder with the model](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/flu-forecast/model) and the part of CDC’s files that it needs.
@@ -107,11 +125,12 @@ git -C FluSight-forecast-hub sparse-checkout set target-data auxiliary-data
 ```
 
 ```python
-from forecast import Examples, History, forecast, read_places, read_versions
+from forecast import VISITS, Examples, History, forecast, read_places, read_versions
 
 hub = "FluSight-forecast-hub"
 places = read_places(hub)
-history = History(read_versions(hub, places.index), places.population)
+counts, visits = read_versions(hub, places.index), read_versions(hub, places.index, VISITS)
+history = History(counts, places.population, visits)
 
 # The newest forecast for Colorado, with 23 quantiles for each of the four weeks
 table = forecast(Examples(history), history.versions[-1])
@@ -129,7 +148,7 @@ table.xs("08", level="location")
 
 ## Data and credit
 
-The counts come from CDC’s [National Healthcare Safety Network](https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/mpgq-jmmr/about_data), in the version that CDC prepares for [FluSight](https://github.com/cdcepi/FluSight-forecast-hub), its yearly forecasting exercise. The baseline and the combined forecast are FluSight’s own, and the error is the weighted interval score that FluSight uses, per 100,000 people.
+The counts come from CDC’s [National Healthcare Safety Network](https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/mpgq-jmmr/about_data), in the version that CDC prepares for [FluSight](https://github.com/cdcepi/FluSight-forecast-hub), its yearly forecasting exercise. The share of emergency visits comes from the same place, and CDC gets it from its National Syndromic Surveillance Program. The baseline and the combined forecast are FluSight’s own, and the error is the weighted interval score that FluSight uses, per 100,000 people.
 
 ## Cite this tool {#cite}
 

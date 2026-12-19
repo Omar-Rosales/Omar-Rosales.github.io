@@ -37,19 +37,37 @@ def made_up(late=.9, seed=1):
     return truth, versions
 
 
+def visits_for(truth, versions, since="2024-10-05"):
+    """The share of emergency visits moves a week before the admissions. The last place has none, as Puerto Rico."""
+    share = (truth.shift(-1).ffill() / POPULATION * 1e5 / 300).drop(columns=PLACES[-1])
+    return {v: share[:v] for v in versions if v >= pd.Timestamp(since)}
+
+
 class Model(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.truth, cls.versions = made_up()
-        cls.history = f.History(cls.versions, POPULATION)
+        cls.visits = visits_for(cls.truth, cls.versions)
+        cls.history = f.History(cls.versions, POPULATION, cls.visits)
         cls.newest = cls.history.versions[-1]
         cls.table = f.forecast(f.Examples(cls.history), cls.newest, bags=2)
 
     def test_it_never_looks_ahead(self):
         week = pd.Timestamp("2025-01-04")
-        then = f.History({v: t for v, t in self.versions.items() if v <= week}, POPULATION)
+        before = lambda tables: {v: t for v, t in tables.items() if v <= week}
+        then = f.History(before(self.versions), POPULATION, before(self.visits))
         a, b = (f.forecast(f.Examples(h), week, bags=1) for h in (self.history, then))
         np.testing.assert_allclose(a.to_numpy(), b.to_numpy(), rtol=1e-9)
+
+    def test_emergency_visits_count_from_when_they_were_shared(self):
+        without = f.History(self.versions, POPULATION)
+        early, late = pd.Timestamp("2024-03-02"), pd.Timestamp("2025-01-04")
+        a, b = (f.forecast(f.Examples(h), early, bags=1) for h in (self.history, without))
+        np.testing.assert_allclose(a.to_numpy(), b.to_numpy(), rtol=1e-9)
+        a, b = (f.forecast(f.Examples(h), late, bags=1)[.5] for h in (self.history, without))
+        self.assertGreater(np.abs(a / b - 1).max(), .01)
+        came = np.array([self.truth.loc[late + (ahead + 1) * f.WEEK, place] for ahead, place in a.index])
+        self.assertLess(np.abs(np.log(a / came)).mean(), np.abs(np.log(b / came)).mean())
 
     def test_late_reports_are_made_up_for(self):
         true, seen, fixed = self.truth.loc[self.newest].to_numpy(), self.history.seen[self.newest][-1], self.history.counts[self.newest][-1]
@@ -59,7 +77,7 @@ class Model(unittest.TestCase):
     def test_a_state_that_did_not_report_keeps_its_last_count(self):
         versions = {v: t.copy() for v, t in self.versions.items()}
         versions[self.newest].loc[self.newest, "K"] = 3
-        history = f.History(versions, POPULATION)
+        history = f.History(versions, POPULATION, self.visits)
         k = PLACES.index("K")
         self.assertGreater(self.history.seen[self.newest][-2, k], 100)
         self.assertAlmostEqual(history.counts[self.newest][-1, k], history.counts[self.newest][-2, k])

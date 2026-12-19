@@ -1,16 +1,19 @@
 """A weekly forecast of flu hospital admissions for the United States, the states, DC and Puerto Rico.
 
-It reads the weekly counts that CDC shares with forecasting teams and gives 23 quantiles for each of
-the next four weeks: a middle number and the ranges around it.
+It reads what CDC shares with forecasting teams every week, the admissions and the share of emergency visits that
+are for the flu, and gives 23 quantiles for each of the next four weeks: a middle number and the ranges around it.
 
 1. The newest counts are raised by as much as earlier newest counts turned out to be too low,
    because some hospitals report late.
 2. Two models learn from every place and every earlier week how admissions move next: boosted trees
    (LightGBM) and a linear model with a small penalty (ridge). The middle number is their average.
+   Emergency visits help because people often go there before they are admitted. CDC has shared them week by
+   week since November 2025, so forecasts for earlier weeks do without.
 3. The ranges come from how far these models missed in seasons that they had not seen.
 
 Nothing looks ahead: a forecast made from week w only uses the numbers as they stood in week w.
 """
+import warnings
 from pathlib import Path
 
 import lightgbm
@@ -42,14 +45,19 @@ def read_places(hub):
     return places.set_index("location")[["abbreviation", "location_name", "population"]]
 
 
-def read_versions(hub, places):
-    """Every weekly version of CDC's table: {its newest week: admissions by week and place}."""
+ADMISSIONS = "wk inc flu hosp", "target-hospital-admissions"
+VISITS = "wk inc flu prop ed visits", "target-ed-visits-prop"        # the share of all emergency visits
+
+
+def read_versions(hub, places, what=ADMISSIONS):
+    """Every weekly version of one of CDC's tables: {its newest week: numbers by week and place}."""
+    target, name = what
     rows = pd.read_parquet(Path(hub) / "target-data/time-series.parquet",
                            columns=["as_of", "target", "target_end_date", "location", "observation"])
-    rows = rows[rows.target == "wk inc flu hosp"]
+    rows = rows[rows.target == target]
     parts = [part.rename(columns={"target_end_date": "date", "observation": "value"}) for _, part in rows.groupby("as_of")]
     # a few weeks are only in the folder where CDC keeps each week's file
-    for file in sorted((Path(hub) / "auxiliary-data/target-data-archive").glob("target-hospital-admissions_*.csv")):
+    for file in sorted((Path(hub) / "auxiliary-data/target-data-archive").glob(f"{name}_*.csv")):
         parts.append(pd.read_csv(file, dtype={"location": str}))
     versions = {}
     for part in parts:
@@ -64,7 +72,7 @@ def read_versions(hub, places):
 class History:
     """All versions of the table as arrays of weeks by places, with the newest counts corrected."""
 
-    def __init__(self, versions, population):
+    def __init__(self, versions, population, visits=None):
         self.versions = sorted(versions)
         self.places = list(population.index)
         self.population = population.to_numpy(float)
@@ -75,6 +83,12 @@ class History:
         self.counts, self.raised = {}, {}
         for v in self.versions:
             self._correct(v)
+        self.visits = {v: ((100 * table + .05) ** .25).reindex(columns=self.places) for v, table in sorted((visits or {}).items())}
+
+    def visits_by(self, version):
+        """The emergency visits as they stood then, or None before CDC began to share them."""
+        known = [v for v in self.visits if v <= version]
+        return self.visits[known[-1]] if known else None
 
     def _correct(self, version, span=20, pull=4):
         """Raise the newest two weeks by the usual shortfall of the last 20 weeks' newest numbers.
@@ -113,6 +127,26 @@ def unroot(z, population):
 SCALED = ["now", "change_1", "change_2", "change_3", "mean_2", "mean_4", "slope_3", "slope_4", "slope_6", "curve_4", "curve_6",
           "below_top", "us_now", "us_change", "us_slope", "all_change", "all_slope"]
 PLAIN = ["weeks_since_top", "from_christmas", "log_population", "raised", "share_falling"]
+# Emergency visits, in units of their own usual peak. "er_ahead" is how much further along they are than admissions.
+ER = ["er_now", "er_change_1", "er_change_2", "er_slope", "er_ahead", "er_all_change"]
+
+
+def describe_visits(history, week, version, now):
+    """The same for emergency visits. Weeks from before CDC shared them are read from its first table, for learning only."""
+    table = history.visits_by(version)
+    if table is None:
+        table = next(iter(history.visits.values()), None)
+    if table is None:
+        return np.full((len(history.places), len(ER)), np.nan)
+    e = table[table.index <= week].reindex(pd.date_range(week - 60 * WEEK, week, freq="7D"))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")                  # places without any numbers stay empty
+        e = e.to_numpy() / e[(e.index.month >= 10) | (e.index.month <= 4)].quantile(.95).to_numpy()
+        z = root(history.counts[version], history.population)
+        top = np.nanmax(np.where(np.isfinite(z), z, -1), axis=0)
+        change = e[-1] - e[-2]
+        return np.column_stack([e[-1], change, e[-2] - e[-3], (-1.5 * e[-4] - .5 * e[-3] + .5 * e[-2] + 1.5 * e[-1]) / 5,
+                                e[-1] - now / top, np.full(len(now), np.nanmean(change))])
 
 
 def describe(history, week, version):
@@ -141,7 +175,7 @@ def describe(history, week, version):
          "weeks_since_top": len(this_season) - 1 - this_season.argmax(axis=0), "from_christmas": every(from_christmas(week)),
          "log_population": np.log(history.population), "raised": history.raised[version][0],
          "share_falling": every(np.nanmean(change[states] < 0))}
-    return np.column_stack([f[name] for name in SCALED + PLAIN])
+    return np.column_stack([*(f[name] for name in SCALED + PLAIN), describe_visits(history, week, version, z[-1])])
 
 
 class Examples:
@@ -178,6 +212,9 @@ class Examples:
         good = np.isfinite(y) & np.isfinite(X[:, 0])
         now = describe(h, version, version)
         new = np.vstack([in_peaks(now, ahead) for ahead in range(AHEAD)])
+        if h.visits_by(version) is None:                 # nobody could have used them then
+            first = len(SCALED) + len(PLAIN)
+            X[:, first:first + len(ER)] = new[:, first:first + len(ER)] = np.nan
         return X[good], y[good], who[good, 0], who[good, 1], new, peak
 
 
@@ -199,8 +236,9 @@ def line_columns(X):
     n = len(SCALED)
     ahead, christmas = X[:, -1].astype(int), X[:, n + PLAIN.index("from_christmas")]
     bumps = lambda x, centers: np.exp(-.5 * ((x[:, None] - np.array(centers)) / 1.2) ** 2)
+    er = X[:, n + len(PLAIN):n + len(PLAIN) + len(ER)]
     base = np.column_stack([np.nan_to_num(X[:, :n]), bumps(christmas + ahead + 1, [-12, -9, -6, -4, -2, 0, 2, 4, 6, 9, 12, 16, 20]),
-                            bumps(christmas, [-6, -4, -2, 0, 2, 4]), np.ones(len(X))])
+                            bumps(christmas, [-6, -4, -2, 0, 2, 4]), np.ones(len(X)), np.nan_to_num(er)])
     out = np.zeros((len(X), AHEAD * base.shape[1]))
     for k in range(AHEAD):
         out[ahead == k, k * base.shape[1]:(k + 1) * base.shape[1]] = base[ahead == k]
