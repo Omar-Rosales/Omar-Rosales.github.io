@@ -30,6 +30,9 @@ def airports():
     print("Outside the grid:", a.station[a.row < 0].tolist()); a = a[a.row >= 0].reset_index(drop=True)
     a.to_csv(WORK / "airports.csv", index=False)
     print(len(a), "airports of", len(rows))
+
+def airport_days():
+    a = pd.read_csv(WORK / "airports.csv")
     def days(s):
         ids = "".join(f"&stations={k}" for k in a.station[a.state == s])
         t = get(f"https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?sts=2005-05-01&ets=2026-09-30&network={s}_ASOS{ids}&var=max_temp_f&var=min_temp_f&var=min_rh&var=max_feel&format=csv")
@@ -47,7 +50,7 @@ def noaa():
         return pd.read_csv(io.BytesIO(t), header=None, dtype={0: str, 1: str, 2: str})
     codes = None
     for v in ("tmax", "tmin"):
-        jobs = [(y, m, v) for y in range(1951, 2027) for m in range(5, 10)]
+        jobs = [(y, m, v) for y in range(1979, 2027) for m in range(5, 10)]
         with ThreadPoolExecutor(8) as pool:
             tables = list(pool.map(month, jobs))
         if v == "tmax": print(tables[0].iloc[:2].to_string()); print(tables[-1].shape)
@@ -60,4 +63,6 @@ def noaa():
         print("NOAA", v, len(out), "months")
 
 WORK.mkdir(parents=True, exist_ok=True)
-airports(); noaa()
+airports()
+if len(sys.argv) > 1:
+    airport_days(); noaa()

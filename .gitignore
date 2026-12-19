@@ -7,3 +7,4 @@ node_modules/
 
 **/*.quarto_ipynb
 __pycache__/
+tools/node_modules/

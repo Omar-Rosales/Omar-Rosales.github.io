@@ -52,8 +52,11 @@ def nearest_cell(lat, lon, has_data, lats, lons):
     Places on the water's edge can be a few cells away from one. The grid ends at Key Largo, so Key West is too far.
     """
     row, col = np.rint((lats[0] - lat) * 24).astype(int), np.rint((lon - lons[0]) * 24).astype(int)
+    on_grid = (row >= 0) & (row < len(lats)) & (col >= 0) & (col < len(lons))
+    good = np.zeros(len(row), bool)
+    good[on_grid] = has_data[row[on_grid], col[on_grid]]
     rows, cols = np.nonzero(has_data)
-    for i in np.flatnonzero(~has_data[np.clip(row, 0, len(lats) - 1), np.clip(col, 0, len(lons) - 1)]):
+    for i in np.flatnonzero(~good):
         d = (lats[rows] - lat[i])**2 + ((lons[cols] - lon[i]) * np.cos(np.radians(lat[i])))**2
         j = d.argmin()
         row[i], col[i] = (rows[j], cols[j]) if d[j]**0.5 * 111 < 35 else (-1, -1)
