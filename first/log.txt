@@ -1,22 +1,61 @@
-         tract  diagnosis_year  drive_minutes  drive_miles                                                 closest_center       center_place  centers_of drive_note
-0  48201410200            2005           11.0          4.0                 MD Anderson Cancer Center, University of Texas        Houston, TX        2004           
-1  40143007637            2018          245.0        264.7                             University of Kansas Cancer Center    Kansas City, KS        2017           
-2  40143007637            2019           98.0        107.6               Stephenson Cancer Center, University of Oklahoma  Oklahoma City, OK        2018           
-3  08123000100            2016           68.0         62.5                           University of Colorado Cancer Center         Aurora, CO        2015           
-4  46099000100            2020          166.0        187.1  Fred and Pamela Buffett Cancer Center, University of Nebraska          Omaha, NE        2019           
-  clave_municipio  anio_dx       im  im_normalizado  im_grado  im_quintil  im_anio im_nota
-0           19039     2019  60.8657        0.953072  Muy bajo           1     2020        
-1           20067     2012  36.8857        0.900611  Muy bajo           3     2010        
-2           07059     2021  47.0643        0.736961  Muy alto           5     2020        
- 15526765  2026-12-19 11:37   drive-times-counties.csv
-     7971  2026-12-19 11:37   cancer-centers.csv
-     1567  2026-12-19 11:37   data-dictionary.csv
-     2480  2026-12-19 11:37   read-me.txt
----------                     -------
- 15538783                     4 files
----------  ---------- -----   ----
-   885034  2026-12-19 10:10   marginacion-municipios.csv
-     1893  2026-12-19 10:10   diccionario-de-datos.csv
-     2001  2026-12-19 10:10   leeme.txt
----------                     -------
-   888928                     3 files
+smoke-days-counties.zip 285,100 -> 285,294
+smoke-days-daily.zip 8,932,082 -> 8,932,277
+smoke-days-tracts.zip 5,243,411 -> 5,243,604
+light-counties.zip 1,535,762 -> 1,535,950
+light-tracts-2000.zip 21,918,543 -> 21,918,732
+light-tracts-2010.zip 24,350,930 -> 24,351,119
+light-tracts-2020.zip 27,899,984 -> 27,900,171
+light-zip-codes.zip 8,503,490 -> 8,503,678
+tracts-2000-2010.zip 1,239,858 -> 1,240,052
+tracts-2000-2020.zip 1,642,944 -> 1,643,138
+tracts-2010-2020.zip 1,386,896 -> 1,387,090
+marginacion-ageb-2020.zip 807,314 -> 807,566
+marginacion-localidades-2020.zip 2,285,580 -> 2,285,831
+marginacion-municipios.zip 334,121 -> 334,372
+drive-times-counties.zip 491,961 -> 492,170
+drive-times-router.zip 63,657,113 -> 63,657,582
+drive-times-tracts-2000.zip 31,369,977 -> 31,370,183
+drive-times-tracts-2010.zip 34,778,025 -> 34,778,232
+drive-times-tracts-2020.zip 39,765,953 -> 39,766,159
+drive-times-zip-codes.zip 14,800,246 -> 14,800,454
+readi-block-groups-2005-2009.zip 11,976,069 -> 11,976,255
+readi-block-groups-2006-2010.zip 12,513,007 -> 12,513,192
+readi-block-groups-2007-2011.zip 12,658,228 -> 12,658,414
+readi-block-groups-2008-2012.zip 12,677,831 -> 12,678,016
+readi-block-groups-2009-2013.zip 12,705,553 -> 12,705,738
+readi-block-groups-2010-2014.zip 12,722,898 -> 12,723,083
+readi-block-groups-2011-2015.zip 12,742,905 -> 12,743,091
+readi-block-groups-2012-2016.zip 12,738,995 -> 12,739,180
+readi-block-groups-2013-2017.zip 12,764,874 -> 12,765,060
+readi-block-groups-2014-2018.zip 12,906,334 -> 12,906,519
+readi-block-groups-2015-2019.zip 12,821,119 -> 12,821,304
+readi-block-groups-2016-2020.zip 13,880,522 -> 13,880,707
+readi-block-groups-2017-2021.zip 13,853,640 -> 13,853,825
+readi-block-groups-2018-2022.zip 13,856,627 -> 13,856,813
+readi-block-groups-2019-2023.zip 13,837,494 -> 13,837,679
+readi-block-groups-2020-2024.zip 13,822,053 -> 13,822,238
+readi-block-groups.zip 208,422,224 -> 208,422,411
+readi-counties.zip 3,497,744 -> 3,497,931
+readi-tracts-2005-2009.zip 4,018,822 -> 4,019,011
+readi-tracts-2006-2010.zip 4,461,288 -> 4,461,476
+readi-tracts-2007-2011.zip 4,467,103 -> 4,467,291
+readi-tracts-2008-2012.zip 4,473,138 -> 4,473,326
+readi-tracts-2009-2013.zip 4,479,312 -> 4,479,500
+readi-tracts-2010-2014.zip 4,482,794 -> 4,482,983
+readi-tracts-2011-2015.zip 4,489,440 -> 4,489,628
+readi-tracts-2012-2016.zip 4,489,069 -> 4,489,257
+readi-tracts-2013-2017.zip 4,521,901 -> 4,522,090
+readi-tracts-2014-2018.zip 4,517,539 -> 4,517,727
+readi-tracts-2015-2019.zip 4,505,082 -> 4,505,271
+readi-tracts-2016-2020.zip 5,162,905 -> 5,163,093
+readi-tracts-2017-2021.zip 5,161,601 -> 5,161,789
+readi-tracts-2018-2022.zip 5,170,596 -> 5,170,784
+readi-tracts-2019-2023.zip 5,170,831 -> 5,171,016
+readi-tracts-2020-2024.zip 5,172,634 -> 5,172,823
+readi-tracts.zip 74,689,433 -> 74,689,625
+https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/smoke
+https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/light
+https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/tracts
+https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/marginacion
+https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/drive
+https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/readi
