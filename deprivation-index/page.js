@@ -166,15 +166,19 @@ async function saveNumbers() {
   const c = state.county, rows = ranks.map(r => [c.fips, say.full(c), span(r.year), r.rank, behind[r.year].stateRank ?? '', behind[r.year].people, ...behind[r.year].values].map(String));
   await handOver(fileName(`deprivation ${say.full(c)}`, '.csv'), toCsv([['geoid', 'county', 'years', 'readi_us_rank', 'readi_state_rank', 'population', ...book.measures], ...rows]));
 }
-const busy = (id, work) => { $(id).onclick = async () => { const b = $(id); b.disabled = true; try { await work(); } catch (error) { console.error(error); b.textContent = 'That did not work. Try again'; } b.disabled = false; }; };
+const busy = (id, work) => { $(id).onclick = async () => { const b = $(id), was = b.textContent; b.disabled = true; try { await work(); } catch (error) { console.error(error); b.textContent = 'That did not work. Try again'; setTimeout(() => { b.textContent = was; }, 4000); } b.disabled = false; }; };
+// The measures of a county come a moment after its ranks
+const caughtUp = async then => { for (let k = 0; k < 150; k++) { if (behind?.[state.year]) return then(); await new Promise(next => setTimeout(next, 100)); } throw new Error('The numbers did not load'); };
 
 // ---- your own list ----
 const EXAMPLE = `id,tract,year\n1,48201210100,2010\n2,48201311500,2015\n3,48201411100,2012\n4,48201433003,2013\n5,48201453501,2016\n6,48201550301,2011`;
 let seen = null, done = null, brought = null;
+// Every change of the list or of its settings starts over, so that an answer to what was asked before is thrown away
+let asked = 0; const startOver = () => { done = null; $('result').hidden = true; $('go').textContent = 'Add the index'; return ++asked; };
 const option = (value, text) => Object.assign(document.createElement('option'), { value, textContent: text }), HEAD = { code: /\b(geo ?id\w*|fips|tract\w*|census|ct|bg|block|gisjoin|county ?(code|fips|id))\b/i, year: /\b(year|yr|date|dt|dx\w*|admi\w+|birth|dob|visit)\b/i };
 const spaced = s => String(s).replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/[^A-Za-z0-9]+/g, ' ');
 async function readList() {
-  const text = brought ?? $('list').value; done = null; $('result').hidden = true; $('listsay').textContent = '';
+  const text = brought ?? $('list').value; startOver(); $('listsay').textContent = '';
   if (!text.trim()) { seen = null; $('columns').hidden = true; return; }
   if (/^PK/.test(text) && text.includes('\u0003')) { $('listsay').textContent = 'This is an Excel file. Save it as CSV and open that, or copy the cells and paste them here.'; $('columns').hidden = true; return; }
   let rows = table(text); if (rows.length < 2 && !rows[0]?.some(v => kindOf([v]))) return; if (rows.every(r => r.length === 1) && text.trim().split('\n').length > rows.length) rows = text.trim().split('\n').map(l => [l.trim()]);
@@ -188,16 +192,16 @@ async function readList() {
   $('columns').hidden = false; await checkList();
 }
 async function checkList(event) {
-  done = null; $('result').hidden = true; if (!seen) return; const one = $('when').value === '', p = $('place').value;
+  const mine = startOver(); if (!seen) return; const one = $('when').value === '', p = $('place').value;
   $('onebox').hidden = !one; $('rulebox').hidden = one; $('go').disabled = true;
   if (p === '') { $('listsay').textContent = 'Every row needs a Census code: 11 digits for a tract, 12 for a block group or 5 for a county.'; $('censusbox').hidden = true; return; }
   const kind = kindOf(seen.body.map(r => r[+p] ?? '')); if (!kind) { $('listsay').textContent = 'These are not Census codes. A tract has 11 digits, a block group 12 and a county 5.'; $('censusbox').hidden = true; return; }
   const rows = seen.body.map(r => { const c = codeOf(r[+p] ?? '', kind); if (c.note) return c; if (one) return { ...c, release: +$('one').value }; const year = yearOf(r[+$('when').value] ?? ''); return Number.isNaN(year) ? { note: 'year' } : { ...c, year }; });
-  seen.kind = kind; seen.rows = rows; const good = rows.filter(r => !r.note), small = kind.level !== 'county', mine = seen, from = [...new Set(book.levels[kind.level].map(y => book.census[y]))];
+  seen.kind = kind; seen.rows = rows; const good = rows.filter(r => !r.note), small = kind.level !== 'county', from = [...new Set(book.levels[kind.level].map(y => book.census[y]))];
   if (small && good.length && (event?.target?.id !== 'census')) {
     $('listsay').textContent = 'Looking up the codes';
-    let found; try { found = censusOf(good.map(r => r.code), Object.fromEntries(await Promise.all(from.map(async c => [c, await store.areas(kind.level, c)])))); } catch { $('listsay').textContent = 'The list of codes did not load. Check the connection and try again.'; return; }
-    if (mine !== seen) return; seen.found = found;
+    let found; try { found = censusOf(good.map(r => r.code), Object.fromEntries(await Promise.all(from.map(async c => [c, await store.areas(kind.level, c)])))); } catch (error) { console.error(error); if (mine === asked) $('listsay').textContent = 'The list of codes did not load. Check the connection and try again.'; return; }
+    if (mine !== asked) return; seen.found = found;
     $('census').replaceChildren(...from.map(c => option(c, `the ${c} census (${Math.round(found.share[c] * 100)}% found)`))); $('census').value = found.best;
   }
   $('censusbox').hidden = !small || !good.length;
@@ -206,11 +210,11 @@ async function checkList(event) {
   $('go').disabled = !good.length;
 }
 async function runList() {
-  const { kind, rows } = seen, small = kind.level !== 'county', census = small ? +$('census').value : null, releases = book.levels[kind.level].filter(y => !small || book.census[y] === census), list = rows.map(r => ({ ...r })); $('go').disabled = true;
+  const { kind, rows } = seen, small = kind.level !== 'county', census = small ? +$('census').value : null, releases = book.levels[kind.level].filter(y => !small || book.census[y] === census), list = rows.map(r => ({ ...r })), mine = asked, still = () => mine === asked; $('go').disabled = true;
   const load = async y => { const [areas, t] = await Promise.all([store.areas(kind.level, book.census[y]), store.release(kind.level, y)]); return { list: areas, ...t }; };
-  try { await match(list, { releases, rule: $('rule').value, load, progress: n => { $('go').textContent = `Reading ${say.count(n, 'period')}`; } }); done = { rows: list, sheet: result(seen.titles, seen.body, list), census, releases }; showResult(); }
-  catch (error) { console.error(error); $('listsay').textContent = 'Some files did not load. Check the connection and try again.'; }
-  $('go').textContent = 'Add the index'; $('go').disabled = false;
+  try { await match(list, { releases, rule: $('rule').value, load, progress: n => { if (still()) $('go').textContent = `Reading ${say.count(n, 'period')}`; } }); if (still()) { done = { rows: list, sheet: result(seen.titles, seen.body, list), census, releases }; showResult(); } }
+  catch (error) { console.error(error); if (still()) $('listsay').textContent = 'Some files did not load. Check the connection and try again.'; }
+  if (still()) { $('go').textContent = 'Add the index'; $('go').disabled = false; }
 }
 function showResult() {
   const good = done.rows.filter(r => r.rank !== undefined), near = good.filter(r => r.near).length, top = good.filter(say.TOP).length, one = $('when').value === '';
@@ -243,10 +247,10 @@ async function start() {
   $('year').max = book.releases.length - 1; $('firstyear').textContent = say.period(book.first); $('lastyear').textContent = say.period(book.last); $('scale').firstElementChild.style.background = ramp; showYear();
   $('one').replaceChildren(...[...book.releases].reverse().map(y => option(y, say.period(y))));
   $('year').oninput = e => { stop(); setYear(book.releases[+e.target.value]); }; $('play').onclick = play; for (const b of $('view').children) b.onclick = () => setView(b.value);
-  $('map').onpointermove = overTracts; $('map').onpointerleave = leave($('maptip')); $('map').onclick = pickTract; $('country').onpointermove = overCountry; $('country').onpointerleave = leave($('maptip')); $('country').onclick = e => { const d = dots.map.find(e), f = d && countryFips(d.fips); if (f) { choose(where.get(f)); setView('county'); } };
+  $('map').onpointermove = overTracts; $('map').onpointerleave = leave($('maptip')); $('map').onclick = pickTract; $('country').onpointermove = overCountry; $('country').onpointerleave = leave($('maptip')); $('country').onclick = e => { const d = dots?.map.find(e), f = d && countryFips(d.fips); if (f) { choose(where.get(f)); setView('county'); } };
   $('ranks').onpointermove = overLine; $('ranks').onpointerleave = leave($('ranktip')); $('ranks').onclick = e => { const y = line?.find(e.clientX - $('ranks').getBoundingClientRect().left); if (y) { stop(); setYear(y); } };
   const box = $('county'); box.oninput = () => suggest(); box.onkeydown = searchKeys; box.onfocus = () => box.select(); box.onclick = () => { if ($('options').hidden) setTimeout(() => box.select()); }; box.onblur = () => { closeList(); box.value = say.full(state.county); };
-  busy('saveline', saveLine); busy('saveprofile', saveProfile); busy('savenumbers', saveNumbers);
+  busy('saveline', saveLine); busy('saveprofile', () => caughtUp(saveProfile)); busy('savenumbers', () => caughtUp(saveNumbers));
   let soon; $('list').oninput = () => { brought = null; $('opened').textContent = ''; clearTimeout(soon); soon = setTimeout(readList, 250); }; for (const id of ['place', 'when', 'one', 'rule', 'census']) $(id).onchange = checkList;
   $('open').onclick = () => $('file').click(); $('file').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 150e6) { $('listsay').textContent = 'This file is too large for the browser. The Python version below can read it.'; return; }

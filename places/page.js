@@ -32,7 +32,7 @@ export class CountyPage {
       if (q.length !== 5) return []; const z = (await zips()).get(q), a = z && this.where.get(z.slice(0, 5)), b = this.where.get(q), out = []; if (a !== undefined) out.push([a, `${W.zip} ${q}`]); if (b !== undefined && b !== a) out.push([b, `${W.code} ${q}`]); return out; } });
     $('county').value = full(this.county); for (const b of $('view').children) b.onclick = () => this.setView(b.value);
     $('map').onpointermove = e => this.overTracts(e); $('map').onpointerleave = leave($('maptip')); $('map').onclick = e => this.pickTract(e);
-    $('country').onpointermove = e => this.overCountry(e); $('country').onpointerleave = leave($('maptip')); $('country').onclick = e => { const d = this.dots?.find(e), i = d && this.where.get(d.fips); if (i !== undefined) { this.choose(i); this.setView('county'); } };
+    $('country').onpointermove = e => this.overCountry(e); $('country').onpointerleave = leave($('maptip')); $('country').onclick = e => { const d = this.dots?.find(e), i = d ? this.where.get(d.fips) : undefined; if (i !== undefined) { this.choose(i); this.setView('county'); } };
     const m = $('measure'); if (m) m.onchange = () => this.setMeasure(m.value);
     new ResizeObserver(() => { if (this.view === 'county') this.map.draw(); else this.dots?.redraw(); this.draw(); }).observe($('heat'));
     addEventListener('hashchange', () => { const i = this.where.get(location.hash.slice(1)); if (i !== undefined) this.choose(i, false); });
@@ -73,8 +73,8 @@ export class CountyPage {
   // ---- choosing ----
   setYear(year, moving) { this.year = year; this.show(this, moving); this.drawMap(); this.drawCountry(); this.draw(moving); }
   setMeasure(key) {
-    this.measure = key; const list = this.yearList(); if (!list.includes(this.year)) this.year = Math.min(list.at(-1), Math.max(list[0], this.year));
-    this.years.stop(); this.years.use(list, this.year); this.heights(); this.legend(); this.show(this); this.drawMap(); this.drawCountry(); this.draw();
+    this.years.stop(); this.measure = key; const list = this.yearList(); if (!list.includes(this.year)) this.year = Math.min(list.at(-1), Math.max(list[0], this.year));
+    this.years.use(list, this.year); this.heights(); this.legend(); this.show(this); this.drawMap(); this.drawCountry(); this.draw();
   }
   choose(i, keep = true) { this.years.stop(); this.county = this.counties[i]; $('county').value = full(this.county); tip($('maptip'), ''); if (keep) history.replaceState(null, '', '#' + this.county.fips); this.drawCountry(); return this.showCounty().catch(e => this.failed(e)); }
   async setView(view) {
@@ -90,7 +90,7 @@ export class CountyPage {
   }
   pickTract(e) { const t = this.map.find(e); if (!t) return; if (!t.mine) { const i = this.where.get(this.loaded.state + t.id.slice(0, 3)); if (i !== undefined) this.choose(i); return; } this.map.chosen = this.map.chosen === t.id ? null : t.id; this.map.draw(); this.overTracts(e); }
   overCountry(e) {
-    const d = this.dots?.find(e), i = d && this.where.get(d.fips); $('country').style.cursor = i === undefined ? '' : 'pointer'; if (i === undefined) return tip($('maptip'), '');
+    const d = this.dots?.find(e), i = d ? this.where.get(d.fips) : undefined; $('country').style.cursor = i === undefined ? '' : 'pointer'; if (i === undefined) return tip($('maptip'), '');
     const c = this.counties[i], s = this.dots.spot(d); tip($('maptip'), `<b>${full(c)}</b><br>${this.placeText(this, c, this.value(this.year, c))}`, s.x, s.y);
   }
 }

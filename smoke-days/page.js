@@ -2,7 +2,7 @@
 import { overTime } from '../places/chart.js';
 import { ListTool, toTracts } from '../places/list.js';
 import { CountyPage, fillTable, full, ramp, tractName } from '../places/page.js';
-import { $, busy, chart, fileName, handOver, leave, picture, tip, toCsv } from '../places/ui.js';
+import { $, busy, caughtUp, chart, fileName, handOver, leave, picture, tip, toCsv } from '../places/ui.js';
 import { takeAlong } from '../places/files.js';
 import { calendar, calendarWithLegend, NAMES } from './figure.js';
 import { addSmoke, cells, COLUMNS } from './match.js';
@@ -53,7 +53,7 @@ $('days').onpointermove = e => { const box = $('days').getBoundingClientRect(), 
 $('days').onpointerleave = leave($('daytip'));
 
 busy('saveyears', () => picture(overTime, yearly([page.county.name, 'Average American']), { title: `Wildfire smoke over ${full(page.county)}`, about: `Days a year with ${MEASURES[page.measure].short} overhead, as seen from satellites.${page.yearList().at(-1) > page.book.whole ? ` ${page.yearList().at(-1)} is counted through ${say.through(page.book.through)}.` : ''}`, source: say.SOURCE }, `smoke days ${full(page.county)}`));
-busy('savedays', () => picture(calendarWithLegend, yearData(), { title: `Wildfire smoke over ${full(page.county)} in ${page.year}`, about: 'The densest smoke overhead that at least half of its people were under, day by day.', source: say.SOURCE }, `smoke ${full(page.county)} ${page.year}`));
+busy('savedays', () => caughtUp(() => days?.c === page.county && days.year === page.year, () => picture(calendarWithLegend, yearData(), { title: `Wildfire smoke over ${full(page.county)} in ${page.year}`, about: 'The densest smoke overhead that at least half of its people were under, day by day.', source: say.SOURCE }, `smoke ${full(page.county)} ${page.year}`)));
 busy('savenumbers', () => handOver(fileName(`smoke days ${full(page.county)}`, '.csv'), toCsv([['fips', 'county', 'year', 'smoke_days', 'heavy_smoke_days', 'any_smoke_days'], ...page.yearList().map(y => [page.county.fips, full(page.county), y, ...['medium', 'heavy', 'any'].map(l => page.value(y, page.county, l))].map(String))])));
 
 // ---- your own list ----

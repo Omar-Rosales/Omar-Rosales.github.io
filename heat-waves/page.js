@@ -58,7 +58,7 @@ async function showCounty() {
   const c = state.county, mine = c, get = await store.county(c); if (mine !== state.county) return;
   const take = (m, level = state.level, shortest = state.shortest) => Array.from(threeOrMore(get(fileOf(m, level, shortest)), m)).slice(0, book.shown - book.first + 1);
   const values = take(state.measure), m = MEASURES[state.measure], [then, now] = spans.map(s => average(values, s));
-  county = { values, then, now, take };
+  county = { values, then, now, take, key: countyKey() };
   $('answer').innerHTML = say.answer(c.name, state.measure, { then, now, spans }); $('records').textContent = say.records(state.measure, values, book.first, book.shown, book.complete);
   for (const r of $('numbers').rows) spans.forEach((s, i) => { r.cells[i + 1].textContent = say.tenth(average(take(r.dataset.measure), s)); });
   $('limit').textContent = say.limit(c.name, c, state.level, state.shortest);
@@ -79,7 +79,7 @@ async function showSummer() {
   try { all = await store.days(c, year); } catch { if (c === state.county && year === state.year) { $('daysay').textContent = 'The days of this summer did not load. Check the connection and choose the year again.'; $('days').innerHTML = ''; } return; }
   if (c !== state.county || year !== state.year) return;
   const from = summerStart(year) - firstDay(year), n = Math.min(SUMMER, Math.max(0, all.heat.length - from));
-  summer = { heat: all.heat.subarray(from, from + n), low: all.low.subarray(from, from + n), flags: all.flags, n };
+  summer = { heat: all.heat.subarray(from, from + n), low: all.low.subarray(from, from + n), flags: all.flags, n, key: summerKey() };
   drawSummer();
 }
 function drawSummer() {
@@ -170,7 +170,10 @@ async function saveDayNumbers() {
   const c = state.county, b = { hot: HOT[state.level], night: NIGHT[state.level] }, runs = waves(summer.flags, b.hot, state.shortest), from = summerStart(state.year);
   await handOver(fileName(`summer ${state.year} ${say.full(c)}`, '.csv'), toCsv([['county_fips', 'county', 'date', 'heat_index', 'night_low', 'hot_day', 'hot_night', 'heat_wave_day'], ...Array.from(summer.heat, (h, d) => [c.fips, say.full(c), new Date((from + d) * 864e5).toISOString().slice(0, 10), h, summer.low[d], +!!(summer.flags[d] & b.hot), +!!(summer.flags[d] & b.night), +runs.some(([p, q]) => d >= p && d <= q)].map(String))]));
 }
-const busy = (id, work) => { $(id).onclick = async () => { const b = $(id); b.disabled = true; try { await work(); } catch { b.textContent = 'That did not work. Try again'; } b.disabled = false; }; };
+const busy = (id, work) => { $(id).onclick = async () => { const b = $(id), was = b.textContent; b.disabled = true; try { await work(); } catch (error) { console.error(error); b.textContent = 'That did not work. Try again'; setTimeout(() => { b.textContent = was; }, 4000); } b.disabled = false; }; };
+// What is saved has to belong to the county, the summer and the settings that the page names at that moment
+const countyKey = () => [state.county.fips, state.measure, state.level, state.shortest].join(' '), summerKey = () => `${state.county.fips} ${state.year}`;
+const caughtUp = async (days, then) => { for (let k = 0; k < 150; k++) { if (county?.key === countyKey() && (!days || summer?.key === summerKey())) return then(); await new Promise(next => setTimeout(next, 100)); } throw new Error('The numbers did not load'); };
 
 // ---- your own list ----
 const EXAMPLE = `county,start,end
@@ -183,9 +186,11 @@ const EXAMPLE = `county,start,end
 "Harris County, TX",2023-08-01,2023-08-31
 "Los Angeles County, CA",2020-09-04,2020-09-08`;
 let seen = null, done = null, brought = null;   // brought holds a file that somebody opened, since only its first lines go into the box
+// Every change of the list or of its settings starts over, so that an answer to what was asked before is thrown away
+let asked = 0; const startOver = () => { done = null; $('result').hidden = true; $('go').textContent = 'Add the heat'; return ++asked; };
 const option = (value, text) => Object.assign(document.createElement('option'), { value, textContent: text });
 async function readList() {
-  const text = brought ?? $('list').value; done = null; $('result').hidden = true; $('listsay').textContent = '';
+  const text = brought ?? $('list').value; startOver(); $('listsay').textContent = '';
   if (!text.trim()) { seen = null; $('columns').hidden = true; return; }
   if (/^PK\u0003\u0004|^PK/.test(text) && text.includes('\u0003')) { $('listsay').textContent = 'This is an Excel file. Save it as CSV and open that, or copy the cells and paste them here.'; $('columns').hidden = true; return; }
   if (!zips) { $('listsay').textContent = 'Reading the list'; try { zips = await store.zips(); } catch { $('listsay').textContent = 'The list of ZIP codes did not load. Check the connection and try again.'; return; } find = finder(book.counties, zips); if ((brought ?? $('list').value) !== text) return; $('listsay').textContent = ''; }
@@ -203,7 +208,7 @@ async function readList() {
   $('columns').hidden = false; checkList();
 }
 function checkList() {
-  $('window').hidden = $('end').value !== ''; done = null; $('result').hidden = true; if (!seen) return;
+  $('window').hidden = $('end').value !== ''; startOver(); if (!seen) return;
   const ready = $('place').value && $('start').value !== ''; $('go').disabled = !ready;
   if (!ready) { $('listsay').textContent = $('place').value ? 'Every row needs a date, such as 2015-07-04 or 7/4/2015.' : 'Every row needs a place: a county with its state, a county code (FIPS) or a ZIP code.'; return; }
   const p = currentPeriods(), bad = problems(p), wrong = Object.values(bad).reduce((a, b) => a + b, 0), first = p.find(r => !r.note);
@@ -212,12 +217,12 @@ function checkList() {
 }
 const currentPeriods = () => periods(seen.body, find, { place: JSON.parse($('place').value), start: +$('start').value, end: $('end').value === '' ? undefined : +$('end').value, dayFirst: $('dayfirst').checked, before: Math.min(365, Math.max(0, Math.round(+$('before').value) || 0)) }, { first: firstDay(book.first), last: readDate(book.through) });
 async function runList() {
-  const p = currentPeriods(); $('go').disabled = true; $('result').hidden = true;
+  const p = currentPeriods(), mine = asked, still = () => mine === asked; $('go').disabled = true; $('result').hidden = true;
   try {
-    await addHeat(p, book.counties, (s, y) => store.daysFile(s, y).then(get => i => get(i - book.states[s].first)), { level: state.level, shortest: state.shortest }, (n, all) => { $('go').textContent = `Reading ${n} of ${all} files`; });
-    done = { rows: p, sheet: result(seen.titles, seen.body, p, book.counties) }; showResult();
-  } catch { $('listsay').textContent = 'Some heat files did not load. Check the connection and try again.'; }
-  $('go').textContent = 'Add the heat'; $('go').disabled = false;
+    await addHeat(p, book.counties, (s, y) => store.daysFile(s, y).then(get => i => get(i - book.states[s].first)), { level: state.level, shortest: state.shortest }, (n, all) => { if (still()) $('go').textContent = `Reading ${n} of ${all} files`; });
+    if (still()) { done = { rows: p, sheet: result(seen.titles, seen.body, p, book.counties) }; showResult(); }
+  } catch (error) { console.error(error); if (still()) $('listsay').textContent = 'Some heat files did not load. Check the connection and try again.'; }
+  if (still()) { $('go').textContent = 'Add the heat'; $('go').disabled = false; }
 }
 function showResult() {
   const good = done.rows.filter(r => r.heat), n = good.length, hit = good.filter(r => r.heat.waves).length;
@@ -232,7 +237,7 @@ function showResult() {
 // ---- start ----
 function settings() {
   for (const [id, key] of [['level', 'level'], ['shortest', 'shortest']]) for (const b of $(id).children) {
-    b.onclick = () => { state[key] = +b.value; for (const o of $(id).children) o.setAttribute('aria-pressed', +o.value === state[key]); for (const o of document.querySelectorAll(`[data-like="${id}"]`)) o.value = state[key]; Promise.all([showMap(), showCounty()]).catch(failed); if (done) { done = null; $('result').hidden = true; } };
+    b.onclick = () => { state[key] = +b.value; for (const o of $(id).children) o.setAttribute('aria-pressed', +o.value === state[key]); for (const o of document.querySelectorAll(`[data-like="${id}"]`)) o.value = state[key]; Promise.all([showMap(), showCounty()]).catch(failed); checkList(); };
   }
   for (const s of document.querySelectorAll('[data-like]')) s.onchange = () => [...$(s.dataset.like).children].find(b => b.value === s.value).click();
 }
@@ -251,7 +256,7 @@ async function start() {
   $('summers').onpointermove = overSummers; $('summers').onpointerleave = leave('summers', 'yeartip'); $('summers').onclick = e => { const y = bars?.find(e.clientX - $('summers').getBoundingClientRect().left); if (y) { stop(); setYear(y); overSummers(e); } };
   $('days').onpointermove = overDays; $('days').onpointerdown = overDays; $('days').onpointerleave = leave('days', 'daytip');
   const box = $('county'); box.oninput = () => suggest(); box.onkeydown = searchKeys; box.onfocus = () => box.select(); box.onclick = () => { if ($('options').hidden) setTimeout(() => box.select()); }; box.onblur = () => { closeList(); box.value = say.full(state.county); };
-  busy('savesummers', saveSummers); busy('savedays', saveDays); busy('summernumbers', saveSummerNumbers); busy('daynumbers', saveDayNumbers); downloadButton($('whole'), $('wholesay'), () => forDownload(store)); showDictionary($('dictionary'), DICTIONARY);
+  busy('savesummers', () => caughtUp(false, saveSummers)); busy('savedays', () => caughtUp(true, saveDays)); busy('summernumbers', () => caughtUp(false, saveSummerNumbers)); busy('daynumbers', () => caughtUp(true, saveDayNumbers)); downloadButton($('whole'), $('wholesay'), () => forDownload(store)); showDictionary($('dictionary'), DICTIONARY);
   let soon; $('list').oninput = () => { brought = null; $('opened').textContent = ''; clearTimeout(soon); soon = setTimeout(readList, 250); }; for (const id of ['place', 'start', 'end', 'before', 'dayfirst']) $(id).onchange = checkList;
   $('open').onclick = () => $('file').click(); $('file').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;

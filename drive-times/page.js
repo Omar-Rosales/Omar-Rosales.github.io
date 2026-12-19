@@ -2,7 +2,7 @@
 import { overTime } from '../places/chart.js';
 import { ListTool, old } from '../places/list.js';
 import { CountyPage, fillTable, full, ramp, tractName } from '../places/page.js';
-import { $, busy, chart, fileName, handOver, leave, picture, tip, toCsv } from '../places/ui.js';
+import { $, busy, caughtUp, chart, fileName, handOver, leave, picture, tip, toCsv } from '../places/ui.js';
 import { takeAlong } from '../places/files.js';
 import { bands } from './figure.js';
 import { addDrive, changes, COLUMNS, town } from './match.js';
@@ -49,7 +49,7 @@ let told; page.charts.push(() => {
 $('line').onpointermove = e => { const y = line?.find(e.clientX - $('line').getBoundingClientRect().left), v = y && page.value(y); if (y && v !== null) tip($('linetip'), `<b>${y}</b><br>${text(v)}`, line.middle(y), line.at(v / line.k)); };
 $('line').onpointerleave = leave($('linetip')); $('line').onclick = e => { const y = line?.find(e.clientX - $('line').getBoundingClientRect().left); if (y) { page.years.stop(); page.years.set(y); } };
 busy('saveyears', () => picture(overTime, lineData([page.county.name, 'Average American']), { title: `Drive to a designated cancer center from ${full(page.county)}`, about: `${page.measure === 'miles' ? 'Miles by road' : 'Time by car'} to the closest center that the National Cancer Institute had designated at the end of each year, averaged over the people, on today's streets.`, source: say.SOURCE }, `drive times ${full(page.county)}`));
-busy('savesecond', () => picture(bands, bandData([page.county.name, 'the whole country']), { title: `How far the people of ${full(page.county)} live from a designated cancer center`, about: `Share of its people by their drive to the closest center, at the end of ${page.year}.`, source: say.SOURCE }, `drive times people ${full(page.county)}`));
+busy('savesecond', () => caughtUp(() => page.tracts().length, () => picture(bands, bandData([page.county.name, 'the whole country']), { title: `How far the people of ${full(page.county)} live from a designated cancer center`, about: `Share of its people by their drive to the closest center, at the end of ${page.year}.`, source: say.SOURCE }, `drive times people ${full(page.county)}`)));
 busy('savenumbers', () => { const c = page.county, { minutes, miles, at } = page.counts.layers; return handOver(fileName(`drive times ${full(c)}`, '.csv'), toCsv([['fips', 'county', 'year', 'minutes', 'miles', 'closest_center', 'center_place'], ...page.yearList().map(y => { const k = at.at(c.k, y), p = page.book.places[k]; return [c.fips, full(c), y, minutes.at(c.k, y) ?? '', miles.at(c.k, y) ?? '', p?.name ?? '', p ? town(p) : ''].map(String); })])); });
 
 // ---- your own list ----

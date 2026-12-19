@@ -21,7 +21,9 @@ const nameOf = id => id.length === 5 ? full(names.get(id) ?? { name: id, state: 
 
 // ---- the analysis ----
 // table: { ids, years, values } from grid(), what: what the numbers are, source: where an example comes from
-async function analyze(table, { what, source = null, counts = false }) {
+// Only the last thing that was asked for is shown, even when an older one takes longer
+let asked = 0;
+async function analyze(table, { what, source = null, counts = false, mine = ++asked }) {
   const tract = table.ids[0].length === 11, place = new Map(table.ids.map((c, i) => [c, i])), options = settings(); let near, areas;
   if (tract) {
     const states = [...new Set(table.ids.map(c => c.slice(0, 2)))]; if (states.length > 8) throw Object.assign(new Error('states'), { say: `These tracts lie in ${states.length} states. The map can take up to 8 at a time.` });
@@ -30,7 +32,8 @@ async function analyze(table, { what, source = null, counts = false }) {
   } else { const [n, o] = await Promise.all([store.json('neighbors.gz'), store.json('counties.gz')]), at = new Map(n.ids.map((c, i) => [c, i])); areas = analyze.us ??= counties(o); near = table.ids.map(c => (n.near[at.get(c)] ?? []).map(j => place.get(n.ids[j])).filter(j => j !== undefined)); }
   const n = table.ids.length, T = table.years.length, values = counts ? smooth(table.values, table.people, n, T).map(v => v * 1e5) : table.values, result = findSpots({ values, n, T, near, ...options });
   const typical = table.years.map((_, t) => { const v = []; for (let i = 0; i < n; i++) if (!Number.isNaN(values[i * T + t])) v.push(values[i * T + t]); v.sort((a, b) => a - b); return v.length ? v[v.length >> 1] : NaN; });
-  now = { ...table, values, result, typical, areas, at: areas.shapes.map(s => place.get(s.id) ?? -1), n, T, what, source, counts, options, unit: tract ? ['census tract', 'census tracts'] : ['county', 'counties'] };
+  if (mine !== asked) return; years?.stop();
+  now = { ...table, table, values, result, typical, areas, at: areas.shapes.map(s => place.get(s.id) ?? -1), n, T, what, source, counts, options, unit: tract ? ['census tract', 'census tracts'] : ['county', 'counties'] };
   state.only = null; state.year = T - 1; const score = i => { const p = result.places[i]; return (p.kind ? 1000 : 0) + (p.pattern === 'intensifying' ? 500 : 0) + (p.kind === 'hot' ? 200 : 0) + p.hot + (names.get(table.ids[i].slice(0, 5))?.people ?? 0) / 1e8; };
   state.place = table.ids.reduce((a, _, i) => score(i) > score(a) ? i : a, 0); show();
 }
@@ -70,9 +73,10 @@ function drawPlace() { if (now) bars = chart('place-chart', placeChart, placeDat
 
 // ---- your table ----
 async function example(which) {
-  if (which === 'smoke') { const s = new Store(new URL('../smoke-days/data/', import.meta.url)), [book, p] = await Promise.all([s.json('index.json'), s.pack('counties.gz')]), l = p.layers.medium, ys = Array.from({ length: book.whole - l.first + 1 }, (_, i) => l.first + i), values = new Float64Array(p.ids.length * ys.length); p.ids.forEach((_, i) => ys.forEach((y, t) => { values[i * ys.length + t] = l.at(i, y); })); return analyze({ ids: p.ids, years: ys, values, gaps: 0 }, { what: 'days of medium or heavy wildfire smoke', source: 'smoke' }); }
+  const mine = ++asked;
+  if (which === 'smoke') { const s = new Store(new URL('../smoke-days/data/', import.meta.url)), [book, p] = await Promise.all([s.json('index.json'), s.pack('counties.gz')]), l = p.layers.medium, ys = Array.from({ length: book.whole - l.first + 1 }, (_, i) => l.first + i), values = new Float64Array(p.ids.length * ys.length); p.ids.forEach((_, i) => ys.forEach((y, t) => { values[i * ys.length + t] = l.at(i, y); })); return analyze({ ids: p.ids, years: ys, values, gaps: 0 }, { what: 'days of medium or heavy wildfire smoke', source: 'smoke', mine }); }
   const { Store: Heat } = await import('../heat-waves/data.js'), h = new Heat(new URL('../heat-waves/data/', import.meta.url)), book = await h.index(), all = await h.summers('days-5-2'), from = 1990, to = book.complete ?? book.closed, T = to - from + 1, order = book.counties.map((c, i) => [c.fips, i]).sort((a, b) => a[0] < b[0] ? -1 : 1), values = new Float64Array(order.length * T);
-  order.forEach(([, i], k) => { for (let t = 0; t < T; t++) values[k * T + t] = all[i * book.years + from - book.first + t]; }); return analyze({ ids: order.map(o => o[0]), years: Array.from({ length: T }, (_, t) => from + t), values, gaps: 0 }, { what: 'days of heat waves', source: 'heat' });
+  order.forEach(([, i], k) => { for (let t = 0; t < T; t++) values[k * T + t] = all[i * book.years + from - book.first + t]; }); return analyze({ ids: order.map(o => o[0]), years: Array.from({ length: T }, (_, t) => from + t), values, gaps: 0 }, { what: 'days of heat waves', source: 'heat', mine });
 }
 let brought = null;
 async function read() {
@@ -88,12 +92,13 @@ async function check(event) {
   $('kindbox').hidden = kind.level !== 'tract'; const way = kind.level === 'tract' ? $('kind').value : 'county', use = { place: +$('place').value, year: +$('when').value, value: +$('value').value, count: +$('count').value, people: +$('people').value, counts }; let g = grid(seen, use, way); g.census = way;
   if (way === 'county') { const ok = g.ids.map((c, i) => [c, i]).filter(([c]) => names.has(c)); if (ok.length < g.ids.length) { const T = g.years.length, keep = a => { const out = new Float64Array(ok.length * T); ok.forEach(([, i], k) => out.set(a.subarray(i * T, i * T + T), k * T)); return out; }; g = { ...g, ids: ok.map(o => o[0]), values: keep(g.values), people: keep(g.people), lost: g.ids.length - ok.length }; } }
   seen.grid = g; const notes = [g.broken ? `${say.count(g.broken, 'row')} had no code or year that can be read` : '', g.lost ? `${say.count(g.lost, 'code')} ${g.lost === 1 ? 'is' : 'are'} not in the 2020 list of counties` : '', g.gaps ? `${say.count(g.gaps, 'number')} ${g.gaps === 1 ? 'is' : 'are'} missing and will be left out` : '', g.twice ? `${say.count(g.twice, 'row')} had the same place and year as another one, so they were ${counts ? 'added up' : 'averaged'}` : ''].filter(Boolean);
-  const unit = way === 'county' ? ['county', 'counties'] : ['census tract', 'census tracts']; $('listsay').textContent = `${say.count(g.ids.length, ...unit)} and ${say.count(g.years.length, 'year')}${g.years.length ? `, ${g.years[0]} to ${g.years.at(-1)}` : ''}. ${notes.join('. ')}${notes.length ? '.' : ''}`; $('go').disabled = g.ids.length < 3 || g.years.length < 2 || !g.values.some(v => !Number.isNaN(v));
+  const unit = way === 'county' ? ['county', 'counties'] : ['census tract', 'census tracts']; $('listsay').textContent = `${say.count(g.ids.length, ...unit)} and ${say.count(g.years.length, 'year')}${g.years.length ? `, ${g.years[0]} to ${g.years.at(-1)}` : ''}. ${notes.join('. ')}${notes.length ? '.' : ''}`; $('go').disabled = !able();
 }
+const able = () => { const g = seen?.grid; return !!g && g.ids.length >= 3 && g.years.length >= 2 && g.values.some(v => !Number.isNaN(v)); };
 async function go() {
-  const b = $('go'); b.disabled = true; b.textContent = 'Working'; await new Promise(r => setTimeout(r, 30)); const counts = $('mode').value === 'counts' && !seen.wide;
-  try { await analyze(seen.grid, { counts, what: $('what').value.trim() }); $('h-map').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (error) { console.error(error); $('listsay').textContent = error.say ?? W.noFiles; }
-  b.textContent = 'Find the patterns'; b.disabled = false;
+  const b = $('go'), mine = ++asked, { grid: table, wide } = seen, counts = $('mode').value === 'counts' && !wide, what = $('what').value.trim(); b.disabled = true; b.textContent = 'Working'; await new Promise(r => setTimeout(r, 30));
+  try { await analyze(table, { counts, what, mine }); if (mine === asked) $('h-map').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (error) { console.error(error); if (mine === asked) $('listsay').textContent = error.say ?? W.noFiles; }
+  b.textContent = 'Find the patterns'; b.disabled = !able();
 }
 
 // ---- files to take along ----
@@ -121,7 +126,7 @@ async function start() {
   const list = await countyList(); names = new Map(list.ids.map((f, i) => [f, { name: list.names[i], state: STATES[f.slice(0, 2)][0], people: list.people[i] }])); map = new AreaMap($('map')); await example('smoke');
   $('map').onpointermove = overMap; $('map').onpointerleave = leave($('maptip')); $('map').onclick = e => { const k = map.find(e); if (k >= 0 && now.at[k] >= 0) choose(now.at[k]); }; for (const b of $('view').children) b.onclick = () => { years.stop(); setView(b.value); };
   $('place-chart').onpointermove = e => { const t = bars?.find(e.clientX - $('place-chart').getBoundingClientRect().left); if (t === undefined) return; const k = state.place * now.T + t, v = now.values[k], s = now.result.spot[k]; tip($('placetip'), `<b>${now.years[t]}</b><br>${Number.isNaN(v) ? 'No number' : short(v)}<br>${s === 1 ? 'Hot' : s === -1 ? 'Cold' : 'Neither hot nor cold'}`, bars.middle(t), Number.isNaN(v) ? 60 : bars.at(Math.max(0, v))); }; $('place-chart').onpointerleave = leave($('placetip')); $('place-chart').onclick = e => { const t = bars?.find(e.clientX - $('place-chart').getBoundingClientRect().left); if (t !== undefined) { years.stop(); years.set(now.years[t]); } };
-  let soon; $('list').oninput = () => { brought = null; $('opened').textContent = ''; clearTimeout(soon); soon = setTimeout(read, 300); }; for (const id of ['place', 'kind', 'when', 'mode', 'value', 'count', 'people']) $(id).onchange = check; for (const id of ['lag', 'compare', 'alpha', 'correct']) $(id).onchange = () => { picked ||= id === 'compare'; if (now && !seen) analyze(now.source ? { ...now } : seen.grid, now); };
+  let soon; $('list').oninput = () => { brought = null; $('opened').textContent = ''; clearTimeout(soon); soon = setTimeout(read, 300); }; for (const id of ['place', 'kind', 'when', 'mode', 'value', 'count', 'people']) $(id).onchange = check; for (const id of ['lag', 'compare', 'alpha', 'correct']) $(id).onchange = () => { picked ||= id === 'compare'; if (now && !seen) analyze(now.table, { what: now.what, source: now.source, counts: now.counts }).catch(error => { console.error(error); $('now').textContent = W.notLoaded; }); };
   $('open').onclick = () => $('file').click(); $('file').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 80e6) { $('listsay').textContent = W.large; return; } brought = await f.text(); const lines = brought.split(/\r\n?|\n/, 101); $('list').value = lines.slice(0, 100).join('\n') + (lines.length > 100 ? '\n…' : ''); $('opened').textContent = f.name; read(); };
   $('go').onclick = go; for (const b of $('examples').querySelectorAll('button')) b.onclick = async () => { b.disabled = true; seen = null; brought = null; $('list').value = ''; $('columns').hidden = true; $('listsay').textContent = ''; $('opened').textContent = ''; if (!picked) $('compare').value = 'all'; try { await example(b.value); } catch (error) { console.error(error); $('now').textContent = W.notLoaded; } b.disabled = false; };
   busy('savemap', mapPicture); busy('saveplace', () => picture(placeChart, placeData({ chosen: -1, legend: true }), { title: nameOf(now.ids[state.place]), about: `${now.what ? now.what[0].toUpperCase() + now.what.slice(1) : 'The number of each year'}, with the years in which it was part of a hot or cold spot.`, source: SOURCE }, `hot spots ${nameOf(now.ids[state.place])}`)); busy('take', results); $('copy').onclick = () => copyText($('copy'), $('methods'));
