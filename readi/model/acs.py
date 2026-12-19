@@ -313,5 +313,4 @@ def release(year):
         for level in ("tract", "block_group"):
             if level in out:
                 out[level].loc[out[level].GEOID.str[:5].isin(wrong), ["no_connection", "connection_households"]] = np.nan
-    # Not every table covers the block groups of the older releases
-    return {level: t for level, t in out.items() if len(t) and t.drop(columns="GEOID").notna().any().all()}
+    return {level: t for level, t in out.items() if len(t)}

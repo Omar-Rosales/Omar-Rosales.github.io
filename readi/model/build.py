@@ -23,7 +23,11 @@ NAMES = dict(zip(readi.MEASURES, [
 
 
 def complete(year, level, t, tracts):
-    """The measures, with the gaps filled from the neighbors, and what is left in the block groups from their tracts. The rest stays missing."""
+    """The measures, with the gaps filled from the neighbors, and what is left in the block groups from their tracts. The rest stays missing.
+
+    The survey gave no unemployment for block groups before 2007 to 2011, and no internet in 2013 to 2017. There, all of them
+    get the number of their tract.
+    """
     empty = ~(t.people > 0)
     x = readi.measures(t)
     gaps = x[~empty].isna()

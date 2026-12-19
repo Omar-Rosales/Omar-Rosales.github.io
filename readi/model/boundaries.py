@@ -18,7 +18,8 @@ GEO = "https://www2.census.gov/geo/tiger/"
 def url(year, level, state):
     """The survey's 2009 release has the tracts of the 2000 census, and the next three have no boundary files of their own."""
     if year == 2009:
-        return GEO + ("PREVGENZ/co/co00shp/co99_d00_shp.zip" if level == "county" else f"PREVGENZ/tr/tr00shp/tr{state}_d00_shp.zip")
+        kind = {"tract": "tr", "block_group": "bg"}.get(level)
+        return GEO + (f"PREVGENZ/{kind}/{kind}00shp/{kind}{state}_d00_shp.zip" if kind else "PREVGENZ/co/co00shp/co99_d00_shp.zip")
     if year <= 2012:
         return GEO + "GENZ2010/gz_2010_" + ("us_050" if level == "county" else f"{state}_{acs.LEVELS[level]}") + "_00_500k.zip"
     folder = f"GENZ{year}/" + ("" if year == 2013 else "shp/")
@@ -49,8 +50,10 @@ def outlines(year, level, state):
         ids = np.array([x.split("US")[1] for x in f["GEO_ID"]], object)
     else:                                                       # the files of the 2000 census leave out the last zeros
         ids = [s + c for s, c in zip(f["STATE"], f["COUNTY"])]
-        if level == "tract":
+        if level != "county":
             ids = [a + (t or "").strip().ljust(6, "0") for a, t in zip(ids, f["TRACT"])]
+        if level == "block_group":
+            ids = [a + (b or "") for a, b in zip(ids, f["BLKGROUP"])]
         ids = np.array(ids, object)
     return ids, shapely.from_wkb(shapes)
 
