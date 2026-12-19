@@ -1,0 +1,62 @@
+{2000: {'tract': 65174, 'county': 3141}, 2010: {'tract': 72531, 'county': 3143}, 2020: {'tract': 83848, 'county': 3143, 'zip': 33499}}
+long record 1992 to 2025 34 381 s
+measured record is version 17294744
+measured record [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] 1384 s
+blocks outside the windows: 1
+blocks outside the windows: 0
+blocks outside the windows: 0
+long 1992 people in the dark 6.849% without a value 0 quarters [2.0, 17.0, 47.0, 81.0, 126.0, 165.0] mean 56.78 1387 s
+long 1993 people in the dark 6.430% without a value 0 quarters [2.0, 16.0, 45.0, 67.0, 159.0, 380.0] mean 70.33 1388 s
+long 1994 people in the dark 6.718% without a value 0 quarters [2.0, 17.0, 48.0, 95.0, 156.0, 219.0] mean 68.54 1390 s
+long 1995 people in the dark 4.628% without a value 0 quarters [4.0, 23.0, 50.0, 97.0, 203.0, 481.0] mean 86.56 1392 s
+long 1996 people in the dark 4.629% without a value 0 quarters [4.0, 24.0, 50.0, 95.0, 205.0, 524.0] mean 88.48 1394 s
+long 1997 people in the dark 4.236% without a value 0 quarters [4.0, 24.0, 50.0, 84.0, 117.0, 296.0] mean 59.75 1396 s
+long 1998 people in the dark 4.095% without a value 0 quarters [4.0, 23.0, 50.0, 100.0, 204.0, 493.0] mean 86.11 1398 s
+long 1999 people in the dark 4.027% without a value 0 quarters [4.0, 25.0, 50.0, 87.0, 118.0, 231.0] mean 63.78 1399 s
+long 2000 people in the dark 3.307% without a value 0 quarters [6.0, 29.0, 51.0, 88.0, 117.0, 207.0] mean 66.08 1401 s
+long 2001 people in the dark 3.919% without a value 0 quarters [5.0, 27.0, 51.0, 89.0, 120.0, 224.0] mean 65.36 1403 s
+long 2002 people in the dark 4.139% without a value 0 quarters [5.0, 31.0, 51.0, 84.0, 110.0, 126.0] mean 61.18 1405 s
+long 2003 people in the dark 5.119% without a value 0 quarters [4.0, 27.0, 50.0, 111.0, 227.0, 804.0] mean 100.52 1407 s
+long 2004 people in the dark 2.542% without a value 0 quarters [7.0, 31.0, 50.0, 74.0, 142.0, 292.0] mean 68.97 1409 s
+long 2005 people in the dark 2.801% without a value 0 quarters [7.0, 30.0, 51.0, 72.0, 152.0, 629.0] mean 80.44 1411 s
+long 2006 people in the dark 4.049% without a value 0 quarters [5.0, 27.0, 50.0, 83.0, 116.0, 135.0] mean 61.07 1412 s
+long 2007 people in the dark 3.132% without a value 0 quarters [6.0, 29.0, 50.0, 77.0, 198.0, 639.0] mean 89.92 1414 s
+long 2008 people in the dark 3.396% without a value 0 quarters [5.0, 28.0, 49.0, 62.0, 140.0, 321.0] mean 68.96 1416 s
+long 2009 people in the dark 3.309% without a value 0 quarters [6.0, 31.0, 49.0, 54.0, 54.0, 54.0] mean 40.81 1418 s
+long 2010 people in the dark 3.256% without a value 0 quarters [6.0, 33.0, 51.0, 83.0, 164.0, 673.0] mean 87.20 1420 s
+long 2011 people in the dark 2.956% without a value 0 quarters [6.0, 34.0, 53.0, 117.0, 249.0, 1033.0] mean 112.07 1422 s
+long 2012 43201 15709 (0.0083333333, 0.0083333333) ('int32',) None BoundingBox(left=-180.0, bottom=-55.9083328097, right=180.0083318933, top=75.0) lzw
+long 2012 people in the dark 4.371% without a value 0 quarters [4.0, 29.0, 52.0, 107.0, 199.0, 768.0] mean 95.80 1424 s
+long 2013 people in the dark 3.647% without a value 0 quarters [5.0, 32.0, 53.0, 103.0, 188.0, 562.0] mean 88.51 1426 s
+long 2014 people in the dark 2.458% without a value 0 quarters [6.0, 29.0, 56.0, 100.0, 178.0, 482.0] mean 82.20 1428 s
+long 2015 people in the dark 2.848% without a value 0 quarters [5.0, 28.0, 54.0, 93.0, 162.0, 461.0] mean 77.10 1430 s
+long 2016 people in the dark 3.207% without a value 0 quarters [5.0, 27.0, 53.0, 91.0, 154.0, 443.0] mean 74.11 1432 s
+long 2017 people in the dark 2.389% without a value 0 quarters [6.0, 28.0, 54.0, 93.0, 159.0, 431.0] mean 75.91 1434 s
+long 2018 people in the dark 2.329% without a value 0 quarters [6.0, 28.0, 54.0, 93.0, 157.0, 434.0] mean 75.57 1436 s
+long 2019 people in the dark 2.560% without a value 0 quarters [6.0, 28.0, 54.0, 93.0, 159.0, 416.0] mean 75.66 1438 s
+long 2020 people in the dark 2.457% without a value 0 quarters [6.0, 28.0, 53.0, 91.0, 153.0, 391.0] mean 73.33 1440 s
+long 2021 people in the dark 2.160% without a value 0 quarters [7.0, 29.0, 55.0, 95.0, 162.0, 419.0] mean 77.39 1442 s
+long 2022 people in the dark 2.062% without a value 0 quarters [7.0, 30.0, 55.0, 96.0, 168.0, 422.0] mean 78.59 1444 s
+long 2023 people in the dark 1.914% without a value 0 quarters [7.0, 30.0, 55.0, 96.0, 167.0, 415.0] mean 78.43 1446 s
+long 2024 43201 15709 (0.0083333333, 0.0083333333) ('int32',) None BoundingBox(left=-180.0, bottom=-55.9083328097, right=180.0083318933, top=75.0) lzw
+long 2024 people in the dark 1.872% without a value 0 quarters [7.0, 30.0, 56.0, 97.0, 166.0, 414.0] mean 78.89 1448 s
+long 2025 people in the dark 1.892% without a value 0 quarters [7.0, 31.0, 57.0, 100.0, 175.0, 425.0] mean 81.89 1450 s
+watt 2012 86400 35849 (0.00416666666666667, 0.00416666666666667) ('int16',) -32768.0 BoundingBox(left=-180.0, bottom=-62.000833333333446, right=180.00000000000028, top=87.37) deflate
+blocks outside the windows: 1
+blocks outside the windows: 0
+blocks outside the windows: 0
+watt 2012 people in the dark 6.834% without a value 0 quarters [1.0, 5.0, 15.0, 31.0, 53.0, 123.0] mean 22.70 1452 s
+watt 2013 people in the dark 5.706% without a value 0 quarters [1.0, 6.0, 17.0, 34.0, 58.0, 134.0] mean 24.93 1454 s
+watt 2014 people in the dark 5.975% without a value 0 quarters [1.0, 6.0, 16.0, 34.0, 56.0, 131.0] mean 24.34 1456 s
+watt 2015 people in the dark 6.452% without a value 0 quarters [1.0, 5.0, 16.0, 33.0, 55.0, 128.0] mean 23.90 1457 s
+watt 2016 people in the dark 6.779% without a value 0 quarters [1.0, 5.0, 15.0, 32.0, 53.0, 121.0] mean 22.93 1459 s
+watt 2017 people in the dark 5.171% without a value 0 quarters [1.0, 5.0, 16.0, 32.0, 54.0, 121.0] mean 23.34 1461 s
+watt 2018 people in the dark 5.258% without a value 0 quarters [1.0, 5.0, 16.0, 32.0, 53.0, 118.0] mean 22.92 1462 s
+watt 2019 people in the dark 5.479% without a value 0 quarters [1.0, 6.0, 16.0, 32.0, 54.0, 115.0] mean 23.12 1464 s
+watt 2020 people in the dark 5.158% without a value 0 quarters [1.0, 5.0, 15.0, 31.0, 52.0, 108.0] mean 22.10 1466 s
+watt 2021 people in the dark 4.915% without a value 0 quarters [1.0, 5.0, 15.0, 32.0, 54.0, 115.0] mean 23.02 1467 s
+watt 2022 people in the dark 4.757% without a value 0 quarters [0.1, 0.6, 1.6, 3.3, 5.6, 12.0] mean 2.41 1469 s
+watt 2023 people in the dark 4.487% without a value 0 quarters [0.1, 0.6, 1.6, 3.3, 5.6, 11.8] mean 2.38 1471 s
+watt 2024 86400 35849 (0.00416666666666667, 0.00416666666666667) ('int16',) -32768.0 BoundingBox(left=-180.0, bottom=-62.000833333333446, right=180.00000000000028, top=87.37) deflate
+watt 2024 people in the dark 4.487% without a value 0 quarters [0.1, 0.6, 1.6, 3.3, 5.6, 11.9] mean 2.40 1473 s
+done 1475 s
