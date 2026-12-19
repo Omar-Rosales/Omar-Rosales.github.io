@@ -1,0 +1,35 @@
+ghcr.io/project-osrm/osrm-backend:v5.27.1
+391.074 MB /mnt/check/colorado.osm.pbf
+[2026-12-19T11:17:41.928101499] [info] RAM: peak bytes used: 2426703872
+[2026-12-19T11:18:11.208536143] [info] RAM: peak bytes used: 868032512
+[2026-12-19T11:18:23.016419691] [info] RAM: peak bytes used: 933474304
+colorado 1439 tracts x 1 centers; correlation of minutes 0.9990, of miles 0.9987
+  OSRM 0-15 min:   103 trips, ours/OSRM minutes 1.11 (0.94 to 1.28), difference +1.0 min; miles 1.004; our speed 29 mph, OSRM 29 mph
+  OSRM 15-30 min:   338 trips, ours/OSRM minutes 0.97 (0.91 to 1.14), difference -0.7 min; miles 1.055; our speed 41 mph, OSRM 37 mph
+  OSRM 30-60 min:   335 trips, ours/OSRM minutes 0.95 (0.89 to 1.04), difference -1.9 min; miles 1.035; our speed 45 mph, OSRM 40 mph
+  OSRM 60-120 min:   356 trips, ours/OSRM minutes 0.89 (0.83 to 0.92), difference -8.9 min; miles 1.002; our speed 57 mph, OSRM 50 mph
+  OSRM 120-240 min:   174 trips, ours/OSRM minutes 0.84 (0.79 to 0.88), difference -23.6 min; miles 1.002; our speed 61 mph, OSRM 51 mph
+  OSRM 240-999 min:   133 trips, ours/OSRM minutes 0.82 (0.78 to 0.84), difference -59.8 min; miles 1.002; our speed 59 mph, OSRM 49 mph
+171.68 MB /mnt/check/oklahoma.osm.pbf
+[2026-12-19T11:20:57.999497758] [info] RAM: peak bytes used: 2131062784
+[2026-12-19T11:21:33.920482755] [info] RAM: peak bytes used: 967270400
+[2026-12-19T11:21:49.818346263] [info] RAM: peak bytes used: 1215643648
+oklahoma 1204 tracts x 1 centers; correlation of minutes 0.9986, of miles 0.9988
+  OSRM 0-15 min:   131 trips, ours/OSRM minutes 1.10 (0.95 to 1.29), difference +1.0 min; miles 1.048; our speed 34 mph, OSRM 31 mph
+  OSRM 15-30 min:   201 trips, ours/OSRM minutes 1.01 (0.91 to 1.14), difference +0.2 min; miles 1.007; our speed 41 mph, OSRM 40 mph
+  OSRM 30-60 min:    92 trips, ours/OSRM minutes 0.89 (0.81 to 1.02), difference -4.2 min; miles 1.003; our speed 51 mph, OSRM 45 mph
+  OSRM 60-120 min:   374 trips, ours/OSRM minutes 0.85 (0.81 to 0.89), difference -16.8 min; miles 1.012; our speed 65 mph, OSRM 55 mph
+  OSRM 120-240 min:   385 trips, ours/OSRM minutes 0.84 (0.80 to 0.87), difference -25.1 min; miles 1.007; our speed 65 mph, OSRM 55 mph
+  OSRM 240-999 min:    21 trips, ours/OSRM minutes 0.83 (0.78 to 0.85), difference -49.6 min; miles 0.998; our speed 61 mph, OSRM 51 mph
+731.725 MB /mnt/check/texas.osm.pbf
+[2026-12-19T11:27:37.063317145] [info] RAM: peak bytes used: 8206950400
+[2026-12-19T11:31:47.049935848] [info] RAM: peak bytes used: 3977396224
+[2026-12-19T11:32:47.920775403] [info] RAM: peak bytes used: 4465958912
+texas 6868 tracts x 4 centers; correlation of minutes 0.9989, of miles 0.9982
+  OSRM 0-15 min:   691 trips, ours/OSRM minutes 1.11 (0.94 to 1.33), difference +1.1 min; miles 0.996; our speed 27 mph, OSRM 30 mph
+  OSRM 15-30 min:  1995 trips, ours/OSRM minutes 1.03 (0.92 to 1.19), difference +0.6 min; miles 1.010; our speed 39 mph, OSRM 37 mph
+  OSRM 30-60 min:  2276 trips, ours/OSRM minutes 0.97 (0.88 to 1.09), difference -1.0 min; miles 1.007; our speed 45 mph, OSRM 42 mph
+  OSRM 60-120 min:  1514 trips, ours/OSRM minutes 0.89 (0.82 to 0.97), difference -10.3 min; miles 1.003; our speed 56 mph, OSRM 49 mph
+  OSRM 120-240 min:  6141 trips, ours/OSRM minutes 0.85 (0.82 to 0.91), difference -28.6 min; miles 1.009; our speed 63 mph, OSRM 54 mph
+  OSRM 240-999 min: 14855 trips, ours/OSRM minutes 0.85 (0.82 to 0.89), difference -44.1 min; miles 1.003; our speed 65 mph, OSRM 55 mph
+  same closest center for 92.9% of the people
