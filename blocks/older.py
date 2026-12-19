@@ -16,11 +16,19 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build import BASE, STATES, get, unzip  # noqa: E402
+from build import BASE, STATES, unzip  # noqa: E402
+from build import get as get_now  # noqa: E402
+
+
+def get(url):
+    return get_now(url, 2)            # what does not come now is asked for again after the other states
+
+
+kept = {}
 
 
 def relation(st, name, a, b, **how):
-    d = pd.read_csv(io.BytesIO(unzip(get(BASE + name), ".txt")), dtype=str, encoding="utf-8-sig", skipinitialspace=True, **how)
+    d = pd.read_csv(io.BytesIO(unzip(kept.pop(BASE + name), ".txt")), dtype=str, encoding="utf-8-sig", skipinitialspace=True, **how)
     d.columns = [c.strip().upper() for c in d.columns]
     code = lambda y: d[f"STATE_{y}"].str.zfill(2) + d[f"COUNTY_{y}"].str.zfill(3) + d[f"TRACT_{y}"].str.strip().str.ljust(6, "0") + d[f"BLK_{y}"].str.zfill(4)
     return pd.DataFrame({"a": code(a), "b": code(b), "land": d.AREALAND_INT.astype(float) + 1e-3}).groupby(["a", "b"], as_index=False).sum()
@@ -52,7 +60,23 @@ def main(blocks, folder):
         z = np.load(Path(blocks) / f"blocks-{c}.npz")
         people[c] = pd.Series(z["people"].astype(float), index=pd.Series(z["block"]).astype(str).str.zfill(15).to_numpy())
     out, tests = {"2000-2010": [], "2010-2020": [], "2000-2020": []}, []
-    for st, (ab, _) in STATES.items():
+    queue, rounds = list(STATES), {}
+    while queue:
+        st = queue.pop(0)
+        ab = STATES[st][0]
+        try:
+            files = [(BASE + f"geo/docs/maps-data/data/rel/t00t10/TAB2000_TAB2010_ST_{st}_v2.zip"), (BASE + f"geo/docs/maps-data/data/rel2020/t10t20/TAB2010_TAB2020_ST{st}.zip")]
+            for url in files:
+                kept[url] = kept.get(url) or get(url)
+            g = groups(st)
+        except Exception as error:
+            rounds[st] = rounds.get(st, 0) + 1
+            print(ab, "comes later,", str(error)[:80], flush=True)
+            if rounds[st] > 12:
+                raise
+            queue.append(st)
+            time.sleep(60)
+            continue
         n = {c: p[p.index.str.startswith(st)] for c, p in people.items()}
         r1 = relation(st, f"geo/docs/maps-data/data/rel/t00t10/TAB2000_TAB2010_ST_{st}_v2.zip", 2000, 2010)
         r2 = relation(st, f"geo/docs/maps-data/data/rel2020/t10t20/TAB2010_TAB2020_ST{st}.zip", 2010, 2020, sep="|")
@@ -67,7 +91,6 @@ def main(blocks, folder):
         out["2000-2020"].append(both.groupby(["ta", "tb"], as_index=False)[["pa", "pb"]].sum())
         print(ab, {k: f"{len(v[-1]):,} pairs, {v[-1].pa.sum():,.0f} and {v[-1].pb.sum():,.0f} people" for k, v in out.items()}, {c: f"{p.sum():,.0f}" for c, p in n.items()}, f"{time.time() - began:.0f} s", flush=True)
         # The test
-        g = groups(st)
         q = out["2010-2020"][-1]
         q = q.assign(by_people=q.pa / q.groupby("ta").pa.transform("sum"), by_land=q.land / q.groupby("ta").land.transform("sum"))
         for what in ("people", "hispanic", "black"):
