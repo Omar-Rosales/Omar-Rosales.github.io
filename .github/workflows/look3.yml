@@ -19,4 +19,4 @@ jobs:
           python look/three.py > look/three.txt 2>&1 || echo "It stopped with an error" >> look/three.txt
           tail -c 3000 look/three.txt
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add -A look && git commit -q -m "What the data look like" && for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done
+          git add -A look drive && git commit -q -m "What the data look like" && for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done
