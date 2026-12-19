@@ -3,7 +3,7 @@ title: "Age-adjusted rate calculator"
 short: "Rate calculator"
 description: "A free web tool, with a Python twin, for comparing disease rates between younger and older places."
 order: 0
-featured: true
+tool: true
 chart: true
 live: "rate-calculator/index.html"
 live-label: "Open the calculator"

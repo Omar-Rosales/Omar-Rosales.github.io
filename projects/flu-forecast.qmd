@@ -3,7 +3,7 @@ title: "Flu forecast"
 short: "Flu forecast"
 description: "A forecast of flu hospital admissions for every state. It updates itself each week and shows how its earlier forecasts turned out."
 order: 0.3
-featured: true
+tool: true
 flu-chart: true
 live: "flu-forecast/index.html"
 live-label: "Open the forecast"

@@ -1,0 +1,94 @@
+---
+pagetitle: "Tools"
+description: "Free tools, data and Python code for health research: heat waves by county, a weekly flu forecast, age-adjusted rates and trend charts."
+image: assets/img/heat-waves-card.png
+image-alt: "Two maps of the United States made of glowing dots. The map of the last 20 summers is much brighter than the map of the 1980s and 1990s."
+html-math-method: plain
+---
+
+```{=html}
+<header class="quarto-title-block phead shelf"><div class="wrap">
+<div><h1>Tools</h1>
+<p class="lede">Free tools, data and code for health research. The tools open in your browser, with nothing to install and no account to make.</p>
+<p class="jump"><a href="#data">Data to download</a><a href="#code">Python code</a></p></div>
+</div></header>
+<div class="band sea tryit shelf" id="toollist">
+<section class="wrap" aria-labelledby="t-heat">
+<div>
+<h2 id="t-heat">Heat wave finder</h2>
+<p>Every heat wave since 1979, for any county in the lower 48 states.</p>
+<dl><div><dt>You bring</dt><dd>A county or ZIP code, or a whole list of places and dates</dd></div><div><dt>You get</dt><dd>Hot days, hot nights and heat waves for each one, with a paragraph for your methods section</dd></div></dl>
+<p class="actions"><a class="btn-main" href="heat-waves/index.html">Open the heat wave finder</a></p>
+<p class="made"><a href="projects/heat-wave-finder.html">How it was made</a></p>
+</div>
+{{< include templates/heat-maps.html >}}
+</section>
+<section class="wrap" aria-labelledby="t-flu">
+<div>
+<h2 id="t-flu">Flu forecast</h2>
+<p>How many people will be hospitalized with the flu in the next four weeks, in every state.</p>
+<dl><div><dt>You bring</dt><dd>Nothing. It updates itself every week, when CDC’s new counts come out</dd></div><div><dt>You get</dt><dd>A likely range for each week, and a record of how the earlier forecasts turned out</dd></div></dl>
+<p class="actions"><a class="btn-main" href="flu-forecast/index.html">Open the forecast</a></p>
+<p class="made"><a href="projects/flu-forecast.html">How it was made</a></p>
+</div>
+{{< include templates/flu-chart.html >}}
+</section>
+<section class="wrap" aria-labelledby="t-rates">
+<div>
+<h2 id="t-rates">Rate calculator</h2>
+<p>Disease rates that you can compare between younger and older places.</p>
+<dl><div><dt>You bring</dt><dd>Counts and populations by age group, from Excel, SEER*Stat or CDC WONDER</dd></div><div><dt>You get</dt><dd>Age-adjusted rates with confidence intervals, a chart, and a warning when a count is too small to publish</dd></div></dl>
+<p class="actions"><a class="btn-main" href="rate-calculator/index.html">Open the calculator</a><a class="btn-line" href="calculadora-de-tasas/index.html" hreflang="es" lang="es">En español</a></p>
+<p class="made"><a href="projects/rate-calculator.html">How it was made</a></p>
+</div>
+{{< include templates/rate-chart.html >}}
+</section>
+<section class="wrap" aria-labelledby="t-trends">
+<div>
+<h2 id="t-trends">Trend chart maker</h2>
+<p>When a rate changed course, and how fast it is moving now.</p>
+<dl><div><dt>You bring</dt><dd>Yearly rates, or your results from NCI’s Joinpoint program</dd></div><div><dt>You get</dt><dd>The percent change per year in each period, in a chart that is ready for a paper</dd></div></dl>
+<p class="actions"><a class="btn-main" href="trend-charts/index.html">Open the chart maker</a><a class="btn-line" href="graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p>
+<p class="made"><a href="projects/trend-charts.html">How it was made</a></p>
+</div>
+{{< include templates/trend-chart.html >}}
+</section>
+</div>
+
+<section class="band" id="data" aria-labelledby="h-data"><div class="wrap">
+<div class="head"><h2 id="h-data">Data to download</h2></div>
+<ul class="rows tight offers">
+<li><div><h3>Heat waves by county</h3></div><div><p>Hot days, hot nights, heat waves and the highest heat index for 3,108 counties, in every summer since 1979. The last columns say how hot a day has to be to count as hot there.</p><p class="links"><button type="button" class="more" id="heat-table">Download the table</button><span class="where" id="heat-say" role="status">CSV, 9 MB</span></p><p class="where">For single days, use the heat wave finder or the Python file below.</p></div></li>
+<li><div><h3>Flu forecasts by state</h3></div><div><p>Each forecast as 23 quantiles for each of the next four weeks. New ones are saved every week before the real counts arrive. The older ones were remade with only the counts that were known at the time.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/flu-forecast/forecasts">New forecasts</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/raw/main/flu-forecast/model/tested.csv.gz">Remade forecasts, 2023 to 2026</a></p></div></li>
+</ul>
+</div></section>
+
+<section class="band deep" id="code" aria-labelledby="h-code"><div class="wrap">
+<div class="head"><h2 id="h-code">Python code</h2></div>
+<ul class="rows tight offers">
+<li><div><h3><code>heat_exposure.py</code></h3></div><div><p>Adds hot days and heat waves to a table of places and dates, such as births or hospital visits.</p><p class="links"><a class="more" href="heat-waves/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/model/heat_exposure.py">The file</a></p></div></li>
+<li><div><h3><code>age_adjusted_rates.py</code></h3></div><div><p>Age-adjusted rates with gamma confidence intervals, for a pandas table of any size.</p><p class="links"><a class="more" href="rate-calculator/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/rate-calculator/age_adjusted_rates.py">The file</a></p></div></li>
+<li><div><h3><code>trend_charts.py</code></h3></div><div><p>Finds the years when a trend changed, gives the percent change per year and draws the chart.</p><p class="links"><a class="more" href="trend-charts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/trend-charts/trend_charts.py">The file</a></p></div></li>
+<li><div><h3><code>forecast.py</code></h3></div><div><p>The flu model. It corrects the newest counts for late reports and learns from all states at once.</p><p class="links"><a class="more" href="flu-forecast/index.html#the-code">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/flu-forecast/model/forecast.py">The file</a></p></div></li>
+</ul>
+</div></section>
+
+<section class="band" aria-labelledby="h-ask"><div class="wrap split">
+<h2 id="h-ask">Use one in your study</h2>
+<div><p class="lede">I like to work with other researchers, in English or in Spanish. If one of these could help you, or would with a small change, write to me.</p>
+<p class="links"><a class="more" href="mailto:omar.rosales@cuanschutz.edu">omar.rosales@cuanschutz.edu</a></p></div>
+</div></section>
+
+<script type="module">
+// The table is put together here, from the same files that the heat wave finder reads
+const button = document.getElementById('heat-table'), say = document.getElementById('heat-say'), size = say.textContent;
+button.onclick = async () => {
+  button.disabled = true; say.textContent = 'Getting it ready';
+  try {
+    const { everyCounty } = await import('./heat-waves/table.js'), { handOver } = await import('./heat-waves/save.js'), { name, file } = await everyCounty();
+    await handOver(name, file); say.textContent = 'Saved';
+  } catch { say.textContent = 'That did not work. Try again'; }
+  button.disabled = false; setTimeout(() => { say.textContent = size; }, 4000);
+};
+</script>
+```

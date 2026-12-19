@@ -6,6 +6,7 @@ format:
       - ../templates/map.html
       - ../templates/rate-chart.html
       - ../templates/trend-chart.html
+      - ../templates/heat-maps.html
       - ../templates/flu-chart.html
     include-after-body:
       - ../assets/more-projects.html

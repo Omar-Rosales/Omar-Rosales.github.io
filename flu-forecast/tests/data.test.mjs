@@ -33,7 +33,7 @@ test('the page shows the forecasts exactly as they were saved', () => {
 
 test('the parts that were made for the home page are from the same forecast', () => {
   const text = name => fs.readFileSync(new URL(`../../templates/${name}.html`, import.meta.url), 'utf8'), q = index.places.find(p => p.ab === 'CO').q[HEADLINE];
-  assert.ok(text('flu-now').includes(`${about(q[0])} to ${about(q[4])}`)); assert.match(text('flu-chart'), /class="wide"/); assert.doesNotMatch(text('flu-chart'), /NaN|undefined/); assert.match(text('flu-home'), /<h2>/); assert.match(text('flu-score'), /figure/);
+  assert.ok(text('flu-now').includes(`${about(q[0])} to ${about(q[4])}`)); assert.match(text('flu-chart'), /class="wide"/); assert.doesNotMatch(text('flu-chart'), /NaN|undefined/); assert.match(text('flu-home'), /<h3>/); assert.match(text('flu-score'), /figure/);
 });
 
 test('every place draws, from the first forecast to the last', () => {

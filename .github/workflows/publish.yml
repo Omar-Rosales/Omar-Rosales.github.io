@@ -27,9 +27,9 @@ jobs:
         uses: actions/checkout@v7
 
       # The tools have to give the right answers before anything goes online
-      - name: Check the calculator, the trend charts and the flu forecast
+      - name: Check the calculator, the trend charts, the flu forecast and the heat waves
         run: |
-          node --test rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs
+          node --test rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs heat-waves/tests/*.test.mjs
 
       - name: Find the web address
         id: pages

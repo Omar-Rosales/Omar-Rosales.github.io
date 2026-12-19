@@ -11,11 +11,13 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | Awards and memberships, on the Experience page and the CV | `_service.qmd` |
 | Skills on the CV | `cv.qmd` |
 | A project | its file in `projects/` |
+| The Tools page | `tools.qmd`. Each tool also has a file in `projects/` that tells how it was made |
 | The picture on the About page | `data/timeline.yml` for jobs and degrees. Papers are added by themselves |
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | The rate calculator | the folder `rate-calculator/`, described below |
 | The trend chart maker | the folder `trend-charts/`, described below |
 | The flu forecast | the folder `flu-forecast/`, described below. It updates itself each week |
+| The heat wave finder | the folder `heat-waves/`, described below. It updates itself too |
 | The two tools in Spanish | `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index.qmd`, described below |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |
@@ -41,7 +43,8 @@ Copy a file in `projects/`, rename it, and change the lines between the two `---
 | `themes` | the filters it appears under. Choose from Informatics, Modeling, Clinical data, Maps and Registries |
 | `live`, `live-label` | adds a button that opens a working version. Put that page in `dashboards/` |
 | `live-es` | adds a second button for the version in Spanish |
-| `chart: true`, `trend-chart: true` | shows the rate chart or the trend chart at the top instead of a map. Only the two tools use them |
+| `tool: true` | keeps it out of the list of projects, because it is on the Tools page. Its point on the home page map stays |
+| `chart: true`, `trend-chart: true`, `flu-chart: true`, `heat-maps: true` | shows that picture at the top instead of a map. Only the tools use them |
 | `org`, `data`, `methods`, `tools` | the facts under the heading. Leave one out and it does not appear. Together with `themes`, they decide where the project sits on the home page map |
 
 A Jupyter notebook works too. Save it in `projects/` with its output, and put the same lines in a raw cell at the top.
@@ -108,6 +111,26 @@ After changing the model, run `python flu-forecast/model/backtest.py HUB`, where
 
 From June to September there are no forecasts, and the page says so. The job starts again by itself in October. If CDC moves its files, the job fails and GitHub shows it in red under Actions.
 
+## The heat wave finder
+
+Everything is in `heat-waves/`. A job on GitHub, `.github/workflows/heat-waves.yml`, renews the current summer every Thursday from May to October and on the first Thursday of the other months. It checks the numbers, saves them and publishes the site. You can also start it by hand from the Actions tab, under Update the heat waves.
+
+| File | What it does |
+|---|---|
+| `index.qmd` | the words on the page |
+| `model/places.py` | finds the squares of the climate grids where people live. It ran once, and `model/places/` holds the result |
+| `model/build.py` | gets the temperature and the humidity and works out the heat index of every county and day |
+| `model/moisture.py` | compares the humidity with airports. It ran once, for 2010 to 2026 |
+| `model/finish.py` | finds the limits, the hot days and the heat waves, and writes `data/` |
+| `model/update.py` | the weekly job |
+| `model/heat_exposure.py` | the Python version, for adding heat to a table |
+| `data/` | what the page and the Python version read. The job writes it |
+| `data.js`, `exposure.js`, `list.js`, `add.js`, `table.js` | read the files, find the heat waves, understand a pasted list, add heat to it, and make the file with every county |
+| `map.js`, `figure.js`, `words.js`, `page.js`, `heat.css` | the map, the charts, the sentences, what people press, and how it looks |
+| `tests/` | the page against the Python version, lists in many layouts, and the numbers themselves |
+
+After changing `heat_exposure.py`, run `python heat-waves/tests/make_example.py` and make the same change in `exposure.js` and `add.js` until the tests pass. To build every year again, follow the steps at the top of `model/places.py`, `model/build.py`, `model/moisture.py` and `model/finish.py`, in that order. It downloads about 60 GB in all.
+
 ## The tools in Spanish
 
 The pages are `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index.qmd`. They hold the Spanish text and use the same scripts and styles as the English ones, so a fix in one language reaches the other.
@@ -128,4 +151,4 @@ The download is made from `cv.qmd`, which reuses the text and lists above. It is
 
 ## Credits
 
-Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The Colorado dashboard uses [Source Sans](https://github.com/adobe-fonts/source-sans), under the same license. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/). The flu forecast uses counts, the baseline and the combined forecast from CDC's [FluSight forecast hub](https://github.com/cdcepi/FluSight-forecast-hub).
+Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The Colorado dashboard uses [Source Sans](https://github.com/adobe-fonts/source-sans), under the same license. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/). The flu forecast uses counts, the baseline and the combined forecast from CDC's [FluSight forecast hub](https://github.com/cdcepi/FluSight-forecast-hub). The heat wave finder uses temperatures from [NOAA](https://registry.opendata.aws/noaa-nclimgrid/), humidity from [gridMET](https://www.climatologylab.org/gridmet.html) and airport records from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/).

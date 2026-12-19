@@ -1,6 +1,6 @@
 ```{=html}
 <ol class="plist" id="plist">
-<% for (const p of items) { %>
+<% for (const p of items.filter(p => !p.tool)) { %>
 <li data-tags="<%- (p.themes || []).join('|') %>" data-id="<%- p.path %>">
 <h2><a href="<%= p.path %>"><%- p.title %></a></h2>
 <p><%- p.description %></p>

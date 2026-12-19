@@ -41,7 +41,7 @@ include-in-header:
 <img class="portrait" src="assets/img/omar-rosales.jpg" width="132" height="152" alt="Portrait of Omar Rosales">
 <h1><span class="keep">I’m Omar Rosales.</span> I build data pipelines, maps and forecasts for health research.</h1>
 <p class="lede">I am a biomedical informatician and epidemiologist in the Denver area. I turn claims, lab results, registries and climate data into tools that health teams can use.</p>
-<p class="actions"><a class="btn-main" href="projects.qmd">See the projects</a><a class="btn-line" href="publications.qmd">Read the papers</a></p>
+<p class="actions"><a class="btn-main" href="projects.qmd">See the projects</a><a class="btn-line" href="tools.qmd">Try the tools</a></p>
 ```
 :::
 
@@ -50,7 +50,7 @@ include-in-header:
 :::
 
 ```{=html}
-<p class="combsay" id="combsay" aria-live="polite">Each point is a project, and projects with similar data and methods sit near each other. The yellow ones are a good place to start.</p>
+<p class="combsay" id="combsay" aria-live="polite">Each point is a project or a tool, and those with similar data and methods sit near each other. The yellow ones are a good place to start.</p>
 <div class="chips" id="combpick" role="group" aria-label="Light up one type of work">
 <button type="button" value="" aria-pressed="true">All work</button>
 <button type="button" value="Informatics" aria-pressed="false">Informatics</button>
@@ -79,26 +79,30 @@ include-in-header:
 :::::
 
 ```{=html}
-<div class="band sea tryit"><div class="wrap">
+<div class="band sea tryit"><div class="wrap head"><h2>Free tools</h2><a class="more" href="tools.qmd">All tools, data and code</a></div><div class="wrap">
+<div>
+<h3>See how often heat waves come now</h3>
+<p>The heat wave finder has every heat wave since 1979 for any county in the lower 48 states. It can also add heat to your own list of places and dates, for a study of births, hospital visits or deaths.</p>
+<p class="actions"><a class="btn-main" href="heat-waves/index.html">Open the heat wave finder</a></p>
+</div>
+{{< include templates/heat-maps.html >}}
+</div><div class="wrap">
 <div>
 {{< include templates/flu-home.html >}}
 <p class="actions"><a class="btn-main" href="flu-forecast/index.html">Open the forecast</a></p>
 </div>
 {{< include templates/flu-chart.html >}}
-</div><div class="wrap">
+</div><div class="wrap pair">
 <div>
-<h2>Try the rate calculator</h2>
-<p>Crude cancer rates mostly show which place is older. This free tool adjusts your rates for age, adds the confidence intervals and warns you when a count is too small to publish.</p>
-<p class="actions"><a class="btn-main" href="rate-calculator/index.html">Open the calculator</a><a class="btn-line" href="calculadora-de-tasas/index.html" hreflang="es" lang="es">En español</a></p>
+<h3>Compare rates between places</h3>
+<p>Crude cancer rates mostly show which place is older. The rate calculator adjusts yours for age, adds the confidence intervals and warns you when a count is too small to publish.</p>
+<p class="actions"><a class="btn-line" href="rate-calculator/index.html">Open the calculator</a><a class="btn-line" href="calculadora-de-tasas/index.html" hreflang="es" lang="es">En español</a></p>
 </div>
-{{< include templates/rate-chart.html >}}
-</div><div class="wrap">
 <div>
-<h2>Draw a trend chart</h2>
-<p>When did a rate change course, and how fast is it moving now? Paste yearly rates or open your results from NCI’s Joinpoint program, and this free tool draws a chart that is ready for a paper.</p>
-<p class="actions"><a class="btn-main" href="trend-charts/index.html">Open the chart maker</a><a class="btn-line" href="graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p>
+<h3>Draw a trend chart</h3>
+<p>When did a rate change course, and how fast is it moving now? Paste yearly rates or open your results from NCI’s Joinpoint program, and the chart is ready for a paper.</p>
+<p class="actions"><a class="btn-line" href="trend-charts/index.html">Open the chart maker</a><a class="btn-line" href="graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p>
 </div>
-{{< include templates/trend-chart.html >}}
 </div></div>
 ```
 

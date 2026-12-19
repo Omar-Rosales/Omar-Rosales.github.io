@@ -1,6 +1,6 @@
 ```{=html}
 <%
-// Counts projects by the area set on each project page. Counties and cities in one region share a row.
+// Counts projects by the area set on each project page. The tools have a page of their own. Counties and cities in one region share a row.
 const name = p => {
   const a = [].concat(p.area || []);
   if (!a.length) return 'Not place-based';
@@ -8,7 +8,7 @@ const name = p => {
   return { us: 'Nationwide', houston: 'Houston area', harris: 'Houston area', texas: 'Across Texas' }[a[0]] || a[0].split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
 };
 const spots = {};
-for (const p of items) (spots[name(p)] ??= []).push(p);
+for (const p of items.filter(p => !p.tool)) (spots[name(p)] ??= []).push(p);
 const rows = Object.entries(spots).sort((a, b) => (a[0] === 'Not place-based') - (b[0] === 'Not place-based') || b[1].length - a[1].length);
 %>
 <div class="places" role="group" aria-label="Show the projects in one place">

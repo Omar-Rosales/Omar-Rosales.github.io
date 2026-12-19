@@ -3,7 +3,7 @@ title: "Trend chart maker"
 short: "Trend charts"
 description: "A free web tool, with a Python twin, that finds when a disease rate changed course and draws a chart ready for a paper."
 order: 0.5
-featured: true
+tool: true
 trend-chart: true
 live: "trend-charts/index.html"
 live-label: "Open the chart maker"

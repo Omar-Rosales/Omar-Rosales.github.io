@@ -1,6 +1,6 @@
 ```{=html}
 <ul class="rows">
-<% for (const p of items.filter(p => p.featured && p.number)) { %>
+<% for (const p of items.filter(p => p.featured && p.number && !p.tool)) { %>
 <li>
 <div><p class="big"><%- p.number %></p><p class="biglabel"><%- p['number-label'] %></p></div>
 <div><h3><a href="<%= p.path %>"><%- p.title %></a></h3><p><%- p.description %></p><p class="where"><%- p.org || p.place %></p><% if (p.live) { %><p class="try"><a class="more" href="<%= p.live %>"><%- p['live-label'] %></a></p><% } %></div>

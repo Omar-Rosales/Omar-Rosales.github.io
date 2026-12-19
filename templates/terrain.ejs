@@ -20,7 +20,7 @@ const place = function(items, sim, o) {
     if (k === 2) for (let i = 1; i < w.length; i++) { const c = [w.slice(0, i).join(' '), w.slice(i).join(' ')]; if (best.length === 1 || Math.max(...c.map(x => x.length)) < Math.max(...best.map(x => x.length))) best = c; }
     return k > 2 ? w : best;
   };
-  const box = items.map(p => { const ls = wrap(p.short || p.title), R = p.featured ? big : r; return { ls, R, w: Math.max(...ls.map(l => l.length)) * cw + o.padX, up: R + o.padY, dn: R + o.gap + ls.length * lh + o.padY }; });
+  const box = items.map(p => { const ls = wrap(p.short || p.title), R = p.featured || p.tool ? big : r; return { ls, R, w: Math.max(...ls.map(l => l.length)) * cw + o.padX, up: R + o.padY, dn: R + o.gap + ls.length * lh + o.padY }; });
   const top = Math.max(...idx.flatMap(i => idx.filter(j => j !== i).map(j => sim[i][j])));
   const far = idx.map(i => idx.map(j => i === j ? 0 : .22 + .9 * (1 - sim[i][j] / top) ** 1.6));
   const order = idx.map(i => idx.filter(j => j !== i).sort((a, b) => sim[i][b] - sim[i][a]));
@@ -71,7 +71,7 @@ const near = i => sim[i].map((v, j) => [v, j]).filter(x => x[1] !== i).sort((a, 
 <canvas aria-hidden="true"></canvas>
 <ul>
 <% list.forEach((p, i) => { %>
-<li style="--x1:<%- f(A.X[i] / 6.6) %>;--y1:<%- f(A.Y[i] / 6) %>;--x2:<%- f(B.X[i] / 3.5) %>;--y2:<%- f(B.Y[i] / 5.9) %>"><a href="<%= p.path %>" title="<%- p.title %>" data-tags="<%- (p.themes || []).join('|') %>" data-near="<%- near(i) %>"<% if (p.featured) { %> class="top"<% } %>><i></i><span><% A.box[i].ls.forEach((l, k) => { %><% if (k) { %> <br><% } %><%- l %><% }) %></span></a></li>
+<li style="--x1:<%- f(A.X[i] / 6.6) %>;--y1:<%- f(A.Y[i] / 6) %>;--x2:<%- f(B.X[i] / 3.5) %>;--y2:<%- f(B.Y[i] / 5.9) %>"><a href="<%= p.path %>" title="<%- p.title %>" data-tags="<%- (p.themes || []).join('|') %>" data-near="<%- near(i) %>"<% if (p.featured || p.tool) { %> class="top"<% } %>><i></i><span><% A.box[i].ls.forEach((l, k) => { %><% if (k) { %> <br><% } %><%- l %><% }) %></span></a></li>
 <% }) %>
 </ul>
 </div>

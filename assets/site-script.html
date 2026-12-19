@@ -12,6 +12,10 @@
     new IntersectionObserver((seen, eye) => { if (seen.some(e => e.isIntersecting)) { eye.disconnect(); setTimeout(() => pic.classList.remove('wait'), pic.dataset.once === undefined ? 0 : 500); } }, { threshold: .25 }).observe(pic);
   });
 
+  // The menu shows which part of the site a page belongs to
+  const here = location.pathname, part = $('.crumb a[href$="tools.html"]') || /\/(heat-waves|flu-forecast|rate-calculator|trend-charts|calculadora-de-tasas|graficas-de-tendencias)\//.test(here) ? 'tools' : /\/projects\//.test(here) ? 'projects' : '';
+  if (part) $(`#quarto-header .nav-link[href$="${part}.html"]`)?.classList.add('active');
+
   // Totals written in the text
   $$('[data-n]').forEach(s => { s.textContent = $$(s.dataset.n).length; });
 
@@ -85,7 +89,7 @@
 
     let kind = '';
     const weigh = () => { goal = links.map((a, i) => (kind ? (tagged(a, kind) ? 1.9 : .3) : base[i]) + (i === hot ? .9 : 0)); go(); };
-    const words = () => kind ? links.filter(c => tagged(c, kind)).length + ' of ' + links.length + ' projects' : rest;
+    const words = () => kind ? links.filter(c => tagged(c, kind)).length + ' of ' + links.length + ' projects and tools' : rest;
     pick.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       kind = b.value; press(pick, b);

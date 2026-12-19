@@ -5,7 +5,7 @@ pagetitle: "Page not found"
 ```{=html}
 <header class="quarto-title-block phead"><div class="wrap">
 <div><h1>This page is not here</h1>
-<p class="lede">The address may have changed. Try the projects or publications instead.</p>
+<p class="lede">The address may have changed. Try the tools, projects or publications instead.</p>
 <p class="actions"><a class="btn-main" href="projects.qmd">See the projects</a><a class="btn-line" href="index.qmd">Go to the home page</a></p></div>
 </div></header>
 ```

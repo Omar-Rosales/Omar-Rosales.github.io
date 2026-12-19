@@ -37,9 +37,9 @@ ${today ? `<p class="small">${timing(index, today)}</p>` : ''}`;
 // The text next to the chart on the home page
 export function home(place, index, today) {
   const ref = day(index.ref), q = place.q[HEADLINE];
-  return over(index, today) ? `<h2>Forecast the flu</h2>
+  return over(index, today) ? `<h3>Forecast the flu</h3>
 <p>From October to May this page forecasts flu hospital admissions for every state. It makes a new forecast each week and keeps score of its misses. The season is over now, so it is a good time to see how they turned out.</p>`
-    : `<h2>This week’s flu forecast</h2>
+    : `<h3>This week’s flu forecast</h3>
 <p>About ${people(q[2])} in ${inPlace(place)} will probably be hospitalized with the flu in the week ending ${longDate(week(ref, HEADLINE))}. The likely range is ${range(q)}. The forecast covers every state, updates itself each week and keeps score of its misses.</p>`;
 }
 

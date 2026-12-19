@@ -1,0 +1,72 @@
+# Renews the current summer in the heat wave finder and then updates the site.
+# You can also start it by hand from the Actions tab.
+name: Update the heat waves
+
+on:
+  schedule:
+    # Thursdays, in UTC. From November to April only the first one of the month counts.
+    - cron: "23 14 * * 4"
+  # Also when the job itself changes, so that a mistake shows right away
+  push:
+    branches: [main]
+    paths: ["heat-waves/model/**", ".github/workflows/heat-waves.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: heat-waves
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: See whether it is time
+        id: time
+        run: |
+          month=$((10#$(date -u +%m))); day=$((10#$(date -u +%d)))
+          if [ "$GITHUB_EVENT_NAME" != schedule ] || { [ $month -ge 5 ] && [ $month -le 10 ]; } || [ $day -le 7 ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Get the files
+        if: steps.time.outputs.go
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v6
+        if: steps.time.outputs.go
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: heat-waves/model/requirements.txt
+
+      - name: Get the weather and count the heat waves
+        if: steps.time.outputs.go
+        env:
+          HEAT_WORK: ${{ runner.temp }}/heat
+        run: |
+          pip install --quiet -r heat-waves/model/requirements.txt
+          python heat-waves/model/update.py
+          node tools/make_heat_maps.mjs
+
+      # Nothing goes online if a number is missing or looks wrong
+      - name: Check it
+        if: steps.time.outputs.go
+        run: node --test heat-waves/tests/*.test.mjs
+
+      - name: Save it and update the site
+        if: steps.time.outputs.go
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add heat-waves/data assets/img/heat-then.svg assets/img/heat-now.svg templates/heat-maps.html
+          git commit --quiet -m "Update the heat waves through $(node -p 'require("./heat-waves/data/now.json").through')"
+          git pull --quiet --rebase
+          git push --quiet
+          gh workflow run publish.yml

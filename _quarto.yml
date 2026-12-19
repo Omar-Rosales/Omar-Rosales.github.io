@@ -8,6 +8,7 @@ project:
     - "rate-calculator/index.qmd"
     - "trend-charts/index.qmd"
     - "flu-forecast/index.qmd"
+    - "heat-waves/index.qmd"
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
   resources:
@@ -21,6 +22,9 @@ project:
     - trend-charts/*.js
     - flu-forecast/*.js
     - flu-forecast/data/*.json
+    - heat-waves/*.js
+    - heat-waves/map.json
+    - heat-waves/data/**
     - robots.txt
     - .nojekyll
 
@@ -40,6 +44,8 @@ website:
     pinned: false
     title: "Omar Rosales, MPH, MS"
     right:
+      - text: "Tools"
+        href: tools.qmd
       - text: "Projects"
         href: projects.qmd
       - text: "Publications"

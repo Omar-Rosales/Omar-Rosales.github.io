@@ -1,14 +1,18 @@
 <header class="quarto-title-block phead">
 <div class="wrap">
 <div>
-<p class="crumb"><a href="../projects.html">All projects</a></p>
+<p class="crumb">$if(tool)$<a href="../tools.html">All tools</a>$else$<a href="../projects.html">All projects</a>$endif$</p>
 <h1 class="title">$title$</h1>
 <p class="lede">$description$</p>
 $if(live)$
 <p class="actions"><a class="btn-main" href="../$live$">$live-label$</a>$if(live-es)$<a class="btn-line" href="../$live-es$" hreflang="es" lang="es">En español</a>$endif$</p>
 $endif$
 </div>
-$if(area)$
+$if(heat-maps)$
+<figure class="chart">
+$heat-maps.html()$
+</figure>
+$elseif(area)$
 <figure class="locator $for(area)$at-$area$$sep$ $endfor$" role="img" aria-label="Map with the study area highlighted. $place$.">
 $map.html()$
 </figure>

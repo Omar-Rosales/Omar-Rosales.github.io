@@ -157,7 +157,7 @@ main .terrain a:hover { color: var(--bright); } .terrain a:hover i, .terrain a:f
 .big { font-family: var(--display); font-weight: 600; font-size: clamp(2.4rem, 1.7rem + 2vw, 3.4rem); letter-spacing: -0.01em; line-height: 1; color: var(--blue); margin: 0 0 10px; max-width: none; font-variant-numeric: lining-nums; }
 .biglabel { font-size: .97rem; line-height: 1.4; color: var(--soft); margin: 0; max-width: 30ch; }
 .rows:not(.tight) .biglabel { min-height: 2.8em; }
-.rows.tight > li { padding-block: 16px; } .rows.tight > li:first-child { padding-top: 0; }
+.rows.tight > li { padding-block: 16px; } .rows.tight.offers > li { padding-block: 24px; } .rows.tight > li:first-child { padding-top: 0; }
 .rows.tight h3 { font-size: 1.15rem; margin-bottom: 2px; }
 .rows h3 { font-size: 1.32rem; margin-bottom: 8px; }
 .rows p { margin-bottom: 6px; }
@@ -242,6 +242,7 @@ main:has(.facts) figcaption { font-size: .93rem; color: var(--soft); text-align:
 .shot a:hover img { border-color: var(--teal); }
 .back { padding-block: 10px 64px; }
 .wrap.back { max-width: 1280px; }
+.to-tools, body:has(.crumb a[href$="tools.html"]) .to-projects { display: none; } body:has(.crumb a[href$="tools.html"]) .to-tools { display: inline; }
 
 .bars { margin: 8px 0 24px; max-width: 620px; }
 .bars figcaption { margin: 0 0 12px !important; font-weight: 600; color: var(--ink) !important; font-size: 1rem !important; }
@@ -344,10 +345,29 @@ main .dots a:hover i { background: #fff; }
   .rates .axis > div { grid-column: 1 / -1; }
   .rates .axis .start { transform: none; } .rates .axis .end { transform: translateX(-100%); }
 }
-// The forecast and the two tools on the home page
+// Tools next to their pictures, on the home page and on the Tools page
 .tryit .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(28px, 5vw, 80px); align-items: center; }
-.tryit p { color: #e5e0f6; } .tryit h2 { margin-bottom: 16px; } .tryit .actions { margin-top: 26px; }
+.tryit p { color: #e5e0f6; } .tryit h2, .tryit h3 { margin-bottom: 16px; } .tryit h3 { font-size: clamp(1.45rem, 1.2rem + .9vw, 1.8rem); } .tryit .actions { margin-top: 26px; }
 .tryit .wrap + .wrap { margin-top: clamp(64px, 8vw, 116px); }
+.tryit .wrap.head { display: flex; align-items: baseline; margin-bottom: 0; } .tryit .head h2 { margin: 0; } .tryit .head + .wrap { margin-top: clamp(36px, 4.4vw, 60px); }
+main .tryit .more, main .shelf .made a, main .shelf .jump a { color: #fff; text-decoration-color: var(--bright); } main .tryit .more:hover, main .shelf .made a:hover, main .shelf .jump a:hover { color: var(--bright); }
+.tryit .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+
+// ---- tools page ----
+.phead.shelf { padding-bottom: 0; } .band.shelf { padding-top: clamp(44px, 5.4vw, 80px); }
+.shelf .jump { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 22px 0 0; font-weight: 600; }
+.shelf dl { display: grid; gap: 14px; margin: 24px 0 0; } .shelf dl > div { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 14px; }
+.shelf dt { margin: 0; font-weight: 600; color: #fff; } .shelf dd { margin: 0; line-height: 1.5; color: #e5e0f6; }
+.shelf .made { margin: 18px 0 0; }
+.offers h3 code { padding: 0; background: none; color: inherit; font-size: 1.02rem; font-weight: 600; overflow-wrap: anywhere; }
+.offers .links { align-items: baseline; margin-top: 12px; } .offers p.where { margin-top: 10px; }
+button.more { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; } button.more:hover { color: var(--teal-text); } button.more:disabled { cursor: default; opacity: .6; }
+// Two small heat maps, then and now
+.thennow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px 22px; min-width: 0; }
+.thennow p { grid-column: 1 / -1; max-width: none; margin: 0; font-weight: 600; color: #fff; }
+.thennow figure { margin: 0; } .thennow img { display: block; width: 100%; height: auto; }
+.thennow figcaption, main:has(.facts) .thennow figcaption { margin: 8px 0 0; font-size: .97rem; line-height: 1.35; color: #e5e0f6; text-align: left; } .thennow b { display: block; font-weight: 600; color: #fff; }
+.phead .thennow { max-width: 25rem; margin-inline: auto 0; } .phead .thennow figure { display: grid; grid-template-columns: minmax(0, 1fr) 8.2rem; gap: 18px; align-items: center; } .phead .thennow figure figcaption { margin: 0; }
 // The link from each tool to the same tool in the other language
 .otherlang { margin: 10px 0 0; } .otherlang a { color: #fff; font-weight: 600; text-decoration-color: var(--bright); text-decoration-thickness: 2px; text-underline-offset: 4px; } .otherlang a:hover { color: var(--bright); }
 // The trend chart on a white sheet, drawn once for wide places and once for narrow ones
@@ -407,7 +427,7 @@ pre.sourceCode { font-size: .86rem; padding: 14px 16px; }
 }
 @media (max-width: 860px) {
   .hero { padding-block: 12px 44px; }
-  .tryit .wrap, .phead .wrap, .me .wrap, .pindex .wrap { grid-template-columns: minmax(0, 1fr); }
+  .tryit .wrap, .phead .wrap, .me .wrap, .pindex .wrap, .tryit .pair { grid-template-columns: minmax(0, 1fr); }
   .portrait { width: 80px; height: 80px; margin-bottom: 20px; }
   .split, section.level2, .rows.tight > li, .job, footer.footer div.nav-footer { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
   section.level2 { row-gap: 0; }
