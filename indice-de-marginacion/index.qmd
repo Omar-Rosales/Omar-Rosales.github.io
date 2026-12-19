@@ -173,6 +173,8 @@ Este es un proyecto independiente. Ni CONAPO ni el INEGI lo hicieron o lo revisa
 
 Si te ayudó con un artículo, un cartel o un proyecto, por favor cítala. Así puedo mostrar que el trabajo es útil. Cita también a CONAPO como la fuente del índice, que encuentras en [Datos y créditos](#datos).
 
+El índice es de CONAPO, y estas licencias no lo incluyen. Puedes usar, cambiar y compartir los quintiles con la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) y el código con la [licencia MIT](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Las dos piden dar crédito.
+
 ```{=html}
 <div class="citing" data-title="Buscador del índice de marginación" data-path="indice-de-marginacion/" data-year="2026" data-key="rosales-indice-de-marginacion">
 <div class="chips onwhite" role="group" aria-label="Estilo de la cita"><button type="button" value="first" aria-pressed="true">Vancouver</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>

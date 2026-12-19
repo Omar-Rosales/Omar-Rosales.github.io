@@ -1,6 +1,6 @@
 ---
 pagetitle: "Tools"
-description: "Free tools, data and Python code for health research. Add heat waves, wildfire smoke, light at night, deprivation or drive times to cancer centers to your own data, move numbers between census tracts, find hot spots, adjust rates for age, chart trends and follow the flu."
+description: "Free tools, data and Python code for health research. Add heat waves, wildfire smoke, light at night, deprivation or drive times to cancer centers to your own data, move numbers between census tracts, find hot spots, adjust rates for age, run joinpoint regression and follow the flu."
 image: assets/img/heat-waves-card.png
 image-alt: "Two maps of the United States made of glowing dots. The map of the last 20 summers is much brighter than the map of the 1980s and 1990s."
 html-math-method: plain
@@ -13,9 +13,9 @@ html-math-method: plain
 </div>
 <nav class="wrap toolindex" aria-label="All tools">
 <div><h2>Add to your data</h2><ul><li><a href="heat-waves/index.html">Heat wave finder</a></li><li><a href="smoke-days/index.html">Smoke day finder</a></li><li><a href="light-at-night/index.html">Light at night finder</a></li><li><a href="deprivation-index/index.html">Deprivation index</a></li><li><a href="drive-times/index.html">Drive time finder</a></li><li><a href="tract-converter/index.html">Census tract converter</a></li></ul></div>
-<div><h2>Work with your numbers</h2><ul><li><a href="rate-calculator/index.html">Rate calculator</a></li><li><a href="trend-charts/index.html">Trend chart maker</a></li><li><a href="hot-spots/index.html">Hot spot tracker</a></li></ul></div>
-<div><h2>Look ahead</h2><ul><li><a href="flu-forecast/index.html">Flu forecast</a></li></ul><h2 lang="es">En español</h2><ul lang="es"><li><a href="indice-de-marginacion/index.html" hreflang="es">Índice de marginación</a></li><li><a href="calculadora-de-tasas/index.html" hreflang="es">Calculadora de tasas</a></li><li><a href="graficas-de-tendencias/index.html" hreflang="es">Gráficas de tendencias</a></li></ul></div>
-<div><h2>Take with you</h2><ul><li><a href="#data">Data to download</a></li><li><a href="#code">Python code</a></li></ul></div>
+<div><h2>Work with your numbers</h2><ul><li><a href="rate-calculator/index.html">Rate calculator</a></li><li><a href="trend-charts/index.html">Joinpoint trend chart maker</a></li><li><a href="hot-spots/index.html">Hot spot tracker</a></li></ul></div>
+<div><h2>Look ahead</h2><ul><li><a href="flu-forecast/index.html">Flu forecast</a></li></ul><h2 lang="es">En español</h2><ul lang="es"><li><a href="indice-de-marginacion/index.html" hreflang="es">Índice de marginación</a></li><li><a href="calculadora-de-tasas/index.html" hreflang="es">Calculadora de tasas</a></li><li><a href="graficas-de-tendencias/index.html" hreflang="es">Gráficas joinpoint</a></li></ul></div>
+<div><h2>Take with you</h2><ul><li><a href="#data">Data to download</a></li><li><a href="#code">Python code</a></li><li><a href="#reuse">Licenses</a></li></ul></div>
 </nav></header>
 <div class="band sea tryit shelf" id="toollist">
 <div class="wrap toolset" id="add"><div class="head over"><h2>Add to your data</h2><p>Look up one place, or paste a list of places and dates. Every row of your list gets its own number, and the list never leaves your browser.</p></div>
@@ -99,14 +99,14 @@ html-math-method: plain
 </section>
 <section aria-labelledby="t-trends">
 <div class="say">
-<h3 id="t-trends">Trend chart maker</h3>
+<h3 id="t-trends">Joinpoint trend chart maker</h3>
 <p>Joinpoint regression in your browser. It finds when a rate changed course, and how fast it is moving now.</p>
 <dl><div><dt>You bring</dt><dd>Yearly rates, or your results from NCI’s Joinpoint program</dd></div><div><dt>You get</dt><dd>The percent change per year in each period with confidence intervals, and a chart that is ready for a paper</dd></div></dl>
 </div>
 <div class="picture">
 {{< include templates/trend-chart.html >}}
 </div>
-<div class="go"><p class="actions"><a class="btn-main" href="trend-charts/index.html">Open the chart maker</a><a class="btn-line" href="graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p>
+<div class="go"><p class="actions"><a class="btn-main" href="trend-charts/index.html">Open the joinpoint tool</a><a class="btn-line" href="graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p>
 <p class="made"><a href="projects/trend-charts.html">How it was made</a></p></div>
 </section>
 <section aria-labelledby="t-hot">
@@ -135,7 +135,7 @@ html-math-method: plain
 <p class="made"><a href="projects/flu-forecast.html">How it was made</a></p></div>
 </section>
 </div></div>
-<div class="wrap toolset" id="espanol" lang="es"><div class="head over"><h2>En español</h2><p>Para quienes investigan en México. La <a href="calculadora-de-tasas/index.html" hreflang="es">calculadora de tasas</a> y las <a href="graficas-de-tendencias/index.html" hreflang="es">gráficas de tendencias</a> también están en español.</p></div>
+<div class="wrap toolset" id="espanol" lang="es"><div class="head over"><h2>En español</h2><p>Para quienes investigan en México. La <a href="calculadora-de-tasas/index.html" hreflang="es">calculadora de tasas</a> y las <a href="graficas-de-tendencias/index.html" hreflang="es">gráficas de tendencias joinpoint</a> también están en español.</p></div>
 <div class="pairs">
 <section aria-labelledby="t-marginacion">
 <div class="say">
@@ -151,7 +151,7 @@ html-math-method: plain
 </div>
 
 <section class="band" id="data" aria-labelledby="h-data"><div class="wrap">
-<div class="head over"><h2 id="h-data">Data to download</h2><p>Every zip file has the data, a data dictionary that explains each column, and a read-me with the sources and how to cite them.</p></div>
+<div class="head over"><h2 id="h-data">Data to download</h2><p>Every zip file has the data, a data dictionary that explains each column, and a read-me with the sources, the license and how to cite them.</p></div>
 <ul class="rows tight offers">
 <li><div><h3>Heat waves by county</h3></div><div><p>Hot days, hot nights, heat waves and the highest heat index for 3,108 counties, in every summer since 1979.</p><p class="links"><button type="button" class="more" id="heat-table">Download the data</button><span class="where" id="heat-say" role="status">Zip file, 1.4 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="heat-dictionary"></dl></details>
@@ -191,7 +191,17 @@ html-math-method: plain
 </ul>
 </div></section>
 
-<section class="band" aria-labelledby="h-ask"><div class="wrap split">
+<section class="band" id="reuse" aria-labelledby="h-reuse"><div class="wrap">
+<div class="head over"><h2 id="h-reuse">What you may do with the tools and data</h2><p>Use them, change them and share them, also in commercial work, as long as you give credit. The licenses say it in full.</p></div>
+<ul class="rows tight offers">
+<li><div><h3>Code</h3></div><div><p>The tools and the Python files are under the <a href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE">MIT license</a>. Keep the copyright notice in your copy.</p></div></li>
+<li><div><h3>Data</h3></div><div><p>The downloads are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Name the source, and say what you changed.</p></div></li>
+<li><div><h3>Drive times</h3></div><div><p>They are under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, because the streets come from OpenStreetMap. Name both sources. A database that you make from them has to keep the same license.</p></div></li>
+<li><div><h3>What is not included</h3></div><div><p>The texts and pictures about my work, my CV, the papers and the <a href="projects/colorado-at-a-glance.html">Colorado dashboard</a>. Mexico’s marginalization index belongs to CONAPO, and only the quintiles and the code are mine.</p></div></li>
+</ul>
+</div></section>
+
+<section class="band deep" aria-labelledby="h-ask"><div class="wrap split">
 <h2 id="h-ask">Use one in your study</h2>
 <div><p class="lede">I like to work with other researchers, in English or in Spanish. If one of these could help you, or would with a small change, write to me.</p>
 <p>If one of them ends up in your paper, poster or grant, please cite it. Every tool has the reference ready to copy at the end of its page, with a file for Zotero or EndNote and a line for your acknowledgments.</p>

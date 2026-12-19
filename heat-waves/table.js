@@ -1,5 +1,5 @@
 // Every county and every summer in one table. The heat page and the Tools page offer it as a zip file with a data dictionary.
-import { bundle } from '../assets/download.js';
+import { LICENSE, bundle } from '../assets/download.js';
 import { Store } from './data.js';
 import { toCsv } from './save.js';
 import { longDate } from './words.js';
@@ -37,7 +37,7 @@ export async function everyCounty(store = new Store(new URL('data/', import.meta
 export async function forDownload(store) {
   const { name, csv, dictionary, book } = await everyCounty(store), open = book.through < `${book.last}-09-30`;
   return bundle({ csv, dictionary, words: {
-    name, path: 'heat-waves/', codes: ['county_fips'], title: `Heat waves by county, ${book.first} to ${book.last}`,
+    name, license: LICENSE, path: 'heat-waves/', codes: ['county_fips'], title: `Heat waves by county, ${book.first} to ${book.last}`,
     about: [`How hot every summer since ${book.first} was in ${book.counties.length.toLocaleString('en-US')} counties of the lower 48 states and D.C. One row is one county in one summer.`],
     know: [
       'Each county is compared with itself. A hot day in Denver would be an ordinary day in Houston. To compare places by the same number, use days_90, days_100 or highest_heat_index.',

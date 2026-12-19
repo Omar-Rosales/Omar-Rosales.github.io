@@ -1,11 +1,11 @@
 ---
-pagetitle: "Generador de gráficas de tendencias"
+pagetitle: "Generador de gráficas de tendencias joinpoint"
 description: "Regresión joinpoint en tu navegador. Pega tasas anuales y obtén los años en que cambió cada tendencia, el cambio porcentual anual y una gráfica lista para un artículo. Es gratis y tus números no salen de tu navegador."
 lang: es-MX
 open-graph:
   locale: es_MX
 image: ../assets/img/graficas-de-tendencias-card.png
-image-alt: "Generador de gráficas de tendencias, con las tasas de cáncer colorrectal en hombres y mujeres y el cambio porcentual anual en cada periodo."
+image-alt: "Generador de gráficas de tendencias joinpoint, con las tasas de cáncer colorrectal en hombres y mujeres y el cambio porcentual anual en cada periodo."
 html-math-method: plain
 css: ../trend-charts/charts.css
 include-in-header:
@@ -19,8 +19,8 @@ include-in-header:
 {{< include ../templates/menu-es.html >}}
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
-<h1>Generador de gráficas de tendencias</h1>
-<div><p class="lede">Regresión joinpoint en tu navegador, con gráficas listas para un artículo. Pega tasas anuales y mira cuándo cambió cada tendencia y a qué ritmo. También vuelve a dibujar los resultados del programa Joinpoint del NCI.</p>
+<h1>Generador de gráficas de tendencias joinpoint</h1>
+<div><p class="lede">Regresión joinpoint en tu navegador, con gráficas listas para un artículo. Pega tasas anuales y mira cuándo cambió cada tendencia y a qué ritmo. Es independiente del programa Joinpoint del NCI, y también puede volver a dibujar sus resultados.</p>
 <p class="otherlang"><a href="../trend-charts/index.html" hreflang="en" lang="en">In English</a></p></div>
 </div>
 <noscript><p class="lede">El generador necesita JavaScript, que está desactivado en este navegador.</p></noscript>
@@ -31,14 +31,14 @@ include-in-header:
 <div class="say" id="say" role="status"></div>
 <div class="ways">
 <button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Pegar una tabla</button>
-<button type="button" id="open">Abrir archivos</button><input type="file" id="file" multiple accept=".txt,.csv,.tsv,text/csv,text/plain" hidden aria-label="Archivos con tasas o resultados de Joinpoint">
+<button type="button" id="open">Abrir archivos</button><input type="file" id="file" multiple accept=".txt,.csv,.tsv,text/csv,text/plain" hidden aria-label="Archivos con tasas o con resultados del programa del NCI">
 </div>
 <div class="paste" id="drawer" hidden>
 <label for="paste">Pega aquí las celdas</label>
 <textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="Sexo&#9;Año&#9;Tasa&#9;EE&#10;Hombres&#9;2005&#9;58.4&#9;0.32&#10;Hombres&#9;2006&#9;56.0&#9;0.31"></textarea>
 <p class="help" id="paste-help">Cada fila necesita un año y una tasa. Agrega el error estándar (EE) si lo tienes, y una columna que separe los grupos.</p>
 </div>
-<p class="help">Si usas Joinpoint, abre juntos los archivos de datos y de APC que exportaste. Nada se sube a internet.</p>
+<p class="help">Para volver a dibujar resultados del programa del NCI, abre juntos los archivos de datos y de APC que exportaste. Nada se sube a internet.</p>
 </section>
 
 <section class="picture" aria-labelledby="h-chart">
@@ -71,9 +71,9 @@ include-in-header:
 <details class="settings" id="fitbox"><summary>Cambiar cómo se ajustan las tendencias</summary>
 <div class="fields">
 <p class="whole"><label for="f-choose">Número de puntos de inflexión (joinpoints)</label><select id="f-choose"><option value="wbic">Con el BIC ponderado</option><option value="shuffle">Con prueba de permutación</option><option value="bic">Con el BIC</option><option value="bic3">Con el BIC3</option><option value="mbic">Con el BIC modificado</option><option value="data">Según los datos, BIC o BIC3</option><option value="0">Siempre 0</option><option value="1">Siempre 1</option><option value="2">Siempre 2</option><option value="3">Siempre 3</option><option value="4">Siempre 4</option></select><span class="hint" id="choose-help" hidden>Revuelve las tasas 4,499 veces. Con más de 40 años puede tardar un minuto.</span></p>
-<p class="whole" id="mostbox"><label for="f-most">Máximo de puntos de inflexión</label><select id="f-most"><option value="">El que sugiere Joinpoint</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></p>
+<p class="whole" id="mostbox"><label for="f-most">Máximo de puntos de inflexión</label><select id="f-most"><option value="">El que sugiere el NCI</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></p>
 <p class="whole"><label for="f-least">Mínimo de años antes, entre y después de ellos</label><select id="f-least"><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
-<p class="whole"><label for="f-intervals">Intervalos de 95%</label><select id="f-intervals"><option value="parametric">Con la fórmula usual</option><option value="resampled">Con 5,001 series remuestreadas</option></select><span class="hint">Joinpoint los llama parametric y empirical quantile.</span></p>
+<p class="whole"><label for="f-intervals">Intervalos de 95%</label><select id="f-intervals"><option value="parametric">Con la fórmula usual</option><option value="resampled">Con 5,001 series remuestreadas</option></select><span class="hint">El programa del NCI los llama parametric y empirical quantile.</span></p>
 <p class="whole"><label for="f-recent">Cambio promedio de</label><select id="f-recent"><option value="">Todo el periodo</option><option value="5">Todo y los últimos 5 años</option><option value="10">Todo y los últimos 10 años</option><option value="own">Todo y los años que yo elija</option></select></p>
 <p class="whole" id="spanbox" hidden><label for="f-span">Qué años</label><input id="f-span" autocomplete="off" placeholder="2010 a 2019"></p>
 </div></details>
@@ -133,7 +133,7 @@ Si tus tasas todavía no están ajustadas por edad, empieza por la [calculadora 
 
 [SEER](https://seer.cancer.gov/data/covid-impact.html) y los [CDC](https://www.cdc.gov/united-states-cancer-statistics/public-use/cautionary-notes.html) excluyen 2020 de sus tendencias de incidencia de cáncer, porque ese año muchos diagnósticos se perdieron o se retrasaron. Escribe 2020 en las opciones de la gráfica para hacer lo mismo. El año se sigue viendo como un círculo vacío.
 
-## Cómo abrir resultados de Joinpoint
+## Cómo abrir resultados del programa del NCI
 
 El National Cancer Institute de Estados Unidos calcula sus tendencias de cáncer con el [programa Joinpoint](https://surveillance.cancer.gov/joinpoint/). Si tú también lo usas, esta página puede volver a dibujar sus resultados para un artículo o una presentación.
 
@@ -141,13 +141,13 @@ El National Cancer Institute de Estados Unidos calcula sus tendencias de cáncer
 2. Marca los datos (Data), el APC y el AAPC, y guárdalos como archivos de texto.
 3. Elige Abrir archivos en esta página y selecciona esos archivos juntos.
 
-Las tendencias quedan exactamente como las calculó Joinpoint.
+Las tendencias quedan exactamente como las calculó el programa.
 
 ## Cómo se ajustan las tendencias
 
 La regresión joinpoint traza líneas rectas sobre el logaritmo de las tasas, así que cada línea es un cambio porcentual anual constante, y las líneas tienen que unirse. La página prueba todos los años en los que podrían unirse y se queda con la mejor combinación para cada número de puntos de inflexión.
 
-Después decide cuántos puntos de inflexión valen la pena. Empieza con el BIC ponderado, como lo hace Joinpoint desde la versión 5. El intervalo de 95% de un punto de inflexión tiene los años en los que también podría estar.
+Después decide cuántos puntos de inflexión valen la pena. Empieza con el BIC ponderado, como lo hace el programa del NCI desde la versión 5. El intervalo de 95% de un punto de inflexión tiene los años en los que también podría estar.
 
 ## Lo que puedes cambiar
 
@@ -165,20 +165,20 @@ Las opciones siguen la [documentación del NCI](https://surveillance.cancer.gov/
 ## Cómo se comprobó
 
 - Encuentra los mismos puntos de inflexión y los mismos cambios porcentuales que los [análisis de ejemplo](https://surveillance.cancer.gov/joinpoint/analyses.html) del NCI.
-- Se comparó con 303 tendencias que otros investigadores ajustaron con Joinpoint y compartieron en línea, sobre [muertes por drogas en Estados Unidos](https://github.com/mkiang/drug_mortality_2023) y [cáncer en el Reino Unido](https://github.com/UK-Generations-Study/UK-cancer-trends). Todos los puntos de inflexión son los mismos. Cada cambio porcentual, intervalo y valor p coincide hasta el último dígito impreso.
+- Se comparó con 303 tendencias que otros investigadores ajustaron con el programa del NCI y compartieron en línea, sobre [muertes por drogas en Estados Unidos](https://github.com/mkiang/drug_mortality_2023) y [cáncer en el Reino Unido](https://github.com/UK-Generations-Study/UK-cancer-trends). Todos los puntos de inflexión son los mismos. Cada cambio porcentual, intervalo y valor p coincide hasta el último dígito impreso.
 - Con el salto, encuentra los puntos de inflexión que muestra el NCI [para las muertes por melanoma](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 cuando el salto se estima y 2010 con la razón publicada. Estima la misma razón, 0.94.
 - El BIC ponderado eligió el mismo número de puntos de inflexión en las 253 tendencias que lo usaron. La prueba de permutación eligió el mismo número en 48 de 50, y las otras dos estaban en el límite de la significancia.
 - La página y la versión en Python dan las mismas respuestas con todas las opciones. Unas pruebas automáticas lo revisan en más de 100 series con cada cambio.
 
 ## Lo que no hace
 
-Joinpoint también tiene métodos para encuestas con diseño complejo y para agrupar edades que comparten una tendencia. Esta página no los tiene, y no puede leer los resultados del modelo de salto (jump model) de Joinpoint. Los intervalos por remuestreo difieren un poco de los de Joinpoint, porque los números aleatorios son otros.
+El programa del NCI también tiene métodos para encuestas con diseño complejo y para agrupar edades que comparten una tendencia. Esta página no los tiene, y no puede leer los resultados del modelo de salto (jump model) del programa. Los intervalos por remuestreo difieren un poco de los del NCI, porque los números aleatorios son otros.
 
 Es una herramienta independiente. No es un producto del National Cancer Institute.
 
 ## Lo mismo en Python
 
-La versión en Python trabaja con tablas de pandas, lee los archivos que exporta Joinpoint y dibuja la misma figura con matplotlib.
+La versión en Python trabaja con tablas de pandas, lee los archivos que exporta el programa del NCI y dibuja la misma figura con matplotlib.
 
 ```python
 import pandas as pd
@@ -202,7 +202,7 @@ muertes = fit_trends(tasas, by="sexo", year="año", rate="tasa", se="ee",
 compare_trends(tasas, "sexo", "Hombres", "Mujeres", joinpoints=2,
                year="año", rate="tasa", se="ee")
 
-# O dibuja lo que Joinpoint ya ajustó
+# O dibuja lo que el programa del NCI ya ajustó
 tendencias = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
 ```
 
@@ -232,13 +232,15 @@ tendencias = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
 
 Si te sirvió para un artículo, un cartel o una propuesta, por favor cítala. Así puedo mostrar que el trabajo es útil. Cita también el método, que está en [Fuentes](#fuentes).
 
+Puedes usar, cambiar y compartir el código con la [licencia MIT](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Solo pide conservar el aviso de derechos de autor.
+
 ```{=html}
-<div class="citing" data-title="Generador de gráficas de tendencias" data-path="graficas-de-tendencias/" data-year="2026" data-key="rosales-graficas-de-tendencias">
+<div class="citing" data-title="Generador de gráficas de tendencias joinpoint" data-path="graficas-de-tendencias/" data-year="2026" data-key="rosales-graficas-de-tendencias-joinpoint">
 <div class="chips onwhite" role="group" aria-label="Estilo de la cita"><button type="button" value="first" aria-pressed="true">Vancouver</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
-<p class="ref">Rosales O. Generador de gráficas de tendencias [Internet]. 2026. Disponible en: https://omar-rosales.github.io/graficas-de-tendencias/</p>
+<p class="ref">Rosales O. Generador de gráficas de tendencias joinpoint [Internet]. 2026. Disponible en: https://omar-rosales.github.io/graficas-de-tendencias/</p>
 <p class="links"><button type="button" class="more" data-copy=".ref">Copiar</button><button type="button" class="more" data-ris>Archivo para Zotero o EndNote</button></p>
 <h3>Para tus agradecimientos</h3>
-<p class="thanks">Agradecemos a Omar Rosales, MPH, MS, por el generador de gráficas de tendencias que usamos en este estudio.</p>
+<p class="thanks">Agradecemos a Omar Rosales, MPH, MS, por el generador de gráficas de tendencias joinpoint que usamos en este estudio.</p>
 <p class="links"><button type="button" class="more" data-copy=".thanks">Copiar</button></p>
 </div>
 <script type="module" src="../assets/cite.js"></script>

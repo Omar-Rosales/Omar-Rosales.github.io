@@ -8,6 +8,8 @@
 
 Your table stays on your computer. Only the heat files of the states and years in it are downloaded. For a computer
 without internet, download the folder heat-waves/data once and pass its path as `source`.
+
+Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
 import gzip
 import json

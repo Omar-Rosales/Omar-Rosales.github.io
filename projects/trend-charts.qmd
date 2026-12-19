@@ -1,15 +1,15 @@
 ---
-title: "Trend chart maker"
-short: "Trend charts"
+title: "Joinpoint trend chart maker"
+short: "Joinpoint trend charts"
 description: "Joinpoint regression in the browser, with a Python twin. It finds when a disease rate changed course and draws a chart ready for a paper."
 order: 0.5
 tool: true
 trend-chart: true
 live: "trend-charts/index.html"
-live-label: "Open the chart maker"
+live-label: "Open the joinpoint tool"
 live-es: "graficas-de-tendencias/index.html"
 image: ../assets/img/trend-charts-card.png
-image-alt: "Trend chart maker, with a chart of colorectal cancer rates for men and women and the percent change per year in each period."
+image-alt: "Joinpoint trend chart maker, with a chart of colorectal cancer rates for men and women and the percent change per year in each period."
 place: "Any place with yearly rates"
 themes: [Informatics, Registries]
 data: "Yearly rates that you bring, or results from NCI's Joinpoint program"

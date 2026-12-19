@@ -7,8 +7,11 @@ import { zip } from './zip.js';
 // dictionary: [{ column, meaning, unit, values, example }]
 export const dictionaryCsv = list => toCsv([['column', 'what_it_means', 'unit_or_type', 'possible_values', 'example'], ...list.map(d => [d.column, d.meaning, d.unit, d.values, d.example].map(v => String(v ?? '')))]);
 
+// For the data that this site gives away. Somebody's own results have no license here.
+export const LICENSE = 'These files are under Creative Commons Attribution 4.0 International (CC BY 4.0). You may use, change and share them, also in commercial work, if you give credit as below and say what you changed. https://creativecommons.org/licenses/by/4.0/';
+
 // codes are the columns that have to stay text, because they can begin with a zero
-export function readMe({ title, about, know, sources, name, path, codes, also = [] }, day = new Date()) {
+export function readMe({ title, about, know, sources, name, path, codes, license, also = [] }, day = new Date()) {
   const cite = reference({ title, path, kind: 'data', year: String(day.getFullYear()), key: name }, day, false).first;
   const list = lines => lines.map(l => `- ${l}`);
   return [title.toUpperCase(), '', ...about, '',
@@ -17,6 +20,7 @@ export function readMe({ title, about, know, sources, name, path, codes, also = 
     'HOW TO OPEN IT', ...list([`Excel: choose Data, then From Text/CSV, and set ${codes.join(' and ')} to Text. Otherwise the codes lose a zero at the start.`,
       `Python: pd.read_csv("${name}.csv", dtype={${codes.map(c => `"${c}": str`).join(', ')}})`, `R: readr::read_csv("${name}.csv", col_types = readr::cols(${codes.map(c => `${c} = "c"`).join(', ')}))`]), '',
     'WHERE IT COMES FROM', ...list(sources), `- How it was made and checked: https://omar-rosales.github.io/${path}`, '',
+    ...(license ? ['LICENSE', `- ${license}`, ''] : []),
     'HOW TO CITE IT', cite, ...(also.length ? ['Please cite these as well:', ...list(also)] : []), '',
     'QUESTIONS', 'Omar Rosales, omar.rosales@cuanschutz.edu', ''].join('\r\n');
 }

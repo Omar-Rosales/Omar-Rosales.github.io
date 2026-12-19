@@ -29,3 +29,21 @@ test('every tool says how to cite it, with its own address', () => {
     assert.ok([...page.matchAll(/^## (.+)$/gm)].some(m => (m[1].match(/\{#([a-z-]+)\}/)?.[1] ?? m[1].toLowerCase().replaceAll(' ', '-')) === under), `${folder} points to #${under}`);
   }
 });
+
+test('every tool says what people may do with it', () => {
+  const folders = [...read('_quarto.yml').matchAll(/"([a-z-]+)\/index\.qmd"/g)].map(m => m[1]), repo = 'https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/';
+  for (const folder of folders) {
+    const page = read(`${folder}/index.qmd`), cite = page.slice(page.indexOf('{#cite}'));
+    assert.ok(cite.includes(`](${repo}LICENSE)`), `${folder} names the license of the code`);
+    if (page.includes('/releases/download/')) assert.match(cite, folder === 'drive-times' ? /opendatacommons\.org\/licenses\/odbl/ : /creativecommons\.org\/licenses\/by\/4\.0/, `${folder} names the license of the data`);
+  }
+  assert.match(read('LICENSE'), /^MIT License\n\nCopyright \(c\) 2026 Omar Rosales\n/);
+  assert.match(read('LICENSE-DATA'), /^Attribution 4\.0 International\n/);
+  assert.match(read('drive-times/LICENSE-DATA'), /^## ODC Open Database License \(ODbL\)\n/);
+});
+
+test('every Python file that people save has its copyright line', () => {
+  const files = [...read('tools.qmd').matchAll(/blob\/main\/([a-z_/-]+\.py)"/g)].map(m => m[1]);
+  assert.ok(files.length >= 11, String(files.length));
+  for (const file of files) assert.match(read(file).slice(0, 2600), /\nCopyright \(c\) 2026 Omar Rosales\. (MIT License|Licencia MIT), https:\/\/github\.com\/Omar-Rosales\/omar-rosales\.github\.io\/blob\/main\/LICENSE\n"""/, file);
+});

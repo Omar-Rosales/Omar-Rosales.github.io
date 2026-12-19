@@ -5,6 +5,8 @@ from datetime import date
 import pandas as pd
 from share import SITE
 
+LICENCIA = ["El índice es de CONAPO, y esta licencia no lo incluye. Cítalo siempre como la fuente.",
+            "Lo que se hizo para este sitio, como los quintiles y el diccionario, está bajo Creative Commons Atribución 4.0 Internacional (CC BY 4.0). Puedes usarlo, cambiarlo y compartirlo, también con fines comerciales, si das crédito como se dice abajo. https://creativecommons.org/licenses/by/4.0/deed.es"]
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 
 
@@ -26,6 +28,7 @@ def leeme(title, about, files, know, sources, path, codes):
              "LO QUE HAY QUE SABER", *(f"- {k}" for k in know), "",
              "CÓMO ABRIRLO", f"- Excel: elige Datos, luego De texto/CSV, y pon {' y '.join(codes)} como Texto. Si no, las claves pierden el cero del inicio.", f'- Python: pd.read_csv("{first}", dtype={{{kinds}}})', f'- R: readr::read_csv("{first}", col_types = readr::cols({cols}))', "",
              "DE DÓNDE VIENE", *(f"- {s}" for s in sources), f"- Cómo se preparó: {SITE}{path}", "",
+             "LICENCIA", *(f"- {l}" for l in LICENCIA), "",
              "CÓMO CITARLO", f"Rosales O. {title}. {day.year}. Consultado el {day.day} de {MESES[day.month - 1]} de {day.year}. {SITE}{path}", "Cita también a CONAPO como la fuente del índice.", "",
              "PREGUNTAS", "Omar Rosales, omar.rosales@cuanschutz.edu", ""]
     return "\ufeff" + "\r\n".join(lines)

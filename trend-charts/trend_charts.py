@@ -12,6 +12,8 @@ This is joinpoint regression: straight lines on the log scale that meet at the
 joinpoints. It follows the methods that the National Cancer Institute documents
 for its Joinpoint program. To draw results that Joinpoint has already worked out,
 use read_joinpoint.
+
+Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 // Every forecast in one table, next to the number that came. The flu page and the Tools page offer it as a zip file with a data dictionary.
-import { bundle } from '../assets/download.js';
+import { LICENSE, bundle } from '../assets/download.js';
 import { unzip } from '../heat-waves/data.js';
 import { toCsv } from '../trend-charts/save.js';
 import { longDate } from '../heat-waves/words.js';
@@ -36,7 +36,7 @@ export async function everyForecast(base = new URL('./', import.meta.url), get =
 export async function forDownload(base, get) {
   const { name, csv, dictionary, book } = await everyForecast(base, get);
   return bundle({ csv, dictionary, words: {
-    name, path: 'flu-forecast/', codes: ['place_code'], title: 'Flu forecasts by state, 2023 to now',
+    name, license: LICENSE, path: 'flu-forecast/', codes: ['place_code'], title: 'Flu forecasts by state, 2023 to now',
     about: ['Weekly forecasts of hospital admissions with confirmed flu for the country, every state, D.C. and Puerto Rico, and the number that came. One row is one place in one week, as it was forecast one to four weeks before.'],
     know: [
       `The live forecasts begin with the week of ${longDate(book.live)}. Only they are a fair test, because the model was designed with the earlier weeks in view.`,

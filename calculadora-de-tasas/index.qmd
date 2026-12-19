@@ -155,6 +155,8 @@ Es una herramienta independiente. No es un producto del National Cancer Institut
 
 Si te sirvió para un artículo, un cartel o una propuesta, por favor cítala. Así puedo mostrar que el trabajo es útil. Cita también el método, que está en [Fuentes](#fuentes).
 
+Puedes usar, cambiar y compartir el código con la [licencia MIT](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Solo pide conservar el aviso de derechos de autor.
+
 ```{=html}
 <div class="citing" data-title="Calculadora de tasas" data-path="calculadora-de-tasas/" data-year="2026" data-key="rosales-calculadora-de-tasas">
 <div class="chips onwhite" role="group" aria-label="Estilo de la cita"><button type="button" value="first" aria-pressed="true">Vancouver</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
