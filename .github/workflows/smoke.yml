@@ -1,0 +1,59 @@
+name: Find the smoke days
+on:
+  push:
+    branches: [readi-build]
+    paths: ["smoke/run.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      years: ${{ steps.years.outputs.years }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: years
+        run: echo "years=$(cat smoke/run.txt)" >> "$GITHUB_OUTPUT"
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        year: ${{ fromJSON(needs.plan.outputs.years) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install --quiet numpy pandas requests pyshp shapely
+          python smoke/build.py ${{ matrix.year }} results
+      - uses: actions/upload-artifact@v6
+        with:
+          name: smoke-${{ matrix.year }}
+          path: results
+          retention-days: 14
+  finish:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download ${{ github.run_id }} --pattern "smoke-*" --dir got
+          mkdir -p smoke/raw; cp got/*/nation-*.csv smoke/raw/
+          pip install --quiet numpy
+          python - <<'PY'
+          import glob, numpy as np, os
+          for f in sorted(glob.glob("got/*/smoke-*.npz")):
+              z = np.load(f); y = f[-8:-4]; np.savez_compressed(f"smoke/raw/county-{y}.npz", county=z["county"], counties=z["counties"], first=z["first"])
+              print(y, z["tract"].shape, os.path.getsize(f) // 1000, "KB with tracts,", os.path.getsize(f"smoke/raw/county-{y}.npz") // 1000, "KB for counties")
+          PY
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add smoke/raw; git commit -q -m "Save the smoke days of the counties"; git pull -q --rebase; git push -q
