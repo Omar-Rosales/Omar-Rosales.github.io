@@ -33,11 +33,11 @@ def as_csv(table):
     return out.getvalue().encode("utf-8")
 
 
-def write_zip(path, tables, book, **words):
+def write_zip(target, tables, book, **words):
     """tables: {file name: (what it is, the table or its bytes)}. book: the data dictionary as a table."""
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name, (_, table) in tables.items():
             z.writestr(name, table if isinstance(table, bytes) else as_csv(table))
         z.writestr("data-dictionary.csv", as_csv(book))
         z.writestr("read-me.txt", read_me(files={n: w for n, (w, _) in tables.items()}, **words).encode("utf-8"))
-    return path.stat().st_size
+    return target.stat().st_size
