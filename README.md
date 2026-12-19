@@ -137,6 +137,10 @@ The pages are `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index
 
 Sentences that the scripts make, such as messages and the methods paragraph, are side by side in `words.js`. If you add one in English and forget the Spanish, a test fails. The menu and the footer of the two pages are translated in `templates/menu-es.html`.
 
+## How people cite the tools
+
+Each tool page ends with a box that gives its reference. The box holds the title, the address and the year, and `assets/cite.js` writes the reference, the file for Zotero or EndNote and the copy buttons. `CITATION.cff` gives GitHub the reference for everything together. When a tool gets a DOI, add it in both places.
+
 ## Add a paper
 
 Copy an entry in `data/publications.yml` to the top of the list and fill it in. The page, the chart, the filters and the totals update themselves. Add `home: true` to show the paper on the home page.

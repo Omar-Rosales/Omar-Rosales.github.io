@@ -191,3 +191,19 @@ The code that makes the numbers is [in the same place](https://github.com/Omar-R
 For wet bulb globe temperature and other measures from 2000 to 2020, see [Spangler and others, 2022](https://doi.org/10.1038/s41597-022-01405-3).
 
 This tool grew out of my [pilot study of extreme heat in Houston](../projects/houston-heat.qmd).
+
+## Cite this tool {#cite}
+
+If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the climate data as well, which you find under [Data and credit](#data-and-credit).
+
+```{=html}
+<div class="citing" data-title="Heat wave finder" data-path="heat-waves/" data-year="2026" data-key="rosales-heat-wave-finder">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Heat wave finder. 2026. https://omar-rosales.github.io/heat-waves/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the heat wave finder used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

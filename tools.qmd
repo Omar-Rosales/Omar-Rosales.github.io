@@ -76,6 +76,7 @@ html-math-method: plain
 <section class="band" aria-labelledby="h-ask"><div class="wrap split">
 <h2 id="h-ask">Use one in your study</h2>
 <div><p class="lede">I like to work with other researchers, in English or in Spanish. If one of these could help you, or would with a small change, write to me.</p>
+<p>If one of them ends up in your paper, poster or grant, please cite it. Every tool has the reference ready to copy at the end of its page, with a file for Zotero or EndNote and a line for your acknowledgments.</p>
 <p class="links"><a class="more" href="mailto:omar.rosales@cuanschutz.edu">omar.rosales@cuanschutz.edu</a></p></div>
 </div></section>
 

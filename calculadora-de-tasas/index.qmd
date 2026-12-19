@@ -150,3 +150,19 @@ Es una herramienta independiente. No es un producto del National Cancer Institut
 - Tiwari RC, Clegg LX, Zou Z. [Efficient interval estimation for age-adjusted cancer rates](https://doi.org/10.1177/0962280206070621). *Stat Methods Med Res.* 2006;15(6):547-569.
 - Poblaciones estándar del [programa SEER](https://seer.cancer.gov/stdpopulations/). El estándar mundial de la OMS y el de Estados Unidos están por año de edad.
 :::
+
+## Cómo citar esta herramienta {#cite}
+
+Si te sirvió para un artículo, un cartel o una propuesta, por favor cítala. Así puedo mostrar que el trabajo es útil. Cita también el método, que está en [Fuentes](#fuentes).
+
+```{=html}
+<div class="citing" data-title="Calculadora de tasas" data-path="calculadora-de-tasas/" data-year="2026" data-key="rosales-calculadora-de-tasas">
+<div class="chips onwhite" role="group" aria-label="Estilo de la cita"><button type="button" value="first" aria-pressed="true">Vancouver</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Calculadora de tasas [Internet]. 2026. Disponible en: https://omar-rosales.github.io/calculadora-de-tasas/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copiar</button><button type="button" class="more" data-ris>Archivo para Zotero o EndNote</button></p>
+<h3>Para tus agradecimientos</h3>
+<p class="thanks">Agradecemos a Omar Rosales, MPH, MS, por la calculadora de tasas que usamos en este estudio.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copiar</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

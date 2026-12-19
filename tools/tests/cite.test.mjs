@@ -1,0 +1,31 @@
+// Checks the references that the tools give: node --test tools/tests/*.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { reference } from '../../assets/cite.js';
+
+const root = new URL('../../', import.meta.url), read = name => readFileSync(new URL(name, root), 'utf8');
+const day = new Date(2027, 0, 5), tool = { title: 'Heat wave finder', path: 'heat-waves/', year: '2026', key: 'rosales-heat-wave-finder' };
+
+test('a reference reads well in every style', () => {
+  const en = reference(tool, day, false), es = reference({ ...tool, title: 'Calculadora de tasas', path: 'calculadora-de-tasas/' }, day, true);
+  assert.equal(en.first, 'Rosales O. Heat wave finder. 2026. Accessed January 5, 2027. https://omar-rosales.github.io/heat-waves/');
+  assert.equal(en.apa, 'Rosales, O. (2026). Heat wave finder [Web application]. https://omar-rosales.github.io/heat-waves/');
+  assert.equal(es.first, 'Rosales O. Calculadora de tasas [Internet]. 2026 [citado el 5 de enero de 2027]. Disponible en: https://omar-rosales.github.io/calculadora-de-tasas/');
+  assert.match(en.bibtex, /^@misc\{rosales-heat-wave-finder,\n  author = \{Rosales, Omar\},/);
+  assert.match(en.ris, /^TY  - COMP\r\nAU  - Rosales, Omar\r\n.*Y2  - 2027\/01\/05\r\n.*ER  - \r\n$/s);
+  assert.match(reference({ ...tool, kind: 'data' }, day, false).apa, /\[Data set\]/);
+});
+
+test('every tool says how to cite it, with its own address', () => {
+  const folders = [...read('_quarto.yml').matchAll(/"([a-z-]+)\/index\.qmd"/g)].map(m => m[1]);
+  assert.ok(folders.length >= 6);
+  for (const folder of folders) {
+    const page = read(`${folder}/index.qmd`), box = page.match(/<div class="citing" data-title="([^"]+)" data-path="([^"]+)"[^>]*data-year="(\d{4})" data-key="([^"]+)">/);
+    assert.ok(box, folder);
+    assert.equal(box[2], `${folder}/`);
+    assert.ok(page.includes(`Rosales O. ${box[1]}`) && page.includes(`https://omar-rosales.github.io/${folder}/</p>`), folder);
+    const under = page.slice(page.indexOf('{#cite}')).match(/\]\(#([a-z-]+)\)/)[1];
+    assert.ok([...page.matchAll(/^## (.+)$/gm)].some(m => m[1].toLowerCase().replaceAll(' ', '-') === under), `${folder} points to #${under}`);
+  }
+});

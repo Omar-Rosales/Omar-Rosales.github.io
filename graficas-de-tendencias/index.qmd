@@ -180,3 +180,19 @@ tendencias = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
 - Clegg LX, Hankey BF, Tiwari R, Feuer EJ, Edwards BK. [Estimating average annual per cent change in trend analysis](https://doi.org/10.1002/sim.3733). *Stat Med.* 2009;28(29):3670-3682.
 - El ejemplo usa los [datos de muestra](https://surveillance.cancer.gov/joinpoint/example.html) que el NCI da con Joinpoint, de los registros SEER.
 :::
+
+## Cómo citar esta herramienta {#cite}
+
+Si te sirvió para un artículo, un cartel o una propuesta, por favor cítala. Así puedo mostrar que el trabajo es útil. Cita también el método, que está en [Fuentes](#fuentes).
+
+```{=html}
+<div class="citing" data-title="Generador de gráficas de tendencias" data-path="graficas-de-tendencias/" data-year="2026" data-key="rosales-graficas-de-tendencias">
+<div class="chips onwhite" role="group" aria-label="Estilo de la cita"><button type="button" value="first" aria-pressed="true">Vancouver</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Generador de gráficas de tendencias [Internet]. 2026. Disponible en: https://omar-rosales.github.io/graficas-de-tendencias/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copiar</button><button type="button" class="more" data-ris>Archivo para Zotero o EndNote</button></p>
+<h3>Para tus agradecimientos</h3>
+<p class="thanks">Agradecemos a Omar Rosales, MPH, MS, por el generador de gráficas de tendencias que usamos en este estudio.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copiar</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

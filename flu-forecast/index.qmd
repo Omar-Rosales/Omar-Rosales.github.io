@@ -130,3 +130,19 @@ table.xs("08", level="location")
 ## Data and credit
 
 The counts come from CDC’s [National Healthcare Safety Network](https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/mpgq-jmmr/about_data), in the version that CDC prepares for [FluSight](https://github.com/cdcepi/FluSight-forecast-hub), its yearly forecasting exercise. The baseline and the combined forecast are FluSight’s own, and the error is the weighted interval score that FluSight uses, per 100,000 people.
+
+## Cite this tool {#cite}
+
+If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the CDC’s data as well, which you find under [Data and credit](#data-and-credit).
+
+```{=html}
+<div class="citing" data-title="Flu forecast" data-path="flu-forecast/" data-year="2026" data-key="rosales-flu-forecast">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Flu forecast. 2026. https://omar-rosales.github.io/flu-forecast/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the flu forecast used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

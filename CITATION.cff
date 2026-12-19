@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If one of these tools or data files helped your work, please cite it. Each tool's page has a reference of its own at https://omar-rosales.github.io/tools.html."
+type: software
+title: "Free tools and data for health research"
+abstract: "A heat wave finder, a flu forecast, a rate calculator and a trend chart maker, with the Python code and the data behind them."
+authors:
+  - family-names: Rosales
+    given-names: Omar
+    orcid: "https://orcid.org/0000-0002-7045-6447"
+url: "https://omar-rosales.github.io/tools.html"
+repository-code: "https://github.com/Omar-Rosales/omar-rosales.github.io"
+date-released: "2026-12-18"
+keywords: [epidemiology, public health, age-adjusted rates, trend analysis, heat waves, influenza forecasting]

@@ -173,3 +173,19 @@ trends = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
 - Clegg LX, Hankey BF, Tiwari R, Feuer EJ, Edwards BK. [Estimating average annual per cent change in trend analysis](https://doi.org/10.1002/sim.3733). *Stat Med.* 2009;28(29):3670-3682.
 - The example uses the [sample data](https://surveillance.cancer.gov/joinpoint/example.html) that NCI gives with Joinpoint, from the SEER registries.
 :::
+
+## Cite this tool {#cite}
+
+If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the method as well, which you find under [Sources](#sources).
+
+```{=html}
+<div class="citing" data-title="Trend chart maker" data-path="trend-charts/" data-year="2026" data-key="rosales-trend-chart-maker">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Trend chart maker. 2026. https://omar-rosales.github.io/trend-charts/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the trend chart maker used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

@@ -71,7 +71,7 @@ const english = {
   onlyAges: ages => `These rates cover ${ages} only. Compare them only with rates for the same ages.`,
   oneFlagged: name => `Only ${name} is flagged. If you also give a total, readers can subtract the other groups to find its count. Leave out the total or hold back a second group.`,
   swapped: name => `${name} has an age group with more cases than people. Check that the two columns are not swapped.`,
-  methods: (per, standard, groups, ages, percent, tiwari, hidden) => `Rates are per ${per} and were age-adjusted by the direct method to ${standard}, using ${groups} age ${groups === 1 ? 'group' : 'groups'}${ages ? ', for ' + ages : ''}. The ${percent} confidence intervals use the gamma method of Fay and Feuer (1997)${tiwari ? ' as modified by Tiwari and colleagues (2006)' : ''}.${hidden ? ` Counts ${hidden} and the rates based on them are not shown.` : ''}`,
+  methods: (per, standard, groups, ages, percent, tiwari, hidden) => `Rates are per ${per} and were age-adjusted by the direct method to ${standard}, using ${groups} age ${groups === 1 ? 'group' : 'groups'}${ages ? ', for ' + ages : ''}. They were worked out with the Rate Calculator (Rosales, 2026, omar-rosales.github.io/rate-calculator). The ${percent} confidence intervals use the gamma method of Fay and Feuer (1997)${tiwari ? ' as modified by Tiwari and colleagues (2006)' : ''}.${hidden ? ` Counts ${hidden} and the rates based on them are not shown.` : ''}`,
 
   // the table that people take with them
   heads: (per, percent) => ['Group', 'Cases', 'Population', `Crude rate per ${per}`, `Age-adjusted rate per ${per}`, `${percent} CI low`, `${percent} CI high`, 'Standard error', 'Note'],
@@ -145,7 +145,7 @@ const spanish = {
   onlyAges: ages => `Estas tasas solo abarcan a ${ages}. Compáralas solo con tasas de las mismas edades.`,
   oneFlagged: name => `El único grupo marcado es ${name}. Si también das un total, los lectores pueden restar los otros grupos y averiguar su conteo. Omite el total o reserva también un segundo grupo.`,
   swapped: name => `En ${name} hay un grupo de edad con más casos que personas. Revisa que las dos columnas no estén invertidas.`,
-  methods: (per, standard, groups, ages, percent, tiwari, hidden) => `Las tasas son por ${per} habitantes y se ajustaron por edad con el método directo, con ${standard} y ${count(groups, 'grupo', 'grupos')} de edad${ages ? ', en ' + ages : ''}. Los intervalos de confianza de ${percent} se calcularon con el método gamma de Fay y Feuer (1997)${tiwari ? ', con la modificación de Tiwari y colaboradores (2006)' : ''}.${hidden ? ` No se muestran los conteos ${hidden} ni las tasas basadas en ellos.` : ''}`,
+  methods: (per, standard, groups, ages, percent, tiwari, hidden) => `Las tasas son por ${per} habitantes y se ajustaron por edad con el método directo, con ${standard} y ${count(groups, 'grupo', 'grupos')} de edad${ages ? ', en ' + ages : ''}. Se calcularon con la Calculadora de tasas (Rosales, 2026, omar-rosales.github.io/calculadora-de-tasas). Los intervalos de confianza de ${percent} se calcularon con el método gamma de Fay y Feuer (1997)${tiwari ? ', con la modificación de Tiwari y colaboradores (2006)' : ''}.${hidden ? ` No se muestran los conteos ${hidden} ni las tasas basadas en ellos.` : ''}`,
 
   heads: (per, percent) => ['Grupo', 'Casos', 'Población', `Tasa cruda por ${per}`, `Tasa ajustada por edad por ${per}`, `IC${percent} inferior`, `IC${percent} superior`, 'Error estándar', 'Nota'],
   suppressed: 'Suprimido',
