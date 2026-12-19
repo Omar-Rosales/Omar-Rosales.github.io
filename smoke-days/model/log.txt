@@ -1,0 +1,19 @@
+2011 365 days, {'medium': 6.17, 'heavy': 0.99, 'any': 31.95} without a file: []
+2012 366 days, {'medium': 6.7, 'heavy': 0.67, 'any': 39.14} without a file: ['2012-10-07']
+2013 365 days, {'medium': 3.86, 'heavy': 0.44, 'any': 27.37} without a file: []
+2014 365 days, {'medium': 4.51, 'heavy': 0.94, 'any': 18.48} without a file: []
+2015 365 days, {'medium': 7.06, 'heavy': 1.92, 'any': 24.42} without a file: ['2015-06-02', '2015-08-20']
+2016 366 days, {'medium': 2.04, 'heavy': 0.2, 'any': 20.11} without a file: ['2016-03-06', '2016-11-12']
+2017 365 days, {'medium': 5.15, 'heavy': 1.55, 'any': 31.55} without a file: []
+2018 365 days, {'medium': 9.47, 'heavy': 3.53, 'any': 31.74} without a file: []
+2019 365 days, {'medium': 5.33, 'heavy': 1.19, 'any': 31.21} without a file: []
+2020 366 days, {'medium': 14.72, 'heavy': 6.67, 'any': 42.23} without a file: []
+2021 365 days, {'medium': 27.63, 'heavy': 9.41, 'any': 82.53} without a file: []
+2022 365 days, {'medium': 13.36, 'heavy': 0.62, 'any': 104.63} without a file: []
+2023 365 days, {'medium': 39.51, 'heavy': 7.03, 'any': 147.08} without a file: []
+2024 366 days, {'medium': 14.4, 'heavy': 1.45, 'any': 121.01} without a file: []
+2025 365 days, {'medium': 11.28, 'heavy': 1.98, 'any': 89.65} without a file: []
+2026 352 days, {'medium': 22.04, 'heavy': 2.47, 'any': 110.82} without a file: []
+smoke-days-counties 50,288 rows, 0.3 MB
+smoke-days-tracts 1,341,568 rows, 5.0 MB
+smoke-days-daily 3,457,703 rows, 8.9 MB

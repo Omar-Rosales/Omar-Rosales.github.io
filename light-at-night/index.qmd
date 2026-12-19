@@ -1,0 +1,206 @@
+---
+pagetitle: "Light at night finder"
+description: "How bright the nights are in every U.S. county and census tract, as satellites have seen them since 1992. Look up a place, or add light to your own list. Free, and your data stays in your browser."
+image: ../assets/img/light-at-night-card.png
+image-alt: "Map of the census tracts of Travis County, Texas. Austin glows in yellow in the middle, and the hills west of it are dark violet."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat-waves/heat.css
+  - ../places/places.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="preload" href="data/index.json" as="fetch" crossorigin><link rel="preload" href="data/counties.gz" as="fetch" crossorigin><link rel="preload" href="../places/data/counties.gz" as="fetch" crossorigin>
+      <link rel="modulepreload" href="../places/page.js"><link rel="modulepreload" href="../places/list.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/chart.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="match.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Light at night finder</h1>
+<p class="lede">How bright the nights are where people live, as satellites have seen them since 1992. Look up a county, or <a href="#add">add light to your own list</a> of places and years.</p>
+</div>
+<noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
+
+<div class="heat" id="heat">
+<section class="sheet" aria-labelledby="h-county">
+<h2 id="h-county"><label for="county">Find a county</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County name or ZIP code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
+<p class="measure"><label for="measure">Show</label><select id="measure"><option value="light">Measured light, 2012 to 2024</option><option value="long">Long record, 1992 to 2025</option></select></p>
+<p class="answer" id="answer" role="status"></p>
+<p id="records"></p>
+<table class="weeks">
+<thead><tr id="spans"><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr></thead>
+<tbody id="numbers"><tr><th scope="row">Nanowatts</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Rank among Americans, 0 to 100</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Rank in the long record</th><td>&nbsp;</td><td></td></tr></tbody>
+</table>
+</section>
+
+<section class="country" aria-labelledby="h-map">
+<div class="maphead">
+<h2 id="h-map">Census tracts</h2>
+<div class="chips" id="view" role="group" aria-label="What the map shows"><button type="button" value="county" aria-pressed="true">This county</button><button type="button" value="country" aria-pressed="false">Whole country</button></div>
+</div>
+<div class="mapbox"><canvas id="map" role="img" aria-label="Map of the census tracts of the county. The text below says how many people live in the brightest and the darkest places."></canvas><canvas id="country" role="img" aria-label="Map of the lower 48 states. Each dot has the color of the county under it. The search box gives the same numbers in words." hidden></canvas><div class="tip" id="maptip" hidden></div></div>
+<div class="scale" id="scale" aria-hidden="true"><i></i><ol></ol></div>
+<p id="mapsay" role="status"></p>
+<div class="years"><button type="button" class="btn-line" id="play" aria-label="Play all years">Play</button>
+<div class="strip"><svg id="strip" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="year" min="0" max="12" value="12" step="1" aria-label="Year"><p aria-hidden="true"><span id="firstyear">2012</span><span id="lastyear">2024</span></p></div></div>
+</section>
+
+<section class="paper" aria-label="Charts of the county">
+<div class="one">
+<h2 id="h-line">The county over the years</h2>
+<p class="soft" id="linesay"></p>
+<div class="plot"><div id="line" role="img" aria-label="Light at night in every year"></div><div class="tip" id="linetip" hidden></div></div>
+<p class="save"><button type="button" id="saveyears">Save the picture</button><button type="button" id="savenumbers">Save the numbers</button></p>
+</div>
+<div class="one">
+<h2 id="h-tenths">How bright its neighborhoods are</h2>
+<p class="soft">The country cut into ten equal groups of people, from the darkest nights to the brightest, and how many people of this county are in each. The dotted line is what every group would have if the county were like the country.</p>
+<div class="plot"><div id="tenths" role="img" aria-label="People of the county by the light of their neighborhood"></div></div>
+<p class="save"><button type="button" id="savesecond">Save the picture</button></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">What the number means</h2>
+<p>It is the light that a satellite sees at night where the average person of the place lives. The unit is the nanowatt per square centimeter and steradian, or nanowatt for short.</p>
+<p>For a feeling of the scale, half of all Americans live under less than 17 nanowatts. The Las Vegas Strip has more than 700.</p>
+<p>A rank of 80 means that it is brighter there than where 80% of Americans live.</p>
+<p id="limit"></p>
+</section>
+</div>
+</div></header>
+
+<section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
+<div class="say">
+<h2 id="h-add">Add it to your own data</h2>
+<p>Do you have patients, participants or study sites with a place and a year? Paste the list here. Every row gets the light of its neighborhood in the years that you choose.</p>
+<p>The place can be a census tract of 2000, 2010 or 2020, a block group, a county or a ZIP code. The page works out which one it is.</p>
+<p>Your list stays in this browser. The page only asks this website for the light of the states in it.</p>
+</div>
+<div class="work">
+<p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
+<textarea id="list" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="id, tract, year&#10;1, 08031001701, 2019"></textarea>
+<p class="open"><button type="button" class="second" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><span id="opened"></span></p>
+<p id="listsay" role="status"></p>
+<div id="columns" hidden>
+<div class="fields">
+<p><label for="place">Place</label><select id="place"></select></p>
+<p id="kindbox" hidden><label for="kind">The codes are</label><select id="kind"></select></p>
+<p><label for="when">Year</label><select id="when"></select></p>
+<p id="onebox" hidden><label for="one">Year for every row</label><select id="one"></select></p>
+<p><label for="record">Record</label><select id="record"><option value="light">Measured light, 2012 to 2024</option><option value="long">Long record, 1992 to 2025, ranks only</option></select></p>
+<p><label for="window">Take the light</label><select id="window"><option value="same">of the same year</option><option value="1">of the year before</option><option value="5">of the 5 years before, averaged</option><option value="10">of the 10 years before, averaged</option></select></p>
+</div>
+<p><button type="button" class="go" id="go">Add the light</button></p>
+</div>
+<div id="result" hidden>
+<h3 id="resultsay" role="status"></h3>
+<p id="nearsay" hidden></p>
+<div class="scroll"><table id="preview"><thead></thead><tbody></tbody></table></div>
+<p id="more"></p>
+<p><button type="button" class="go" id="take">Download the file</button></p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p><button type="button" class="second" id="copy">Copy this text</button></p>
+</div>
+</div>
+</div></section>
+<script type="module" src="page.js"></script>
+```
+
+## Download the data {#download}
+
+Every zip file has the data, a data dictionary that explains every column, and a read-me.
+
+```{=html}
+<ul class="files" id="files">
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-counties.zip" data-file="light-counties">Counties</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2020.zip" data-file="light-tracts-2020">Census tracts of 2020</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2010.zip" data-file="light-tracts-2010">Census tracts of 2010</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2000.zip" data-file="light-tracts-2000">Census tracts of 2000</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-zip-codes.zip" data-file="light-zip-codes">ZIP codes</a> <span></span></li>
+</ul>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+```
+
+## How it works
+
+1. **The light** comes from satellites that photograph the Earth at night. Researchers put the clear and moonless nights of a year together into one picture.
+2. **The people** come from the census. Every census block, about the size of a city block, has the light of the pixel over it and counts with the people who live there.
+3. **The value of a place** is the average over its people. Empty land at the edge of a county does not make it darker.
+4. **The rank** compares a place with the census tracts where all Americans live, in the same year.
+
+There are two records, because no satellite has worked the whole time.
+
+```{=html}
+<table class="plain">
+<thead><tr><th scope="col"></th><th scope="col">Measured light</th><th scope="col">Long record</th></tr></thead>
+<tbody>
+<tr><th scope="row">Years</th><td>2012 to 2024</td><td>1992 to 2025</td></tr>
+<tr><th scope="row">Size of a pixel</th><td>500 m</td><td>1 km</td></tr>
+<tr><th scope="row">Gives</th><td>Nanowatts and ranks</td><td>Ranks</td></tr>
+<tr><th scope="row">Good for</th><td>Most studies</td><td>Years before 2012</td></tr>
+</tbody>
+</table>
+```
+
+## How it was checked
+
+- The people in the blocks add up to the official count of all three censuses, to the last person.
+- From one year to the next, the ranks of the measured record hardly move. Their correlation is at least 0.99.
+- The two records were compared in the years that both have. They put 57% to 67% of people in the same fifth of the country, and 93% to 98% in the same one or the next. So the long record is fine for coarse groups and too rough for fine ones.
+- The page and the Python version are tested against each other each time the site is updated.
+
+## What it cannot tell you
+
+- **The light in the bedroom.** Satellites do not see lamps, screens or curtains.
+- **Blue light.** The satellites of both records miss most of it. White LED street lights look darker to them than the old yellow ones. Part of the fall in Washington, D.C. and Chicago comes from new street lights, not from darker nights.
+- **Light alone.** Bright places also have more traffic, noise and dirty air. A review of 20 studies found [a 12% higher risk of breast cancer](https://doi.org/10.1016/j.scitotenv.2024.177059) with more light outside. In the Sister Study, with 47,145 women in the U.S., [no link was left](https://doi.org/10.1016/j.envint.2022.107495) once dirty air, noise and green space were counted in.
+- **The hour.** The measured light is that of about 1:30 in the morning. The older satellites passed in the evening.
+
+## The same thing in Python
+
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [light_at_night.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/light-at-night/light_at_night.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+
+```python
+import pandas as pd
+from light_at_night import add_light
+
+cases = pd.read_csv("cases.csv", dtype={"tract": str})
+
+# The 5 years before each diagnosis, from the measured record
+cases = add_light(cases, place="tract", year="diagnosis_year", years_before=5)
+
+# The 10 years before, from the long record
+cases = add_light(cases, place="tract", year="diagnosis_year", years_before=10, record="long")
+```
+
+It downloads the light of the states in your table, and nothing about your table leaves your computer.
+
+## Data and credit
+
+- Measured light: VIIRS Nighttime Lights V2.1 by [Elvidge and others](https://doi.org/10.3390/rs13050922) of the Earth Observation Group, Colorado School of Mines, from a [copy on Zenodo](https://doi.org/10.5281/zenodo.17294744) at 500 m. License CC BY 4.0.
+- Long record: [Harmonized Nighttime Lights, 1992 to 2025](https://doi.org/10.5281/zenodo.20558766) by [Chiovelli, Michalopoulos, Papaioannou and Regan](https://doi.org/10.1093/ej/ueaf134). License CC BY 4.0.
+- People and places: redistricting files of the 2000, 2010 and 2020 censuses, U.S. Census Bureau.
+
+This is an independent project. None of these groups made or reviewed it.
+
+## Cite this tool {#cite}
+
+If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the source of the light as well, which you find under [Data and credit](#data-and-credit).
+
+```{=html}
+<div class="citing" data-title="Light at night finder" data-path="light-at-night/" data-year="2026" data-key="rosales-light-at-night">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Light at night finder. 2026. https://omar-rosales.github.io/light-at-night/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the light at night finder used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

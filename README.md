@@ -19,6 +19,11 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | The flu forecast | the folder `flu-forecast/`, described below. It updates itself each week |
 | The heat wave finder | the folder `heat-waves/`, described below. It updates itself too |
 | The deprivation index | the folder `deprivation-index/`, described below. It adds new years by itself |
+| The smoke day finder | the folder `smoke-days/`, described below. It updates itself each week |
+| The light at night finder | the folder `light-at-night/`, described below |
+| The hot spot tracker | the folder `hot-spots/`, described below |
+| The census tract converter | the folder `tract-converter/`, described below |
+| What these three and other tools about places share | the folder `places/`, described below |
 | The two tools in Spanish | `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index.qmd`, described below |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |
@@ -156,6 +161,64 @@ The downloads are too large for this repository. They are in the release `readi`
 
 After changing `deprivation.py`, run `python deprivation-index/tests/make_example.py` and make the same change in `match.js` until the tests pass.
 
+## The tools about places
+
+The smoke day finder and the light at night finder look and work alike, so what they have in common is in `places/`. A fix there reaches all of them.
+
+| File in `places/` | What it does |
+|---|---|
+| `page.js` | finding a county, its map of census tracts, the map of the country and the years |
+| `list.js` | understands a pasted list: which census the codes are from, ZIP codes, dates and lost zeros |
+| `chart.js`, `ui.js`, `files.js`, `words.js`, `places.css` | the charts, the buttons and notes, the files to download, the shared words and the looks |
+| `store.js`, `pack.py` | read and write the small files that hold the numbers. `pack.py` explains how they are built |
+| `core.py`, `share.py` | what the Python versions have in common, and the zip files with their data dictionary and read-me |
+| `data/` | the counties, the ZIP codes, and where the tracts of 2000 and 2010 lie in 2020 |
+| `model/blocks.py`, `model/pairs.py`, `model/build.py` | get the people of every census block, work out how the tracts of three censuses fit together, and make `data/` from that. They ran once |
+| `model/make_python.py` | puts `core.py` into the one Python file of each tool. Run it after changing `core.py` or a `model/tool.py` |
+
+Each tool has its own folder with the same parts.
+
+| File | What it does |
+|---|---|
+| `index.qmd`, `index.css` | the words on the page and how it looks |
+| `page.js`, `words.js`, `match.js` | what is special about this tool, its sentences, and how numbers are added to a list |
+| `dictionary.js` | the data dictionary that the page and the Tools page show |
+| `smoke_days.py`, `light_at_night.py` | the Python versions, made by `places/model/make_python.py` from `model/tool.py` |
+| `model/build.py`, `model/finish.py` | get the source files, work out the numbers, and write `data/` and the downloads |
+| `tests/` | the page against the Python version. `make_cases.py` renews the answers after a change of the Python |
+
+A job on GitHub, `.github/workflows/smoke-days.yml`, renews the current year of smoke every Monday and the downloads once a month. Light at night has no job. To add a year, run `light-at-night/model/build.py` and `finish.py` when the new pictures are published. The downloads are in the releases `smoke` and `light`.
+
+`smoke-days/model/ground.py` compares the smoke with EPA's air monitors. It ran once, and the numbers are in the text of the page.
+
+## The hot spot tracker
+
+Everything is in `hot-spots/`.
+
+| File | What it does |
+|---|---|
+| `index.qmd`, `index.css` | the words on the page and how it looks |
+| `spots.js` | the statistics: Gi*, the trend test, the 17 patterns and the smoothing of small counts |
+| `map.js`, `figure.js`, `read.js`, `words.js`, `page.js` | the map, the pictures to save, reading a table, the sentences, and what people press |
+| `hot_spots.py` | the Python version |
+| `data/`, `model/build.mjs` | the outlines of the counties and which ones are neighbors |
+| `tests/` | the page against the Python version, and every pattern |
+
+## The census tract converter
+
+Everything is in `tract-converter/`.
+
+| File | What it does |
+|---|---|
+| `index.qmd`, `index.css` | the words on the page and how it looks |
+| `convert.js` | the math: which tracts share people, and how counts and rates move |
+| `read.js`, `figure.js`, `words.js`, `page.js` | reading a table, the picture with the bands, the sentences, and what people press |
+| `tract_converter.py` | the Python version, made by `places/model/make_python.py` from `model/tool.py` |
+| `model/build.py` | makes `data/` and the downloads from the files of `places/model/pairs.py`. The downloads are in the release `tracts` |
+| `tests/` | the page against the Python version, there and back, and whether all people are still there |
+
+After the next census, add its year to `places/model/blocks.py` and `pairs.py`, and to `PAIRS` in `model/build.py` and `convert.js`.
+
 ## The tools in Spanish
 
 The pages are `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index.qmd`. They hold the Spanish text and use the same scripts and styles as the English ones, so a fix in one language reaches the other.
@@ -180,4 +243,4 @@ The download is made from `cv.qmd`, which reuses the text and lists above. It is
 
 ## Credits
 
-Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The Colorado dashboard uses [Source Sans](https://github.com/adobe-fonts/source-sans), under the same license. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/). The flu forecast uses counts, the baseline and the combined forecast from CDC's [FluSight forecast hub](https://github.com/cdcepi/FluSight-forecast-hub). The heat wave finder uses temperatures from [NOAA](https://registry.opendata.aws/noaa-nclimgrid/), humidity from [gridMET](https://www.climatologylab.org/gridmet.html) and airport records from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/).
+Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The Colorado dashboard uses [Source Sans](https://github.com/adobe-fonts/source-sans), under the same license. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/). The flu forecast uses counts, the baseline and the combined forecast from CDC's [FluSight forecast hub](https://github.com/cdcepi/FluSight-forecast-hub). The smoke day finder uses the [Hazard Mapping System](https://www.ospo.noaa.gov/products/land/hms.html) of NOAA. The light at night finder uses [VIIRS Nighttime Lights](https://doi.org/10.3390/rs13050922) and [Harmonized Nighttime Lights](https://doi.org/10.5281/zenodo.20558766), both under CC BY 4.0. The heat wave finder uses temperatures from [NOAA](https://registry.opendata.aws/noaa-nclimgrid/), humidity from [gridMET](https://www.climatologylab.org/gridmet.html) and airport records from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/).

@@ -1,0 +1,97 @@
+// Reads the list that somebody brings, finds the codes and the dates in it, and adds the numbers of a tool to every row.
+// The list stays in the browser. Only the files for the places in it are asked for.
+import { CHANGED, readDate, table } from '../heat-waves/list.js';
+import { censusOf, codeOf, digits, kindOf, yearOf } from '../deprivation-index/match.js';
+import { areas, counties, newer, zips } from './store.js';
+import { $, busy, copyText, handOver, option, toCsv } from './ui.js';
+import { W } from './words.js';
+
+const HEAD = { zip: /\b(zip\w*|zcta\w*|postal|cp)\b/i, code: /\b(geo ?id\w*|fips|tract\w*|census|ct|bg|block|gisjoin|county ?(code|fips|id)|cve\w*|clave\w*|mun\w*|ageb)\b/i, year: /\b(year|yr|date|dt|dx\w*|diag\w*|admi\w+|birth|dob|visit|event|onset|a(n|ñ)o|fecha)\b/i };
+const spaced = s => String(s).normalize('NFC').replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/[^A-Za-z0-9ñ]+/g, ' ');
+const isZip = v => /^\d{3,5}(\.0+)?$/.test(String(v).trim()) || /^\d{5}-\d{4}$/.test(String(v).trim());
+export const zipCode = v => isZip(v) ? { code: String(v).trim().replace(/\.0+$/, '').slice(0, 5).padStart(5, '0') } : { note: 'code' };
+
+// What the codes of a column can be in the United States: { level, long } for tracts and block groups, and counties or ZIP codes for five digits
+export const american = {
+  kind(title, values, known) {
+    const k = kindOf(values), full = values.filter(Boolean); if (!full.length) return null;
+    if (k && k.level !== 'county') return { ways: ['2020', '2010', '2000'], level: 'tract', long: k.long, from: k.level };
+    if (!full.slice(0, 2000).every(isZip) && full.slice(0, 2000).filter(isZip).length / Math.min(full.length, 2000) < .6) return null;
+    // Five digits can be a county or a ZIP code. The title settles it, and without one the counties win only if nearly every code is one.
+    const share = full.slice(0, 2000).filter(v => known?.has(zipCode(v).code) || zipCode(v).code in COUNTIES).length / Math.min(full.length, 2000), zip = HEAD.zip.test(spaced(title)) ? true : /\b(fips|county|cnty|geo ?id)\b/i.test(spaced(title)) ? false : share < .97;
+    return { ways: zip ? ['zip', 'county'] : ['county', 'zip'], level: 'five', share };
+  },
+  code: (text, kind, way) => way === 'zip' ? zipCode(text) : way === 'county' ? oldCounty(codeOf(text, { level: 'county', long: 5 })) : kind.from === 'block_group' ? cutBlock(codeOf(text, { level: 'block_group', long: kind.long })) : codeOf(text, { level: 'tract', long: kind.long }),
+  // Which census the tracts come from: the one that knows the most of them
+  async census(codes) { const list = Object.fromEntries(await Promise.all([2000, 2010, 2020].map(async c => [c, await areas(c)]))), found = censusOf(codes.map(old), list); return { best: String(found.best), share: Object.fromEntries(Object.entries(found.share)) }; },
+};
+// Counties that changed, each with the county of 2020 that holds the same people
+const COUNTIES = { ...CHANGED, '02261': '02063', '02270': '02158' };
+const oldCounty = c => c.code in COUNTIES ? { ...c, code: COUNTIES[c.code] } : c;
+const cutBlock = c => c.code ? { ...c, code: c.code.slice(0, 11) } : c;
+// Connecticut has had planning regions instead of counties since 2022, but its tracts kept their six digits. Every other code stays as it is.
+let regions; export const loadRegions = async () => { regions ??= new Map((await areas(2020)).filter(c => c.startsWith('09')).map(c => [c.slice(5), c])); };
+export const old = c => c.startsWith('091') && c.length === 11 ? regions?.get(c.slice(5)) ?? c : c;
+
+// The tract of 2020 for the code of any census or a ZIP code
+export async function toTracts(rows, way) {
+  if (way === 'zip') { const z = await zips(); return rows.map(r => r.note ? null : z.get(r.code) ?? null); }
+  const now = await areas(2020), place = new Map(now.map((c, i) => [c, i])); if (way === '2020') return rows.map(r => r.note ? null : place.has(old(r.code)) ? old(r.code) : null);
+  const [list, to] = await Promise.all([areas(+way), newer(way)]), at = new Map(list.map((c, i) => [c, i])); return rows.map(r => { const i = r.note ? undefined : at.get(r.code); return i === undefined || to[i] < 0 ? null : now[to[i]]; });
+}
+
+// config: { example, when: 'year' or 'date', first, last, options: [ids], need, run({ rows, kind, way, one, say }) which sets cells or note, columns(), head(), preview(row), summary(rows), methods({ way }), file, codes }
+export class ListTool {
+  constructor(config) {
+    Object.assign(this, { codes: american }, config); this.seen = null; this.brought = null; let soon;
+    $('list').oninput = () => { this.brought = null; $('opened').textContent = ''; clearTimeout(soon); soon = setTimeout(() => this.read(), 250); };
+    for (const id of ['place', 'when', 'one', 'kind', ...this.options]) if ($(id)) $(id).onchange = e => this.check(e);
+    $('open').onclick = () => $('file').click(); $('file').onchange = async e => {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 150e6) { $('listsay').textContent = W.large; return; }
+      this.brought = await f.text(); const lines = this.brought.split(/\r\n?|\n/, 101); $('list').value = lines.slice(0, 100).join('\n') + (lines.length > 100 ? '\n…' : ''); $('opened').textContent = f.name; this.read();
+    };
+    $('example').onclick = () => { this.brought = null; $('opened').textContent = ''; $('list').value = this.example; this.read(); }; $('go').onclick = () => this.go(); this.label = $('go').textContent;
+    busy('take', () => handOver(this.file, toCsv(this.done.map(r => r.map(v => String(v ?? ''))), this.separator))); $('copy').onclick = () => copyText($('copy'), $('methods'));
+  }
+  async read() {
+    const text = this.brought ?? $('list').value; $('result').hidden = true; $('listsay').textContent = ''; if (!text.trim()) { this.seen = null; $('columns').hidden = true; return; }
+    if (/^PK/.test(text) && text.includes('\u0003')) { $('listsay').textContent = W.excel; $('columns').hidden = true; return; }
+    let rows = table(text); if (!rows.length) return; if (rows.every(r => r.length === 1) && text.trim().split('\n').length > rows.length) rows = text.trim().split('\n').map(l => [l.trim()]);
+    const number = v => /\d{3}/.test(v) && !/[a-z]{3}/i.test(String(v).replace(/us\d|^g\d/i, '')), titled = !rows[0].some(number), width = Math.max(...rows.map(r => r.length)), titles = Array.from({ length: width }, (_, i) => titled && rows[0][i] || `${W.column} ${i + 1}`), body = titled ? rows.slice(1) : rows, some = body.slice(0, 400); if (!body.length) return;
+    this.known ??= this.codes === american ? new Set((await counties()).ids) : null;
+    const values = i => some.map(r => r[i] ?? ''), rate = (i, test) => { const v = values(i).filter(Boolean); return v.length ? v.filter(test).length / v.length : 0; }, cols = titles.map((_, i) => i), dated = v => this.when === 'date' ? !Number.isNaN(readDate(v)) || !Number.isNaN(readDate(v, true)) : (y => y >= 1900 && y <= 2060)(yearOf(v));
+    const kinds = cols.map(i => this.codes.kind(titles[i], values(i), this.known)), dates = cols.filter(i => rate(i, dated) > .6), best = (list, head) => list.find(i => titled && head.test(spaced(titles[i]))) ?? list[0];
+    let codes = cols.filter(i => kinds[i] && !(dates.includes(i) && cols.some(j => j !== i && kinds[j]))); const long = codes.filter(i => kinds[i].level === 'tract'), code = best(codes, HEAD.code) ?? best(codes, HEAD.zip), chosen = long.length && !(titled && HEAD.code.test(spaced(titles[code]))) ? long[0] : code, date = best(dates.filter(i => i !== chosen), HEAD.year);
+    this.seen = { titles, body, kinds }; const none = this.when === 'date' ? W.noDate : W.sameYear;
+    $('place').replaceChildren(...(codes.length ? codes.map(i => option(i, titles[i])) : [option('', W.noColumn)])); $('place').value = chosen ?? ''; $('when').replaceChildren(...dates.filter(i => !codes.includes(i) || i === date).map(i => option(i, titles[i])), ...(this.when === 'date' && dates.length ? [] : [option('', none)])); $('when').value = date ?? '';
+    $('columns').hidden = false; await this.check();
+  }
+  async check(event) {
+    $('result').hidden = true; const s = this.seen; if (!s) return; const p = $('place').value, w = $('when').value, go = $('go'); go.disabled = true; if ($('onebox')) $('onebox').hidden = this.when === 'date' || w !== ''; this.changed?.();
+    const kind = p === '' ? null : s.kinds[+p]; if (!kind) { $('listsay').textContent = this.need; $('kindbox').hidden = true; return; }
+    if (s.place !== p || event?.target?.id === 'place' || !s.way) {
+      let ways = kind.ways, share = null; s.place = p;
+      if (kind.level === 'tract') { $('listsay').textContent = W.looking; try { await Promise.all([loadRegions()]); const all = s.body.map(r => this.codes.code(r[+p] ?? '', kind, '2020').code).filter(Boolean), found = await this.codes.census(all); if (this.seen !== s) return; share = found.share; ways = [found.best, ...ways.filter(y => y !== found.best)]; } catch (error) { console.error(error); $('listsay').textContent = W.noList; return; } }
+      $('kind').replaceChildren(...ways.map(k => option(k, W.kinds[k] + (share ? ` (${W.found(share[k])})` : '')))); $('kind').value = ways[0]; s.way = ways[0]; $('kindbox').hidden = ways.length < 2;
+    } else s.way = $('kind').value;
+    const way = s.way, one = $('one') ? +$('one').value : null, dayFirst = this.when === 'date' && w !== '' && (() => { const v = s.body.slice(0, 2000).map(r => r[+w] ?? '').filter(Boolean); return v.filter(t => Number.isNaN(readDate(t))).length > v.length * .02 && v.filter(t => Number.isNaN(readDate(t, true))).length < v.filter(t => Number.isNaN(readDate(t))).length; })();
+    s.rows = s.body.map(r => { const c = this.codes.code(r[+p] ?? '', kind, way); if (c.note) return { ...c, text: r[+p] ?? '' }; if (this.when === 'date') { const day = w === '' ? NaN : readDate(r[+w] ?? '', dayFirst); return Number.isNaN(day) ? { note: 'date', code: c.code } : { ...c, day, year: new Date(day * 864e5).getUTCFullYear() }; } if (w === '') return { ...c, year: one }; const year = yearOf(r[+w] ?? ''); return Number.isNaN(year) ? { note: 'year', code: c.code } : { ...c, year }; });
+    const good = s.rows.filter(r => !r.note), bad = {}; for (const r of s.rows) if (r.note) bad[r.note] = (bad[r.note] || 0) + 1;
+    $('listsay').textContent = `${W.rows(s.rows.length)} ${W.with(W.kinds[way].replace(/^tracts/, 'codes of tracts'))}. ${Object.keys(bad).length ? `${Object.entries(bad).map(([k, n]) => W.bad(n, W.why[k])).join(', ')}.` : W.all}`; go.disabled = !good.length;
+  }
+  async go() {
+    const s = this.seen, go = $('go'); go.disabled = true; const rows = s.rows.map(r => ({ ...r }));
+    try {
+      await this.run({ rows, way: s.way, say: text => { go.textContent = text; } }); const names = this.columns(s.way).map(c => c[0]), taken = new Set(s.titles.map(t => t.toLowerCase())), free = names.map(n => { let name = n, k = 2; while (taken.has(name)) name = `${n}_${k++}`; return name; });
+      this.done = [[...s.titles, ...free], ...s.body.map((b, i) => [...s.titles.map((_, k) => b[k] ?? ''), ...(rows[i].cells ?? names.map((_, k) => k === names.length - 1 ? W.notes[rows[i].note] ?? '' : ''))])]; this.show(rows, names.length);
+    } catch (error) { console.error(error); $('listsay').textContent = W.noFiles; }
+    go.textContent = this.label; go.disabled = false;
+  }
+  show(rows, added) {
+    const good = rows.filter(r => r.cells), row = (tag, list) => { const r = document.createElement('tr'); r.append(...list.map(t => Object.assign(document.createElement(tag), { textContent: t ?? '' }))); return r; };
+    $('resultsay').textContent = `${W.got(good.length, rows.length)} ${good.length ? this.summary(good) : ''}`; const near = this.remark?.(good) ?? ''; $('nearsay').hidden = !near; $('nearsay').textContent = near;
+    $('preview').tHead.replaceChildren(row('th', this.head())); $('preview').tBodies[0].replaceChildren(...rows.slice(0, 8).map(r => row('td', r.cells ? this.preview(r) : [r.code ?? r.text ?? '', r.year ?? '', W.notes[r.note] ?? ''])));
+    $('more').textContent = rows.length > 8 ? W.first(rows.length, added) : W.every(added); $('methods').textContent = this.methods({ way: this.seen.way, same: $('when').value === '' }); $('result').hidden = false;
+  }
+}
+export { digits };

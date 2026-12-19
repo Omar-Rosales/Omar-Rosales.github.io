@@ -1,0 +1,7 @@
+// What every column of the files to download means. The page of the tool and the Tools page show it
+export default [
+  { column: 'tract_2010, tract_2020', meaning: 'The codes of the old census tract and of the new one. The years in the names are those of the file.', unit: 'text with 11 digits', example: '48201311500, 48201311501' }, { column: 'state, county', meaning: 'The state in two letters and the name of the county of the new tract.', unit: 'text', example: 'TX, Harris County' },
+  { column: 'people_2010', meaning: 'People counted in the old census who lived in the land that both tracts share.', unit: 'people, estimated', values: '0 or more', example: '3295' }, { column: 'people_2020', meaning: 'People counted in the new census who lived in that land.', unit: 'people, estimated', values: '0 or more', example: '2966' },
+  { column: 'share_of_2010', meaning: 'The part of the people of the old tract who lived there. Multiply a count of the old tract by it to move the count to the new one.', unit: 'share', values: '0 to 1, adding up to 1 for each old tract', example: '0.433' }, { column: 'share_of_2020', meaning: 'The part of the people of the new tract who lived there. Multiply a count of the new tract by it to move the count back.', unit: 'share', values: '0 to 1, adding up to 1 for each new tract', example: '1' },
+  { column: 'change', meaning: 'What happened to the new tract.', unit: 'word', values: 'same, split, merged or redrawn', example: 'split' },
+];

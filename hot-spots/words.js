@@ -1,0 +1,29 @@
+// What the page says about hot and cold spots
+export const count = (n, one, many = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
+export const NAMES = { new: 'New', consecutive: 'Consecutive', intensifying: 'Intensifying', persistent: 'Persistent', diminishing: 'Diminishing', sporadic: 'Sporadic', oscillating: 'Oscillating', historical: 'Historical' };
+export const ORDER = ['intensifying', 'persistent', 'consecutive', 'new', 'sporadic', 'oscillating', 'diminishing', 'historical'];
+export const label = r => r.pattern ? `${NAMES[r.pattern]} ${r.kind} spot` : r.last ? 'No pattern' : 'Not tested';
+const article = text => /^[aeiou]/i.test(text) ? 'an' : 'a';
+
+// What one place is and why. r comes from findSpots, years are the ones that were tested.
+export function placeText(name, r, last) {
+  if (!r.tested) return `<b>${name}</b> has no numbers.`; if (!r.last) return `<b>${name}</b> has no number for ${last}, so it has no pattern.`; const n = r.tested, hot = r.kind === 'hot' || (!r.kind && r.hot >= r.cold), many = hot ? r.hot : r.cold, side = hot ? 'hot' : 'cold', out = [];
+  if (!r.pattern) return `<b>${name}</b> shows no pattern. ${r.hot + r.cold === 0 ? 'It was never part of a hot or cold spot.' : `It was in a hot spot in ${count(r.hot, 'year')} and in a cold spot in ${count(r.cold, 'year')}, but not in ${last}.`}`;
+  const what = label(r).toLowerCase(); out.push(`<b>${name}</b> is ${article(what)} ${what}.`); const times = many === n ? `in all ${n} years` : `in ${many} of ${n} years`;
+  out.push({ new: `It was ${side} in ${last} for the first time.`, consecutive: `It was ${side} in each of the last ${many} years, and never before that.`, intensifying: `It was ${side} ${times}, and more so as the years went by.`, persistent: `It was ${side} ${times}, without a clear change.`, diminishing: `It was ${side} ${times}, but less and less so.`, sporadic: `It was ${side} in ${last} and on and off before, ${times}.`, oscillating: `It was ${side} in ${last}, but ${hot ? 'cold' : 'hot'} in ${count(hot ? r.cold : r.hot, 'year')} before.`, historical: `It was ${side} ${times}, but not in ${last}.` }[r.pattern]);
+  return out.join(' ');
+}
+export function summary({ places, years, what, unit }) {
+  const hot = places.filter(p => p.kind === 'hot').length, cold = places.filter(p => p.kind === 'cold').length, rising = places.filter(p => p.kind === 'hot' && ['intensifying', 'consecutive', 'new'].includes(p.pattern)).length;
+  return hot + cold === 0 ? `None of the ${count(places.length, ...unit)} is in a hot or cold spot. Neighbors look no more alike than chance would make them.` : `Of ${count(places.length, ...unit)}, ${hot.toLocaleString('en-US')} ${hot === 1 ? 'is' : 'are'} in a hot spot and ${cold.toLocaleString('en-US')} in a cold spot${what ? ` of ${what}` : ''}, by the pattern of ${years[0]} to ${years.at(-1)}. ${rising ? `${rising.toLocaleString('en-US')} of the hot ones ${rising === 1 ? 'is' : 'are'} new, recent or getting hotter.` : ''}`.trim();
+}
+export const yearText = (y, spot, n, T, t, unit) => { let hot = 0, cold = 0; for (let i = 0; i < n; i++) { const s = spot[i * T + t]; if (s === 1) hot++; else if (s === -1) cold++; } return `In ${y}, ${count(hot, ...unit)} ${hot === 1 ? 'was' : 'were'} hot and ${cold} ${cold === 1 ? 'was' : 'were'} cold.`; };
+
+export function methods({ n, years, unit, counts, lag, all, alpha, correct, gaps }) {
+  const T = years.length;
+  return `Hot and cold spots were identified with a space-time analysis of ${n.toLocaleString('en-US')} ${unit} over ${T} years (${years[0]} to ${years.at(-1)}). ${counts ? 'Rates were smoothed with a global empirical Bayes estimator (Marshall, 1991) to steady those of small populations. ' : ''}The Getis-Ord Gi* statistic was calculated for each ${unit.replace(/ies$/, 'y').replace(/s$/, '')} and year, with neighbors defined as areas that share a border or a corner${lag ? `, in the same year and in the ${lag === 1 ? 'year' : `${lag} years`} before` : ''}${all ? ', relative to all areas and years' : ', relative to all areas in the same period'}. A z score counted as a significant hot or cold spot at a two-sided alpha of ${alpha}${correct ? ', corrected for multiple testing with the false discovery rate (Benjamini and Hochberg)' : ''}. Trends in the z scores were tested with the Mann-Kendall test at the same alpha, and each area was assigned to one of 17 patterns by the rules of the Emerging Hot Spot Analysis (Esri).${gaps ? ` ${gaps.toLocaleString('en-US')} missing values were left out.` : ''} The analysis was done with the hot spot tracker (Rosales, 2026).`;
+}
+export const COLUMNS = {
+  patterns: [['place', 'The code of the place, from your table.', 'text', ''], ['name', 'The name of the county, or of the county that the tract is in.', 'text', ''], ['pattern', 'The pattern over all years, such as intensifying hot spot.', 'text', '8 patterns for hot spots, 8 for cold spots, no pattern, or not tested'], ['years_tested', 'Years with a number for the place.', 'years', ''], ['years_hot', 'Years in which it was a significant hot spot.', 'years', ''], ['years_cold', 'Years in which it was a significant cold spot.', 'years', ''], ['trend_z', 'Mann-Kendall z of its Gi* scores. Above 0 means they rose.', 'z score', ''], ['trend_p', 'Two-sided p of that trend.', 'probability', '0 to 1'], ['trend_tau', 'Kendall tau of the Gi* scores and the years.', 'correlation', '-1 to 1']],
+  years: [['place', 'The code of the place.', 'text', ''], ['year', 'The year.', 'year', ''], ['value', 'The number that was tested: the one from your table, or the smoothed rate per 100,000 people.', 'as in your table', ''], ['gi_z', 'Gi* of the place and its neighbors. The further from 0, the less likely by chance.', 'z score', ''], ['gi_p', 'Two-sided p of Gi*.', 'probability', '0 to 1'], ['spot', 'Whether it was a significant hot or cold spot in that year.', 'text', 'hot, cold, neither or empty']],
+};

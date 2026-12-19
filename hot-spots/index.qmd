@@ -1,0 +1,177 @@
+---
+pagetitle: "Hot spot tracker"
+description: "Finds where high rates cluster on the map, and whether each hot spot is new, growing, steady or fading. Paste numbers by county or census tract and year. Free, and your data stays in your browser."
+image: ../assets/img/hot-spots-card.png
+image-alt: "Map of U.S. counties with hot spots in red and orange and cold spots in blue."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat-waves/heat.css
+  - ../places/places.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="preload" href="data/counties.gz" as="fetch" crossorigin><link rel="preload" href="data/neighbors.gz" as="fetch" crossorigin>
+      <link rel="modulepreload" href="spots.js"><link rel="modulepreload" href="map.js"><link rel="modulepreload" href="read.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="../places/list.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Hot spot tracker</h1>
+<p class="lede">Where do high numbers cluster on the map, and is each cluster new, growing, steady or fading? Paste your numbers by place and year, and see.</p>
+</div>
+<noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
+
+<div class="heat" id="heat">
+<section class="sheet" aria-labelledby="h-numbers">
+<h2 id="h-numbers"><label for="list">Your numbers</label></h2>
+<p class="soft">One row for each place and year, or one column for each year. The places are counties or census tracts, by their Census codes.</p>
+<textarea id="list" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="fips, year, rate&#10;08001, 2015, 41.2&#10;08001, 2016, 39.8"></textarea>
+<p class="open"><button type="button" class="second" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><span id="opened"></span></p>
+<p id="listsay" role="status"></p>
+<div id="columns" hidden>
+<div class="fields">
+<p><label for="place">Place</label><select id="place"></select></p>
+<p id="kindbox" hidden><label for="kind">The tracts are from</label><select id="kind"></select></p>
+<p id="whenbox"><label for="when">Year</label><select id="when"></select></p>
+<p id="modebox"><label for="mode">The numbers are</label><select id="mode"><option value="value">Rates, or any other number</option><option value="counts">Counts, with the people of each place</option></select></p>
+<p id="valuebox"><label for="value">Number</label><select id="value"></select></p>
+<p id="countbox" hidden><label for="count">Count</label><select id="count"></select></p>
+<p id="peoplebox" hidden><label for="people">People</label><select id="people"></select></p>
+<p><label for="what">What they show, for the titles</label><input id="what" type="text" autocomplete="off" placeholder="colorectal cancer deaths"></p>
+</div>
+<button type="button" class="go" id="go">Find the patterns</button>
+</div>
+<details class="settings"><summary>Settings</summary>
+<div class="fields">
+<p><label for="lag">Neighbors in time</label><select id="lag"><option value="0">the same year only</option><option value="1" selected>the same year and the year before</option><option value="2">the same year and the 2 years before</option></select></p>
+<p><label for="compare">High and low compared with</label><select id="compare"><option value="all">all places in all years</option><option value="year">all places in the same years</option></select></p>
+<p><label for="alpha">Level of the tests</label><select id="alpha"><option>0.1</option><option selected>0.05</option><option>0.01</option></select></p>
+</div>
+<p class="tick"><label><input type="checkbox" id="correct" checked> Correct for doing many tests</label></p>
+</details>
+<p id="examples"><span>Examples</span><button type="button" value="smoke">Wildfire smoke</button><button type="button" value="heat">Heat waves</button></p>
+</section>
+
+<section class="country" aria-labelledby="h-map">
+<div class="maphead">
+<h2 id="h-map">Patterns</h2>
+<div class="chips" id="view" role="group" aria-label="What the map shows"><button type="button" value="all" aria-pressed="true">All years</button><button type="button" value="year" aria-pressed="false">One year</button></div>
+</div>
+<p id="now" role="status">Loading the example</p>
+<div class="mapbox"><canvas id="map" role="img" aria-label="Map of the hot and cold spots. The text below says how many there are, and the search box gives the pattern of one place in words."></canvas><div class="tip" id="maptip" hidden></div></div>
+<div id="legend"></div>
+<p id="mapsay" role="status"></p>
+<p id="few" hidden></p>
+<div class="years"><button type="button" class="btn-line" id="play" aria-label="Play all years">Play</button>
+<div class="strip"><svg id="strip" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="year" min="0" max="14" value="14" step="1" aria-label="Year"><p aria-hidden="true"><span id="firstyear"></span><span id="lastyear"></span></p></div></div>
+</section>
+
+<section class="paper" aria-label="One place and the results">
+<div class="one">
+<h2 id="h-place"><label for="county">One place</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Name or code"><ul id="options" role="listbox" aria-label="Places" hidden></ul></div>
+<p id="placesay" role="status"></p>
+<div class="plot"><div id="place-chart" role="img" aria-label="The numbers of one place"></div><div class="tip" id="placetip" hidden></div></div>
+<p class="soft">Red years were part of a hot spot and blue ones of a cold spot. The dotted line is the typical place. Click a place on the map to see it here.</p>
+</div>
+<div class="one">
+<h2>Take it along</h2>
+<p class="save"><button type="button" id="take">Download the results</button><button type="button" id="savemap">Save the map</button><button type="button" id="saveplace">Save the chart</button></p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p class="save"><button type="button" id="copy">Copy this text</button></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">What the patterns mean</h2>
+<p>A place is hot in a year when it and its neighbors together are higher than chance would explain. These are the patterns of hot spots. Those of cold spots work the same way.</p>
+<dl>
+<dt>New</dt><dd>Hot in the last year, and never before.</dd>
+<dt>Consecutive</dt><dd>Hot in at least the last two years in a row, and never before that.</dd>
+<dt>Intensifying</dt><dd>Hot in at least 90% of the years and in the last one, and more so over time.</dd>
+<dt>Persistent</dt><dd>Hot in at least 90% of the years, without a clear change.</dd>
+<dt>Diminishing</dt><dd>Hot in at least 90% of the years and in the last one, but less and less so.</dd>
+<dt>Sporadic</dt><dd>Hot in the last year, and on and off before.</dd>
+<dt>Oscillating</dt><dd>Hot in the last year, but cold in some year before.</dd>
+<dt>Historical</dt><dd>Hot in at least 90% of the years, but not in the last one.</dd>
+</dl>
+</section>
+</div>
+</div></header>
+<script type="module" src="page.js"></script>
+```
+
+## How it works
+
+1. **Neighbors.** Two places are neighbors when their borders touch, even in one point. An island gets the two nearest counties. The year before counts as a neighbor too, so one odd year does not make a hot spot.
+2. **Hot and cold.** For every place and year, the Getis-Ord Gi* statistic asks whether the place and its neighbors are higher or lower than chance would make them.
+3. **Many tests.** With thousands of places and years, some look hot by luck. The limit is made stricter so that at most 5% of the spots found are expected to be false.
+4. **Change.** The Mann-Kendall test looks at whether the statistic of a place rose or fell over the years.
+5. **Patterns.** Every place gets one of 17 patterns, by the rules that Esri published for the [Emerging Hot Spot Analysis](https://pro.arcgis.com/en/pro-app/latest/tool-reference/space-time-pattern-mining/learnmoreemerging.htm) of ArcGIS Pro.
+
+When you bring counts and people, the page works out the rates and steadies those of small places with an empirical Bayes smoother. Otherwise a county with 500 people would jump from very high to very low by chance.
+
+Your table stays in this browser. The page only asks this website for outlines.
+
+## How it was checked
+
+- For single years, the Gi* scores are the same as those of PySAL, the standard library for spatial statistics in Python, to 14 digits.
+- The trend test gives the same as the pymannkendall library.
+- Every pattern has a test with an example made by hand from Esri’s rules.
+- The page and the Python version are tested against each other each time the site is updated.
+
+## What it cannot tell you
+
+- **Why.** A hot spot shows where something clusters. It does not say what causes it.
+- **Small clusters.** The map knows counties and tracts. A cluster inside one of them stays hidden.
+- **Short or small tables.** The patterns need about 10 years and 30 places.
+- **The same answer as ArcGIS in every case.** The rules are the same, but Esri does not publish every detail, such as the level of its trend test. ArcGIS also builds its neighborhoods from distances unless you choose otherwise.
+
+## The same thing in Python
+
+Use the Python version for other maps, such as ZIP codes or places in another country. Save [hot_spots.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/hot-spots/hot_spots.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+
+```python
+import pandas as pd
+from hot_spots import find_hot_spots, neighbors_of
+
+# Counties, with one row for each county and year
+d = pd.read_csv("rates.csv", dtype={"fips": str})
+places, years = find_hot_spots(d, place="fips", time="year", value="rate")
+
+# Counts with the people of each place, so the rates are smoothed
+places, years = find_hot_spots(d, place="fips", time="year", count="deaths", population="people")
+
+# Your own map, with GeoPandas
+import geopandas
+shapes = geopandas.read_file("municipios.shp")
+places, years = find_hot_spots(d, place="clave", time="year", value="rate", neighbors=neighbors_of(shapes, "clave"))
+```
+
+## Data and credit
+
+- Method: [Getis and Ord, 1992](https://doi.org/10.1111/j.1538-4632.1992.tb00261.x), [Ord and Getis, 1995](https://doi.org/10.1111/j.1538-4632.1995.tb00912.x), [Benjamini and Hochberg, 1995](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x) and [Marshall, 1991](https://doi.org/10.2307/2347593).
+- Outlines: U.S. Census Bureau. The counties come from [us-atlas](https://github.com/topojson/us-atlas) by Mike Bostock.
+- Examples: the [smoke day finder](../smoke-days/index.qmd) and the [heat wave finder](../heat-waves/index.qmd) on this site.
+
+This is an independent project. Esri did not make or review it. ArcGIS is a trademark of Esri.
+
+## Cite this tool {#cite}
+
+If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. The papers behind the method are listed under [Data and credit](#data-and-credit).
+
+```{=html}
+<div class="citing" data-title="Hot spot tracker" data-path="hot-spots/" data-year="2026" data-key="rosales-hot-spots">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Hot spot tracker. 2026. https://omar-rosales.github.io/hot-spots/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the hot spot tracker used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```
