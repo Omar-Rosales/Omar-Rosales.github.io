@@ -15,7 +15,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | The picture on the About page | `data/timeline.yml` for jobs and degrees. Papers are added by themselves |
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | The rate calculator | the folder `rate-calculator/`, described below |
-| The trend chart maker | the folder `trend-charts/`, described below |
+| The joinpoint trend chart maker | the folder `trend-charts/`, described below |
 | The flu forecast | the folder `flu-forecast/`, described below. It updates itself each week |
 | The heat wave finder | the folder `heat-waves/`, described below. It updates itself too |
 | The deprivation index | the folder `deprivation-index/`, described below. It adds new years by itself |
@@ -76,7 +76,7 @@ The tests run each time the site is published. If one fails, nothing goes online
 
 After changing the Python, run `python rate-calculator/tests/make_cases.py` and make the same change in `rates.js` until the tests pass. After changing the example, run `node tools/make_rate_chart.mjs`, which redraws the chart on the home page.
 
-## The trend chart maker
+## The joinpoint trend chart maker
 
 Everything is in `trend-charts/`.
 
@@ -267,6 +267,21 @@ Install Quarto from [quarto.org](https://quarto.org/docs/get-started/), open a t
 ## The CV
 
 The download is made from `cv.qmd`, which reuses the text and lists above. It is rebuilt each time the site is published, so it stays in step with the site.
+
+## License
+
+| What | License |
+|---|---|
+| The code | [MIT](LICENSE). Anyone may use, change and share it, also in commercial work, as long as the copyright notice stays in it |
+| The data in this repository and in its [releases](https://github.com/Omar-Rosales/omar-rosales.github.io/releases) | [CC BY 4.0](LICENSE-DATA). Anyone may use, change and share them, also in commercial work, with credit and a note of what changed. The read-me of each download says how to cite it |
+| The drive times in `drive-times/data/` and in the release `drive` | [Open Database License](drive-times/LICENSE-DATA), because the streets come from OpenStreetMap. Credit goes to both, and a database made from them keeps the same license |
+
+These licenses do not cover the following.
+
+- The texts and pictures about projects and experience, the photo, the CV and the papers
+- The Colorado dashboard in `dashboards/`, which was made for the University of Colorado Cancer Center
+- The marginalization index itself, which belongs to CONAPO. Only the quintiles and the way the files are put together are from here
+- What comes from others and keeps its own license, such as the fonts in `assets/fonts/` (SIL Open Font License) and the outlines of the counties from us-atlas (ISC, in `hot-spots/data/us-atlas-license.txt`)
 
 ## Credits
 

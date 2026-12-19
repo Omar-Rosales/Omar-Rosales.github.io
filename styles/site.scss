@@ -358,7 +358,7 @@ main .dots a:hover i { background: #fff; }
 .tryit .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px clamp(28px, 5vw, 80px); align-items: center; }
 .tryit p { color: #e5e0f6; } .tryit h2, .tryit h3 { margin-bottom: 16px; } .tryit h3 { font-size: clamp(1.45rem, 1.2rem + .9vw, 1.8rem); } .tryit .actions { margin-top: 26px; }
 .tryit .wrap + .wrap { margin-top: clamp(64px, 8vw, 116px); }
-.tryit .wrap.spanish { display: block; margin-top: clamp(34px, 4vw, 52px); } .tryit .spanish p { max-width: none; margin: 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .22); font-size: 1.08rem; } .tryit .wrap.head { display: flex; align-items: baseline; margin-bottom: 0; } .tryit .head h2 { margin: 0; } .tryit .head + .wrap { margin-top: clamp(36px, 4.4vw, 60px); }
+.tryit .wrap.head { display: flex; align-items: baseline; margin-bottom: 0; } .tryit .head h2 { margin: 0; } .tryit .head + .wrap { margin-top: clamp(36px, 4.4vw, 60px); }
 main .tryit .more, main .shelf .made a, main .shelf .jump a { color: #fff; text-decoration-color: var(--bright); } main .tryit .more:hover, main .shelf .made a:hover, main .shelf .jump a:hover { color: var(--bright); }
 .tryit .few { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(28px, 4vw, 64px); align-items: start; padding-top: 0; } .tryit .few h3 { margin-bottom: 8px; font-size: 1.28rem; } .tryit .few p { margin-bottom: 8px; }
 

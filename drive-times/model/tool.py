@@ -9,6 +9,8 @@
 Only the centers that were designated by the end of the year before count, so that they were there at the time of the diagnosis.
 How it was made: https://omar-rosales.github.io/drive-times/
 Please cite: Rosales O. Drive time finder. 2026. https://omar-rosales.github.io/drive-times/
+
+Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
 # ---- core ----
 PAGE = "drive-times/data/"

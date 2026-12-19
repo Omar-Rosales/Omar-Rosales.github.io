@@ -12,6 +12,8 @@ are for the flu, and gives 23 quantiles for each of the next four weeks: a middl
 3. The ranges come from how far these models missed in seasons that they had not seen.
 
 Nothing looks ahead: a forecast made from week w only uses the numbers as they stood in week w.
+
+Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
 import warnings
 from pathlib import Path

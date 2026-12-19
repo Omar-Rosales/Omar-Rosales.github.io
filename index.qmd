@@ -88,6 +88,13 @@ include-in-header:
 {{< include templates/heat-maps.html >}}
 </div><div class="wrap">
 <div>
+<h3>Run joinpoint regression in your browser</h3>
+<p>Paste yearly rates and see when each trend changed, with the percent change per year and a chart that is ready for a paper. There is nothing to install, and it can also redraw results from NCI’s Joinpoint program.</p>
+<p class="actions"><a class="btn-main" href="trend-charts/index.html">Open the joinpoint tool</a></p>
+</div>
+{{< include templates/trend-chart.html >}}
+</div><div class="wrap">
+<div>
 <h3>See how far people live from a cancer center</h3>
 <p>The drive time finder knows which centers the National Cancer Institute had designated in each year since 1985. Somebody diagnosed in 2017 gets the closest center of that time, and not one that came later.</p>
 <p class="actions"><a class="btn-main" href="drive-times/index.html">Open the drive time finder</a></p>
@@ -132,12 +139,11 @@ include-in-header:
 <p>Age-adjusted rates with confidence intervals, and a warning when a count is too small to publish.</p>
 <p class="links"><a class="more" href="rate-calculator/index.html">Open the calculator</a></p>
 </div>
-<div>
-<h3>Find out when a trend changed</h3>
-<p>Joinpoint regression right in the browser, with a chart that is ready for a paper.</p>
-<p class="links"><a class="more" href="trend-charts/index.html">Open the chart maker</a></p>
+<div lang="es">
+<h3>Herramientas en español</h3>
+<p>Para quienes investigan en México, el <a href="indice-de-marginacion/index.html" hreflang="es">índice de marginación</a>, la <a href="calculadora-de-tasas/index.html" hreflang="es">calculadora de tasas</a> y las <a href="graficas-de-tendencias/index.html" hreflang="es">gráficas de tendencias joinpoint</a>.</p>
 </div>
-</div><div class="wrap spanish" lang="es"><p>En español: <a href="indice-de-marginacion/index.html" hreflang="es">índice de marginación de México</a>, <a href="calculadora-de-tasas/index.html" hreflang="es">calculadora de tasas</a> y <a href="graficas-de-tendencias/index.html" hreflang="es">gráficas de tendencias</a>.</p></div></div>
+</div></div>
 ```
 
 ::::: {.band .deep}

@@ -197,6 +197,8 @@ This tool grew out of my [pilot study of extreme heat in Houston](../projects/ho
 
 If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the climate data as well, which you find under [Data and credit](#data-and-credit).
 
+You may use, change and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both ask you to give credit.
+
 ```{=html}
 <div class="citing" data-title="Heat wave finder" data-path="heat-waves/" data-year="2026" data-key="rosales-heat-wave-finder">
 <div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>

@@ -9,6 +9,8 @@
 Counts are divided among the new tracts by where the people of the old tract lived. Rates become the average of the people of the
 new tract. How it was made: https://omar-rosales.github.io/tract-converter/
 Please cite: Rosales O. Census tract converter. 2026. https://omar-rosales.github.io/tract-converter/
+
+Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
 # ---- core ----
 PAGE = "tract-converter/data/"

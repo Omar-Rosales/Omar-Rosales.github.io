@@ -9,6 +9,8 @@
 places has one row for each place with its pattern, and years one row for each place and year with its Gi* z score.
 How it works: https://omar-rosales.github.io/hot-spots/
 Please cite: Rosales O. Hot spot tracker. 2026. https://omar-rosales.github.io/hot-spots/
+
+Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
 import gzip
 import json

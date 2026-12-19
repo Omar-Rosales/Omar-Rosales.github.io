@@ -10,6 +10,8 @@ Sirven las claves de municipio (5 dígitos), localidad (9) y AGEB (13 caracteres
 Cómo se preparó: https://omar-rosales.github.io/indice-de-marginacion/
 Cita a CONAPO como la fuente del índice, y esta herramienta: Rosales O. Buscador del índice de marginación. 2026.
 https://omar-rosales.github.io/indice-de-marginacion/
+
+Copyright (c) 2026 Omar Rosales. Licencia MIT, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
 import gzip
 import json
