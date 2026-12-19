@@ -23,6 +23,7 @@ GEO = "https://www2.census.gov/geo/tiger/"
 OUT = Path(__file__).resolve().parent.parent / "data"
 FIPS = ("01 02 04 05 06 08 09 10 11 12 13 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 "
         "44 45 46 47 48 49 50 51 53 54 55 56 72").split()
+KINDS = {"05": "Census Area", "06": "County", "08": "city", "25": "city"}                  # for the few counties that are gone
 FILES = {"2000": "PREVGENZ/tr/tr00shp/tr{}_d00_shp.zip", "2010": "GENZ2019/shp/cb_2019_{}_tract_500k.zip",
          "2020": "GENZ2020/shp/cb_2020_{}_tract_500k.zip", "2022": "GENZ2022/shp/cb_2022_{}_tract_500k.zip"}
 
@@ -67,10 +68,10 @@ def names():
         ids = f["GEOID"] if "GEOID" in f else [x.split("US")[1] for x in f["GEO_ID"]] if "GEO_ID" in f else [a + b for a, b in zip(f["STATE"], f["COUNTY"])]
         for k, i in enumerate(ids):
             if i not in found and f["NAME"][k]:
-                found[i] = f[label][k] if label else f"{f['NAME'][k]}|{f.get('LSAD', [''] * len(ids))[k]}"
+                found[i] = f[label][k] if label else f"{f['NAME'][k]} {KINDS[f['LSAD'][k]]}"
     OUT.mkdir(exist_ok=True)
     (OUT / "names.json").write_text(json.dumps(dict(sorted(found.items())), ensure_ascii=False, separators=(",", ":")) + "\n")
-    print(len(found), "counties;", [v for v in found.values() if "|" in v])
+    print(len(found), "counties")
 
 
 if __name__ == "__main__":

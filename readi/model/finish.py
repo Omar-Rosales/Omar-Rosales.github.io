@@ -1,7 +1,7 @@
-"""Puts the releases together: python finish.py results
+"""Puts the releases together: python finish.py results [downloads]
 
-It writes the small files that the page reads and the files that people download, and checks how well each release agrees
-with the one before it.
+It writes the small files that the page reads and, in the second folder, the files that people download. It also checks how
+well each release agrees with the one before it.
 """
 import gzip
 import json
@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import downloads
 import readi
 from build import NAMES
 
@@ -28,11 +29,11 @@ def save(path, raw):
     path.write_bytes(gzip.compress(raw if isinstance(raw, bytes) else json.dumps(raw, separators=(",", ":")).encode(), 9, mtime=0))
 
 
-def pack(d, areas, rank, score, decile=None):
+def pack(d, areas):
     """One byte for the rank, one for the tenth of the state and two for the score, in the order of the list of areas."""
     d = d.set_index("GEOID").reindex(areas)
     small = lambda x: np.where(x.isna(), np.where(d.population.isna(), NONE, EMPTY), x.astype(float).fillna(0)).astype(np.uint8).tobytes()
-    return small(d[rank]) + (small(d[decile]) if decile else b"") + (d[score].astype(float).fillna(0) * 1000).round().clip(-32767, 32767).astype("<i2").to_numpy().tobytes()
+    return small(d.readi_rank) + small(d.readi_state_decile) + (d.readi_score.astype(float).fillna(0) * 1000).round().clip(-32767, 32767).astype("<i2").to_numpy().tobytes()
 
 
 def for_merging(tables):
@@ -43,17 +44,14 @@ def for_merging(tables):
             areas = sorted(set().union(*(years[y].GEOID for y in mine)))
             save(PAGE / f"data/areas/{level}-{c}.gz", "\n".join(areas).encode())
             for y in mine:
-                save(PAGE / f"data/ranks/{level}-{y}.gz", pack(years[y], areas, "readi_rank", "readi_score", "readi_state_decile"))
-                save(PAGE / f"data/ranks/{level}-{y}-pr.gz", pack(years[y], areas, "readi_rank_with_pr", "readi_score_with_pr"))
+                save(PAGE / f"data/ranks/{level}-{y}.gz", pack(years[y], areas))
 
 
 def for_the_map(tracts):
     """The tracts of one state in every release. Each number is ten times the rank plus the tenth of the state, from 0 to 9."""
     states = {}
     for y, t in tracts.items():
-        pr = t.GEOID.str.startswith("72")
-        rank = t.readi_rank.astype(float).where(~pr, t.readi_rank_with_pr)
-        t = t.assign(v=(rank * 10 + t.readi_state_decile.astype(float).fillna(1) - 1).astype(int))
+        t = t.assign(v=(t.readi_rank.astype(float) * 10 + t.readi_state_decile.astype(float).fillna(1) - 1).astype(int))
         for st, part in t.groupby(t.GEOID.str[:2]):
             states.setdefault(st, {}).setdefault(census(y), {})[y] = dict(zip(part.GEOID.str[2:], part.v))
     for st, parts in states.items():
@@ -66,19 +64,21 @@ def for_the_map(tracts):
 
 def for_the_counties(counties, facts):
     """What lies behind the rank of each county, and where it stands on each measure from 0 (least deprived) to 100."""
-    book, typical, every = {}, {}, {}
+    book, typical, every, names, people = {}, {}, {}, json.loads((PAGE / "data/names.json").read_text()), {}
     for y, t in counties.items():
         x = t[list(NAMES.values())]
         sign = np.sign([facts[y]["areas"]["county"]["loadings"][m] for m in readi.MEASURES])
         stands = ((x * sign).rank(pct=True) * 100).round().astype(int)
         typical[y] = [round(float(v), 3) for v in x.median()]
-        every[y] = {g: int(r) for g, r in zip(t.GEOID, t.readi_rank.astype(float).fillna(t.readi_rank_with_pr))}
-        for g, people, rank, pr, values, where in zip(t.GEOID, t.population, t.readi_rank, t.readi_rank_with_pr, x.to_numpy(), stands.to_numpy()):
-            book.setdefault(g[:2], {}).setdefault(g, {})[y] = [int(people), int(pr if pd.isna(rank) else rank), [float(f"{v:.4g}") if abs(v) < 1000 else round(float(v)) for v in values], where.tolist()]
+        every[y] = dict(zip(t.GEOID, t.readi_rank.astype(int).tolist()))
+        people |= dict(zip(t.GEOID, t.population.tolist()))
+        for g, n, rank, values, where in zip(t.GEOID, t.population, t.readi_rank, x.to_numpy(), stands.to_numpy()):
+            book.setdefault(g[:2], {}).setdefault(g, {})[y] = [int(n), int(rank), [float(f"{v:.4g}") if abs(v) < 1000 else round(float(v)) for v in values], where.tolist()]
     for st, part in book.items():
         save(PAGE / f"data/counties/{st}.gz", part)
-    ids = sorted(set().union(*every.values()))
-    save(PAGE / "data/counties.gz", {"ids": ids, "ranks": {y: [v.get(i, -1) for i in ids] for y, v in every.items()}})
+    ids = sorted(people)
+    save(PAGE / "data/counties.gz", {"ids": ids, "names": [names[i] for i in ids], "people": [people[i] for i in ids],
+                                     "ranks": {y: [v.get(i, -1) for i in ids] for y, v in every.items()}})
     return typical
 
 
@@ -104,7 +104,8 @@ def main(results):
     tables = {}
     for f in sorted(Path(results).rglob("*.csv.gz")):
         level, year = f.name.removesuffix(".csv.gz").rsplit("-", 1)
-        tables.setdefault(level, {})[int(year)] = pd.read_csv(f, dtype={"GEOID": str})
+        t = pd.read_csv(f, dtype={"GEOID": str}).drop(columns=["readi_rank_with_pr", "readi_score_with_pr"])
+        tables.setdefault(level, {})[int(year)] = t[t.readi_rank.notna()].reset_index(drop=True)         # Puerto Rico is not ranked
     facts = {y: json.loads(next(Path(results).rglob(f"facts-{y}.json")).read_text()) for y in sorted(tables["tract"])}
     for_merging(tables)
     for_the_map(tables["tract"])
@@ -112,9 +113,11 @@ def main(results):
     index = {"releases": sorted(facts), "levels": {level: sorted(t) for level, t in tables.items()}, "measures": list(NAMES.values()), "typical": typical,
              "areas": {y: {level: {k: a[k] for k in ("all", "empty", "ranked")} | {"gaps": a["gaps"], "left_out": len(a["left_out"])}
                            for level, a in f["areas"].items()} for y, f in facts.items()},
-             "weights": {y: {level: [list(a["loadings"].values()), list(a["weights"].values())] for level, a in f["areas"].items()} for y, f in facts.items()}}
+             "census": {y: census(y) for y in facts}, "weights": {y: {level: [list(a["loadings"].values()), list(a["weights"].values())] for level, a in f["areas"].items()} for y, f in facts.items()}}
     (PAGE / "data/index.json").write_text(json.dumps(index, separators=(",", ":")) + "\n")
     checks(tables, facts)
+    if len(sys.argv) > 2:
+        downloads.main(tables, facts, sys.argv[2])
 
 
 if __name__ == "__main__":
