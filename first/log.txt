@@ -1,1 +1,22 @@
--rw-r--r-- 1 runner runner 63657113 Dec 19 11:43 /tmp/drive-times-router.zip
+         tract  diagnosis_year  drive_minutes  drive_miles                                                 closest_center       center_place  centers_of drive_note
+0  48201410200            2005           11.0          4.0                 MD Anderson Cancer Center, University of Texas        Houston, TX        2004           
+1  40143007637            2018          245.0        264.7                             University of Kansas Cancer Center    Kansas City, KS        2017           
+2  40143007637            2019           98.0        107.6               Stephenson Cancer Center, University of Oklahoma  Oklahoma City, OK        2018           
+3  08123000100            2016           68.0         62.5                           University of Colorado Cancer Center         Aurora, CO        2015           
+4  46099000100            2020          166.0        187.1  Fred and Pamela Buffett Cancer Center, University of Nebraska          Omaha, NE        2019           
+  clave_municipio  anio_dx       im  im_normalizado  im_grado  im_quintil  im_anio im_nota
+0           19039     2019  60.8657        0.953072  Muy bajo           1     2020        
+1           20067     2012  36.8857        0.900611  Muy bajo           3     2010        
+2           07059     2021  47.0643        0.736961  Muy alto           5     2020        
+ 15526765  2026-12-19 11:37   drive-times-counties.csv
+     7971  2026-12-19 11:37   cancer-centers.csv
+     1567  2026-12-19 11:37   data-dictionary.csv
+     2480  2026-12-19 11:37   read-me.txt
+---------                     -------
+ 15538783                     4 files
+---------  ---------- -----   ----
+   885034  2026-12-19 10:10   marginacion-municipios.csv
+     1893  2026-12-19 10:10   diccionario-de-datos.csv
+     2001  2026-12-19 10:10   leeme.txt
+---------                     -------
+   888928                     3 files
