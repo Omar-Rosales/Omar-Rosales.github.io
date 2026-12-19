@@ -29,7 +29,7 @@ jobs:
       # The tools have to give the right answers before anything goes online
       - name: Check the tools
         run: |
-          node --test rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs flu-forecast/tests/table.test.mjs heat-waves/tests/*.test.mjs deprivation-index/tests/*.test.mjs smoke-days/tests/*.test.mjs light-at-night/tests/*.test.mjs indice-de-marginacion/tests/*.test.mjs hot-spots/tests/*.test.mjs tract-converter/tests/*.test.mjs tools/tests/*.test.mjs
+          node --test rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs flu-forecast/tests/table.test.mjs heat-waves/tests/*.test.mjs deprivation-index/tests/*.test.mjs smoke-days/tests/*.test.mjs light-at-night/tests/*.test.mjs drive-times/tests/*.test.mjs indice-de-marginacion/tests/*.test.mjs hot-spots/tests/*.test.mjs tract-converter/tests/*.test.mjs tools/tests/*.test.mjs
 
       - name: Find the web address
         id: pages

@@ -1,0 +1,78 @@
+name,from,to,street,city,state,zip,grant,lat,lon
+"O'Neal Comprehensive Cancer Center, University of Alabama at Birmingham",,,1824 6th Ave S,Birmingham,AL,35233,CA013148,33.50589,-86.80314
+University of Arizona Cancer Center,,,1625 N Campbell Ave,Tucson,AZ,85719,CA023074,32.24194,-110.94407
+UC Davis Comprehensive Cancer Center,2002-07-01,,2279 45th St,Sacramento,CA,95817,CA093373,38.55389,-121.45327
+City of Hope Comprehensive Cancer Center,,,1500 E Duarte Rd,Duarte,CA,91010,CA033572,34.13217,-117.97243
+"Chao Family Comprehensive Cancer Center, UC Irvine",1994-08-15,,101 The City Dr S,Orange,CA,92868,CA062203,33.78887,-117.89075
+"Moores Cancer Center, UC San Diego",,,3855 Health Sciences Dr,La Jolla,CA,92037,CA023100,32.87859,-117.21907
+"Jonsson Comprehensive Cancer Center, UCLA",,,757 Westwood Plaza,Los Angeles,CA,90095,CA016042,34.06591,-118.44527
+"Norris Comprehensive Cancer Center, USC",,,1441 Eastlake Ave,Los Angeles,CA,90033,CA014089,34.06150,-118.20434
+"Helen Diller Family Comprehensive Cancer Center, UCSF",1999-08-05,,1600 Divisadero St,San Francisco,CA,94115,CA082103,37.78439,-122.43958
+Stanford Cancer Institute,2007-06-04,,300 Pasteur Dr,Palo Alto,CA,94304,CA124435,37.43339,-122.17648
+University of Colorado Cancer Center,1988-03-01,,1665 Aurora Ct,Aurora,CO,80045,CA046934,39.74278,-104.83766
+Yale Cancer Center,,,20 York St,New Haven,CT,06510,CA016359,41.30335,-72.93614
+"Lombardi Comprehensive Cancer Center, Georgetown University",,,3800 Reservoir Rd NW,Washington,DC,20007,CA051008,38.91255,-77.07494
+Howard University Cancer Center,,1990-11-30,2041 Georgia Ave NW,Washington,DC,20060,CA014718,38.91827,-77.02182
+"Sylvester Comprehensive Cancer Center, University of Miami",,1996-11-30,1475 NW 12th Ave,Miami,FL,33136,CA240139,25.78853,-80.21495
+"Sylvester Comprehensive Cancer Center, University of Miami",2019-07-10,,1475 NW 12th Ave,Miami,FL,33136,CA240139,25.78853,-80.21495
+University of Florida Health Cancer Center,2023-06-01,,1515 SW Archer Rd,Gainesville,FL,32608,CA247796,29.64096,-82.33993
+H. Lee Moffitt Cancer Center,1998-02-18,,12902 USF Magnolia Dr,Tampa,FL,33612,CA076292,28.06027,-82.41995
+"Winship Cancer Institute, Emory University",2009-04-07,,1365 Clifton Rd NE,Atlanta,GA,30322,CA138292,33.79168,-84.32086
+University of Hawaii Cancer Center,,1986-11-30,701 Ilalo St,Honolulu,HI,96813,CA071789,21.29668,-157.86329
+University of Hawaii Cancer Center,1996-07-08,,701 Ilalo St,Honolulu,HI,96813,CA071789,21.29668,-157.86329
+"Holden Comprehensive Cancer Center, University of Iowa",2000-07-14,,200 Hawkins Dr,Iowa City,IA,52242,CA086862,41.65948,-91.54984
+University of Chicago Comprehensive Cancer Center,,,5841 S Maryland Ave,Chicago,IL,60637,CA014599,41.78877,-87.60486
+"Lurie Comprehensive Cancer Center, Northwestern University",,1988-02-28,675 N Saint Clair St,Chicago,IL,60611,CA060553,41.89431,-87.62266
+"Lurie Comprehensive Cancer Center, Northwestern University",1993-08-01,,675 N Saint Clair St,Chicago,IL,60611,CA060553,41.89431,-87.62266
+"Simon Comprehensive Cancer Center, Indiana University",1999-09-22,,1030 W Michigan St,Indianapolis,IN,46202,CA082709,39.77463,-86.17686
+University of Kansas Cancer Center,2012-07-11,,3901 Rainbow Blvd,Kansas City,KS,66160,CA168524,39.05732,-94.61168
+"Markey Cancer Center, University of Kentucky",1986-09-01,1990-08-31,800 Rose St,Lexington,KY,40536,CA177558,38.03283,-84.50672
+"Markey Cancer Center, University of Kentucky",2013-07-08,,800 Rose St,Lexington,KY,40536,CA177558,38.03283,-84.50672
+Dana-Farber Cancer Institute,,,450 Brookline Ave,Boston,MA,02215,CA006516,42.33784,-71.10837
+"Sidney Kimmel Comprehensive Cancer Center, Johns Hopkins University",,,401 N Broadway,Baltimore,MD,21231,CA006973,39.29533,-76.59390
+"Greenebaum Comprehensive Cancer Center, University of Maryland",2008-08-08,,22 S Greene St,Baltimore,MD,21201,CA134274,39.28849,-76.62372
+"Rogel Cancer Center, University of Michigan",1988-09-30,,1500 E Medical Center Dr,Ann Arbor,MI,48109,CA046592,42.28140,-83.72678
+"Karmanos Cancer Institute, Wayne State University",,,4100 John R St,Detroit,MI,48201,CA022453,42.35152,-83.05796
+"Masonic Cancer Center, University of Minnesota",1998-06-01,,424 Harvard St SE,Minneapolis,MN,55455,CA077598,44.97225,-93.23033
+"Mayo Clinic Comprehensive Cancer Center, Minnesota",,,201 W Center St,Rochester,MN,55902,CA015083,44.02354,-92.46589
+"Mayo Clinic Comprehensive Cancer Center, Arizona",2002-07-18,,5881 E Mayo Blvd,Phoenix,AZ,85054,CA015083,33.65972,-111.94975
+"Mayo Clinic Comprehensive Cancer Center, Florida",2002-07-18,,4500 San Pablo Rd S,Jacksonville,FL,32224,CA015083,30.26498,-81.43757
+"Siteman Cancer Center, Washington University",2001-08-02,,4921 Parkview Pl,Saint Louis,MO,63110,CA091842,38.63819,-90.26319
+"Lineberger Comprehensive Cancer Center, University of North Carolina",,,101 Manning Dr,Chapel Hill,NC,27514,CA016086,35.90308,-79.05031
+Duke Cancer Institute,,,2301 Erwin Rd,Durham,NC,27705,CA014236,36.00813,-78.93738
+Wake Forest Baptist Comprehensive Cancer Center,,,1 Medical Center Blvd,Winston Salem,NC,27157,CA012197,36.09022,-80.27141
+"Fred and Pamela Buffett Cancer Center, University of Nebraska",,,505 S 45th St,Omaha,NE,68106,CA036727,41.25591,-95.98035
+Dartmouth Cancer Center,,,1 Medical Center Dr,Lebanon,NH,03756,CA023108,43.67568,-72.27010
+Rutgers Cancer Institute,1997-03-01,,195 Little Albany St,New Brunswick,NJ,08901,CA072720,40.49617,-74.44812
+University of New Mexico Comprehensive Cancer Center,2005-09-26,,2211 Lomas Blvd NE,Albuquerque,NM,87106,CA118100,35.08753,-106.61642
+Montefiore Einstein Comprehensive Cancer Center,,,1300 Morris Park Ave,Bronx,NY,10461,CA013330,40.85101,-73.84725
+Roswell Park Comprehensive Cancer Center,,,665 Elm St,Buffalo,NY,14203,CA016056,42.89794,-78.86511
+Memorial Sloan Kettering Cancer Center,,,1275 York Ave,New York,NY,10065,CA008748,40.76375,-73.95611
+"Herbert Irving Comprehensive Cancer Center, Columbia University",,,161 Fort Washington Ave,New York,NY,10032,CA013696,40.84126,-73.94272
+"Perlmutter Cancer Center, NYU Langone",,,160 E 34th St,New York,NY,10016,CA016087,40.74608,-73.97913
+"Tisch Cancer Center, Mount Sinai",,1989-11-30,1470 Madison Ave,New York,NY,10029,CA196521,40.79050,-73.95186
+"Tisch Cancer Center, Mount Sinai",2015-08-01,,1470 Madison Ave,New York,NY,10029,CA196521,40.79050,-73.95186
+"Wilmot Cancer Institute, University of Rochester",,1999-11-30,601 Elmwood Ave,Rochester,NY,14642,CA272302,43.12431,-77.62477
+"Wilmot Cancer Institute, University of Rochester",2025-03-15,,601 Elmwood Ave,Rochester,NY,14642,CA272302,43.12431,-77.62477
+Case Comprehensive Cancer Center,,,11100 Euclid Ave,Cleveland,OH,44106,CA043703,41.50659,-81.60800
+Ohio State University Comprehensive Cancer Center,,,460 W 10th Ave,Columbus,OH,43210,CA016058,39.99449,-83.01666
+"Stephenson Cancer Center, University of Oklahoma",2018-05-01,,800 NE 10th St,Oklahoma City,OK,73104,CA225520,35.47814,-97.50099
+"Knight Cancer Institute, Oregon Health and Science University",1997-08-01,,3181 SW Sam Jackson Park Rd,Portland,OR,97239,CA069533,45.50016,-122.68466
+Fox Chase Cancer Center,,,333 Cottman Ave,Philadelphia,PA,19111,CA006927,40.06673,-75.09273
+"Abramson Cancer Center, University of Pennsylvania",,,3400 Civic Center Blvd,Philadelphia,PA,19104,CA016520,39.94844,-75.19226
+"Sidney Kimmel Comprehensive Cancer Center, Jefferson",1995-06-22,,111 S 11th St,Philadelphia,PA,19107,CA056036,39.94968,-75.15867
+UPMC Hillman Cancer Center,1988-08-01,,5115 Centre Ave,Pittsburgh,PA,15232,CA047904,40.45470,-79.94283
+Roger Williams Cancer Center,,1994-09-30,825 Chalkstone Ave,Providence,RI,02908,CA013943,41.83405,-71.43432
+"Hollings Cancer Center, Medical University of South Carolina",2009-04-01,,86 Jonathan Lucas St,Charleston,SC,29425,CA138313,32.78345,-79.94785
+St. Jude Children's Research Hospital,,,262 Danny Thomas Pl,Memphis,TN,38105,CA021765,35.14877,-90.04317
+Vanderbilt-Ingram Cancer Center,1995-09-05,,2220 Pierce Ave,Nashville,TN,37232,CA068485,36.13982,-86.80200
+"Simmons Comprehensive Cancer Center, UT Southwestern",2010-08-03,,2201 Inwood Rd,Dallas,TX,75390,CA142543,32.81759,-96.84102
+"MD Anderson Cancer Center, University of Texas",,,1515 Holcombe Blvd,Houston,TX,77030,CA016672,29.70629,-95.39718
+"Duncan Comprehensive Cancer Center, Baylor College of Medicine",2007-07-01,,7200 Cambridge St,Houston,TX,77030,CA125123,29.69903,-95.39302
+"Mays Cancer Center, UT Health San Antonio",1991-09-01,,7979 Wurzbach Rd,San Antonio,TX,78229,CA054174,29.51328,-98.57851
+"Huntsman Cancer Institute, University of Utah",1986-07-01,,1950 Circle of Hope Dr,Salt Lake City,UT,84112,CA042014,40.77336,-111.83555
+"Vermont Cancer Center, University of Vermont",,2008-11-30,111 Colchester Ave,Burlington,VT,05401,CA022435,44.48192,-73.19327
+University of Virginia Comprehensive Cancer Center,1987-07-01,,1240 Lee St,Charlottesville,VA,22903,CA044579,38.03214,-78.49906
+"Massey Comprehensive Cancer Center, Virginia Commonwealth University",,,401 College St,Richmond,VA,23219,CA016059,37.53879,-77.42928
+Fred Hutchinson Cancer Center,,,825 Eastlake Ave E,Seattle,WA,98109,CA015704,47.62634,-122.32935
+"Carbone Cancer Center, University of Wisconsin",,,600 Highland Ave,Madison,WI,53792,CA014520,43.07716,-89.42917

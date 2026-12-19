@@ -1,0 +1,52 @@
+---
+title: "Drive time finder"
+short: "Drive times to cancer centers"
+description: "How long people in every U.S. county and census tract drive to the closest NCI-designated cancer center, counting only the centers that were there in each year since 1985."
+order: 0.105
+tool: true
+still: "../assets/img/drive-times.webp"
+still-alt: "Map of the United States made of dots. The areas around the cancer centers are bright. The northern Plains, much of the Mountain West and the lower Mississippi valley are dark."
+live: "drive-times/index.html"
+live-label: "Open the drive time finder"
+image: ../assets/img/drive-times-card.png
+image-alt: "Map of the United States made of dots. The areas around the cancer centers are bright. The northern Plains, much of the Mountain West and the lower Mississippi valley are dark."
+area: "us"
+place: "50 states and D.C."
+number: "42"
+number-label: "years, from 1985 to 2026"
+themes: [Maps, Registries, Informatics]
+data: "NCI-designated cancer centers, NIH RePORTER, OpenStreetMap, 2000, 2010 and 2020 Census"
+methods: "Shortest paths over every street, population-weighted centers of census tracts, dated designations"
+tools: "C++, Python, JavaScript, GitHub Actions"
+---
+
+## Why it is useful
+
+It is easy to take today's list of cancer centers and measure the drive to the closest one. For older cases that goes wrong. Somebody in Oklahoma City who was diagnosed in 2017 had no designated center in the state, because it got its designation in 2018.
+
+I ran into this when I built drive-time zones for each diagnosis year in a [study of childhood cancer in Texas](travel-time.qmd). This tool does it for the whole country and for every year since 1985.
+
+## What it does
+
+- Finds the closest center for a list of census tracts, block groups, counties or ZIP codes, and counts only the centers that were designated by the end of the year before the diagnosis. You can also take the same year.
+- Gives the minutes, the miles and the name of the center, and writes a paragraph for the methods section.
+- Shows any county over the years, and which new center made the difference.
+- Plays the map of the whole country year by year.
+- Offers all of the data as files, with a data dictionary, a read-me and the list of centers with their dates.
+- Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
+
+## How it was checked
+
+- The drives from all 9,511 census tracts of three states were compared with another router that many people use. Distances agree within a few percent. Drives under an hour agree within a few minutes, and longer ones are faster here, because the other router stays well below the speed limit everywhere.
+- A [published study](https://doi.org/10.1002/cncr.23229) found that 45% of the people of the 2000 census lived within an hour of a designated center. This tool gets 44% for the same people.
+- The number of centers matches the National Cancer Institute's own pages on five dates between 2008 and 2026.
+- Medicare's yearly files on hospitals were tested as a source for all places with radiation therapy. They turned out to be too unreliable, so the tool leaves them out.
+- The page and the Python version are tested against each other each time the site is updated.
+
+You can read [more about the checks and the limits](../drive-times/index.qmd#how-it-was-checked) on the tool's page.
+
+## What it shows
+
+In 1985, the average person lived 2 hours and 38 minutes by car from the closest designated center. Today it is 1 hour and 21 minutes. The share of the country within an hour went from 33% to 52%. Every year counts people where they lived in 2020, so the change comes from the centers alone.
+
+Utah and Colorado gained the most, when Salt Lake City got its center in 1986 and Denver in 1988. It can also go the other way. Florida had no designated center from the end of 1996, when the grant of the center in Miami ended, until Tampa got one in 1998. And 17 million people still live more than four hours away, 3 million of them in Louisiana.

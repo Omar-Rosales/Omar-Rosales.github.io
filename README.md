@@ -21,6 +21,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | The deprivation index | the folder `deprivation-index/`, described below. It adds new years by itself |
 | The smoke day finder | the folder `smoke-days/`, described below. It updates itself each week |
 | The light at night finder | the folder `light-at-night/`, described below |
+| The drive time finder | the folder `drive-times/`, described below |
 | The hot spot tracker | the folder `hot-spots/`, described below |
 | The census tract converter | the folder `tract-converter/`, described below |
 | What these and other tools about places share | the folder `places/`, described below |
@@ -163,7 +164,7 @@ After changing `deprivation.py`, run `python deprivation-index/tests/make_exampl
 
 ## The tools about places
 
-The smoke day finder and the light at night finder look and work alike, so what they have in common is in `places/`. A fix there reaches all of them.
+The smoke day finder, the light at night finder and the drive time finder look and work alike, so what they have in common is in `places/`. A fix there reaches all of them.
 
 | File in `places/` | What it does |
 |---|---|
@@ -183,7 +184,7 @@ Each tool has its own folder with the same parts.
 | `index.qmd`, `index.css` | the words on the page and how it looks |
 | `page.js`, `words.js`, `match.js` | what is special about this tool, its sentences, and how numbers are added to a list |
 | `dictionary.js` | the data dictionary that the page and the Tools page show |
-| `smoke_days.py`, `light_at_night.py` | the Python versions, made by `places/model/make_python.py` from `model/tool.py` |
+| `smoke_days.py`, `light_at_night.py`, `drive_times.py` | the Python versions, made by `places/model/make_python.py` from `model/tool.py` |
 | `model/build.py`, `model/finish.py` | get the source files, work out the numbers, and write `data/` and the downloads |
 | `tests/` | the page against the Python version. `make_cases.py` renews the answers after a change of the Python |
 
@@ -191,6 +192,20 @@ A job on GitHub, `.github/workflows/smoke-days.yml`, renews the current year of 
 
 `smoke-days/model/ground.py` compares the smoke with EPA's air monitors. It ran once, and the numbers are in the text of the page.
 
+## The drive time finder
+
+`drive-times/` has the parts of a tool about places from the table above, and these.
+
+| File in `drive-times/model/` | What it does |
+|---|---|
+| `centers.csv` | the cancer centers, where they are, and from when to when each was designated |
+| `centers.py`, `geocode.py` | make that list from the grants in NIH RePORTER, and find the coordinates |
+| `origins.py` | the middle of the people of every census tract and ZIP code |
+| `roads.cpp` | the router: it reads the streets of OpenStreetMap and finds the fastest drive from every place to every center |
+| `streets.sh` | gets the streets and runs the router. It takes up to three hours, nearly all of it for the download |
+| `build.py` | picks the closest center of each year, and writes `data/` and the downloads, which are in the release `drive` |
+
+When a new center is designated, or one loses its designation, change `centers.csv`. If it is at a new place, run `streets.sh` again. Then run `build.py` and `tests/make_cases.py`. To add a year, change `LAST` in `build.py`.
 
 ## The hot spot tracker
 
@@ -255,4 +270,4 @@ The download is made from `cv.qmd`, which reuses the text and lists above. It is
 
 ## Credits
 
-Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The Colorado dashboard uses [Source Sans](https://github.com/adobe-fonts/source-sans), under the same license. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/). The flu forecast uses counts, the baseline and the combined forecast from CDC's [FluSight forecast hub](https://github.com/cdcepi/FluSight-forecast-hub). The smoke day finder uses the [Hazard Mapping System](https://www.ospo.noaa.gov/products/land/hms.html) of NOAA. The marginalization index is made by [CONAPO](https://www.gob.mx/conapo/documentos/indices-de-marginacion-2020-284372), and the outlines of the municipalities come from INEGI. The light at night finder uses [VIIRS Nighttime Lights](https://doi.org/10.3390/rs13050922) and [Harmonized Nighttime Lights](https://doi.org/10.5281/zenodo.20558766), both under CC BY 4.0. The heat wave finder uses temperatures from [NOAA](https://registry.opendata.aws/noaa-nclimgrid/), humidity from [gridMET](https://www.climatologylab.org/gridmet.html) and airport records from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/).
+Fonts are Funnel Display and Funnel Sans from the [Funnel project](https://github.com/Dicotype/Funnel), under the SIL Open Font License. The Colorado dashboard uses [Source Sans](https://github.com/adobe-fonts/source-sans), under the same license. The greens, blues and yellow come from viridis, the default color scale in [Matplotlib](https://matplotlib.org). State and county lines in the map come from the U.S. Census Bureau through [us-atlas](https://github.com/topojson/us-atlas). Citation details come from [PubMed](https://pubmed.ncbi.nlm.nih.gov/). The flu forecast uses counts, the baseline and the combined forecast from CDC's [FluSight forecast hub](https://github.com/cdcepi/FluSight-forecast-hub). The smoke day finder uses the [Hazard Mapping System](https://www.ospo.noaa.gov/products/land/hms.html) of NOAA. The drive time finder uses streets from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, under the Open Database License, and grants from [NIH RePORTER](https://reporter.nih.gov/). The marginalization index is made by [CONAPO](https://www.gob.mx/conapo/documentos/indices-de-marginacion-2020-284372), and the outlines of the municipalities come from INEGI. The light at night finder uses [VIIRS Nighttime Lights](https://doi.org/10.3390/rs13050922) and [Harmonized Nighttime Lights](https://doi.org/10.5281/zenodo.20558766), both under CC BY 4.0. The heat wave finder uses temperatures from [NOAA](https://registry.opendata.aws/noaa-nclimgrid/), humidity from [gridMET](https://www.climatologylab.org/gridmet.html) and airport records from the [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/).

@@ -16,7 +16,7 @@ def dictionary(rows, example):
 def read_me(title, about, files, know, sources, path, codes, also=(), table=None):
     day = date.today()
     today, first = f"{day:%B} {day.day}, {day.year}", table or next(iter(files))
-    many = sum(name.endswith(".csv") for name in files) > 1
+    many = len(files) > 1 and len(set(files.values())) == 1     # one file for each year
     every = first[:-8] + "*.csv" if many else first        # files that end with their year
     kinds, cols = ", ".join(f'"{c}": str' for c in codes), ", ".join(f'{c} = "c"' for c in codes)
     named = [f"- {first} and the {len(files) - 1} like it: one file for each year, so that Excel can open them"] if many else [f"- {name}: {what}" for name, what in files.items()]
