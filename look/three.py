@@ -1,8 +1,10 @@
-import requests, re
-web = requests.Session(); web.headers["User-Agent"] = "omar-rosales.github.io (mailto:omar.rosales@cuanschutz.edu)"
-for d in """10.1111/j.1538-4632.1992.tb00261.x 10.1111/j.1538-4632.1995.tb00912.x 10.1111/j.2517-6161.1995.tb02031.x 10.2307/2347593 10.3390/rs13050922 10.1093/ej/ueaf134 10.1093/ej/ueag015 10.5281/zenodo.17294744 10.5281/zenodo.20558766 10.1016/j.scitotenv.2024.177059 10.1016/j.envint.2022.107495""".split():
-    a = web.get(f"https://api.crossref.org/works/{d}", timeout=60)
-    if a.ok:
-        m = a.json()["message"]; print(d, "|", (m.get("title") or [""])[0], "|", ", ".join(x.get("family", "") for x in m.get("author", [])), "|", (m.get("container-title") or [""])[0], m.get("volume"), m.get("issue"), m.get("page"), m.get("issued", {}).get("date-parts"), "| updates", m.get("updated-by"))
-    else:
-        a = web.get(f"https://doi.org/{d}", timeout=60, headers={"Accept": "application/vnd.citationstyles.csl+json"}); print(d, a.status_code, a.text[:700].replace("\n", " ") if a.ok else "")
+import requests, re, time
+web = requests.Session(); web.headers["User-Agent"] = "omar-rosales.github.io census tracts"
+B = "https://www2.census.gov/geo/docs/maps-data/data/rel/t00t10/"
+def ask(u, **k):
+    a = web.get(u, timeout=120, **k); print(u.rsplit("/", 1)[-1] or u, a.status_code, a.headers.get("content-type"), len(a.content), a.content[:60], flush=True); time.sleep(2); return a
+a = ask(B); names = re.findall(r'href="([^"]+)"', a.text); print(len(names), [n for n in names if "11" in n or "_10_" in n or "_12_" in n][:20])
+for f in ("TAB2000_TAB2010_ST_11_v2.zip", "TAB2000_TAB2010_ST_11.zip", "TAB2010_TAB2000_ST_11_v2.zip", "TAB2000_TAB2010_ST_10_v2.zip", "tab2000_tab2010_st_11_v2.zip", "TAB2000_TAB2010_ST_11_v2.zip?x=1"): ask(B + f)
+ask(B + "TAB2000_TAB2010_ST_11_v2.zip", headers={"User-Agent": "Mozilla/5.0"}); ask(B + "TAB2000_TAB2010_ST_11_v2.zip", headers={"Accept-Encoding": "identity"}); ask(B.replace("https", "http") + "TAB2000_TAB2010_ST_11_v2.zip")
+for k in range(4):
+    h = {"Range": f"bytes={k * 50000}-{k * 50000 + 49999}"}; a = ask(B + "TAB2000_TAB2010_ST_11_v2.zip", headers=h); print(a.headers.get("content-range"))
