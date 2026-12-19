@@ -1,0 +1,31 @@
+name: Where people live
+on:
+  push:
+    branches: [readi-build]
+    paths: ["blocks/run.txt"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install --quiet numpy pandas requests
+          python blocks/build.py results 2>&1 | tee blocks/log.txt
+          ls -l results | tee -a blocks/log.txt
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: blocks
+          path: results
+          retention-days: 30
+      - if: always()
+        run: |
+          mkdir -p blocks/data; cp results/pairs-* results/*.txt blocks/data/ 2>/dev/null; ls -l blocks/data
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add blocks; git commit -q -m "Save how the census tracts fit together"; git pull -q --rebase; git push -q
