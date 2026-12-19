@@ -202,7 +202,7 @@ A job on GitHub, `.github/workflows/smoke-days.yml`, renews the current year of 
 | `centers.py`, `geocode.py` | make that list from the grants in NIH RePORTER, and find the coordinates |
 | `origins.py` | the middle of the people of every census tract and ZIP code |
 | `roads.cpp` | the router: it reads the streets of OpenStreetMap and finds the fastest drive from every place to every center |
-| `streets.sh` | gets the streets and runs the router. It takes about two hours |
+| `streets.sh` | gets the streets and runs the router. It takes up to three hours, nearly all of it for the download |
 | `build.py` | picks the closest center of each year, and writes `data/` and the downloads, which are in the release `drive` |
 
 When a new center is designated, or one loses its designation, change `centers.csv`. If it is at a new place, run `streets.sh` again. Then run `build.py` and `tests/make_cases.py`. To add a year, change `LAST` in `build.py`.

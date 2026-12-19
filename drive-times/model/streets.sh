@@ -1,5 +1,5 @@
 #!/bin/bash
-# The drive times over every street of the United States. Takes about two hours, most of it for the download, and needs Linux with 16 GB
+# The drive times over every street of the United States. Takes up to three hours, nearly all of it for the download, and needs Linux with 16 GB
 # of memory and 40 GB of space in the folder WORK.
 #
 #   WORK=/mnt/roads bash streets.sh <folder with blocks-*.npz from places/model/blocks.py> <folder for the results>
