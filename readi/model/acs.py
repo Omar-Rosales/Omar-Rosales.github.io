@@ -2,6 +2,9 @@
 
 `release(2022)` is the release for 2018 to 2022. It gives one table for counties, one for census tracts and one for block
 groups, with a row for each area and the columns listed in CELLS. A number that the Census Bureau did not give is missing.
+
+A median that is not larger than its own margin of error is missing too. The Census Bureau hides such medians in its tables,
+but the files up to 2013 to 2017 still hold them.
 """
 import concurrent.futures as cf
 import csv
@@ -149,7 +152,7 @@ def need(url):
 
 def exists(year):
     """Whether the Census Bureau has put this release online."""
-    if year <= 2020:
+    if year <= 2017:
         return year >= 2009
     r = session.get(table_url(year, "B01003"), stream=True, timeout=120)
     r.close()
@@ -171,13 +174,15 @@ def add_up(get_cell, spec):
     return sum(get_cell(table, n) for n in ls[1:]) + get_cell(table, ls[0]) if len(ls) > 1 else get_cell(table, ls[0])
 
 
-# From 2021 on there is one file for each table
+# From 2018 on there is one file for each table
 def table_url(year, table):
-    return f"{BASE}{year}/table-based-SF/data/5YRData/acsdt5y{year}-{table.lower()}.dat"
+    return f"{BASE}{year}/{'table-based-SF/data' if year > 2020 else 'prototype'}/5YRData/acsdt5y{year}-{table.lower()}.dat"
 
 
-def from_tables(year, spec):
-    needed = {(t, n) for s in spec.values() for t, ns in [lines(s)] for n in ns}
+def labels(year):
+    """What the cells are called: {(table, line): words}."""
+    if year <= 2020:
+        return lookup(year)[1]
     page = need(f"{BASE}{year}/table-based-SF/documentation/").decode("utf-8", "replace")
     shells = next(f for f in re.findall(r'href="([^"?/][^"]*)"', page) if re.search(r"5.?YR.*shells.*\.txt$", f, re.I))
     names = {}
@@ -185,7 +190,12 @@ def from_tables(year, spec):
         row = {k.strip().lower(): (v or "").strip() for k, v in row.items() if k}
         if row["line"].replace(".0", "").isdigit():
             names[row["table id"], int(float(row["line"]))] = row["label"]
-    check_names(names, needed)
+    return names
+
+
+def from_tables(year, spec):
+    needed = {(t, n) for s in spec.values() for t, ns in [lines(s)] for n in ns}
+    check_names(labels(year), needed)
     wanted = {code + "0000US": level for level, code in LEVELS.items()}
 
     def one(table):
@@ -203,7 +213,10 @@ def from_tables(year, spec):
     return {level: t[t.index.str[:9] == key].reset_index(drop=True) for key, level in wanted.items()}
 
 
-# Up to 2020 there is a file for each state and group of tables
+# Up to 2017 there is only a file for each state and group of tables
+MEDIANS = {"B19013": [1], "B25077": [1], "B25064": [1], "B25088": [1, 2, 3]}          # all lines of the four tables with medians
+
+
 def lookup(year):
     """Where each cell is: {(table, line): (file number, column)}, and what the cells are called."""
     folder = f"{BASE}{year}/documentation/" + ("5_year/user_tools/" if year < 2013 else "user_tools/")
@@ -249,13 +262,25 @@ def from_states(year, spec, workers=8):
             raw = need(f"{top}{folders[STATES[st].lower()]}/{group}/{name}.zip")
         except Refused:
             raw = package(st, group)
+        medians = {t: ns for t, ns in MEDIANS.items() if place[t, 1][0] == number}
+        columns = {place[c][1]: f"{c[0]} {c[1]}" for c in [*files[number], *((t, n) for t, ns in medians.items() for n in ns)]}
+
+        def read(z, kind):
+            text = z.read(next(n for n in z.namelist() if n.endswith(f"{kind}{name}.txt")))
+            if not text.strip():
+                return None
+            d = pd.read_csv(io.BytesIO(text), header=None, usecols=[5, *columns], dtype=str, encoding="latin-1").rename(columns=columns | {5: "record"})
+            return d.assign(record=st + d.record).set_index("record").apply(pd.to_numeric, errors="coerce").where(lambda x: x >= 0)
+
         with zipfile.ZipFile(io.BytesIO(raw)) as z:
-            text = z.read(next(n for n in z.namelist() if n.endswith(f"e{name}.txt")))
-        if not text.strip():
-            return None
-        columns = {place[c][1]: f"{c[0]} {c[1]}" for c in files[number]}
-        d = pd.read_csv(io.BytesIO(text), header=None, usecols=[5, *columns], dtype=str, encoding="latin-1").rename(columns=columns | {5: "record"})
-        return d.assign(record=st + d.record).set_index("record").apply(pd.to_numeric, errors="coerce").where(lambda x: x >= 0)
+            d = read(z, "e")
+            if d is None or not medians:
+                return d
+            margin = read(z, "m").reindex(d.index)
+        for t, ns in medians.items():
+            cols = [f"{t} {n}" for n in ns]
+            d.loc[(margin[cols] >= d[cols]).any(axis=1), cols] = np.nan
+        return d
 
     def geography(st):
         raw = need(f"{top}{folders[STATES[st].lower()]}/Tracts_Block_Groups_Only/g{year}5{st}.txt").decode("latin-1")
@@ -278,6 +303,14 @@ def from_states(year, spec, workers=8):
 
 def release(year):
     spec = cells(year)
-    out = from_tables(year, spec) if year > 2020 else from_states(year, spec)
+    out = from_tables(year, spec) if year > 2017 else from_states(year, spec)
+    # Some counties were asked about phones in a wrong way in 2015 and 2016. The Census Bureau took back their numbers, but not
+    # everywhere those of their tracts.
+    if "B25043" in spec["no_connection"]:
+        c = out["county"]
+        wrong = set(c.loc[c.no_connection.isna() & (c.people > 0), "GEOID"])
+        for level in ("tract", "block_group"):
+            if level in out:
+                out[level].loc[out[level].GEOID.str[:5].isin(wrong), ["no_connection", "connection_households"]] = np.nan
     # Not every table covers the block groups of the older releases
     return {level: t for level, t in out.items() if len(t) and t.drop(columns="GEOID").notna().any().all()}

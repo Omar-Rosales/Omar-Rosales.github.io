@@ -4,8 +4,9 @@ This is an independent implementation of the method that Gladish, Phillips and R
 JAMA Network Open in 2026 (doi.org/10.1001/jamanetworkopen.2025.46800). It starts from the survey's estimates for every
 tract or county and gives each one a score and a rank from 0 (least deprived) to 100 (most deprived).
 
-1. Missing medians are filled in with the median of the neighbors in the same state, again and again until nothing changes.
-2. Seventeen measures of income, education, work and housing are worked out and put on the same scale.
+1. Seventeen measures of income, education, work and housing are worked out.
+2. Missing ones are filled in with the median of the neighbors in the same state, again and again until nothing changes. Then
+   all are put on the same scale.
 3. A factor analysis with one factor, where areas with more people count for more, finds how closely each measure follows
    deprivation. Regression turns that into the weight of each measure.
 4. The score is the weighted sum, and the rank is the share of areas with a lower score.
@@ -36,8 +37,8 @@ def fill(values, neighbors):
 
 
 def measures(t):
-    """The seventeen measures from the survey's estimates. A share of nothing counts as zero."""
-    share = lambda part, whole: np.where(whole > 0, 100 * part / np.where(whole > 0, whole, 1), 0.0)
+    """The seventeen measures from the survey's estimates. A share of nothing counts as zero, and one of something unknown is unknown."""
+    share = lambda part, whole: np.where(part.isna() | whole.isna(), np.nan, 100 * part / whole.where(whole > 0, np.inf))
     return pd.DataFrame({
         "MEDFI": t.median_income,
         "INCDIS": np.log(100 * (t.income_low + 1) / (t.income_high + 1)),

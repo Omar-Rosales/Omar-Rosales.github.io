@@ -23,18 +23,17 @@ NAMES = dict(zip(readi.MEASURES, [
 
 
 def complete(year, level, t, tracts):
-    """Fills the gaps from the neighbors, and what is left in the block groups from their tracts. The rest stays missing."""
+    """The measures, with the gaps filled from the neighbors, and what is left in the block groups from their tracts. The rest stays missing."""
     empty = ~(t.people > 0)
-    gaps = [c for c in t.columns[2:] if t.loc[~empty, c].isna().any()]
+    x = readi.measures(t)
+    gaps = x[~empty].isna()
     near, outside = boundaries.neighbors(year, level, t.GEOID)
-    d, facts = t.copy(), {"gaps": {c: int(t.loc[~empty, c].isna().sum()) for c in gaps}, "no_outline": len(outside),
-                          "neighbors": round(len(near[1]) / len(t), 2)}
-    for c in gaps:
-        d[c] = readi.fill(t[c].where(~empty), near)
-        if level == "block_group" and c in tracts:
-            d[c] = d[c].fillna(t.GEOID.str[:11].map(tracts[c]))
-    d["filled"] = t[gaps].isna().sum(axis=1)
-    d = d[~empty]
+    facts = {"gaps": {NAMES[c]: int(n) for c, n in gaps.sum().items() if n}, "no_outline": len(outside), "neighbors": round(len(near[1]) / len(t), 2)}
+    for c in x.columns[gaps.any()]:
+        x[c] = readi.fill(x[c].where(~empty), near)
+        if level == "block_group":
+            x[c] = x[c].fillna(t.GEOID.str[:11].map(tracts[c]))
+    d = pd.concat([t[["GEOID", "people"]], x], axis=1)[~empty].assign(filled=gaps.sum(axis=1))
     facts["left_out"] = d.loc[d.isna().any(axis=1), "GEOID"].tolist()
     return d.dropna().reset_index(drop=True), facts
 
@@ -48,7 +47,7 @@ def deciles(scores, states):
 
 def index(d):
     """The index twice: among the 50 states and D.C., and among them and Puerto Rico."""
-    x, pr = readi.measures(d), d.GEOID.str[:2] == "72"
+    x, pr = d[readi.MEASURES], d.GEOID.str[:2] == "72"
     score, rank, weights = readi.score(x[~pr], d.people[~pr])
     score2, rank2, weights2 = readi.score(x, d.people)
     out = pd.DataFrame({"GEOID": d.GEOID, "population": d.people.astype(int), "readi_rank": rank.astype("Int64"),
