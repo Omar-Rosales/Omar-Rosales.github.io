@@ -65,6 +65,7 @@ def noaa():
         print("NOAA", v, len(out), "months")
 
 WORK.mkdir(parents=True, exist_ok=True)
-airports()
+if not (WORK / "airports.csv").exists():
+    airports()
 if len(sys.argv) > 1:
     airport_days(); noaa()
