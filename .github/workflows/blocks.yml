@@ -28,4 +28,4 @@ jobs:
         run: |
           mkdir -p blocks/data; cp results/pairs-* results/*.txt blocks/data/ 2>/dev/null; ls -l blocks/data
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add blocks; git commit -q -m "Save how the census tracts fit together"; git pull -q --rebase; git push -q
+          git add blocks; git commit -q -m "Save how the census tracts fit together"; for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done

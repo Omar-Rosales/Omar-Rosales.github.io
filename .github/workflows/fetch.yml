@@ -1,0 +1,20 @@
+name: Bring the files of another job
+on:
+  push:
+    branches: [readi-build]
+    paths: ["fetch/run.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read RUN NAME TO PATTERN < fetch/run.txt
+          gh run download $RUN -n $NAME -D got; ls -l got; mkdir -p $TO; cp got/$PATTERN $TO/
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add $TO; git commit -q -m "Bring files of $NAME"; for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done

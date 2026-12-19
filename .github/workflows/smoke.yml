@@ -56,4 +56,4 @@ jobs:
               print(y, z["tract"].shape, os.path.getsize(f) // 1000, "KB with tracts,", os.path.getsize(f"smoke/raw/county-{y}.npz") // 1000, "KB for counties")
           PY
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add smoke/raw; git commit -q -m "Save the smoke days of the counties"; git pull -q --rebase; git push -q
+          git add smoke/raw; git commit -q -m "Save the smoke days of the counties"; for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done
