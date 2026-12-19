@@ -26,8 +26,16 @@ def url(year, level, state):
 
 
 def outlines(year, level, state):
-    """The GEOID and the outline of every polygon in one file."""
-    raw = acs.get(url(year, level, state))
+    """The GEOID and the outline of every polygon in one file. Where the file is refused, the one of the next or the last year does."""
+    raw = None
+    for y in (year, year + 1, year - 1) if year > 2013 else (year,):
+        try:
+            raw = acs.get(url(y, level, state))
+        except acs.Refused as e:
+            print(f"   {e}", flush=True)
+            continue
+        if raw is not None:
+            break
     if raw is None:
         return np.array([], object), np.array([], object)
     with tempfile.TemporaryDirectory() as folder:
