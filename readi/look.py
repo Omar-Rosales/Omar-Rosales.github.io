@@ -1,35 +1,34 @@
-"""What is different in the phones and in the few counties of 2011 to 2015?"""
-import io, sys, zipfile
+"""Do the one-file-a-table versions of 2018 to 2020 exist, and which medians do they hide?"""
+import io, re, sys, zipfile
 sys.path.insert(0, "readi/model")
 import numpy as np, pandas as pd
 import acs
-pd.set_option("display.width", 250); pd.set_option("display.max_columns", 30)
-year = 2015
-place, names = acs.lookup(year)
-for level, short in (("county", "C"), ("tract", "CT"), ("block_group", "CBG")):
-    a = pd.read_csv(f"old/{level}-{year}.csv.gz", dtype={"GEOID": str}).set_index("GEOID")
-    b = pd.read_csv(io.BytesIO(acs.get(f"https://raw.githubusercontent.com/ngladish/readi/main/2011-2015/ReADI_{short}_{year}.csv")), dtype={"GEOID": str}).set_index("GEOID")
-    if level == "county": print(list(b.columns))
-    a = a[a.readi_rank.notna()]
-    m = a.join(b)
-    off = (m.no_connection - m.NOINT).abs() > 2e-3 * m.NOINT.abs().clip(lower=1)
-    print(level, int(off.sum()), "differ in the phones"); print(m.loc[off, ["population", "no_connection", "NOINT", "filled", "median_income", "MEDFI"]].head(14).to_string())
-    for x, y in (("median_income", "MEDFI"), ("median_home_value", "MEDHV")):
-        o = (m[x] - m[y]).abs() > 2e-3 * m[y].abs()
-        if level == "county": print(m.loc[o, ["population", x, y]].to_string())
-    if level == "tract": which = m.index[off]
-# the raw numbers behind some of those tracts
-top = f"{acs.BASE}{year}/data/5_year_seq_by_state/"
-abbr = dict(zip("06 08 48 39 36 12".split(), "ca co tx oh ny fl".split()))
-for f in pd.Series(which.str[:2]).value_counts().index[:4]:
-    st = abbr.get(f)
-    if not st: continue
-    raw = acs.need(f"{top}{acs.STATES[st]}/Tracts_Block_Groups_Only/g{year}5{st}.txt").decode("latin-1")
-    geo = {x[13:20]: x[178:218].strip().split("US")[1] for x in raw.splitlines() if x[8:11] == "140"}
-    number = place["B25043", 1][0]; name = f"{year}5{st}{number:04d}000"
-    with zipfile.ZipFile(io.BytesIO(acs.need(f"{top}{acs.STATES[st]}/Tracts_Block_Groups_Only/{name}.zip"))) as z:
-        d = pd.read_csv(io.BytesIO(z.read(next(n for n in z.namelist() if n.endswith(f"e{name}.txt")))), header=None, dtype=str, encoding="latin-1")
-    d = d[d[5].isin(geo)].assign(GEOID=lambda x: x[5].map(geo)).set_index("GEOID")
-    cols = {n: place["B25043", n][1] for n in range(1, 18) if ("B25043", n) in place}
-    pick = [g for g in which if g[:2] == f][:6]
-    print(st, {n: names["B25043", n] for n in cols}); print(d.loc[pick, list(cols.values())].set_axis(list(cols), axis=1).to_string()); print(b.reindex([g + "1" for g in pick]).NOINT.to_dict())
+for y in (2017, 2018, 2019, 2020):
+    page = acs.get(f"{acs.BASE}{y}/")
+    print(y, re.findall(r'href="([^"?/][^"]*)"', page.decode("utf-8", "replace")) if page else None)
+    for sub in ("prototype/", "table-based-SF/"):
+        page = acs.get(f"{acs.BASE}{y}/{sub}")
+        if page: print("  ", sub, re.findall(r'href="([^"?/][^"]*)"', page.decode("utf-8", "replace"))[:20])
+year = 2020
+for base in (f"{acs.BASE}{year}/prototype/5YRData/acsdt5y{year}-", f"{acs.BASE}{year}/prototype/data/5YRData/acsdt5y{year}-"):
+    raw = acs.get(base + "b25088.dat")
+    print(base, None if raw is None else len(raw), None if raw is None else raw[:300])
+    if raw: break
+if raw:
+    d = pd.read_csv(io.BytesIO(raw), sep="|", dtype={"GEO_ID": str}); d = d[d.GEO_ID.str[:9] == "1500000US"]; d.index = d.GEO_ID.str[9:]
+    print(len(d), "block groups;", d.iloc[:, 1:].min().to_dict())
+    place, names = acs.lookup(year); number = place["B25088", 1][0]; parts = []
+    for st, folder in (("tx", "Texas"), ("co", "Colorado"), ("oh", "Ohio")):
+        top = f"{acs.BASE}{year}/data/5_year_seq_by_state/{folder}/Tracts_Block_Groups_Only/"
+        g = acs.need(f"{top}g{year}5{st}.txt").decode("latin-1"); geo = {x[13:20]: x[178:218].strip().split("US")[1] for x in g.splitlines() if x[8:11] == "150"}
+        name = f"{year}5{st}{number:04d}000"; out = pd.DataFrame(index=list(geo.values()))
+        with zipfile.ZipFile(io.BytesIO(acs.need(f"{top}{name}.zip"))) as z:
+            for kind in "em":
+                q = pd.read_csv(io.BytesIO(z.read(next(n for n in z.namelist() if n.endswith(f"{kind}{name}.txt")))), header=None, dtype=str, encoding="latin-1"); q = q[q[5].isin(geo)]
+                for n in (1, 2, 3): out[f"{kind}{n}"] = pd.Series(pd.to_numeric(q[place["B25088", n][1]], errors="coerce").values, index=q[5].map(geo))
+        parts.append(out)
+    t = pd.concat(parts).join(d)
+    for n in (1, 2, 3):
+        shown, given = t[f"B25088_E{n:03d}"] >= 0, t[f"e{n}"].notna()
+        by_cell = given & ~(t[f"m{n}"] >= t[f"e{n}"]); by_table = given & ~((t.m1 >= t.e1) | (t.m2 >= t.e2) | (t.m3 >= t.e3))
+        print(f"line {n}: {len(t):,} areas, given in the state files {int(given.sum()):,}, shown in the table file {int(shown.sum()):,}; the rule by cell agrees {100 * (by_cell == shown).mean():.2f}%, by table {100 * (by_table == shown).mean():.2f}%, no rule {100 * (given == shown).mean():.2f}%; same numbers {bool((t.loc[shown & given, f'e{n}'] == t.loc[shown & given, f'B25088_E{n:03d}']).all())}")
