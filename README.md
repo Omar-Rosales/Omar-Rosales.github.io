@@ -176,6 +176,7 @@ The smoke day finder, the light at night finder and the drive time finder look a
 | `data/` | the counties, the ZIP codes, and where the tracts of 2000 and 2010 lie in 2020 |
 | `model/blocks.py`, `model/pairs.py`, `model/build.py` | get the people of every census block, work out how the tracts of three censuses fit together, and make `data/` from that. They ran once |
 | `model/make_python.py` | puts `core.py` into the one Python file of each tool. Run it after changing `core.py` or a `model/tool.py` |
+| `tests/` | codes, years and dates in odd forms, read by the page and by Python. `make_odd.py` renews the answers |
 
 Each tool has its own folder with the same parts.
 
@@ -205,7 +206,7 @@ A job on GitHub, `.github/workflows/smoke-days.yml`, renews the current year of 
 | `streets.sh` | gets the streets and runs the router. It takes up to three hours, nearly all of it for the download |
 | `build.py` | picks the closest center of each year, and writes `data/` and the downloads, which are in the release `drive` |
 
-When a new center is designated, or a designation ends, change `centers.csv`. If the center is at a new place, run `streets.sh` again. Otherwise the drives to every center are already in `drive-times-router.zip` in the release `drive`. Then run `build.py` with them, and `tests/make_cases.py`. To add a year, change `LAST` in `build.py`.
+When a new center is designated, or a designation ends, change `centers.csv` and, where a date does not come from the grant, the list in `centers.py`. If the center is at a new place, run `streets.sh` again. Otherwise the drives to every center are already in `drive-times-router.zip` in the release `drive`. Then run `build.py` with them, and `tests/make_cases.py`. To add a year, change `LAST` in `build.py`.
 
 ## The hot spot tracker
 

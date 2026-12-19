@@ -7,7 +7,7 @@ const r1 = v => Math.round(v * 10) / 10;
 // codes: one number for each day from January 1, 0 to 3, and more than 3 where nothing is known. hot: the days that were hot as well, or nothing.
 export function calendar(p, { year, codes, hot }, { x, y, width, height, size }, measure) {
   const short = width < 620, left = x + measure(short ? 'Sep' : 'September', size) + size * .8, each = (x + width - left) / 31, head = y + size * 1.7, tall = (y + height - head) / 12, gap = Math.max(1, each * .1), cells = [];
-  for (const d of [1, 5, 10, 15, 20, 25, 31]) p.put(d, left + (d - .5) * each, y + size * .95, { size: size * .93, anchor: 'middle', fill: SOFT });
+  for (const d of [1, 5, 10, 15, 20, 25, 31]) p.put(d, Math.min(left + (d - .5) * each, x + width - measure(String(d), size * .93) / 2), y + size * .95, { size: size * .93, anchor: 'middle', fill: SOFT });
   const paths = new Map(), add = (color, d) => paths.set(color, (paths.get(color) ?? '') + d);
   for (let i = 0, t = Date.UTC(year, 0, 1); new Date(t).getUTCFullYear() === year; i++, t += 864e5) {
     const day = new Date(t), m = day.getUTCMonth(), d = day.getUTCDate() - 1, a = left + d * each + gap / 2, b = head + m * tall + gap / 2, w = each - gap, h = tall - gap * 1.6, c = codes[i]; cells.push([m, d, i]);
