@@ -1,81 +1,40 @@
-measured [2012, 2024] long record 1992 to 2025 average [22.71, 24.93, 24.34, 23.9, 22.93, 23.34, 22.92, 23.12, 22.1, 23.02, 24.15, 23.82, 24.0]
-{'tracts': 11.062145} MB
-light-counties 106,862 rows, 1.5 MB
-light-tracts-2020 2,850,832 rows, 27.9 MB
-light-tracts-2010 2,466,054 rows, 24.4 MB
-light-tracts-2000 2,215,916 rows, 21.9 MB
-light-zip-codes 1,138,966 rows, 8.5 MB
-total 82248
--rw-r--r-- 1 runner runner  1535762 Dec 19 07:38 light-counties.zip
--rw-r--r-- 1 runner runner 21918543 Dec 19 07:39 light-tracts-2000.zip
--rw-r--r-- 1 runner runner 24350930 Dec 19 07:39 light-tracts-2010.zip
--rw-r--r-- 1 runner runner 27899984 Dec 19 07:38 light-tracts-2020.zip
--rw-r--r-- 1 runner runner  8503490 Dec 19 07:39 light-zip-codes.zip
- M first/log.txt
- M light-at-night/data/counties.gz
- M light-at-night/data/tracts/2000/01.gz
- M light-at-night/data/tracts/2000/02.gz
- M light-at-night/data/tracts/2000/04.gz
- M light-at-night/data/tracts/2000/05.gz
- M light-at-night/data/tracts/2000/06.gz
- M light-at-night/data/tracts/2000/08.gz
- M light-at-night/data/tracts/2000/09.gz
- M light-at-night/data/tracts/2000/10.gz
-     1004  2026-12-19 07:39   data-dictionary.csv
-     3071  2026-12-19 07:39   read-me.txt
----------                     -------
-131714204                     36 files
-﻿OUTDOOR LIGHT AT NIGHT BY U.S. CENSUS TRACT OF 2010 AND YEAR, 1992 TO 2025
-
-How much light satellites saw at night where people live, for every census tract of 2010. One row is one place in one year.
-
-THE FILES
-- light-tracts-2010-1992.csv and the 33 like it: one file for each year, so that Excel can open them
-- data-dictionary.csv: what every column means, with its unit, its possible values and an example
-- read-me.txt: this page
-
-GOOD TO KNOW
-- The value of a place is the light where its average resident lives. Every census block counts with its people and has the light of the satellite pixel over its center.
-- Columns that begin with light come from the measured record. They are in nanowatts per square centimeter and steradian, and they compare well from year to year.
-- Columns that begin with long come from the long record, which joins older and newer satellites. It is coarser, so it only gives ranks. Use it for years before 2012.
-- In both records the rank is the share of all people in the country who live in a darker census tract in the same year. The quintile cuts it into fifths, and 5 is the brightest.
-- The long record has no 2009, because the satellite of that year was blinded by the brightest third of the places.
-- Satellites do not see blue light well. Where a city changed its street lights to LEDs, the numbers can fall although the nights did not get darker.
-- Satellites do not see the light inside of homes.
-- The county names are those of 2020. A few older tracts lie in counties that no longer exist, and have no name.
-
-HOW TO OPEN IT
-- Excel: choose Data, then From Text/CSV, and set tract to Text. Otherwise the codes lose a zero at the start.
-- Python, all years: pd.concat(pd.read_csv(f, dtype={"tract": str}) for f in sorted(glob.glob("light-tracts-2010-*.csv")))
-- R, all years: readr::read_csv(Sys.glob("light-tracts-2010-*.csv"), col_types = readr::cols(tract = "c"))
-
-WHERE IT COMES FROM
-- Measured light: VIIRS Nighttime Lights V2.1 of the Earth Observation Group, Colorado School of Mines, at 500 m, from Zenodo, https://doi.org/10.5281/zenodo.17294744
-- Long record: Harmonized Nighttime Lights, 1992-2025, at 1 km, from Zenodo, https://doi.org/10.5281/zenodo.20558766
-- People and places: redistricting files of the 2000, 2010 and 2020 censuses, U.S. Census Bureau.
-- How it was made and checked: https://omar-rosales.github.io/light-at-night/
-
-HOW TO CITE IT
-Rosales O. Outdoor light at night by U.S. census tract of 2010 and year, 1992 to 2025. 2026. Accessed December 19, 2026. https://omar-rosales.github.io/light-at-night/
-Please cite these as well:
-- Elvidge CD, Zhizhin M, Ghosh T, Hsu FC, Taneja J. Annual time series of global VIIRS nighttime lights derived from monthly averages: 2012 to 2019. Remote Sens. 2021;13(5):922. https://doi.org/10.3390/rs13050922
-- For the long record: Chiovelli G, Michalopoulos S, Papaioannou E, Regan T. Illuminating the Global South. Econ J. 2026. https://doi.org/10.1093/ej/ueaf134
-
-QUESTIONS
-Omar Rosales, omar.rosales@cuanschutz.edu
-column,what_it_means,unit_or_type,possible_values,example
-tract,The code of the census tract of 2010.,text with 11 digits,,08031000102
-state,"The state, in two letters.",text,the 50 states and DC,CO
-county,The name of the county in 2020.,text,,Denver County
-year,The year.,year,1992 to 2025,2020
-people,People who lived there in the census of 2010.,people,1 or more,3109
-light,"Light at night where the average resident lives, from the measured record.",nanowatts per square centimeter and steradian,"0 or more, for 2012 to 2024",35.9
-light_rank,"Share of all people in the country who lived in a darker census tract in that year, from the measured record.",percent,0 to 100,81.0
-light_quintile,That rank in fifths.,fifth of the people of the country,1 (darkest) to 5 (brightest),5
-long_rank,"The same rank from the long record, which is coarser.",percent,"0 to 100, for 1992 to 2025 without 2009",84.5
-long_quintile,That rank in fifths.,fifth of the people of the country,1 (darkest) to 5 (brightest),5
-tract,state,county,year,people,light,light_rank,light_quintile,long_rank,long_quintile
-01001020100,AL,Autauga County,2019,1912,3.9,16.5,1,24.0,2
-01001020200,AL,Autauga County,2019,2170,14.0,43.5,3,32.5,2
-01001020300,AL,Autauga County,2019,3373,9.7,32.5,2,36.0,2
-https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/light
+2011 109,054 county days with a measurement in 567 counties ['fips', 'date', 'pm', 'smoke_level', 'smoke_days', 'heavy_smoke_days', 'any_smoke_days', 'smoke_from', 'smoke_to', 'smoke_days_known', 'smoke_note']
+2012 113,533 county days with a measurement in 564 counties 
+2013 124,039 county days with a measurement in 585 counties 
+2014 132,312 county days with a measurement in 611 counties 
+2015 140,648 county days with a measurement in 628 counties 
+2016 147,110 county days with a measurement in 621 counties 
+2017 155,986 county days with a measurement in 621 counties 
+2018 169,603 county days with a measurement in 635 counties 
+2019 178,191 county days with a measurement in 632 counties 
+2020 181,749 county days with a measurement in 625 counties 
+2021 187,735 county days with a measurement in 627 counties 
+2022 193,341 county days with a measurement in 630 counties 
+2023 201,525 county days with a measurement in 636 counties 
+2024 212,487 county days with a measurement in 643 counties 
+2025 213,530 county days with a measurement in 643 counties 
+2026 50,274 county days with a measurement in 525 counties 
+{np.int64(0): 2053843, np.int64(1): 341763, np.int64(2): 75820, np.int64(3): 25198}
+all years 
+                 days   mean  median  over 35  over 12  more than on clear days of the same county and month
+smoke_level                                                                                                
+0            2053843   7.20     6.2     0.20    12.32                                                 -0.00
+1             341763   9.00     8.0     0.38    19.65                                                  2.29
+2              75820  12.93    10.6     2.97    40.76                                                  6.14
+3              25198  24.05    14.5    17.45    59.03                                                 15.82
+2011 to 2020 
+                 days   mean  median  over 35  over 12  more than on clear days of the same county and month
+smoke_level                                                                                                
+0            1311929   7.67     6.6     0.26    14.60                                                 -0.00
+1              97323   9.94     8.8     0.61    27.17                                                  2.27
+2              23089  12.89    10.3     3.37    39.45                                                  5.25
+3              10559  25.32    14.0    18.20    57.71                                                 16.31
+2021 on 
+                days   mean  median  over 35  over 12  more than on clear days of the same county and month
+smoke_level                                                                                               
+0            741914   6.39     5.5     0.09     8.30                                                 -0.00
+1            244440   8.63     7.7     0.29    16.66                                                  2.29
+2             52731  12.95    10.7     2.79    41.33                                                  6.58
+3             14639  23.14    14.9    16.91    59.98                                                 15.43
+days over 35 by smoke {np.int64(3): 0.364, np.int64(0): 0.342, np.int64(2): 0.186, np.int64(1): 0.107} 12067
+days over 55.4 by smoke {np.int64(3): 0.574, np.int64(2): 0.192, np.int64(0): 0.157, np.int64(1): 0.076} 3773
