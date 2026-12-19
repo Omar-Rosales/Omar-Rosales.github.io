@@ -1,0 +1,99 @@
+
+#### heat
+  county  conception       birth county_fips             county_name  days  heat_index_mean  heat_index_max  night_low_mean  hot_days  hot_nights  heat_waves  heat_wave_days  longest_heat_wave  days_90  days_100 heat_note
+0  48201  2015-11-02  2016-08-01       48201       Harris County, TX   274             80.4           110.5            59.0         4          16           1               3                  3       72        49          
+1  08001  2018-01-15  2018-10-10       08001        Adams County, CO   269             69.3            97.0            41.9        11           9           4              10                  3       25         0          
+2  06037  2022-12-20  2023-09-21       06037  Los Angeles County, CA   276             71.5            98.0            53.3         6           4           2               5                  3       25         0          
+     zip        date county_fips        county_name  days  heat_index_mean  heat_index_max  night_low_mean  hot_days  hot_nights  heat_waves  heat_wave_days  longest_heat_wave  days_90  days_100         heat_note
+0  77030  2023-08-20       48201  Harris County, TX     7            112.2           117.0            76.3         6           2           2               6                  4        7         7                  
+1  80045  2012-06-25       08001   Adams County, CO     7             90.4            98.0            59.1         4           2           1               4                  4        4         0                  
+2  60614  1995-07-15       17031    Cook County, IL     7            102.6           121.5            70.1         4           3           1               4                  4        5         4                  
+3  99501  2020-07-01         NaN                NaN  <NA>              NaN             NaN             NaN      <NA>        <NA>        <NA>            <NA>               <NA>     <NA>      <NA>  county not found
+
+#### smoke
+         tract    zip admission_date  smoke_level  smoke_days  heavy_smoke_days  any_smoke_days  smoke_from    smoke_to  smoke_days_known      smoke_note
+0  06037207400  90012     2020-09-12            3           3                 3               3  2020-09-10  2020-09-12                 3                
+1  08001007801  80045     2021-08-07            3           3                 2               3  2021-08-05  2021-08-07                 3                
+2  36061000100  10004     2023-06-07         <NA>        <NA>              <NA>            <NA>        None        None              <NA>  code not found
+         tract    zip admission_date  smoke_level  smoke_days  heavy_smoke_days  any_smoke_days  smoke_from    smoke_to  smoke_days_known smoke_note
+0  06037207400  90012     2020-09-12            3          11                 7              21  2020-08-13  2020-09-11                30           
+1  08001007801  80045     2021-08-07            3          15                 4              24  2021-07-08  2021-08-06                30           
+2  36061000100  10004     2023-06-07            3          19                 5              28  2023-05-08  2023-06-06                30           
+
+#### light
+         tract  diagnosis_year   light  light_rank  light_quintile light_years  light_years_used light_note
+0  48201312100            2020  115.40   98.945787               5   2015-2019                 5           
+1  08001007801            2019   57.62   92.327233               5   2014-2018                 5           
+2  46099000100            2024   64.02   93.987214               5   2019-2023                 5           
+         tract  diagnosis_year  light_rank  light_quintile light_years  light_years_used light_note
+0  48201312100            2020        96.8               5   2010-2019                10           
+1  08001007801            2019        89.0               5   2009-2018                 9           
+2  46099000100            2024        90.6               5   2014-2023                10           
+
+#### deprivation
+         tract  diagnosis_year  readi_us_rank  readi_us_quartile  readi_us_quintile  readi_us_decile  readi_state_rank  readi_state_quartile  readi_state_quintile  readi_state_decile  readi_score readi_years                 readi_note
+0  48201312100            2012             24                  1                  2                3                22                     1                     2                   3       -0.714   2010-2014                           
+1  08001007801            2019             97                  4                  5               10               100                     4                     5                  10        1.917   2015-2019  nearest years with thi...
+2  46099000100            2024             73                  3                  4                8                81                     4                     5                   9        0.601   2015-2019  nearest years with thi...
+    block_group  readi_us_rank  readi_us_quartile  readi_us_quintile  readi_us_decile  readi_state_rank  readi_state_quartile  readi_state_quintile  readi_state_decile  readi_score readi_years                 readi_note
+0  482013121001             31                  2                  2                4                26                     2                     2                   3       -0.463   2015-2019  nearest years with thi...
+1  080010078011             97                  4                  5               10               100                     4                     5                  10        1.812   2015-2019  nearest years with thi...
+
+#### tract converter
+    tract_2020  year     cases       people  poverty_pct  estimated_share  people_covered
+0  48157673103  2012  1.099364   571.669528     8.100000            100.0       99.590723
+1  48157673104  2012  1.469499  1506.236966    12.200000            100.0      100.000000
+2  48157673105  2012  1.120699  1148.716111    12.200000            100.0      100.000000
+3  48157673106  2012  1.369210  1382.601606    12.092621            100.0      100.000000
+4  48157673107  2012  1.988193  1033.860426     8.100000            100.0       99.906163
+5  48157673108  2012  1.487365   773.429716     8.100000            100.0       99.648882
+6  48157673109  2012  1.563296   812.914069     8.100000            100.0      100.000000
+7  48157673110  2012  0.536008   278.724135     8.100000            100.0      100.000000
+   id        tract   tract_2020  tract_share
+0   1  48157673101  48157673107    19.881931
+1   2  48157673200  48157673201    54.430157
+
+#### drive times
+         tract  diagnosis_year  drive_minutes  drive_miles             closest_center       center_place  centers_of drive_note
+0  48201410200            2005           11.0          4.0  MD Anderson Cancer Cen...        Houston, TX        2004           
+1  40143007637            2019           98.0        107.6  Stephenson Cancer Cent...  Oklahoma City, OK        2018           
+         tract  diagnosis_year  drive_minutes  drive_miles             closest_center       center_place  centers_of drive_note
+0  48201410200            2005           11.0          4.0  MD Anderson Cancer Cen...        Houston, TX        2005           
+1  40143007637            2018           98.0        107.6  Stephenson Cancer Cent...  Oklahoma City, OK        2018           
+
+#### rates
+  county  cases  population       crude    adjusted        low        high  standard_error  too_few
+0  North  335.0     95000.0  352.631579  307.643928  275.40014  342.708744       16.904469    False
+1  South  670.0     95000.0  705.263158  615.287856  569.31781  664.061686       23.906529    False
+
+#### trends
+    group  from    to       apc       low      high             p     slope        se     start  significant
+0    Male  1992  2012 -1.975041 -2.029709 -1.920343  9.330326e-31 -0.019948  0.000271  5.169416         True
+1    Male  2012  2022  3.818366  3.648258  3.988753  6.269524e-26  0.037473  0.000796  4.770455         True
+2  Female  1992  2012 -1.982095 -2.039728 -1.924427  3.184094e-30 -0.020020  0.000286  4.764952         True
+3  Female  2012  2022  3.822692  3.642480  4.003217  2.539352e-25  0.037514  0.000844  4.364551         True
+    group  from    to       apc       low      high    p     slope        se     start  significant
+0    Male  1992  2012 -1.979375 -2.074252 -1.885839  0.0 -0.019992  0.000506  5.169363         True
+1    Male  2012  2022  3.805334  3.667767  3.940273  0.0  0.037347  0.000784  4.769518         True
+2  Female  1992  2012 -2.014265 -2.110005 -1.920500  0.0 -0.020348  0.000518  4.764834         True
+3  Female  2012  2022  3.833277  3.693776  3.970181  0.0  0.037616  0.000807  4.357869         True
+       test        joinpoints            f         p
+0      same  [2012.0, 2016.0]  9233.536914  0.000222
+1  parallel  [2012.0, 2017.0]     0.126565  0.970000
+
+#### hot spots
+  clave                pattern  years_tested  years_hot  years_cold   trend_z   trend_p  trend_tau
+0  0000  intensifying hot spot            12         12           0  4.457216  0.000008   1.000000
+1  0001  intensifying hot spot            12         12           0  4.457216  0.000008   1.000000
+2  0002  intensifying hot spot            12         12           0  4.320071  0.000016   0.969697
+3  0003  intensifying hot spot            12         11           0  4.457216  0.000008   1.000000
+pattern                years_tested  years_hot
+no pattern             12            0            129
+intensifying hot spot  12            12            11
+                                     11             4
+
+#### Mexico
+  clave_municipio  anio_dx       im  im_normalizado  im_grado  im_quintil  im_anio im_nota
+0           19039     2019  60.8657        0.953072  Muy bajo           1     2020        
+1           20067     2012  36.8857        0.900611  Muy bajo           3     2010        
+2           08008     2021  21.4066        0.335198  Muy alto           5     2020        

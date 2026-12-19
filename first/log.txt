@@ -1,62 +1,10 @@
-total 124340
--rw-r--r-- 1 runner runner 63657582 Dec 19 18:12 drive-times-router.zip
--rw-r--r-- 1 runner runner 60305791 Dec 19 11:43 nci.npz
--rw-r--r-- 1 runner runner  3339586 Dec 19 11:43 origins.csv.gz
--rw-r--r-- 1 runner runner     5470 Dec 19 11:43 places.csv
--rw-r--r-- 1 runner runner      498 Dec 19 13:58 read-me.txt
-71 places, centers that count: {1985: 38, 1990: 39, 1995: 43, 2000: 50, 2005: 55, 2010: 60, 2015: 63, 2020: 65, 2025: 67, 2026: 67}
-1985 centers 38 average 168.9 min, 173.1 miles; middle 125.8 ; within an hour 32.4 % ; more than 4 hours 26.0 % ; no road 0.38 %
-1990 centers 39 average 147.0 min, 147.7 miles; middle 109.7 ; within an hour 34.7 % ; more than 4 hours 23.1 % ; no road 0.68 %
-2000 centers 50 average 113.6 min, 110.4 miles; middle 82.0 ; within an hour 40.8 % ; more than 4 hours 13.3 % ; no road 0.38 %
-2010 centers 60 average 90.8 min, 85.8 miles; middle 62.0 ; within an hour 49.0 % ; more than 4 hours 7.9 % ; no road 0.38 %
-2020 centers 65 average 81.6 min, 76.0 miles; middle 56.5 ; within an hour 51.9 % ; more than 4 hours 5.2 % ; no road 0.38 %
-2026 centers 67 average 80.9 min, 75.2 miles; middle 55.5 ; within an hour 52.4 % ; more than 4 hours 5.1 % ; no road 0.38 %
-{'tracts': 3.37} MB; {'counties.gz': 58887, 'zips.gz': 538714, 'downloads.json': 178, 'index.json': 14504}
-drive-times-tracts-2020 3,521,616 rows, 39.8 MB
-drive-times-tracts-2010 3,046,302 rows, 34.8 MB
-drive-times-tracts-2000 2,737,308 rows, 31.4 MB
-drive-times-zip-codes 1,406,958 rows, 14.8 MB
-drive-times-counties 132,006 rows, 0.5 MB
-files of the page that differ from the ones that are live:
- M drive-times/data/counties.gz
- M drive-times/data/downloads.json
- M drive-times/data/tracts/2000/01.gz
- M drive-times/data/tracts/2000/04.gz
- M drive-times/data/tracts/2000/05.gz
- M drive-times/data/tracts/2000/06.gz
- M drive-times/data/tracts/2000/08.gz
- M drive-times/data/tracts/2000/09.gz
- M drive-times/data/tracts/2000/10.gz
- M drive-times/data/tracts/2000/12.gz
-/tmp/zips:
-total 118356
--rw-r--r-- 1 runner runner   497800 Dec 19 18:13 drive-times-counties.zip
--rw-r--r-- 1 runner runner 31366451 Dec 19 18:13 drive-times-tracts-2000.zip
--rw-r--r-- 1 runner runner 34772912 Dec 19 18:13 drive-times-tracts-2010.zip
--rw-r--r-- 1 runner runner 39760352 Dec 19 18:13 drive-times-tracts-2020.zip
--rw-r--r-- 1 runner runner 14789098 Dec 19 18:13 drive-times-zip-codes.zip
-
-first/in:
-total 3360
--rw-r--r-- 1 runner runner  812191 Dec 19 18:12 marginacion-ageb-2020.zip
--rw-r--r-- 1 runner runner 2286165 Dec 19 18:12 marginacion-localidades-2020.zip
--rw-r--r-- 1 runner runner  335027 Dec 19 18:12 marginacion-municipios.zip
-drive-times-counties.zip 497800 2026-12-19T18:14:00Z
-drive-times-router.zip 63657582 2026-12-19T13:58:54Z
-drive-times-tracts-2000.zip 31366451 2026-12-19T18:14:01Z
-drive-times-tracts-2010.zip 34772912 2026-12-19T18:14:01Z
-drive-times-tracts-2020.zip 39760352 2026-12-19T18:14:01Z
-drive-times-zip-codes.zip 14789098 2026-12-19T18:14:01Z
-marginacion-ageb-2020.zip 812191 2026-12-19T18:14:03Z
-marginacion-localidades-2020.zip 2286165 2026-12-19T18:14:03Z
-marginacion-municipios.zip 335027 2026-12-19T18:14:03Z
-
-## drive-times-counties.zip: 2 data files, ['data-dictionary.csv'], ['read-me.txt']
-drive-times-counties.csv: 132,006 rows, 10 columns, dictionary DIFFERENT missing [] extra ['name', 'city', 'latitude and longitude', 'designated_from', 'designated_to', 'counts_here'], rows twice 0
-   fips 1001..56045 mid 29175; county 'Autauga County' 1878 kinds; state 'AL' 51 kinds; year 1985..2026 mid 2005.5; people 64..1.0014e+07 mid 25698; minutes 4.6..881 mid 158.5 empty 1.2%; miles 1.4..954.9 mid 155 empty 1.2%; people_with_a_road 0..100 mid 100; closest_center 'O'Neal Comprehensive Can' 69 kinds empty 1.2%; center_place 'Birmingham, AL' 61 kinds empty 1.2%
-cancer-centers.csv: 77 rows, 8 columns, dictionary DIFFERENT missing ['latitude', 'longitude'] extra ['fips', 'county', 'year', 'people', 'minutes', 'miles', 'people_with_a_road', 'closest_center'], rows twice 0
-   name 'O'Neal Comprehensive Can' 71 kinds; city 'Birmingham' 60 kinds; state 'AL' 38 kinds; latitude 21.2967..47.6263 mid 39.0573; longitude -157.863..-71.1084 mid -84.3209; designated_from '1985 or earlier' 38 kinds; designated_to 'today' 10 kinds; counts_here 'yes' 2 kinds
-
-## marginacion-municipios.zip: 1 data files, ['diccionario-de-datos.csv'], ['leeme.txt']
-marginacion-municipios.csv: 7,382 rows, 19 columns, dictionary same, rows twice 0
-   clave 1001..32058 mid 20229; estado 'Aguascalientes' 32 kinds; municipio 'Aguascalientes' 2328 kinds; anio 2010..2020 mid 2015; poblacion 81..1.92252e+06 mid 13189.5; im 11.0152..62.3971 mid 44.999; im_normalizado 0.2689..0.98 mid 0.82525; im_grado 'Muy bajo' 5 kinds; im_quintil 1..5 mid 5; im_lugar 1..2469 mid 1231; analfabetismo 0.35..66.74 mid 9.82; sin_educacion_basica 5.54..94.79 mid 53.595; sin_drenaje_ni_excusado 0..89.9 mid 2.15; sin_electricidad 0..69.45 mid 1.29; sin_agua_entubada 0..99.74 mid 4.065; piso_de_tierra 0..79.71 mid 6; hacinamiento 3.95..83.24 mid 34.68; localidades_pequenas 0..100 mid 100; menos_de_2_salarios 6.4..100 mid 68.89
+8951900 Try once more when GitHub is too busy to publish
+157 files, 0 with other contents []
+    28 first/out/chromium.txt
+   200 first/out/data.txt
+    44 first/out/firefox.txt
+    37 first/out/links.txt
+    99 first/out/python.txt
+   110 first/out/read-me.txt
+    28 first/out/webkit.txt
+   546 total

@@ -1,0 +1,200 @@
+
+## drive-times-counties.zip: 2 data files, ['data-dictionary.csv'], ['read-me.txt']
+drive-times-counties.csv: 132,006 rows, 10 columns, dictionary DIFFERENT missing [] extra ['name', 'city', 'latitude and longitude', 'designated_from', 'designated_to', 'counts_here'], rows twice 0
+   fips 1001..56045 mid 29175; county 'Autauga County' 1878 kinds; state 'AL' 51 kinds; year 1985..2026 mid 2005.5; people 64..1.0014e+07 mid 25698; minutes 4.6..881 mid 158.5 empty 1.2%; miles 1.4..954.9 mid 155 empty 1.2%; people_with_a_road 0..100 mid 100; closest_center 'O'Neal Comprehensive Can' 69 kinds empty 1.2%; center_place 'Birmingham, AL' 61 kinds empty 1.2%
+cancer-centers.csv: 77 rows, 8 columns, dictionary DIFFERENT missing ['latitude', 'longitude'] extra ['fips', 'county', 'year', 'people', 'minutes', 'miles', 'people_with_a_road', 'closest_center'], rows twice 0
+   name 'O'Neal Comprehensive Can' 71 kinds; city 'Birmingham' 60 kinds; state 'AL' 38 kinds; latitude 21.2967..47.6263 mid 39.0573; longitude -157.863..-71.1084 mid -84.3209; designated_from '1985 or earlier' 38 kinds; designated_to 'today' 10 kinds; counts_here 'yes' 2 kinds
+
+## drive-times-tracts-2000.zip: 42 data files, ['data-dictionary.csv'], ['read-me.txt']
+drive-times-tracts-2000-1985.csv: 65,174 rows, 9 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.80331e+10; state 'AL' 51 kinds; county 'Autauga County' 1869 kinds empty 0.0%; year 1985..1985 mid 1985; people 1..36146 mid 4024; minutes 0..851 mid 119 empty 0.4%; miles 0.1..975.1 mid 113.1 empty 0.4%; closest_center 'O'Neal Comprehensive Can' 39 kinds empty 0.4%; center_place 'Birmingham, AL' 32 kinds empty 0.4%
+drive-times-tracts-2000-2006.csv: 65,174 rows, 9 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.80331e+10; state 'AL' 51 kinds; county 'Autauga County' 1869 kinds empty 0.0%; year 2006..2006 mid 2006; people 1..36146 mid 4024; minutes 0..698 mid 72 empty 0.4%; miles 0..784.6 mid 62.5 empty 0.4%; closest_center 'O'Neal Comprehensive Can' 56 kinds empty 0.4%; center_place 'Birmingham, AL' 50 kinds empty 0.4%
+drive-times-tracts-2000-2026.csv: 65,174 rows, 9 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.80331e+10; state 'AL' 51 kinds; county 'Autauga County' 1869 kinds empty 0.0%; year 2026..2026 mid 2026; people 1..36146 mid 4024; minutes 0..698 mid 59 empty 0.4%; miles 0..784.6 mid 47.3 empty 0.4%; closest_center 'O'Neal Comprehensive Can' 68 kinds empty 0.4%; center_place 'Birmingham, AL' 59 kinds empty 0.4%
+   files: drive-times-tracts-2000-1985.csv ... drive-times-tracts-2000-2026.csv
+
+## drive-times-tracts-2010.zip: 42 data files, ['data-dictionary.csv'], ['read-me.txt']
+drive-times-tracts-2010-1985.csv: 72,531 rows, 9 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1875 kinds empty 0.0%; year 1985..1985 mid 1985; people 1..37452 mid 4011; minutes 0..848 mid 123 empty 0.4%; miles 0.1..969.4 mid 117.1 empty 0.4%; closest_center 'O'Neal Comprehensive Can' 39 kinds empty 0.4%; center_place 'Birmingham, AL' 32 kinds empty 0.4%
+drive-times-tracts-2010-2006.csv: 72,531 rows, 9 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1875 kinds empty 0.0%; year 2006..2006 mid 2006; people 1..37452 mid 4011; minutes 0..695 mid 73 empty 0.4%; miles 0.1..783.1 mid 63.1 empty 0.4%; closest_center 'O'Neal Comprehensive Can' 56 kinds empty 0.4%; center_place 'Birmingham, AL' 50 kinds empty 0.4%
+drive-times-tracts-2010-2026.csv: 72,531 rows, 9 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1875 kinds empty 0.0%; year 2026..2026 mid 2026; people 1..37452 mid 4011; minutes 0..695 mid 58 empty 0.4%; miles 0.1..783.1 mid 46.7 empty 0.4%; closest_center 'O'Neal Comprehensive Can' 68 kinds empty 0.4%; center_place 'Birmingham, AL' 59 kinds empty 0.4%
+   files: drive-times-tracts-2010-1985.csv ... drive-times-tracts-2010-2026.csv
+
+## drive-times-tracts-2020.zip: 42 data files, ['data-dictionary.csv'], ['read-me.txt']
+drive-times-tracts-2020-1985.csv: 83,848 rows, 9 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71465e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 1985..1985 mid 1985; people 1..37892 mid 3775; minutes 0..853 mid 130 empty 0.4%; miles 0.1..969.2 mid 124.4 empty 0.4%; closest_center 'O'Neal Comprehensive Can' 39 kinds empty 0.4%; center_place 'Birmingham, AL' 32 kinds empty 0.4%
+drive-times-tracts-2020-2006.csv: 83,848 rows, 9 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71465e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 2006..2006 mid 2006; people 1..37892 mid 3775; minutes 0..690 mid 77 empty 0.4%; miles 0.1..782.6 mid 67.5 empty 0.4%; closest_center 'O'Neal Comprehensive Can' 56 kinds empty 0.4%; center_place 'Birmingham, AL' 50 kinds empty 0.4%
+drive-times-tracts-2020-2026.csv: 83,848 rows, 9 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71465e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 2026..2026 mid 2026; people 1..37892 mid 3775; minutes 0..690 mid 60 empty 0.4%; miles 0.1..782.6 mid 48.8 empty 0.4%; closest_center 'O'Neal Comprehensive Can' 68 kinds empty 0.4%; center_place 'Birmingham, AL' 59 kinds empty 0.4%
+   files: drive-times-tracts-2020-1985.csv ... drive-times-tracts-2020-2026.csv
+
+## drive-times-zip-codes.zip: 42 data files, ['data-dictionary.csv'], ['read-me.txt']
+drive-times-zip-codes-1985.csv: 33,499 rows, 7 columns, dictionary same, rows twice 0
+   zip 1001..99929 mid 49841; year 1985..1985 mid 1985; people 1..135256 mid 2655; minutes 0..861 mid 183 empty 1.0%; miles 0.1..1003.7 mid 178 empty 1.0%; closest_center 'Yale Cancer Center' 39 kinds empty 1.0%; center_place 'New Haven, CT' 32 kinds empty 1.0%
+drive-times-zip-codes-2006.csv: 33,499 rows, 7 columns, dictionary same, rows twice 0
+   zip 1001..99929 mid 49841; year 2006..2006 mid 2006; people 1..135256 mid 2655; minutes 0..731 mid 121.5 empty 1.0%; miles 0.1..821.4 mid 113 empty 1.0%; closest_center 'Yale Cancer Center' 56 kinds empty 1.0%; center_place 'New Haven, CT' 50 kinds empty 1.0%
+drive-times-zip-codes-2026.csv: 33,499 rows, 7 columns, dictionary same, rows twice 0
+   zip 1001..99929 mid 49841; year 2026..2026 mid 2026; people 1..135256 mid 2655; minutes 0..731 mid 105 empty 1.0%; miles 0.1..821.4 mid 96.5 empty 1.0%; closest_center 'Yale Cancer Center' 68 kinds empty 1.0%; center_place 'New Haven, CT' 59 kinds empty 1.0%
+   files: drive-times-zip-codes-1985.csv ... drive-times-zip-codes-2026.csv
+
+## light-counties.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+light-counties.csv: 106,862 rows, 10 columns, dictionary same, rows twice 0
+   fips 1001..56045 mid 29175; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 1992..2025 mid 2008.5; people 64..1.0014e+07 mid 25698; light 0..130.4 mid 7 empty 61.8%; light_rank 0..99 mid 25 empty 61.8%; light_quintile 1..5 mid 2 empty 61.8%; long_rank 0..100 mid 17 empty 2.9%; long_quintile 1..5 mid 1 empty 2.9%
+
+## light-tracts-2000.zip: 34 data files, ['data-dictionary.csv'], ['read-me.txt']
+light-tracts-2000-1992.csv: 65,174 rows, 10 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.80331e+10; state 'AL' 51 kinds; county 'Autauga County' 1869 kinds empty 0.0%; year 1992..1992 mid 1992; people 1..36146 mid 4024; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank 0..100 mid 55.5 empty 0.0%; long_quintile 1..5 mid 3 empty 0.0%
+light-tracts-2000-2009.csv: 65,174 rows, 10 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.80331e+10; state 'AL' 51 kinds; county 'Autauga County' 1869 kinds empty 0.0%; year 2009..2009 mid 2009; people 1..36146 mid 4024; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank '' 1 kinds empty 100.0%; long_quintile '' 1 kinds empty 100.0%
+light-tracts-2000-2025.csv: 65,174 rows, 10 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.80331e+10; state 'AL' 51 kinds; county 'Autauga County' 1869 kinds empty 0.0%; year 2025..2025 mid 2025; people 1..36146 mid 4024; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank 0..100 mid 51.5 empty 0.0%; long_quintile 1..5 mid 3 empty 0.0%
+   files: light-tracts-2000-1992.csv ... light-tracts-2000-2025.csv
+
+## light-tracts-2010.zip: 34 data files, ['data-dictionary.csv'], ['read-me.txt']
+light-tracts-2010-1992.csv: 72,531 rows, 10 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1875 kinds empty 0.0%; year 1992..1992 mid 1992; people 1..37452 mid 4011; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank 0..100 mid 53; long_quintile 1..5 mid 3
+light-tracts-2010-2009.csv: 72,531 rows, 10 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1875 kinds empty 0.0%; year 2009..2009 mid 2009; people 1..37452 mid 4011; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank '' 1 kinds empty 100.0%; long_quintile '' 1 kinds empty 100.0%
+light-tracts-2010-2025.csv: 72,531 rows, 10 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1875 kinds empty 0.0%; year 2025..2025 mid 2025; people 1..37452 mid 4011; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank 0..100 mid 51; long_quintile 1..5 mid 3
+   files: light-tracts-2010-1992.csv ... light-tracts-2010-2025.csv
+
+## light-tracts-2020.zip: 34 data files, ['data-dictionary.csv'], ['read-me.txt']
+light-tracts-2020-1992.csv: 83,848 rows, 10 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71465e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 1992..1992 mid 1992; people 1..37892 mid 3775; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank 0..100 mid 50.5; long_quintile 1..5 mid 3
+light-tracts-2020-2009.csv: 83,848 rows, 10 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71465e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 2009..2009 mid 2009; people 1..37892 mid 3775; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank '' 1 kinds empty 100.0%; long_quintile '' 1 kinds empty 100.0%
+light-tracts-2020-2025.csv: 83,848 rows, 10 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71465e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 2025..2025 mid 2025; people 1..37892 mid 3775; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank 0..100 mid 49.5; long_quintile 1..5 mid 3
+   files: light-tracts-2020-1992.csv ... light-tracts-2020-2025.csv
+
+## light-zip-codes.zip: 34 data files, ['data-dictionary.csv'], ['read-me.txt']
+light-zip-codes-1992.csv: 33,499 rows, 8 columns, dictionary same, rows twice 0
+   zip 1001..99929 mid 49841; year 1992..1992 mid 1992; people 1..135256 mid 2655; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank 0..100 mid 13.5; long_quintile 1..5 mid 1
+light-zip-codes-2009.csv: 33,499 rows, 8 columns, dictionary same, rows twice 0
+   zip 1001..99929 mid 49841; year 2009..2009 mid 2009; people 1..135256 mid 2655; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank '' 1 kinds empty 100.0%; long_quintile '' 1 kinds empty 100.0%
+light-zip-codes-2025.csv: 33,499 rows, 8 columns, dictionary same, rows twice 0
+   zip 1001..99929 mid 49841; year 2025..2025 mid 2025; people 1..135256 mid 2655; light '' 1 kinds empty 100.0%; light_rank '' 1 kinds empty 100.0%; light_quintile '' 1 kinds empty 100.0%; long_rank 0..100 mid 10; long_quintile 1..5 mid 1
+   files: light-zip-codes-1992.csv ... light-zip-codes-2025.csv
+
+## marginacion-ageb-2020.zip: 1 data files, ['diccionario-de-datos.csv'], ['leeme.txt']
+marginacion-ageb-2020.csv: 50,790 rows, 9 columns, dictionary same, rows twice 0
+   clave '0100100010017' 50790 kinds; estado 'Aguascalientes' 32 kinds; municipio 'Aguascalientes' 2326 kinds; localidad 'Aguascalientes' 4531 kinds; poblacion 22..29065 mid 1512; im 53.4458..127.951 mid 120.828; im_normalizado 0.4175..0.9995 mid 0.9439; im_grado 'Medio' 5 kinds; im_quintil 1..5 mid 3
+
+## marginacion-localidades-2020.zip: 1 data files, ['diccionario-de-datos.csv'], ['leeme.txt']
+marginacion-localidades-2020.csv: 110,239 rows, 9 columns, dictionary same, rows twice 0
+   clave 1.001e+07..3.2059e+08 mid 1.6045e+08; estado 'Aguascalientes' 32 kinds; municipio 'Aguascalientes' 2328 kinds; localidad 'Aguascalientes' 64929 kinds; poblacion 1..1.83549e+06 mid 99; im 0..26.1814 mid 21.1873; im_normalizado 0..1 mid 0.8092; im_grado 'Muy bajo' 5 kinds; im_quintil 1..5 mid 5
+
+## marginacion-municipios.zip: 1 data files, ['diccionario-de-datos.csv'], ['leeme.txt']
+marginacion-municipios.csv: 7,382 rows, 19 columns, dictionary same, rows twice 0
+   clave 1001..32058 mid 20229; estado 'Aguascalientes' 32 kinds; municipio 'Aguascalientes' 2328 kinds; anio 2010..2020 mid 2015; poblacion 81..1.92252e+06 mid 13189.5; im 11.0152..62.3971 mid 44.999; im_normalizado 0.2689..0.98 mid 0.82525; im_grado 'Muy bajo' 5 kinds; im_quintil 1..5 mid 5; im_lugar 1..2469 mid 1231; analfabetismo 0.35..66.74 mid 9.82; sin_educacion_basica 5.54..94.79 mid 53.595; sin_drenaje_ni_excusado 0..89.9 mid 2.15; sin_electricidad 0..69.45 mid 1.29; sin_agua_entubada 0..99.74 mid 4.065; piso_de_tierra 0..79.71 mid 6; hacinamiento 3.95..83.24 mid 34.68; localidades_pequenas 0..100 mid 100; menos_de_2_salarios 6.4..100 mid 68.89
+
+## readi-block-groups-2020-2024.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-block-groups-2020-2024.csv: 237,662 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+10..5.6046e+11 mid 2.71631e+11; state 'AL' 51 kinds; county 'Autauga County' 1882 kinds; years '2020-2024' 1 kinds; population 1..40415 mid 1259; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 2.5; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 5.5; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -2.8742..4.0236 mid 0.03385; filled 0..4 mid 0; median_income 2499..250001 mid 79006; income_disparity -3.188..11.359 mid 3.165; poverty 0..100 mid 9.602; poverty_150 0..100 mid 16.8895; no_diploma 0..100 mid 7.207; bachelors 0..100 mid 29.525; white_collar 0..100 mid 60.78; unemployment 0..100 mid 3.477; median_home_value 9999..2e+06 mid 305900; median_rent 99..3501 mid 1344; median_mortgage 99..4001 mid 1827; home_ownership 0..100 mid 73.2065; single_parents 0..100 mid 3.4535; no_vehicle 0..100 mid 3.531; no_connection 0..100 mid 4.211; no_plumbing -4.636..4.605 mid -1.509; crowding 0..100 mid 0
+
+## readi-counties.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-counties.csv: 50,285 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1001..56045 mid 29175; state 'AL' 51 kinds; county 'Autauga County' 1890 kinds; years '2005-2009' 16 kinds; population 33..1.01057e+07 mid 25758; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50 empty 0.0%; readi_state_quartile 1..4 mid 3 empty 0.1%; readi_state_quintile 1..5 mid 3 empty 0.1%; readi_state_decile 1..10 mid 6 empty 0.7%; readi_score -5.0831..3.5845 mid 0.0595; filled 0..6 mid 0; median_income 17109..181765 mid 49227; income_disparity 0.808..8.81 mid 4.681; poverty 0..52.412 mid 14.21; poverty_150 0..71.917 mid 25.192; no_diploma 0..81.553 mid 12.606; bachelors 0..80.533 mid 18.961; white_collar 13.222..93.333 mid 52.505; unemployment 0..36.108 mid 6.062; median_home_value 16800..1.6339e+06 mid 125100; median_rent 99..2922 mid 695; median_mortgage 489..4001 mid 1147; home_ownership 0..97.385 mid 73.514; single_parents 0..45.274 mid 8.246; no_vehicle 0..89.257 mid 5.651; no_connection 0..71.045 mid 6.566; no_plumbing -6.221..3.727 mid -0.859; crowding 0..53.254 mid 1.842
+
+## readi-tracts-2005-2009.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2005-2009.csv: 65,067 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.803e+10; state 'AL' 51 kinds; county 'Autauga County' 1877 kinds; years '2005-2009' 1 kinds; population 3..55283 mid 4141; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -4.0045..5.0116 mid -0.002; filled 0..4 mid 0; median_income 2499..250001 mid 48100; income_disparity -3.076..12.375 mid 4.824; poverty 0..100 mid 11.102; poverty_150 0..100 mid 20.887; no_diploma 0..100 mid 13.404; bachelors 0..100 mid 20.857; white_collar 0..100 mid 57.143; unemployment 0..100 mid 6.587; median_home_value 6800..1e+06 mid 169600; median_rent 94..2001 mid 785; median_mortgage 277..4001 mid 1369; home_ownership 0..100 mid 71.01; single_parents 0..100 mid 9.807; no_vehicle 0..100 mid 5.469; no_connection 0..100 mid 3.259; no_plumbing -5.051..4.605 mid -2.265; crowding 0..100 mid 1.475
+
+## readi-tracts-2006-2010.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2006-2010.csv: 72,377 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1877 kinds; years '2006-2010' 1 kinds; population 6..39248 mid 3976; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.8405..5.2485 mid -0.0001; filled 0..4 mid 0; median_income 2499..250001 mid 49692; income_disparity -2.994..12.019 mid 4.692; poverty 0..100 mid 10.941; poverty_150 0..100 mid 20.761; no_diploma 0..100 mid 12.598; bachelors 0..100 mid 21.895; white_collar 0..100 mid 58.093; unemployment 0..100 mid 7.22; median_home_value 9999..1e+06 mid 177400; median_rent 99..2001 mid 826; median_mortgage 350..4001 mid 1426; home_ownership 0..100 mid 71.541; single_parents 0..100 mid 9.704; no_vehicle 0..100 mid 5.208; no_connection 0..100 mid 2.788; no_plumbing -4.407..4.605 mid -2.346; crowding 0..100 mid 1.513
+
+## readi-tracts-2007-2011.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2007-2011.csv: 72,420 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1877 kinds; years '2007-2011' 1 kinds; population 2..36880 mid 3999; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 2.5; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 5.5; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.7744..3.9778 mid -0.00195; filled 0..4 mid 0; median_income 2499..250001 mid 50525.5; income_disparity -2.884..12.136 mid 4.618; poverty 0..100 mid 11.299; poverty_150 0..100 mid 21.519; no_diploma 0..100 mid 12.2685; bachelors 0..100 mid 22.1135; white_collar 0..100 mid 58.116; unemployment 0..100 mid 7.962; median_home_value 9999..1e+06 mid 173500; median_rent 99..2001 mid 853; median_mortgage 371..4001 mid 1456; home_ownership 0..100 mid 70.8385; single_parents 0..100 mid 9.763; no_vehicle 0..100 mid 5.317; no_connection 0..100 mid 2.282; no_plumbing -4.452..4.605 mid -2.336; crowding 0..100 mid 1.581
+
+## readi-tracts-2008-2012.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2008-2012.csv: 72,425 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1877 kinds; years '2008-2012' 1 kinds; population 2..39143 mid 4020; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.8766..3.8666 mid -0.0029; filled 0..4 mid 0; median_income 2499..250001 mid 50642; income_disparity -2.932..12.24 mid 4.605; poverty 0..100 mid 11.804; poverty_150 0..100 mid 22.301; no_diploma 0..100 mid 11.905; bachelors 0..100 mid 22.355; white_collar 0..100 mid 57.977; unemployment 0..100 mid 8.557; median_home_value 9999..1e+06 mid 168100; median_rent 99..2001 mid 870; median_mortgage 363..4001 mid 1448; home_ownership 0..100 mid 70.085; single_parents 0..100 mid 9.865; no_vehicle 0..100 mid 5.383; no_connection 0..100 mid 1.83; no_plumbing -4.734..4.605 mid -2.353; crowding 0..100 mid 1.637
+
+## readi-tracts-2009-2013.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2009-2013.csv: 72,429 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1877 kinds; years '2009-2013' 1 kinds; population 1..39968 mid 4043; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.8591..3.8716 mid -0.0036; filled 0..4 mid 0; median_income 2499..250001 mid 50652; income_disparity -2.958..12.09 mid 4.605; poverty 0..100 mid 12.197; poverty_150 0..100 mid 22.977; no_diploma 0..100 mid 11.617; bachelors 0..100 mid 22.628; white_collar 0..100 mid 57.995; unemployment 0..100 mid 8.999; median_home_value 9999..1e+06 mid 164200; median_rent 99..2001 mid 882; median_mortgage 272..4001 mid 1424; home_ownership 0..100 mid 69.411; single_parents 0..100 mid 9.895; no_vehicle 0..100 mid 5.453; no_connection 0..100 mid 1.863; no_plumbing -4.768..4.605 mid -2.372; crowding 0..100 mid 1.71
+
+## readi-tracts-2010-2014.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2010-2014.csv: 72,435 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1876 kinds; years '2010-2014' 1 kinds; population 1..46330 mid 4060; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.8913..3.7057 mid -0.0031; filled 0..4 mid 0; median_income 2499..250001 mid 51005; income_disparity -2.951..12.182 mid 4.561; poverty 0..100 mid 12.448; poverty_150 0..100 mid 23.347; no_diploma 0..100 mid 11.336; bachelors 0..100 mid 23.006; white_collar 0..100 mid 57.864; unemployment 0..100 mid 8.473; median_home_value 9999..1e+06 mid 163200; median_rent 99..2001 mid 897; median_mortgage 276..4001 mid 1404; home_ownership 0..100 mid 68.755; single_parents 0..100 mid 9.926; no_vehicle 0..100 mid 5.533; no_connection 0..100 mid 1.951; no_plumbing -4.811..4.605 mid -2.375; crowding 0..100 mid 1.762
+
+## readi-tracts-2011-2015.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2011-2015.csv: 72,421 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1877 kinds; years '2011-2015' 1 kinds; population 3..53812 mid 4087; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.8688..3.7681 mid 0.0003; filled 0..4 mid 0; median_income 3271..250001 mid 51391; income_disparity -2.843..12.264 mid 4.524; poverty 0..100 mid 12.392; poverty_150 0..100 mid 23.066; no_diploma 0..100 mid 11.006; bachelors 0..100 mid 23.502; white_collar 0..100 mid 57.745; unemployment 0..100 mid 7.609; median_home_value 9999..2e+06 mid 164400; median_rent 111..3501 mid 901; median_mortgage 375..4001 mid 1375; home_ownership 0..100 mid 68.225; single_parents 0..100 mid 9.844; no_vehicle 0..100 mid 5.519; no_connection 0..100 mid 1.999; no_plumbing -4.774..4.605 mid -2.387; crowding 0..100 mid 1.811
+
+## readi-tracts-2012-2016.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2012-2016.csv: 72,414 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.71298e+10; state 'AL' 51 kinds; county 'Autauga County' 1877 kinds; years '2012-2016' 1 kinds; population 3..61133 mid 4105; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 2.5; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 5.5; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.8904..3.8831 mid 0.0019; filled 0..5 mid 0; median_income 3250..250001 mid 52601.5; income_disparity -2.967..12.279 mid 4.431; poverty 0..100 mid 12.2; poverty_150 0..100 mid 22.5595; no_diploma 0..100 mid 10.718; bachelors 0..100 mid 23.9815; white_collar 0..100 mid 57.812; unemployment 0..100 mid 6.728; median_home_value 9999..2e+06 mid 167900; median_rent 99..3501 mid 920; median_mortgage 378..4001 mid 1369; home_ownership 0..100 mid 67.949; single_parents 0..100 mid 9.7235; no_vehicle 0..100 mid 5.4385; no_connection 0..100 mid 2.083; no_plumbing -4.926..4.605 mid -2.409; crowding 0..100 mid 1.8575
+
+## readi-tracts-2013-2017.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2013-2017.csv: 72,415 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.71278e+10; state 'AL' 51 kinds; county 'Autauga County' 1877 kinds; years '2013-2017' 1 kinds; population 2..65528 mid 4131; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.7238..3.8747 mid 0.0006; filled 0..4 mid 0; median_income 2499..250001 mid 54766; income_disparity -2.981..12.284 mid 4.289; poverty 0..100 mid 11.88; poverty_150 0..100 mid 21.885; no_diploma 0..100 mid 10.4; bachelors 0..100 mid 24.566; white_collar 0..100 mid 57.967; unemployment 0..100 mid 5.929; median_home_value 9999..2e+06 mid 173800; median_rent 99..3501 mid 950; median_mortgage 353..4001 mid 1389; home_ownership 0..100 mid 68.138; single_parents 0..100 mid 9.55; no_vehicle 0..100 mid 5.341; no_connection 0..100 mid 17.066; no_plumbing -4.945..4.605 mid -2.413; crowding 0..100 mid 1.848
+
+## readi-tracts-2014-2018.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2014-2018.csv: 72,408 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.71288e+10; state 'AL' 51 kinds; county 'Autauga County' 1877 kinds; years '2014-2018' 1 kinds; population 2..70271 mid 4143; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 2.5; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 5.5; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.7598..3.9497 mid 0.00505; filled 0..7 mid 0; median_income 2499..250001 mid 57104; income_disparity -3.034..12.31 mid 4.151; poverty 0..100 mid 11.507; poverty_150 0..100 mid 21.167; no_diploma 0..100 mid 10.0705; bachelors 0..100 mid 25.0925; white_collar 0..100 mid 56.8385; unemployment 0..100 mid 5.255; median_home_value 9999..2e+06 mid 183300; median_rent 128..3501 mid 983; median_mortgage 347..4001 mid 1422; home_ownership 0..100 mid 68.186; single_parents 0..100 mid 9.442; no_vehicle 0..100 mid 5.248; no_connection 0..100 mid 15.162; no_plumbing -5.037..4.605 mid -2.42; crowding 0..100 mid 1.864
+
+## readi-tracts-2015-2019.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2015-2019.csv: 72,407 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.71278e+10; state 'AL' 51 kinds; county 'Autauga County' 1877 kinds; years '2015-2019' 1 kinds; population 2..72041 mid 4149; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.6372..4.1516 mid 0.0086; filled 0..4 mid 0; median_income 2499..250001 mid 59572; income_disparity -3.016..12.26 mid 4.016; poverty 0..100 mid 11.111; poverty_150 0..100 mid 20.267; no_diploma 0..100 mid 9.776; bachelors 0..100 mid 25.675; white_collar 0..100 mid 56.975; unemployment 0..100 mid 4.75; median_home_value 9999..2e+06 mid 193800; median_rent 128..3501 mid 1015; median_mortgage 332..4001 mid 1453; home_ownership 0..100 mid 68.379; single_parents 0..100 mid 5.56; no_vehicle 0..100 mid 5.199; no_connection 0..100 mid 13.188; no_plumbing -5.132..4.605 mid -2.443; crowding 0..100 mid 1.866
+
+## readi-tracts-2016-2020.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2016-2020.csv: 83,595 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.7145e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; years '2016-2020' 1 kinds; population 1..39373 mid 3740; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.7348..4.3073 mid 0.0192; filled 0..4 mid 0; median_income 2499..250001 mid 62500; income_disparity -3.25..12.032 mid 3.851; poverty 0..100 mid 10.471; poverty_150 0..100 mid 19.062; no_diploma 0..100 mid 9.047; bachelors 0..100 mid 27.001; white_collar 0..100 mid 58.254; unemployment 0..100 mid 4.598; median_home_value 9999..2e+06 mid 210500; median_rent 99..3501 mid 1060; median_mortgage 99..4001 mid 1491; home_ownership 0..100 mid 69.522; single_parents 0..100 mid 5.207; no_vehicle 0..100 mid 4.699; no_connection 0..100 mid 10.602; no_plumbing -4.392..4.605 mid -2.446; crowding 0..100 mid 1.675
+
+## readi-tracts-2017-2021.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2017-2021.csv: 83,598 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.7145e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; years '2017-2021' 1 kinds; population 2..38223 mid 3766; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 2.5; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 5.5; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.6108..4.2011 mid 0.0214; filled 0..4 mid 0; median_income 2499..250001 mid 66080.5; income_disparity -3.304..11.986 mid 3.689; poverty 0..100 mid 10.45; poverty_150 0..100 mid 18.7535; no_diploma 0..100 mid 8.707; bachelors 0..100 mid 27.667; white_collar 0..100 mid 58.613; unemployment 0..100 mid 4.726; median_home_value 9999..2e+06 mid 224700; median_rent 99..3501 mid 1115; median_mortgage 146..4001 mid 1566; home_ownership 0..100 mid 69.9115; single_parents 0..100 mid 5.143; no_vehicle 0..100 mid 4.64; no_connection 0..100 mid 9.086; no_plumbing -4.404..4.605 mid -2.454; crowding 0..72.553 mid 1.68
+
+## readi-tracts-2018-2022.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2018-2022.csv: 83,613 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.7145e+10; state 'AL' 51 kinds; county 'Autauga County' 1882 kinds; years '2018-2022' 1 kinds; population 1..38907 mid 3773; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.3138..4.2145 mid 0.0246; filled 0..4 mid 0; median_income 2499..250001 mid 71852; income_disparity -3.719..11.963 mid 3.451; poverty 0..100 mid 10.495; poverty_150 0..100 mid 18.564; no_diploma 0..100 mid 8.529; bachelors 0..100 mid 28.322; white_collar 0..100 mid 58.917; unemployment 0..100 mid 4.547; median_home_value 9999..2e+06 mid 260000; median_rent 99..3501 mid 1210; median_mortgage 363..4001 mid 1689; home_ownership 0..100 mid 70.196; single_parents 0..100 mid 4.963; no_vehicle 0..100 mid 4.669; no_connection 0..100 mid 7.847; no_plumbing -4.453..4.605 mid -2.46; crowding 0..100 mid 1.7
+
+## readi-tracts-2019-2023.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2019-2023.csv: 83,604 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.7145e+10; state 'AL' 51 kinds; county 'Autauga County' 1882 kinds; years '2019-2023' 1 kinds; population 1..40481 mid 3775; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 2.5; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 5.5; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.2408..4.2517 mid 0.0259; filled 0..4 mid 0; median_income 2499..250001 mid 75212; income_disparity -3.882..12.154 mid 3.337; poverty 0..100 mid 10.599; poverty_150 0..100 mid 18.3815; no_diploma 0..100 mid 8.285; bachelors 0..100 mid 29.058; white_collar 0..100 mid 59.4105; unemployment 0..100 mid 4.409; median_home_value 9999..2e+06 mid 281200; median_rent 99..3501 mid 1281; median_mortgage 369..4001 mid 1763; home_ownership 0..100 mid 70.4825; single_parents 0..100 mid 4.9; no_vehicle 0..100 mid 4.711; no_connection 0..100 mid 6.564; no_plumbing -4.651..4.605 mid -2.465; crowding 0..100 mid 1.712
+
+## readi-tracts-2020-2024.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+readi-tracts-2020-2024.csv: 83,601 rows, 32 columns, dictionary same, rows twice 0
+   geoid 1.00102e+09..5.6046e+10 mid 2.7145e+10; state 'AL' 51 kinds; county 'Autauga County' 1882 kinds; years '2020-2024' 1 kinds; population 2..44364 mid 3794; readi_us_rank 0..100 mid 50; readi_us_quartile 1..4 mid 3; readi_us_quintile 1..5 mid 3; readi_us_decile 1..10 mid 6; readi_state_rank 0..100 mid 50; readi_state_quartile 1..4 mid 3; readi_state_quintile 1..5 mid 3; readi_state_decile 1..10 mid 6; readi_score -3.162..4.5143 mid 0.0253; filled 0..4 mid 0; median_income 2499..250001 mid 77354; income_disparity -4.078..12.338 mid 3.282; poverty 0..100 mid 10.759; poverty_150 0..100 mid 18.372; no_diploma 0..100 mid 8.066; bachelors 0..100 mid 29.742; white_collar 0..100 mid 59.908; unemployment 0..100 mid 4.419; median_home_value 9999..2e+06 mid 309100; median_rent 99..3501 mid 1343; median_mortgage 368..4001 mid 1826; home_ownership 0..100 mid 70.744; single_parents 0..100 mid 4.803; no_vehicle 0..100 mid 4.769; no_connection 0..100 mid 5.395; no_plumbing -4.849..4.605 mid -2.468; crowding 0..100 mid 1.759
+
+## smoke-days-counties.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+smoke-days-counties.csv: 50,288 rows, 7 columns, dictionary same, rows twice 0
+   fips 1001..56045 mid 29175; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 2011..2026 mid 2018.5; smoke_days 0..90 mid 10; heavy_smoke_days 0..53 mid 1; any_smoke_days 0..255 mid 51
+
+## smoke-days-daily.zip: 16 data files, ['data-dictionary.csv'], ['read-me.txt']
+smoke-days-daily-2011.csv: 121,185 rows, 3 columns, dictionary same, rows twice 0
+   fips 1001..56045 mid 29053; date '2011-04-03' 329 kinds; smoke 1..3 mid 1
+smoke-days-daily-2019.csv: 118,404 rows, 3 columns, dictionary same, rows twice 0
+   fips 1001..56045 mid 29023; date '2019-03-06' 344 kinds; smoke 1..3 mid 1
+smoke-days-daily-2026.csv: 376,397 rows, 3 columns, dictionary same, rows twice 0
+   fips 1001..56045 mid 29049; date '2026-01-01' 352 kinds; smoke 1..3 mid 1
+   files: smoke-days-daily-2011.csv ... smoke-days-daily-2026.csv
+
+## smoke-days-tracts.zip: 16 data files, ['data-dictionary.csv'], ['read-me.txt']
+smoke-days-tracts-2011.csv: 83,848 rows, 7 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71465e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 2011..2011 mid 2011; smoke_days 0..36 mid 5; heavy_smoke_days 0..20 mid 1; any_smoke_days 0..97 mid 30
+smoke-days-tracts-2019.csv: 83,848 rows, 7 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71465e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 2019..2019 mid 2019; smoke_days 0..38 mid 4; heavy_smoke_days 0..22 mid 0; any_smoke_days 0..86 mid 33
+smoke-days-tracts-2026.csv: 83,848 rows, 7 columns, dictionary same, rows twice 0
+   tract 1.00102e+09..5.6046e+10 mid 2.71465e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; year 2026..2026 mid 2026; smoke_days 0..55 mid 24; heavy_smoke_days 0..33 mid 1; any_smoke_days 0..258 mid 111
+   files: smoke-days-tracts-2011.csv ... smoke-days-tracts-2026.csv
+
+## tracts-2000-2010.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+tracts-2000-2010.csv: 82,739 rows, 9 columns, dictionary same, rows twice 0
+   tract_2000 1.00102e+09..5.6046e+10 mid 2.903e+10; tract_2010 1.00102e+09..5.6046e+10 mid 2.903e+10; state 'AL' 51 kinds; county 'Autauga County' 1875 kinds empty 0.0%; people_2000 0..36146 mid 3468; people_2010 0..37390.4 mid 3684; share_of_2000 0..1 mid 1; share_of_2010 0..1 mid 1; change 'same' 4 kinds
+
+## tracts-2000-2020.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+tracts-2000-2020.csv: 102,416 rows, 9 columns, dictionary same, rows twice 0
+   tract_2000 1.00102e+09..5.6046e+10 mid 2.90371e+10; tract_2020 1.00102e+09..5.6046e+10 mid 2.90371e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; people_2000 0..36146 mid 2851; people_2020 0..37849.2 mid 3306; share_of_2000 0..1 mid 0.797868; share_of_2020 0..1 mid 1; change 'same' 4 kinds
+
+## tracts-2010-2020.zip: 1 data files, ['data-dictionary.csv'], ['read-me.txt']
+tracts-2010-2020.csv: 92,872 rows, 9 columns, dictionary same, rows twice 0
+   tract_2010 1.00102e+09..5.6046e+10 mid 2.8006e+10; tract_2020 1.00102e+09..5.6046e+10 mid 2.8006e+10; state 'AL' 51 kinds; county 'Autauga County' 1878 kinds; people_2010 0..37452 mid 3371; people_2020 0..37892 mid 3549; share_of_2010 0..1 mid 1; share_of_2020 0..1 mid 1; change 'same' 4 kinds

@@ -1,0 +1,110 @@
+## /tmp/zips/smoke/smoke-days-counties.zip
+﻿WILDFIRE SMOKE DAYS BY U.S. COUNTY AND YEAR, 2011 TO 2026
+
+How many days of each year a place was under wildfire smoke, as seen from satellites. One row is one place in one year.
+
+THE FILES
+- smoke-days-counties.csv: the data
+- data-dictionary.csv: what every column means, with its unit, its possible values and an example
+- read-me.txt: this page
+
+GOOD TO KNOW
+- A place counts as under smoke on a day when at least half of its people lived under a plume that NOAA's analysts drew from satellite pictures.
+- The pictures show smoke anywhere above the ground. The air that people breathe can be clean under a plume, most of all under light smoke.
+- Since 2021 the plumes on NOAA's maps are much larger, and light smoke covers many more places. That looks more like a change in how they are drawn than in the air. Medium and heavy smoke compare better over the years.
+- The last year is not over. It goes through 2026-12-19.
+- NOAA has no file for 5 of the days since 2011. They count as days without smoke in the yearly numbers.
+- Tract codes are those of the 2020 census. Counties are those of 2020, so Connecticut has its eight old counties.
+
+HOW TO OPEN IT
+- Excel: choose Data, then From Text/CSV, and set fips to Text. Otherwise the codes lose a zero at the start.
+- Python: pd.read_csv("smoke-days-counties.csv", dtype={"fips": str})
+- R: readr::read_csv("smoke-days-counties.csv", col_types = readr::cols(fips = "c"))
+
+WHERE IT COMES FROM
+- Smoke: Hazard Mapping System Fire and Smoke Product, NOAA National Environmental Satellite, Data, and Information Service.
+- People: centers of population of the block groups, 2020 census, U.S. Census Bureau.
+- How it was made and checked: https://omar-rosales.github.io/smoke-days/
+
+LICENSE
+- These files are under Creative Commons Attribution 4.0 International (CC BY 4.0). You may use, change and share them, also in commercial work, if you give credit as below and say what you changed. https://creativecommons.org/licenses/by/4.0/
+
+HOW TO CITE IT
+Rosales O. Wildfire smoke days by U.S. county and year, 2011 to 2026. 2026. Accessed December 19, 2026. https://omar-rosales.github.io/smoke-days/
+
+QUESTIONS
+Omar Rosales, omar.rosales@cuanschutz.edu
+## /tmp/zips/drive/drive-times-counties.zip
+﻿DRIVE TIME TO THE CLOSEST DESIGNATED CANCER CENTER BY U.S. COUNTY AND YEAR, 1985 TO 2026
+
+How long people drive to the closest NCI-designated cancer center, for every county. One row is one county in one year.
+
+THE FILES
+- drive-times-counties.csv: the drive times of every county and year
+- cancer-centers.csv: the centers with the time of their designation
+- data-dictionary.csv: what every column means, with its unit, its possible values and an example
+- read-me.txt: this page
+
+GOOD TO KNOW
+- The year says which centers count: those that were designated on December 31 of it. For people diagnosed in 2018, use the rows of 2017 if a center has to be there before the diagnosis.
+- The centers are those that the National Cancer Institute has designated and that treat patients. A hospital may have treated cancer long before it was designated, and many hospitals that treat cancer were never designated.
+- The time of designation goes from the first to the last day of the center's support grant (P30) in NIH RePORTER, which begins with 1985.
+- The drive is the fastest one by car over today's streets, without traffic jams. It begins where the average resident of the area lives and ends at the main campus of the center as of today. Other sites of the same center do not count.
+- St. Jude Children's Research Hospital in Memphis is left out because it only treats children.
+- The drives follow roads inside the United States only. Alaska, the islands of Hawaii except Oahu and a few smaller islands have no numbers.
+
+HOW TO OPEN IT
+- Excel: choose Data, then From Text/CSV, and set fips to Text. Otherwise the codes lose a zero at the start.
+- Python: pd.read_csv("drive-times-counties.csv", dtype={"fips": str})
+- R: readr::read_csv("drive-times-counties.csv", col_types = readr::cols(fips = "c"))
+
+WHERE IT COMES FROM
+- Centers: National Cancer Institute, NCI-Designated Cancer Centers, and NIH RePORTER
+- Streets: OpenStreetMap contributors, December 2026, under the Open Database License, https://www.openstreetmap.org/copyright
+- People and places: redistricting files of the 2000, 2010 and 2020 censuses, U.S. Census Bureau.
+- How it was made and checked: https://omar-rosales.github.io/drive-times/
+
+LICENSE
+- These files are under the Open Database License (ODbL) 1.0, because the streets come from OpenStreetMap. You may use, change and share them, also in commercial work, if you credit Omar Rosales as below and OpenStreetMap contributors. A database that you make from them and publish has to keep the same license. https://opendatacommons.org/licenses/odbl/1-0/
+
+HOW TO CITE IT
+Rosales O. Drive time to the closest designated cancer center by U.S. county and year, 1985 to 2026. 2026. Accessed December 19, 2026. https://omar-rosales.github.io/drive-times/
+
+QUESTIONS
+Omar Rosales, omar.rosales@cuanschutz.edu
+## /tmp/zips/marginacion/marginacion-municipios.zip
+﻿ÍNDICE DE MARGINACIÓN POR MUNICIPIO, 2010, 2015 Y 2020
+
+El índice de marginación de CONAPO para todos los municipios de México. Cada fila es un municipio en un año.
+
+LOS ARCHIVOS
+- marginacion-municipios.csv: el índice de cada municipio en 2010, 2015 y 2020, con sus nueve indicadores
+- diccionario-de-datos.csv: qué significa cada columna, con su unidad, sus valores posibles y un ejemplo
+- leeme.txt: esta página
+
+LO QUE HAY QUE SABER
+- Un valor alto del índice significa poca marginación. El grado dice lo mismo con palabras.
+- El índice describe lugares, no personas. En un municipio con grado muy bajo también viven personas con muchas carencias.
+- No compares el valor del índice entre años. CONAPO cambió de método para acercarse a eso, pero un análisis publicado en 2023 muestra que esas comparaciones solo son aproximadas: https://doi.org/10.18381/eq.v20i1.7294
+- CONAPO calculó 2010 y 2015 otra vez con el método de 2020, como referencia. Esos valores no reemplazan los que publicó en 2012 y 2016.
+
+CÓMO ABRIRLO
+- Excel: elige Datos, luego De texto/CSV, y pon clave como Texto. Si no, las claves pierden el cero del inicio.
+- Python: pd.read_csv("marginacion-municipios.csv", dtype={"clave": str})
+- R: readr::read_csv("marginacion-municipios.csv", col_types = readr::cols(clave = "c"))
+
+DE DÓNDE VIENE
+- Índice de marginación: Consejo Nacional de Población (CONAPO), datos abiertos, https://www.gob.mx/conapo/documentos/indices-de-marginacion-2020-284372
+- CONAPO lo calculó con el Censo de Población y Vivienda 2010 y 2020 y la Encuesta Intercensal 2015 del INEGI.
+- Cómo se preparó: https://omar-rosales.github.io/indice-de-marginacion/
+
+LICENCIA
+- El índice es de CONAPO, y esta licencia no lo incluye. Cítalo siempre como la fuente.
+- Lo que se hizo para este sitio, como los quintiles y el diccionario, está bajo Creative Commons Atribución 4.0 Internacional (CC BY 4.0). Puedes usarlo, cambiarlo y compartirlo, también con fines comerciales, si das crédito como se dice abajo. https://creativecommons.org/licenses/by/4.0/deed.es
+
+CÓMO CITARLO
+Rosales O. Índice de marginación por municipio, 2010, 2015 y 2020. 2026. Consultado el 19 de diciembre de 2026. https://omar-rosales.github.io/indice-de-marginacion/
+Cita también a CONAPO como la fuente del índice.
+
+PREGUNTAS
+Omar Rosales, omar.rosales@cuanschutz.edu
