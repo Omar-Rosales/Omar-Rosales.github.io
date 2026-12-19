@@ -55,7 +55,7 @@ busy('savenumbers', () => { const c = page.county, { minutes, miles, at } = page
 // ---- your own list ----
 const rule = () => $('rule').value;
 new ListTool({
-  when: 'year', options: ['rule'], file: 'list-with-drive-times.csv', example: 'id,tract,diagnosis_year\n1,48201410200,2005\n2,48201410200,2009\n3,40143007637,2018\n4,40143007637,2019\n5,08123002201,2016\n6,46099000100,2020',
+  when: 'year', options: ['rule'], file: 'list-with-drive-times.csv', example: 'id,tract,diagnosis_year\n1,48201410200,2005\n2,48201410200,2009\n3,40143007637,2018\n4,40143007637,2019\n5,08123000100,2016\n6,46099000100,2020',
   need: 'Every row needs a Census code or a ZIP code: 11 digits for a tract, 12 for a block group, 5 for a county or a ZIP code.', columns: () => COLUMNS,
   run: ({ rows, way, say: tell }) => addDrive({ rows, way, rule: rule(), book: page.book, counts: page.counts, store: page.store, old, tell }),
   head: () => ['Code', 'Year', 'Minutes', 'Miles', 'Closest center', 'Place', 'Centers of'], preview: r => [r.code, r.year, ...r.cells.slice(0, -1)],
