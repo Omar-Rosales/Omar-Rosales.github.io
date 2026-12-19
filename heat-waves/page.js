@@ -57,7 +57,7 @@ async function showCounty() {
   const values = take(state.measure), m = MEASURES[state.measure], [then, now] = spans.map(s => average(values, s));
   county = { values, then, now, take };
   $('answer').innerHTML = say.answer(c.name, state.measure, { then, now, spans }); $('records').textContent = say.records(state.measure, values, book.first, book.shown, book.complete);
-  $('numbers').innerHTML = [['days', 'Days in a heat wave'], ['waves', 'Heat waves'], ['night', 'Hot nights'], ['over-100', 'Days that felt like 100 °F or more']].map(([k, t]) => `<tr><th scope="row">${t}</th>${spans.map(s => `<td>${say.tenth(average(take(k), s))}</td>`).join('')}</tr>`).join('');
+  for (const r of $('numbers').rows) spans.forEach((s, i) => { r.cells[i + 1].textContent = say.tenth(average(take(r.dataset.measure), s)); });
   $('limit').textContent = say.limit(c.name, c, state.level, state.shortest);
   $('h-summers').textContent = `${m.name} in ${say.full(c)}`;
   drawCounty(); await showSummer();
@@ -138,6 +138,8 @@ function searchKeys(e) {
 
 // ---- notes that follow the pointer ----
 function tip(box, id, html, x, y) { const t = $(id); if (!html) { t.hidden = true; return; } t.innerHTML = html; t.hidden = false; const w = box.clientWidth, half = t.offsetWidth / 2; t.style.left = `${Math.min(w - half - 4, Math.max(half + 4, x))}px`; const above = y - t.offsetHeight - 14; t.style.top = `${above < -8 ? y + 18 : above}px`; }
+// A finger leaves the screen right away, so the note stays a little longer
+const leave = (box, id) => e => { clearTimeout(leave[id]); if (e.pointerType === 'mouse') tip($(box), id, ''); else leave[id] = setTimeout(() => tip($(box), id, ''), 4000); };
 function overMap(e) {
   const d = map.find(e); $('map').style.cursor = d ? 'pointer' : ''; if (!d || !map.all) return tip($('map'), 'maptip', '');
   const c = book.counties[d.i], v = map.all[d.i * book.years + state.year - book.first], s = map.spot(d), text = MEASURES[state.measure].say(v);
@@ -242,9 +244,9 @@ async function start() {
   settings();
   $('measure').onchange = e => { state.measure = e.target.value; Promise.all([showMap(), showCounty()]).catch(failed); };
   $('year').oninput = e => { stop(); setYear(e.target.value, { wait: true }); }; $('play').onclick = play;
-  $('map').onpointermove = overMap; $('map').onpointerleave = () => tip($('map'), 'maptip', ''); $('map').onclick = e => { const d = map.find(e); if (d) { choose(d.i); overMap(e); } };
-  $('summers').onpointermove = overSummers; $('summers').onpointerleave = () => tip($('summers'), 'yeartip', ''); $('summers').onclick = e => { const y = bars?.find(e.clientX - $('summers').getBoundingClientRect().left); if (y) { stop(); setYear(y); overSummers(e); } };
-  $('days').onpointermove = overDays; $('days').onpointerdown = overDays; $('days').onpointerleave = () => tip($('days'), 'daytip', '');
+  $('map').onpointermove = overMap; $('map').onpointerleave = leave('map', 'maptip'); $('map').onclick = e => { const d = map.find(e); if (d) { choose(d.i); overMap(e); } };
+  $('summers').onpointermove = overSummers; $('summers').onpointerleave = leave('summers', 'yeartip'); $('summers').onclick = e => { const y = bars?.find(e.clientX - $('summers').getBoundingClientRect().left); if (y) { stop(); setYear(y); overSummers(e); } };
+  $('days').onpointermove = overDays; $('days').onpointerdown = overDays; $('days').onpointerleave = leave('days', 'daytip');
   const box = $('county'); box.oninput = () => suggest(); box.onkeydown = searchKeys; box.onfocus = () => box.select(); box.onclick = () => { if ($('options').hidden) setTimeout(() => box.select()); }; box.onblur = () => { closeList(); box.value = say.full(state.county); };
   busy('savesummers', saveSummers); busy('savedays', saveDays); busy('summernumbers', saveSummerNumbers); busy('daynumbers', saveDayNumbers);
   let soon; $('list').oninput = () => { brought = null; $('opened').textContent = ''; clearTimeout(soon); soon = setTimeout(readList, 250); }; for (const id of ['place', 'start', 'end', 'before', 'dayfirst']) $(id).onchange = checkList;

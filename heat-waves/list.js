@@ -47,9 +47,13 @@ const STATES = { AL: 'Alabama', AZ: 'Arizona', AR: 'Arkansas', CA: 'California',
 export const stateName = code => STATES[code] || code;
 const short = name => plain(name).replace(/\b(county|parish|city and borough)\b/g, '').replace(/\bst\b/g, 'saint').replace(/\bste\b/g, 'sainte').replace(/\s+/g, ' ').trim();
 
+// Codes that changed, each with the county of 2020 that holds the same people. Dade became Miami-Dade, Shannon became Oglala Lakota and three
+// cities in Virginia joined a county. The nine planning regions that replaced Connecticut's counties in 2022 get the old county where most of their people live.
+export const CHANGED = { 12025: '12086', 30113: '30031', 46113: '46102', 51515: '51019', 51560: '51005', 51780: '51083', '09110': '09003', '09120': '09001', '09130': '09007', '09140': '09009', '09150': '09015', '09160': '09005', '09170': '09009', '09180': '09011', '09190': '09001' };
 // Finds a county by its code or by its name and state. counties: [{ fips, name, state }], zips: Map from ZIP code to a place in that list
 export function finder(counties, zips) {
   const codes = new Map(counties.map((c, i) => [c.fips, i])), names = new Map(), byState = new Map(Object.entries(STATES).flatMap(([k, v]) => [[k.toLowerCase(), k], [plain(v), k]]));
+  for (const [old, now] of Object.entries(CHANGED)) if (codes.has(now) && !codes.has(old)) codes.set(old, codes.get(now));
   const digits = new Map(counties.map(c => [c.fips.slice(0, 2), c.state]));
   for (const [code, state] of digits) byState.set(code, state).set(String(+code), state);
   // Where a city and a county share a name, as in Virginia and Maryland, the short name means the county

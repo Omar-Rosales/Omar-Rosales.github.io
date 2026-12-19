@@ -91,7 +91,8 @@ def zip_codes(counties):
 
 
 def write_days(year, heat, low, bits, states):
-    """The daily numbers of a year, one file for each state"""
+    """The daily numbers of a year, one file for each state. Summer days that are still to come have no marks."""
+    bits = np.pad(bits, ((0, SUMMER - len(bits)), (0, 0)))
     for state, s in states.items():
         k = np.arange(s["first"], s["first"] + len(s["order"]))
         save(OUT / "days" / str(year) / f"{state}.gz", pack(heat[:, k], 10, s["order"], s["parent"]) + pack(low[:, k], -28, s["order"], s["parent"]) + bits[:, k].T.tobytes())

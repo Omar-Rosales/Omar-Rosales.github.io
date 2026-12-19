@@ -34,23 +34,32 @@ export class Store {
     if (!this.kept.has(name)) this.kept.set(name, make().catch(error => { this.kept.delete(name); throw error; }));
     return this.kept.get(name);
   }
+  // The closed years are in large files that hardly ever change, and the open one is in two small files that change every week
   index() {
     return this.once('index.json', async () => {
-      const b = await (await this.load('index.json')).json();
+      const [b, now] = await Promise.all(['index.json', 'now.json'].map(f => this.load(f, f === 'now.json' ? { cache: 'no-cache' } : undefined).then(a => a.json())));
       b.counties = b.counties.map(([fips, name, state, people, heat5, heat10, low5, low10], i) => ({ i, fips, name, state, people, heat: { 5: heat5 / 10, 10: heat10 / 10 }, low: { 5: low5 / 10, 10: low10 / 10 } }));
-      b.years = b.last - b.first + 1;
+      b.closed = b.last; b.open = now.year > b.last; b.through = b.open ? now.through : `${b.last}-12-31`; b.last = b.open ? now.year : b.last; b.years = b.last - b.first + 1;
       return this.book = b;
     });
   }
-  gz(name) { return this.load(name).then(a => a.arrayBuffer()).then(unzip); }
+  gz(name, options) { return this.load(name, options).then(a => a.arrayBuffer()).then(unzip); }
+  now() { return this.once('now.gz', () => this.book.open ? this.gz('now.gz', { cache: 'no-cache' }) : new Uint8Array(0)); }
   // One measure for every county and summer, counties x years
-  summers(measure) { return this.once(`summers/${measure}.gz`, () => this.gz(`summers/${measure}.gz`)); }
-  // Every measure for the counties of one state. Gives county => measure => numbers for each year.
-  async county(c) {
-    const { measures, years, states } = this.book, all = await this.once(`counties/${c.state}.gz`, () => this.gz(`counties/${c.state}.gz`)), k = c.i - states[c.state].first;
-    return measure => { const m = measures.indexOf(measure); return Array.from({ length: years }, (_, y) => all[(k * years + y) * measures.length + m]); };
+  summers(measure) {
+    return this.once(`summers/${measure}.gz`, async () => {
+      const { measures, years, open, counties } = this.book, [old, now] = await Promise.all([this.gz(`summers/${measure}.gz`), this.now()]), m = measures.indexOf(measure), have = years - open, out = new Uint8Array(counties.length * years);
+      if (old.length !== counties.length * have) throw new Error('These files are from two different updates');
+      for (let i = 0; i < counties.length; i++) { out.set(old.subarray(i * have, i * have + have), i * years); if (open) out[i * years + have] = now[i * measures.length + m]; }
+      return out;
+    });
   }
-  daysFile(state, year) { return this.gz(`days/${year}/${state}.gz`).then(b => unpack(b, this.book.states[state])); }
+  // Every measure for one county. Gives measure => the numbers of each year.
+  async county(c) {
+    const { measures, years, open, states } = this.book, [old, now] = await Promise.all([this.once(`counties/${c.state}.gz`, () => this.gz(`counties/${c.state}.gz`)), this.now()]), k = c.i - states[c.state].first, have = years - open, n = measures.length;
+    return measure => { const m = measures.indexOf(measure); return Array.from({ length: years }, (_, y) => y < have ? old[(k * have + y) * n + m] : now[c.i * n + m]); };
+  }
+  daysFile(state, year) { return this.gz(`days/${year}/${state}.gz`, year === this.book.last ? { cache: 'no-cache' } : undefined).then(b => unpack(b, this.book.states[state])); }
   // One county and year, day by day
   async days(c, year) { const get = await this.once(`days/${year}/${c.state}.gz`, () => this.daysFile(c.state, year)); return get(c.i - this.book.states[c.state].first); }
   // ZIP codes, each with the county where most of its people live

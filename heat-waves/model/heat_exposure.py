@@ -20,13 +20,18 @@ import pandas as pd
 SITE = "https://omar-rosales.github.io/heat-waves/data"
 SUMMER = 153                                     # May 1 to September 30
 HOT, NIGHT = {5: 1, 10: 2}, {5: 4, 10: 8}        # the marks that each summer day carries
+# Codes that changed, each with the county of 2020 that holds the same people. The last nine are Connecticut's planning
+# regions, which get the old county where most of their people live.
+CHANGED = {"12025": "12086", "30113": "30031", "46113": "46102", "51515": "51019", "51560": "51005", "51780": "51083", "09110": "09003", "09120": "09001",
+           "09130": "09007", "09140": "09009", "09150": "09015", "09160": "09005", "09170": "09009", "09180": "09011", "09190": "09001"}
 
 
 class HeatData:
     def __init__(self, source=SITE):
         self.source = str(source).rstrip("/")
-        book = json.loads(self.read("index.json"))
-        self.states, self.first, self.through = book["states"], book["first"], pd.Timestamp(book["through"])
+        book, now = json.loads(self.read("index.json")), json.loads(self.read("now.json"))
+        self.states, self.first = book["states"], book["first"]
+        self.through = pd.Timestamp(now["through"]) if now["year"] > book["last"] else pd.Timestamp(book["last"], 12, 31)
         self.counties = pd.DataFrame([c[:4] for c in book["counties"]], columns=["fips", "name", "state", "people"]).set_index("fips")
         self.number = {f: i for i, f in enumerate(self.counties.index)}
 
@@ -73,8 +78,7 @@ def add_heat(table, place, start, end=None, before=0, zip_codes=False, level=5, 
     """
     data = source if isinstance(source, HeatData) else HeatData(source)
     code = table[place].astype("string").str.strip().str.replace(r"\.0+$|-\d{4}$", "", regex=True).str.zfill(5)
-    if zip_codes:
-        code = code.map(data.zips())
+    code = code.map(data.zips()) if zip_codes else code.replace(CHANGED)
     a = pd.to_datetime(table[start]).dt.normalize()
     b = a if end is None else pd.to_datetime(table[end]).dt.normalize()
     if end is None:

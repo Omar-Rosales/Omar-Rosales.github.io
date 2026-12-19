@@ -29,7 +29,12 @@ include-in-header:
 <p id="records"></p>
 <table class="weeks">
 <thead><tr id="spans"><th scope="col">An average summer</th><th scope="col"></th><th scope="col"></th></tr></thead>
-<tbody id="numbers"></tbody>
+<tbody id="numbers">
+<tr data-measure="days"><th scope="row">Days in a heat wave</th><td>&nbsp;</td><td></td></tr>
+<tr data-measure="waves"><th scope="row">Heat waves</th><td>&nbsp;</td><td></td></tr>
+<tr data-measure="night"><th scope="row">Hot nights</th><td>&nbsp;</td><td></td></tr>
+<tr data-measure="over-100"><th scope="row">Days that felt like 100&nbsp;°F or more</th><td>&nbsp;</td><td></td></tr>
+</tbody>
 </table>
 </section>
 

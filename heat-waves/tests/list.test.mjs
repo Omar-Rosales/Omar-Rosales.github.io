@@ -14,6 +14,7 @@ test('dates in many shapes', () => {
 
 test('counties by code, name and state', () => {
   assert.equal(fips(find.code('1001')), '01001'); assert.equal(fips(find.code('48201.0')), '48201'); assert.equal(find.code('99999'), undefined);
+  const some = finder([{ fips: '12086', name: 'Miami-Dade County', state: 'FL' }, { fips: '09003', name: 'Hartford County', state: 'CT' }]); assert.equal(some.code('12025'), 0); assert.equal(some.code('9110'), 1); assert.equal(some.code('46113'), undefined);
   for (const [t, want] of [['Harris County, TX', '48201'], ['Harris, Texas', '48201'], ['harris tx', '48201'], ['Orleans, LA', '22071'], ['Orleans Parish, Louisiana', '22071'], ['Saint Louis County, Missouri', '29189'], ['St. Louis city, MO', '29510'], ['St. Louis, MO', '29189'], ['Fairfax, VA', '51059'], ['Fairfax City, VA', '51600'], ['Baltimore City, MD', '24510'], ['District of Columbia, DC', '11001'], ['Dona Ana County (NM)', '35013'], ['Manassas, VA', '51683']]) assert.equal(fips(find.name(t)), want, t);
   assert.equal(fips(find.name('Arapahoe', 'Colorado')), '08005'); assert.equal(fips(find.parts('8', '5')), '08005'); assert.equal(fips(find.parts('CO', '005')), '08005'); assert.equal(fips(find.zip('77030-1234')), '48201'); assert.equal(fips(find.zip('2139')), '29189');
 });

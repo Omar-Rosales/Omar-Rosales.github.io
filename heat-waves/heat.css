@@ -48,7 +48,7 @@
 .one { min-width: 0; } .one p { margin: 0; max-width: none; } .one + .one { padding-top: 28px; border-top: 1px solid var(--rule); }
 .soft { font-size: .95rem; line-height: 1.5; color: var(--soft); } #quarto-content .one h2 { margin-bottom: 4px; }
 #daysay { min-height: 1.5em; color: var(--ink); }
-.plot { position: relative; margin-top: 16px; } .plot svg { display: block; width: 100%; height: auto; } #summers, #days { touch-action: pan-y; } #summers { min-height: 270px; cursor: pointer; } #days { min-height: 300px; }
+.plot { position: relative; margin-top: 16px; } .plot svg { display: block; width: 100%; height: auto; } #summers, #days { touch-action: pan-y; } #summers { min-height: 300px; cursor: pointer; } #days { min-height: 320px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px !important; font-size: .9rem; color: var(--soft); } .legend span { display: inline-flex; align-items: center; gap: 7px; } .legend i { width: 13px; height: 13px; border-radius: 3px; }
 .k-wave { background: #c8421b; } .k-hot { background: #f2a65e; } .k-other { background: #cdc6e6; } .k-night { background: #5b3f9e; }
 .plot + .soft { margin-top: 8px; }
@@ -86,5 +86,5 @@ main:has(.heat) section.level2 :is(ul, ol) { padding-left: 1.2em; max-width: 68c
   .sheet, .heat > .paper, .work { margin-inline: calc(var(--gutter) / -2); padding: 22px 18px; border-radius: 18px; }
   .maphead { display: block; } .drop { margin-top: 10px; } .drop select { flex: 1; min-width: 0; }
   .mapbox { margin-inline: calc(var(--gutter) / -2); } .years { gap: 14px; } .heat .btn-line { min-width: 4.9em; padding: 0 16px; }
-  .save button { flex: 1; padding: 0 12px; } .go { width: 100%; }
+  .save button { flex: 1; padding: 0 12px; } .go { width: 100%; } #summers { min-height: 270px; } #days { min-height: 300px; }
 }
