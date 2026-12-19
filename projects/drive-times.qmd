@@ -22,7 +22,7 @@ tools: "C++, Python, JavaScript, GitHub Actions"
 
 ## Why it is useful
 
-Studies of access to cancer care usually take today's list of cancer centers and measure the drive to the closest one. That goes wrong for older cases. Somebody in Oklahoma City who was diagnosed in 2017 had no designated center in the state, because it got its designation in 2018.
+It is easy to take today's list of cancer centers and measure the drive to the closest one. For older cases that goes wrong. Somebody in Oklahoma City who was diagnosed in 2017 had no designated center in the state, because it got its designation in 2018.
 
 I ran into this when I built drive-time zones for each diagnosis year in a [study of childhood cancer in Texas](travel-time.qmd). This tool does it for the whole country and for every year since 1985.
 
