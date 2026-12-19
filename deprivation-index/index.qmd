@@ -1,0 +1,225 @@
+---
+pagetitle: "Deprivation index"
+description: "How deprived every U.S. neighborhood is, in each five-year period since 2005. Look up a county, or add the index to your own list of census tracts. Free, and your data stays in your browser."
+image: ../assets/img/deprivation-index-card.png
+image-alt: "Map of the census tracts of one county, colored by how deprived they are compared with the rest of the country."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat-waves/heat.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="preload" href="data/index.json" as="fetch" crossorigin><link rel="preload" href="data/counties.gz" as="fetch" crossorigin>
+      <link rel="modulepreload" href="data.js"><link rel="modulepreload" href="map.js"><link rel="modulepreload" href="match.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="words.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Deprivation index</h1>
+<p class="lede">How deprived every neighborhood in the United States is, in each five-year period since 2005. Look up a county, or <a href="#add">add the index to your own list</a> of census tracts.</p>
+</div>
+<noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
+
+<div class="heat" id="heat">
+<section class="sheet" aria-labelledby="h-county">
+<h2 id="h-county"><label for="county">Find a county</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County name or ZIP code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
+<p class="answer" id="answer" role="status"></p>
+<p id="records"></p>
+<table class="weeks">
+<thead><tr id="spans"><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr></thead>
+<tbody id="numbers">
+<tr data-row="rank"><th scope="row">Rank among counties</th><td>&nbsp;</td><td></td></tr>
+<tr data-row="top"><th scope="row">Its tracts in the most deprived fifth of the country</th><td>&nbsp;</td><td></td></tr>
+<tr data-row="bottom"><th scope="row">Its tracts in the least deprived fifth</th><td>&nbsp;</td><td></td></tr>
+<tr data-row="median_income"><th scope="row">Median household income</th><td>&nbsp;</td><td></td></tr>
+<tr data-row="poverty"><th scope="row">Households in poverty</th><td>&nbsp;</td><td></td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="country" aria-labelledby="h-map">
+<div class="maphead">
+<h2 id="h-map">Census tracts</h2>
+<div class="chips" id="view" role="group" aria-label="What the map shows"><button type="button" value="county" aria-pressed="true">This county</button><button type="button" value="country" aria-pressed="false">Whole country</button></div>
+</div>
+<div class="mapbox"><canvas id="map" role="img" aria-label="Map of the census tracts of the county. The text below says how many are among the most deprived."></canvas><canvas id="country" role="img" aria-label="Map of the lower 48 states. Each dot has the color of the county under it. The search box gives the same numbers in words." hidden></canvas><div class="tip" id="maptip" hidden></div></div>
+<div class="scale" id="scale" aria-hidden="true"><i></i><ol><li style="left:0">0, least deprived</li><li style="left:50%">50</li><li style="left:100%">100, most deprived</li></ol></div>
+<p id="mapsay" role="status"></p>
+<div class="years"><button type="button" class="btn-line" id="play" aria-label="Play all years">Play</button>
+<div class="strip"><svg id="strip" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="year" min="0" max="15" value="15" step="1" aria-label="Years"><p aria-hidden="true"><span id="firstyear">2005 to 2009</span><span id="lastyear">2020 to 2024</span></p></div></div>
+</section>
+
+<section class="paper" aria-label="Charts of the county">
+<div class="one">
+<h2 id="h-ranks">The county over time</h2>
+<p class="soft">Its rank among all counties in each five-year period, from 0 (least deprived) to 100 (most deprived). The periods overlap, so compare ones that do not, such as 2010 to 2014 and 2020 to 2024.</p>
+<div class="plot"><div id="ranks" role="img" aria-label="The rank in every period"></div><div class="tip" id="ranktip" hidden></div></div>
+<p class="save"><button type="button" id="saveline">Save the picture</button><button type="button" id="savenumbers">Save the numbers</button></p>
+</div>
+<div class="one">
+<h2 id="h-behind">What lies behind it</h2>
+<p class="soft">The index puts these 17 measures together. The further right a dot is, the more deprived the county is on that measure. The small line in the middle is the typical county.</p>
+<div class="plot"><div id="behind" role="img" aria-label="The 17 measures"></div></div>
+<p class="save"><button type="button" id="saveprofile">Save the picture</button></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">What the number means</h2>
+<p>A rank of 80 means that a place is more deprived than 80% of the others in the country. Counties are compared with counties, and tracts with tracts.</p>
+<p>The rank describes a place, not the people in it. Many people in a deprived neighborhood are not deprived themselves.</p>
+<p>Each rank belongs to its own five years. A place can move up because others moved down.</p>
+</section>
+</div>
+</div></header>
+
+<section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
+<div class="say">
+<h2 id="h-add">Add it to your own data</h2>
+<p>Do you have patients, births or study sites with a census tract, block group or county code? Paste the list here. Every row gets the national rank, the tenth of its state and the score, for the years that fit.</p>
+<p>The page works out which census your codes come from, and it repairs codes that lost their first zero in a spreadsheet.</p>
+<p>Your list stays in this browser. The page only asks this website for the index of the years in it.</p>
+</div>
+<div class="work">
+<p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
+<textarea id="list" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="id, tract, year&#10;1, 48201311500, 2015"></textarea>
+<p class="open"><button type="button" class="second" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><span id="opened"></span></p>
+<p id="listsay" role="status"></p>
+<div id="columns" hidden>
+<div class="fields">
+<p><label for="place">Census code</label><select id="place"></select></p>
+<p><label for="when">Year</label><select id="when"></select></p>
+<p id="rulebox"><label for="rule">Years of the index</label><select id="rule"><option value="around">The five years around it</option><option value="ending">The five years that end with it</option></select></p>
+<p id="onebox" hidden><label for="one">Years of the index</label><select id="one"></select></p>
+<p id="censusbox" hidden><label for="census">The codes are from</label><select id="census"></select></p>
+</div>
+<p><button type="button" class="go" id="go">Add the index</button></p>
+</div>
+<div id="result" hidden>
+<h3 id="resultsay" role="status"></h3>
+<p id="nearsay" hidden></p>
+<div class="scroll"><table id="preview"><thead></thead><tbody></tbody></table></div>
+<p id="more"></p>
+<p><button type="button" class="go" id="take">Download the file</button></p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p><button type="button" class="second" id="copy">Copy this text</button></p>
+</div>
+</div>
+</div></section>
+<script type="module" src="page.js"></script>
+```
+
+## Download the whole index {#download}
+
+Every county, census tract and block group, with the rank, the score and the 17 measures behind them. Each zip file has the data, a data dictionary that explains every column, and a read-me.
+
+```{=html}
+<div class="choose">
+<p><label for="part">Years</label><select id="part"><option value="all">All periods</option></select></p>
+</div>
+<ul class="files" id="files">
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-counties.zip" data-level="county">Counties</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-tracts.zip" data-level="tract">Census tracts</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-block-groups.zip" data-level="block_group">Block groups</a> <span></span></li>
+</ul>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+```
+
+## How it works
+
+1. **The numbers** come from the American Community Survey of the Census Bureau. For small places, it only publishes averages of five years.
+2. **Seventeen measures** go in. They cover income, poverty, schooling, jobs, rent, home values, crowding, cars and internet. The chart above shows all of them for your county.
+3. **Gaps are filled.** In some places too few people answered to give a median. Those get the median of the neighbors in the same state.
+4. **A factor analysis** finds what the measures have in common, and how closely each one follows it. That gives every measure its weight.
+5. **The weighted sum is the score,** and the rank is the share of places with a lower score.
+
+Each five-year period is worked out on its own, and so are counties, tracts and block groups.
+
+This is the method of the [Reproducible Area Deprivation Index](https://doi.org/10.1001/jamanetworkopen.2025.46800), ReADI for short, which Nicole Gladish, Robert Phillips and David Rehkopf published in 2026. Stanford University hosts it.
+
+## Choices behind the years
+
+The survey changed over time, so a few things had to be settled to cover every period in the same way.
+
+- **Internet.** The survey has asked about it since 2013, so the first five full years are 2013 to 2017. Before that, the index counts homes without a phone. Stanford does the same for 2011 to 2015.
+- **Single parents.** From 2015 to 2019 on, a parent who lives with a partner no longer counts as a single parent. The older tables do not tell the two apart.
+- **Block groups.** The survey gave no unemployment for them before 2007 to 2011, and no internet in 2013 to 2017. There they have the number of their census tract.
+- **Puerto Rico is left out,** so every rank compares a place with the 50 states and D.C. Stanford’s file for 2018 to 2022 includes it, so a tract can differ from this page by 1 or 2 points there, and a county by up to 7.
+
+## How it was checked
+
+Stanford shares the finished index for two periods. The one here was made from the Census Bureau’s files with new code, so the two can be compared place by place.
+
+```{=html}
+<table class="plain">
+<thead><tr><th scope="col">Places with the same rank</th><th scope="col">2011 to 2015</th><th scope="col">2018 to 2022</th></tr></thead>
+<tbody>
+<tr><th scope="row">Counties</th><td>99.7%</td><td>100%</td></tr>
+<tr><th scope="row">Census tracts</th><td>99.9%</td><td>99.99%</td></tr>
+<tr><th scope="row">Block groups</th><td>99.9%</td><td>99.4%</td></tr>
+</tbody>
+</table>
+```
+
+Nearly all of the others are one point off. They are places where a missing number was filled in a little differently. For this test, Puerto Rico was ranked as well where Stanford ranks it.
+
+Nobody else shares the other periods, as far as I know, so they cannot be compared. They are made by the same code.
+
+## What it cannot tell you
+
+- The numbers are estimates from a survey, and they are shakier for small places. From one period to the next, about 1 in 25 tracts and 1 in 9 block groups move by more than 10 points. The periods share four of their five years, so much of that has to be chance.
+- It describes places, not people.
+- Rents and home values count, so places with expensive housing, such as New York and Los Angeles, come out less deprived than many people would expect.
+- Census tracts are redrawn every ten years. The same code can mean another area after 2010 or 2020, so do not subtract one census from the next.
+- Connecticut has had planning regions instead of counties since 2022. They start anew in 2018 to 2022.
+- It is not the index of the [Neighborhood Atlas](https://www.neighborhoodatlas.medicine.wisc.edu/), which puts 17 measures together in another way.
+
+## The same thing in Python
+
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [deprivation.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/deprivation-index/model/deprivation.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+
+```python
+import pandas as pd
+from deprivation import add_deprivation
+
+# The five years around each diagnosis
+cases = pd.read_csv("cases.csv", dtype={"tract": str})
+cases = add_deprivation(cases, place="tract", year="diagnosis_year")
+
+# One period for everyone, with block groups
+births = pd.read_csv("births.csv", dtype={"block_group": str})
+births = add_deprivation(births, place="block_group", release=2022)   # 2018 to 2022
+```
+
+It downloads the index of the years in your table, and nothing about your table leaves your computer. If that computer has no internet, copy the [data folder](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/deprivation-index/data) to it once and add `source="path/to/data"`.
+
+The code that builds the index from the Census files is [in the same place](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/deprivation-index/model). It looks for a new release every week.
+
+## Data and credit
+
+- Numbers: [American Community Survey](https://www.census.gov/programs-surveys/acs/data/summary-file.html), five-year summary files, U.S. Census Bureau.
+- Method: [Gladish, Phillips and Rehkopf, 2026](https://doi.org/10.1001/jamanetworkopen.2025.46800), with the [code and two releases](https://github.com/ngladish/readi) that they share.
+- Outlines: cartographic boundary files, U.S. Census Bureau.
+
+This is an independent project. Stanford University and the Census Bureau did not make or review it.
+
+## Cite this tool {#cite}
+
+If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the method as well, which you find under [Data and credit](#data-and-credit).
+
+```{=html}
+<div class="citing" data-title="Deprivation index" data-path="deprivation-index/" data-year="2026" data-key="rosales-deprivation-index">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Deprivation index. 2026. https://omar-rosales.github.io/deprivation-index/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the deprivation index used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

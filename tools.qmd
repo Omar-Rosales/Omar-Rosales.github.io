@@ -1,6 +1,6 @@
 ---
 pagetitle: "Tools"
-description: "Free tools, data and Python code for health research: heat waves by county, a weekly flu forecast, age-adjusted rates and trend charts."
+description: "Free tools, data and Python code for health research: heat waves by county, neighborhood deprivation, a weekly flu forecast, age-adjusted rates and trend charts."
 image: assets/img/heat-waves-card.png
 image-alt: "Two maps of the United States made of glowing dots. The map of the last 20 summers is much brighter than the map of the 1980s and 1990s."
 html-math-method: plain
@@ -22,6 +22,16 @@ html-math-method: plain
 <p class="made"><a href="projects/heat-wave-finder.html">How it was made</a></p>
 </div>
 {{< include templates/heat-maps.html >}}
+</section>
+<section class="wrap" aria-labelledby="t-deprivation">
+<div>
+<h2 id="t-deprivation">Deprivation index</h2>
+<p>How deprived every neighborhood in the country is, in each five-year period since 2005.</p>
+<dl><div><dt>You bring</dt><dd>A county or ZIP code, or a list of census tracts and years</dd></div><div><dt>You get</dt><dd>The rank of each place in the country and in its state, with a paragraph for your methods section</dd></div></dl>
+<p class="actions"><a class="btn-main" href="deprivation-index/index.html">Open the deprivation index</a></p>
+<p class="made"><a href="projects/deprivation-index.html">How it was made</a></p>
+</div>
+<figure class="tractmap"><img src="assets/img/deprivation-map.webp" alt="Map of the census tracts of Harris County, Texas. The least deprived ones form a wedge from the west to the center, and the most deprived ones lie north and east of it." width="1038" height="768" loading="lazy"><figcaption>Harris County, Texas, 2020 to 2024. Yellow tracts are among the most deprived in the country.</figcaption></figure>
 </section>
 <section class="wrap" aria-labelledby="t-flu">
 <div>
@@ -61,7 +71,11 @@ html-math-method: plain
 <li><div><h3>Heat waves by county</h3></div><div><p>Hot days, hot nights, heat waves and the highest heat index for 3,108 counties, in every summer since 1979.</p><p class="links"><button type="button" class="more" id="heat-table">Download the data</button><span class="where" id="heat-say" role="status">Zip file, 1.4 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="heat-dictionary"></dl></details>
 <p class="where">For single days, use the heat wave finder or the Python file below.</p></div></li>
-<li><div><h3>Flu forecasts by state</h3></div><div><p>Each forecast as 23 quantiles for each of the next four weeks. New ones are saved every week before the real counts arrive. The older ones were remade with only the counts that were known at the time.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/flu-forecast/forecasts">New forecasts</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/raw/main/flu-forecast/model/tested.csv.gz">Remade forecasts, 2023 to 2026</a></p></div></li>
+<li><div><h3>Deprivation index</h3></div><div><p>The rank, the score and the 17 measures behind them for every county, census tract and block group, in 16 five-year periods from 2005 to 2024. It follows the published ReADI method.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-counties.zip">Counties</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-tracts.zip">Census tracts</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-block-groups.zip">Block groups</a><span class="where">Zip files, 3, 73 and 203 MB</span></p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="deprivation-dictionary"></dl></details>
+<p class="where">For one period at a time, or to add it to your own list, use the <a href="deprivation-index/index.html#download">deprivation index</a>.</p></div></li>
+<li><div><h3>Flu forecasts by state</h3></div><div><p>Each forecast as 23 quantiles for each of the next four weeks, next to the number that came. New ones are saved every week before the real counts arrive. The older ones were remade with only what was known at the time.</p><p class="links"><button type="button" class="more" id="flu-table">Download the data</button><span class="where" id="flu-say" role="status">Zip file, 0.9 MB</span></p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="flu-dictionary"></dl></details></div></li>
 </ul>
 </div></section>
 
@@ -69,9 +83,10 @@ html-math-method: plain
 <div class="head"><h2 id="h-code">Python code</h2></div>
 <ul class="rows tight offers">
 <li><div><h3><code>heat_exposure.py</code></h3></div><div><p>Adds hot days and heat waves to a table of places and dates, such as births or hospital visits.</p><p class="links"><a class="more" href="heat-waves/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/model/heat_exposure.py">The file</a></p></div></li>
+<li><div><h3><code>deprivation.py</code></h3></div><div><p>Adds the deprivation index to a table of census tracts, block groups or counties, for the years that fit each row.</p><p class="links"><a class="more" href="deprivation-index/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/deprivation-index/model/deprivation.py">The file</a></p></div></li>
 <li><div><h3><code>age_adjusted_rates.py</code></h3></div><div><p>Age-adjusted rates with gamma confidence intervals, for a pandas table of any size.</p><p class="links"><a class="more" href="rate-calculator/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/rate-calculator/age_adjusted_rates.py">The file</a></p></div></li>
 <li><div><h3><code>trend_charts.py</code></h3></div><div><p>Finds the years when a trend changed, gives the percent change per year and draws the chart.</p><p class="links"><a class="more" href="trend-charts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/trend-charts/trend_charts.py">The file</a></p></div></li>
-<li><div><h3><code>forecast.py</code></h3></div><div><p>The flu model. It corrects the newest counts for late reports and learns from all states at once.</p><p class="links"><a class="more" href="flu-forecast/index.html#the-code">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/flu-forecast/model/forecast.py">The file</a></p></div></li>
+<li><div><h3><code>forecast.py</code></h3></div><div><p>The flu model. It corrects the newest counts for late reports, reads emergency visits and learns from all states at once.</p><p class="links"><a class="more" href="flu-forecast/index.html#the-code">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/flu-forecast/model/forecast.py">The file</a></p></div></li>
 </ul>
 </div></section>
 
@@ -91,5 +106,7 @@ async function offer(name, file) {
   $(`${name}-dictionary`).closest('details').addEventListener('toggle', async () => showDictionary($(`${name}-dictionary`), (await import(file)).DICTIONARY), { once: true });
 }
 offer('heat', './heat-waves/table.js');
+offer('flu', './flu-forecast/table.js');
+$('deprivation-dictionary').closest('details').addEventListener('toggle', async () => (await kit).showDictionary($('deprivation-dictionary'), await (await fetch('deprivation-index/data/dictionary.json')).json()), { once: true });
 </script>
 ```

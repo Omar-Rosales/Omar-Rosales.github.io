@@ -1,0 +1,53 @@
+---
+title: "Deprivation index"
+short: "Deprivation index"
+description: "How deprived every U.S. neighborhood is, in each five-year period since 2005. You can look up a county or add the index to your own list of census tracts."
+order: 0.15
+tool: true
+still: "../assets/img/deprivation-map.webp"
+still-alt: "Map of the census tracts of Harris County, Texas, from 2020 to 2024. The least deprived ones form a wedge from the west to the center, and the most deprived ones lie north and east of it."
+live: "deprivation-index/index.html"
+live-label: "Open the deprivation index"
+image: ../assets/img/deprivation-index-card.png
+image-alt: "Map of the census tracts of Harris County, Texas, colored by how deprived they are compared with the rest of the country."
+area: "us"
+place: "50 states and D.C."
+number: "16"
+number-label: "five-year periods, from 2005 to 2024"
+themes: [Maps, Informatics, Modeling]
+data: "American Community Survey, summary files of the Census Bureau"
+methods: "Reproducible Area Deprivation Index (ReADI), factor analysis, filling gaps from neighbors, comparison with the published files"
+tools: "Python, pandas, Shapely, JavaScript, GitHub Actions"
+---
+
+## Why it is useful
+
+Where people live says a lot about their health, so many studies need one number for how deprived a neighborhood is. Cancer registries and birth records go back for decades. The finished files of the [Reproducible Area Deprivation Index](https://doi.org/10.1001/jamanetworkopen.2025.46800) cover two periods, 2011 to 2015 and 2018 to 2022.
+
+Here it is for every period that the survey behind it has, made in the same way, so each person in a study can get the years that fit.
+
+## What it does
+
+- Shows the rank of any county in every period, with a map of its census tracts and the 17 measures behind the rank.
+- Adds the index to a list of census tracts, block groups or counties. Each row gets the years around its own year, and a paragraph for the methods section comes with it.
+- Works out which census the codes come from, and repairs codes that lost their first zero in a spreadsheet.
+- Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
+- Offers all of the data as files, with a data dictionary and a read-me.
+- Adds the next period by itself when the Census Bureau publishes it.
+
+## How it was checked
+
+- Where finished files exist, they are the test. In 2011 to 2015 and in 2018 to 2022, at least 99.7% of counties and 99.9% of census tracts got the same rank as in those files. Of the block groups it was 99.9% and 99.4%.
+- The test brought out a rule that is easy to miss. The Census Bureau hides a median that is smaller than its own margin of error, but its older files still hold it. Those medians now count as missing in every period.
+- From one period to the next, the scores of the same census tracts agree closely, with a correlation of at least 0.98.
+- The page and the Python version are tested against each other each time the site is updated.
+
+You can read [more about the checks](../deprivation-index/index.qmd#how-it-was-checked) on the tool's page.
+
+## What it shows
+
+Denver went from 20 out of 100 in 2005 to 2009 to 4 in 2020 to 2024. In the same time, St. Louis fell from 71 to 47 and Philadelphia from 61 to 42. Others went the other way. Jefferson Parish next to New Orleans rose from 23 to 42.
+
+A lower rank does not have to mean that people became better off. It can also mean that wealthier people moved in and others had to leave.
+
+This is an independent project. Stanford University, which hosts the ReADI, and the Census Bureau did not make or review it.

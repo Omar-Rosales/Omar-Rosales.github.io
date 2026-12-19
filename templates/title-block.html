@@ -12,6 +12,10 @@ $if(heat-maps)$
 <figure class="chart">
 $heat-maps.html()$
 </figure>
+$elseif(still)$
+<figure class="chart">
+<img src="$still$" alt="$still-alt$">
+</figure>
 $elseif(area)$
 <figure class="locator $for(area)$at-$area$$sep$ $endfor$" role="img" aria-label="Map with the study area highlighted. $place$.">
 $map.html()$

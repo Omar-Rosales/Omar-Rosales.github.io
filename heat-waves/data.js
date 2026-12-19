@@ -4,7 +4,7 @@ import { SUMMER } from './exposure.js';
 export const SHORT = new Set(['days', 'waves']);   // measures that depend on how many hot days in a row make a heat wave
 export const fileOf = (measure, level, shortest) => measure.startsWith('over') || measure === 'highest' ? measure : SHORT.has(measure) ? `${measure}-${level}-${shortest}` : `${measure}-${level}`;
 
-async function unzip(buffer) {
+export async function unzip(buffer) {
   const b = new Uint8Array(buffer);
   if (b[0] !== 31 || b[1] !== 139) return b;   // the server or the browser has already done it
   return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());

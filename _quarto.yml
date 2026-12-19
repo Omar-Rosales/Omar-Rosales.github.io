@@ -9,6 +9,7 @@ project:
     - "trend-charts/index.qmd"
     - "flu-forecast/index.qmd"
     - "heat-waves/index.qmd"
+    - "deprivation-index/index.qmd"
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
   resources:
@@ -23,9 +24,13 @@ project:
     - trend-charts/*.js
     - flu-forecast/*.js
     - flu-forecast/data/*.json
+    - flu-forecast/forecasts/*.csv
+    - flu-forecast/model/tested.csv.gz
     - heat-waves/*.js
     - heat-waves/map.json
     - heat-waves/data/**
+    - deprivation-index/*.js
+    - deprivation-index/data/**
     - robots.txt
     - .nojekyll
 

@@ -11,9 +11,9 @@ const LEVELS = 64, EDGE = { left: 14, top: 14, right: 962, bottom: 610 };
 export const SHAPE = (EDGE.right - EDGE.left) / (EDGE.bottom - EDGE.top);
 
 export class HeatMap {
-  // map comes from map.json. where gives the place of a county in the list from its code.
-  constructor(canvas, map, where) {
-    this.canvas = canvas; this.centers = map.centers; this.lines = new Path2D(map.states);
+  // map comes from map.json. where gives the place of a county in the list from its code. paint turns a number from 0 to 1 into a color.
+  constructor(canvas, map, where, paint = color) {
+    this.canvas = canvas; this.paint = paint; this.centers = map.centers; this.lines = new Path2D(map.states);
     this.w = Math.sqrt(3) * map.r; this.h = 1.5 * map.r; this.r = map.r; this.dots = []; this.at = new Map();
     for (const [row, list] of Object.entries(map.rows)) for (const [col, fips] of list) {
       const dot = { x: col * this.w + (row % 2 ? this.w / 2 : 0), y: row * this.h, i: where(fips), fips };
@@ -31,7 +31,7 @@ export class HeatMap {
     for (const d of this.dots) groups[Math.round(Math.min(1, values[d.i] / top) * LEVELS)].push(d);
     groups.forEach((list, g) => {
       if (!list.length) return;
-      const v = g / LEVELS, r = 2.1 + 2.1 * Math.sqrt(v); pen.fillStyle = color(v); pen.beginPath();
+      const v = g / LEVELS, r = 2.1 + 2.1 * Math.sqrt(v); pen.fillStyle = this.paint(v); pen.beginPath();
       for (const d of list) { pen.moveTo(d.x + r, d.y); pen.arc(d.x, d.y, r, 0, 7); }
       pen.fill();
     });

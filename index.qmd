@@ -88,6 +88,13 @@ include-in-header:
 {{< include templates/heat-maps.html >}}
 </div><div class="wrap">
 <div>
+<h3>Find out how deprived a neighborhood is</h3>
+<p>The deprivation index ranks every census tract in the country, in each five-year period since 2005. Look up a county, or add the index to your own list for the years that fit each person.</p>
+<p class="actions"><a class="btn-main" href="deprivation-index/index.html">Open the deprivation index</a></p>
+</div>
+<figure class="tractmap"><img src="assets/img/deprivation-map.webp" alt="Map of the census tracts of Harris County, Texas. The least deprived ones form a wedge from the west to the center, and the most deprived ones lie north and east of it." width="1038" height="768" loading="lazy"><figcaption>Harris County, Texas, 2020 to 2024. Yellow tracts are among the most deprived in the country.</figcaption></figure>
+</div><div class="wrap">
+<div>
 {{< include templates/flu-home.html >}}
 <p class="actions"><a class="btn-main" href="flu-forecast/index.html">Open the forecast</a></p>
 </div>

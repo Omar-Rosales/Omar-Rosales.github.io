@@ -18,6 +18,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | The trend chart maker | the folder `trend-charts/`, described below |
 | The flu forecast | the folder `flu-forecast/`, described below. It updates itself each week |
 | The heat wave finder | the folder `heat-waves/`, described below. It updates itself too |
+| The deprivation index | the folder `deprivation-index/`, described below. It adds new years by itself |
 | The two tools in Spanish | `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index.qmd`, described below |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |
@@ -45,6 +46,7 @@ Copy a file in `projects/`, rename it, and change the lines between the two `---
 | `live-es` | adds a second button for the version in Spanish |
 | `tool: true` | keeps it out of the list of projects, because it is on the Tools page. Its point on the home page map stays |
 | `chart: true`, `trend-chart: true`, `flu-chart: true`, `heat-maps: true` | shows that picture at the top instead of a map. Only the tools use them |
+| `still`, `still-alt` | shows this image at the top instead of a map, with its description |
 | `org`, `data`, `methods`, `tools` | the facts under the heading. Leave one out and it does not appear. Together with `themes`, they decide where the project sits on the home page map |
 
 A Jupyter notebook works too. Save it in `projects/` with its output, and put the same lines in a raw cell at the top.
@@ -130,6 +132,29 @@ Everything is in `heat-waves/`. A job on GitHub, `.github/workflows/heat-waves.y
 | `tests/` | the page against the Python version, lists in many layouts, and the numbers themselves |
 
 After changing `heat_exposure.py`, run `python heat-waves/tests/make_example.py` and make the same change in `exposure.js` and `add.js` until the tests pass. To build every year again, follow the steps at the top of `model/places.py`, `model/build.py`, `model/moisture.py` and `model/finish.py`, in that order. It downloads about 60 GB in all.
+
+## The deprivation index
+
+Everything is in `deprivation-index/`. A job on GitHub, `.github/workflows/deprivation-index.yml`, looks every Friday whether the Census Bureau has published the next five years of the American Community Survey. If so, it builds them, checks them, updates the downloads and publishes the site.
+
+| File | What it does |
+|---|---|
+| `index.qmd`, `index.css` | the words on the page and how it looks, on top of the styles of the heat wave finder |
+| `model/acs.py` | gets the numbers from the files of the Census Bureau |
+| `model/boundaries.py` | finds which areas are neighbors |
+| `model/readi.py` | the index itself: the 17 measures, filling the gaps, the weights, the score and the rank |
+| `model/build.py` | puts these three together for one release, such as `python build.py 2022 results` |
+| `model/compare.py` | holds a release against the files of the authors of the method |
+| `model/finish.py`, `model/downloads.py` | write `data/` for the page, and the zip files that people download |
+| `model/shapes.py`, `model/mend.py` | make the outlines of the census tracts. They ran once |
+| `model/deprivation.py` | the Python version, for adding the index to a table |
+| `data.js`, `match.js` | read the files, and add the index to a list |
+| `map.js`, `figure.js`, `words.js`, `page.js` | the map, the charts, the sentences and what people press |
+| `tests/` | the page against the Python version, and the files against each other |
+
+The downloads are too large for this repository. They are in the release `readi`, under Releases. The files there that begin with `build` hold what is behind each year, so that the job only has to make the new one. To build some years again after a change of the model, start the job by hand from the Actions tab and write the years, such as `2015 2022`, or `all`.
+
+After changing `deprivation.py`, run `python deprivation-index/tests/make_example.py` and make the same change in `match.js` until the tests pass.
 
 ## The tools in Spanish
 

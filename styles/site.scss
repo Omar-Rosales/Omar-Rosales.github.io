@@ -380,6 +380,7 @@ button.more { padding: 0; border: 0; background: none; font: inherit; font-weigh
 // The link from each tool to the same tool in the other language
 .otherlang { margin: 10px 0 0; } .otherlang a { color: #fff; font-weight: 600; text-decoration-color: var(--bright); text-decoration-thickness: 2px; text-underline-offset: 4px; } .otherlang a:hover { color: var(--bright); }
 // The trend chart on a white sheet, drawn once for wide places and once for narrow ones
+.tractmap { margin: 0; min-width: 0; } .tractmap img { display: block; width: 100%; height: auto; } .tractmap figcaption { margin-top: 10px; color: #cfc8ea; font-size: .95rem; }
 .sheetchart { min-width: 0; padding: 20px 22px 12px; border-radius: 16px; background: #fff; container-type: inline-size; }
 .sheetchart p { margin: 0 0 10px; font-weight: 600; line-height: 1.35; color: var(--ink); } .sheetchart p span { display: block; margin-top: 3px; font-weight: 400; font-size: .92rem; color: var(--soft); }
 .sheetchart svg { width: 100%; height: auto; } .sheetchart .wide { display: none; } .sheetchart .narrow { display: block; }

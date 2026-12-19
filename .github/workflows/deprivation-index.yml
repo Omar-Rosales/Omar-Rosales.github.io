@@ -1,0 +1,120 @@
+# Adds a new release of the American Community Survey to the deprivation index. The Census Bureau publishes one a year,
+# usually in December or January. The job looks for it every week and does nothing when there is none.
+# You can also start it by hand from the Actions tab, to build some releases again after a change of the model.
+name: Update the deprivation index
+
+on:
+  schedule:
+    - cron: "43 15 * * 5"
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Releases to build again, by their last year, such as 2015 2022. Write all for every one."
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: deprivation-index
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      years: ${{ steps.plan.outputs.years }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: deprivation-index/model/requirements.txt
+      - run: pip install --quiet -r deprivation-index/model/requirements.txt
+      - id: plan
+        env:
+          ASKED: ${{ inputs.years }}
+        run: python deprivation-index/model/plan.py "$ASKED" | tee -a "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.years != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4                # the Census Bureau's server limits how much one can ask for
+      matrix:
+        year: ${{ fromJSON(needs.plan.outputs.years) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: deprivation-index/model/requirements.txt
+      - run: |
+          pip install --quiet -r deprivation-index/model/requirements.txt
+          python deprivation-index/model/build.py ${{ matrix.year }} results
+          python deprivation-index/model/compare.py results
+      - uses: actions/upload-artifact@v6
+        with:
+          name: build-${{ matrix.year }}
+          path: results
+          retention-days: 14
+
+  finish:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: deprivation-index/model/requirements.txt
+      - run: pip install --quiet -r deprivation-index/model/requirements.txt
+
+      # The files behind the other releases are kept next to the downloads
+      - name: Put the new releases next to the others
+        run: |
+          mkdir results
+          gh release download readi --pattern "build-*.zip" --dir kept || echo "None are kept yet."
+          for f in kept/*.zip; do [ -e "$f" ] && unzip -q -o "$f" -d results; done
+          gh run download ${{ github.run_id }} --pattern "build-*" --dir new
+          cp new/*/* results/
+          ls results | wc -l
+      - name: Make the files for the page and the downloads
+        run: |
+          rm -rf deprivation-index/data/{areas,ranks,states,counties,counties.gz}
+          python deprivation-index/model/finish.py results downloads
+          python deprivation-index/model/mend.py
+          python deprivation-index/tests/make_example.py
+
+      # Nothing goes online if a number is missing or the page would read it differently from the Python file
+      - name: Check them
+        run: node --test deprivation-index/tests/*.test.mjs
+
+      - name: Share the downloads
+        run: |
+          for y in $(echo '${{ needs.plan.outputs.years }}' | tr -d '[],'); do (cd results && zip -q "../downloads/build-$y.zip" *-$y.csv.gz facts-$y.json); done
+          gh release view readi > /dev/null 2>&1 || gh release create readi --target main --title "Deprivation index" --notes-file deprivation-index/model/release.md
+          gh release upload readi downloads/*.zip --clobber
+      - name: Save the files and update the site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deprivation-index/data deprivation-index/tests/example.json
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Update the deprivation index through $(node -p 'require("./deprivation-index/data/index.json").releases.at(-1)')"
+          git pull --quiet --rebase
+          git push --quiet
+          gh workflow run publish.yml
