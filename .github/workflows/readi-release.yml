@@ -1,0 +1,24 @@
+name: Share the index as a release
+on:
+  push:
+    branches: [readi-build]
+    paths: ["readi/release/run.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          gh run download $(cat readi/release/run.txt) --name for-the-release --dir share
+          find share -type f | sort | xargs ls -l
+          gh release view readi > /dev/null 2>&1 || gh release create readi --target main --title "Deprivation index" --notes-file readi/release/notes.md
+          gh release upload readi share/downloads/*.zip share/parts/*.zip --clobber
+          gh release view readi --json assets --jq '.assets[] | "\(.name) \(.size) \(.state)"' | tee readi/release/files.txt
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add readi/release/files.txt && git commit -q -m "List the files of the release" && git pull -q --rebase && git push -q
