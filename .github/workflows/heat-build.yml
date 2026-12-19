@@ -10,13 +10,34 @@ defaults:
   run:
     shell: bash
 jobs:
-  look:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install --quiet numpy pandas scipy netCDF4
-      - run: python checks/look_noaa.py
+      - name: Daily numbers for every county
+        run: rm -rf work/days && cd heat-waves/model && python build.py 1979 2026 2>&1 | tee ../../work/log-build.txt
+      - name: Save them on the side branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          du -sh work; git add -A work && git commit -q -m "Daily heat numbers for every county" && git pull -q --rebase && git push -q
+  dew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet numpy pandas scipy netCDF4
+      - run: python checks/get_dew.py 2>&1 | tee work/log-dew.txt
+      - name: Save them on the side branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add work/airport_dew.csv.gz work/log-dew.txt && git commit -q -m "Airport dew points for the checks" && git pull -q --rebase && git push -q

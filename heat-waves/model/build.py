@@ -1,8 +1,9 @@
 """First step for the heat tool: daily heat index and daily low for every county in the lower 48 states.
 
-gridMET has the daily high, the daily low and the lowest humidity of each day on a 4 km grid since 1979. The heat
-index is worked out for every grid cell and then averaged over each county, so that places where more people live
-count for more. Census tracts and their centers of population say where people live.
+Temperatures come from NOAA's nClimGrid-Daily, which is made to be comparable over the years. Moisture comes from
+gridMET, as the mean specific humidity of the day. Both have squares of about 4 to 5 km. The heat index is worked out
+for every square where people live and then averaged over each county, so that places with more people count for more.
+Census tracts and their centers of population say where people live.
 
     python build.py 1979 2026
 """
@@ -11,7 +12,7 @@ import os
 import sys
 import time
 import urllib.request
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import netCDF4
@@ -24,34 +25,39 @@ from heat import heat_index
 HERE = Path(__file__).parent
 WORK = Path(os.environ.get("HEAT_WORK", HERE.parent.parent / "work"))
 TEMP = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
-GRID = "https://www.northwestknowledge.net/metdata/data/{}_{}.nc"
+NOAA = "https://noaa-nclimgrid-daily-pds.s3.amazonaws.com/access/grids/{0}/ncdd-{0}{1:02d}-grd-{2}.nc"
+GRIDMET = "https://www.northwestknowledge.net/metdata/data/{}.nc"
 CENSUS = "https://www2.census.gov/geo/docs/"
 NOT_LOWER_48 = {"02", "15", "60", "66", "69", "72", "78"}
 
 
-def get(url, tries=5):
+def get(url, tries=5, missing=False):
+    """Downloads a file. With missing=True, a file that does not exist gives None instead of an error."""
     for n in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "omar-rosales.github.io heat tool"}), timeout=120) as r:
                 return r.read()
         except Exception as problem:
+            if missing and getattr(problem, "code", 0) in (403, 404):
+                return None
             if n == tries - 1:
                 raise RuntimeError(f"{url}: {problem}")
             time.sleep(5 * 2**n)
 
 
-def grid_file(variable, year):
-    path = TEMP / f"{variable}_{year}.nc"
-    path.write_bytes(get(GRID.format(variable, year)))
-    return path
+def open_grid(data, name):
+    """A netCDF file that was downloaded, as (file, path). Remove the path when done."""
+    path = TEMP / name
+    path.write_bytes(data)
+    return netCDF4.Dataset(path), path
 
 
-def nearest_cell(lat, lon, has_data, lats, lons):
-    """The closest grid cell with data, or -1 where there is none within 35 km.
+def nearest_cell(lat, lon, has_data, lats, lons, reach=35):
+    """The closest grid cell with data, or -1 where there is none within `reach` km.
 
-    Places on the water's edge can be a few cells away from one. The grid ends at Key Largo, so Key West is too far.
+    Places on the water's edge can be a few cells away from one.
     """
-    row, col = np.rint((lats[0] - lat) * 24).astype(int), np.rint((lon - lons[0]) * 24).astype(int)
+    row, col = np.rint((lat - lats[0]) / (lats[1] - lats[0])).astype(int), np.rint((lon - lons[0]) / (lons[1] - lons[0])).astype(int)
     on_grid = (row >= 0) & (row < len(lats)) & (col >= 0) & (col < len(lons))
     good = np.zeros(len(row), bool)
     good[on_grid] = has_data[row[on_grid], col[on_grid]]
@@ -59,40 +65,55 @@ def nearest_cell(lat, lon, has_data, lats, lons):
     for i in np.flatnonzero(~good):
         d = (lats[rows] - lat[i])**2 + ((lons[cols] - lon[i]) * np.cos(np.radians(lat[i])))**2
         j = d.argmin()
-        row[i], col[i] = (rows[j], cols[j]) if d[j]**0.5 * 111 < 35 else (-1, -1)
+        row[i], col[i] = (rows[j], cols[j]) if d[j]**0.5 * 111 < reach else (-1, -1)
     return row, col
 
 
-def make_counties():
-    """counties.csv and the grid cells that stand for each county, with the share of its people near each cell"""
+def both_grids():
+    """Where NOAA and gridMET have data, and the air pressure at the height of each gridMET square"""
+    f, path = open_grid(get(NOAA.format(2024, 7, "scaled")), "noaa.nc")
+    noaa = ~np.ma.getmaskarray(f["tmax"][0]), f["lat"][:].data.astype(float), f["lon"][:].data.astype(float)
+    f.close(); path.unlink()
+    f, path = open_grid(get(GRIDMET.format("metdata_elevationdata")), "height.nc")
+    height = np.ma.filled(np.squeeze(f["elevation"][:]).astype(float), np.nan)
+    lats, lons = f["lat"][:].data.astype(float), f["lon"][:].data.astype(float)
+    f.close(); path.unlink()
+    return noaa, (np.isfinite(height), lats, lons), 1013 * ((293 - 0.0065 * height) / 293)**5.26
+
+
+def make_places(points=None):
+    """Writes counties.csv, the squares that stand for each county with the share of its people near each, and zips.csv"""
     tracts = pd.read_csv(io.BytesIO(get(CENSUS + "reference/cenpop2020/tract/CenPop2020_Mean_TR.txt")), encoding="utf-8-sig",
                          dtype={"STATEFP": str, "COUNTYFP": str, "TRACTCE": str})
-    tracts = tracts[~tracts.STATEFP.isin(NOT_LOWER_48)].reset_index(drop=True)
+    tracts = tracts[~tracts.STATEFP.isin(NOT_LOWER_48) & (tracts.POPULATION > 0)].reset_index(drop=True)
     tracts["fips"] = tracts.STATEFP + tracts.COUNTYFP
     names = pd.read_csv(io.BytesIO(get(CENSUS + "reference/codes2020/national_county2020.txt")), sep="|", dtype=str)
     names["fips"] = names.STATEFP + names.COUNTYFP
-    path = grid_file("tmmx", 2025)
-    with netCDF4.Dataset(path) as f:
-        lats, lons = f["lat"][:].data, f["lon"][:].data
-        has_data = ~np.ma.getmaskarray(f["air_temperature"][0])
-    path.unlink()
-    tracts["row"], tracts["col"] = nearest_cell(tracts.LATITUDE.values, tracts.LONGITUDE.values, has_data, lats, lons)
-    far = tracts[(tracts.row < 0) & (tracts.POPULATION > 0)]
-    print("Too far from the grid:", far.groupby("fips").POPULATION.sum().to_dict(), "people, of", tracts[tracts.fips.isin(far.fips)].groupby("fips").POPULATION.sum().to_dict())
-    everyone = tracts.groupby("fips").POPULATION.sum()
-    tracts = tracts[tracts.row >= 0]
+    noaa, moist, pressure = both_grids()
+    tracts["row"], tracts["col"] = nearest_cell(tracts.LATITUDE.values, tracts.LONGITUDE.values, *noaa)
+    if (tracts.row < 0).any():
+        raise ValueError(f"No temperatures near {tracts[tracts.row < 0].fips.unique()}")
     people = tracts.groupby("fips").POPULATION.sum()
     cells = tracts.groupby(["fips", "row", "col"], as_index=False).POPULATION.sum()
-    cells = cells[cells.POPULATION > 0]
     cells["share"] = cells.POPULATION / cells.fips.map(people)
-    counties = pd.DataFrame({"fips": people.index, "people": everyone.loc[people.index].values}).merge(names[["fips", "STATE", "COUNTYNAME"]], "left", "fips")
+    counties = pd.DataFrame({"fips": people.index, "people": people.values}).merge(names[["fips", "STATE", "COUNTYNAME"]], "left", "fips")
     counties.columns = ["fips", "people", "state", "name"]
-    if counties.isna().any(axis=None) or set(cells.fips) != set(counties.fips):
-        raise ValueError("A county has no name, no people or no grid cell")
+    if counties.isna().any(axis=None):
+        raise ValueError("A county has no name")
     WORK.mkdir(parents=True, exist_ok=True)
     counties.to_csv(WORK / "counties.csv", index=False)
     cells[["fips", "row", "col", "share"]].to_csv(WORK / "cells.csv.gz", index=False)
-    print(len(tracts), "tracts,", len(counties), "counties,", len(cells), "pairs of county and cell")
+    # One line for each square that is used, with the gridMET square that has its moisture. The lower Florida Keys are
+    # beyond that grid, so they get the moisture of Key Largo.
+    squares = cells[["row", "col"]].drop_duplicates().sort_values(["row", "col"])
+    squares["point"] = -1
+    if points is not None:
+        r, c = nearest_cell(points.lat.values, points.lon.values, *noaa)
+        squares = pd.concat([squares, pd.DataFrame(dict(row=r, col=c, point=np.arange(len(points))))])
+    r, c = nearest_cell(noaa[1][squares.row], noaa[2][squares.col], *moist, reach=200)
+    squares["moist_row"], squares["moist_col"], squares["pressure"] = r, c, pressure[r, c].round(2)
+    squares.to_csv(WORK / "squares.csv.gz", index=False)
+    print(len(tracts), "tracts,", len(counties), "counties,", (squares.point < 0).sum(), "squares,", (squares.point >= 0).sum(), "points")
 
     parts = pd.read_csv(io.BytesIO(get(CENSUS + "maps-data/data/rel2020/zcta520/tab20_zcta520_tract20_natl.txt")), sep="|", encoding="utf-8-sig",
                         dtype={"GEOID_ZCTA5_20": str, "GEOID_TRACT_20": str}).dropna(subset=["GEOID_ZCTA5_20"])
@@ -106,63 +127,96 @@ def make_counties():
     print(len(zips), "ZIP code areas")
 
 
-def places():
-    """Grid cells, and the table that turns them into counties"""
+def load_places():
+    """The squares to read, and the table that turns them into counties"""
+    squares = pd.read_csv(WORK / "squares.csv.gz")
     cells = pd.read_csv(WORK / "cells.csv.gz", dtype={"fips": str})
     fips = pd.read_csv(WORK / "counties.csv", dtype={"fips": str}).fips
-    unique, where = np.unique(cells[["row", "col"]].values, axis=0, return_inverse=True)
-    share = sparse.csr_matrix((cells.share.values, (pd.Index(fips).get_indexer(cells.fips), where.ravel())), (len(fips), len(unique)))
-    return unique[:, 0], unique[:, 1], share
+    own = squares[squares.point < 0]
+    where = pd.Series(np.arange(len(own)), pd.MultiIndex.from_frame(own[["row", "col"]]))
+    column = where.reindex(pd.MultiIndex.from_frame(cells[["row", "col"]])).values
+    return squares, sparse.csr_matrix((cells.share.values, (pd.Index(fips).get_indexer(cells.fips), column)), (len(fips), len(own)))
 
 
-def read(path, year, rows, cols):
-    """Days x cells, in the file's own units"""
-    with netCDF4.Dataset(path) as f:
-        name = next(k for k in f.variables if f[k].ndim == 3)
-        v = f[name]
-        v.set_auto_maskandscale(False)
-        scale, offset, days = v.scale_factor, v.add_offset, v.shape[0]
-        first = netCDF4.num2date(f["day"][0], f["day"].units)
-        if (first.year, first.month, first.day) != (year, 1, 1) or (np.diff(f["day"][:]) != 1).any():
-            raise ValueError(f"{path.name} does not hold the days of {year} in a row")
-        out = np.empty((days, len(rows)), "f4")
-        for a in range(0, days, 60):
-            block = v[a:a + 60][:, rows, cols]
-            if (block == 32767).any():
-                raise ValueError(f"{path.name} has days without data")
-            out[a:a + 60] = block * scale + offset
-    path.unlink()
-    return out
+def temperatures(year, squares):
+    """Daily high and low in °F from NOAA, days x squares, as far as NOAA has them"""
+    highs, lows = [], []
+    for month in range(1, 13):
+        # The final version of a month comes out some weeks after the first one
+        data = get(NOAA.format(year, month, "scaled"), missing=True) or get(NOAA.format(year, month, "prelim"), missing=True)
+        if data is None:
+            break
+        f, path = open_grid(data, f"noaa_{year}.nc")
+        when = netCDF4.num2date(f["time"][:], f["time"].units)
+        if [(d.year, d.month, d.day) for d in when] != [(year, month, i + 1) for i in range(len(when))]:
+            raise ValueError(f"The days of {year}-{month} are not in order")
+        for name, out in (("tmax", highs), ("tmin", lows)):
+            a = np.stack([np.ma.filled(f[name][d], np.nan)[squares.row, squares.col] for d in range(len(when))])
+            if not np.isfinite(a).all():
+                # A month that is not over yet ends with empty days
+                full = np.isfinite(a).all(1)
+                if full.argmin() == 0 or full[full.argmin():].any():
+                    raise ValueError(f"{name} of {year}-{month} has gaps")
+                a = a[:full.argmin()]
+            out.append(a * 1.8 + 32)
+        f.close(); path.unlink()
+        if len(highs[-1]) < pd.Period(f"{year}-{month}").days_in_month:
+            break
+    high, low = np.concatenate(highs), np.concatenate(lows)
+    n = min(len(high), len(low))
+    return high[:n], low[:n]
 
 
-def one_year(year, extra=None):
-    """County heat index at the hottest time of the day, and daily low, both in tenths of °F"""
+def moisture(year, squares):
+    """Water vapor pressure in hPa, days x squares, from gridMET's specific humidity"""
+    f, path = open_grid(get(GRIDMET.format(f"sph_{year}")), f"sph_{year}.nc")
+    v = f["specific_humidity"]
+    v.set_auto_maskandscale(False)
+    first = netCDF4.num2date(f["day"][0], f["day"].units)
+    if (first.year, first.month, first.day) != (year, 1, 1) or (np.diff(f["day"][:]) != 1).any():
+        raise ValueError(f"sph_{year} does not hold the days of {year} in a row")
+    out = []
+    for a in range(0, v.shape[0], 60):
+        block = v[a:a + 60][:, squares.moist_row, squares.moist_col]
+        if (block == 32767).any():
+            raise ValueError(f"sph_{year} has days without data")
+        out.append(block * v.scale_factor + v.add_offset)
+    f.close(); path.unlink()
+    q = np.concatenate(out)
+    return q * squares.pressure.values / (0.622 + 0.378 * q)
+
+
+def saturation(temperature):
+    """Vapor pressure of saturated air in hPa, from °F"""
+    c = (temperature - 32) / 1.8
+    return 6.112 * np.exp(17.67 * c / (c + 243.5))
+
+
+def one_year(year):
+    """County heat index at the warmest time of the day, daily low and daily high, in tenths of °F"""
     began = time.time()
-    rows, cols, share = places()
-    more = [] if extra is None else [extra.row.values, extra.col.values]
-    r, c = (np.concatenate([rows, more[0]]), np.concatenate([cols, more[1]])) if more else (rows, cols)
-    with ThreadPoolExecutor(3) as pool:
-        files = list(pool.map(grid_file, ("tmmx", "tmmn", "rmin"), [year] * 3))
-    high, low, humidity = (read(f, year, r, c) for f in files)  # one after the other, since this library cannot do two at once
-    days = min(map(len, (high, low, humidity)))
-    high, low = (high[:days] - 273.15) * 1.8 + 32, (low[:days] - 273.15) * 1.8 + 32
-    index = heat_index(high, humidity[:days])
-    n = len(rows)
+    squares, share = load_places()
+    high, low = temperatures(year, squares)
+    vapor = moisture(year, squares)
+    n = min(len(high), len(vapor))
+    high, low, vapor = high[:n], low[:n], vapor[:n]
+    humidity = np.clip(100 * vapor / saturation(high), 0, 100)
+    index = heat_index(high, humidity)
+    own = squares.point.values < 0
     tenths = lambda a: np.rint(a * 10).astype("i2")
-    out = dict(heat=tenths((share @ index[:, :n].T).T), low=tenths((share @ low[:, :n].T).T), high=tenths((share @ high[:, :n].T).T))
-    if more:
-        out |= dict(point_heat=tenths(index[:, n:]), point_high=tenths(high[:, n:]), point_low=tenths(low[:, n:]), point_humidity=tenths(humidity[:days, n:]))
+    out = {k: tenths((share @ v[:, own].T).T) for k, v in (("heat", index), ("low", low), ("high", high))}
+    if not own.all():
+        out |= {k: tenths(v[:, ~own]) for k, v in (("point_heat", index), ("point_low", low), ("point_high", high), ("point_humidity", humidity), ("point_vapor", vapor))}
     (WORK / "days").mkdir(parents=True, exist_ok=True)
     np.savez_compressed(WORK / "days" / f"{year}.npz", **out)
-    return f"{year}: {days} days, {time.time() - began:.0f} s"
+    return f"{year}: {n} days, {time.time() - began:.0f} s"
 
 
 if __name__ == "__main__":
     first, last = map(int, sys.argv[1:3])
-    if not (WORK / "cells.csv.gz").exists():
-        make_counties()
-    stations = WORK / "airports.csv"
-    extra = pd.read_csv(stations) if stations.exists() else None
+    if not (WORK / "squares.csv.gz").exists():
+        points = WORK / "airports.csv"
+        make_places(pd.read_csv(points) if points.exists() else None)
     with ProcessPoolExecutor(4) as pool:
-        for line in pool.map(one_year, range(first, last + 1), [extra] * (last - first + 1)):
+        for line in pool.map(one_year, range(first, last + 1)):
             print(line, flush=True)
