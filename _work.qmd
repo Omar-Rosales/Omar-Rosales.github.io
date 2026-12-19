@@ -11,7 +11,7 @@ March 2026 to present
 
 [University of Colorado Cancer Center, Population Health Shared Resource, Aurora, Colorado]{.org}
 
-Data analyst for several investigators and program leaders at once, working with registry, claims and health record data. Built the [Colorado cancer dashboard](projects/colorado-dashboard.qmd) for the outreach office and designed [Colorado at a glance](projects/colorado-at-a-glance.qmd), a statewide summary for ECCO, the center's public cancer data map.
+Data analyst for several investigators and program leaders at once, working with registry, claims and health record data. Designed [Colorado at a glance](projects/colorado-at-a-glance.qmd), a dashboard that sums up cancer in the whole state for ECCO, the center's public cancer data map.
 :::
 :::
 
@@ -82,12 +82,27 @@ June to September 2019
 
 ::: {.job}
 ::: {.when}
-August 2016 to May 2018
+June to August 2018
+:::
+::: {.what}
+### Intern, Colorado Summer Institute in Biostatistics
+
+[University of Colorado Anschutz Medical Campus, Aurora, Colorado]{.org}
+
+Worked with clinical researchers and biostatisticians on an NIH-funded study of how complications in pregnancy affect the proteins in the blood of preterm infants, and presented the results at the institute's symposium. Took two graduate courses, in biostatistical methods and statistical theory.
+:::
+:::
+
+::: {.job}
+::: {.when}
+September 2016 to May 2018
 :::
 ::: {.what}
 ### Peer Health Educator and College Mentor
 
 [The University of Texas at Dallas]{.org}
+
+Helped high school students apply to college, mostly at their own schools. From May 2017, also taught first-year students about mental health, alcohol and drugs, nutrition and other health topics.
 :::
 :::
 
@@ -142,8 +157,6 @@ Thesis on the analysis and visualization of social determinants of health in a H
 ### BS in Biology
 
 [The University of Texas at Dallas]{.org}
-
-Followed by a summer at the Colorado Summer Institute in Biostatistics on the CU Anschutz campus.
 :::
 :::
 
