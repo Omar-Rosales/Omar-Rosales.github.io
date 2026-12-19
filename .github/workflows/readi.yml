@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 3
       matrix:
         year: ${{ fromJSON(needs.plan.outputs.years) }}
     steps:
