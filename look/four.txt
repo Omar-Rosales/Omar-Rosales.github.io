@@ -1,0 +1,49 @@
+   200 103997041 https://downloads.cms.gov/files/hcris/hospfy1998.zip
+1998 ['HOSP_1998_alpha.csv', 'HOSP_1998_nmrc.csv', 'HOSP_1998_rollup.csv', 'HOSP_1998_rpt.csv']
+1998 reports 6337 hospitals 6082 lines {'041': 5982, '042': 961, '043': 1588} {'0200': 9189, '0100': 8386, '0600': 4980}
+   200 89128818 https://downloads.cms.gov/files/hcris/hospfy2002.zip
+2002 ['HOSP_2002_alpha.csv', 'HOSP_2002_nmrc.csv', 'HOSP_2002_rollup.csv', 'HOSP_2002_rpt.csv']
+2002 reports 6202 hospitals 6001 lines {'041': 5868, '042': 961, '043': 1531} {'0200': 9209, '0100': 8302, '0600': 5020}
+   200 87770395 https://downloads.cms.gov/files/hcris/hospfy2006.zip
+2006 ['HOSP_2006_alpha.csv', 'HOSP_2006_nmrc.csv', 'HOSP_2006_rollup.csv', 'HOSP_2006_rpt.csv']
+2006 reports 6242 hospitals 6090 lines {'041': 5888, '042': 954, '043': 1548} {'0200': 9565, '0100': 8537, '0600': 5230}
+   200 85553246 https://downloads.cms.gov/files/hcris/hospfy2009.zip
+2009 ['HOSP_2009_alpha.csv', 'HOSP_2009_nmrc.csv', 'HOSP_2009_rollup.csv', 'HOSP_2009_rpt.csv']
+2009 reports 6205 hospitals 6105 lines {'041': 5819, '042': 963, '043': 1521} {'0200': 9752, '0100': 8708, '0600': 5277}
+   200 139153577 https://downloads.cms.gov/files/hcris/hosp10fy2012.zip
+2012 ['HOSP10_2012_alpha.csv', 'HOSP10_2012_nmrc.csv', 'HOSP10_2012_rpt.csv']
+2012 reports 6227 hospitals 6132 lines {'041': 925, '042': 33, '043': 2908, '054': 5830, '055': 1057} {'00700': 12436, '00500': 12432, '00300': 11638, '00200': 11599, '00100': 10356, '00400': 9232, '00600': 6431}
+   200 139591078 https://downloads.cms.gov/files/hcris/hosp10fy2015.zip
+2015 ['HOSP10_2015_alpha.csv', 'HOSP10_2015_nmrc.csv', 'HOSP10_2015_rpt.csv']
+2015 reports 6258 hospitals 6125 lines {'041': 886, '042': 22, '043': 2849, '054': 5820, '055': 1051} {'00500': 12337, '00700': 12335, '00300': 11468, '00200': 11428, '00100': 10129, '00400': 9522, '00600': 6263}
+   200 139460292 https://downloads.cms.gov/files/hcris/hosp10fy2018.zip
+2018 ['HOSP10_2018_alpha.csv', 'HOSP10_2018_nmrc.csv', 'HOSP10_2018_rpt.csv']
+2018 reports 6161 hospitals 6049 lines {'041': 854, '042': 24, '043': 2762, '054': 5684, '055': 1086} {'00500': 12148, '00700': 12142, '00300': 11137, '00200': 11098, '00100': 9882, '00400': 9560, '00600': 6184}
+   200 136901310 https://downloads.cms.gov/files/hcris/hosp10fy2021.zip
+2021 ['HOSP10_2021_alpha.csv', 'HOSP10_2021_nmrc.csv', 'HOSP10_2021_rpt.csv']
+2021 reports 6058 hospitals 5984 lines {'041': 810, '042': 16, '043': 2606, '054': 5582, '055': 1090} {'00500': 11775, '00700': 11771, '00300': 10731, '00200': 10703, '00400': 9648, '00100': 9378, '00600': 5933}
+   200 136799140 https://downloads.cms.gov/files/hcris/hosp10fy2023.zip
+2023 ['HOSP10_2023_alpha.csv', 'HOSP10_2023_nmrc.csv', 'HOSP10_2023_rpt.csv']
+2023 reports 6109 hospitals 6046 lines {'041': 803, '042': 14, '043': 2503, '054': 5613, '055': 1073} {'00500': 11693, '00700': 11687, '00300': 10661, '00200': 10631, '00400': 9634, '00100': 9212, '00600': 6130}
+1998 line 041 hospitals in both 4,930; certification 1,631, costs 74, both 42, only certification 1,589, only costs 32; agree 67.1%
+1998 line 042 hospitals in both 4,930; certification 1,631, costs 16, both 12, only certification 1,619, only costs 4; agree 67.1%
+1998 line 043 hospitals in both 4,930; certification 1,631, costs 8, both 3, only certification 1,628, only costs 5; agree 66.9%
+2002 line 041 hospitals in both 4,144; certification 1,624, costs 51, both 34, only certification 1,590, only costs 17; agree 61.2%
+2002 line 042 hospitals in both 4,144; certification 1,624, costs 22, both 17, only certification 1,607, only costs 5; agree 61.1%
+2002 line 043 hospitals in both 4,144; certification 1,624, costs 6, both 2, only certification 1,622, only costs 4; agree 60.8%
+2006 line 041 hospitals in both 3,583; certification 1,679, costs 79, both 50, only certification 1,629, only costs 29; agree 53.7%
+2006 line 042 hospitals in both 3,583; certification 1,679, costs 22, both 20, only certification 1,659, only costs 2; agree 53.6%
+2006 line 043 hospitals in both 3,583; certification 1,679, costs 20, both 6, only certification 1,673, only costs 14; agree 52.9%
+2009 line 041 hospitals in both 3,523; certification 1,725, costs 72, both 50, only certification 1,675, only costs 22; agree 51.8%
+2009 line 042 hospitals in both 3,523; certification 1,725, costs 27, both 25, only certification 1,700, only costs 2; agree 51.7%
+2009 line 043 hospitals in both 3,523; certification 1,725, costs 3, both 3, only certification 1,722, only costs 0; agree 51.1%
+2012 line 054 hospitals in both 3,479; certification 1,839, costs 3,371, both 1,833, only certification 6, only costs 1,538; agree 55.6%
+2012 line 055 hospitals in both 3,479; certification 1,839, costs 940, both 823, only certification 1,016, only costs 117; agree 67.4%
+2015 line 054 hospitals in both 3,397; certification 1,918, costs 3,331, both 1,911, only certification 7, only costs 1,420; agree 58.0%
+2015 line 055 hospitals in both 3,397; certification 1,918, costs 942, both 822, only certification 1,096, only costs 120; agree 64.2%
+2018 line 054 hospitals in both 3,299; certification 1,935, costs 3,248, both 1,934, only certification 1, only costs 1,314; agree 60.1%
+2018 line 055 hospitals in both 3,299; certification 1,935, costs 968, both 843, only certification 1,092, only costs 125; agree 63.1%
+2021 line 054 hospitals in both 3,220; certification 1,933, costs 3,170, both 1,930, only certification 3, only costs 1,240; agree 61.4%
+2021 line 055 hospitals in both 3,220; certification 1,933, costs 983, both 850, only certification 1,083, only costs 133; agree 62.2%
+2023 line 054 hospitals in both 3,179; certification 1,939, costs 3,132, both 1,933, only certification 6, only costs 1,199; agree 62.1%
+2023 line 055 hospitals in both 3,179; certification 1,939, costs 975, both 845, only certification 1,094, only costs 130; agree 61.5%
