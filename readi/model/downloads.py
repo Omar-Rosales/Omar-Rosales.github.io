@@ -1,6 +1,7 @@
 """Makes the files that people download: the index and everything behind it, with a data dictionary and a read-me.
 
-finish.py calls this. There is one zip file for counties, one for census tracts and one for block groups.
+finish.py calls this. There is one zip file for counties, one for census tracts and one for block groups. Because the last two
+are large, there is also one for each of their releases.
 """
 import io
 import json
@@ -73,9 +74,9 @@ def table(level, year, t, names):
 def read_me(level, files, years):
     many, one, digits = WHAT[level]
     first, last, day = span(min(years)), span(max(years)), date.today()
-    title = f"Area deprivation index (ReADI) for U.S. {many.replace('-', ' ')}, {first} to {last}"
+    title = f"Area deprivation index (ReADI) for U.S. {'census ' if level != 'county' else ''}{many.replace('-', ' ')}, {first}" + ("" if first == last else f" to {last}")
     today = f"{day:%B} {day.day}, {day.year}"
-    lines = [title.upper(), "", f"How deprived every {one} of the 50 states and D.C. is compared with the rest of the country, in every five-year release of the American Community Survey. One row is one {one} in one release.", "",
+    lines = [title.upper(), "", f"How deprived every {one} of the 50 states and D.C. is compared with the rest of the country, {'in every five-year release of the American Community Survey' if first != last else f'from the {first} release of the American Community Survey'}. One row is one {one}{' in one release' if first != last else ''}.", "",
              "THE FILES", *(f"- {f}: the data{'' if len(files) == 1 else ' for ' + f[-13:-4].replace('-', ' to ')}" for f in files), "- data-dictionary.csv: what every column means, with its unit, its possible values, an example, its name in Stanford's files and its Census table", "- read-me.txt: this page", "",
              "GOOD TO KNOW",
              "- The index describes places, not people. Not everyone in a deprived neighborhood is deprived.",
@@ -84,6 +85,7 @@ def read_me(level, files, years):
              "- Tract and block group codes change with every census. The release for 2005-2009 uses the tracts of 2000, the releases that end in 2010 to 2019 use those of 2010, and the newer ones use those of 2020.",
              "- Connecticut has planning regions instead of counties from 2018-2022 on, so its codes changed.",
              "- Phones stand in for internet through 2012-2016, because the survey had not asked about internet for five years yet. The question about single parents changed with 2015-2019.",
+             "- A missing number is filled in with the median of the neighbors. The column filled says how many of the 17 were. A median that is not larger than its own margin of error counts as missing, as in the tables of the Census Bureau.",
              "- Puerto Rico is not ranked. Places where nobody lives have no row.", "",
              "HOW TO OPEN IT", "- Excel: choose Data, then From Text/CSV, and set geoid to Text. Otherwise the codes lose a zero at the start.",
              f'- Python: pd.read_csv("{files[0]}", dtype={{"geoid": str}})', f'- R: readr::read_csv("{files[0]}", col_types = readr::cols(geoid = "c"))', "",
@@ -97,6 +99,20 @@ def read_me(level, files, years):
     return "\ufeff" + "\r\n".join(lines)
 
 
+def write(path, level, files, years, book):
+    """files: {name: the table as CSV}"""
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for name, raw in files.items():
+            z.writestr(name, raw)
+        z.writestr("data-dictionary.csv", as_csv(book))
+        z.writestr("read-me.txt", read_me(level, list(files), years).encode("utf-8"))
+    return path.stat().st_size
+
+
+def as_csv(d):
+    return d.to_csv(index=False, lineterminator="\r\n").encode("utf-8-sig")
+
+
 def main(tables, facts, folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
@@ -107,18 +123,15 @@ def main(tables, facts, folder):
         parts = {y: table(level, y, t, names) for y, t in sorted(years.items())}
         newest = parts[max(parts)]
         example = newest[newest.geoid.str.startswith("08031")].iloc[0].to_dict()                       # the first one in Denver
-        files = {f"readi-{many}.csv": pd.concat(parts.values())} if level == "county" else {f"readi-{many}-{span(y)}.csv": d for y, d in parts.items()}
         book = dictionary(level, example)
         assert list(book.column) == list(newest.columns), "The dictionary does not have the same columns as the data"
-        path = folder / f"readi-{many}.zip"
-        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-            for name, d in files.items():
-                z.writestr(name, d.to_csv(index=False, lineterminator="\r\n").encode("utf-8-sig"))
-            z.writestr("data-dictionary.csv", book.to_csv(index=False, lineterminator="\r\n").encode("utf-8-sig"))
-            z.writestr("read-me.txt", read_me(level, list(files), years).encode("utf-8"))
-        sizes[level] = {"file": path.name, "bytes": path.stat().st_size, "rows": sum(len(d) for d in files.values())}
+        files = {f"readi-{many}.csv": as_csv(pd.concat(parts.values()))} if level == "county" else {f"readi-{many}-{span(y)}.csv": as_csv(d) for y, d in parts.items()}
+        sizes[level] = {"rows": sum(len(d) for d in parts.values()), "all": write(folder / f"readi-{many}.zip", level, files, years, book)}
+        if level != "county":
+            for y, (name, raw) in zip(parts, files.items()):
+                sizes[level][y] = write(folder / f"{name[:-4]}.zip", level, {name: raw}, [y], book)
         if level == "tract":
             (PAGE / "data/dictionary.json").write_text(json.dumps([{"column": r.column, "meaning": r.what_it_means, "unit": r.unit_or_type, "values": r.possible_values,
                                                                    "example": str(r.example), "table": r.census_table} for r in book.itertuples()], ensure_ascii=False, separators=(",", ":")) + "\n")
-    (PAGE / "data/downloads.json").write_text(json.dumps(sizes) + "\n")
+    (PAGE / "data/downloads.json").write_text(json.dumps(sizes, separators=(",", ":")) + "\n")
     print("\nDownloads:", sizes)
