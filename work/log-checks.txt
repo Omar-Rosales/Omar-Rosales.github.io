@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/checks/get_checks.py", line 62, in <module>
+    airports(); noaa()
+    ~~~~~~~~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/checks/get_checks.py", line 28, in airports
+    a["row"], a["col"] = nearest_cell(a.lat.values, a.lon.values, ~np.ma.getmaskarray(f["air_temperature"][0]), f["lat"][:].data, f["lon"][:].data)
+                         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/model/build.py", line 57, in nearest_cell
+    raise ValueError(f"No climate data within 35 km of {lat[i]}, {lon[i]}")
+ValueError: No climate data within 35 km of 24.5561, -81.7596

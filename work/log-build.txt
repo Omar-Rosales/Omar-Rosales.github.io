@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/model/build.py", line 155, in <module>
+    make_counties()
+    ~~~~~~~~~~~~~^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/model/build.py", line 75, in make_counties
+    tracts["row"], tracts["col"] = nearest_cell(tracts.LATITUDE.values, tracts.LONGITUDE.values, has_data, lats, lons)
+                                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/model/build.py", line 57, in nearest_cell
+    raise ValueError(f"No climate data within 35 km of {lat[i]}, {lon[i]}")
+ValueError: No climate data within 35 km of 33.255654, -119.503588
