@@ -1,5 +1,5 @@
 """Data for the checks: airport weather stations and NOAA's own county temperatures. Used once, on the side branch."""
-import io, json, sys
+import io, json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import netCDF4, numpy as np, pandas as pd
 sys.path.insert(0, "heat-waves/model")
@@ -16,10 +16,10 @@ def airports():
                 rows.append(dict(station=p["sid"], name=p["sname"], state=s, elevation=p["elevation"], since=p["archive_begin"], lon=f["geometry"]["coordinates"][0], lat=f["geometry"]["coordinates"][1]))
     a = pd.DataFrame(rows).sort_values(["state", "since", "station"])
     keep = []
-    for s, g in a.groupby("state"):        # up to 8 in a state, at least 60 km apart
+    for s, g in a.groupby("state"):        # up to 4 in a state, at least 60 km apart
         picked = []
         for r in g.itertuples():
-            if all(np.hypot((r.lat - q.lat) * 111, (r.lon - q.lon) * 111 * np.cos(np.radians(r.lat))) > 60 for q in picked) and len(picked) < 8:
+            if all(np.hypot((r.lat - q.lat) * 111, (r.lon - q.lon) * 111 * np.cos(np.radians(r.lat))) > 60 for q in picked) and len(picked) < 4:
                 picked.append(r)
         keep += [q.Index for q in picked]
     a = a.loc[keep].reset_index(drop=True)
@@ -35,10 +35,12 @@ def airport_days():
     a = pd.read_csv(WORK / "airports.csv")
     def days(s):
         ids = "".join(f"&stations={k}" for k in a.station[a.state == s])
-        t = get(f"https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?sts=2005-05-01&ets=2026-09-30&network={s}_ASOS{ids}&var=max_temp_f&var=min_temp_f&var=min_rh&var=max_feel&format=csv")
+        t = get(f"https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?sts=2016-05-01&ets=2025-09-30&network={s}_ASOS{ids}&var=max_temp_f&var=min_temp_f&var=min_rh&var=max_feel&format=csv")
         return pd.read_csv(io.BytesIO(t), na_values=["None", "M"])
-    with ThreadPoolExecutor(2) as pool:
-        d = pd.concat(pool.map(days, a.state.unique()))
+    tables = []
+    for s in a.state.unique():       # one at a time and slowly, because their server asks for that
+        tables.append(days(s)); time.sleep(6)
+    d = pd.concat(tables)
     d = d[d.day.str[5:7].between("05", "09")]
     d.drop(columns="network").to_csv(WORK / "airport_days.csv.gz", index=False)
     print(len(d), "summer days at airports")

@@ -115,9 +115,8 @@ def places():
     return unique[:, 0], unique[:, 1], share
 
 
-def read(variable, year, rows, cols):
+def read(path, year, rows, cols):
     """Days x cells, in the file's own units"""
-    path = grid_file(variable, year)
     with netCDF4.Dataset(path) as f:
         name = next(k for k in f.variables if f[k].ndim == 3)
         v = f[name]
@@ -143,7 +142,8 @@ def one_year(year, extra=None):
     more = [] if extra is None else [extra.row.values, extra.col.values]
     r, c = (np.concatenate([rows, more[0]]), np.concatenate([cols, more[1]])) if more else (rows, cols)
     with ThreadPoolExecutor(3) as pool:
-        high, low, humidity = pool.map(lambda v: read(v, year, r, c), ("tmmx", "tmmn", "rmin"))
+        files = list(pool.map(grid_file, ("tmmx", "tmmn", "rmin"), [year] * 3))
+    high, low, humidity = (read(f, year, r, c) for f in files)  # one after the other, since this library cannot do two at once
     days = min(map(len, (high, low, humidity)))
     high, low = (high[:days] - 273.15) * 1.8 + 32, (low[:days] - 273.15) * 1.8 + 32
     index = heat_index(high, humidity[:days])
