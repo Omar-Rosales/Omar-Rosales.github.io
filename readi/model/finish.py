@@ -83,7 +83,7 @@ def for_the_counties(counties, facts):
 
 
 def checks(tables, facts):
-    print("How far the ranks of the same areas moved from one release to the next")
+    print("\nHow far the ranks of the same areas moved from one release to the next")
     for level, years in tables.items():
         ys = sorted(years)
         for a, b in zip(ys, ys[1:]):
@@ -100,11 +100,21 @@ def checks(tables, facts):
     print(pd.DataFrame({y: t[list(NAMES.values())].mean() for y, t in sorted(tables["tract"].items())}).round(2).to_string())
 
 
+def with_puerto_rico(t, level, year):
+    """How much the ranks would change if Puerto Rico were ranked as well"""
+    off = (t.readi_rank - t.readi_rank_with_pr)[t.readi_rank.notna()].abs()
+    print(f"{level} {year}: {100 * (off > 0).mean():.1f}% of the ranks would be another one with Puerto Rico, by {off.max():.0f} at most")
+
+
 def main(results):
     tables = {}
+    print("With and without Puerto Rico")
     for f in sorted(Path(results).rglob("*.csv.gz")):
         level, year = f.name.removesuffix(".csv.gz").rsplit("-", 1)
-        t = pd.read_csv(f, dtype={"GEOID": str}).drop(columns=["readi_rank_with_pr", "readi_score_with_pr"])
+        t = pd.read_csv(f, dtype={"GEOID": str})
+        if int(year) in (2015, 2022):
+            with_puerto_rico(t, level, year)
+        t = t.drop(columns=["readi_rank_with_pr", "readi_score_with_pr"])
         tables.setdefault(level, {})[int(year)] = t[t.readi_rank.notna()].reset_index(drop=True)         # Puerto Rico is not ranked
     facts = {y: json.loads(next(Path(results).rglob(f"facts-{y}.json")).read_text()) for y in sorted(tables["tract"])}
     for_merging(tables)

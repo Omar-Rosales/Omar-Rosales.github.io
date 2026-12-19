@@ -1,7 +1,7 @@
 """The Reproducible Area Deprivation Index (ReADI) for any release of the American Community Survey.
 
-This is an independent implementation of the method that Gladish, Phillips and Rehkopf of Stanford University published in
-JAMA Network Open in 2026 (doi.org/10.1001/jamanetworkopen.2025.46800). It starts from the survey's estimates for every
+This is an independent implementation of the method that Gladish, Phillips and Rehkopf published in JAMA Network Open in 2026
+(doi.org/10.1001/jamanetworkopen.2025.46800). It starts from the survey's estimates for every
 tract or county and gives each one a score and a rank from 0 (least deprived) to 100 (most deprived).
 
 1. Seventeen measures of income, education, work and housing are worked out.

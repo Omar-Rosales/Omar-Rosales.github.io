@@ -90,7 +90,7 @@ def read_me(level, files, years):
              "HOW TO OPEN IT", "- Excel: choose Data, then From Text/CSV, and set geoid to Text. Otherwise the codes lose a zero at the start.",
              f'- Python: pd.read_csv("{files[0]}", dtype={{"geoid": str}})', f'- R: readr::read_csv("{files[0]}", col_types = readr::cols(geoid = "c"))', "",
              "WHERE IT COMES FROM", "- Data: the summary files of the American Community Survey, U.S. Census Bureau. The Census Bureau has not reviewed this index.",
-             "- Method: the Reproducible Area Deprivation Index of Gladish, Phillips and Rehkopf at Stanford University. They published it and posted two releases, 2011-2015 and 2018-2022. These files were made from the Census data with new code that follows their method. Stanford did not make or review them.",
+             "- Method: the Reproducible Area Deprivation Index of Gladish, Phillips and Rehkopf, which Stanford University hosts. They posted two releases, 2011-2015 and 2018-2022. These files were made from the Census data with new code that follows their method. They did not make or review these files.",
              f"- How it was made and checked: {ADDRESS}", "",
              "HOW TO CITE IT", "Please cite the method and these files:",
              "- Gladish N, Phillips RL, Rehkopf DH. Estimation of mortality via the Neighborhood Atlas and reproducible area deprivation indices. JAMA Netw Open. 2026;9(1):e2546800. https://doi.org/10.1001/jamanetworkopen.2025.46800",
