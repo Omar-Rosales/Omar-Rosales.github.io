@@ -141,7 +141,7 @@ El índice es del [Consejo Nacional de Población (CONAPO)](https://www.gob.mx/c
 - **2015 viene de una encuesta.** La Encuesta Intercensal es grande, pero sus porcentajes no son tan exactos como los de un censo.
 - **Localidades muy pequeñas.** Las que tienen una o dos viviendas no tienen índice propio. Están juntas en una sola por municipio, con una clave que termina en 9999.
 - **Municipios nuevos.** Los que se crearon después de 2020 no tienen índice, y en el mapa salen en gris. Los que se crearon entre 2010 y 2020 no tienen el de los años anteriores.
-- **Un grado bajo no es la ausencia de pobreza.** El índice cuenta carencias en la educación, la vivienda y los ingresos. No mide el acceso a los servicios de salud.
+- **Un grado bajo no es la ausencia de pobreza.** El índice de los municipios cuenta carencias en la educación, la vivienda y los ingresos, y no mide el acceso a los servicios de salud. El de las AGEB sí incluye a la población sin derechohabiencia.
 
 ## Lo mismo en Python
 

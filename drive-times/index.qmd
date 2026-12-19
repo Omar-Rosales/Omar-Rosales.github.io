@@ -147,8 +147,10 @@ Every zip file has the data, a data dictionary that explains every column, and a
 - **Other sites of a center.** Many centers also see patients in other towns. Only the main campus counts, and for the Mayo Clinic its three campuses.
 - **The streets of earlier years.** Today's streets count for every year. A few highways are new, and a few centers have moved within their city.
 - **Traffic and breaks.** At rush hour a drive in a big city can take twice as long, and nobody drives ten hours without a stop.
-- **The exact year of a designation.** The day the grant began is what counts here. A center's own history can name the year before, when the decision was made. The one in Colorado is listed with 1987 and with 1988, and its grant began in March 1988. The list of grants starts with 1985, so centers that were designated earlier show as "1985 or earlier".
-- **Alaska and most of Hawaii.** The tool follows roads inside the United States only, so Alaska has no numbers. In Hawaii, only the island with Honolulu has them.
+- **The exact year of a designation.** The day the grant began is what counts here. A center's own history can name the year before, when the decision was made. The one in Colorado is listed with 1987 and with 1988, and its grant began in March 1988. The list of grants starts with 1985, so centers that were designated earlier show as "1985 or earlier". Omaha had a grant for a laboratory center at first, so it counts from August 2000, when it became a clinical one.
+- **Two centers of the 1980s.** Galveston, until May 1988, and Hershey, until March 1987, had grants too. The records do not say whether they treated patients, so they are left out.
+- **Alaska and many islands.** The tool follows roads inside the United States only, so Alaska has no numbers. In Hawaii, only the island with Honolulu has them. Nantucket, Martha's Vineyard and the San Juan Islands have none either. The same goes for four tracts on the mainland where the map has no public streets, such as Fort Irwin in California.
+- **Ferries.** A ferry counts only where OpenStreetMap says that it takes cars, with 15 minutes for getting on. The one from Bainbridge Island to Seattle lacks that mark, so its people drive around.
 - **Children.** St. Jude in Memphis is left out because it only treats children.
 
 ## The same thing in Python

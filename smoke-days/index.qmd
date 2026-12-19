@@ -163,11 +163,11 @@ It does not work the other way around. A third of the days over 35 had no smoke 
 
 - **What people breathed.** Satellites see smoke anywhere above the ground, and the air below can be clean. Where there is a monitor, use its measurements too.
 - **Smoke under clouds and at night.** The analysts cannot draw what the satellites do not see.
-- **How much light smoke really grew.** Analysts have drawn light smoke much more often since about 2021, partly because newer satellites show it better. Medium and heavy smoke compare better over the years.
+- **How much light smoke really grew.** Since 2021 the plumes on NOAA’s maps are much larger, and light smoke covers many more places. That looks more like a change in how they are drawn than in the air. Medium and heavy smoke compare better over the years.
 - **Where the smoke comes from.** Most of it is from wildfires, and some is from fires that farmers and foresters set on purpose.
 - **The years before 2011.** The outlines go back to 2005, but most plumes had no density at first.
 
-NOAA has no file for five days since 2011. They count as days without smoke in the yearly numbers, and as unknown in your list.
+NOAA has no file for five days since 2011. They count as days without smoke in the yearly numbers, and as unknown in your list. On a few other days, such as June 3, 2017, its map is empty although there was smoke the day before and the day after. They count as days without smoke.
 
 ## The same thing in Python
 

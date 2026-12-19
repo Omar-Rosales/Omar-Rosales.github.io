@@ -172,7 +172,7 @@ Las opciones siguen la [documentación del NCI](https://surveillance.cancer.gov/
 
 ## Lo que no hace
 
-El programa del NCI también tiene métodos para encuestas con diseño complejo y para agrupar edades que comparten una tendencia. Esta página no los tiene, y no puede leer los resultados del modelo de salto (jump model) del programa. Los intervalos por remuestreo difieren un poco de los del NCI, porque los números aleatorios son otros.
+El programa del NCI también tiene métodos para encuestas con diseño complejo y para agrupar edades que comparten una tendencia. Esta página no los tiene, y no puede leer los resultados del modelo de salto (jump model) del programa. Frente a [18 series de opioides](https://github.com/mkiang/opioid_trends) que otros investigadores ajustaron con el modelo de salto de la versión 4.5, los cambios porcentuales coinciden en 17. Los intervalos solo coinciden en 4, y la prueba de permutaciones de aquí se quedó con menos puntos de inflexión en 6. Todavía no se sabe por qué, así que en un artículo di qué herramienta usaste. Los intervalos por remuestreo difieren un poco de los del NCI, porque los números aleatorios son otros.
 
 Es una herramienta independiente. No es un producto del National Cancer Institute.
 

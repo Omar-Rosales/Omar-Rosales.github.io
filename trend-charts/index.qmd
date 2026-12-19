@@ -166,7 +166,7 @@ The options follow [NCI’s documentation](https://surveillance.cancer.gov/help/
 
 ## What it does not do
 
-NCI’s program also has methods for surveys with a complex design and for grouping ages that share a trend. This page does not have those, and it cannot read the results of the program’s jump model. Intervals from resampling differ a little from NCI’s, because the random numbers are different.
+NCI’s program also has methods for surveys with a complex design and for grouping ages that share a trend. This page does not have those, and it cannot read the results of the program’s jump model. Compared with [18 opioid series](https://github.com/mkiang/opioid_trends) that other researchers fitted with the jump model of version 4.5, the percent changes agree in 17. Their intervals agree in only 4, and the permutation test here stopped at fewer joinpoints in 6. The reason is not known yet, so say in a paper which tool you used. Intervals from resampling differ a little from NCI’s, because the random numbers are different.
 
 This is an independent tool. It is not a product of the National Cancer Institute.
 
