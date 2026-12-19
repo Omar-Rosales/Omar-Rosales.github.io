@@ -27,6 +27,7 @@ def airports():
     with netCDF4.Dataset(path) as f:
         a["row"], a["col"] = nearest_cell(a.lat.values, a.lon.values, ~np.ma.getmaskarray(f["air_temperature"][0]), f["lat"][:].data, f["lon"][:].data)
     path.unlink()
+    print("Outside the grid:", a.station[a.row < 0].tolist()); a = a[a.row >= 0].reset_index(drop=True)
     a.to_csv(WORK / "airports.csv", index=False)
     print(len(a), "airports of", len(rows))
     def days(s):

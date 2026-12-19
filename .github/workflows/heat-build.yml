@@ -6,6 +6,9 @@ on:
     branches: [heat-build]
 permissions:
   contents: write
+defaults:
+  run:
+    shell: bash
 jobs:
   build:
     runs-on: ubuntu-latest

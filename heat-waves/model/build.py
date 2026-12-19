@@ -47,15 +47,16 @@ def grid_file(variable, year):
 
 
 def nearest_cell(lat, lon, has_data, lats, lons):
-    """The closest grid cell with data. Places on the water's edge can be a few cells away from one."""
+    """The closest grid cell with data, or -1 where there is none within 35 km.
+
+    Places on the water's edge can be a few cells away from one. The grid ends at Key Largo, so Key West is too far.
+    """
     row, col = np.rint((lats[0] - lat) * 24).astype(int), np.rint((lon - lons[0]) * 24).astype(int)
     rows, cols = np.nonzero(has_data)
     for i in np.flatnonzero(~has_data[np.clip(row, 0, len(lats) - 1), np.clip(col, 0, len(lons) - 1)]):
         d = (lats[rows] - lat[i])**2 + ((lons[cols] - lon[i]) * np.cos(np.radians(lat[i])))**2
         j = d.argmin()
-        if d[j]**0.5 > 0.35:
-            raise ValueError(f"No climate data within 35 km of {lat[i]}, {lon[i]}")
-        row[i], col[i] = rows[j], cols[j]
+        row[i], col[i] = (rows[j], cols[j]) if d[j]**0.5 * 111 < 35 else (-1, -1)
     return row, col
 
 
@@ -73,11 +74,15 @@ def make_counties():
         has_data = ~np.ma.getmaskarray(f["air_temperature"][0])
     path.unlink()
     tracts["row"], tracts["col"] = nearest_cell(tracts.LATITUDE.values, tracts.LONGITUDE.values, has_data, lats, lons)
+    far = tracts[(tracts.row < 0) & (tracts.POPULATION > 0)]
+    print("Too far from the grid:", far.groupby("fips").POPULATION.sum().to_dict(), "people, of", tracts[tracts.fips.isin(far.fips)].groupby("fips").POPULATION.sum().to_dict())
+    everyone = tracts.groupby("fips").POPULATION.sum()
+    tracts = tracts[tracts.row >= 0]
     people = tracts.groupby("fips").POPULATION.sum()
     cells = tracts.groupby(["fips", "row", "col"], as_index=False).POPULATION.sum()
     cells = cells[cells.POPULATION > 0]
     cells["share"] = cells.POPULATION / cells.fips.map(people)
-    counties = pd.DataFrame({"fips": people.index, "people": people.values}).merge(names[["fips", "STATE", "COUNTYNAME"]], "left", "fips")
+    counties = pd.DataFrame({"fips": people.index, "people": everyone.loc[people.index].values}).merge(names[["fips", "STATE", "COUNTYNAME"]], "left", "fips")
     counties.columns = ["fips", "people", "state", "name"]
     if counties.isna().any(axis=None) or set(cells.fips) != set(counties.fips):
         raise ValueError("A county has no name, no people or no grid cell")
@@ -89,7 +94,7 @@ def make_counties():
     parts = pd.read_csv(io.BytesIO(get(CENSUS + "maps-data/data/rel2020/zcta520/tab20_zcta520_tract20_natl.txt")), sep="|", encoding="utf-8-sig",
                         dtype={"GEOID_ZCTA5_20": str, "GEOID_TRACT_20": str}).dropna(subset=["GEOID_ZCTA5_20"])
     parts["fips"] = parts.GEOID_TRACT_20.str[:5]
-    parts["people"] = parts.GEOID_TRACT_20.map(tracts.set_index(tracts.fips + tracts.TRACTCE).POPULATION).fillna(0) * parts.AREALAND_PART / parts.AREALAND_TRACT_20.clip(1)
+    parts["people"] = parts.GEOID_TRACT_20.map(tracts.assign(id=tracts.fips + tracts.TRACTCE).set_index("id").POPULATION).fillna(0) * parts.AREALAND_PART / parts.AREALAND_TRACT_20.clip(1)
     zips = parts[parts.fips.isin(counties.fips)].groupby(["GEOID_ZCTA5_20", "fips"], as_index=False)[["people", "AREALAND_PART"]].sum()
     whole = zips.groupby("GEOID_ZCTA5_20").people.transform("sum")
     zips["share"] = (zips.people / whole).where(whole > 0)
