@@ -13,6 +13,7 @@ project:
     - "smoke-days/index.qmd"
     - "light-at-night/index.qmd"
     - "hot-spots/index.qmd"
+    - "tract-converter/index.qmd"
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
   resources:
@@ -42,6 +43,8 @@ project:
     - light-at-night/data/**
     - hot-spots/*.js
     - hot-spots/data/**
+    - tract-converter/*.js
+    - tract-converter/data/**
     - robots.txt
     - .nojekyll
 

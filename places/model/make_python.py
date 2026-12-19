@@ -2,7 +2,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TOOLS = {"smoke-days/smoke_days.py": "smoke-days/model/tool.py", "light-at-night/light_at_night.py": "light-at-night/model/tool.py", "drive-times/drive_times.py": "drive-times/model/tool.py"}
+TOOLS = {"smoke-days/smoke_days.py": "smoke-days/model/tool.py", "light-at-night/light_at_night.py": "light-at-night/model/tool.py", "tract-converter/tract_converter.py": "tract-converter/model/tool.py", "drive-times/drive_times.py": "drive-times/model/tool.py"}
 
 core = (ROOT / "places/core.py").read_text()
 for target, tool in TOOLS.items():

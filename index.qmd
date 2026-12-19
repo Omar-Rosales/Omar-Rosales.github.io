@@ -111,6 +111,11 @@ include-in-header:
 <p class="links"><a class="more" href="light-at-night/index.html">Open the light at night finder</a></p>
 </div>
 <div>
+<h3>Move numbers to new census tracts</h3>
+<p>Tracts are redrawn every ten years. This carries your counts and rates from one census to another.</p>
+<p class="links"><a class="more" href="tract-converter/index.html">Open the tract converter</a></p>
+</div>
+<div>
 <h3>Find hot spots</h3>
 <p>Where high rates cluster on the map, and whether each cluster is new, growing or fading.</p>
 <p class="links"><a class="more" href="hot-spots/index.html">Open the hot spot tracker</a></p>

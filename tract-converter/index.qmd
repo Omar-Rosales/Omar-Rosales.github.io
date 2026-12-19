@@ -1,0 +1,183 @@
+---
+pagetitle: "Census tract converter"
+description: "Moves counts and rates between the census tracts of 2000, 2010 and 2020, and shows what happened to any tract. Free, and your data stays in your browser."
+image: ../assets/img/tract-converter-card.png
+image-alt: "Map of the census tracts of Fort Bend County, Texas, colored by whether they stayed the same from 2010 to 2020, were split or were redrawn."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat-waves/heat.css
+  - ../places/places.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="preload" href="data/index.json" as="fetch" crossorigin><link rel="preload" href="../places/data/counties.gz" as="fetch" crossorigin>
+      <link rel="modulepreload" href="../places/list.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="convert.js"><link rel="modulepreload" href="read.js"><link rel="modulepreload" href="figure.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Census tract converter</h1>
+<p class="lede">Census tracts are redrawn every ten years. This shows what happened to them, and <a href="#add">moves your own numbers</a> between the tracts of 2000, 2010 and 2020.</p>
+</div>
+<noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
+
+<div class="heat" id="heat">
+<section class="sheet" aria-labelledby="h-county">
+<h2 id="h-county"><label for="county">Find a county</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County, ZIP code or tract code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
+<p class="measure"><label for="pair">Compare</label><select id="pair"><option value="2010-2020">2010 and 2020</option><option value="2000-2020">2000 and 2020</option><option value="2000-2010">2000 and 2010</option></select></p>
+<p class="answer" id="answer" role="status"></p>
+<p id="records"></p>
+<table class="weeks">
+<thead><tr><th scope="col"></th><th scope="col">Tracts</th><th scope="col">People</th></tr></thead>
+<tbody id="kinds"><tr><th scope="row">Still the same</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Part of a split</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Merged</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Redrawn</th><td>&nbsp;</td><td></td></tr></tbody>
+</table>
+</section>
+
+<section class="country" aria-labelledby="h-map">
+<div class="maphead">
+<h2 id="h-map">Census tracts</h2>
+</div>
+<div class="mapbox"><canvas id="map" role="img" aria-label="Map of the census tracts of the county, colored by what happened to them. The table gives the same in numbers."></canvas><div class="tip" id="maptip" hidden></div></div>
+<p id="mapsay" role="status"></p>
+</section>
+
+<section class="paper" aria-label="One tract">
+<div class="one">
+<h2 id="h-flow">What happened to a tract</h2>
+<p id="flowsay" role="status"></p>
+<p class="soft">Choose another tract on the map or on the right side of the picture.</p>
+<div class="plot"><div id="flow" role="img" aria-label="Bands from the old tracts to the new ones"></div></div>
+<p class="save"><button type="button" id="saveflow">Save the picture</button><button type="button" id="savetracts">Save all tracts of the county</button></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">Why tracts change</h2>
+<p>A census tract is meant to have about 4,000 people. Before each census, tracts that grew past 8,000 are split, and small ones can be merged with a neighbor.</p>
+<p>So a rate by tract from 2015 and one from 2021 may be about different places, even when the codes look alike.</p>
+<p>The bands show people. A band that starts at one tract and ends at two means that the tract was split.</p>
+</section>
+</div>
+</div></header>
+
+<section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
+<div class="say">
+<h2 id="h-add">Move your own numbers</h2>
+<p>Do you have cases, people or rates by census tract, and need them in the tracts of another census? Paste the table here.</p>
+<p>Counts are divided among the new tracts by where people lived, and the total stays the same. Rates become the average of the people who live there.</p>
+<p>A list with one row for each person works too. Every row gets its new tract.</p>
+<p>Your table stays in this browser. The page only asks this website for the tracts of the states in it.</p>
+</div>
+<div class="work">
+<p class="top"><label for="list">Your table, with the titles in the first row</label><span id="examples"><button type="button" value="table">Try a table</button><button type="button" value="list">Try a list</button></span></p>
+<textarea id="list" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="tract, year, cases, people&#10;08031001702, 2016, 14, 3105"></textarea>
+<p class="open"><button type="button" class="second" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><span id="opened"></span></p>
+<p id="listsay" role="status"></p>
+<div id="columns" hidden>
+<div class="fields">
+<p><label for="mode">The table has</label><select id="mode"><option value="table">one row for each tract</option><option value="list">one row for each person or event</option></select></p>
+<p><label for="place">Tract</label><select id="place"></select></p>
+<p><label for="kind">These tracts are from</label><select id="kind"></select></p>
+<p><label for="to">Move them to</label><select id="to"></select></p>
+</div>
+<div id="rolesbox"><h3>What the other columns are</h3><p class="soft">Choose count for cases or people, and rate for percentages, medians and indexes.</p><div id="roles" class="fields"></div></div>
+<p class="tick" id="regionbox" hidden><label><input type="checkbox" id="region"> Write Connecticut with its new planning regions, as the American Community Survey does since 2022</label></p>
+<p id="rolesay" role="status"></p>
+<p><button type="button" class="go" id="go">Move the numbers</button></p>
+</div>
+<div id="result" hidden>
+<h3 id="resultsay" role="status"></h3>
+<p id="nearsay" hidden></p>
+<div class="scroll"><table id="preview"><thead></thead><tbody></tbody></table></div>
+<p id="more"></p>
+<p><button type="button" class="go" id="take">Download the file</button></p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p><button type="button" class="second" id="copy">Copy this text</button></p>
+</div>
+</div>
+</div></section>
+<script type="module" src="page.js"></script>
+```
+
+## Download the data {#download}
+
+All the pieces that two censuses share, for the whole country, with the shares that you need to move numbers yourself. Every zip file has a data dictionary that explains every column, and a read-me.
+
+```{=html}
+<ul class="files" id="files">
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2010-2020.zip" data-file="tracts-2010-2020">2010 and 2020</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2000-2020.zip" data-file="tracts-2000-2020">2000 and 2020</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2000-2010.zip" data-file="tracts-2000-2010">2000 and 2010</a> <span></span></li>
+</ul>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+```
+
+## How it works
+
+1. **Blocks.** The census counts people by block, which is about the size of a city block. The Census Bureau says which blocks of two censuses share land.
+2. **Pieces.** Every block of the old census goes to its tract of the new one. Where a block was cut in two, its people are divided in proportion to the people of the other census.
+3. **Shares.** Added up, the blocks say how many people of every old tract lived in each new one.
+4. **Counts** are multiplied by these shares. If 43% of the people of a tract lived in its northern half, that half gets 43% of the cases.
+5. **Rates, percentages and medians** become the average over the pieces, with their people as weights. The halves of a split tract get the same rate.
+
+## How it was checked
+
+- **Nobody gets lost.** The people in the blocks add up to the official count of all three censuses, and a count that is moved keeps its total.
+- **A test with a known answer.** The Hispanic and the Black people of 2010 were moved to the tracts of 2020 from nothing but their numbers by tract, and compared with their true numbers from the blocks. Of the Hispanic people 1.6% ended up in the wrong tract, and of the Black people 2.1%. Dividing the tracts by their land area instead, as simpler methods do, makes it 5.3% and 4.7%.
+- **A second version.** The page and the Python version are tested against each other each time the site is updated.
+
+## What it cannot tell you
+
+- **Where in a tract your cases lived.** It assumes that they lived where everybody lived. If you still have the addresses, geocode them again instead.
+- **More than was known before.** When a tract is split, both parts get the same rate, although the truth may differ between them. The column `estimated_share` says how much of a number was divided like this.
+- **Medians to the dollar.** The average of two medians is close to the median of both, but not the same.
+- **Tracts before 2000.** They are not included.
+
+## The same thing in Python
+
+Use the Python version for very large tables, or when your data may not be opened in a browser. Save [tract_converter.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/tract-converter/tract_converter.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+
+```python
+import pandas as pd
+from tract_converter import add_tract, move_numbers
+
+# A table with one row for each tract and year
+rates = pd.read_csv("rates_2010.csv", dtype={"tract": str})
+moved = move_numbers(rates, tract="tract", to=2020, counts=["cases", "people"], rates=["poverty_pct"], by=["year"])
+
+# A list with one row for each person
+cases = pd.read_csv("cases.csv", dtype={"tract": str})
+cases = add_tract(cases, tract="tract", to=2020)
+```
+
+It downloads the tracts of the states in your table, and nothing about your table leaves your computer.
+
+## Data and credit
+
+- People: redistricting files of the 2000, 2010 and 2020 censuses, U.S. Census Bureau.
+- Blocks: [block relationship files](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html) of 2010 and 2020, U.S. Census Bureau.
+
+[IPUMS NHGIS](https://www.nhgis.org/geographic-crosswalks) has crosswalks for more years and more kinds of areas, also worked out from blocks. Use them if you need block groups, counties or tracts of 1990.
+
+This is an independent project. The Census Bureau did not make or review it.
+
+## Cite this tool {#cite}
+
+If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful.
+
+```{=html}
+<div class="citing" data-title="Census tract converter" data-path="tract-converter/" data-year="2026" data-key="rosales-tract-converter">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Census tract converter. 2026. https://omar-rosales.github.io/tract-converter/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the census tract converter used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

@@ -22,6 +22,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | The smoke day finder | the folder `smoke-days/`, described below. It updates itself each week |
 | The light at night finder | the folder `light-at-night/`, described below |
 | The hot spot tracker | the folder `hot-spots/`, described below |
+| The census tract converter | the folder `tract-converter/`, described below |
 | What these three and other tools about places share | the folder `places/`, described below |
 | The two tools in Spanish | `calculadora-de-tasas/index.qmd` and `graficas-de-tendencias/index.qmd`, described below |
 | Papers | `data/publications.yml` |
@@ -172,7 +173,7 @@ The smoke day finder and the light at night finder look and work alike, so what 
 | `store.js`, `pack.py` | read and write the small files that hold the numbers. `pack.py` explains how they are built |
 | `core.py`, `share.py` | what the Python versions have in common, and the zip files with their data dictionary and read-me |
 | `data/` | the counties, the ZIP codes, and where the tracts of 2000 and 2010 lie in 2020 |
-| `model/blocks.py`, `model/build.py` | get the people of every census block, and make `data/` from them. They ran once |
+| `model/blocks.py`, `model/pairs.py`, `model/build.py` | get the people of every census block, work out how the tracts of three censuses fit together, and make `data/` from that. They ran once |
 | `model/make_python.py` | puts `core.py` into the one Python file of each tool. Run it after changing `core.py` or a `model/tool.py` |
 
 Each tool has its own folder with the same parts.
@@ -202,6 +203,21 @@ Everything is in `hot-spots/`.
 | `hot_spots.py` | the Python version |
 | `data/`, `model/build.mjs` | the outlines of the counties and which ones are neighbors |
 | `tests/` | the page against the Python version, and every pattern |
+
+## The census tract converter
+
+Everything is in `tract-converter/`.
+
+| File | What it does |
+|---|---|
+| `index.qmd`, `index.css` | the words on the page and how it looks |
+| `convert.js` | the math: which tracts share people, and how counts and rates move |
+| `read.js`, `figure.js`, `words.js`, `page.js` | reading a table, the picture with the bands, the sentences, and what people press |
+| `tract_converter.py` | the Python version, made by `places/model/make_python.py` from `model/tool.py` |
+| `model/build.py` | makes `data/` and the downloads from the files of `places/model/pairs.py`. The downloads are in the release `tracts` |
+| `tests/` | the page against the Python version, there and back, and whether all people are still there |
+
+After the next census, add its year to `places/model/blocks.py` and `pairs.py`, and to `PAIRS` in `model/build.py` and `convert.js`.
 
 ## The tools in Spanish
 
