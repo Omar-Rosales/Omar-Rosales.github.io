@@ -1,0 +1,24 @@
+name: Where people live
+on:
+  push:
+    branches: [readi-build]
+    paths: ["drive/origins.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  origins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50456116328 -n blocks -D blocks-data; pip install --quiet numpy pandas
+          python drive/origins.py blocks-data drive/centers-found.csv results; mkdir -p drive/found; gzip -9 -n results/origins.csv; cp results/* drive/found/; ls -l drive/found
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add drive/found; git commit -q -m "Where people live"; for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 4; done
