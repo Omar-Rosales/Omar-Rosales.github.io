@@ -3,7 +3,7 @@ import { overTime, tenths } from '../places/chart.js';
 import { ListTool, old } from '../places/list.js';
 import { CountyPage, fillTable, full, ramp, tractName } from '../places/page.js';
 import { $, busy, chart, fileName, handOver, leave, picture, tip, toCsv } from '../places/ui.js';
-import { showDictionary } from '../assets/download.js';
+import { takeAlong } from '../places/files.js';
 import { addLight, COLUMNS, rank } from './match.js';
 import * as say from './words.js';
 
@@ -48,11 +48,5 @@ new ListTool({
 });
 $('one').replaceChildren(...Array.from({ length: 34 }, (_, i) => Object.assign(document.createElement('option'), { value: 2025 - i, textContent: 2025 - i })));
 
-// ---- files to take along ----
-page.store.json('downloads.json').then(sizes => { for (const a of document.querySelectorAll('#files a')) { const b = sizes[a.dataset.file]; if (b) a.nextElementSibling.textContent = b < 1e6 ? `${Math.round(b / 1e3)} KB` : `${(b / 1e6).toFixed(b < 1e7 ? 1 : 0)} MB`; } }).catch(() => {});
-$('dictionary').closest('details').addEventListener('toggle', () => showDictionary($('dictionary'), [
-  { column: 'fips, tract or zip', meaning: 'The code of the county, the census tract or the ZIP code area.', unit: 'text', example: '08031' }, { column: 'state, county', meaning: 'The state in two letters and the name of the county.', unit: 'text', example: 'CO, Denver County' }, { column: 'year', meaning: 'The year.', unit: 'year', values: '1992 to 2025', example: '2020' }, { column: 'people', meaning: 'People who lived there in the census that the codes are from.', unit: 'people', example: '715522' },
-  { column: 'light', meaning: 'Light at night where the average resident lives, from the measured record.', unit: 'nanowatts per square centimeter and steradian', values: '0 or more, for 2012 to 2024', example: '50.9' }, { column: 'light_rank', meaning: 'Share of all people in the country who lived in a darker census tract in that year.', unit: 'percent', values: '0 to 100', example: '89.5' }, { column: 'light_quintile', meaning: 'That rank in fifths.', unit: 'fifth of the people of the country', values: '1 (darkest) to 5 (brightest)', example: '5' },
-  { column: 'long_rank', meaning: 'The same rank from the long record, which is coarser.', unit: 'percent', values: '0 to 100, for 1992 to 2025 without 2009', example: '91.5' }, { column: 'long_quintile', meaning: 'That rank in fifths.', unit: 'fifth of the people of the country', values: '1 (darkest) to 5 (brightest)', example: '5' },
-]), { once: true });
+takeAlong(page.store, './dictionary.js', import.meta.url);
 page.start().catch(e => page.failed(e));

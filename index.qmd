@@ -99,16 +99,31 @@ include-in-header:
 <p class="actions"><a class="btn-main" href="flu-forecast/index.html">Open the forecast</a></p>
 </div>
 {{< include templates/flu-chart.html >}}
-</div><div class="wrap pair">
+</div><div class="wrap few">
+<div>
+<h3>Count the days of smoke</h3>
+<p>Wildfire smoke over every county and census tract since 2011, for one place or for your own list.</p>
+<p class="links"><a class="more" href="smoke-days/index.html">Open the smoke day finder</a></p>
+</div>
+<div>
+<h3>Measure the light at night</h3>
+<p>How bright the nights are where people live, since 1992, for studies of sleep and cancer.</p>
+<p class="links"><a class="more" href="light-at-night/index.html">Open the light at night finder</a></p>
+</div>
+<div>
+<h3>Find hot spots</h3>
+<p>Where high rates cluster on the map, and whether each cluster is new, growing or fading.</p>
+<p class="links"><a class="more" href="hot-spots/index.html">Open the hot spot tracker</a></p>
+</div>
 <div>
 <h3>Compare rates between places</h3>
-<p>Crude cancer rates mostly show which place is older. The rate calculator adjusts yours for age, adds the confidence intervals and warns you when a count is too small to publish.</p>
-<p class="actions"><a class="btn-line" href="rate-calculator/index.html">Open the calculator</a><a class="btn-line" href="calculadora-de-tasas/index.html" hreflang="es" lang="es">En español</a></p>
+<p>Age-adjusted rates with confidence intervals, and a warning when a count is too small to publish.</p>
+<p class="links"><a class="more" href="rate-calculator/index.html">Open the calculator</a><a class="more" href="calculadora-de-tasas/index.html" hreflang="es" lang="es">En español</a></p>
 </div>
 <div>
 <h3>Find out when a trend changed</h3>
-<p>When did a rate change course, and how fast is it moving now? Paste yearly rates, and joinpoint regression answers it right in the browser, with a chart that is ready for a paper.</p>
-<p class="actions"><a class="btn-line" href="trend-charts/index.html">Open the chart maker</a><a class="btn-line" href="graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p>
+<p>Joinpoint regression right in the browser, with a chart that is ready for a paper.</p>
+<p class="links"><a class="more" href="trend-charts/index.html">Open the chart maker</a><a class="more" href="graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p>
 </div>
 </div></div>
 ```

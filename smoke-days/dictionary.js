@@ -1,0 +1,6 @@
+// What every column of the files to download means. The page of the tool and the Tools page show it
+export default [
+  { column: 'fips or tract', meaning: 'The Census code of the county or the census tract, from the 2020 census.', unit: 'text', example: '06067' }, { column: 'state, county', meaning: 'The state in two letters and the name of the county.', unit: 'text', example: 'CA, Sacramento County' }, { column: 'year', meaning: 'The year. The newest one may not be over.', unit: 'year', values: '2011 or later', example: '2020' },
+  { column: 'smoke_days', meaning: 'Days with medium or heavy smoke overhead.', unit: 'days', values: '0 to 366', example: '56' }, { column: 'heavy_smoke_days', meaning: 'Days with heavy smoke overhead. They are part of smoke_days.', unit: 'days', values: '0 to 366', example: '35' }, { column: 'any_smoke_days', meaning: 'Days with smoke of any density, light smoke included.', unit: 'days', values: '0 to 366', example: '84' },
+  { column: 'date', meaning: 'The day, in the daily file.', unit: 'date, as year-month-day', example: '2020-09-10' }, { column: 'smoke', meaning: 'The densest smoke of that day, in the daily file.', unit: 'class', values: '1 = light, 2 = medium, 3 = heavy', example: '3' },
+];

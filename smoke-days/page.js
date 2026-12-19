@@ -3,7 +3,7 @@ import { overTime } from '../places/chart.js';
 import { ListTool, toTracts } from '../places/list.js';
 import { CountyPage, fillTable, full, ramp, tractName } from '../places/page.js';
 import { $, busy, chart, fileName, handOver, leave, picture, tip, toCsv } from '../places/ui.js';
-import { showDictionary } from '../assets/download.js';
+import { takeAlong } from '../places/files.js';
 import { calendar, calendarWithLegend, NAMES } from './figure.js';
 import { addSmoke, cells, COLUMNS } from './match.js';
 import * as say from './words.js';
@@ -66,13 +66,5 @@ new ListTool({
   summary: good => `${good.filter(r => r.medium).length.toLocaleString('en-US')} of them had medium or heavy smoke ${say.WINDOWS[$('window').value]}.`, methods: ({ way }) => say.methods({ way, window: $('window').value, through: page.book.through }),
 });
 
-// ---- files to take along ----
-const FILES = 'https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/smoke/';
-for (const a of document.querySelectorAll('#files a')) a.href = `${FILES}${a.dataset.file}.zip`;
-page.store.json('downloads.json').then(sizes => { for (const a of document.querySelectorAll('#files a')) { const b = sizes[a.dataset.file]; if (b) a.nextElementSibling.textContent = b < 1e6 ? `${Math.round(b / 1e3)} KB` : `${(b / 1e6).toFixed(b < 1e7 ? 1 : 0)} MB`; } }).catch(() => {});
-$('dictionary').closest('details').addEventListener('toggle', () => showDictionary($('dictionary'), [
-  { column: 'fips or tract', meaning: 'The Census code of the county or the census tract, from the 2020 census.', unit: 'text', example: '06067' }, { column: 'state, county', meaning: 'The state in two letters and the name of the county.', unit: 'text', example: 'CA, Sacramento County' }, { column: 'year', meaning: 'The year. The newest one may not be over.', unit: 'year', values: '2011 or later', example: '2020' },
-  { column: 'smoke_days', meaning: 'Days with medium or heavy smoke overhead.', unit: 'days', values: '0 to 366', example: '56' }, { column: 'heavy_smoke_days', meaning: 'Days with heavy smoke overhead. They are part of smoke_days.', unit: 'days', values: '0 to 366', example: '35' }, { column: 'any_smoke_days', meaning: 'Days with smoke of any density, light smoke included.', unit: 'days', values: '0 to 366', example: '84' },
-  { column: 'date', meaning: 'The day, in the daily file.', unit: 'date, as year-month-day', example: '2020-09-10' }, { column: 'smoke', meaning: 'The densest smoke of that day, in the daily file.', unit: 'class', values: '1 = light, 2 = medium, 3 = heavy', example: '3' },
-]), { once: true });
+takeAlong(page.store, './dictionary.js', import.meta.url);
 page.start().catch(e => page.failed(e));

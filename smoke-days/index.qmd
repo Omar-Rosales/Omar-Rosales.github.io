@@ -2,7 +2,7 @@
 pagetitle: "Smoke day finder"
 description: "How many days of wildfire smoke every U.S. county and census tract had since 2011. Look up a place, or add the smoke of each date to your own list. Free, and your data stays in your browser."
 image: ../assets/img/smoke-days-card.png
-image-alt: "Calendar of one year in one county, with the days under wildfire smoke in orange and brown."
+image-alt: "Map of the United States made of dots. In 2020 the West Coast and the High Plains were bright with smoke days, and the Southeast was dark."
 html-math-method: plain
 html-table-processing: none
 css:
@@ -135,9 +135,33 @@ The files are renewed at the start of every month. The page itself is renewed ev
 
 Codes of older censuses are matched to the tract of 2020 where most of their people live now. ZIP codes are matched to the tract where most of their people live. Plumes are much larger than tracts, so this changes very little.
 
+## How it was checked
+
+**Against the air on the ground.** EPA’s monitors have measured fine particles (PM2.5) in hundreds of counties every year. These are the averages over 2.5 million county days since 2011.
+
+```{=html}
+<table class="plain">
+<thead><tr><th scope="col">Smoke overhead</th><th scope="col">Fine particles, µg/m³</th><th scope="col">Days over 35</th></tr></thead>
+<tbody>
+<tr><th scope="row">None</th><td>7.2</td><td>0.2%</td></tr>
+<tr><th scope="row">Light</th><td>9.0</td><td>0.4%</td></tr>
+<tr><th scope="row">Medium</th><td>12.9</td><td>3%</td></tr>
+<tr><th scope="row">Heavy</th><td>24.1</td><td>17%</td></tr>
+</tbody>
+</table>
+```
+
+EPA’s limit for one day is 35. In the same county and month, a day with heavy smoke had 16 µg/m³ more than a day without smoke, a day with medium smoke 6 more and a day with light smoke 2 more.
+
+It does not work the other way around. A third of the days over 35 had no smoke overhead, because dirty air has other causes too.
+
+**Against known events.** New York City comes out under heavy smoke on June 6 to 8, 2023, and Portland, Oregon, from September 9 to 18, 2020.
+
+**Against a second version.** The page and the Python version are tested against each other each time the site is updated.
+
 ## What it cannot tell you
 
-- **The height of the smoke.** Satellites see smoke anywhere above the ground. Under light smoke the air below is often clean.
+- **What people breathed.** Satellites see smoke anywhere above the ground, and the air below can be clean. Where there is a monitor, use its measurements too.
 - **Smoke under clouds and at night.** The analysts cannot draw what the satellites do not see.
 - **How much light smoke really grew.** Analysts have drawn light smoke much more often since about 2021, partly because newer satellites show it better. Medium and heavy smoke compare better over the years.
 - **Where the smoke comes from.** Most of it is from wildfires, and some is from fires that farmers and foresters set on purpose.

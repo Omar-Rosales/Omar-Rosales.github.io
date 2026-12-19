@@ -1,0 +1,47 @@
+---
+title: "Hot spot tracker"
+short: "Hot spot tracker"
+description: "Finds where high rates cluster on the map, and whether each hot spot is new, growing, steady or fading. It works with your own numbers by county or census tract."
+order: 0.6
+tool: true
+still: "../assets/img/hot-spots.webp"
+still-alt: "Map of U.S. counties. A hot spot of wildfire smoke covers the northern Plains and the upper Midwest, and cold spots lie along the southern border and in Florida."
+live: "hot-spots/index.html"
+live-label: "Open the hot spot tracker"
+image: ../assets/img/hot-spots-card.png
+image-alt: "Map of U.S. counties with hot spots in warm colors and cold spots in blue."
+place: "Any U.S. counties or census tracts"
+number: "17"
+number-label: "patterns, from a new hot spot to one that fades away"
+themes: [Maps, Modeling]
+data: "Rates or counts by place and year that you bring"
+methods: "Getis-Ord Gi*, Mann-Kendall trend test, false discovery rate, empirical Bayes smoothing"
+tools: "JavaScript, Python, NumPy"
+---
+
+## Why it is useful
+
+A map of one year shows where rates are high. It does not show whether that is new, or whether it has been so for decades. Looking at space and time together answers both, and it is what the Emerging Hot Spot Analysis in ArcGIS Pro does. That needs a license, and a good deal of preparation.
+
+Here you paste a table of places and years and get the map.
+
+## What it does
+
+- Reads a table with one row for each place and year, or with one column for each year, and works out which is which.
+- Finds the hot and the cold spots, and gives every place one of 17 patterns, such as new, intensifying, persistent or diminishing.
+- Takes counts and populations too. It smooths the rates of small places first, so that one or two cases in a small town do not make a hot spot.
+- Shows the history of any place, with the test behind it.
+- Saves the map, the table and a paragraph for the methods section.
+- Keeps the numbers private. All the work happens in the browser, and nothing is uploaded.
+
+## How it was checked
+
+- The hot spot scores match PySAL, the standard library for spatial statistics in Python, to 14 digits. The trend test matches the pymannkendall library.
+- Every pattern has a test with an example made by hand from the rules that Esri published.
+- The page and the Python version are tested against each other each time the site is updated.
+
+You can read [more about the method and the limits](../hot-spots/index.qmd#how-it-works) on the tool's page.
+
+## What it shows
+
+The example on the page is wildfire smoke from 2011 to 2025. Much of the upper Midwest became a hot spot in 2021 and has been one every year since. Before, smoke clustered in the Northwest. Florida and parts of the southern border are cold spots, where smoke is rare in most years.
