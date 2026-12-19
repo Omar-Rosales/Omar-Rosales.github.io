@@ -200,9 +200,9 @@ function words() {
   const good = results.filter(r => !r.problem), joinpoint = data.from === 'joinpoint', out = [...leftOut()].filter(y => good.some(r => r.points.some(p => p.year === y))), gone = out.length ? t.gone(out.length > 6 ? null : out, good.length > 1) : '';
   const years = good.flatMap(r => r.points.map(p => p.year)), from = Math.min(...years), to = Math.max(...years), star = good.some(r => r.segments.some(sure)), hollow = good.some(r => r.segments.some(q => !sure(q)));
   $('#fitbox').hidden = $('#specialbox').hidden = joinpoint;
-  const extra = joinpoint ? {} : special(), linear = extra.scale === 'linear', jumped = good.filter(r => r.jump); if (jumped.length === 1) extra.found = jumped[0].jump; if (good.length === 1) extra.phiFound = good[0].phi; extra.draws = RESAMPLES;
-  const most = [...new Set(good.map(r => r.most))], method = value('f-choose'), open = method in t.rules, weighted = good.every(r => r.weighted);
-  $('#setline').textContent = !good.length ? '' : joinpoint ? t.byJoinpoint(data.version) : (open ? t.chosen(t.rules[method][0], Math.max(...most)) : t.fixed(+method)) + (gone ? ' ' + gone : '');
+  const extra = joinpoint ? {} : special(), linear = extra.scale === 'linear', jumped = good.filter(r => r.jump); if (jumped.length === 1) extra.found = jumped[0].jump; if (extra.phi === 'estimate') extra.phiFound = good.map(r => r.phi); extra.draws = RESAMPLES;
+  const most = [...new Set(good.map(r => r.most))], method = value('f-choose'), open = method in t.rules, equal = good.filter(r => !r.weighted).map(r => r.name), weighted = !equal.length || equal.length < good.length && equal;
+  $('#setline').textContent = !good.length ? '' : joinpoint ? t.byJoinpoint(data.version) : [open ? t.chosen(t.rules[method][0], Math.max(...most)) : t.fixed(+method), gone, extra.phiFound && t.carried(extra.phiFound)].filter(Boolean).join(' ');
   if (!good.length) return;
   const rings = good.some(r => r.points.some(p => p.out));
   $('#caption').textContent = t.caption(value('l-unit').trim() || t.rate, from, to, $('#l-timeline').checked, star, hollow, rings, good.length > 1, linear, jumped[0]?.jump.first);

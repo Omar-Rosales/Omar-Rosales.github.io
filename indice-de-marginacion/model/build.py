@@ -53,6 +53,10 @@ def main(source, outlines, page, downloads=None):
     for y in YEARS:
         mun[y], top[y] = read(source, "municipio", y, "CVE_MUN", "POB_TOT")
     now = mun[2020]
+    # CONAPO writes some names in two ways, such as Distrito Federal and Ciudad de México. Every file gets the names of 2020.
+    states, towns = dict(zip(now.CVE_ENT, now.NOM_ENT)), dict(zip(now.clave, now.NOM_MUN))
+    named = lambda d: d.assign(NOM_ENT=d.clave.str[:2].map(states), NOM_MUN=d.clave.str[:5].map(towns).fillna(d.NOM_MUN))
+    mun = {y: named(d) for y, d in mun.items()}
     at = {y: d.set_index("clave").reindex(now.clave) for y, d in mun.items()}
     for y in YEARS:                         # the place from the most to the least marginalized
         at[y]["lugar"] = at[y].im.rank(method="first")
@@ -67,6 +71,7 @@ def main(source, outlines, page, downloads=None):
     files = {}
     for level, name, code, people in (("localidades", "localidad", "CVE_LOC", "POB_TOT"), ("ageb", "ageb", "CVE_AGEB", "POB_TOTAL")):
         d, limit = read(source, name, 2020, code, people)
+        d = named(d)
         small["niveles"][level] = {"tope": round(limit, 6), "lugares": len(d), "personas": int(d["pob"].sum())}
         for st, g in d.groupby(d.clave.str[:2]):
             col = lambda c: g[c].to_numpy(float)[:, None]
@@ -101,7 +106,7 @@ def share(out, page, mun, files):
             t[name] = d[k].round(2)
         tables.append(t)
     t = pd.concat(tables, ignore_index=True)
-    rows = [("clave", "Clave del municipio, con la del estado al inicio.", "texto de 5 dígitos", ""), ("estado", "Nombre del estado.", "texto", "los 32 estados"), ("municipio", "Nombre del municipio.", "texto", ""), ("anio", "Año del índice.", "año", "2010, 2015 o 2020"), ("poblacion", "Personas que vivían ahí ese año.", "personas", "1 o más"), *said, ("im_lugar", "Lugar en el país, del más al menos marginado.", "lugar", f"1 (el más marginado) a {len(mun[2020]):,} en 2020"), *[(name, text, "porcentaje", "0 a 100") for name, text in meaning.values()]]
+    rows = [("clave", "Clave del municipio, con la del estado al inicio.", "texto de 5 dígitos", ""), ("estado", "Nombre del estado.", "texto", "los 32 estados"), ("municipio", "Nombre del municipio en 2020.", "texto", ""), ("anio", "Año del índice.", "año", "2010, 2015 o 2020"), ("poblacion", "Personas que vivían ahí ese año.", "personas", "1 o más"), *said, ("im_lugar", "Lugar en el país, del más al menos marginado.", "lugar", f"1 (el más marginado) a {len(mun[2020]):,} en 2020"), *[(name, text, "porcentaje", "0 a 100") for name, text in meaning.values()]]
     example = t[(t.clave == "07078") & (t.anio == 2020)].iloc[0].to_dict()
     sizes["marginacion-municipios"] = write_zip(out / "marginacion-municipios.zip", {"marginacion-municipios.csv": ("el índice de cada municipio en 2010, 2015 y 2020, con sus nueve indicadores", t)}, diccionario(rows, example), title="Índice de marginación por municipio, 2010, 2015 y 2020", about=["El índice de marginación de CONAPO para todos los municipios de México. Cada fila es un municipio en un año."], know=know, sources=sources, path="indice-de-marginacion/", codes=["clave"])
     print("municipios", f"{len(t):,} rows, {sizes['marginacion-municipios'] / 1e6:.1f} MB")

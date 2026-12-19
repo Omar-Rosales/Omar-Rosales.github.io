@@ -18,7 +18,7 @@ export const MEASURES = {
   median_home_value: { name: 'Median home value', say: dollars },
   median_rent: { name: 'Median rent', say: dollars },
   median_mortgage: { name: 'Median cost with a mortgage', say: dollars },
-  home_ownership: { name: 'Homes owned by who lives there', say: percent },
+  home_ownership: { name: 'Homes owned by the people in them', say: percent },
   single_parents: { name: 'Single-parent households', say: percent },
   no_vehicle: { name: 'Households without a car', say: percent },
   no_connection: { name: 'Households without internet', early: 'Households without a phone', say: v => `${v.toFixed(1)}%` },
@@ -46,12 +46,12 @@ export const mapText = (name, tracts) => !tracts.length ? `No tract of ${name} i
 export const countryText = year => `Each dot has the color of the county under it, ${period(year)}. Choose one to see its census tracts.`;
 export function tractName(code) { const n = code.slice(-6); return `${+n.slice(0, 4)}${n.slice(4) === '00' ? '' : '.' + n.slice(4)}`; }
 // The note over the map. The numbers stand in two columns, so that the country and the state can be compared.
-export const tractText = (code, v, state) => `<b>Census tract ${tractName(code)}</b>${v ? `<table><thead><tr><th></th><th scope="col">U.S.</th><th scope="col">${state}</th></tr></thead><tbody>${[['Rank, 0 to 100', v.rank, v.stateRank], ...['Quartile', 'Quintile', 'Decile'].map((name, i) => [name, v.groups[i], v.stateGroups[i]])].map(([name, a, b]) => `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>` : '<br>Not ranked, because nobody lives there<br>'}Code ${code}`;
+export const tractText = (code, v, state) => `<b>Census tract ${tractName(code)}</b>${v ? `<table><thead><tr><td></td><th scope="col">U.S.</th><th scope="col">${state}</th></tr></thead><tbody>${[['Rank, 0 to 100', v.rank, v.stateRank], ...['Quartile', 'Quintile', 'Decile'].map((name, i) => [name, v.groups[i], v.stateGroups[i]])].map(([name, a, b]) => `<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>` : '<br>Not ranked, because nobody lives there<br>'}Code ${code}`;
 
 export const SOURCE = 'Source: omar-rosales.github.io/deprivation-index, with data from the American Community Survey and the ReADI method of Gladish and others (2026).';
 const LEVEL = { county: 'counties', tract: 'census tracts', block_group: 'census block groups' };
 // For the methods section of a paper
 export function methods({ level, rule, one, years, census, first, last }) {
   const which = one ? `for ${period(one).replace(' to ', '–')}` : rule === 'ending' ? 'for the five-year period that ended in the year of each record' : 'for the five-year period centered on the year of each record';
-  return `We measured neighborhood deprivation with the Reproducible Area Deprivation Index (ReADI), which combines 17 measures of income, education, employment and housing from the American Community Survey (Gladish et al., 2026). We took the index of ${LEVEL[level]} ${which} from the Deprivation Index tool (Rosales, 2026, omar-rosales.github.io/deprivation-index), which follows the ReADI method for every five-year release from ${period(first).replace(' to ', '–')} to ${period(last).replace(' to ', '–')}.${level === 'county' || one ? '' : ` The codes are those of the ${census} census, and a record outside the years with those codes got the nearest period.`} The index ranks ${LEVEL[level]} of the 50 states and the District of Columbia from 0 (least deprived) to 100 (most deprived). Through 2012–2016 it counts households without a phone, and from 2013–2017 on households without internet.`;
+  return `We measured neighborhood deprivation with the Reproducible Area Deprivation Index (ReADI), which combines 17 measures of income, education, employment and housing from the American Community Survey (Gladish et al., 2026). We took the index of ${LEVEL[level]} ${which} from the Deprivation Index tool (Rosales, 2026, omar-rosales.github.io/deprivation-index), which follows the ReADI method for every five-year release from ${period(first).replace(' to ', '–')} to ${period(last).replace(' to ', '–')}.${one ? '' : level === 'county' ? ' A record outside those periods got the nearest one.' : ` The codes are those of the ${census} census, and a record outside the years with those codes got the nearest period.`} The index ranks ${LEVEL[level]} of the 50 states and the District of Columbia from 0 (least deprived) to 100 (most deprived). Through 2012–2016 it counts households without a phone, and from 2013–2017 on households without internet.`;
 }

@@ -16,7 +16,7 @@ tools: "ArcGIS Pro"
 
 ## The background
 
-After Hurricane Harvey in 2017, a fire at the Arkema chemical plant in Crosby, Texas raised concern about long-term health in nearby communities. The team is planning a study of cancer and chronic respiratory disease among people who live near the site.
+After Hurricane Harvey in 2017, a fire at the Arkema chemical plant in Crosby, Texas, raised concern about long-term health in nearby communities. The team is planning a study of cancer and chronic respiratory disease among people who live near the site.
 
 ## My part
 

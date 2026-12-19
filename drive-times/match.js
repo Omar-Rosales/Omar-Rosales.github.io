@@ -13,7 +13,7 @@ export const cells = (r, places) => { const p = places[r.center]; return [Number
 // rows: [{ code, year, note }] from the list reader, way: what the codes are
 export async function addDrive({ rows, way, rule, book, counts, store, old = c => c, tell = () => {} }) {
   const files = new Map(), nameOf = r => way === 'county' ? 'counties.gz' : way === 'zip' ? 'zips.gz' : `tracts/${way}/${r.code.slice(0, 2)}.gz`; let done = 0;
-  for (const r of rows) if (!r.note) { r.code = old(r.code); files.set(nameOf(r), null); } files.delete('counties.gz'); const jobs = [...files.keys()];
+  for (const r of rows) if (!r.note) { r.code = old(r.code, way); files.set(nameOf(r), null); } files.delete('counties.gz'); const jobs = [...files.keys()];
   await Promise.all(Array.from({ length: 6 }, async () => { for (let k; (k = jobs.pop());) { files.set(k, await store.pack(k).catch(error => { if (error.status === 404) return null; throw error; })); tell(`Reading file ${++done} of ${files.size}`); } })); files.set('counties.gz', counts);
   for (const r of rows) { if (r.note) continue; const p = files.get(nameOf(r)), i = p ? p.find(r.code) : -1; if (i < 0) { r.note = 'code'; continue; } const found = closest(p, i, yearOfCenters(r.year, rule), book); if (typeof found === 'string') { r.note = found; continue; } Object.assign(r, found); r.cells = cells(r, book.places); }
 }

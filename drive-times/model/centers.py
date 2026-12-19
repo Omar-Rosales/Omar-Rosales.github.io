@@ -5,13 +5,14 @@ A center counts as designated from the first day of its first Cancer Center Supp
 Gaps of up to two years are extensions without new money and do not end a designation. RePORTER begins with the fiscal year 1985,
 so centers that had a grant then are marked "1985 or earlier".
 Left out are the basic laboratory centers, which do not treat patients, consortia without a hospital of their own, and the
-one-time grants of 2009 and 2010.
+one-time grants of 2009 and 2010. Omaha was a laboratory center until its grant was renewed as a clinical cancer center in
+August 2000, so it counts from then on.
 """
 import sys
 
 import pandas as pd
 
-# grants (the older ones first) | name | street, city, state, ZIP of the main campus for patients
+# grants (the older ones first) | name | street, city, state, ZIP of the main campus for patients | first day, where the grant does not say it
 LIST = """CA013148|O'Neal Comprehensive Cancer Center, University of Alabama at Birmingham|1824 6th Ave S|Birmingham|AL|35233
 CA023074|University of Arizona Cancer Center|1625 N Campbell Ave|Tucson|AZ|85719
 CA093373|UC Davis Comprehensive Cancer Center|2279 45th St|Sacramento|CA|95817
@@ -50,7 +51,7 @@ CA091842|Siteman Cancer Center, Washington University|4921 Parkview Pl|Saint Lou
 CA016086|Lineberger Comprehensive Cancer Center, University of North Carolina|101 Manning Dr|Chapel Hill|NC|27514
 CA014236|Duke Cancer Institute|2301 Erwin Rd|Durham|NC|27705
 CA012197|Wake Forest Baptist Comprehensive Cancer Center|1 Medical Center Blvd|Winston Salem|NC|27157
-CA036727|Fred and Pamela Buffett Cancer Center, University of Nebraska|505 S 45th St|Omaha|NE|68106
+CA036727|Fred and Pamela Buffett Cancer Center, University of Nebraska|505 S 45th St|Omaha|NE|68106|2000-08-01
 CA023108|Dartmouth Cancer Center|1 Medical Center Dr|Lebanon|NH|03756
 CA072720|Rutgers Cancer Institute|195 Little Albany St|New Brunswick|NJ|08901
 CA118100|University of New Mexico Comprehensive Cancer Center|2211 Lomas Blvd NE|Albuquerque|NM|87106

@@ -9,6 +9,8 @@ export const nameOf = p => p.id === 'US' ? 'United States' : p.name;
 export const inPlace = p => p.id === 'US' || p.id === '11' ? `the ${nameOf(p)}` : nameOf(p);
 const people = n => about(n) === '1' ? '1 person' : `${about(n)} people`;
 export const range = q => `${about(q[0])} to ${about(q[4])}`;
+// In the states, the range held less often in the three winters of the test, above all in the weeks before the peak
+const held80 = (place, t) => place.id !== 'US' && [11, 0, 1].includes(new Date(t).getUTCMonth()) ? 'In past winters, the real number landed inside such a range about 7 times out of 10. When it missed, it was mostly higher.' : 'The real number should land inside it 8 times out of 10.';
 const list = words => words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
 
 // A forecast is old when its four weeks have passed. That is normal in summer, when there is nothing to forecast.
@@ -29,7 +31,7 @@ export function now(place, index, today) {
 <p>The last forecast for ${inPlace(place)} used the counts through ${known}. You can look back at all the others.</p>
 ${table}`;
   return `<p class="answer">About <b>${people(place.q[k][2])}</b> in ${inPlace(place)} will probably be hospitalized with the flu in the week ending ${longDate(week(ref, k))}.</p>
-<p>The likely range is ${range(place.q[k])}. The real number should land inside it 8 times out of 10.${last === null ? '' : ` The last count was ${count(last)}, for the week ending ${known}.${place.full > last * 1.03 && about(place.full) !== about(last) ? ` Late reports will probably raise it to about ${about(place.full)}.` : ''}`}</p>
+<p>The likely range is ${range(place.q[k])}. ${held80(place, week(ref, k))}${last === null ? '' : ` The last count was ${count(last)}, for the week ending ${known}.${place.full > last * 1.03 && about(place.full) !== about(last) ? ` Late reports will probably raise it to about ${about(place.full)}.` : ''}`}</p>
 ${table}
 ${today ? `<p class="small">${timing(index, today)}</p>` : ''}`;
 }

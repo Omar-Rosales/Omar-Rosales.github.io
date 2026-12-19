@@ -22,18 +22,19 @@ export class Crosswalk {
 
 // rows: [{ code, group, values }], kinds: 'count' or 'rate' for every value.
 // Counts are divided among the new tracts by where the people lived. Rates become the average of the people of the new tract.
+// covered is the share of those people who come from tracts with a number. Where the columns differ, the lowest share counts.
 export function moveNumbers(rows, kinds, walk) {
   const out = new Map(), missing = new Set();
   for (const r of rows) {
     const list = walk.get(r.code); if (!list) { missing.add(r.code); continue; }
     if (!out.has(r.group)) out.set(r.group, new Map()); const group = out.get(r.group);
     for (const [to, share, people] of list) {
-      let t = group.get(to); if (!t) group.set(to, t = { sum: kinds.map(() => 0), weight: kinds.map(() => 0), any: kinds.map(() => false), covered: 0, cut: 0 });
-      t.covered += people; if (share < WHOLE) t.cut += people;
-      r.values.forEach((v, k) => { if (v === null) return; t.any[k] = true; if (kinds[k] === 'count') t.sum[k] += v * share; else { t.sum[k] += v * people; t.weight[k] += people; } });
+      let t = group.get(to); if (!t) group.set(to, t = { sum: kinds.map(() => 0), weight: kinds.map(() => 0), any: kinds.map(() => false), known: kinds.map(() => new Map()), all: 0, cut: 0 });
+      t.all += people; if (share < WHOLE) t.cut += people;
+      r.values.forEach((v, k) => { if (v === null) return; t.any[k] = true; t.known[k].set(r.code, people); if (kinds[k] === 'count') t.sum[k] += v * share; else { t.sum[k] += v * people; t.weight[k] += people; } });
     }
   }
-  const done = []; for (const [group, places] of out) for (const [code, t] of places) { const all = walk.people.get(code); done.push({ group, code, values: kinds.map((kind, k) => !t.any[k] ? null : kind === 'count' ? t.sum[k] : t.sum[k] / t.weight[k]), covered: Math.min(1, t.covered / all), estimated: t.cut / t.covered }); }
+  const done = []; for (const [group, places] of out) for (const [code, t] of places) { const all = walk.people.get(code), known = t.known.filter(m => m.size).map(m => [...m.values()].reduce((s, p) => s + p, 0)); done.push({ group, code, values: kinds.map((kind, k) => !t.any[k] ? null : kind === 'count' ? t.sum[k] : t.sum[k] / t.weight[k]), covered: known.length ? Math.min(1, Math.min(...known) / all) : 0, estimated: t.cut / t.all }); }
   const order = new Map([...out.keys()].map((g, i) => [g, i])); done.sort((a, b) => order.get(a.group) - order.get(b.group) || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0)); return { rows: done, missing: [...missing] };
 }
 

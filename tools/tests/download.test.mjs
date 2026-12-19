@@ -20,6 +20,7 @@ test('the read-me and the dictionary say what is needed', async () => {
   const words = { name: 'some-data', path: 'heat-waves/', codes: ['county_fips'], title: 'Some data, 1979 to 2026', about: ['What it is.'], know: ['A thing to know.'], sources: ['Where it is from.'], also: ['Somebody A. A paper.'] };
   const text = readMe(words, new Date(2027, 0, 5));
   for (const part of ['SOME DATA, 1979 TO 2026', '- some-data.csv: the data', '- A thing to know.', 'dtype={"county_fips": str}', 'Rosales O. Some data, 1979 to 2026. 2027. Accessed January 5, 2027. https://omar-rosales.github.io/heat-waves/', '- Somebody A. A paper.', 'omar.rosales@cuanschutz.edu']) assert.ok(text.includes(part), part);
+  const own = readMe({ ...words, tool: 'Some tool' }, new Date(2027, 0, 5)); assert.ok(own.includes('HOW TO CITE THE TOOL\r\nRosales O. Some tool. 2027. Accessed January 5, 2027.')); assert.ok(!own.includes('HOW TO CITE IT'));
   assert.ok(!text.includes('LICENSE')); assert.ok(readMe({ ...words, license: LICENSE }, new Date(2027, 0, 5)).includes(`LICENSE\r\n- ${LICENSE}\r\n\r\nHOW TO CITE IT`));
   const csv = await dictionaryCsv([{ column: 'a', meaning: 'One, two', unit: 'days', values: '0 to 3', example: 2 }]).text(); assert.equal(csv, '\ufeffcolumn,what_it_means,unit_or_type,possible_values,example\r\na,"One, two",days,0 to 3,2\r\n'.replace('\ufeff', ''));
   const { name, file } = await bundle({ csv: 'a\r\n1\r\n', dictionary: [{ column: 'a', meaning: 'x', unit: 'y' }], words }); assert.equal(name, 'some-data.zip');

@@ -106,5 +106,8 @@ format:
     link-external-newwindow: false
     code-copy: true
     lang: en
+    canonical-url: true
+    include-in-header:
+      - assets/site-head.html
     include-after-body:
       - assets/site-script.html

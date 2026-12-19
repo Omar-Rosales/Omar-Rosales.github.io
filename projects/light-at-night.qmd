@@ -12,8 +12,8 @@ image: ../assets/img/light-at-night-card.png
 image-alt: "Map of the census tracts of Travis County, Texas. Austin glows in yellow in the middle, and the hills west of it are dark violet."
 area: "us"
 place: "50 states and D.C."
-number: "34"
-number-label: "years, from 1992 to 2025"
+number: "33"
+number-label: "years, from 1992 to 2025 without 2009"
 themes: [Maps, Informatics]
 data: "Satellite images of the night (VIIRS and DMSP), 2000, 2010 and 2020 Census"
 methods: "Light at every census block, population weighting, national ranks, comparison of two satellite records"
@@ -24,7 +24,7 @@ tools: "Python, rasterio, JavaScript, GitHub Actions"
 
 Light in the evening and at night can shift the body clock, and several studies have asked whether that raises the risk of cancer. I was once part of a pilot project that measured light at night from satellite pictures for this reason. Going from such pictures to a number for each address is slow work.
 
-This tool does that part for the whole country. Every census tract has its light for every year, in the borders of three censuses, so old addresses work as well as new ones.
+This tool does that part for the whole country. Every census tract has its light for every year but one, in the borders of three censuses, so the codes of older records work as well as new ones.
 
 ## What it does
 

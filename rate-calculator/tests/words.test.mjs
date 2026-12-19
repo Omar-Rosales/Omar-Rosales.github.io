@@ -23,6 +23,11 @@ test('the language follows the page', () => {
   for (const en of ['en', 'en-US', '', undefined]) { speak(en); assert.equal(t.age, 'Age', en); }
 });
 
+test('names the ages without people', () => {
+  const { english, spanish } = LANGUAGES; assert.equal(english.without('Alder', 0, ['85+'], 0), 'Alder has nobody at ages 85+. The rate at those ages counts as 0, which lowers the age-adjusted rate. To avoid that, join them with the age group before.');
+  assert.match(english.without('Alder', 2, ['70-74', '75-79', '80-84'], 2), /^Alder and 2 other groups have nobody at ages 70-74, 75-79, 80-84,? and 2 more age groups\./); speak('es'); assert.match(spanish.without('Colima', 1, ['85+'], 0), /^En Colima y 1 grupo más no hay nadie en estas edades: 85\+\./); speak('en');
+});
+
 test('age labels in Spanish', () => {
   const labels = {
     '45 a 49 años': [45, 49], '45-49 años': [45, 49], 'De 45 a 49 años': [45, 49], '1 a 4': [1, 4], '00 a 04': [0, 4], 'Edad 5 a 9': [5, 9],

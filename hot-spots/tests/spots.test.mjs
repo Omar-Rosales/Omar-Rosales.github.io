@@ -20,6 +20,20 @@ test('gives the same as the Python version', () => {
   const s = cases.smooth, got = smooth(Float64Array.from(s.counts, NONE), Float64Array.from(s.people), 40, 6); s.rates.forEach((v, k) => close(got[k], v, `smooth ${k}`));
 });
 
+test('a table as people bring it, with two rows for each place and year', async () => {
+  const { csv, ...wanted } = cases.brought, n = await storeOf('hot-spots/data/').json('neighbors.gz'), seen = understand(csv, new Set(n.ids)), col = t => seen.titles.indexOf(t);
+  for (const [key, want] of Object.entries(wanted)) {
+    const counts = key === 'counts', g = grid(seen, { place: col('fips'), year: col('year'), value: col('rate'), count: col('deaths'), people: col('population'), counts }, 'county'), T = g.years.length, N = g.ids.length, place = new Map(g.ids.map((c, i) => [c, i]));
+    const near = g.ids.map(c => n.near[n.ids.indexOf(c)].map(j => place.get(n.ids[j])).filter(j => j !== undefined)), values = counts ? smooth(g.values, g.people, N, T).map(v => v * 1e5) : g.values, r = findSpots({ values, n: N, T, near, all: !counts });
+    assert.deepEqual(g.ids.map((c, i) => [c, say.label(r.places[i]).toLowerCase()]), want.places, key); want.value.forEach((v, k) => close(values[k], v, `${key} ${k}`)); want.z.forEach((v, k) => close(r.z[k], v, `${key} z ${k}`, 1e-8));
+  }
+});
+
+test('says when the whole country moved, and whether a spot ever was there', () => {
+  const years = [2001, 2002]; assert.equal(say.shifted([1, 1, 1, 0, 0, 1, 9, 1], 4, years, 'counties'), 'In 2002, 75% of the counties count as hot, because they are compared with all years. To see which ones are high or low for their time, choose “all places in the same years” in the settings.'); assert.equal(say.shifted([1, 0, 0, 0, 0, -1], 3, years, 'counties'), '');
+  const s = places => say.summary({ places, years, what: '', unit: ['county', 'counties'] }); assert.equal(s([{ kind: null, hot: 1, cold: 0 }, { kind: null, hot: 0, cold: 0 }]), 'None of the 2 counties is in a hot or cold spot that lasted until 2002. 1 was part of one before.'); assert.match(s([{ kind: null, hot: 0, cold: 0 }]), /in any year\. Neighbors look no more alike than chance/);
+});
+
 test('the statistics have the values of the textbooks', () => {
   close(pOf(1.959963984540054), .05, 'p'); close(pOf(0), 1, 'p'); close(pOf(-2.5758293035489004), .01, 'p'); close(pOf(6), 1.973175290075e-9, 'p', 1e-16); close(pOf(.3), .7641771556220949, 'p'); close(pOf(.71), .47770428, 'p', 1e-6);
   // The example in the paper of Benjamini and Hochberg

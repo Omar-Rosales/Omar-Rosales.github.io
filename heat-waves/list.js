@@ -10,7 +10,7 @@ const century = y => y < 100 ? y + (y > 50 ? 1900 : 2000) : y;
 export function readDate(text, dayFirst = false) {
   const s = String(text).trim().replace(/[T ]\d{1,2}:\d{2}(:\d{2}(\.\d+)?)?\s*([ap]m|z)?$/i, '');
   let m;
-  if ((m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(s)) || (m = /^((?:19|20)\d{2})(\d{2})(\d{2})$/.exec(s))) return dayNumber(+m[1], +m[2], +m[3]);
+  if ((m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(s)) || (m = /^((?:19|20)\d{2})(\d{2})(\d{2})(?:\.0+)?$/.exec(s))) return dayNumber(+m[1], +m[2], +m[3]);
   if ((m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})$/.exec(s))) return dayFirst ? dayNumber(century(+m[3]), +m[2], +m[1]) : dayNumber(century(+m[3]), +m[1], +m[2]);
   if ((m = /^(\d{1,2})[- ]?([a-z]{3})[a-z]*\.?,?[- ]?(\d{4}|\d{2})$/i.exec(s)) && MONTHS.includes(m[2].toLowerCase())) return dayNumber(century(+m[3]), MONTHS.indexOf(m[2].toLowerCase()) + 1, +m[1]);
   if ((m = /^([a-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})$/i.exec(s)) && MONTHS.includes(m[1].toLowerCase())) return dayNumber(+m[3], MONTHS.indexOf(m[1].toLowerCase()) + 1, +m[2]);

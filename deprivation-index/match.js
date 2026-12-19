@@ -32,8 +32,8 @@ export function codeOf(text, { level, long }) {
   return c.startsWith('72') ? { note: 'pr' } : { code: c.slice(0, LEVELS[level][2]) };
 }
 export function yearOf(text) {
-  const s = String(text ?? '').trim(); let m;
-  if ((m = /^(\d{4})(\.0+)?$/.exec(s)) || (m = /^(\d{4})[-/.]\d/.exec(s)) || (m = /[-/. ,a-z](\d{4})$/i.exec(s)) || (m = /^(\d{4})\d{4}$/.exec(s)) || (m = /\b((?:19|20)\d{2})\b/.exec(s))) { const y = +m[1]; return y >= 1900 && y <= 2100 ? y : NaN; }
+  const s = String(text ?? '').trim().replace(/\.0+$/, ''); let m;
+  if ((m = /^(\d{4})$/.exec(s)) || (m = /^(\d{4})[-/.]\d/.exec(s)) || (m = /[-/. ,a-z](\d{4})$/i.exec(s)) || (m = /^(\d{4})\d{4}$/.exec(s)) || (m = /\b((?:19|20)\d{2})\b/.exec(s))) { const y = +m[1]; return y >= 1900 && y <= 2100 ? y : NaN; }
   return (m = /^\d{1,2}[-/]\d{1,2}[-/](\d{2})$/.exec(s)) ? +m[1] + (+m[1] > 50 ? 1900 : 2000) : NaN;
 }
 

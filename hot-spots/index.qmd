@@ -48,6 +48,7 @@ include-in-header:
 <div class="fields">
 <p><label for="lag">Neighbors in time</label><select id="lag"><option value="0">the same year only</option><option value="1" selected>the same year and the year before</option><option value="2">the same year and the 2 years before</option></select></p>
 <p><label for="compare">High and low compared with</label><select id="compare"><option value="all">all places in all years</option><option value="year">all places in the same years</option></select></p>
+<p class="soft">With all years, you see what became higher than it used to be, but a change in the whole country makes nearly every place hot or cold. With the same years, you see what is high for its time. Counts start with the same years.</p>
 <p><label for="alpha">Level of the tests</label><select id="alpha"><option>0.1</option><option selected>0.05</option><option>0.01</option></select></p>
 </div>
 <p class="tick"><label><input type="checkbox" id="correct" checked> Correct for doing many tests</label></p>
@@ -78,7 +79,7 @@ include-in-header:
 <p class="soft">Red years were part of a hot spot and blue ones of a cold spot. The dotted line is the typical place. Click a place on the map to see it here.</p>
 </div>
 <div class="one">
-<h2>Take it along</h2>
+<h2>Save your results</h2>
 <p class="save"><button type="button" id="take">Download the results</button><button type="button" id="savemap">Save the map</button><button type="button" id="saveplace">Save the chart</button></p>
 <h3>For your methods section</h3>
 <p id="methods"></p>
@@ -107,9 +108,9 @@ include-in-header:
 
 ## How it works
 
-1. **Neighbors.** Two places are neighbors when their borders touch, even in one point. An island gets the two nearest counties. The year before counts as a neighbor too, so one odd year does not make a hot spot.
-2. **Hot and cold.** For every place and year, the Getis-Ord Gi* statistic asks whether the place and its neighbors are higher or lower than chance would make them.
-3. **Many tests.** With thousands of places and years, some look hot by luck. The limit is made stricter so that at most 5% of the spots found are expected to be false.
+1. **Neighbors.** Two places are neighbors when their borders touch, even in one point. An island gets the two nearest counties. The year before counts as a neighbor too, which makes the result steadier. It also means that one very high year can show up twice, in its own year and in the next one. If a year is missing from your table, the last one before it takes its place.
+2. **Hot and cold.** For every place and year, the Getis-Ord Gi* statistic asks whether the place and its neighbors are higher or lower than chance would make them. It compares them with all places in all years, or with all places in the same years.
+3. **Many tests.** With thousands of places and years, some look hot by luck. The limit is made stricter so that at most 5% of the spots found are expected to be false. With very uneven numbers, such as rates that are mostly 0, more false ones slip through.
 4. **Change.** The Mann-Kendall test looks at whether the statistic of a place rose or fell over the years.
 5. **Patterns.** Every place gets one of 17 patterns, by the rules that Esri published for the [Emerging Hot Spot Analysis](https://pro.arcgis.com/en/pro-app/latest/tool-reference/space-time-pattern-mining/learnmoreemerging.htm) of ArcGIS Pro.
 
@@ -128,6 +129,7 @@ Your table stays in this browser. The page only asks this website for outlines.
 
 - **Why.** A hot spot shows where something clusters. It does not say what causes it.
 - **Small clusters.** The map knows counties and tracts. A cluster inside one of them stays hidden.
+- **Whether a trend is certain.** The trend test treats the years as independent. With the year before as a neighbor, two years in a row share half of their data. So even where nothing changes, it finds a trend in about 15% of places instead of 5%, and in about 30% with the 2 years before. ArcGIS works the same way. Read “intensifying” and “diminishing” with that in mind.
 - **Short or small tables.** The patterns need about 10 years and 30 places.
 - **The same answer as ArcGIS in every case.** The rules are the same, but Esri does not publish every detail, such as the level of its trend test. ArcGIS also builds its neighborhoods from distances unless you choose otherwise.
 

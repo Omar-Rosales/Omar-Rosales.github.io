@@ -47,6 +47,6 @@ You can read [more about the checks and the limits](../drive-times/index.qmd#how
 
 ## What it shows
 
-In 1985, the average person lived 2 hours and 38 minutes by car from the closest designated center. Today it is 1 hour and 21 minutes. The share of the country within an hour went from 33% to 52%. Every year counts people where they lived in 2020, so the change comes from the centers alone.
+In 1985, the average person lived 2 hours and 49 minutes by car from the closest designated center. Today it is 1 hour and 21 minutes. The share of the country within an hour went from 32% to 52%. Every year counts people where they lived in 2020, so the change comes from the centers alone.
 
-Utah and Colorado gained the most, when Salt Lake City got its center in 1986 and Denver in 1988. It can also go the other way. Florida had no designated center from the end of 1996, when the grant of the center in Miami ended, until Tampa got one in 1998. And 17 million people still live more than four hours away, 3 million of them in Louisiana.
+Colorado and Utah gained the most, when Denver got its center in 1988 and Salt Lake City in 1986. It can also go the other way. Florida had no designated center from the end of 1996, when the grant of the center in Miami ended, until Tampa got one in 1998. And 17 million people still live more than four hours away, 3 million of them in Louisiana.

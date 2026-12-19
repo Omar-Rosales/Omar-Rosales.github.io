@@ -60,7 +60,7 @@ const round = (v, kind) => v === null ? '' : String(kind === 'count' ? +v.toFixe
 async function go() {
   const s = seen, b = $('go'), was = b.textContent, from = +$('kind').value, to = +$('to').value, list = $('mode').value === 'list', forward = from < to, [x, y] = forward ? [from, to] : [to, from]; b.disabled = true; b.textContent = 'Moving';
   try {
-    const codes = s.codes.map(c => c.code ? from === 2020 ? old(c.code) : c.code : null), states = [...new Set(codes.filter(Boolean).map(c => c.slice(0, 2)))].filter(st => st in STATES), got = await Promise.all(states.map(st => pieces(x, y, st))), walk = new Crosswalk(got.flat(), forward), region = !$('regionbox').hidden && $('region').checked ? await store.json('connecticut.json') : null;
+    const codes = s.codes.map(c => c.code ? old(c.code, from) : null), states = [...new Set(codes.filter(Boolean).map(c => c.slice(0, 2)))].filter(st => st in STATES), got = await Promise.all(states.map(st => pieces(x, y, st))), walk = new Crosswalk(got.flat(), forward), region = !$('regionbox').hidden && $('region').checked ? await store.json('connecticut.json') : null;
     const name = c => region && c.startsWith('09') ? `09${region[c.slice(5)] ?? c.slice(2, 5)}${c.slice(5)}` : c, free = t => { const taken = new Set(s.titles.map(q => q.toLowerCase())); let k = t, i = 2; while (taken.has(k)) k = `${t}_${i++}`; return k; };
     if (list) {
       const found = codes.map(c => c && walk.main(c)); result = [[...s.titles, free(`tract_${to}`), free('tract_share')], ...s.body.map((r, i) => [...s.titles.map((_, k) => r[k] ?? ''), ...(found[i] ? [name(found[i][0]), hundred(found[i][1])] : ['', ''])])];

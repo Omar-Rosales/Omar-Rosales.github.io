@@ -21,27 +21,29 @@ def add_smoke(df, place, date, window=(0, 0), kind=None, census=None, source=SIT
     """Returns the table with eight new columns.
 
     place    the column with the codes: census tracts of 2000, 2010 or 2020, block groups, counties or ZIP codes
-    date     the column with the dates
+    date     the column with the dates, such as 2015-07-04, 7/4/2015 or 04JUL2015. The month comes first, unless more of the dates
+             make sense the other way around
     window   how many days before the date the window ends and begins. (0, 0) is the day itself, (0, 2) that day and the
              2 days before, and (1, 30) the 30 days before it
-    kind     "tract", "block_group", "county" or "zip". It is worked out from the name of the column if you leave it out
+    kind     "tract", "block_group", "county" or "zip". It is worked out from the codes if you leave it out
     census   2000, 2010 or 2020. It is worked out from the codes if you leave it out
     source   a folder with a copy of the website's files, for computers without internet
     """
     after, before = window
     if not 0 <= after <= before:
         raise ValueError("The window is (days before the date it ends, days before the date it begins), such as (1, 30)")
-    kind = kind or ("zip" if re.search("zip|zcta|postal", place, re.I) else "block_group" if re.search("block|bg", place, re.I) else "county" if re.search("county|fips", place, re.I) else "tract")
     book = json.loads(_get(PAGE + "index.json", source))
     first, last = pd.Timestamp(book["first"], 1, 1), pd.Timestamp(book["through"])
-    codes, days = _clean(df[place], kind), pd.to_datetime(df[date], errors="coerce").dt.normalize()
+    as_it_came, df = df.index, df.reset_index(drop=True)
+    kind, codes, note = _codes(df[place], kind, source)
+    days = _dates(df[date])[0]
     ids = codes if kind == "county" else _tracts_2020(codes, kind, census, source)
     where = pd.Series("counties", ids.index) if kind == "county" else ids.str[:2]
     out = pd.DataFrame({c: pd.Series(pd.NA, df.index, "Int64") for c in COLUMNS[:4] + COLUMNS[6:7]}, columns=COLUMNS)
-    out["smoke_from"], out["smoke_to"], out["smoke_note"] = None, None, ""
+    out["smoke_from"], out["smoke_to"], out["smoke_note"] = None, None, note
     start, end = days - pd.Timedelta(before, "D"), days - pd.Timedelta(after, "D")
-    out.loc[codes.isna() | ids.isna(), "smoke_note"] = "code not found"
     out.loc[days.isna() & (out.smoke_note == ""), "smoke_note"] = "date not found"
+    out.loc[ids.isna() & (out.smoke_note == ""), "smoke_note"] = "code not found"
     out.loc[((start < first) | (days > last)) & (out.smoke_note == ""), "smoke_note"] = "no data for these years"
     for area, rows in out.index[out.smoke_note == ""].groupby(where[out.smoke_note == ""]).items():
         names = _pack(PAGE + ("counties.gz" if kind == "county" else f"tracts/2020/{area}.gz"), source)[0]
@@ -64,4 +66,4 @@ def add_smoke(df, place, date, window=(0, 0), kind=None, census=None, source=SIT
         out.loc[rows, "smoke_level"] = pd.array(np.where(level < 4, level, 0), "Int64").astype("Int64")
         out.loc[rows[level > 3], "smoke_level"] = pd.NA
         out.loc[rows, "smoke_from"], out.loc[rows, "smoke_to"] = start[rows].dt.strftime("%Y-%m-%d"), end[rows].dt.strftime("%Y-%m-%d")
-    return df.join(out.rename(columns=_free(df, COLUMNS)))
+    return df.join(out.rename(columns=_free(df, COLUMNS))).set_axis(as_it_came)

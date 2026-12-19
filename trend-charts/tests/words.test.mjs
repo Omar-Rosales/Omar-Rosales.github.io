@@ -22,9 +22,17 @@ test('both languages have the same sentences', () => {
   assert.equal(english.example.groups.length, EXAMPLE.length);
 });
 
+test('says which groups were weighted and what correlation was found', () => {
+  const { english, spanish } = LANGUAGES, text = (say, weighted, x) => say.methods(weighted, '', [2], 2, 2, ['2000 to 2020'], '', x);
+  assert.match(text(english, true), /rates, weighted by their standard errors\. The number/); assert.match(text(english, false), /rates, with every year weighted equally\. The/);
+  assert.match(text(english, ['Men']), /weighted by their standard errors\. Every year of Men got the same weight, because some of the rates have no standard error\. The/); assert.match(text(english, 'ABCDEFGH'.split('')), /Every year of A, B, C, D, E,? and 3 other groups got/);
+  assert.match(text(english, true, { phi: 'estimate', phiFound: [0] }), /was estimated at 0, so they were treated as independent\./); assert.match(text(english, true, { phi: 'estimate', phiFound: [0, .213] }), /correlations estimated from the data \(0 to 0\.21\)\./); assert.match(text(spanish, true, { phi: 'estimate', phiFound: [0, 0] }), /se estimó en 0 en todos los grupos, así que/);
+  assert.equal(english.carried([.1, .1]), 'The estimated correlation of the errors is 0.10.');
+});
+
 test('the sentences for the special options are whole, in both languages', () => {
   const found = { ratio: .9446, low: .9213, high: .9685 };
-  for (const say of Object.values(LANGUAGES)) for (const x of [{}, { scale: 'linear' }, { intervals: 'resampled', draws: 5001 }, { jump: 1999, found }, { jump: 1999 }, { jump: 1999, ratio: .9677, spread: .0032 }, { phi: .2 }, { phi: 'estimate', phiFound: .13 }, { phi: 'estimate' }, { finer: 3 }, { worth: .5 }, { worth: .5, scale: 'linear' }]) {
+  for (const say of Object.values(LANGUAGES)) for (const x of [{}, { scale: 'linear' }, { intervals: 'resampled', draws: 5001 }, { jump: 1999, found }, { jump: 1999 }, { jump: 1999, ratio: .9677, spread: .0032 }, { phi: .2 }, { phi: 'estimate', phiFound: [.13] }, { phi: 'estimate', phiFound: [0, .21] }, { phi: 'estimate', phiFound: [0, 0] }, { finer: 3 }, { worth: .5 }, { worth: .5, scale: 'linear' }]) {
     const text = [say.methods(true, say.rules.data[1], [3], 1, 2, ['1992 to 2022'], '', x), say.caption('Rate', 1992, 2022, true, true, true, false, false, x.scale === 'linear', x.jump), ...say.verdict('A', 'B', true, false, '< 0.001', '= 0.31', 1), say.changedWithin([[2009, 2008, 2011], [2012, 2012, 2012]]), say.tangled(['A']), say.jumpEdge(1999), say.jumpOnce(1999), say.newWay(1999), say.newWay(null)].join(' ');
     assert.ok(!/undefined|NaN|null|\$\{| {2}|\.\./.test(text), text); for (const q of ['jump', 'ratio']) if (x[q]) assert.ok(text.includes(String(x[q]))); if (x.found) assert.ok(text.includes('0.945'));
   }

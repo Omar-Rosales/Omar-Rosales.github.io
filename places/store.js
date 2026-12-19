@@ -1,4 +1,5 @@
 // Gets the files of the tools about places and unpacks them. pack.py writes them.
+import { ask } from '../assets/ask.js';
 import { unzip } from '../heat-waves/data.js';
 
 // A pack holds numbers for a list of places and years: one line of JSON, and then every layer, place after place.
@@ -14,7 +15,7 @@ export function readPack(bytes) {
 }
 
 export class Store {
-  constructor(base, get = url => fetch(url)) { this.base = base; this.get = get; this.kept = new Map(); }
+  constructor(base, get = ask) { this.base = base; this.get = get; this.kept = new Map(); }
   async load(name) { const answer = await this.get(new URL(name, this.base)); if (!answer.ok) throw Object.assign(new Error(`${name}: ${answer.status}`), { status: answer.status }); return answer; }
   // Every file is asked for once. A failed try is forgotten, so that the next one starts over.
   once(name, make) { if (!this.kept.has(name)) this.kept.set(name, make().catch(error => { this.kept.delete(name); throw error; })); return this.kept.get(name); }
@@ -32,4 +33,4 @@ export const outlines = (state, census = 2020) => other.json(`shapes/${census}/$
 export const areas = census => other.once(`areas ${census}`, async () => new TextDecoder().decode(await other.bytes(`areas/tract-${census}.gz`)).split('\n'));
 // The tract of 2020 where most people of an older tract live now
 export const newer = census => shared.json(`to-2020-from-${census}.gz`);
-export const countryMap = () => shared.once('country', async () => (await fetch(new URL('heat-waves/map.json', site))).json());
+export const countryMap = () => shared.once('country', async () => (await ask(new URL('heat-waves/map.json', site))).json());

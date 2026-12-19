@@ -51,6 +51,7 @@ The idea comes from my [pilot for the Houston area](houston-heat.qmd). This vers
 
 - On 300,000 summer days since 2010 that felt like 80\ °F or more, it was within 3\ °F of the airport 80% of the time. The test used 183 airports.
 - At 39 airports with records since 1979, its count of hot days follows theirs closely from 1999 on. Before that it counts about one less per summer, so the early years are the least certain part.
+- Hot nights rose at those airports too, but less than in the tool, from 6.2 to 8.7 per summer instead of from 5.1 to 10.4.
 - The tests brought out two flaws in the climate data. One source jumps by nearly 3\ °F around 2012, so the tool uses another one for temperature. The humidity drifts in some summers after 2010, so it is corrected with airport records.
 - The page and the Python version are tested against each other each time the site is updated.
 
@@ -60,6 +61,6 @@ You can read [more about the checks](../heat-waves/index.qmd#how-it-was-checked)
 
 From 1979 to 1998, the average person in the lower 48 states had 5 days in a heat wave per summer. From 2007 to 2026 it was 8. Hot nights went from 4 to 11 per summer.
 
-The change is far from the same everywhere. Harris County, where Houston is, went from 2 days to 13, and had 58 in the summer of 2023 alone. Denver went from 3 to 7, and 2026 had the most with 19. In much of the Midwest, heat waves became a little less common. Every county of Iowa had fewer of them.
+The change is far from the same everywhere. Harris County, where Houston is, went from 2 days to 13, and had 58 in the summer of 2023 alone. Denver went from 3 to 7, and 2026 had the most with 19. In much of the Midwest, days in a heat wave became a little less common. Every county of Iowa had fewer of them.
 
 This is an independent project. It is not a NOAA product.

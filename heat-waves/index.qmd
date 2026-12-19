@@ -120,12 +120,12 @@ include-in-header:
 
 1. **The temperature** comes from NOAA. Its daily grid covers the lower 48 states in squares less than 3 miles wide, and it is made so that old and new years can be compared.
 2. **The humidity** comes from gridMET, which the University of California, Merced keeps up to date. From 2010 on it is corrected with airport records.
-3. **The heat index** puts the two together. It says what the air feels like in the shade, by the steps that the National Weather Service uses.
+3. **The heat index** puts the two together. It says what the air feels like in the shade, by the steps that the National Weather Service uses. The tool takes the highest temperature of the day and the average humidity of the day.
 4. **Each county counts where its people live.** Its value is the average of the squares around its census tracts, so an empty desert does not speak for a city.
 5. **Each county is compared with itself.** A day is hot when its heat index goes over a limit that only 5% of the county’s summer days went over from 1991 to 2020. That is 109 °F in Houston and 82 °F in San Francisco.
 6. **The limit never changes,** so a hot summer gets more hot days than a mild one. Two hot days in a row make a heat wave. Summer runs from May 1 to September 30.
 
-Hot nights work the same way, with the lowest temperature of the day.
+Hot nights work the same way, with the lowest temperature of the day, which nearly always comes in the early morning.
 
 ## How it was checked
 
@@ -133,11 +133,12 @@ Airports measure heat and humidity every hour, so they make a good test. At 183 
 
 The number of hot days was checked at 39 airports with records since 1979. From 1999 on, the two agree closely summer by summer. Before that, the tool counts about one hot day less per summer. Most airports got new instruments in the 1990s, and NOAA corrects its temperatures for such changes. So the rise is larger here than in the airports' own records. From 1979 to 1998 the tool has 6.6 hot days per summer and the airports have 7.6. From 2007 to 2026 it is 9.9 and 9.5. (The archive of the airport records changed how it works out the daily high in 2009, 2020 and 2026, and that was evened out first.)
 
+Hot nights follow the airports less closely. From June to August, the low is within 3 °F of the airport on 70% of the days. At the 39 airports, hot nights went from 6.2 per summer to 8.7 over the same years. In the tool they went from 5.1 to 10.4.
+
 The test also brought out two flaws in the climate data, and both are dealt with:
 
 - gridMET has temperatures as well, but they jump by nearly 3 °F around 2012. That is why the tool uses NOAA's.
 - gridMET's humidity drifts in some summers from 2010 on. In July 2012 it was about 20% too low in Iowa. It is now corrected with the airports nearby. For the test, each airport was left out of its own correction.
-
 
 ## What it cannot tell you
 
@@ -152,7 +153,7 @@ This is an independent project. It is not a NOAA product, and it is not medical 
 
 ## Every county in one file
 
-This table has every county and every summer since 1979, with the usual definition of a heat wave. That is the hottest 5% of days, and two or more of them in a row. It comes as a zip file with a data dictionary, which explains every column, and a read-me with the sources and how to cite them.
+This table has every county and every summer since 1979, with the definition of a heat wave that the page starts with. That is the hottest 5% of days, and two or more of them in a row. It comes as a zip file with a data dictionary, which explains every column, and a read-me with the sources and how to cite them.
 
 ```{=html}
 <p class="save"><button type="button" id="whole">Download the table</button><span class="soft" id="wholesay" role="status">Zip file, 1.4 MB</span></p>

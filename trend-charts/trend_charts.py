@@ -80,6 +80,8 @@ class Series:
         self.fixed = self.weigh(np.column_stack(columns))
         self.parameters = len(columns)
         self.basis = np.linalg.qr(self.fixed)[0]
+        # Rates that lie exactly on a line leave only rounding errors. Whatever is smaller than this counts as nothing left.
+        self.floor = 1e-20 * float(((self.root * rates if self.linear else self.root) ** 2).sum())
 
     def weigh(self, values):
         shape = (-1,) + (1,) * (np.ndim(values) - 1)
@@ -120,7 +122,7 @@ def fit_at(s, joins):
     q, r = np.linalg.qr(design)
     b = np.linalg.solve(r, q.T @ s.z)
     rest = s.z - design @ b
-    return Model(k, tuple(joins), b[:k + 2], float(rest @ rest), rest, float(b[k + 2]) if s.parameters > 2 else None)
+    return Model(k, tuple(joins), b[:k + 2], max(s.floor, float(rest @ rest)), rest, float(b[k + 2]) if s.parameters > 2 else None)
 
 
 TIE = 1e-10  # what can be a rounding error, as a share of all that is to be explained
@@ -193,7 +195,9 @@ def search(s, most, ends=2, between=2):
             best[d], where[d] = value[0], path + (start + int(top[0]),)
 
     g.walk(g.most, (g.h.T @ rest)[:, None], take)
-    return [fit_at(s, g.places(path)) for path in where if path is not None]
+    models = [fit_at(s, g.places(path)) for path in where if path is not None]
+    enough = next((i for i, m in enumerate(models) if m.sse <= s.floor), len(models))
+    return models[:enough + 1]          # nothing is left for more joinpoints to explain
 
 
 # ---- how many joinpoints ----
@@ -223,7 +227,8 @@ def bend(s, joins):
         part, q = _near(s, joins, i)
         y, z = s.z[part], s.hinges([j])[part, 0]
         y, z = y - q @ (q.T @ y), z - q @ (q.T @ z)
-        shares.append((y @ z) ** 2 / ((y @ y) * (z @ z)))
+        size = (y @ y) * (z @ z)
+        shares.append((y @ z) ** 2 / size if size > 0 else 0.0)
     return max(shares)
 
 
@@ -328,7 +333,7 @@ def _apart(s, model):
         sse, df = sse + ((y - q @ (q.T @ y)) ** 2).sum(), df + len(y) - min(used, len(y))
         spread.append(size)
     with np.errstate(divide="ignore", invalid="ignore"):
-        return np.sqrt(sse / df / np.array(spread)) if df else np.full(len(spread), np.nan), df
+        return np.sqrt(max(s.floor, sse) / df / np.array(spread)) if df else np.full(len(spread), np.nan), df
 
 
 def _at_once(s, model):
@@ -383,21 +388,28 @@ def average(segments, start=None, end=None, links=None, linear=False):
 
 
 def place_intervals(s, model, ends=2, between=2, level=0.95):
-    """From the first to the last place that each joinpoint has in the sets that fit about as well as the best one."""
+    """From the first to the last place that each joinpoint has in the sets that fit about as well as the best one, and one place
+    further on both sides, as in Joinpoint. It never goes beyond the places that the joinpoint may have at all."""
     if not model.k:
         return []
     g, rest = Grid(s, model.k, ends, between), s.strip(s.z)
-    df, total, low, high = s.n - s.parameters - 2 * model.k, rest @ rest, list(model.joins), list(model.joins)
+    df, total = s.n - s.parameters - 2 * model.k, rest @ rest
+    low = np.searchsorted(g.spots, model.joins).tolist()
+    high, first, last = list(low), [0], [len(g.spots) - 1]
+    for _ in range(model.k - 1):
+        first.append(int(g.next[first[-1]]))
+        last.insert(0, int(np.flatnonzero(g.next <= last[0])[-1]))
     least = total - model.sse * (1 + model.k / df * stats.f.ppf(level, model.k, df)) - 1e-12 * total
 
     def take(path, start, now):
         good = np.flatnonzero(now[:, 0] >= least) if len(path) + 1 == model.k else []
         if len(good):
             for i, spot in enumerate(path):
-                low[i], high[i] = min(low[i], g.spots[spot]), max(high[i], g.spots[spot])
-            low[-1], high[-1] = min(low[-1], g.spots[start + good[0]]), max(high[-1], g.spots[start + good[-1]])
+                low[i], high[i] = min(low[i], spot), max(high[i], spot)
+            low[-1], high[-1] = min(low[-1], start + int(good[0])), max(high[-1], start + int(good[-1]))
 
     g.walk(model.k, (g.h.T @ rest)[:, None], take)
+    low, high = g.spots[np.maximum(first, np.array(low) - 1)], g.spots[np.minimum(last, np.array(high) + 1)]
     return [{"year": a, "low": b, "high": c} for a, b, c in zip(s.at(list(model.joins)), s.at(low), s.at(high))]
 
 
@@ -445,8 +457,10 @@ def resample(s, model, ranges=(), ends=2, between=2, draws=5001, seed=10000):
     return [say(v) for v in slopes], [say(v) for v in turns[1:-1]], [say(v) for v in means], say(b[-1]) if s.parameters > 2 else None
 
 
-def carry_over(model):
+def carry_over(s, model):
     """How much of one year's error is still there in the next year, from what the largest model leaves."""
+    if model.sse <= s.floor:
+        return 0.0
     return float(np.clip(model.rest[1:] @ model.rest[:-1] / (model.rest @ model.rest), 0, 0.95))
 
 
@@ -460,7 +474,7 @@ class _Pair:
         self.z, self.fixed = np.r_[a.z, b.z], np.vstack([a.fixed, b.fixed])
         if parallel:
             self.fixed = np.column_stack([self.fixed, np.r_[np.zeros(a.n), b.fixed[:, 0]]])
-        self.parameters, self.basis = self.fixed.shape[1], np.linalg.qr(self.fixed)[0]
+        self.parameters, self.basis, self.floor = self.fixed.shape[1], np.linalg.qr(self.fixed)[0], a.floor + b.floor
 
     strip = Series.strip
 
@@ -479,7 +493,8 @@ def compare(a, b, test="parallel", k=0, ends=2, between=2, draws=4499, seed=7160
 
     def f(y):
         shared, apart = _best_of_many(c, k, y, **rules)[0], _best_of_many(a, k, y[:n], **rules)[0] + _best_of_many(b, k, y[n:], **rules)[0]
-        return (shared - apart) / more / (apart / df)
+        left = np.maximum(c.floor, apart)
+        return (np.maximum(left, shared) - left) / more / (left / df)
 
     seen = f(c.z[:, None])[0]
     drawn = f((c.z - model.rest)[:, None] + model.rest[shuffles(2 * n, draws, seed)])
@@ -497,6 +512,7 @@ class Trends:
     joinpoints: pd.DataFrame = None   # group, year, low, high
     jumps: pd.DataFrame = None        # group, at, first, ratio, low, high, p, if the counting changed
     scale: str = "log"                # with "linear", the changes are in the rate itself
+    correlations: dict = None         # with phi="estimate", the correlation that was found for each group. It is nearly always 0
 
     @property
     def groups(self):
@@ -575,7 +591,7 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
         raise ValueError('scale is "log" or "linear", and intervals is "parametric" or "resampled".')
     if scale == "linear" and jump is not None:
         raise ValueError("The jump is a ratio, so it needs the log scale.")
-    leave_out, parts, names = list(leave_out), [], _named(data, by)
+    leave_out, parts, names, carried = list(leave_out), [], _named(data, by), {}
     for name, rows in data[data[rate].notna()].groupby(names, sort=False):
         rows = rows.sort_values(year)
         use = rows[~rows[year].isin(leave_out)]
@@ -596,7 +612,8 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
         fixed, rule = isinstance(choose, (int, np.integer)), dict(ends=least, between=least)
         limit = min(room, choose if fixed else usual_most(n) if most is None else most)
         if phi == "estimate":
-            s = model(carry_over(search(s, min(room, usual_most(n) if most is None else most), least, least)[-1]))
+            s = model(carry_over(s, search(s, min(room, usual_most(n) if most is None else most), least, least)[-1]))
+            carried[name] = s.phi
         models = search(s, limit, least, least)
         if fixed:
             k = models[-1].k
@@ -617,7 +634,7 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
             stretches.append((start, end))
         averages = pd.DataFrame([average(segments, *years, links, linear) for years in stretches])
         places = pd.DataFrame(place_intervals(s, models[k], **rule), columns=["year", "low", "high"])
-        if intervals == "resampled":
+        if intervals == "resampled" and models[k].sse > s.floor:
             per, parts_of = (lambda v: v) if linear else percent, resample(s, models[k], stretches, draws=draws or 5001, **rule)
             for table, column, found in ((segments, per, parts_of[0]), (places, None, parts_of[1]), (averages, per, parts_of[2])):
                 for side in ("low", "high"):
@@ -632,7 +649,9 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
             "trend": trend_at(segments, rows[year], gap, linear), "left_out": rows[year].isin(leave_out),
         })
         parts.append((name, segments, averages, yearly, places, pd.DataFrame([gap] if gap else [], columns=["at", "first", "ratio", "low", "high", "p"])))
-    return _gather(parts, scale)
+    found = _gather(parts, scale)
+    found.correlations = carried or None
+    return found
 
 
 def compare_trends(data, by, first, second, joinpoints, year="year", rate="rate", se="se", leave_out=(), least=2,

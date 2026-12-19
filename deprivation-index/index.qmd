@@ -30,7 +30,7 @@ include-in-header:
 <p class="answer" id="answer" role="status"></p>
 <p id="records"></p>
 <table class="weeks">
-<thead><tr id="spans"><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr></thead>
+<thead><tr id="spans"><td></td><th scope="col"></th><th scope="col"></th></tr></thead>
 <tbody id="numbers">
 <tr data-row="rank"><th scope="row">Rank among counties</th><td>&nbsp;</td><td></td></tr>
 <tr data-row="state"><th scope="row">Rank within the state</th><td>&nbsp;</td><td></td></tr>

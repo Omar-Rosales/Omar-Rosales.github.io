@@ -32,7 +32,7 @@ include-in-header:
 <p class="answer" id="answer" role="status"></p>
 <p id="records"></p>
 <table class="weeks">
-<thead><tr><th scope="col"></th><th scope="col">Tracts</th><th scope="col">People</th></tr></thead>
+<thead><tr><td></td><th scope="col">Tracts</th><th scope="col">People</th></tr></thead>
 <tbody id="kinds"><tr><th scope="row">Still the same</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Part of a split</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Merged</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Redrawn</th><td>&nbsp;</td><td></td></tr></tbody>
 </table>
 </section>
@@ -128,13 +128,13 @@ All the pieces that two censuses share, for the whole country, with the shares t
 ## How it was checked
 
 - **Nobody gets lost.** The people in the blocks add up to the official count of all three censuses, and a count that is moved keeps its total.
-- **A test with a known answer.** The Hispanic and the Black people of 2010 were moved to the tracts of 2020 from nothing but their numbers by tract, and compared with their true numbers from the blocks. Of the Hispanic people 1.6% ended up in the wrong tract, and of the Black people 2.1%. Dividing the tracts by their land area instead, as simpler methods do, makes it 5.3% and 4.7%.
+- **A test with a known answer.** The 2010 counts of Hispanic and of Black residents by tract were converted to the tracts of 2020, and compared with the true counts from the blocks. Of the Hispanic residents 1.6% ended up in the wrong tract, and of the Black residents 2.1%. Dividing the tracts by their land area instead, as simpler methods do, makes it 5.3% and 4.7%. Most tracts never changed, though. In the 36,762 that did, it was 4.2% and 6.0%. The converted number was off by more than 10% in 36% of those tracts for Hispanic residents, and in 44% for Black residents. So be careful with groups who live apart from others.
 - **A second version.** The page and the Python version are tested against each other each time the site is updated.
 
 ## What it cannot tell you
 
 - **Where in a tract your cases lived.** It assumes that they lived where everybody lived. If you still have the addresses, geocode them again instead.
-- **More than was known before.** When a tract is split, both parts get the same rate, although the truth may differ between them. The column `estimated_share` says how much of a number was divided like this.
+- **More than was known before.** When a tract is split, both parts get the same rate, although the truth may differ between them. The column `estimated_share` says how much of a number was divided like this. The column `people_covered` says how many of the people of the new tract come from tracts with a number in your table.
 - **Medians to the dollar.** The average of two medians is close to the median of both, but not the same.
 - **Tracts before 2000.** They are not included.
 

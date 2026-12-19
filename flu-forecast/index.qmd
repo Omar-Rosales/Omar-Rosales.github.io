@@ -77,14 +77,16 @@ A forecast is only worth something if you can see how it did. So this one was re
 
 The baseline expects every coming week to look like the last one. The combined forecast takes the middle of what the forecasting teams send to CDC. It was better than this one in 2023–24, when this model had a single earlier winter to learn from. In 2024–25 the two were about even, and in 2025–26 this one had the smaller error. For the country as a whole, the combined forecast was better in every season but 2025–26.
 
+The likely range should hold the real count 8 times out of 10. Across the states it held 82% of them. From December to February it was only 75%, and most of the misses were counts above the range. CDC’s combined forecast held 60% in those months.
+
 The model was designed with these seasons in view, so they flatter it a little. The fair test is the live one, which began in December 2026. Its first forecast was made before emergency visits joined the model.
 
 ## How it works
 
 1. CDC collects the number of people hospitalized with confirmed flu in every state and shares the new counts on Wednesdays. A job on GitHub checks for them, makes the forecast and updates this page.
 2. The newest count is usually too low, because some hospitals report late. The model raises it by what was missing from earlier ones. When a state has hardly reported at all, it keeps the count of the week before.
-3. Two models learn from every state and every week since 2022 how admissions move next. One is made of decision trees and the other is a linear model. The best guess is their average.
-4. The models also see how many emergency visits are for the flu, because many people go there before they are admitted. CDC has shared these numbers week by week since November 2025. In the 39 weeks since then, they made the error 8.5% smaller.
+3. Two models learn from every state and every week from September to May since 2022 how admissions move next. One is made of decision trees and the other is a linear model. The best guess is their average.
+4. The models also see how many emergency visits are for the flu, because many people go there before they are admitted. CDC has shared these numbers week by week since November 2025. In the 39 forecast weeks since then, they made the error about 8% smaller. With so few weeks, the real gain could be anything from none to 14%.
 5. The likely range comes from how far both models missed in seasons that they had not seen. It is wider for small states, for later weeks and around the holidays.
 
 The time of year and the holidays are in the model as well. Temperature was tried and left out. On top of the emergency visits it changed the error by about 1%, which could be chance.
@@ -102,7 +104,7 @@ This is an independent project. It is not a CDC product, and it is not medical a
 
 ## Every forecast in one file
 
-This table has every forecast next to the number that came, for every place and week. It comes as a zip file with a data dictionary, which explains every column, and a read-me.
+This table has every forecast next to the count that was reported later, for every place and week. It comes as a zip file with a data dictionary, which explains every column, and a read-me.
 
 ```{=html}
 <p class="links"><button type="button" class="more" id="whole">Download the table</button><span class="where" id="wholesay" role="status">Zip file, 0.9 MB</span></p>

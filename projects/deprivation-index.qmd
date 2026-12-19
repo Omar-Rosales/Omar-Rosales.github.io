@@ -38,7 +38,7 @@ Here it is for every period that the survey behind it has, made in the same way,
 
 ## How it was checked
 
-- Where finished files exist, they are the test. In 2011 to 2015 and in 2018 to 2022, at least 99.7% of counties and 99.9% of census tracts got the same rank as in those files. Of the block groups it was 99.9% and 99.4%.
+- Where finished files exist, they are the test. In 2011 to 2015 and in 2018 to 2022, at least 99.7% of counties and 99.9% of census tracts got the same rank as in those files. Of the block groups it was 99.9% and 99.4%. For this test, Puerto Rico was ranked as well in the years when those files rank it.
 - The test brought out a rule that is easy to miss. The Census Bureau hides a median that is smaller than its own margin of error, but its older files still hold it. Those medians now count as missing in every period.
 - From one period to the next, the scores of the same census tracts agree closely, with a correlation of at least 0.98.
 - The page and the Python version are tested against each other each time the site is updated.

@@ -71,6 +71,7 @@ const english = {
   onlyAges: ages => `These rates cover ${ages} only. Compare them only with rates for the same ages.`,
   oneFlagged: name => `Only ${name} is flagged. If you also give a total, readers can subtract the other groups to find its count. Leave out the total or hold back a second group.`,
   swapped: name => `${name} has an age group with more cases than people. Check that the two columns are not swapped.`,
+  without: (name, others, ages, more) => `${others ? `${name} and ${count(others, 'other group', 'other groups')} have` : `${name} has`} nobody at ages ${listed(more ? [...ages, `${more} more age groups`] : ages)}. The rate at those ages counts as 0, which lowers the age-adjusted rate. To avoid that, join them with the age group before.`,
   methods: (per, standard, groups, ages, percent, tiwari, hidden) => `Rates are per ${per} and were age-adjusted by the direct method to ${standard}, using ${groups} age ${groups === 1 ? 'group' : 'groups'}${ages ? ', for ' + ages : ''}. They were worked out with the Rate Calculator (Rosales, 2026, omar-rosales.github.io/rate-calculator). The ${percent} confidence intervals use the gamma method of Fay and Feuer (1997)${tiwari ? ' as modified by Tiwari and colleagues (2006)' : ''}.${hidden ? ` Counts ${hidden} and the rates based on them are not shown.` : ''}`,
 
   // the table that people take with them
@@ -143,13 +144,14 @@ const spanish = {
   spoken: (name, rate, range) => `${name}, tasa ajustada por edad ${rate}, ${range}.`,
   ages: (first, last) => last === null ? `personas de ${first} años o más` : `personas de ${first} a ${last} años`,
   onlyAges: ages => `Estas tasas solo abarcan a ${ages}. Compáralas solo con tasas de las mismas edades.`,
-  oneFlagged: name => `El único grupo marcado es ${name}. Si también das un total, los lectores pueden restar los otros grupos y averiguar su conteo. Omite el total o reserva también un segundo grupo.`,
+  oneFlagged: name => `El único grupo marcado es ${name}. Si también das un total, los lectores pueden restar los otros grupos y averiguar su conteo. Omite el total u oculta también un segundo grupo.`,
   swapped: name => `En ${name} hay un grupo de edad con más casos que personas. Revisa que las dos columnas no estén invertidas.`,
+  without: (name, others, ages, more) => `${others ? `En ${name} y ${count(others, 'grupo', 'grupos')} más` : `En ${name}`} no hay nadie en estas edades: ${listed(more ? [...ages, `${more} grupos más`] : ages).toLowerCase()}. La tasa de esas edades cuenta como 0, y eso baja la tasa ajustada. Para evitarlo, júntalas con el grupo de edad anterior.`,
   methods: (per, standard, groups, ages, percent, tiwari, hidden) => `Las tasas son por ${per} habitantes y se ajustaron por edad con el método directo, con ${standard} y ${count(groups, 'grupo', 'grupos')} de edad${ages ? ', en ' + ages : ''}. Se calcularon con la Calculadora de tasas (Rosales, 2026, omar-rosales.github.io/calculadora-de-tasas). Los intervalos de confianza de ${percent} se calcularon con el método gamma de Fay y Feuer (1997)${tiwari ? ', con la modificación de Tiwari y colaboradores (2006)' : ''}.${hidden ? ` No se muestran los conteos ${hidden} ni las tasas basadas en ellos.` : ''}`,
 
   heads: (per, percent) => ['Grupo', 'Casos', 'Población', `Tasa cruda por ${per}`, `Tasa ajustada por edad por ${per}`, `IC${percent} inferior`, `IC${percent} superior`, 'Error estándar', 'Nota'],
   suppressed: 'Suprimido',
-  tooSmall: limit => `Los conteos ${limit} son muy pequeños para publicarse`,
+  tooSmall: limit => `Los conteos ${limit} son demasiado pequeños para publicarse`,
   file: 'tasas-ajustadas-por-edad.csv',
   copied: 'Copiado', noCopy: 'El navegador bloqueó la copia', saved: 'Guardado', notSaved: 'No se guardó',
 };

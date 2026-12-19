@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+import warnings
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass
 
@@ -241,6 +242,9 @@ def adjusted_rates(
         missing = [age_name(g) for g in groups if g[0] not in sums.index]
         if missing:
             raise ValueError(f"{name} has no row for ages {', '.join(missing)}. Add one, with 0 cases if there were none.")
+        empty = [age_name(g) for g in groups if sums.loc[g[0], population] == 0]
+        if empty and len(empty) < len(groups):
+            warnings.warn(f"{name} has nobody at ages {', '.join(empty)}. The rate at those ages counts as 0, which lowers the age-adjusted rate.", stacklevel=2)
         rate = age_adjust(sums[cases], sums[population], people, per=per, level=level, method=method)
         too_few = rate.cases < flag_below and (rate.cases > 0 or flag_zero)
         rows.append({**dict(zip(by, key)), **asdict(rate), "too_few": too_few})
