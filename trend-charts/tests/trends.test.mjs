@@ -68,7 +68,7 @@ test('the intervals of the joinpoints are those of Joinpoint', async () => {
 test('rates that lie exactly on a line', async () => {
   const years = Array.from({ length: 20 }, (_, i) => 2000 + i), made = f => ({ years, rates: years.map(f) });
   for (const options of [{}, { choose: 'shuffle', draws: 99 }, { intervals: 'resampled', draws: 99 }, { phi: 'estimate' }, { scale: 'linear' }, { choose: 'data' }]) {
-    const flat = await trend(made(() => 5), options); assert.equal(flat.k, 0); assert.ok(Math.abs(flat.overall.aapc) < 1e-9 && flat.overall.low <= flat.overall.aapc && flat.overall.p > .99, JSON.stringify(options)); if (options.phi) assert.equal(flat.phi, 0);
+    const flat = await trend(made(() => 5), options); assert.equal(flat.k, 0); assert.equal(flat.most, 3); assert.ok(Math.abs(flat.overall.aapc) < 1e-9 && flat.overall.low <= flat.overall.aapc && flat.overall.p > .99, JSON.stringify(options)); if (options.phi) assert.equal(flat.phi, 0);
     if (options.scale === 'linear') continue; const down = await trend(made(y => 80 * .98 ** (y - 2000)), options); assert.equal(down.k, 0); near(down.overall.aapc, -2, 'slope'); near(down.overall.low, -2, 'low'); assert.ok(down.overall.p < 1e-9);
   }
   const bent = await trend(made(y => Math.exp(3 + .02 * (y - 2000) - .05 * Math.max(0, y - 2010)))); assert.deepEqual(bent.places, [{ at: 2010, low: 2009, high: 2011 }]);

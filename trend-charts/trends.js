@@ -422,7 +422,7 @@ export async function trend({ years, rates, errors }, { choose = 'wbic', most, e
     segments.forEach((g, i) => Object.assign(g, { low: per(r.slopes[i].low), high: per(r.slopes[i].high), p: r.slopes[i].p })); means.forEach((m, i) => Object.assign(m, { low: per(r.means[i].low), high: per(r.means[i].high), p: r.means[i].p }));
     places.forEach((q, i) => Object.assign(q, { low: r.places[i].low, high: r.places[i].high })); if (r.jump) Object.assign(said.jump, { low: Math.exp(r.jump.low), high: Math.exp(r.jump.high), p: r.jump.p });
   }
-  const out = { k, most: fits.at(-1).k, fits, tests, segments, df, overall: means[0] };
+  const out = { k, most: fits.at(-1).sse > s.floor ? fits.at(-1).k : limit, fits, tests, segments, df, overall: means[0] };
   if (ranges.length) out.ranges = means.slice(1); if (places.length) out.places = places; if (said.jump) out.jump = said.jump; if (s.phi || phi === 'estimate') out.phi = s.phi; if (s.linear) out.linear = true;
   return out;
 }
