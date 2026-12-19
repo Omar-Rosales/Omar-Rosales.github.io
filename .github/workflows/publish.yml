@@ -12,16 +12,17 @@ permissions:
   pages: write
   id-token: write
 
+# One at a time. A run that has begun to put the site online is never stopped halfway.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
     steps:
       - name: Get the files
         uses: actions/checkout@v7
@@ -64,6 +65,17 @@ jobs:
         with:
           path: _site
 
+      # GitHub now and then answers "try again later", so this tries once more after a minute
       - name: Publish
         id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait a minute if that did not work
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+
+      - name: Publish again
+        id: again
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
