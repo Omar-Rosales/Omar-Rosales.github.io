@@ -86,6 +86,7 @@ def read_me(level, files, years):
              "- Connecticut has planning regions instead of counties from 2018-2022 on, so its codes changed.",
              "- Phones stand in for internet through 2012-2016, because the survey had not asked about internet for five years yet. The question about single parents changed with 2015-2019.",
              "- A missing number is filled in with the median of the neighbors. The column filled says how many of the 17 were. A median that is not larger than its own margin of error counts as missing, as in the tables of the Census Bureau.",
+             *(["- For block groups the survey gave no unemployment before 2007-2011, and no internet in 2013-2017. There they have the number of their census tract."] if level == "block_group" else []),
              "- Puerto Rico is not ranked. Places where nobody lives have no row.", "",
              "HOW TO OPEN IT", "- Excel: choose Data, then From Text/CSV, and set geoid to Text. Otherwise the codes lose a zero at the start.",
              f'- Python: pd.read_csv("{files[0]}", dtype={{"geoid": str}})', f'- R: readr::read_csv("{files[0]}", col_types = readr::cols(geoid = "c"))', "",
