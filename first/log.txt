@@ -1,60 +1,81 @@
-2011 365 days, {'medium': 6.17, 'heavy': 0.99, 'any': 31.95} without a file: []
-2012 366 days, {'medium': 6.7, 'heavy': 0.67, 'any': 39.14} without a file: ['2012-10-07']
-2013 365 days, {'medium': 3.86, 'heavy': 0.44, 'any': 27.37} without a file: []
-2014 365 days, {'medium': 4.51, 'heavy': 0.94, 'any': 18.48} without a file: []
-2015 365 days, {'medium': 7.06, 'heavy': 1.92, 'any': 24.42} without a file: ['2015-06-02', '2015-08-20']
-2016 366 days, {'medium': 2.04, 'heavy': 0.2, 'any': 20.11} without a file: ['2016-03-06', '2016-11-12']
-2017 365 days, {'medium': 5.15, 'heavy': 1.55, 'any': 31.55} without a file: []
-2018 365 days, {'medium': 9.47, 'heavy': 3.53, 'any': 31.74} without a file: []
-2019 365 days, {'medium': 5.33, 'heavy': 1.19, 'any': 31.21} without a file: []
-2020 366 days, {'medium': 14.72, 'heavy': 6.67, 'any': 42.23} without a file: []
-2021 365 days, {'medium': 27.63, 'heavy': 9.41, 'any': 82.53} without a file: []
-2022 365 days, {'medium': 13.36, 'heavy': 0.62, 'any': 104.63} without a file: []
-2023 365 days, {'medium': 39.51, 'heavy': 7.03, 'any': 147.08} without a file: []
-2024 366 days, {'medium': 14.4, 'heavy': 1.45, 'any': 121.01} without a file: []
-2025 365 days, {'medium': 11.28, 'heavy': 1.98, 'any': 89.65} without a file: []
-2026 352 days, {'medium': 22.04, 'heavy': 2.47, 'any': 110.82} without a file: []
-smoke-days-counties 50,288 rows, 0.3 MB
-smoke-days-tracts 1,341,568 rows, 5.2 MB
-smoke-days-daily 3,457,703 rows, 8.9 MB
-total 14128
--rw-r--r-- 1 runner runner  285100 Dec 19 07:16 smoke-days-counties.zip
--rw-r--r-- 1 runner runner 8932082 Dec 19 07:16 smoke-days-daily.zip
--rw-r--r-- 1 runner runner 5243411 Dec 19 07:16 smoke-days-tracts.zip
-      529  2026-12-19 07:16   data-dictionary.csv
-     2081  2026-12-19 07:16   read-me.txt
+measured [2012, 2024] long record 1992 to 2025 average [22.71, 24.93, 24.34, 23.9, 22.93, 23.34, 22.92, 23.12, 22.1, 23.02, 24.15, 23.82, 24.0]
+{'tracts': 11.062145} MB
+light-counties 106,862 rows, 1.5 MB
+light-tracts-2020 2,850,832 rows, 27.9 MB
+light-tracts-2010 2,466,054 rows, 24.4 MB
+light-tracts-2000 2,215,916 rows, 21.9 MB
+light-zip-codes 1,138,966 rows, 8.5 MB
+total 82248
+-rw-r--r-- 1 runner runner  1535762 Dec 19 07:38 light-counties.zip
+-rw-r--r-- 1 runner runner 21918543 Dec 19 07:39 light-tracts-2000.zip
+-rw-r--r-- 1 runner runner 24350930 Dec 19 07:39 light-tracts-2010.zip
+-rw-r--r-- 1 runner runner 27899984 Dec 19 07:38 light-tracts-2020.zip
+-rw-r--r-- 1 runner runner  8503490 Dec 19 07:39 light-zip-codes.zip
+ M first/log.txt
+ M light-at-night/data/counties.gz
+ M light-at-night/data/tracts/2000/01.gz
+ M light-at-night/data/tracts/2000/02.gz
+ M light-at-night/data/tracts/2000/04.gz
+ M light-at-night/data/tracts/2000/05.gz
+ M light-at-night/data/tracts/2000/06.gz
+ M light-at-night/data/tracts/2000/08.gz
+ M light-at-night/data/tracts/2000/09.gz
+ M light-at-night/data/tracts/2000/10.gz
+     1004  2026-12-19 07:39   data-dictionary.csv
+     3071  2026-12-19 07:39   read-me.txt
 ---------                     -------
- 57698282                     18 files
-﻿WILDFIRE SMOKE BY U.S. COUNTY AND DAY, 2011 TO 2026
+131714204                     36 files
+﻿OUTDOOR LIGHT AT NIGHT BY U.S. CENSUS TRACT OF 2010 AND YEAR, 1992 TO 2025
 
-Every county and day with wildfire smoke overhead, as seen from satellites. One row is one county on one day.
-A county and day that is not in the table had no smoke, or NOAA has no file for that day.
+How much light satellites saw at night where people live, for every census tract of 2010. One row is one place in one year.
 
 THE FILES
-- smoke-days-daily-2011.csv and the 15 like it: one file for each year, so that Excel can open them
+- light-tracts-2010-1992.csv and the 33 like it: one file for each year, so that Excel can open them
 - data-dictionary.csv: what every column means, with its unit, its possible values and an example
 - read-me.txt: this page
 
 GOOD TO KNOW
-- A place counts as under smoke on a day when at least half of its people lived under a plume that NOAA's analysts drew from satellite pictures.
-- The pictures show smoke anywhere above the ground. The air that people breathe can be clean under a plume, most of all under light smoke.
-- Light smoke has been drawn much more often since about 2021, partly because newer satellites show it better. Medium and heavy smoke compare better over the years.
-- NOAA has no file for these days: 2012-10-07, 2015-06-02, 2015-08-20, 2016-03-06, 2016-11-12.
-- Tract codes are those of the 2020 census. Counties are those of 2020, so Connecticut has its eight old counties.
+- The value of a place is the light where its average resident lives. Every census block counts with its people and has the light of the satellite pixel over its center.
+- Columns that begin with light come from the measured record. They are in nanowatts per square centimeter and steradian, and they compare well from year to year.
+- Columns that begin with long come from the long record, which joins older and newer satellites. It is coarser, so it only gives ranks. Use it for years before 2012.
+- In both records the rank is the share of all people in the country who live in a darker census tract in the same year. The quintile cuts it into fifths, and 5 is the brightest.
+- The long record has no 2009, because the satellite of that year was blinded by the brightest third of the places.
+- Satellites do not see blue light well. Where a city changed its street lights to LEDs, the numbers can fall although the nights did not get darker.
+- Satellites do not see the light inside of homes.
+- The county names are those of 2020. A few older tracts lie in counties that no longer exist, and have no name.
 
 HOW TO OPEN IT
-- Excel: choose Data, then From Text/CSV, and set fips to Text. Otherwise the codes lose a zero at the start.
-- Python, all years: pd.concat(pd.read_csv(f, dtype={"fips": str}) for f in sorted(glob.glob("smoke-days-daily-*.csv")))
-- R, all years: readr::read_csv(Sys.glob("smoke-days-daily-*.csv"), col_types = readr::cols(fips = "c"))
+- Excel: choose Data, then From Text/CSV, and set tract to Text. Otherwise the codes lose a zero at the start.
+- Python, all years: pd.concat(pd.read_csv(f, dtype={"tract": str}) for f in sorted(glob.glob("light-tracts-2010-*.csv")))
+- R, all years: readr::read_csv(Sys.glob("light-tracts-2010-*.csv"), col_types = readr::cols(tract = "c"))
 
 WHERE IT COMES FROM
-- Smoke: Hazard Mapping System Fire and Smoke Product, NOAA National Environmental Satellite, Data, and Information Service.
-- People: centers of population of the block groups, 2020 census, U.S. Census Bureau.
-- How it was made and checked: https://omar-rosales.github.io/smoke-days/
+- Measured light: VIIRS Nighttime Lights V2.1 of the Earth Observation Group, Colorado School of Mines, at 500 m, from Zenodo, https://doi.org/10.5281/zenodo.17294744
+- Long record: Harmonized Nighttime Lights, 1992-2025, at 1 km, from Zenodo, https://doi.org/10.5281/zenodo.20558766
+- People and places: redistricting files of the 2000, 2010 and 2020 censuses, U.S. Census Bureau.
+- How it was made and checked: https://omar-rosales.github.io/light-at-night/
 
 HOW TO CITE IT
-Rosales O. Wildfire smoke by U.S. county and day, 2011 to 2026. 2026. Accessed December 19, 2026. https://omar-rosales.github.io/smoke-days/
+Rosales O. Outdoor light at night by U.S. census tract of 2010 and year, 1992 to 2025. 2026. Accessed December 19, 2026. https://omar-rosales.github.io/light-at-night/
+Please cite these as well:
+- Elvidge CD, Zhizhin M, Ghosh T, Hsu FC, Taneja J. Annual time series of global VIIRS nighttime lights derived from monthly averages: 2012 to 2019. Remote Sens. 2021;13(5):922. https://doi.org/10.3390/rs13050922
+- For the long record: Chiovelli G, Michalopoulos S, Papaioannou E, Regan T. Illuminating the Global South. Econ J. 2026. https://doi.org/10.1093/ej/ueaf134
 
 QUESTIONS
 Omar Rosales, omar.rosales@cuanschutz.edu
-https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/smoke
+column,what_it_means,unit_or_type,possible_values,example
+tract,The code of the census tract of 2010.,text with 11 digits,,08031000102
+state,"The state, in two letters.",text,the 50 states and DC,CO
+county,The name of the county in 2020.,text,,Denver County
+year,The year.,year,1992 to 2025,2020
+people,People who lived there in the census of 2010.,people,1 or more,3109
+light,"Light at night where the average resident lives, from the measured record.",nanowatts per square centimeter and steradian,"0 or more, for 2012 to 2024",35.9
+light_rank,"Share of all people in the country who lived in a darker census tract in that year, from the measured record.",percent,0 to 100,81.0
+light_quintile,That rank in fifths.,fifth of the people of the country,1 (darkest) to 5 (brightest),5
+long_rank,"The same rank from the long record, which is coarser.",percent,"0 to 100, for 1992 to 2025 without 2009",84.5
+long_quintile,That rank in fifths.,fifth of the people of the country,1 (darkest) to 5 (brightest),5
+tract,state,county,year,people,light,light_rank,light_quintile,long_rank,long_quintile
+01001020100,AL,Autauga County,2019,1912,3.9,16.5,1,24.0,2
+01001020200,AL,Autauga County,2019,2170,14.0,43.5,3,32.5,2
+01001020300,AL,Autauga County,2019,3373,9.7,32.5,2,36.0,2
+https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/light
