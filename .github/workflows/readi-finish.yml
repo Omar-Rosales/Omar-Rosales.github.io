@@ -19,7 +19,13 @@ jobs:
           cache-dependency-path: readi/model/requirements.txt
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: for run in $(cat readi/finish.txt); do gh run download $run --pattern "readi-*" --dir results; done
+        run: |
+          mkdir results
+          for run in $(cat readi/finish.txt); do
+            gh run download $run --pattern "readi-*" --dir "from-$run"
+            for d in "from-$run"/*; do [ -e "results/$(basename "$d")" ] || mv "$d" results/; done
+          done
+          ls results
       - run: |
           pip install --quiet -r readi/model/requirements.txt
           rm -rf readi/data/areas readi/data/ranks readi/data/states readi/data/counties readi/data/counties.gz
