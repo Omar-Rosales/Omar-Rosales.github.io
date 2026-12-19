@@ -1,0 +1,25 @@
+name: Make the outlines for the deprivation map
+on:
+  push:
+    branches: [readi-build]
+    paths: ["readi/outlines/shapes.py", ".github/workflows/readi-shapes.yml"]
+permissions:
+  contents: write
+jobs:
+  shapes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: readi/model/requirements.txt
+      - run: |
+          pip install --quiet -r readi/model/requirements.txt
+          python readi/outlines/shapes.py
+          du -sh readi/data/shapes
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add readi/data/shapes readi/data/names.json && git commit -q -m "Save the outlines of the census tracts"
+          git pull -q --rebase && git push -q
