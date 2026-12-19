@@ -26,6 +26,21 @@ jobs:
           python readi/model/finish.py results downloads | tee readi/checks.txt
           ls -l downloads
           du -sh readi/data/*
+          python readi/outlines/mend.py | tee -a readi/checks.txt
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
           git add -A readi/data readi/checks.txt && git commit -q -m "Save the index for every release"
           git pull -q --rebase && git push -q
+      # The files behind each release, so that a new one can be added without building the others again
+      - run: |
+          mkdir -p parts
+          for y in $(ls results/*/facts-*.json | sed -E 's/.*facts-([0-9]+).json/\1/' | sort -u); do
+            (cd "$(dirname "$(ls results/*/facts-$y.json | tail -1)")" && zip -q -j "$GITHUB_WORKSPACE/parts/build-$y.zip" *-$y.csv.gz facts-$y.json)
+          done
+          ls -l parts
+      - uses: actions/upload-artifact@v6
+        with:
+          name: for-the-release
+          path: |
+            downloads
+            parts
+          retention-days: 14
