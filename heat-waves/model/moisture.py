@@ -5,12 +5,12 @@ the Midwest in 2012 and 2014. Two or three airports can be wrong as well, but no
 So every airport is compared with gridMET month by month. Its own usual difference and its own slow drift, which come
 from its instruments, are taken out. What neighboring airports then have in common is the error of the grid.
 
-    python places.py airports.csv      takes the squares at the airports too
-    python build.py 1979 2026          writes gridMET's moisture there for every day
-    python moisture.py airports.csv    writes places/moisture.csv.gz
-    python build.py 2010 2026          uses it
+    python places.py places/airports.csv      takes the squares at the airports too
+    python build.py 1979 2026                 writes gridMET's moisture there for every day
+    python moisture.py places/airports.csv    writes places/moisture.csv.gz
+    python build.py 2010 2026                 uses it
 
-airports.csv has the columns station, state, lat and lon. The dew points come from the Iowa Environmental Mesonet.
+The second step has to run without a moisture.csv.gz. The dew points come from the Iowa Environmental Mesonet.
 """
 import io
 import sys

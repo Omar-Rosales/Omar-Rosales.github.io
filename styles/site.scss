@@ -363,7 +363,7 @@ main .tryit .more, main .shelf .made a, main .shelf .jump a { color: #fff; text-
 .offers .links { align-items: baseline; margin-top: 12px; } .offers p.where { margin-top: 10px; }
 button.more { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: inherit; text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; } button.more:hover { color: var(--teal-text); } button.more:disabled { cursor: default; opacity: .6; }
 // Two small heat maps, then and now
-.thennow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px 22px; min-width: 0; }
+.thennow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 14px 22px; min-width: 0; }
 .thennow p { grid-column: 1 / -1; max-width: none; margin: 0; font-weight: 600; color: #fff; }
 .thennow figure { margin: 0; } .thennow img { display: block; width: 100%; height: auto; }
 .thennow figcaption, main:has(.facts) .thennow figcaption { margin: 8px 0 0; font-size: .97rem; line-height: 1.35; color: #e5e0f6; text-align: left; } .thennow b { display: block; font-weight: 600; color: #fff; }
