@@ -1,24 +1,25 @@
-localidades 110,239 places, 125,980,721 people, limit 26.1814 {'Bajo': 31615, 'Medio': 25294, 'Muy bajo': 24089, 'Alto': 15985, 'Muy alto': 13256}
-ageb 50,790 places, 98,932,031 people, limit 128.0143 {'Bajo': 14105, 'Medio': 13209, 'Muy bajo': 9292, 'Alto': 8274, 'Muy alto': 5910}
-2010 limit 40.9563 {'Muy bajo': (489, '65.1%'), 'Bajo': (633, '16.2%'), 'Medio': (628, '9.9%'), 'Alto': (508, '6.4%'), 'Muy alto': (198, '2.5%')}
-2015 limit 54.4459 {'Muy bajo': (447, '64.3%'), 'Bajo': (601, '16.1%'), 'Medio': (617, '10.2%'), 'Alto': (517, '5.9%'), 'Muy alto': (275, '3.6%')}
-2020 limit 63.8626 {'Muy bajo': (655, '71.1%'), 'Bajo': (530, '12.4%'), 'Medio': (494, '7.4%'), 'Alto': (586, '6.3%'), 'Muy alto': (204, '2.8%')}
-{'ageb': 0.298, 'municipios.gz': 0.179, 'mapa.gz': 0.262, 'downloads.json': 0.0, 'localidades': 0.519, 'index.json': 0.0} MB
-municipios 7,382 rows, 0.3 MB
-localidades 110,239 rows, 2.3 MB
-ageb 50,790 rows, 0.8 MB
-total 3356
--rw-r--r-- 1 runner runner  807314 Dec 19 10:10 marginacion-ageb-2020.zip
--rw-r--r-- 1 runner runner 2285580 Dec 19 10:10 marginacion-localidades-2020.zip
--rw-r--r-- 1 runner runner  334121 Dec 19 10:10 marginacion-municipios.zip
- M first/log.txt
- M indice-de-marginacion/data/ageb/01.gz
- M indice-de-marginacion/data/ageb/02.gz
- M indice-de-marginacion/data/ageb/03.gz
- M indice-de-marginacion/data/ageb/04.gz
- M indice-de-marginacion/data/ageb/05.gz
- M indice-de-marginacion/data/ageb/06.gz
- M indice-de-marginacion/data/ageb/07.gz
- M indice-de-marginacion/data/ageb/08.gz
- M indice-de-marginacion/data/ageb/09.gz
-https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/marginacion
+71 places, centers that count: {1985: 39, 1990: 40, 1995: 44, 2000: 50, 2005: 55, 2010: 60, 2015: 63, 2020: 65, 2025: 67, 2026: 67}
+1985 centers 39 average 157.5 min, 160.2 miles; middle 122.6 ; within an hour 32.8 % ; more than 4 hours 24.3 % ; no road 0.38 %
+1990 centers 40 average 141.2 min, 141.0 miles; middle 107.5 ; within an hour 35.0 % ; more than 4 hours 21.4 % ; no road 0.68 %
+2000 centers 50 average 113.6 min, 110.4 miles; middle 82.0 ; within an hour 40.8 % ; more than 4 hours 13.3 % ; no road 0.38 %
+2010 centers 60 average 90.8 min, 85.8 miles; middle 62.0 ; within an hour 49.0 % ; more than 4 hours 7.9 % ; no road 0.38 %
+2020 centers 65 average 81.6 min, 76.0 miles; middle 56.5 ; within an hour 51.9 % ; more than 4 hours 5.2 % ; no road 0.38 %
+2026 centers 67 average 80.9 min, 75.2 miles; middle 55.5 ; within an hour 52.4 % ; more than 4 hours 5.1 % ; no road 0.38 %
+{'tracts': 3.31} MB; {'counties.gz': 55650, 'zips.gz': 518499, 'downloads.json': 178, 'index.json': 14496}
+drive-times-tracts-2020 3,521,616 rows, 39.8 MB
+drive-times-tracts-2010 3,046,302 rows, 34.8 MB
+drive-times-tracts-2000 2,737,308 rows, 31.4 MB
+drive-times-zip-codes 1,406,958 rows, 14.8 MB
+drive-times-counties 132,006 rows, 0.5 MB
+total 118376
+-rw-r--r-- 1 runner runner   491961 Dec 19 11:37 drive-times-counties.zip
+-rw-r--r-- 1 runner runner 31369977 Dec 19 11:37 drive-times-tracts-2000.zip
+-rw-r--r-- 1 runner runner 34778025 Dec 19 11:37 drive-times-tracts-2010.zip
+-rw-r--r-- 1 runner runner 39765953 Dec 19 11:37 drive-times-tracts-2020.zip
+-rw-r--r-- 1 runner runner 14800246 Dec 19 11:37 drive-times-zip-codes.zip
+ M drive-times/data/counties.gz
+ M drive-times/data/downloads.json
+ M drive-times/data/tracts/2000/01.gz
+ M drive-times/data/tracts/2000/04.gz
+ M drive-times/data/tracts/2000/05.gz
+https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/tag/drive
