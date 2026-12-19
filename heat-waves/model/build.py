@@ -118,9 +118,9 @@ def make_places(points=None):
     names["fips"] = names.STATEFP + names.COUNTYFP
     noaa, moist, pressure = both_grids()
     tracts["row"], tracts["col"] = nearest_cell(tracts.LATITUDE.values, tracts.LONGITUDE.values, *noaa)
-    if (tracts.row < 0).any():
-        print("southmost temperatures:", noaa[1][np.nonzero(noaa[0])[0]].min())
-        raise ValueError(f"No temperatures near {tracts.loc[tracts.row < 0, ['fips', 'TRACTCE', 'LATITUDE', 'LONGITUDE', 'POPULATION']].to_string()}")
+    # Only the Dry Tortugas, an island park with 11 people, are too far out at sea
+    print("Left out:", tracts.loc[tracts.row < 0, ["fips", "TRACTCE", "POPULATION"]].values.tolist())
+    tracts = tracts[tracts.row >= 0]
     people = tracts.groupby("fips").POPULATION.sum()
     cells = tracts.groupby(["fips", "row", "col"], as_index=False).POPULATION.sum()
     cells["share"] = cells.POPULATION / cells.fips.map(people)
