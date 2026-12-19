@@ -1,0 +1,74 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          11           0           3          14
+/dev/root       145G   60G   85G  42% /
+/dev/root       145G   60G   85G  42% /
+4
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+/mnt/roads/us-northeast-streets.pbf 0.27 GB  /mnt/roads/us-northeast.pbf 1.82 GB  
+us-northeast: 382 s
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+/mnt/roads/us-midwest-streets.pbf 0.44 GB  /mnt/roads/us-midwest.pbf 2.56 GB  
+us-midwest: 4449 s
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+/mnt/roads/us-south-streets.pbf 0.81 GB  /mnt/roads/us-south.pbf 4.18 GB  
+us-south: 8285 s
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+/mnt/roads/us-west-streets.pbf 0.41 GB  /mnt/roads/us-west.pbf 3.45 GB  
+us-west: 9342 s
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+/mnt/roads/alaska-streets.pbf 0.01 GB  /mnt/roads/alaska.pbf 0.14 GB  
+alaska: 9366 s
+    osmosis_replication_timestamp=2026-12-18T21:21:19Z
+/mnt/roads/hawaii-streets.pbf 0.00 GB  /mnt/roads/hawaii.pbf 0.03 GB  
+hawaii: 9373 s
+merge: 9448 s
+1.67606 GB of ways
+places: 9520 s
+            places     people
+kind                         
+tract-2000   65174  281421906
+tract-2010   72531  308745538
+tract-2020   83848  331449281
+zip          33499  331440751
+71 places of cancer centers
+origins: 9530 s
+13913314 streets
+33643335 edges, 0 nodes without a place
+27920355 points
+15 networks with 1,000 points or more, the largest: 27515768 63667 24009 13356 6654 4460 4181 2887
+points in the country 10980305, in towns 6585161, in cities 10354889
+63028551 arcs
+places are 80 m from a street in the middle, 1305 m at 99%, 1000000000 m at most
+255052 origins x 71 centers
+	Command being timed: "/mnt/roads/roads /mnt/roads/ways.pbf results/origins.csv results/places.csv /mnt/roads/times.bin 4"
+	User time (seconds): 896.78
+	System time (seconds): 9.12
+	Percent of CPU this job got: 321%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:41.84
+	Maximum resident set size (kbytes): 9015100
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 4140092
+roads: 9812 s
+no road 1134 places with 4709261 people
+tract-2000 to any center: median 54.4 quarters [ 25.9 110.4] within 60 min 0.529
+tract-2010 to any center: median 54.8 quarters [ 26.9 110.2] within 60 min 0.528
+tract-2020 to any center: median 53.4 quarters [ 27.  108.5] within 60 min 0.536
+zip to any center: median 52.8 quarters [ 26.8 107.8] within 60 min 0.54
+total 62168
+-rw-r--r-- 1 runner runner 60305791 Dec 19 11:13 nci.npz
+-rw-r--r-- 1 runner runner  3339586 Dec 19 11:13 origins.csv.gz
+-rw-r--r-- 1 runner runner     5470 Dec 19 11:08 places.csv
+end: 9816 s
