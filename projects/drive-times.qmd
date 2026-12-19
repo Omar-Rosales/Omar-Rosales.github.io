@@ -37,10 +37,16 @@ I ran into this when I built drive-time zones for each diagnosis year in a [stud
 
 ## How it was checked
 
-DRIVE_CHECKED
+- The drives from all 9,511 census tracts of three states were compared with another router that many people use. Distances agree within a few percent. Drives under an hour agree within a few minutes, and longer ones are faster here, because the other router stays well below the speed limit everywhere.
+- A [published study](https://doi.org/10.1002/cncr.23229) found that 45% of the people of the 2000 census lived within an hour of a designated center. This tool gets 44% for the same people.
+- The number of centers matches the National Cancer Institute's own pages on five dates between 2008 and 2026.
+- Medicare's yearly files on hospitals were tested as a source for all places with radiation therapy. They turned out to be too unreliable, so the tool leaves them out.
+- The page and the Python version are tested against each other each time the site is updated.
 
 You can read [more about the checks and the limits](../drive-times/index.qmd#how-it-was-checked) on the tool's page.
 
 ## What it shows
 
-DRIVE_SHOWS
+In 1985, the average person lived 2 hours and 38 minutes by car from the closest designated center. Today it is 1 hour and 21 minutes. The share of the country within an hour went from 33% to 52%. Every year counts people where they lived in 2020, so the change comes from the centers alone.
+
+Utah and Colorado gained the most, when Salt Lake City got its center in 1986 and Denver in 1988. It can also go the other way. Florida had no designated center from the end of 1996, when the grant of the center in Miami ended, until Tampa got one in 1998. And 17 million people still live more than four hours away, 3 million of them in Louisiana.

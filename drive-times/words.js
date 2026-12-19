@@ -26,7 +26,7 @@ export const tractText = (name, minutes, miles, place) => `<b>Census tract ${nam
 export function changeText(c, place) {
   const before = c.from === null ? null : Math.round(c.from), now = c.to === null ? null : Math.round(c.to), who = `${THE(place.name)} in ${place.city}, ${place.state}, `.replace(/^t/, 'T');
   const then = before === null ? `Now there was a center that a road leads to, ${time(c.to)} away on average.` : now === null ? 'After that, no road led to a center.' : before === now ? `It was the closest one for ${Math.round(c.share)}% of the people, but the average drive stayed at ${time(now)}.` : `The average drive ${now < before ? 'fell' : 'rose'} from ${time(before)} to ${time(now)}.`;
-  return `${who}${c.came ? 'was designated.' : 'lost its designation.'} ${then}`;
+  return `${who}${c.came ? 'was designated.' : 'was no longer designated.'} ${then}`;
 }
 export function methods({ way, rule }) {
   const place = { county: 'county', zip: 'ZIP Code Tabulation Area', 2020: '2020 census tract', 2010: '2010 census tract', 2000: '2000 census tract' }[way];
