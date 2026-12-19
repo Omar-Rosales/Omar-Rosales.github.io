@@ -10,6 +10,7 @@ project:
     - "flu-forecast/index.qmd"
     - "heat-waves/index.qmd"
     - "deprivation-index/index.qmd"
+    - "smoke-days/index.qmd"
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
   resources:
@@ -31,6 +32,10 @@ project:
     - heat-waves/data/**
     - deprivation-index/*.js
     - deprivation-index/data/**
+    - places/*.js
+    - places/data/**
+    - smoke-days/*.js
+    - smoke-days/data/**
     - robots.txt
     - .nojekyll
 

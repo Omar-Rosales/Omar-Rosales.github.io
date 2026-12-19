@@ -14,7 +14,7 @@ const mean = v => v.reduce((a, b) => a + b, 0) / v.length, tenth = v => v.toFixe
 let bars, days = null, sheet, heat = null, hot = null;
 
 const page = new CountyPage({
-  base: new URL('data/', import.meta.url), home: '06067', measures, measure: 'medium', colors,
+  base: new URL('data/', import.meta.url), home: '06067', opens: 2020, measures, measure: 'medium', colors,
   show: (p, moving) => {
     const c = p.county, m = p.measure, b = p.book, open = y => y > b.whole ? b.through : null, done = p.values().filter(q => q.year <= b.whole), now = p.value();
     $('answer').innerHTML = say.answer(c.name, m, p.year, now, open(p.year)); $('records').textContent = say.records(m, done, now, p.year, p.national().find(q => q.year === p.year).value);
@@ -27,7 +27,7 @@ const page = new CountyPage({
 });
 
 // ---- the charts ----
-const yearly = () => ({ values: page.values(), other: page.national(), names: [page.county.name, 'Average American'], year: page.year, bars: true, color: '#d98a3d', strong: '#7a2f0d', text: (v, axis) => axis ? String(v) : String(Math.round(v)), least: 4, title: 'Days' });
+const yearly = names => ({ values: page.values(), other: page.national(), names, year: page.year, bars: true, color: '#d98a3d', strong: '#7a2f0d', text: (v, axis) => axis ? String(v) : String(Math.round(v)), least: 4, title: 'Days' });
 page.charts.push(() => { bars = chart('years-chart', overTime, yearly(), w => w < 460 ? 260 : 290, `Bar chart of the days of ${MEASURES[page.measure].short} over ${full(page.county)}: ${page.values().map(q => `${q.value} in ${q.year}`).join(', ')}.`); });
 async function loadDays() {
   const c = page.county, year = page.year; let all; try { all = await page.store.bytes(`days/counties/${year}.gz`); } catch (error) { console.error(error); return; }
@@ -52,7 +52,7 @@ $('years-chart').onpointerleave = leave($('yeartip')); $('years-chart').onclick 
 $('days').onpointermove = e => { const box = $('days').getBoundingClientRect(), d = sheet?.find(e.clientX - box.left, e.clientY - box.top); if (!d) return tip($('daytip'), ''); const c = days.codes[d.i]; tip($('daytip'), `<b>${say.dayText(days.year, d.i)}</b><br>${c === undefined ? 'Not there yet' : c > 3 ? 'No file from NOAA' : c ? `${NAMES[c]} smoke` : NAMES[0]}${hot?.[d.i] ? '<br>A hot day' : ''}`, d.x, d.y); };
 $('days').onpointerleave = leave($('daytip'));
 
-busy('saveyears', () => picture(overTime, yearly(), { title: `Wildfire smoke over ${full(page.county)}`, about: `Days a year with ${MEASURES[page.measure].short} overhead, as seen from satellites.${page.yearList().at(-1) > page.book.whole ? ` ${page.yearList().at(-1)} is counted through ${say.through(page.book.through)}.` : ''}`, source: say.SOURCE }, `smoke days ${full(page.county)}`));
+busy('saveyears', () => picture(overTime, yearly([page.county.name, 'Average American']), { title: `Wildfire smoke over ${full(page.county)}`, about: `Days a year with ${MEASURES[page.measure].short} overhead, as seen from satellites.${page.yearList().at(-1) > page.book.whole ? ` ${page.yearList().at(-1)} is counted through ${say.through(page.book.through)}.` : ''}`, source: say.SOURCE }, `smoke days ${full(page.county)}`));
 busy('savedays', () => picture(calendarWithLegend, yearData(), { title: `Wildfire smoke over ${full(page.county)} in ${page.year}`, about: 'The densest smoke overhead that at least half of its people were under, day by day.', source: say.SOURCE }, `smoke ${full(page.county)} ${page.year}`));
 busy('savenumbers', () => handOver(fileName(`smoke days ${full(page.county)}`, '.csv'), toCsv([['fips', 'county', 'year', 'smoke_days', 'heavy_smoke_days', 'any_smoke_days'], ...page.yearList().map(y => [page.county.fips, full(page.county), y, ...['medium', 'heavy', 'any'].map(l => page.value(y, page.county, l))].map(String))])));
 

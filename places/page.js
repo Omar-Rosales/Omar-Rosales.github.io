@@ -16,7 +16,7 @@ export function ramp(stops) {
 export const full = c => `${c.name}, ${c.state}`;
 const NOTHING = '#6b6396';
 
-// config: { base, home, measures: { key: { paint(value) => 0 to 1, scale: [[percent, text]] } }, measure, colors, show(page), tract(page, id, value), place(page, county, value), map(page), country(page), heading(page) }
+// config: { base, home, opens (the year to begin with), measures: { key: { paint(value) => 0 to 1, scale: [[percent, text]] } }, measure, colors, show(page), tract(page, id, value), place(page, county, value), map(page), country(page), heading(page) }
 export class CountyPage {
   constructor(config) { Object.assign(this, config); this.store = new Store(config.base); this.view = 'county'; this.loaded = null; this.charts = []; }
 
@@ -25,7 +25,7 @@ export class CountyPage {
     const [book, list, pack] = await Promise.all([this.store.json('index.json'), counties(), this.store.pack('counties.gz')]);
     this.book = book; this.counts = pack; this.where = new Map(list.ids.map((f, i) => [f, i]));
     this.counties = list.ids.map((fips, i) => ({ i, fips, name: list.names[i], people: list.people[i], state: STATES[fips.slice(0, 2)][0], stateName: STATES[fips.slice(0, 2)][1], k: pack.find(fips) }));
-    this.year = this.latest(); this.county = this.counties[this.where.get(location.hash.slice(1)) ?? this.where.get(this.home)];
+    this.year = this.opens ?? this.latest(); this.county = this.counties[this.where.get(location.hash.slice(1)) ?? this.where.get(this.home)];
     this.map = new TractMap($('map'), v => v === undefined || v === null ? NOTHING : this.colorOf(v)); this.years = new Years(this.yearList(), this.year, (y, moving) => this.setYear(y, moving));
     const full0 = () => full(this.county);
     this.finder = new Finder($('county'), $('options'), { items: this.counties.map(c => ({ name: c.name, more: c.stateName, also: c.state, weight: c.people })), choose: i => this.choose(i), now: full0, code: async q => {
