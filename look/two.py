@@ -12,7 +12,7 @@ parts = []
 for y in range(1991, 2025):
     try:
         if y <= 2010:
-            a = web.get(f"https://data.nber.org/pos/{y}/desc_pos{y}.txt", timeout=60); labels = [(m[1], m[2].strip().lower()) for l in a.text.splitlines() if (m := re.match(r"\s+(\w+)\s+(?:str\d+|float|double|byte|int|long)\s+\S+\s+(.*)$", l))]
+            a = web.get(f"https://data.nber.org/pos/{y}/desc_pos{y}.txt", timeout=60); labels = [(m[1], m[2].strip().lower()) for l in a.text.splitlines() if (m := re.match(r"\s*(\w+)\s+(?:str\d+|float|double|byte|int|long)\s+\S+\s+(.*)$", l))]
             names = {}
             for k, p in OLD.items():
                 hit = [c for c, t in labels if re.search(p, t)]
