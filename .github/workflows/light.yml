@@ -1,0 +1,30 @@
+name: Light at night
+on:
+  push:
+    branches: [readi-build]
+    paths: ["light/run.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN=$(cat light/run.txt)
+          until [ "$(gh run view $RUN --json status -q .status)" = completed ]; do sleep 30; done
+          gh run download $RUN -n blocks -D blocks-data; ls -l blocks-data
+          pip install --quiet rasterio numpy requests
+          python light/build.py blocks-data results 2>&1 | tee light/log.txt
+      - if: always()
+        run: |
+          mkdir -p light/raw; cp results/* light/raw/; ls -l light/raw
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add light; git commit -q -m "Save the light at night of every place"; git pull -q --rebase; git push -q
