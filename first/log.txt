@@ -1,81 +1,108 @@
 ## chromium, pages as they are
-  smoke-days 2.5 s, 51 asked, twice [] 0 KB, 0 warnings
-  drive-times 2.4 s, 50 asked, twice [] 0 KB, 0 warnings
-  light-at-night 2.4 s, 48 asked, twice [] 0 KB, 0 warnings
-  deprivation-index 2.2 s, 43 asked, twice [] 0 KB, 0 warnings
-  heat-waves 2.8 s, 41 asked, twice [] 0 KB, 0 warnings
-  indice-de-marginacion 2.2 s, 45 asked, twice [] 0 KB, 0 warnings
-  hot-spots 3.0 s, 51 asked, twice [] 0 KB, 0 warnings
-  tract-converter 2.4 s, 47 asked, twice [] 0 KB, 0 warnings
-## chromium, pages no crossorigin
-  smoke-days 2.4 s, 51 asked, twice [] 0 KB, 6 warnings
-  drive-times 2.4 s, 50 asked, twice [] 0 KB, 6 warnings
-  light-at-night 2.4 s, 48 asked, twice [] 0 KB, 6 warnings
-  deprivation-index 2.2 s, 43 asked, twice [] 0 KB, 4 warnings
-  heat-waves 2.8 s, 41 asked, twice [] 0 KB, 4 warnings
-  indice-de-marginacion 2.3 s, 45 asked, twice [] 0 KB, 6 warnings
-  hot-spots 3.0 s, 51 asked, twice [] 0 KB, 4 warnings
-  tract-converter 2.4 s, 47 asked, twice [] 0 KB, 4 warnings
+  smoke-days 2.5 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 2.4 s, 50 asked, twice [] 0 KB, 0 warnings []
+  light-at-night 2.4 s, 48 asked, twice [] 0 KB, 0 warnings []
+  deprivation-index 2.2 s, 43 asked, twice [] 0 KB, 0 warnings []
+  heat-waves 2.8 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 2.3 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 2.7 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 2.4 s, 47 asked, twice [] 0 KB, 0 warnings []
+## chromium, pages early
+  smoke-days 2.5 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 2.4 s, 50 asked, twice [] 0 KB, 0 warnings []
+  light-at-night 2.4 s, 48 asked, twice [] 0 KB, 0 warnings []
+  deprivation-index 2.2 s, 43 asked, twice [] 0 KB, 0 warnings []
+  heat-waves 2.8 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 2.3 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 3.0 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 2.4 s, 47 asked, twice [] 0 KB, 0 warnings []
 ## chromium, pages no preload
-  smoke-days 2.5 s, 51 asked, twice [] 0 KB, 0 warnings
-  drive-times 2.5 s, 50 asked, twice [] 0 KB, 0 warnings
-  light-at-night 2.8 s, 48 asked, twice [] 0 KB, 0 warnings
-  deprivation-index 2.8 s, 43 asked, twice [] 0 KB, 0 warnings
-  heat-waves 2.8 s, 41 asked, twice [] 0 KB, 0 warnings
-  indice-de-marginacion 2.4 s, 45 asked, twice [] 0 KB, 0 warnings
-  hot-spots 3.0 s, 51 asked, twice [] 0 KB, 0 warnings
-  tract-converter 2.9 s, 47 asked, twice [] 0 KB, 0 warnings
+  smoke-days 2.9 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 2.9 s, 50 asked, twice [] 0 KB, 0 warnings []
+  light-at-night 2.8 s, 48 asked, twice [] 0 KB, 0 warnings []
+  deprivation-index 2.8 s, 43 asked, twice [] 0 KB, 0 warnings []
+  heat-waves 2.8 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 2.4 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 3.0 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 3.0 s, 47 asked, twice [] 0 KB, 0 warnings []
+## chromium, pages early
+  smoke-days 2.4 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 2.4 s, 50 asked, twice [] 0 KB, 0 warnings []
+  light-at-night 2.4 s, 48 asked, twice [] 0 KB, 0 warnings []
+  deprivation-index 2.2 s, 43 asked, twice [] 0 KB, 0 warnings []
+  heat-waves 2.8 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 2.3 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 3.0 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 2.4 s, 47 asked, twice [] 0 KB, 0 warnings []
 ## firefox, pages as they are
-  smoke-days 1.8 s, 51 asked, twice [] 0 KB, 0 warnings
-  drive-times 1.7 s, 50 asked, twice [] 0 KB, 0 warnings
-  light-at-night 1.7 s, 48 asked, twice [] 0 KB, 0 warnings
-  deprivation-index 1.6 s, 43 asked, twice [] 0 KB, 0 warnings
-  heat-waves 2.2 s, 41 asked, twice [] 0 KB, 0 warnings
-  indice-de-marginacion 1.5 s, 45 asked, twice [] 0 KB, 0 warnings
-  hot-spots 2.0 s, 51 asked, twice [] 0 KB, 0 warnings
-  tract-converter 1.6 s, 47 asked, twice [] 0 KB, 0 warnings
-## firefox, pages no crossorigin
-  smoke-days 1.7 s, 51 asked, twice [] 0 KB, 0 warnings
-  drive-times 1.7 s, 50 asked, twice [] 0 KB, 0 warnings
-  light-at-night 1.6 s, 48 asked, twice [] 0 KB, 0 warnings
-  deprivation-index 1.6 s, 43 asked, twice [] 0 KB, 0 warnings
-  heat-waves 2.1 s, 41 asked, twice [] 0 KB, 0 warnings
-  indice-de-marginacion 1.4 s, 45 asked, twice [] 0 KB, 0 warnings
-  hot-spots 2.3 s, 51 asked, twice [] 0 KB, 0 warnings
-  tract-converter 1.5 s, 47 asked, twice [] 0 KB, 0 warnings
+  smoke-days 1.8 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 1.7 s, 50 asked, twice [] 0 KB, 0 warnings []
+  light-at-night 1.6 s, 48 asked, twice [] 0 KB, 0 warnings []
+  deprivation-index 1.6 s, 43 asked, twice [] 0 KB, 0 warnings []
+  heat-waves 2.2 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 1.5 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 2.4 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 1.5 s, 47 asked, twice [] 0 KB, 0 warnings []
+## firefox, pages early
+  smoke-days 1.7 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 1.6 s, 50 asked, twice [] 0 KB, 0 warnings []
+  light-at-night 1.6 s, 48 asked, twice [] 0 KB, 0 warnings []
+  deprivation-index 1.5 s, 43 asked, twice [] 0 KB, 0 warnings []
+  heat-waves 2.1 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 1.4 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 2.3 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 1.5 s, 47 asked, twice [] 0 KB, 0 warnings []
 ## firefox, pages no preload
-  smoke-days 2.2 s, 51 asked, twice [] 0 KB, 0 warnings
-  drive-times 2.2 s, 50 asked, twice [] 0 KB, 0 warnings
-  light-at-night 2.1 s, 48 asked, twice [] 0 KB, 0 warnings
-  deprivation-index 1.6 s, 43 asked, twice [] 0 KB, 0 warnings
-  heat-waves 2.1 s, 41 asked, twice [] 0 KB, 0 warnings
-  indice-de-marginacion 1.5 s, 45 asked, twice [] 0 KB, 0 warnings
-  hot-spots 2.4 s, 51 asked, twice [] 0 KB, 0 warnings
-  tract-converter 1.6 s, 47 asked, twice [] 0 KB, 0 warnings
+  smoke-days 2.1 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 1.7 s, 50 asked, twice [] 0 KB, 0 warnings []
+  light-at-night 1.7 s, 48 asked, twice [] 0 KB, 0 warnings []
+  deprivation-index 1.6 s, 43 asked, twice [] 0 KB, 0 warnings []
+  heat-waves 2.1 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 1.4 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 2.3 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 2.1 s, 47 asked, twice [] 0 KB, 0 warnings []
+## firefox, pages early
+  smoke-days 1.7 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 1.6 s, 50 asked, twice [] 0 KB, 0 warnings []
+  light-at-night 1.6 s, 48 asked, twice [] 0 KB, 0 warnings []
+  deprivation-index 1.5 s, 43 asked, twice [] 0 KB, 0 warnings []
+  heat-waves 2.1 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 1.4 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 2.4 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 1.5 s, 47 asked, twice [] 0 KB, 0 warnings []
 ## webkit, pages as they are
-  smoke-days 2.4 s, 54 asked, twice ['/smoke-days/data/index.json', '/smoke-days/data/counties.gz', '/places/data/counties.gz'] 142 KB, 3 warnings
-  drive-times 2.4 s, 53 asked, twice ['/drive-times/data/index.json', '/drive-times/data/counties.gz', '/places/data/counties.gz'] 101 KB, 3 warnings
-  light-at-night 2.0 s, 51 asked, twice ['/light-at-night/data/index.json', '/light-at-night/data/counties.gz', '/places/data/counties.gz'] 167 KB, 3 warnings
-  deprivation-index 1.7 s, 45 asked, twice ['/deprivation-index/data/index.json', '/deprivation-index/data/counties.gz'] 106 KB, 2 warnings
-  heat-waves 2.0 s, 43 asked, twice ['/heat-waves/data/index.json', '/heat-waves/map.json'] 330 KB, 2 warnings
-  indice-de-marginacion 1.5 s, 48 asked, twice ['/indice-de-marginacion/data/municipios.gz', '/indice-de-marginacion/data/index.json', '/indice-de-marginacion/data/mapa.gz'] 431 KB, 3 warnings
-  hot-spots 2.6 s, 53 asked, twice ['/hot-spots/data/counties.gz', '/hot-spots/data/neighbors.gz'] 246 KB, 2 warnings
-  tract-converter 2.1 s, 49 asked, twice ['/tract-converter/data/index.json', '/places/data/counties.gz'] 30 KB, 2 warnings
-## webkit, pages no crossorigin
-  smoke-days 1.8 s, 54 asked, twice ['/smoke-days/data/index.json', '/smoke-days/data/counties.gz', '/places/data/counties.gz'] 142 KB, 3 warnings
-  drive-times 2.3 s, 53 asked, twice ['/drive-times/data/index.json', '/drive-times/data/counties.gz', '/places/data/counties.gz'] 101 KB, 3 warnings
-  light-at-night 1.8 s, 51 asked, twice ['/light-at-night/data/index.json', '/light-at-night/data/counties.gz', '/places/data/counties.gz'] 167 KB, 3 warnings
-  deprivation-index 1.7 s, 45 asked, twice ['/deprivation-index/data/index.json', '/deprivation-index/data/counties.gz'] 106 KB, 2 warnings
-  heat-waves 2.0 s, 43 asked, twice ['/heat-waves/data/index.json', '/heat-waves/map.json'] 330 KB, 2 warnings
-  indice-de-marginacion 1.5 s, 48 asked, twice ['/indice-de-marginacion/data/municipios.gz', '/indice-de-marginacion/data/mapa.gz', '/indice-de-marginacion/data/index.json'] 431 KB, 3 warnings
-  hot-spots 2.6 s, 53 asked, twice ['/hot-spots/data/counties.gz', '/hot-spots/data/neighbors.gz'] 246 KB, 2 warnings
-  tract-converter 2.1 s, 49 asked, twice ['/tract-converter/data/index.json', '/places/data/counties.gz'] 30 KB, 2 warnings
+  smoke-days 2.4 s, 54 asked, twice ['/smoke-days/data/index.json', '/smoke-days/data/counties.gz', '/places/data/counties.gz'] 142 KB, 3 warnings []
+  drive-times 3.0 s, 53 asked, twice ['/drive-times/data/index.json', '/drive-times/data/counties.gz', '/places/data/counties.gz'] 101 KB, 3 warnings []
+  light-at-night 2.0 s, 51 asked, twice ['/light-at-night/data/index.json', '/light-at-night/data/counties.gz', '/places/data/counties.gz'] 167 KB, 3 warnings []
+  deprivation-index 1.8 s, 45 asked, twice ['/deprivation-index/data/index.json', '/deprivation-index/data/counties.gz'] 106 KB, 2 warnings []
+  heat-waves 2.0 s, 43 asked, twice ['/heat-waves/data/index.json', '/heat-waves/map.json'] 330 KB, 2 warnings []
+  indice-de-marginacion 1.5 s, 48 asked, twice ['/indice-de-marginacion/data/municipios.gz', '/indice-de-marginacion/data/index.json', '/indice-de-marginacion/data/mapa.gz'] 431 KB, 3 warnings []
+  hot-spots 2.7 s, 53 asked, twice ['/hot-spots/data/counties.gz', '/hot-spots/data/neighbors.gz'] 246 KB, 2 warnings []
+  tract-converter 1.8 s, 49 asked, twice ['/tract-converter/data/index.json', '/places/data/counties.gz'] 30 KB, 2 warnings []
+## webkit, pages early
+  smoke-days 1.8 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 1.8 s, 50 asked, twice [] 0 KB, 1 warnings ['ERROR ResizeObserver loop completed with undelivered notifications.']
+  light-at-night 1.7 s, 48 asked, twice [] 0 KB, 1 warnings ['ERROR ResizeObserver loop completed with undelivered notifications.']
+  deprivation-index 1.6 s, 43 asked, twice [] 0 KB, 1 warnings ['ERROR ResizeObserver loop completed with undelivered notifications.']
+  heat-waves 2.1 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 1.7 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 2.6 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 1.7 s, 47 asked, twice [] 0 KB, 0 warnings []
 ## webkit, pages no preload
-  smoke-days 2.2 s, 51 asked, twice [] 0 KB, 0 warnings
-  drive-times 2.2 s, 50 asked, twice [] 0 KB, 0 warnings
-  light-at-night 1.7 s, 48 asked, twice [] 0 KB, 0 warnings
-  deprivation-index 1.6 s, 43 asked, twice [] 0 KB, 0 warnings
-  heat-waves 2.1 s, 41 asked, twice [] 0 KB, 0 warnings
-  indice-de-marginacion 1.4 s, 45 asked, twice [] 0 KB, 0 warnings
-  hot-spots 2.6 s, 51 asked, twice [] 0 KB, 0 warnings
-  tract-converter 1.7 s, 47 asked, twice [] 0 KB, 0 warnings
+  smoke-days 2.2 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 2.2 s, 50 asked, twice [] 0 KB, 0 warnings []
+  light-at-night 1.7 s, 48 asked, twice [] 0 KB, 0 warnings []
+  deprivation-index 1.7 s, 43 asked, twice [] 0 KB, 0 warnings []
+  heat-waves 2.0 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 1.5 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 2.7 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 2.0 s, 47 asked, twice [] 0 KB, 0 warnings []
+## webkit, pages early
+  smoke-days 1.8 s, 51 asked, twice [] 0 KB, 0 warnings []
+  drive-times 1.8 s, 50 asked, twice [] 0 KB, 0 warnings []
+  light-at-night 1.7 s, 48 asked, twice [] 0 KB, 0 warnings []
+  deprivation-index 1.6 s, 43 asked, twice [] 0 KB, 1 warnings ['ERROR ResizeObserver loop completed with undelivered notifications.']
+  heat-waves 2.0 s, 41 asked, twice [] 0 KB, 0 warnings []
+  indice-de-marginacion 1.7 s, 45 asked, twice [] 0 KB, 0 warnings []
+  hot-spots 2.6 s, 51 asked, twice [] 0 KB, 0 warnings []
+  tract-converter 1.7 s, 47 asked, twice [] 0 KB, 0 warnings []
