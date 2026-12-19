@@ -6,6 +6,10 @@ on:
     branches: [readi-build]
     paths: ["readi/look.py"]
 
+permissions:
+  contents: read
+  actions: read
+
 jobs:
   look:
     runs-on: ubuntu-latest
@@ -19,4 +23,7 @@ jobs:
           cache-dependency-path: readi/model/requirements.txt
       - run: |
           pip install --quiet -r readi/model/requirements.txt
+          gh run download 50445241153 -n readi-2015 -D old
           python readi/look.py
+        env:
+          GH_TOKEN: ${{ github.token }}
