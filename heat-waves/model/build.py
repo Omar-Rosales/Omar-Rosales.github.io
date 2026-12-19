@@ -27,7 +27,8 @@ WORK = Path(os.environ.get("HEAT_WORK", HERE.parent.parent / "work"))
 TEMP = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
 NOAA = "https://noaa-nclimgrid-daily-pds.s3.amazonaws.com/access/grids/{0}/ncdd-{0}{1:02d}-grd-{2}.nc"
 GRIDMET = "https://www.northwestknowledge.net/metdata/data/{}.nc"
-HEIGHTS = "https://climate.northwestknowledge.net/METDATA/data/metdata_elevationdata.nc"
+# gridMET's own elevation file, from its THREDDS server and from the address on its website
+HEIGHTS = ("https://www.reacchpna.org/thredds/fileServer/MET/elev/metdata_elevationdata.nc", "https://climate.northwestknowledge.net/METDATA/data/metdata_elevationdata.nc")
 CENSUS = "https://www2.census.gov/geo/docs/"
 NOT_LOWER_48 = {"02", "15", "60", "66", "69", "72", "78"}
 
@@ -78,7 +79,11 @@ def both_grids():
     f, path = open_grid(get(GRIDMET.format("sph_2024")), "moist.nc")
     moist = ~np.ma.getmaskarray(f["specific_humidity"][0]), f["lat"][:].data.astype(float), f["lon"][:].data.astype(float)
     f.close(); path.unlink()
-    f, path = open_grid(get(HEIGHTS), "height.nc")
+    try:
+        heights = get(HEIGHTS[0], 2)
+    except RuntimeError:
+        heights = get(HEIGHTS[1])
+    f, path = open_grid(heights, "height.nc")
     print("heights:", {k: v.shape for k, v in f.variables.items()}, flush=True)
     height = np.ma.filled(np.squeeze(f["elevation"][:]).astype(float), np.nan)
     if height.shape == moist[0].shape[::-1] and height.shape != moist[0].shape:
