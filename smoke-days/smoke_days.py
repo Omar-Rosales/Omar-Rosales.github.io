@@ -263,7 +263,8 @@ def add_smoke(df, place, date, window=(0, 0), kind=None, census=None, source=SIT
     """Returns the table with eight new columns.
 
     place    the column with the codes: census tracts of 2000, 2010 or 2020, block groups, counties or ZIP codes
-    date     the column with the dates
+    date     the column with the dates, such as 2015-07-04, 7/4/2015 or 04JUL2015. The month comes first, unless more of the dates
+             make sense the other way around
     window   how many days before the date the window ends and begins. (0, 0) is the day itself, (0, 2) that day and the
              2 days before, and (1, 30) the 30 days before it
     kind     "tract", "block_group", "county" or "zip". It is worked out from the codes if you leave it out
