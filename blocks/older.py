@@ -14,14 +14,22 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build import BASE, STATES, unzip  # noqa: E402
+from build import BASE, STATES, unzip, web  # noqa: E402
 from build import get as get_now  # noqa: E402
 
 
 def get(url):
-    return get_now(url, 2)            # what does not come now is asked for again after the other states
+    try:
+        return get_now(url, 2)
+    except requests.RequestException:
+        # The website keeps a copy of its answers, and for a few files that copy is an error page. This asks for a fresh one.
+        answer = web.get(url, params={"fresh": int(time.time())}, timeout=600)
+        if answer.ok and answer.content.startswith(b"PK"):
+            return answer.content
+        raise                         # what does not come now is asked for again after the other states
 
 
 kept = {}
@@ -72,8 +80,9 @@ def main(blocks, folder):
         except Exception as error:
             rounds[st] = rounds.get(st, 0) + 1
             print(ab, "comes later,", str(error)[:80], flush=True)
-            if rounds[st] > 12:
-                raise
+            if rounds[st] > 6:
+                print(ab, "is left out", flush=True)
+                continue
             queue.append(st)
             time.sleep(60)
             continue
