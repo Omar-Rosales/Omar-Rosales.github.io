@@ -1,6 +1,6 @@
 // Reads the list that somebody brings, finds the codes and the dates in it, and adds the numbers of a tool to every row.
 // The list stays in the browser. Only the files for the places in it are asked for.
-import { readDate, table } from '../heat-waves/list.js';
+import { CHANGED, readDate, table } from '../heat-waves/list.js';
 import { censusOf, codeOf, digits, kindOf, yearOf } from '../deprivation-index/match.js';
 import { areas, counties, newer, zips } from './store.js';
 import { $, busy, copyText, handOver, option, toCsv } from './ui.js';
@@ -18,13 +18,16 @@ export const american = {
     if (k && k.level !== 'county') return { ways: ['2020', '2010', '2000'], level: 'tract', long: k.long, from: k.level };
     if (!full.slice(0, 2000).every(isZip) && full.slice(0, 2000).filter(isZip).length / Math.min(full.length, 2000) < .6) return null;
     // Five digits can be a county or a ZIP code. The title settles it, and without one the counties win only if nearly every code is one.
-    const share = full.slice(0, 2000).filter(v => known?.has(zipCode(v).code)).length / Math.min(full.length, 2000), zip = HEAD.zip.test(spaced(title)) ? true : /\b(fips|county|cnty|geo ?id)\b/i.test(spaced(title)) ? false : share < .97;
+    const share = full.slice(0, 2000).filter(v => known?.has(zipCode(v).code) || zipCode(v).code in COUNTIES).length / Math.min(full.length, 2000), zip = HEAD.zip.test(spaced(title)) ? true : /\b(fips|county|cnty|geo ?id)\b/i.test(spaced(title)) ? false : share < .97;
     return { ways: zip ? ['zip', 'county'] : ['county', 'zip'], level: 'five', share };
   },
-  code: (text, kind, way) => way === 'zip' ? zipCode(text) : way === 'county' ? codeOf(text, { level: 'county', long: 5 }) : kind.from === 'block_group' ? cutBlock(codeOf(text, { level: 'block_group', long: kind.long })) : codeOf(text, { level: 'tract', long: kind.long }),
+  code: (text, kind, way) => way === 'zip' ? zipCode(text) : way === 'county' ? oldCounty(codeOf(text, { level: 'county', long: 5 })) : kind.from === 'block_group' ? cutBlock(codeOf(text, { level: 'block_group', long: kind.long })) : codeOf(text, { level: 'tract', long: kind.long }),
   // Which census the tracts come from: the one that knows the most of them
   async census(codes) { const list = Object.fromEntries(await Promise.all([2000, 2010, 2020].map(async c => [c, await areas(c)]))), found = censusOf(codes.map(old), list); return { best: String(found.best), share: Object.fromEntries(Object.entries(found.share)) }; },
 };
+// Counties that changed, each with the county of 2020 that holds the same people
+const COUNTIES = { ...CHANGED, '02261': '02063', '02270': '02158' };
+const oldCounty = c => c.code in COUNTIES ? { ...c, code: COUNTIES[c.code] } : c;
 const cutBlock = c => c.code ? { ...c, code: c.code.slice(0, 11) } : c;
 // Connecticut has had planning regions instead of counties since 2022, but its tracts kept their six digits. Every other code stays as it is.
 let regions; export const loadRegions = async () => { regions ??= new Map((await areas(2020)).filter(c => c.startsWith('09')).map(c => [c.slice(5), c])); };

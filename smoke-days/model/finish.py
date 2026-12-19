@@ -5,6 +5,7 @@ python finish.py <folder with smoke-YEAR.npz and nation-YEAR.csv> <folder for th
 Years that are already in the folder of the page stay as they are, so an update only needs the newest year.
 """
 import csv
+import gzip
 import json
 import sys
 from datetime import date, timedelta
@@ -92,17 +93,16 @@ def share(page, out, tables, book):
         d.insert(1, "state", d[code].str[:2].map(STATES))
         d.insert(2, "county", d[code].str[:5].map(names))
         name = f"smoke-days-{level}"
-        sizes[name] = write_zip(out / f"{name}.zip", {f"{name}.csv": ("the data", d)}, dictionary(book_years(code, "county" if level == "counties" else "census tract"), {"fips": "06067", "tract": "06067001101", "state": "CA", "county": "Sacramento County", "year": 2020, "smoke_days": 56, "heavy_smoke_days": 35, "any_smoke_days": 84} if level == "counties" else d[d[code].str.startswith("06067") & (d.year == 2020)].iloc[0].to_dict()),
+        sizes[name] = write_zip(out / f"{name}.zip", {f"{name}.csv": ("the data", d)} if level == "counties" else {f"{name}-{y}.csv": ("the data", g) for y, g in d.groupby("year")}, dictionary(book_years(code, "county" if level == "counties" else "census tract"), {"fips": "06067", "tract": "06067001101", "state": "CA", "county": "Sacramento County", "year": 2020, "smoke_days": 56, "heavy_smoke_days": 35, "any_smoke_days": 84} if level == "counties" else d[d[code].str.startswith("06067") & (d.year == 2020)].iloc[0].to_dict()),
                                 title=f"Wildfire smoke days by U.S. {'county' if level == 'counties' else 'census tract'} and year, {book['first']} to {book['last']}", about=["How many days of each year a place was under wildfire smoke, as seen from satellites. One row is one place in one year."], know=know, sources=sources, path="smoke-days/", codes=[code])
         print(name, f"{len(d):,} rows, {sizes[name] / 1e6:.1f} MB")
     ids, parts = tables[page / "counties.gz"][0], []
     for y in years:
-        import gzip
         v = np.frombuffer(gzip.decompress((page / f"days/counties/{y}.gz").read_bytes()), np.uint8).reshape(len(ids), -1)
         i, d = np.nonzero((v > 0) & (v < 4))
         parts.append(pd.DataFrame({"fips": np.array(ids)[i], "date": (np.datetime64(f"{y}-01-01") + d).astype(str), "smoke": v[i, d]}))
     d, name = pd.concat(parts, ignore_index=True), "smoke-days-daily"
-    sizes[name] = write_zip(out / f"{name}.zip", {f"{name}.csv": ("the data", d)}, dictionary([("fips", "The Census code of the county.", "text with 5 digits", ""), ("date", "The day.", "date, as year-month-day", f"{book['first']}-01-01 to {book['through']}"), ("smoke", "The densest smoke that at least half of the people of the county were under.", "class", "1 = light, 2 = medium, 3 = heavy")], {"fips": "06067", "date": "2020-09-10", "smoke": 3}),
+    sizes[name] = write_zip(out / f"{name}.zip", {f"{name}-{y}.csv": ("the data", p) for y, p in zip(years, parts)}, dictionary([("fips", "The Census code of the county.", "text with 5 digits", ""), ("date", "The day.", "date, as year-month-day", f"{book['first']}-01-01 to {book['through']}"), ("smoke", "The densest smoke that at least half of the people of the county were under.", "class", "1 = light, 2 = medium, 3 = heavy")], {"fips": "06067", "date": "2020-09-10", "smoke": 3}),
                             title=f"Wildfire smoke by U.S. county and day, {book['first']} to {book['last']}", about=["Every county and day with wildfire smoke overhead, as seen from satellites. One row is one county on one day.", "A county and day that is not in the table had no smoke, or NOAA has no file for that day."], know=[*know[:3], f"NOAA has no file for these days: {', '.join(x for v in book['missing'].values() for x in v)}.", know[5]], sources=sources, path="smoke-days/", codes=["fips"])
     print(name, f"{len(d):,} rows, {sizes[name] / 1e6:.1f} MB")
     (page / "downloads.json").write_text(json.dumps(sizes))

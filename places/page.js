@@ -16,9 +16,9 @@ export function ramp(stops) {
 export const full = c => `${c.name}, ${c.state}`;
 const NOTHING = '#6b6396';
 
-// config: { base, home, opens (the year to begin with), measures: { key: { paint(value) => 0 to 1, scale: [[percent, text]] } }, measure, colors, show(page), tract(page, id, value), place(page, county, value), map(page), country(page), heading(page) }
+// config: { base, home, opens (the year to begin with), view ('county' or 'country'), measures: { key: { paint(value) => 0 to 1, scale: [[percent, text]] } }, measure, colors, show(page), tract(page, id, value), place(page, county, value), map(page), country(page), heading(page) }
 export class CountyPage {
-  constructor(config) { Object.assign(this, config); this.store = new Store(config.base); this.view = 'county'; this.loaded = null; this.charts = []; }
+  constructor(config) { Object.assign(this, { view: 'county' }, config); this.store = new Store(config.base); this.loaded = null; this.charts = []; }
 
   async start() {
     if (tooOld()) { $('answer').textContent = W.old; return; }
@@ -36,7 +36,7 @@ export class CountyPage {
     const m = $('measure'); if (m) m.onchange = () => this.setMeasure(m.value);
     new ResizeObserver(() => { if (this.view === 'county') this.map.draw(); else this.dots?.redraw(); this.draw(); }).observe($('heat'));
     addEventListener('hashchange', () => { const i = this.where.get(location.hash.slice(1)); if (i !== undefined) this.choose(i, false); });
-    this.legend(); await this.showCounty(); $('heat').classList.add('ready'); document.fonts?.ready.then(() => { forget(); this.draw(); });
+    this.legend(); if (this.view !== 'county') this.setView(this.view).catch(e => this.failed(e)); await this.showCounty(); $('heat').classList.add('ready'); document.fonts?.ready.then(() => { forget(); this.draw(); });
   }
   failed(error) { console.error(error); $('answer').textContent = W.notLoaded; }
 

@@ -1,0 +1,12 @@
+"""Puts the code that all Python versions share into each of them, so that people only need to save one file."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+TOOLS = {"smoke-days/smoke_days.py": "smoke-days/model/tool.py"}
+
+core = (ROOT / "places/core.py").read_text()
+for target, tool in TOOLS.items():
+    if (ROOT / tool).exists():
+        before, after = (ROOT / tool).read_text().split("# ---- core ----\n")
+        (ROOT / target).write_text(before + core + "\n\n" + after)
+        print(target)

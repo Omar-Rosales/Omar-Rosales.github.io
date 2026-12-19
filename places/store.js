@@ -25,6 +25,7 @@ export class Store {
 
 // What all tools about the United States share: the counties of 2020, the ZIP codes and the outlines of the tracts
 const site = new URL('../', import.meta.url), shared = new Store(new URL('places/data/', site)), other = new Store(new URL('deprivation-index/data/', site));
+export const readWith = get => { shared.get = other.get = get; };   // for the tests, which read the files from the disk
 export const counties = () => shared.json('counties.gz');                       // { ids, names, people }
 export const zips = () => shared.once('zips', async () => { const z = await shared.json('zips.gz'); let n = 0, map = new Map(); z.zip.forEach((step, i) => { n += step; map.set(String(n).padStart(5, '0'), z.tract[i]); }); return map; });   // ZIP code => the tract where most of its people live
 export const outlines = state => other.json(`shapes/2020/${state}.gz`);

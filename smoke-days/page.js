@@ -5,7 +5,7 @@ import { CountyPage, fillTable, full, ramp, tractName } from '../places/page.js'
 import { $, busy, chart, fileName, handOver, leave, picture, tip, toCsv } from '../places/ui.js';
 import { showDictionary } from '../assets/download.js';
 import { calendar, calendarWithLegend, NAMES } from './figure.js';
-import { cells, COLUMNS, count, firstOf, yearOfDay, yearsOf } from './match.js';
+import { addSmoke, cells, COLUMNS } from './match.js';
 import * as say from './words.js';
 
 const { MEASURES } = say, colors = ramp([[0, 56, 52, 108], [.2, 98, 86, 132], [.45, 158, 118, 126], [.7, 222, 156, 104], [1, 255, 226, 170]]);
@@ -14,7 +14,7 @@ const mean = v => v.reduce((a, b) => a + b, 0) / v.length, tenth = v => v.toFixe
 let bars, days = null, sheet, heat = null, hot = null;
 
 const page = new CountyPage({
-  base: new URL('data/', import.meta.url), home: '06067', opens: 2020, measures, measure: 'medium', colors,
+  base: new URL('data/', import.meta.url), home: '06067', opens: 2020, view: 'country', measures, measure: 'medium', colors,
   show: (p, moving) => {
     const c = p.county, m = p.measure, b = p.book, open = y => y > b.whole ? b.through : null, done = p.values().filter(q => q.year <= b.whole), now = p.value();
     $('answer').innerHTML = say.answer(c.name, m, p.year, now, open(p.year)); $('records').textContent = say.records(m, done, now, p.year, p.national().find(q => q.year === p.year).value);
@@ -58,34 +58,21 @@ busy('savenumbers', () => handOver(fileName(`smoke days ${full(page.county)}`, '
 
 // ---- your own list ----
 const windowOf = () => $('window').value.split(',').map(Number);
-const list = new ListTool({
+new ListTool({
   when: 'date', options: ['window'], file: 'list-with-smoke.csv', example: 'id,tract,admission_date\n1,06067001101,2020-09-12\n2,06067004004,2018-11-15\n3,06067007019,2021-08-24\n4,06067009318,2020-08-22\n5,06067005402,2019-07-04\n6,06067008702,2020-10-02',
   need: 'Every row needs a Census code or a ZIP code: 11 digits for a tract, 12 for a block group, 5 for a county or a ZIP code.', columns: () => COLUMNS,
-  async run({ rows, way, say: tell }) {
-    const span = windowOf(), { store, book, counts } = page, first = firstOf(book.first), last = Date.parse(book.through) / 864e5, tracts = way === 'county' ? null : await toTracts(rows, way), files = new Map(); let done = 0;
-    const need = rows.map((r, i) => {
-      if (r.note) return null; const id = tracts ? tracts[i] : r.code; if (!id) { r.note = 'code'; return null; } if (r.day - span[1] < first || r.day > last) { r.note = 'range'; return null; }
-      const place = tracts ? id.slice(0, 2) : 'counties'; for (const y of yearsOf(r.day, span)) files.set(`${place}/${y}`, null); if (tracts) files.set(`${place}/ids`, null); return { id, place };
-    });
-    const jobs = [...files.keys()], work = async () => { for (let k; (k = jobs.pop());) { const [place, y] = k.split('/'); files.set(k, y === 'ids' ? await store.pack(`tracts/2020/${place}.gz`) : await store.bytes(`days/${k}.gz`)); tell(`Reading file ${++done} of ${files.size}`); } }; await Promise.all(Array.from({ length: 6 }, work));
-    rows.forEach((r, i) => {
-      const n = need[i]; if (!n) return; const ids = n.place === 'counties' ? counts : files.get(`${n.place}/ids`), k = ids.find(n.id); if (k < 0) { r.note = 'code'; return; }
-      const level = d => { const y = yearOfDay(d), b = files.get(`${n.place}/${y}`); if (!b) return undefined; const size = b.length / ids.ids.length, at = d - firstOf(y); return at < size ? b[k * size + at] : undefined; };
-      Object.assign(r, count(r.day, span, level)); r.cells = cells(r);
-    });
-  },
+  run: ({ rows, way, say: tell }) => addSmoke({ rows, way, span: windowOf(), book: page.book, counts: page.counts, store: page.store, toTracts, tell }),
   head: () => ['Code', 'Smoke that day', 'Smoke days', 'Heavy days', 'Any smoke', 'From', 'To'], preview: r => [r.code, r.now === null ? '' : NAMES[r.now].replace('No smoke', 'None'), r.medium, r.heavy, r.any, ...cells(r).slice(4, 6)],
   summary: good => `${good.filter(r => r.medium).length.toLocaleString('en-US')} of them had medium or heavy smoke ${say.WINDOWS[$('window').value]}.`, methods: ({ way }) => say.methods({ way, window: $('window').value, through: page.book.through }),
 });
-void list;
 
 // ---- files to take along ----
 const FILES = 'https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/smoke/';
 for (const a of document.querySelectorAll('#files a')) a.href = `${FILES}${a.dataset.file}.zip`;
 page.store.json('downloads.json').then(sizes => { for (const a of document.querySelectorAll('#files a')) { const b = sizes[a.dataset.file]; if (b) a.nextElementSibling.textContent = b < 1e6 ? `${Math.round(b / 1e3)} KB` : `${(b / 1e6).toFixed(b < 1e7 ? 1 : 0)} MB`; } }).catch(() => {});
-$('dictionary').closest('details').addEventListener('toggle', () => showDictionary($('dictionary'), COLUMNS.slice(0, 0).concat([
+$('dictionary').closest('details').addEventListener('toggle', () => showDictionary($('dictionary'), [
   { column: 'fips or tract', meaning: 'The Census code of the county or the census tract, from the 2020 census.', unit: 'text', example: '06067' }, { column: 'state, county', meaning: 'The state in two letters and the name of the county.', unit: 'text', example: 'CA, Sacramento County' }, { column: 'year', meaning: 'The year. The newest one may not be over.', unit: 'year', values: '2011 or later', example: '2020' },
   { column: 'smoke_days', meaning: 'Days with medium or heavy smoke overhead.', unit: 'days', values: '0 to 366', example: '56' }, { column: 'heavy_smoke_days', meaning: 'Days with heavy smoke overhead. They are part of smoke_days.', unit: 'days', values: '0 to 366', example: '35' }, { column: 'any_smoke_days', meaning: 'Days with smoke of any density, light smoke included.', unit: 'days', values: '0 to 366', example: '84' },
   { column: 'date', meaning: 'The day, in the daily file.', unit: 'date, as year-month-day', example: '2020-09-10' }, { column: 'smoke', meaning: 'The densest smoke of that day, in the daily file.', unit: 'class', values: '1 = light, 2 = medium, 3 = heavy', example: '3' },
-])), { once: true });
+]), { once: true });
 page.start().catch(e => page.failed(e));

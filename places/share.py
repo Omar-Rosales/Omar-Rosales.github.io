@@ -16,11 +16,15 @@ def dictionary(rows, example):
 def read_me(title, about, files, know, sources, path, codes, also=(), table=None):
     day = date.today()
     today, first = f"{day:%B} {day.day}, {day.year}", table or next(iter(files))
+    many = sum(name.endswith(".csv") for name in files) > 1
+    every = first[:-8] + "*.csv" if many else first        # files that end with their year
     kinds, cols = ", ".join(f'"{c}": str' for c in codes), ", ".join(f'{c} = "c"' for c in codes)
-    lines = [title.upper(), "", *about, "", "THE FILES", *(f"- {name}: {what}" for name, what in files.items()), "- data-dictionary.csv: what every column means, with its unit, its possible values and an example", "- read-me.txt: this page", "",
+    named = [f"- {first} and the {len(files) - 1} like it: one file for each year, so that Excel can open them"] if many else [f"- {name}: {what}" for name, what in files.items()]
+    lines = [title.upper(), "", *about, "", "THE FILES", *named, "- data-dictionary.csv: what every column means, with its unit, its possible values and an example", "- read-me.txt: this page", "",
              "GOOD TO KNOW", *(f"- {k}" for k in know), "",
              "HOW TO OPEN IT", f"- Excel: choose Data, then From Text/CSV, and set {' and '.join(codes)} to Text. Otherwise the codes lose a zero at the start.",
-             f'- Python: pd.read_csv("{first}", dtype={{{kinds}}})', f'- R: readr::read_csv("{first}", col_types = readr::cols({cols}))', "",
+             *([f'- Python, all years: pd.concat(pd.read_csv(f, dtype={{{kinds}}}) for f in sorted(glob.glob("{every}")))', f'- R, all years: readr::read_csv(Sys.glob("{every}"), col_types = readr::cols({cols}))'] if many else
+               [f'- Python: pd.read_csv("{first}", dtype={{{kinds}}})', f'- R: readr::read_csv("{first}", col_types = readr::cols({cols}))']), "",
              "WHERE IT COMES FROM", *(f"- {s}" for s in sources), f"- How it was made and checked: {SITE}{path}", "",
              "HOW TO CITE IT", f"Rosales O. {title}. {day.year}. Accessed {today}. {SITE}{path}", *(["Please cite these as well:", *(f"- {a}" for a in also)] if also else []), "",
              "QUESTIONS", "Omar Rosales, omar.rosales@cuanschutz.edu", ""]
