@@ -60,6 +60,22 @@ test('NCI’s sample analyses', async () => {
   assert.deepEqual(black.segments.map(q => [q.from, q.to, q.apc.toFixed(2)]), [[2000, 2003, '0.65'], [2003, 2021, '-2.74']]);
 });
 
+test('the intervals of the joinpoints are those of Joinpoint', async () => {
+  const { series } = JSON.parse(fs.readFileSync(new URL('official.json', import.meta.url))); assert.ok(series.length > 3);
+  for (const s of series) { const r = await trend(s, { choose: s.places.length }); assert.deepEqual(r.places.map(p => [p.at, p.low, p.high]), s.places, s.name); }
+});
+
+test('rates that lie exactly on a line', async () => {
+  const years = Array.from({ length: 20 }, (_, i) => 2000 + i), made = f => ({ years, rates: years.map(f) });
+  for (const options of [{}, { choose: 'shuffle', draws: 99 }, { intervals: 'resampled', draws: 99 }, { phi: 'estimate' }, { scale: 'linear' }, { choose: 'data' }]) {
+    const flat = await trend(made(() => 5), options); assert.equal(flat.k, 0); assert.ok(Math.abs(flat.overall.aapc) < 1e-9 && flat.overall.low <= flat.overall.aapc && flat.overall.p > .99, JSON.stringify(options)); if (options.phi) assert.equal(flat.phi, 0);
+    if (options.scale === 'linear') continue; const down = await trend(made(y => 80 * .98 ** (y - 2000)), options); assert.equal(down.k, 0); near(down.overall.aapc, -2, 'slope'); near(down.overall.low, -2, 'low'); assert.ok(down.overall.p < 1e-9);
+  }
+  const bent = await trend(made(y => Math.exp(3 + .02 * (y - 2000) - .05 * Math.max(0, y - 2010)))); assert.deepEqual(bent.places, [{ at: 2010, low: 2009, high: 2011 }]);
+  const a = prepare(years, years.map(() => 5)), b = prepare(years, years.map(() => 7)), c = prepare(years, years.map((y, i) => 5 * Math.exp(.03 * i)));
+  assert.equal((await compare(a, b, { k: 0, draws: 99 })).p, 1); assert.ok((await compare(a, b, { test: 'same', k: 0, draws: 99 })).p < .05); assert.ok((await compare(a, c, { k: 0, draws: 99 })).p < .05);
+});
+
 test('the example on the page says what its title says', async () => {
   for (const g of EXAMPLE) {
     const { segments } = await fit(g.points.filter(p => p.year !== 2020));

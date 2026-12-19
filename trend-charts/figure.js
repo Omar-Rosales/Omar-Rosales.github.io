@@ -20,6 +20,7 @@ export const digitsOf = segments => { const big = Math.max(0, ...segments.filter
 
 const nice = x => { const p = 10 ** Math.floor(Math.log10(x)), m = x / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; };
 function rateScale(lo, hi, kind, most) {
+  if (!(hi - lo > 1e-6 * Math.abs(hi))) { const room = Math.abs(hi) * .1 || 1; lo -= room; hi += room; }      // the same rate in every year
   if (kind === 'log') {
     lo /= 1.04; hi *= 1.04;
     const sets = [[1], [1, 3], [1, 2, 5], [1, 2, 3, 5, 7], [1, 1.5, 2, 3, 4, 5, 6, 8], [1, 1.2, 1.4, 1.6, 1.8, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9]], a = Math.floor(Math.log10(lo)), b = Math.ceil(Math.log10(hi));

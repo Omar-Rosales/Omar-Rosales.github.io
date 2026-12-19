@@ -65,8 +65,8 @@ def temperatures(year, squares):
     """Daily high and low in °F from NOAA, days x squares, as far as NOAA has them
 
     NOAA's day ends in the morning of its date, as it does for the volunteers who read most of the thermometers. So the
-    high of July 5 in its files is nearly always the afternoon of July 4. Each record is moved to the day before, and
-    the last day of a year comes from January.
+    high of July 5 in its files is nearly always the afternoon of July 4, and each high is moved to the day before. The
+    low of July 5 is nearly always the morning of July 5, and stays. The last high of a year comes from January.
     """
     highs, lows = [], []
     for y, month in [(year, m) for m in range(1, 13)] + [(year + 1, 1)]:
@@ -90,7 +90,7 @@ def temperatures(year, squares):
         f.close(); path.unlink()
         if len(highs[-1]) < pd.Period(f"{y}-{month}").days_in_month:
             break
-    high, low = np.concatenate(highs)[1:], np.concatenate(lows)[1:]
+    high, low = np.concatenate(highs)[1:], np.concatenate(lows)
     n = min(len(high), len(low))
     return high[:n], low[:n]
 
