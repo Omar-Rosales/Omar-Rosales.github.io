@@ -4,12 +4,12 @@ A hot day has a heat index above the local limit. The limit is the value that on
 over from 1991 to 2020, summer being May to September. It is the same for every year, so a hot summer has more hot
 days than a mild one. Hot nights work the same way with the lowest temperature of the day.
 
-    python finish.py            works with every year that build.py has prepared
-    python finish.py 2026       renews only that year and keeps the limits that are already there
+    python finish.py        works with every year that build.py has prepared
+
+update.py uses the same steps to renew one year with the limits that are already there.
 """
 import gzip
 import json
-import sys
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 from scipy.sparse.csgraph import breadth_first_order, minimum_spanning_tree
 
-from build import WORK
+from build import PLACES, WORK
 from heat import heat_waves
 
 OUT = Path(__file__).parent.parent / "data"
@@ -83,50 +83,76 @@ def pack(values, lowest, order, parent):
 
 def zip_codes(counties):
     """Every ZIP code and its county as the steps from one to the next, which makes a small file"""
-    z = pd.read_csv(WORK / "zips.csv.gz", dtype={"zip": str, "fips": str}).sort_values("zip")
+    z = pd.read_csv(PLACES / "zips.csv.gz", dtype={"zip": str, "fips": str}).sort_values("zip")
     county = pd.Index(counties.fips).get_indexer(z.fips)
     assert (county >= 0).all()
     steps = lambda v: np.diff(v, prepend=0).tolist()
     (OUT / "zips.json").write_text(json.dumps(dict(zip=steps(z.zip.astype(int).values), county=steps(county)), separators=(",", ":")))
 
 
-def main(only=None):
-    counties = pd.read_csv(WORK / "counties.csv", dtype={"fips": str})
-    years = sorted(int(p.stem) for p in (WORK / "days").glob("*.npz"))
-    if only is None:
-        limits, chain = find_limits(), {}
-        for state, k in counties.groupby("state").groups.items():
-            order, parent = likeness(k.values)
-            chain[state] = dict(first=int(k[0]), order=order, parent=parent)
-        book = dict(first=years[0], baseline=[BASE[0], BASE[-1]], measures=MEASURES, states=chain,
-                    counties=[[c.fips, c.name_, c.state, int(c.people), *map(int, l)] for c, l in zip(counties.rename(columns={"name": "name_"}).itertuples(), limits)])
-        table = np.zeros((len(counties), len(years), len(MEASURES)), "u1")
-        zip_codes(counties)
-    else:
-        book = json.loads((OUT / "index.json").read_text())
-        limits = np.array([c[4:8] for c in book["counties"]])
-        have = book["last"] - book["first"] + 1
-        table = np.stack([np.frombuffer(gzip.decompress((OUT / "summers" / f"{m}.gz").read_bytes()), "u1").reshape(len(counties), have) for m in MEASURES], 2)
-        years = [only]
-        if only > book["last"]:
-            table = np.pad(table, ((0, 0), (0, only - book["last"]), (0, 0)))
-    for y in years:
-        heat, low = days(y)
-        found, bits = one_summer(summer(heat, y), summer(low, y), limits)
-        table[:, y - book["first"]] = found
-        for state, s in book["states"].items():
-            k = np.arange(s["first"], s["first"] + len(s["order"]))
-            save(OUT / "days" / str(y) / f"{state}.gz", pack(heat[:, k], 10, s["order"], s["parent"]) + pack(low[:, k], -28, s["order"], s["parent"]) + bits[:, k].T.tobytes())
-    book["last"] = book["first"] + table.shape[1] - 1
-    if book["last"] in years:
-        book["through"] = str(date(book["last"], 1, 1) + timedelta(len(days(book["last"])[0]) - 1))
+def write_days(year, heat, low, bits, states):
+    """The daily numbers of a year, one file for each state"""
+    for state, s in states.items():
+        k = np.arange(s["first"], s["first"] + len(s["order"]))
+        save(OUT / "days" / str(year) / f"{state}.gz", pack(heat[:, k], 10, s["order"], s["parent"]) + pack(low[:, k], -28, s["order"], s["parent"]) + bits[:, k].T.tobytes())
+
+
+def write_summers(table, states):
+    """Every summer of the closed years: one file for each measure and one for each state"""
     for i, m in enumerate(MEASURES):
         save(OUT / "summers" / f"{m}.gz", table[:, :, i].tobytes())
-    for state, s in book["states"].items():
+    for state, s in states.items():
         save(OUT / "counties" / f"{state}.gz", table[s["first"]:s["first"] + len(s["order"])].tobytes())
+
+
+def write_book(book):
     (OUT / "index.json").write_text(json.dumps(book, separators=(",", ":"), ensure_ascii=False))
-    print(f"{book['first']} to {book['last']}, through {book['through']}, {len(counties)} counties")
+
+
+def everything():
+    """Limits, summers and days of every year that build.py has prepared. The newest year stays open."""
+    counties = pd.read_csv(PLACES / "counties.csv", dtype={"fips": str})
+    years = sorted(int(p.stem) for p in (WORK / "days").glob("*.npz"))
+    limits, chain = find_limits(), {}
+    for state, k in counties.groupby("state").groups.items():
+        order, parent = likeness(k.values)
+        chain[state] = dict(first=int(k[0]), order=order, parent=parent)
+    book = dict(first=years[0], last=years[-2], baseline=[BASE[0], BASE[-1]], measures=MEASURES, states=chain,
+                counties=[[f, name, state, int(people), *map(int, l)] for f, people, state, name, l in zip(counties.fips, counties.people, counties.state, counties.name, limits)])
+    table = []
+    for y in years[:-1]:
+        heat, low = days(y)
+        found, bits = one_summer(summer(heat, y), summer(low, y), limits)
+        table.append(found)
+        write_days(y, heat, low, bits, chain)
+    write_summers(np.stack(table, 1), chain)
+    write_book(book)
+    zip_codes(counties)
+    renew(years[-1], False)
+
+
+def renew(year, closed):
+    """Writes one year again with the limits that are there. A closed year goes in with all the others."""
+    book = json.loads((OUT / "index.json").read_text())
+    limits = np.array([c[4:8] for c in book["counties"]])
+    heat, low = days(year)
+    found, bits = one_summer(summer(heat, year), summer(low, year), limits)
+    write_days(year, heat, low, bits, book["states"])
+    if closed:
+        n, have = len(limits), book["last"] - book["first"] + 1
+        table = np.stack([np.frombuffer(gzip.decompress((OUT / "summers" / f"{m}.gz").read_bytes()), "u1").reshape(n, have) for m in MEASURES], 2)
+        if year == book["last"] + 1:
+            table, book["last"] = np.concatenate([table, found[:, None]], 1), year
+        else:
+            table = table.copy()
+            table[:, year - book["first"]] = found
+        write_summers(table, book["states"])
+        write_book(book)
+    else:
+        save(OUT / "now.gz", found.tobytes())
+        (OUT / "now.json").write_text(json.dumps(dict(year=year, through=str(date(year, 1, 1) + timedelta(len(heat) - 1)))))
+    print(year, "closed" if closed else "open", len(heat), "days")
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else None)
+    everything()
