@@ -1,6 +1,6 @@
 ---
 pagetitle: "Tools"
-description: "Free tools, data and Python code for health research. Add heat waves, wildfire smoke, light at night or deprivation to your own data, find hot spots, adjust rates for age, chart trends and follow the flu."
+description: "Free tools, data and Python code for health research. Add heat waves, wildfire smoke, light at night or deprivation to your own data, move numbers between census tracts, find hot spots, adjust rates for age, chart trends and follow the flu."
 image: assets/img/heat-waves-card.png
 image-alt: "Two maps of the United States made of glowing dots. The map of the last 20 summers is much brighter than the map of the 1980s and 1990s."
 html-math-method: plain
@@ -12,7 +12,7 @@ html-math-method: plain
 <p class="lede">Free tools, data and code for health research. The tools open in your browser, with nothing to install and no account to make.</p></div>
 </div>
 <nav class="wrap toolindex" aria-label="All tools">
-<div><h2>Add to your data</h2><ul><li><a href="heat-waves/index.html">Heat wave finder</a></li><li><a href="smoke-days/index.html">Smoke day finder</a></li><li><a href="light-at-night/index.html">Light at night finder</a></li><li><a href="deprivation-index/index.html">Deprivation index</a></li></ul></div>
+<div><h2>Add to your data</h2><ul><li><a href="heat-waves/index.html">Heat wave finder</a></li><li><a href="smoke-days/index.html">Smoke day finder</a></li><li><a href="light-at-night/index.html">Light at night finder</a></li><li><a href="deprivation-index/index.html">Deprivation index</a></li><li><a href="tract-converter/index.html">Census tract converter</a></li></ul></div>
 <div><h2>Work with your numbers</h2><ul><li><a href="rate-calculator/index.html">Rate calculator</a></li><li><a href="trend-charts/index.html">Trend chart maker</a></li><li><a href="hot-spots/index.html">Hot spot tracker</a></li></ul></div>
 <div><h2>Look ahead</h2><ul><li><a href="flu-forecast/index.html">Flu forecast</a></li></ul></div>
 <div><h2>Take with you</h2><ul><li><a href="#data">Data to download</a></li><li><a href="#code">Python code</a></li></ul></div>
@@ -61,6 +61,16 @@ html-math-method: plain
 <div class="picture"><figure class="tractmap"><img src="assets/img/deprivation-map.webp" alt="Map of the census tracts of Harris County, Texas. The least deprived ones form a wedge from the west to the center, and the most deprived ones lie north and east of it." width="1038" height="768" loading="lazy"><figcaption>Harris County, Texas, 2020 to 2024. Yellow tracts are among the most deprived in the country.</figcaption></figure></div>
 <div class="go"><p class="actions"><a class="btn-main" href="deprivation-index/index.html">Open the deprivation index</a></p>
 <p class="made"><a href="projects/deprivation-index.html">How it was made</a></p></div>
+</section>
+<section aria-labelledby="t-tracts">
+<div class="say">
+<h3 id="t-tracts">Census tract converter</h3>
+<p>Census tracts are redrawn every ten years. This moves your numbers to the tracts of another census.</p>
+<dl><div><dt>You bring</dt><dd>Counts or rates by tract, or a list of people with tract codes from 2000, 2010 or 2020</dd></div><div><dt>You get</dt><dd>The same numbers in the tracts of the census you choose, and how much of each one is an estimate</dd></div></dl>
+</div>
+<div class="picture"><figure class="tractmap"><img src="assets/img/tract-converter.webp" alt="Map of the census tracts of Fort Bend County, Texas. Most of them are green, many are violet and a few are orange." width="920" height="839" loading="lazy"><figcaption>Fort Bend County, Texas, 2010 to 2020. Violet tracts stayed the same, green ones were split and orange ones were redrawn.</figcaption></figure></div>
+<div class="go"><p class="actions"><a class="btn-main" href="tract-converter/index.html">Open the tract converter</a></p>
+<p class="made"><a href="projects/tract-converter.html">How it was made</a></p></div>
 </section>
 </div></div>
 <div class="wrap toolset" id="work"><div class="head over"><h2>Work with your numbers</h2><p>Paste a table, and get the statistics and the picture.</p></div>
@@ -130,6 +140,8 @@ html-math-method: plain
 <li><div><h3>Deprivation index</h3></div><div><p>The rank, quartile, quintile and decile of every county, census tract and block group, in the country and in its state. It covers 16 five-year periods from 2005 to 2024, has the 17 measures behind the index, and follows the published ReADI method.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-counties.zip">Counties</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-tracts.zip">Census tracts</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-block-groups.zip">Block groups</a><span class="where">Zip files, 3, 75 and 208 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="deprivation-dictionary"></dl></details>
 <p class="where">For one period at a time, or to add it to your own list, use the <a href="deprivation-index/index.html#download">deprivation index</a>.</p></div></li>
+<li><div><h3>How census tracts fit together</h3></div><div><p>Every piece that the tracts of two censuses share, with its people and the share that you need to move a count in either direction.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2010-2020.zip">2010 and 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2000-2020.zip">2000 and 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2000-2010.zip">2000 and 2010</a><span class="where">Zip files, 1 to 2 MB</span></p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="tracts-dictionary"></dl></details></div></li>
 <li><div><h3>Flu forecasts by state</h3></div><div><p>Each forecast as 23 quantiles for each of the next four weeks, next to the number that came. New ones are saved every week before the real counts arrive. The older ones were remade with only what was known at the time.</p><p class="links"><button type="button" class="more" id="flu-table">Download the data</button><span class="where" id="flu-say" role="status">Zip file, 0.9 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="flu-dictionary"></dl></details></div></li>
 </ul>
@@ -142,6 +154,7 @@ html-math-method: plain
 <li><div><h3><code>smoke_days.py</code></h3></div><div><p>Adds wildfire smoke to a table of places and dates, for the day itself or for the days and weeks before it.</p><p class="links"><a class="more" href="smoke-days/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/smoke-days/smoke_days.py">The file</a></p></div></li>
 <li><div><h3><code>light_at_night.py</code></h3></div><div><p>Adds light at night to a table of places and years, for the year itself or for the years before it.</p><p class="links"><a class="more" href="light-at-night/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/light-at-night/light_at_night.py">The file</a></p></div></li>
 <li><div><h3><code>deprivation.py</code></h3></div><div><p>Adds the deprivation index to a table of census tracts, block groups or counties, for the years that fit each row.</p><p class="links"><a class="more" href="deprivation-index/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/deprivation-index/model/deprivation.py">The file</a></p></div></li>
+<li><div><h3><code>tract_converter.py</code></h3></div><div><p>Moves a table from the census tracts of 2000, 2010 or 2020 to those of another census, or gives each row of a list its new tract.</p><p class="links"><a class="more" href="tract-converter/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/tract-converter/tract_converter.py">The file</a></p></div></li>
 <li><div><h3><code>age_adjusted_rates.py</code></h3></div><div><p>Age-adjusted rates with gamma confidence intervals, for a pandas table of any size.</p><p class="links"><a class="more" href="rate-calculator/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/rate-calculator/age_adjusted_rates.py">The file</a></p></div></li>
 <li><div><h3><code>trend_charts.py</code></h3></div><div><p>Joinpoint regression on a pandas table. It finds the years when a trend changed, gives the percent change per year and draws the chart.</p><p class="links"><a class="more" href="trend-charts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/trend-charts/trend_charts.py">The file</a></p></div></li>
 <li><div><h3><code>hot_spots.py</code></h3></div><div><p>Finds hot and cold spots in a table of places and years, and gives each place one of 17 patterns.</p><p class="links"><a class="more" href="hot-spots/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/hot-spots/hot_spots.py">The file</a></p></div></li>
@@ -166,7 +179,7 @@ async function offer(name, file) {
 }
 offer('heat', './heat-waves/table.js');
 offer('flu', './flu-forecast/table.js');
-for (const [name, file] of [['smoke', './smoke-days/dictionary.js'], ['light', './light-at-night/dictionary.js']]) $(`${name}-dictionary`).closest('details').addEventListener('toggle', async () => (await kit).showDictionary($(`${name}-dictionary`), (await import(file)).default), { once: true });
+for (const [name, file] of [['smoke', './smoke-days/dictionary.js'], ['light', './light-at-night/dictionary.js'], ['tracts', './tract-converter/dictionary.js']]) $(`${name}-dictionary`).closest('details').addEventListener('toggle', async () => (await kit).showDictionary($(`${name}-dictionary`), (await import(file)).default), { once: true });
 $('deprivation-dictionary').closest('details').addEventListener('toggle', async () => (await kit).showDictionary($('deprivation-dictionary'), await (await fetch('deprivation-index/data/dictionary.json')).json()), { once: true });
 </script>
 ```

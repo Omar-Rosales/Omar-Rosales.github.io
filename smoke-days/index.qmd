@@ -198,7 +198,7 @@ This is an independent project. NOAA and the Census Bureau did not make or revie
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful.
+If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please credit NOAA for the smoke as well, as under [Data and credit](#data-and-credit).
 
 ```{=html}
 <div class="citing" data-title="Smoke day finder" data-path="smoke-days/" data-year="2026" data-key="rosales-smoke-days">
