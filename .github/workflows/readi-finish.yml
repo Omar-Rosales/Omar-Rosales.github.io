@@ -23,7 +23,8 @@ jobs:
       - run: |
           pip install --quiet -r readi/model/requirements.txt
           rm -rf readi/data/areas readi/data/ranks readi/data/states readi/data/counties readi/data/counties.gz
-          python readi/model/finish.py results | tee readi/checks.txt
+          python readi/model/finish.py results downloads | tee readi/checks.txt
+          ls -l downloads
           du -sh readi/data/*
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
           git add -A readi/data readi/checks.txt && git commit -q -m "Save the index for every release"
