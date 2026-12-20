@@ -1,31 +1,20 @@
-smoke-days/ 1280: 118 actions in 30 s, 0 findings
-smoke-days/ 390: 119 actions in 30 s, 0 findings
-drive-times/ 1280: 120 actions in 31 s, 0 findings
-drive-times/ 390: 120 actions in 27 s, 0 findings
-light-at-night/ 1280: 119 actions in 30 s, 1 findings
-    script: 'NoneType' object is not subscriptable | after ['point tenths 699,538', 'button Try an example', 'click country 939,506']
-light-at-night/ 390: 120 actions in 27 s, 0 findings
-heat-waves/ 1280: 119 actions in 28 s, 0 findings
-heat-waves/ 390: 117 actions in 32 s, 1 findings
-    script: 'NoneType' object is not subscriptable | after ['point days 37,484', "paste 'age,cases,population\\n0-19,3,25000\\n20-39,'", 'click map 53,449']
-heat-waves/tracts/ 1280: 118 actions in 28 s, 0 findings
-heat-waves/tracts/ 390: 120 actions in 30 s, 0 findings
-deprivation-index/ 1280: 117 actions in 37 s, 1 findings
-    script: 'NoneType' object is not subscriptable | after ['play', 'button See the data dictionary', 'hash 20067']
-deprivation-index/ 390: 119 actions in 28 s, 0 findings
-tract-converter/ 1280: 108 actions in 17 s, 0 findings
-tract-converter/ 390: 111 actions in 20 s, 0 findings
-hot-spots/ 1280: 113 actions in 26 s, 0 findings
-hot-spots/ 390: 111 actions in 28 s, 0 findings
-indice-de-marginacion/ 1280: 113 actions in 24 s, 0 findings
-indice-de-marginacion/ 390: 104 actions in 22 s, 0 findings
-flu-forecast/ 1280: 91 actions in 22 s, 0 findings
-flu-forecast/ 390: 92 actions in 22 s, 0 findings
-rate-calculator/ 1280: 87 actions in 12 s, 0 findings
-rate-calculator/ 390: 76 actions in 10 s, 0 findings
-trend-charts/ 1280: 94 actions in 19 s, 0 findings
-trend-charts/ 390: 85 actions in 17 s, 0 findings
-calculadora-de-tasas/ 1280: 73 actions in 11 s, 0 findings
-calculadora-de-tasas/ 390: 90 actions in 16 s, 0 findings
-graficas-de-tendencias/ 1280: 88 actions in 20 s, 0 findings
-graficas-de-tendencias/ 390: 91 actions in 18 s, 0 findings
+smoke-days/ 1280: 70 actions in 14 s, 0 findings
+smoke-days/ 390: 70 actions in 13 s, 0 findings
+drive-times/ 1280: 70 actions in 19 s, 0 findings
+drive-times/ 390: 70 actions in 19 s, 0 findings
+light-at-night/ 1280: 70 actions in 19 s, 0 findings
+light-at-night/ 390: 70 actions in 16 s, 0 findings
+heat-waves/ 1280: 70 actions in 16 s, 0 findings
+heat-waves/ 390: 70 actions in 14 s, 0 findings
+heat-waves/tracts/ 1280: 70 actions in 17 s, 0 findings
+heat-waves/tracts/ 390: 70 actions in 14 s, 0 findings
+deprivation-index/ 1280: 70 actions in 18 s, 0 findings
+deprivation-index/ 390: 70 actions in 16 s, 0 findings
+tract-converter/ 1280: 64 actions in 12 s, 0 findings
+tract-converter/ 390: 66 actions in 10 s, 0 findings
+hot-spots/ 1280: 64 actions in 12 s, 0 findings
+hot-spots/ 390: 66 actions in 14 s, 0 findings
+indice-de-marginacion/ 1280: 57 actions in 11 s, 2 findings
+    console: [JavaScript Error: "InvalidStateError: Skipped ViewTransition due to document being hidden"] | after ['go', 'click people 703,417', 'click map 1155,56']
+    script: Cannot choose from an empty sequence | after ['click map 1155,56', 'key Enter', 'key End']
+indice-de-marginacion/ 390: 65 actions in 15 s, 0 findings

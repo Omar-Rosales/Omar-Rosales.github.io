@@ -1,15 +1,10 @@
-b0a9765 Bring the years in the text up to 2025
-     30 first/out/chromium.txt
-    209 first/out/data.txt
-     48 first/out/firefox.txt
-     37 first/out/links.txt
-     31 first/out/monkey-chromium.txt
-     31 first/out/monkey-firefox.txt
-     30 first/out/monkey-slow.txt
-     32 first/out/monkey-webkit.txt
-    115 first/out/python.txt
-     17 first/out/race-chromium.txt
-     17 first/out/race-webkit.txt
-  19375 first/out/twice.txt
-     33 first/out/webkit.txt
-  20005 total
+e691feb Fixes from the second review of the site
+   30 first/out/chromium.txt
+   48 first/out/firefox.txt
+   20 first/out/monkey-chromium.txt
+   20 first/out/monkey-firefox.txt
+   23 first/out/monkey-webkit.txt
+   17 first/out/race-chromium.txt
+   17 first/out/race-webkit.txt
+   32 first/out/webkit.txt
+  207 total

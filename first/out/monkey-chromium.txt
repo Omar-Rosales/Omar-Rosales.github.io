@@ -1,31 +1,20 @@
-smoke-days/ 1280: 117 actions in 26 s, 0 findings
-smoke-days/ 390: 118 actions in 26 s, 0 findings
-drive-times/ 1280: 119 actions in 27 s, 1 findings
-    script: 'NoneType' object is not subscriptable | after ['paste \'a,b\\n"un""closed,1\\n2,3\'', 'go', 'hash 48201']
-drive-times/ 390: 120 actions in 25 s, 0 findings
-light-at-night/ 1280: 120 actions in 25 s, 0 findings
-light-at-night/ 390: 120 actions in 25 s, 0 findings
-heat-waves/ 1280: 119 actions in 25 s, 0 findings
-heat-waves/ 390: 118 actions in 30 s, 0 findings
-heat-waves/tracts/ 1280: 119 actions in 25 s, 0 findings
-heat-waves/tracts/ 390: 120 actions in 26 s, 0 findings
-deprivation-index/ 1280: 119 actions in 33 s, 0 findings
-deprivation-index/ 390: 119 actions in 27 s, 0 findings
-tract-converter/ 1280: 108 actions in 16 s, 1 findings
-    script: 'NoneType' object is not subscriptable | after ['button Try a list', 'button ', 'select pair 2000-2010']
-tract-converter/ 390: 111 actions in 18 s, 0 findings
-hot-spots/ 1280: 113 actions in 23 s, 0 findings
-hot-spots/ 390: 111 actions in 24 s, 0 findings
-indice-de-marginacion/ 1280: 113 actions in 21 s, 0 findings
-indice-de-marginacion/ 390: 104 actions in 19 s, 0 findings
-flu-forecast/ 1280: 91 actions in 20 s, 0 findings
-flu-forecast/ 390: 91 actions in 20 s, 1 findings
-    script: 'NoneType' object is not subscriptable | after ['play', 'button WY\n▲▲', 'range']
-rate-calculator/ 1280: 87 actions in 13 s, 0 findings
-rate-calculator/ 390: 76 actions in 11 s, 0 findings
-trend-charts/ 1280: 94 actions in 17 s, 0 findings
-trend-charts/ 390: 85 actions in 14 s, 0 findings
-calculadora-de-tasas/ 1280: 73 actions in 11 s, 0 findings
-calculadora-de-tasas/ 390: 86 actions in 16 s, 0 findings
-graficas-de-tendencias/ 1280: 88 actions in 16 s, 0 findings
-graficas-de-tendencias/ 390: 91 actions in 15 s, 0 findings
+smoke-days/ 1280: 70 actions in 13 s, 0 findings
+smoke-days/ 390: 68 actions in 12 s, 0 findings
+drive-times/ 1280: 70 actions in 18 s, 0 findings
+drive-times/ 390: 69 actions in 18 s, 1 findings
+    script: 'NoneType' object is not subscriptable | after ['key Escape', "type county '08031'", 'range']
+light-at-night/ 1280: 70 actions in 17 s, 0 findings
+light-at-night/ 390: 70 actions in 14 s, 0 findings
+heat-waves/ 1280: 70 actions in 15 s, 0 findings
+heat-waves/ 390: 70 actions in 13 s, 0 findings
+heat-waves/tracts/ 1280: 69 actions in 15 s, 0 findings
+heat-waves/tracts/ 390: 70 actions in 13 s, 0 findings
+deprivation-index/ 1280: 70 actions in 16 s, 0 findings
+deprivation-index/ 390: 70 actions in 15 s, 0 findings
+tract-converter/ 1280: 64 actions in 11 s, 0 findings
+tract-converter/ 390: 66 actions in 9 s, 0 findings
+hot-spots/ 1280: 64 actions in 11 s, 0 findings
+hot-spots/ 390: 66 actions in 13 s, 0 findings
+indice-de-marginacion/ 1280: 57 actions in 9 s, 1 findings
+    script: Cannot choose from an empty sequence | after ['click map 1155,56', 'key Enter', 'key End']
+indice-de-marginacion/ 390: 65 actions in 14 s, 0 findings
