@@ -1,6 +1,6 @@
 # Adds new summers to the heat by census tract and writes the files of its page. It looks for one every month.
 # The temperatures come from Daymet, which has a new year once a year. NASA asks for a sign-in, so the repository needs the
-# secret EARTHDATA_TOKEN: the token of a free Earthdata login from https://urs.earthdata.nasa.gov. It works for about 90 days.
+# secret EARTHDATA_TOKEN: the token of a free Earthdata login from https://urs.earthdata.nasa.gov. It works for 60 days.
 # You can also start it by hand from the Actions tab.
 name: Update the heat by census tract
 
