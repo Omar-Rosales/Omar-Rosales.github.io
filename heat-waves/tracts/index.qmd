@@ -1,8 +1,8 @@
 ---
 pagetitle: "Heat wave finder by census tract"
-description: "The heat of every summer since 1980 in 83,000 census tracts, from a grid of 1 kilometer. Look one up, or add heat to your own list of places and dates. Free, and your data stays in your browser."
-image: ../../assets/img/heat-waves-card.png
-image-alt: "Map of the United States made of glowing dots that show the days each county spent in a heat wave."
+description: "Heat waves in 83,000 census tracts, summer by summer from 1980 on, from a grid of 1 kilometer. Look one up, or add heat to your own list of places and dates. Free, and your data stays in your browser."
+image: ../../assets/img/heat-tracts-card.png
+image-alt: "Map of San Diego County with its census tracts, from cool at the coast to hot in the desert."
 html-math-method: plain
 html-table-processing: none
 css:
@@ -21,7 +21,7 @@ include-in-header:
 <div class="toolhead">
 <nav class="versions" aria-label="Versions of this tool"><a href="../">Counties</a><a href="./" aria-current="page">Census tracts</a></nav>
 <h1>Heat wave finder</h1>
-<p class="lede">The same question on a finer grid. This version has every summer since <span data-first>1980</span> for 83,238 census tracts, from squares of 1&nbsp;kilometer. Look one up, or <a href="#add">add heat to your own list</a>.</p>
+<p class="lede">The same question on a finer grid. This version has the summers of 1980 to <span class="tracts-last">2019</span> for 83,238 census tracts, from squares of 1&nbsp;kilometer. Look one up, or <a href="#add">add heat to your own list</a>.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -77,7 +77,7 @@ include-in-header:
 <div class="chips" id="level" role="group" aria-labelledby="ask-level"><button type="button" value="5" aria-pressed="true">The hottest 5%</button><button type="button" value="10" aria-pressed="false">The hottest 10%</button></div>
 <p class="ask" id="ask-shortest">A heat wave lasts at least</p>
 <div class="chips" id="shortest" role="group" aria-labelledby="ask-shortest"><button type="button" value="2" aria-pressed="true">2 days</button><button type="button" value="3" aria-pressed="false">3 days</button></div>
-<p class="fresh">The numbers go through the summer of <span data-last>2025</span>. A new summer comes in once a year. For this week, use the <a href="../">county version</a>.</p>
+<p class="fresh">The numbers go through the summer of <span class="tracts-last">2019</span>. <span id="soon" hidden>Newer ones are not in yet. </span>For this week, use the <a href="../">county version</a>.</p>
 </section>
 </div>
 </div></header>
@@ -131,7 +131,7 @@ The method is the same in both versions, and each one is better at something.
 <thead><tr><td></td><th scope="col">Counties</th><th scope="col">Census tracts</th></tr></thead>
 <tbody>
 <tr><th scope="row">Grid</th><td>Squares of about 3 miles</td><td>Squares of 1 kilometer</td></tr>
-<tr><th scope="row">Summers</th><td>1979 to this week</td><td><span data-first>1980</span> to <span data-last>2025</span></td></tr>
+<tr><th scope="row">Summers</th><td>1979 to this week</td><td>1980 to <span class="tracts-last">2019</span></td></tr>
 <tr><th scope="row">New numbers</th><td>Every week in summer</td><td>Once a year</td></tr>
 <tr><th scope="row">Limit for a hot day</th><td>The same every year</td><td>The same every year, or new each summer</td></tr>
 <tr><th scope="row">Best for</th><td>Change over the decades, and this week</td><td>Differences inside a county</td></tr>
@@ -164,7 +164,7 @@ Every zip file has the data, a data dictionary that explains every column, and a
 
 ### Two limits for a hot day
 
-- **The same every year.** A day is hot when its heat index goes over a limit that only 5% of the tract's summer days went over from [1991 to 2020]{data-base=""}. Summer runs from May 1 to September 30. This is the rule of the county version, and it shows whether heat waves become more common.
+- **The same every year.** A day is hot when its heat index goes over a limit that only 5% of the tract's summer days went over from [1991 to 2019]{.tracts-base}. Summer runs from May 1 to September 30. This is the rule of the county version, and it shows whether heat waves become more common.
 - **New each summer.** A day is hot when it is among the hottest 5% of that year's days from June 1 to August 31. This is the rule of my [Houston pilot](../../projects/houston-heat.qmd). It finds the hottest stretches of each summer, also in a mild one. Every summer gets about five hot days, so it can't show whether heat waves become more common.
 
 Two hot days in a row make a heat wave. Hot nights work in the same two ways, with the lowest temperature of the day.
@@ -195,7 +195,7 @@ One step is different from the pilot. It worked out the humidity from the low of
 ## What it cannot tell you
 
 - **The heat of a single block.** Daymet works out the temperature between weather stations, from their distance and from the height of the land. It does not see streets, trees or roofs. The map shows coasts, hills and valleys, but not the heat island of a city.
-- **How much hotter it has become.** NOAA corrects the temperatures of the county version for changes in instruments, and Daymet does that only in part. The average American had 7.0 hot days per summer from 1980 to 1999 and 7.4 from 2000 to 2019 in the county version. Here it is 7.8 and 7.4. For change over the decades, use the county version.
+- **How much hotter it has become.** NOAA corrects the temperatures of the county version for changes in instruments, and Daymet does that only in part. The average American had 7.0 hot days per summer from 1980 to 1999 and 7.4 from 2000 to 2019 in the county version. Here it is <span data-hot="1980 1999">7.8</span> and <span data-hot="2000 2019">7.4</span>. For change over the decades, use the county version.
 - **The rest of the year.** Only May to September have numbers.
 - **Sun and wind.** The heat index is for the shade.
 - **What people felt.** It is the heat outdoors where they live. Homes, cooling and work can make it very different.
@@ -231,7 +231,7 @@ births = add_heat(births, place="tract", start="conception", end="birth")
 births = add_heat(births, place="tract", start="conception", end="birth", rule="summer")
 
 # Every day of three summers in two tracts
-days = daily_heat(["08059009834", "08031004404"], 2022, 2024)
+days = daily_heat(["08059009834", "08031004404"], 2010, 2012)
 ```
 
 It downloads the heat files of the counties in your table, and nothing about your table leaves your computer.

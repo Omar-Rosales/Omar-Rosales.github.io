@@ -307,7 +307,7 @@ def add_heat(df, place, start, end=None, before=0, rule="fixed", level=5, shorte
 
     place      the column with the codes: census tracts of 2000, 2010 or 2020, block groups or ZIP codes
     start, end columns with the first and last day. Without `end`, the period is `start` and the `before` days before it
-    rule       "fixed": a hot day goes over a limit that stays the same, the hottest days of May to September from 1991 to 2020.
+    rule       "fixed": a hot day goes over a limit that stays the same, the hottest days of May to September from 1991 on.
                "summer": the limit is new in each summer, and finds its hottest days from June to August
     level      a hot day is among the hottest 5 or 10 percent of days
     shortest   the fewest hot days in a row that make a heat wave
