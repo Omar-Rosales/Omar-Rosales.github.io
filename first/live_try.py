@@ -51,7 +51,7 @@ with sync_playwright() as p:
     def saved(page, i):
         with page.expect_download(timeout=40000) as d: page.click("#" + i)
         f = TMP / f"{i}-{time.time()}"; d.value.save_as(f); return d.value.suggested_filename, f
-    def place(queries, shortcuts=("saveyears", "savedays", "savenumbers", "savesecond", "saveline", "saveprofile", "savesummers", "summernumbers", "daynumbers", "numbers")):
+    def place(queries, shortcuts=("saveyears", "savedays", "savenumbers", "savesecond", "saveline", "saveprofile", "savesummers", "summernumbers", "daynumbers", "numbers", "savecounty")):
         def steps(page, say):
             page.wait_for_selector(".heat.ready", timeout=40000); page.wait_for_timeout(500); first = text(page, "answer"); say(first)
             for q in queries:
@@ -82,7 +82,7 @@ with sync_playwright() as p:
     def flu(page, say):
         page.wait_for_timeout(2500); say(text(page, "now")[:220]); page.select_option("#place", label="Texas"); page.wait_for_timeout(900); say(text(page, "now")[:220]); say(saved(page, "whole")[0] if page.query_selector("#whole") else "no whole")
     for w in (1280, 390):
-        for path, q in (("heat-waves/", ("Maricopa", "80045")), ("smoke-days/", ("Harris tex", "80045")), ("light-at-night/", ("Harris tex", "80045")), ("deprivation-index/", ("Harris tex", "80045")), ("drive-times/", ("Harris tex", "80045")), ("indice-de-marginacion/", ("monterrey", "batopilas"))): tool(path, w, place(q))
+        for path, q in (("heat-waves/", ("Maricopa", "80045")), ("heat-waves/tracts/", ("Harris tex", "80045", "06037207400")), ("smoke-days/", ("Harris tex", "80045")), ("light-at-night/", ("Harris tex", "80045")), ("deprivation-index/", ("Harris tex", "80045")), ("drive-times/", ("Harris tex", "80045")), ("indice-de-marginacion/", ("monterrey", "batopilas"))): tool(path, w, place(q))
         tool("tract-converter/", w, tracts); tool("hot-spots/", w, spots)
         for path in ("rate-calculator/", "calculadora-de-tasas/"): tool(path, w, rates)
         for path in ("trend-charts/", "graficas-de-tendencias/"): tool(path, w, trends)
