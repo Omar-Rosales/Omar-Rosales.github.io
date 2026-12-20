@@ -70,8 +70,11 @@ function drawSummer() {
 }
 
 // ---- choosing ----
-async function choose(i, id = null, keep = true) {
-  if (i === undefined) return; const moved = state.county !== list[i]; years.stop(); state.county = list[i]; $('county').value = full(state.county); tip($('maptip'), '');
+// The numbers of the last place turn pale until those of the new one are there
+let under = 0;
+async function choose(i, ...more) { if (i === undefined) return; under++; $('heat').classList.add('waiting'); try { await goTo(i, ...more); } finally { if (!--under) $('heat').classList.remove('waiting'); } }
+async function goTo(i, id = null, keep = true) {
+  const moved = state.county !== list[i]; years.stop(); state.county = list[i]; $('county').value = full(state.county); tip($('maptip'), '');
   const s = await heat.state(state.county.fips.slice(0, 2)).catch(failed); if (!s || state.county !== list[i]) return; const mine = s.of(state.county.fips);
   state.tract = id && s.find(id) >= 0 ? id : s.ids[mine.reduce((a, b) => s.people[b] > s.people[a] ? b : a)];       // without a tract, the one with the most people
   if (keep) history.replaceState(null, '', `#${id ? state.tract : state.county.fips}`); await Promise.all([moved || !loaded ? showCounty() : drawMap(), showTract()]).catch(failed);

@@ -4,3 +4,6 @@
 .daily { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px 0 6px; } .daily select { height: 48px; padding: 0 36px 0 12px; border: 1.5px solid #a79dd3; border-radius: 10px; -webkit-appearance: none; appearance: none; font: inherit; color: inherit; background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231a1536' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M1.5 1.5 6 6l4.5-4.5'/%3e%3c/svg%3e") no-repeat right 14px center / 12px #fff; }
 @media (max-width: 991.98px) { #limit, #rulesay { min-height: 0; } }
 #quarto-content .versus { max-width: 46rem; } #quarto-content .versus :is(th, td) { text-align: left; vertical-align: top; padding-left: 20px; font-weight: 400; } #quarto-content .versus :is(th, td):first-child { padding-left: 0; } #quarto-content .versus tbody th { color: var(--soft); } main section.level2 .scroll { margin-top: 0; }
+/* While a new place loads */
+.heat :is(.answer, #records, .weeks, .mapbox, #mapsay, .paper .one) { transition: opacity .2s; }
+.heat.waiting :is(.answer, #records, .weeks, .mapbox, #mapsay, .paper .one) { opacity: .3; transition-delay: .15s; }
