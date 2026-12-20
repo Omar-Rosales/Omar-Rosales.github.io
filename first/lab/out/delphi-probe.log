@@ -1,0 +1,13 @@
+one old report | result 1 success | rows 24 | limits {'x-my-limit': '60', 'retry-after': '3600'}
+  first {'region': 'ca', 'epiweek': 202345, 'issue': 202401, 'lag': 8, 'total_specimens': 15497, 'percent_positive': 4.83, 'percent_a': 4.41, 'percent_b': 0.41}
+  last  {'region': 'tx', 'epiweek': 202352, 'issue': 202401, 'lag': 1, 'total_specimens': 10877, 'percent_positive': 23.77}
+  places ['ca', 'nat', 'tx']
+newest | result -3 this API no longer provides data with time values after 2026-09-22; it has been retired in favor of cast-api / epidata-etl. see https://cmu-delphi.github.io/delphi-epidata/api/v5.html (epiweeks is entirely after the cutoff) | rows 0 | limits {}
+lag 0 | result 1 success | rows 8 | limits {'x-my-limit': '60', 'retry-after': '3599'}
+  first {'region': 'ca', 'epiweek': 202401, 'issue': 202401, 'lag': 0, 'total_specimens': 23970, 'percent_positive': 12.91, 'percent_a': 11.94, 'percent_b': 0.97}
+  last  {'region': 'nat', 'epiweek': 202404, 'issue': 202404, 'lag': 0, 'total_specimens': 93011, 'percent_positive': 16.1615}
+  places ['ca', 'nat']
+many places | result 1 success | rows 360 | limits {'x-my-limit': '60', 'retry-after': '3598'}
+  first {'region': 'al', 'epiweek': 202345, 'issue': 202401, 'lag': 8, 'total_specimens': 549, 'percent_positive': 18.21, 'percent_a': 6.92, 'percent_b': 11.29}
+  last  {'region': 'wy', 'epiweek': 202352, 'issue': 202401, 'lag': 1, 'total_specimens': 34, 'percent_positive': 26.47}
+  places ['al', 'ar', 'az', 'ca', 'co', 'ct', 'fl', 'ga', 'hi', 'ia', 'id', 'il', 'in', 'ks', 'ky', 'la', 'ma', 'md', 'me', 'mi', 'mn', 'mo', 'ms', 'mt', 'nat', 'nc', 'nd', 'ne', 'nj', 'nm', 'oh', 'ok', 'or', 'pa', 'pr', 'sc', 'sd', 'tn', 'tx', 'va', 'vt', 'wa', 'wi', 'wv', 'wy']
