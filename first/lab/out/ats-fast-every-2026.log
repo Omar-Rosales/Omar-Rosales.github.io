@@ -1,0 +1,105 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+numpy 2.5.3 pandas 3.0.5 autots 1.0.5
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 13 in generation 0: VAR
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 15 in generation 0: DatepartRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 42 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 43 in generation 0: VECM
+Template Eval Error: Exception('Transformer SinTrend failed on inverse') in model 49 in generation 0: LastValueNaive
+Template Eval Error: ValueError('The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.') in model 53 in generation 0: GLM
+[LightGBM] [Fatal] Cannot use regression_l1 objective when fitting linear trees.
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 55 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 56 in generation 0: VECM
+Template Eval Error: LightGBMError('Cannot use regression_l1 objective when fitting linear trees.') in model 57 in generation 0: WindowRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 58 in generation 0: DatepartRegression
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 73 in generation 0: BallTreeRegressionMotif
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 79 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 83 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 99 in generation 0: VAR
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 111 in generation 0: SectionalMotif
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 115 in generation 0: BallTreeRegressionMotif
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 116 in generation 0: VAR
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 124 in generation 0: Cassandra
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 134 in generation 0: GLM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 135 in generation 0: WindowRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 141 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 143 in generation 0: VECM
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 148 in generation 0: Cassandra
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 149 in generation 0: VECM
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 150 in generation 0: DatepartRegression
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 154 in generation 0: MetricMotif
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 169 in generation 0: VAR
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 171 in generation 0: BallTreeRegressionMotif
+Template Eval Error: ValueError('The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.') in model 179 in generation 1: GLM
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 185 in generation 1: BasicLinearModel
+Template Eval Error: ValueError('Input contains NaN.') in model 199 in generation 1: BallTreeRegressionMotif
+Template Eval Error: AttributeError("'NoneType' object has no attribute 'scores'") in model 201 in generation 1: Cassandra
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 208 in generation 1: GLM
+Template Eval Error: Exception('Transformer CenterSplit failed on fit') in model 222 in generation 1: LastValueNaive
+Template Eval Error: ValueError('operands could not be broadcast together with shapes (239,53) (4,53) ') in model 224 in generation 1: AverageValueNaive
+Template Eval Error: ValueError("LastValueNaive with {'0': 'CointegrationTransformer', '1': 'PCA', '2': 'RegressionFilter', '3': 'BTCD'} failed to return correct number of series. Returned 10 and requested: 53") in model 226 in generation 1: LastValueNaive
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 256 in generation 1: DatepartRegression
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 283 in generation 1: AverageValueNaive
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'pchip', 'transformations': {'0': 'AlignLastValue', '1': 'CointegrationTransformer', '2': 'MeanPercentSplitter'}, 'transformation_params': {'0': {'rows': 1, 'lag': 1, 'method': 'additive', 'strength': 0.2, 'first_value_only': False, 'threshold': None, 'threshold_method': 'max', 'mean_type': 'arithmetic'}, '1': {'n_components': 8, 'max_components': 5, 'shrinkage': 1e-06, 'method': 'cca', 'min_periods': 30}, '2': {'window': 7, 'min_mean_threshold': 0.1}}}. fail_on_forecast_nan=True") in model 309 in generation 2: BallTreeMultivariateMotif
+Template Eval Error: Exception('Transformer AlignLastValue failed on inverse') in model 317 in generation 2: BasicLinearModel
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 329 in generation 2: GLM
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 343 in generation 2: GLM
+Template Eval Error: IndexError('index 8562 is out of bounds for axis 0 with size 3657') in model 353 in generation 2: BallTreeMultivariateMotif
+Template Eval Error: ValueError('Model BallTreeRegressionMotif returned NaN for one or more series. fail_on_forecast_nan=True') in model 364 in generation 2: BallTreeRegressionMotif
+Template Eval Error: ValueError("AverageValueNaive with {'0': 'CointegrationTransformer', '1': 'MinMaxScaler', '2': 'PositiveShift', '3': 'DifferencedTransformer', '4': 'AlignLastValue'} failed to return correct number of series. Returned 5 and requested: 53") in model 417 in generation 2: AverageValueNaive
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 422 in generation 2: BallTreeRegressionMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 431 in generation 3: DatepartRegression
+Template Eval Error: Exception('Transformer SeasonalDifference failed on inverse') in model 477 in generation 3: ConstantNaive
+Template Eval Error: Exception('Transformer AlignLastValue failed on inverse') in model 491 in generation 3: LastValueNaive
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 499 in generation 3: DatepartRegression
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 581 in generation 4: BallTreeRegressionMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 599 in generation 4: SectionalMotif
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 610 in generation 4: BallTreeRegressionMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 611 in generation 4: DatepartRegression
+Template Eval Error: Exception('Transformer AlignLastValue failed on inverse') in model 631 in generation 4: KalmanStateSpace
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 682 in generation 5: SectionalMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 683 in generation 5: BasicLinearModel
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 687 in generation 5: SectionalMotif
+Template Eval Error: Exception('Transformer AlignLastValue failed on inverse') in model 740 in generation 5: BallTreeRegressionMotif
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 764 in generation 5: DatepartRegression
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill', 'transformations': {'0': 'AlignLastValue', '1': 'CointegrationTransformer'}, 'transformation_params': {'0': {'rows': 7, 'lag': 1, 'method': 'additive', 'strength': 1.0, 'first_value_only': False, 'threshold': None, 'threshold_method': 'max', 'mean_type': 'arithmetic'}, '1': {'n_components': 3, 'max_components': 15, 'shrinkage': 0.001, 'method': 'cca', 'min_periods': 20}}}. fail_on_forecast_nan=True") in model 783 in generation 6: Cassandra
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 830 in generation 6: SectionalMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 859 in generation 6: WindowRegression
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 860 in generation 6: MetricMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 868 in generation 6: BasicLinearModel
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 889 in generation 7: SectionalMotif
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 908 in generation 7: LastValueNaive
+Template Eval Error: ValueError("Some value(s) of y are out of the valid range of the loss 'HalfPoissonLoss'.") in model 919 in generation 7: WindowRegression
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 947 in generation 7: SectionalMotif
+Template Eval Error: LinAlgError('Singular matrix') in model 954 in generation 7: UnivariateMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 974 in generation 8: DatepartRegression
+Template Eval Error: LinAlgError('Singular matrix') in model 1009 in generation 8: UnivariateMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1020 in generation 8: WindowRegression
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 1028 in generation 8: Cassandra
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1039 in generation 8: DatepartRegression
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1047 in generation 8: BasicLinearModel
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1062 in generation 8: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1114 in generation 9: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1131 in generation 9: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1151 in generation 9: WindowRegression
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 1155 in generation 9: BasicLinearModel
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1160 in generation 9: WindowRegression
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 1178 in generation 10: BallTreeMultivariateMotif
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill', 'transformations': {'0': 'AlignLastValue', '1': 'AlignLastValue', '2': 'RollingMeanTransformer', '3': 'CenterLastValue', '4': 'CointegrationTransformer', '5': 'RobustScaler'}, 'transformation_params': {'0': {'rows': 1, 'lag': 7, 'method': 'additive', 'strength': 1.0, 'first_value_only': True, 'threshold': None, 'threshold_method': 'mean', 'mean_type': 'arithmetic'}, '1': {'rows': 1, 'lag': 1, 'method': 'multiplicative', 'strength': 1.0, 'first_value_only': False, 'threshold': 1, 'threshold_method': 'mean', 'mean_type': 'arithmetic'}, '2': {'fixed': False, 'window': 364, 'macro_micro': False, 'center': False, 'mean_type': 'arithmetic'}, '3': {'rows': 6}, '4': {'n_components': None, 'max_components': 15, 'shrinkage': 1e-05, 'method': 'cca', 'min_periods': 10}, '5': {}}}. fail_on_forecast_nan=True") in model 1198 in generation 10: MetricMotif
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 1199 in generation 10: UnivariateMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1202 in generation 10: WindowRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1209 in generation 10: WindowRegression
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 1240 in generation 10: GLS
+{"searched_with_data_to": "2026-09-26", "list": "fast", "minutes": 20.1, "best": "Ensemble", "tried": 10931, "kinds_that_ran": ["AverageValueNaive", "BallTreeMultivariateMotif", "BallTreeRegressionMotif", "BasicLinearModel", "Cassandra", "ConstantNaive", "DMD", "DatepartRegression", "ETS", "Ensemble", "FFT", "GLM", "GLS", "KalmanStateSpace", "LastValueNaive", "MAR", "MetricMotif", "NVAR", "RRVAR", "SeasonalNaive", "SeasonalityMotif", "SectionalMotif", "UnivariateMotif", "WindowRegression"], "kinds_that_never_ran": ["VAR", "VECM"], "best_is_ensemble": 2, "best_settings": "{'model_name': 'Horizontal', 'model_count': 14, 'model_metric': 'Score-min', 'models': {'495ed41d77ae6fad54c476ae6e6b6b8d': {'Model': 'Ensemble', 'ModelParameters': '{\"model_name\": \"BestN\", \"model_count\": 5, \"model_metric\": \"mixed_metric\", \"models\": {\"9190cb870f1f983cf774be81245e0755\": {\"Model\": \"Ensemble\", \"ModelParameters\": \"{\\\\\"model_name\\\\\": \\\\\"BestN\\\\\", \\\\\"model_count\\\\\": 3, \\\\\"model_metric\\\\\": \\\\\"bestn_horizontal\\\\\", \\\\\"models\\\\\": {\\\\\"18b69e22112ba347c944eb53213f89be\\\\\": {\\\\\"Model\\\\\": \\\\\"BasicLinearModel\\\\\", \\\\\"ModelParameters\\\\\": \\\\\"{\\\\\\\\\\\\\"datepart_method\\\\\\\\\\\\\": \\\\\\\\\\\\\"common_fourier_rw_lag\\\\\\\\\\\\\", \\\\\\\\\\\\\"changepoint_spacing\\\\\\\\\\\\\": 28, \\\\\\\\\\\\\"changepoint_distance_end\\\\\\\\\\\\\": 5040, \\\\\\\\\\\\\"regression_type\\\\\\\\\\\\\": null, \\\\\\\\\\\\\"lambda_\\\\\\\\\\
+2026-10-03 forecast in 7 s
+2026-10-10 forecast in 7 s
+2026-10-17 forecast in 7 s
+2026-10-24 forecast in 7 s
+2026-10-31 forecast in 7 s
+2026-11-07 forecast in 7 s
+2026-11-14 forecast in 7 s
+2026-11-21 forecast in 7 s
+2026-11-28 forecast in 7 s
+2026-12-05 forecast in 7 s
+2026-12-12 forecast in 7 s
+2026-12-19 forecast in 7 s

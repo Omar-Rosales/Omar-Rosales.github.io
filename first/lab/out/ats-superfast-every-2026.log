@@ -1,0 +1,28 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+numpy 2.5.3 pandas 3.0.5 autots 1.0.5
+Template Eval Error: Exception('Transformer SinTrend failed on inverse') in model 23 in generation 0: LastValueNaive
+Template Eval Error: Exception('Transformer CenterSplit failed on inverse') in model 27 in generation 0: SeasonalityMotif
+Template Eval Error: ValueError('operands could not be broadcast together with shapes (239,53) (4,53) ') in model 32 in generation 0: BasicLinearModel
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 33 in generation 0: BasicLinearModel
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 50 in generation 0: BasicLinearModel
+Template Eval Error: ValueError('operands could not be broadcast together with shapes (239,53) (4,53) ') in model 51 in generation 0: AverageValueNaive
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 132 in generation 2: SectionalMotif
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 136 in generation 2: ConstantNaive
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'zero', 'transformations': {'0': 'PositiveShift', '1': 'SinTrend', '2': 'AlignLastValue', '3': 'CointegrationTransformer'}, 'transformation_params': {'0': {}, '1': {}, '2': {'rows': 1, 'lag': 1, 'method': 'additive', 'strength': 1.0, 'first_value_only': False, 'threshold': None, 'threshold_method': 'mean', 'mean_type': 'arithmetic'}, '3': {'n_components': 2, 'max_components': 5, 'shrinkage': 1e-05, 'method': 'cca', 'min_periods': 20}}}. fail_on_forecast_nan=True") in model 141 in generation 2: LastValueNaive
+Template Eval Error: ValueError('Model SeasonalityMotif returned NaN for one or more series. fail_on_forecast_nan=True') in model 234 in generation 5: SeasonalityMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 242 in generation 5: BasicLinearModel
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 253 in generation 5: BasicLinearModel
+{"searched_with_data_to": "2026-09-26", "list": "superfast", "minutes": 24.0, "best": "Ensemble", "tried": 11612, "kinds_that_ran": ["AverageValueNaive", "BasicLinearModel", "ConstantNaive", "Ensemble", "GLS", "LastValueNaive", "SeasonalNaive", "SeasonalityMotif", "SectionalMotif"], "kinds_that_never_ran": [], "best_is_ensemble": 2, "best_settings": "{'model_name': 'Horizontal', 'model_count': 41, 'model_metric': 'Score-max', 'models': {'7b74bc5bfa1f0ad4743d442cad24f00f': {'Model': 'SectionalMotif', 'ModelParameters': '{\"window\": 5, \"point_method\": \"midhinge\", \"distance_metric\": \"canberra\", \"include_differenced\": false, \"k\": 10, \"stride_size\": 1, \"regression_type\": null, \"comparison_transformation\": null, \"combination_transformation\": null}', 'TransformationParameters': '{\"fillna\": \"rolling_mean_24\", \"transformations\": {\"0\": \"QuantileTransformer\", \"1\": \"QuantileTransformer\", \"2\": \"RobustScaler\"}, \"transformation_params\": {\"0\": {\"output_distribution\": \"uniform\", \"n_quantiles\": 1000}, \"1\": {\"output_distribution\": \"uniform\", \"n_quantiles\": 1000}, \"2\": {}}}'}, '1da2f4ae5bdfc371e7fe2f14f8a5813d': {'Model': 'SeasonalityMotif', 'ModelParameters': '{\"window\": 5, \"point_method\": \"weighted_mean\", \"distance_metric\": \"mae\", \"k\": 5, \"datepart_method\": [\"simple_binarized_poly\"], \"independent\": false}', 'TransformationParameters': '{\"fillna\": \"nearest\", \"transformations\": {\"0\": \"AlignLastValue\", \"1\": \
+2026-10-03 forecast in 29 s
+2026-10-10 forecast in 29 s
+2026-10-17 forecast in 29 s
+2026-10-24 forecast in 28 s
+2026-10-31 forecast in 29 s
+2026-11-07 forecast in 31 s
+2026-11-14 forecast in 29 s
+2026-11-21 forecast in 29 s
+2026-11-28 forecast in 29 s
+2026-12-05 forecast in 29 s
+2026-12-12 forecast in 29 s
+2026-12-19 forecast in 30 s

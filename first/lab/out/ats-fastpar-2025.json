@@ -1,0 +1,49 @@
+[
+ {
+  "searched_with_data_to": "2025-11-08",
+  "list": "fast_parallel",
+  "minutes": 67.2,
+  "best": "Ensemble",
+  "tried": 4088,
+  "kinds_that_ran": [
+   "ARDL",
+   "ARIMA",
+   "AverageValueNaive",
+   "BallTreeMultivariateMotif",
+   "BallTreeRegressionMotif",
+   "BasicLinearModel",
+   "Cassandra",
+   "ConstantNaive",
+   "DMD",
+   "DatepartRegression",
+   "ETS",
+   "Ensemble",
+   "FBProphet",
+   "FFT",
+   "GLM",
+   "GLS",
+   "KalmanStateSpace",
+   "LastValueNaive",
+   "MAR",
+   "MetricMotif",
+   "MultivariateMotif",
+   "NVAR",
+   "RRVAR",
+   "SeasonalNaive",
+   "SeasonalityMotif",
+   "SectionalMotif",
+   "Theta",
+   "UnivariateMotif",
+   "WindowRegression"
+  ],
+  "kinds_that_never_ran": [
+   "ARCH",
+   "UnobservedComponents",
+   "VAR",
+   "VECM"
+  ],
+  "best_is_ensemble": 2,
+  "best_settings": "{'model_name': 'Horizontal', 'model_count': 49, 'model_metric': 'Score-max', 'models': {'8cb208cc0b57679c2e4092d6e995e8c3': {'Model': 'LastValueNaive', 'ModelParameters': '{}', 'TransformationParameters': '{\"fillna\": \"rolling_mean_24\", \"transformations\": {\"0\": \"PositiveShift\", \"1\": \"SinTrend\", \"2\": \"bkfilter\"}, \"transformation_params\": {\"0\": {}, \"1\": {}, \"2\": {}}}'}, 'b6f572c5d40fcc4fcb177ea449c64334': {'Model': 'GLS', 'ModelParameters': '{\"changepoint_spacing\": 360, \"changepoint_distance_end\": null, \"constant\": false}', 'TransformationParameters': '{\"fillna\": \"fake_date\", \"transformations\": {\"0\": \"Slice\", \"1\": \"LevelShiftTransformer\", \"2\": \"bkfilter\", \"3\": \"StandardScaler\", \"4\": \"AnomalyRemoval\", \"5\": \"KalmanSmoothing\"}, \"transformation_params\": {\"0\": {\"method\": \"3forecastlength\"}, \"1\": {\"window_size\": 120, \"alpha\": 3.0, \"grouping_forward_limit\": 5, \"max_level_shifts\": 3, \"alignment\": \"rolling_diff_3nn\", \"output\": \"multivariate\", \"remove_at_shift\": true, \"shift_remove_window\": 0, \"shift_fillna\": \"ffill\", \"window_method\": \"overlap\", \"correction_mode\": \"additive\"}, \"2\": {}, \"3\": {}, \"4\": {\"method\": \"rolling_zscore\", \"method_params\": {\"distribution\": \"chi2\", \"alpha\": 0.05, \"rolling_periods\": 200, \"center\": true}, \"fillna\": \"ffill\", \"transform_dict\": {\"fillna\": null, \"transformations\": {\"0\": \"ClipOutliers\"}, \"transformation_params\": {\"0\": {\"method\": \"clip\", \"std_threshold\": 6}}}, \"isolated_only\": false, \"on_inverse\": false}, \"5\": {\"model_name\": \"ets_simple_exponential_smoothing\", \"state_transition\": [[1]], \"process_noise\": [[0.1]], \"observation_model\": [[1]], \"observation_noise\": 0.1, \"em_iter\": null, \"on_transform\": true, \"on_inverse\": false}}}'}, 'eb5f41adc82b9eae0a2f2ed09ac1a437': {'Model': 'MultivariateMotif', 'ModelParameters': '{\"window\": 10, \"point_method\": \"midhinge\", \"distance_metric\": \"jensenshannon\", \"k\": 3, \"max_windows\": 10000}', 'TransformationParameters': '{\"fillna\": \"ffill\", \"transformations\": {\"0\": \"MaxAbsScaler\", \"1\": \"RobustScaler\", \"2\": \"Slice\", \"3\": \"LevelShiftTransformer\", \"4\": \"AlignLastValue\"}, \"transformation_params\": {\"0\": {}, \"1\": {}, \"2\": {\"method\": 0.8}, \"3\": {\"window_size\": 30, \"alpha\": 1.0, \"grouping_forward_limit\": 2, \"max_level_shifts\": 5, \"alignment\": \"linear_robust\", \"output\": \"multivariate\", \"remove_at_shift\": true, \"shift_remove_window\": 2, \"shift_fillna\": \"linear\", \"window_method\": \"exclusive\", \"correction_mode\": \"auto\"}, \"4\": {\"rows\": 1, \"lag\": 1, \"method\": \"additive\", \"strength\": 0.5, \"first_value_only\": false, \"threshold\": 10, \"threshold_method\": \"max\", \"mean_type\": \"arithmetic\"}}}'}, 'a63da9a842143e7ddfbf7ef0016d4cd6': {'Model': 'Cassandra', 'ModelParameters': '{\"preprocessing_transformation\": {\"fillna\": \"rolling_mean\", \"transformations\": {\"0\": \"MaxAbsScaler\", \"1\": \"StandardScaler\"}, \"transformation_params\": {\"0\": {}, \"1\": {}}}, \"scaling\": \"BaseScaler\", \"past_impacts_intervention\": null, \"seasonalities\": [7, 365.25], \"ar_lags\": [7], \"ar_interaction_seasonality\": null, \"ar_target\": \"level\", \"anomaly_detector_",
+  "weeks_made": "29 of 29"
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "searched_with_data_to": "2023-10-07",
+  "list": "fast",
+  "minutes": 20.9,
+  "best": "Ensemble",
+  "tried": 11002,
+  "kinds_that_ran": [
+   "AverageValueNaive",
+   "BallTreeMultivariateMotif",
+   "BallTreeRegressionMotif",
+   "BasicLinearModel",
+   "Cassandra",
+   "ConstantNaive",
+   "DMD",
+   "DatepartRegression",
+   "ETS",
+   "Ensemble",
+   "FFT",
+   "GLM",
+   "GLS",
+   "KalmanStateSpace",
+   "LastValueNaive",
+   "MAR",
+   "MetricMotif",
+   "NVAR",
+   "RRVAR",
+   "SeasonalNaive",
+   "SeasonalityMotif",
+   "SectionalMotif",
+   "UnivariateMotif",
+   "WindowRegression"
+  ],
+  "kinds_that_never_ran": [
+   "VAR",
+   "VECM"
+  ],
+  "best_is_ensemble": 2,
+  "best_settings": "{'model_name': 'Horizontal', 'model_count': 15, 'model_metric': 'Score-min', 'models': {'78ef8b4f442682398182670627921676': {'Model': 'SectionalMotif', 'ModelParameters': '{\"window\": 5, \"point_method\": \"median\", \"distance_metric\": \"canberra\", \"include_differenced\": true, \"k\": 5, \"stride_size\": 1, \"regression_type\": null, \"comparison_transformation\": null, \"combination_transformation\": null}', 'TransformationParameters': '{\"fillna\": \"rolling_mean_24\", \"transformations\": {\"0\": \"HistoricValues\", \"1\": \"AnomalyRemoval\", \"2\": \"AlignLastValue\"}, \"transformation_params\": {\"0\": {\"window\": 10}, \"1\": {\"method\": \"zscore\", \"method_params\": {\"distribution\": \"norm\", \"alpha\": 0.05}, \"fillna\": \"ffill\", \"transform_dict\": {\"fillna\": null, \"transformations\": {\"0\": \"ClipOutliers\"}, \"transformation_params\": {\"0\": {\"method\": \"clip\", \"std_threshold\": 6}}}, \"isolated_only\": false}, \"2\": {\"rows\": 1, \"lag\": 1, \"method\": \"additive\", \"strength\": 0.5, \"first_value_only\": false, \"threshold\": 1, \"threshold_method\": \"mean\", \"mean_type\": \"arithmetic\"}}}'}, '103dafffc43d9e2a51b9187e651340b3': {'Model': 'BallTreeRegressionMotif', 'ModelParameters': '{\"window\": null, \"point_method\": \"median\", \"distance_metric\": \"braycurtis\", \"k\": 5, \"sample_fraction\": 50000000, \"comparison_transformation\": null, \"combination_transformation\": null, \"extend_df\": true, \"mean_rolling_periods\": null, \"macd_periods\": null, \"std_rolling_periods\": null, \"max_rolling_periods\": 364, \"min_rolling_periods\": 24, \"quantile90_rolling_periods\": null, \"quantile10_rolling_periods\": 30, \"ewm_alpha\": null, \"ewm_var_alpha\": null, \"additional_lag_periods\": null, \"abs_energy\": false, \"rolling_autocorr_periods\": null, \"nonzero_last_n\": 2, \"datepart_method\": [\"dayofweek\", 365.25], \"polynomial_degree\": null, \"regression_type\": null, \"holiday\": false, \"scale_full_X\": true, \"series_hash\": false, \"frac_slice\": 0.5}', 'TransformationParameters': '{\"fillna\": \"pchip\", \"transformations\": {\"0\": \"HistoricValues\", \"1\": \"RobustScaler\", \"2\": \"AlignLastValue\"}, \"transformation_params\": {\"0\": {\"window\": 10}, \"1\": {}, \"2\": {\"rows\": 1, \"lag\": 1, \"method\": \"additive\", \"strength\": 0.5, \"first_value_only\": false, \"threshold\": 1, \"threshold_method\": \"mean\", \"mean_type\": \"arithmetic\"}}}'}, '14be3501715e3536182f2b3486f45893': {'Model': 'FFT', 'ModelParameters': '{\"n_harmonics\": 6, \"detrend\": \"linear\"}', 'TransformationParameters': '{\"fillna\": \"pchip\", \"transformations\": {\"0\": \"HistoricValues\", \"1\": \"RobustScaler\", \"2\": \"DatepartRegression\"}, \"transformation_params\": {\"0\": {\"window\": 10}, \"1\": {}, \"2\": {\"regression_model\": {\"model\": \"ExtraTrees\", \"model_params\": {\"n_estimators\": 120, \"min_samples_leaf\": 1, \"min_samples_split\": 2, \"max_depth\": null, \"criterion\": \"squared_error\", \"max_features\": 0.2}}, \"datepart_method\": \"recurring\", \"polynomial_degree\": null, \"transform_dict\": {\"fillna\": null, \"transformations\": {\"0\": \"EWMAFilter\"}, \"transformation_params\": {\"0\": {\"span\": 2}}}, \"holiday_countries_used\": false, \"lags\": null, \"forward_lags\": null}}}'",
+  "weeks_made": "30 of 30"
+ }
+]

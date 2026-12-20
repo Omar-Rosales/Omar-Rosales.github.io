@@ -1,0 +1,49 @@
+[
+ {
+  "searched_with_data_to": "2024-11-16",
+  "list": "fast_parallel",
+  "minutes": 73.9,
+  "best": "Ensemble",
+  "tried": 4778,
+  "kinds_that_ran": [
+   "ARDL",
+   "ARIMA",
+   "AverageValueNaive",
+   "BallTreeMultivariateMotif",
+   "BallTreeRegressionMotif",
+   "BasicLinearModel",
+   "Cassandra",
+   "ConstantNaive",
+   "DMD",
+   "DatepartRegression",
+   "ETS",
+   "Ensemble",
+   "FBProphet",
+   "FFT",
+   "GLM",
+   "GLS",
+   "KalmanStateSpace",
+   "LastValueNaive",
+   "MAR",
+   "MetricMotif",
+   "MultivariateMotif",
+   "NVAR",
+   "RRVAR",
+   "SeasonalNaive",
+   "SeasonalityMotif",
+   "SectionalMotif",
+   "Theta",
+   "UnivariateMotif",
+   "WindowRegression"
+  ],
+  "kinds_that_never_ran": [
+   "ARCH",
+   "UnobservedComponents",
+   "VAR",
+   "VECM"
+  ],
+  "best_is_ensemble": 2,
+  "best_settings": "{'model_name': 'Horizontal', 'model_count': 27, 'model_metric': 'Score', 'models': {'f0862689859066c57084f18d1d028992': {'Model': 'AverageValueNaive', 'ModelParameters': '{\"method\": \"Median\", \"window\": null}', 'TransformationParameters': '{\"fillna\": \"akima\", \"transformations\": {\"0\": \"Log\", \"1\": \"SinTrend\", \"2\": \"ChangepointDetrend\", \"3\": \"AlignLastValue\"}, \"transformation_params\": {\"0\": {}, \"1\": {}, \"2\": {\"model\": \"Linear\", \"changepoint_spacing\": 5040, \"changepoint_distance_end\": 520, \"datepart_method\": \"common_fourier\"}, \"3\": {\"rows\": 1, \"lag\": 1, \"method\": \"additive\", \"strength\": 1.0, \"first_value_only\": true, \"threshold\": null, \"threshold_method\": \"mean\", \"mean_type\": \"arithmetic\"}}}'}, '4b10bd66b09229f3deedea5792c57858': {'Model': 'MetricMotif', 'ModelParameters': '{\"window\": 10, \"point_method\": \"mean\", \"distance_metric\": \"mqae\", \"k\": 3, \"comparison_transformation\": {\"fillna\": \"akima\", \"transformations\": {\"0\": \"ClipOutliers\"}, \"transformation_params\": {\"0\": {\"method\": \"clip\", \"std_threshold\": 3.5, \"fillna\": null}}}, \"combination_transformation\": {\"fillna\": \"ffill\", \"transformations\": {\"0\": \"Constraint\"}, \"transformation_params\": {\"0\": {\"constraint_method\": \"dampening\", \"constraint_direction\": \"upper\", \"constraint_regularization\": 1.0, \"constraint_value\": 0.98, \"bounds_only\": false, \"fillna\": null}}}}', 'TransformationParameters': '{\"fillna\": \"akima\", \"transformations\": {\"0\": \"Log\", \"1\": \"MinMaxScaler\", \"2\": \"ChangepointDetrend\"}, \"transformation_params\": {\"0\": {}, \"1\": {}, \"2\": {\"model\": \"Linear\", \"changepoint_spacing\": 5040, \"changepoint_distance_end\": 520, \"datepart_method\": \"common_fourier\"}}}'}, '131bc72e52f82f157648375a2dd58ef0': {'Model': 'LastValueNaive', 'ModelParameters': '{}', 'TransformationParameters': '{\"fillna\": \"akima\", \"transformations\": {\"0\": \"SeasonalDifference\", \"1\": \"SinTrend\", \"2\": \"MinMaxScaler\"}, \"transformation_params\": {\"0\": {\"lag_1\": 364, \"method\": \"LastValue\"}, \"1\": {}, \"2\": {}}}'}, '57e35d4045c4264015fa842491560eb4': {'Model': 'SeasonalNaive', 'ModelParameters': '{\"method\": \"median\", \"lag_1\": 22, \"lag_2\": 37}', 'TransformationParameters': '{\"fillna\": \"rolling_mean_24\", \"transformations\": {\"0\": \"Slice\", \"1\": \"QuantileTransformer\", \"2\": \"SeasonalDifference\"}, \"transformation_params\": {\"0\": {\"method\": 0.8}, \"1\": {\"output_distribution\": \"uniform\", \"n_quantiles\": \"fifth\"}, \"2\": {\"lag_1\": 60, \"method\": \"Mean\"}}}'}, '9bc56997c815fa7b53d9f53136731624': {'Model': 'UnivariateMotif', 'ModelParameters': '{\"window\": 14, \"point_method\": \"midhinge\", \"distance_metric\": \"minkowski\", \"k\": 3, \"max_windows\": 10000}', 'TransformationParameters': '{\"fillna\": \"akima\", \"transformations\": {\"0\": \"AlignLastValue\", \"1\": \"ChangepointDetrend\", \"2\": \"BKBandpassFilter\"}, \"transformation_params\": {\"0\": {\"rows\": 4, \"lag\": 1, \"method\": \"additive\", \"strength\": 1.0, \"first_value_only\": false, \"threshold\": 1, \"threshold_method\": \"mean\", \"mean_type\": \"arithmetic\"}, \"1\": {\"model\": \"Linear\", \"changepoint_spacing\": 5040, \"changepoint_distance_end\": 520, \"d",
+  "weeks_made": "24 of 24"
+ }
+]

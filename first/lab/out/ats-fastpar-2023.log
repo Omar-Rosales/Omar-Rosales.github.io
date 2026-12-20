@@ -1,0 +1,197 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+numpy 2.5.3 pandas 3.0.5 autots 1.0.5
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 14 in generation 0: VAR
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 16 in generation 0: DatepartRegression
+Importing plotly failed. Interactive plots will not work.
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2023 (int)') in model 31 in generation 0: ARCH
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 35 in generation 0: Cassandra
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 42 in generation 0: FBProphet
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 53 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 54 in generation 0: VECM
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (60) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (20).') exog train             seasonalitycommonfourier_0  ...  epoch\n2023-04-22                   -0.328176  ...  14259\n2023-04-29                   -0.439273  ...  14259\n2023-05-06                   -0.544008  ...  14259\n2023-05-13                   -0.640864  ...  14259\n2023-05-20                   -0.728438  ...  14259\n2023-05-27                   -0.805463  ...  14259\n2023-06-03                   -0.870823  ...  14259\n2023-06-10                   -0.923571  ...  14260\n2023-06-17                   -0.962943  ...  14260\n2023-06-24                   -0.988368  ...  14260\n2023-07-01                   -0.999480  ...  14260\n2023-07-08                   -0.996116  ...  14260\n2023-07-15                   -0.978326  ...  14260\n2023-07-22                   -0.946367  ...  14260\n2023-07-29                   -0.900702  ...  14260\n2023-08-05                   -0.841993  ...  14260\n2023-08-12                   -0.771089  ...  14260\n2023-08-19                   -0.689017  ...  14260\n2023-08-26                   -0.596967  ...  14260\n2023-09-02                   -0.496271  ...  14260\n2023-09-09                   -0.388388  ...  14260\n\n[21 rows x 29 columns] and predict             seasonalitycommonfourier_0  ...  epoch\n2023-09-16                   -0.274879  ...  14260\n2023-09-23                   -0.157390  ...  14260\n2023-09-30                   -0.037621  ...  14260\n2023-10-07                    0.082692  ...  14260\n\n[4 rows x 29 columns]") in model 57 in generation 0: ARDL
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 61 in generation 0: FBProphet
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'zero', 'transformations': {'0': 'ShiftFirstValue', '1': 'HPFilter', '2': 'KalmanSmoothing', '3': 'CointegrationTransformer', '4': 'FFTFilter', '5': 'SeasonalDifference'}, 'transformation_params': {'0': {'rows': 2}, '1': {'part': 'trend', 'lamb': 6.25}, '2': {'model_name': 'local_linear_trend_ets_aan', 'state_transition': [[1, 1], [0, 1]], 'process_noise': [[0.7, 0.0], [0.0, 0.001]], 'observation_model': [[1, 0]], 'observation_noise': 0.001, 'em_iter': None, 'on_transform': True, 'on_inverse': False}, '3': {'n_components': 8, 'max_components': 10, 'shrinkage': 0.0001, 'method': 'cca', 'min_periods': 15}, '4': {'cutoff': 0.01, 'reverse': True, 'on_transform': True, 'on_inverse': True}, '5': {'lag_1': 28, 'method': 'LastValue'}}}. fail_on_forecast_nan=True") in model 62 in generation 0: ARIMA
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 63 in generation 0: GLM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 64 in generation 0: UnobservedComponents
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 68 in generation 0: ARDL
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2023 (int)') in model 69 in generation 0: ARCH
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 75 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 76 in generation 0: VECM
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 85 in generation 0: Cassandra
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 90 in generation 0: BasicLinearModel
+Template Eval Error: ValueError('Input contains NaN.') in model 94 in generation 0: BallTreeRegressionMotif
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 100 in generation 0: VAR
+Template Eval Error: ValueError("ARDL series coint_0 failed with error ValueError('The number of regressors (1001) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (83).') exog train             anchored_segment_quarter_end_segment0_fourier_cos1  ...  epoch\n2022-02-05                                                1.0   ...  14258\n2022-02-12                                                1.0   ...  14258\n2022-02-19                                                1.0   ...  14258\n2022-02-26                                                1.0   ...  14258\n2022-03-05                                                1.0   ...  14258\n...                                                       ...   ...    ...\n2023-08-12                                                0.0   ...  14260\n2023-08-19                                                0.0   ...  14260\n2023-08-26                                                0.0   ...  14260\n2023-09-02                                                0.0   ...  14260\n2023-09-09                                                0.0   ...  14260\n\n[84 rows x 499 columns] and predict             anchored_segment_quarter_end_segment0_fourier_cos1  ...  epoch\n2023-09-16                                                0.0   ...  14260\n2023-09-23                                                0.0   ...  14260\n2023-09-30                                                0.0   ...  14260\n2023-10-07                                                0.0   ...  14260\n\n[4 rows x 499 columns]") in model 106 in generation 0: ARDL
+Template Eval Error: ValueError("regression_type='User' but no future_regressor supplied") in model 110 in generation 0: VECM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 116 in generation 0: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 122 in generation 0: DatepartRegression
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 123 in generation 0: Cassandra
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2023 (int)') in model 126 in generation 0: ARCH
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 130 in generation 0: Cassandra
+Template Eval Error: ValueError('The number of observations (15) is too small; the covariance matrix is singular. For observations with 15 dimensions, at least 16 observations are required.') in model 132 in generation 0: SectionalMotif
+Template Eval Error: ValueError('kth(=99) out of bounds (84)') in model 134 in generation 0: SeasonalityMotif
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill_mean_biased', 'transformations': {'0': 'AlignLastValue', '1': 'SinTrend', '2': 'MeanPercentSplitter', '3': 'PowerTransformer'}, 'transformation_params': {'0': {'rows': 1, 'lag': 1, 'method': 'additive', 'strength': 1.0, 'first_value_only': False, 'threshold': 1, 'threshold_method': 'max', 'mean_type': 'arithmetic'}, '1': {}, '2': {'window': 7, 'min_mean_threshold': 1e-10}, '3': {}}}. fail_on_forecast_nan=True") in model 146 in generation 0: MAR
+Template Eval Error: ValueError("WindowRegression regression_type='user' requires numpy >= 1.20") in model 149 in generation 0: WindowRegression
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 153 in generation 0: ARDL
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 159 in generation 0: UnobservedComponents
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 173 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 174 in generation 0: VECM
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (555) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (80).') exog train              dp0  dp1        dp2  dp3  dp4  ...  dp270  dp271  dp272  dp273  dp274\n2022-02-05   5.0  1.0  2459615.5  0.0  1.0  ...    0.0    0.0    1.0    0.0    0.0\n2022-02-12  12.0  1.0  2459622.5  0.0  1.0  ...    0.0    0.0    1.0    0.0    0.0\n2022-02-19  19.0  1.0  2459629.5  0.0  1.0  ...    0.0    0.0    1.0    0.0    0.0\n2022-02-26  26.0  1.0  2459636.5  0.0  1.0  ...    0.0    0.0    1.0    0.0    0.0\n2022-03-05   5.0  1.0  2459643.5  0.0  0.0  ...    0.0    0.0    1.0    0.0    0.0\n...          ...  ...        ...  ...  ...  ...    ...    ...    ...    ...    ...\n2023-08-12  12.0  1.0  2460168.5  0.0  0.0  ...    0.0    0.0    1.0    0.0    0.0\n2023-08-19  19.0  1.0  2460175.5  0.0  0.0  ...    0.0    0.0    1.0    0.0    0.0\n2023-08-26  26.0  1.0  2460182.5  0.0  0.0  ...    0.0    0.0    1.0    0.0    0.0\n2023-09-02   2.0  1.0  2460189.5  0.0  0.0  ...    0.0    0.0    1.0    0.0    0.0\n2023-09-09   9.0  1.0  2460196.5  0.0  0.0  ...    0.0    0.0    1.0    0.0    0.0\n\n[84 rows x 275 columns] and predict              dp0  dp1        dp2  dp3  dp4  ...  dp270  dp271  dp272  dp273  dp274\n2023-09-16  16.0  1.0  2460203.5  0.0  0.0  ...    0.0    0.0    1.0    0.0    0.0\n2023-09-23  23.0  1.0  2460210.5  0.0  0.0  ...    0.0    0.0    1.0    0.0    0.0\n2023-09-30  30.0  1.0  2460217.5  0.0  0.0  ...    0.0    0.0    1.0    0.0    0.0\n2023-10-07   7.0  1.0  2460224.5  0.0  0.0  ...    0.0    0.0    1.0    0.0    0.0\n\n[4 rows x 275 columns]") in model 175 in generation 0: ARDL
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 177 in generation 0: DatepartRegression
+Template Eval Error: ValueError('Multivariate Transformer not usable for this role.') in model 188 in generation 0: Cassandra
+Template Eval Error: ValueError("regression_type='User' but no future_regressor supplied") in model 192 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 193 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 195 in generation 0: UnobservedComponents
+Template Eval Error: ValueError('kth(=99) out of bounds (71)') in model 199 in generation 0: SeasonalityMotif
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 201 in generation 0: VECM
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 203 in generation 0: Cassandra
+Template Eval Error: ValueError("ARDL series US_theta0.6 failed with error ValueError('The number of regressors (119) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (65).') exog train             weekend  quarter  ...  weekdayofmonth_4  weekdayofmonth_5\n2022-06-04        1        2  ...               0.0               0.0\n2022-06-11        1        2  ...               0.0               0.0\n2022-06-18        1        2  ...               0.0               0.0\n2022-06-25        1        2  ...               1.0               0.0\n2022-07-02        1        3  ...               0.0               0.0\n...             ...      ...  ...               ...               ...\n2023-08-12        1        3  ...               0.0               0.0\n2023-08-19        1        3  ...               0.0               0.0\n2023-08-26        1        3  ...               1.0               0.0\n2023-09-02        1        3  ...               0.0               0.0\n2023-09-09        1        3  ...               0.0               0.0\n\n[67 rows x 58 columns] and predict             weekend  quarter  ...  weekdayofmonth_4  weekdayofmonth_5\n2023-09-16        1        3  ...               0.0               0.0\n2023-09-23        1        3  ...               1.0               0.0\n2023-09-30        1        3  ...               0.0               1.0\n2023-10-07        1        4  ...               0.0               0.0\n\n[4 rows x 58 columns]") in model 209 in generation 0: ARDL
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 212 in generation 0: UnobservedComponents
+Template Eval Error: ValueError("BasicLinearModel with {'0': 'ScipyFilter', '1': 'CointegrationTransformer', '2': 'Detrend', '3': 'QuantileTransformer', '4': 'RollingMeanTransformer'} failed to return correct number of series. Returned 5 and requested: 53") in model 214 in generation 0: BasicLinearModel
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+Template Eval Error: Exception('Transformer CenterSplit failed on inverse') in model 255 in generation 1: SeasonalNaive
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 286 in generation 1: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 291 in generation 1: ARDL
+Template Eval Error: Exception('Transformer DatepartRegression failed on fit') in model 300 in generation 1: SectionalMotif
+Template Eval Error: ValueError('Input contains NaN.') in model 301 in generation 1: BallTreeRegressionMotif
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 305 in generation 1: RRVAR
+Template Eval Error: Exception('Transformer StandardScaler failed on fit') in model 346 in generation 1: LastValueNaive
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 376 in generation 1: ARDL
+{"searched_with_data_to": "2023-10-07", "list": "fast_parallel", "minutes": 122.1, "best": "Ensemble", "tried": 4002, "kinds_that_ran": ["ARDL", "ARIMA", "AverageValueNaive", "BallTreeMultivariateMotif", "BallTreeRegressionMotif", "BasicLinearModel", "Cassandra", "ConstantNaive", "DMD", "DatepartRegression", "ETS", "Ensemble", "FBProphet", "FFT", "GLM", "GLS", "KalmanStateSpace", "LastValueNaive", "MAR", "MetricMotif", "MultivariateMotif", "NVAR", "RRVAR", "SeasonalNaive", "SeasonalityMotif", "SectionalMotif", "Theta", "UnivariateMotif", "WindowRegression"], "kinds_that_never_ran": ["ARCH", "UnobservedComponents", "VAR", "VECM"], "best_is_ensemble": 2, "best_settings": "{'model_name': 'Horizontal', 'model_count': 23, 'model_metric': 'Score', 'models': {'19e7b5e754c22a6139192ccd7852a107': {'Model': 'UnivariateMotif', 'ModelParameters': '{\"window\": 60, \"point_method\": \"median\", \"distance_metric\": \"canberra\", \"k\": 10, \"max_windows\": 10000}', 'TransformationParameters': '{\"fillna\": \"KNNImputer\", \"transformations\": {\"0\": \"QuantileTransformer\", \"1\": \"SeasonalDifference\", \"2\": \"MaxAbsScaler\"}, \"transformation_params\": {\"0\": {\"output_distribution\": \"uniform\", \"n_quantiles\": 100}, \"1\": {\"lag_1\": 7, \"method\": \"Mean\"}, \"2\": {}}}'}, 'd4d6b56fca55ed2e365c80aa21006ef1': {'Model': 'FBProphet', 'ModelParameters': '{\"holiday\": true, \"regression_type\": null, \"growth\": \"linear\", \"seasonality_mode\": \"multiplicative\", \"changepoint_p
+Importing plotly failed. Interactive plots will not work.
+2023-10-14 forecast in 111 s
+2023-10-21 forecast in 158 s
+2023-10-28 forecast in 136 s
+2023-11-04 forecast in 75 s
+2023-11-11 forecast in 122 s
+2023-11-18 forecast in 114 s
+2023-11-25 forecast in 121 s
+2023-12-02 forecast in 131 s
+2023-12-09 forecast in 146 s
+2023-12-16 forecast in 128 s
+2023-12-23 forecast in 162 s
+2023-12-30 forecast in 159 s
+2024-01-06 forecast in 217 s
+2024-01-13 forecast in 183 s
+2024-01-20 forecast in 6 s
+2024-01-27 forecast in 6 s
+2024-02-03 forecast in 6 s
+2024-02-10 forecast in 6 s
+2024-02-17 forecast in 6 s
+2024-02-24 forecast in 7 s
+2024-03-02 forecast in 6 s
+2024-03-09 forecast in 6 s
+2024-03-16 forecast in 6 s
+2024-03-23 forecast in 6 s
+2024-03-30 forecast in 6 s
+2024-04-06 forecast in 6 s
+2024-04-13 forecast in 6 s
+2024-04-20 forecast in 6 s
+2024-04-27 forecast in 6 s
+2024-05-04 forecast in 6 s

@@ -1,0 +1,40 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+numpy 2.5.3 pandas 3.0.5 autots 1.0.5
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 54 in generation 0: SectionalMotif
+Template Eval Error: ValueError('Model SeasonalityMotif returned NaN for one or more series. fail_on_forecast_nan=True') in model 65 in generation 1: SeasonalityMotif
+Template Eval Error: ValueError('Model SeasonalityMotif returned NaN for one or more series. fail_on_forecast_nan=True') in model 94 in generation 1: SeasonalityMotif
+Template Eval Error: Exception('Transformer HolidayTransformer failed on inverse') in model 120 in generation 2: GLS
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 140 in generation 2: SectionalMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 221 in generation 4: BasicLinearModel
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 249 in generation 5: BasicLinearModel
+{"searched_with_data_to": "2025-11-08", "list": "superfast", "minutes": 14.8, "best": "Ensemble", "tried": 11906, "kinds_that_ran": ["AverageValueNaive", "BasicLinearModel", "ConstantNaive", "Ensemble", "GLS", "LastValueNaive", "SeasonalNaive", "SeasonalityMotif", "SectionalMotif"], "kinds_that_never_ran": [], "best_is_ensemble": 2, "best_settings": "{'model_name': 'Horizontal', 'model_count': 49, 'model_metric': 'Score-max', 'models': {'32c21e08eec3d98d9158c35dfb4410ba': {'Model': 'AverageValueNaive', 'ModelParameters': '{\"method\": \"Mean\", \"window\": null}', 'TransformationParameters': '{\"fillna\": \"mean\", \"transformations\": {\"0\": \"ClipOutliers\", \"1\": \"QuantileTransformer\", \"2\": \"DifferencedTransformer\"}, \"transformation_params\": {\"0\": {\"method\": \"clip\", \"std_threshold\": 3, \"fillna\": null}, \"1\": {\"output_distribution\": \"uniform\", \"n_quantiles\": 1000}, \"2\": {}}}'}, '7b74bc5bfa1f0ad4743d442cad24f00f': {'Model': 'SectionalMotif', 'ModelParameters': '{\"window\": 5, \"point_method\": \"midhinge\", \"distance_metric\": \"canberra\", \"include_differenced\": false, \"k\": 10, \"stride_size\": 1, \"regression_type\": null, \"comparison_transformation\": null, \"combination_transformation\": null}', 'TransformationParameters': '{\"fillna\": \"rolling_mean_24\", \"transformations\": {\"0\": \"QuantileTransformer\", \"1\": \"QuantileTransformer\", \"2\": \"RobustScaler\"}, \"transformation_params\": {\"0\": {\"output_distribution\": \"unifor
+2025-11-15 forecast in 14 s
+2025-11-22 forecast in 14 s
+2025-11-29 forecast in 14 s
+2025-12-06 forecast in 14 s
+2025-12-13 forecast in 14 s
+2025-12-20 forecast in 14 s
+2025-12-27 forecast in 15 s
+2026-01-03 forecast in 14 s
+2026-01-10 forecast in 14 s
+2026-01-17 forecast in 14 s
+2026-01-24 forecast in 15 s
+2026-01-31 forecast in 13 s
+2026-02-07 forecast in 15 s
+2026-02-14 forecast in 14 s
+2026-02-21 forecast in 14 s
+2026-02-28 forecast in 14 s
+2026-03-07 forecast in 15 s
+2026-03-14 forecast in 14 s
+2026-03-21 forecast in 15 s
+2026-03-28 forecast in 13 s
+2026-04-04 forecast in 14 s
+2026-04-11 forecast in 14 s
+2026-04-18 forecast in 14 s
+2026-04-25 forecast in 14 s
+2026-05-02 forecast in 15 s
+2026-05-09 forecast in 14 s
+2026-05-16 forecast in 15 s
+2026-05-23 forecast in 14 s
+2026-05-30 forecast in 14 s

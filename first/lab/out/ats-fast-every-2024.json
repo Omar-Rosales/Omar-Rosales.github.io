@@ -1,0 +1,42 @@
+[
+ {
+  "searched_with_data_to": "2024-11-16",
+  "list": "fast",
+  "minutes": 27.1,
+  "best": "Ensemble",
+  "tried": 11186,
+  "kinds_that_ran": [
+   "AverageValueNaive",
+   "BallTreeMultivariateMotif",
+   "BallTreeRegressionMotif",
+   "BasicLinearModel",
+   "Cassandra",
+   "ConstantNaive",
+   "DMD",
+   "DatepartRegression",
+   "ETS",
+   "Ensemble",
+   "FFT",
+   "GLM",
+   "GLS",
+   "KalmanStateSpace",
+   "LastValueNaive",
+   "MAR",
+   "MetricMotif",
+   "NVAR",
+   "RRVAR",
+   "SeasonalNaive",
+   "SeasonalityMotif",
+   "SectionalMotif",
+   "UnivariateMotif",
+   "WindowRegression"
+  ],
+  "kinds_that_never_ran": [
+   "VAR",
+   "VECM"
+  ],
+  "best_is_ensemble": 2,
+  "best_settings": "{'model_name': 'Horizontal', 'model_count': 33, 'model_metric': 'Score', 'models': {'93ea4baefedf1710b32ba5868e903ae6': {'Model': 'LastValueNaive', 'ModelParameters': '{}', 'TransformationParameters': '{\"fillna\": \"time\", \"transformations\": {\"0\": \"bkfilter\", \"1\": \"ThetaTransformer\", \"2\": \"HolidayTransformer\", \"3\": \"AlignLastValue\", \"4\": \"ScipyFilter\"}, \"transformation_params\": {\"0\": {}, \"1\": {\"theta_values\": [0.8, 1.2]}, \"2\": {\"threshold\": 0.8, \"splash_threshold\": null, \"use_dayofmonth_holidays\": true, \"use_wkdom_holidays\": true, \"use_wkdeom_holidays\": false, \"use_lunar_holidays\": true, \"use_lunar_weekday\": false, \"use_islamic_holidays\": false, \"use_hebrew_holidays\": false, \"use_hindu_holidays\": false, \"anomaly_detector_params\": {\"method\": \"zscore\", \"method_params\": {\"distribution\": \"uniform\", \"alpha\": 0.05}, \"fillna\": \"ffill\", \"transform_dict\": null, \"isolated_only\": false, \"on_inverse\": false}, \"remove_excess_anomalies\": true, \"impact\": \"datepart_regression\", \"regression_params\": {\"regression_model\": {\"model\": \"DecisionTree\", \"model_params\": {\"max_depth\": 9, \"min_samples_split\": 1.0}}, \"datepart_method\": \"common_fourier_rw\", \"polynomial_degree\": null, \"transform_dict\": {\"fillna\": null, \"transformations\": {\"0\": \"EWMAFilter\"}, \"transformation_params\": {\"0\": {\"span\": 7}}}, \"holiday_countries_used\": false, \"lags\": null, \"forward_lags\": null}}, \"3\": {\"rows\": 1, \"lag\": 1, \"method\": \"additive\", \"strength\": 1.0, \"first_value_only\": false, \"threshold\": 10, \"threshold_method\": \"mean\", \"mean_type\": \"arithmetic\"}, \"4\": {\"method\": \"hilbert\", \"method_args\": null}}}'}, '427f1791d5e36eee5ec465c6c6fded51': {'Model': 'LastValueNaive', 'ModelParameters': '{}', 'TransformationParameters': '{\"fillna\": \"ffill\", \"transformations\": {\"0\": \"AlignLastValue\", \"1\": \"SinTrend\", \"2\": \"ChangepointDetrend\"}, \"transformation_params\": {\"0\": {\"rows\": 1, \"lag\": 1, \"method\": \"additive\", \"strength\": 0.7, \"first_value_only\": true, \"threshold\": null, \"threshold_method\": \"mean\", \"mean_type\": \"arithmetic\"}, \"1\": {}, \"2\": {\"model\": \"Linear\", \"changepoint_spacing\": 5040, \"changepoint_distance_end\": 520, \"datepart_method\": \"common_fourier\"}}}'}, '8903a5a4f0c3300f0af0a2ddbd134f9c': {'Model': 'MetricMotif', 'ModelParameters': '{\"window\": 30, \"point_method\": \"midhinge\", \"distance_metric\": \"wasserstein\", \"k\": 20, \"comparison_transformation\": {\"fillna\": \"time\", \"transformations\": {\"0\": \"AlignLastValue\"}, \"transformation_params\": {\"0\": {\"rows\": 1, \"lag\": 1, \"method\": \"additive\", \"strength\": 1.0, \"first_value_only\": false, \"threshold\": 10, \"threshold_method\": \"max\", \"mean_type\": \"arithmetic\"}}}, \"combination_transformation\": {\"fillna\": \"linear\", \"transformations\": {\"0\": \"BKBandpassFilter\"}, \"transformation_params\": {\"0\": {\"low\": 6, \"high\": 728, \"K\": 3, \"lanczos_factor\": false, \"return_diff\": true, \"on_transform\": true, \"on_inverse\": false}}}}', 'TransformationParameters': '{\"fillna\": \"akima\", \"transformations\": {\"0\": \"Log\", \"1\": \"SinTrend\", \"2\": \"ChangepointDetrend\"}, \"transformation_params\": {\"0\"",
+  "weeks_made": "24 of 24"
+ }
+]

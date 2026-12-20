@@ -1,0 +1,42 @@
+[
+ {
+  "searched_with_data_to": "2026-09-26",
+  "list": "fast",
+  "minutes": 20.1,
+  "best": "Ensemble",
+  "tried": 10931,
+  "kinds_that_ran": [
+   "AverageValueNaive",
+   "BallTreeMultivariateMotif",
+   "BallTreeRegressionMotif",
+   "BasicLinearModel",
+   "Cassandra",
+   "ConstantNaive",
+   "DMD",
+   "DatepartRegression",
+   "ETS",
+   "Ensemble",
+   "FFT",
+   "GLM",
+   "GLS",
+   "KalmanStateSpace",
+   "LastValueNaive",
+   "MAR",
+   "MetricMotif",
+   "NVAR",
+   "RRVAR",
+   "SeasonalNaive",
+   "SeasonalityMotif",
+   "SectionalMotif",
+   "UnivariateMotif",
+   "WindowRegression"
+  ],
+  "kinds_that_never_ran": [
+   "VAR",
+   "VECM"
+  ],
+  "best_is_ensemble": 2,
+  "best_settings": "{'model_name': 'Horizontal', 'model_count': 14, 'model_metric': 'Score-min', 'models': {'495ed41d77ae6fad54c476ae6e6b6b8d': {'Model': 'Ensemble', 'ModelParameters': '{\"model_name\": \"BestN\", \"model_count\": 5, \"model_metric\": \"mixed_metric\", \"models\": {\"9190cb870f1f983cf774be81245e0755\": {\"Model\": \"Ensemble\", \"ModelParameters\": \"{\\\\\"model_name\\\\\": \\\\\"BestN\\\\\", \\\\\"model_count\\\\\": 3, \\\\\"model_metric\\\\\": \\\\\"bestn_horizontal\\\\\", \\\\\"models\\\\\": {\\\\\"18b69e22112ba347c944eb53213f89be\\\\\": {\\\\\"Model\\\\\": \\\\\"BasicLinearModel\\\\\", \\\\\"ModelParameters\\\\\": \\\\\"{\\\\\\\\\\\\\"datepart_method\\\\\\\\\\\\\": \\\\\\\\\\\\\"common_fourier_rw_lag\\\\\\\\\\\\\", \\\\\\\\\\\\\"changepoint_spacing\\\\\\\\\\\\\": 28, \\\\\\\\\\\\\"changepoint_distance_end\\\\\\\\\\\\\": 5040, \\\\\\\\\\\\\"regression_type\\\\\\\\\\\\\": null, \\\\\\\\\\\\\"lambda_\\\\\\\\\\\\\": null, \\\\\\\\\\\\\"linear_model\\\\\\\\\\\\\": \\\\\\\\\\\\\"lstsq\\\\\\\\\\\\\", \\\\\\\\\\\\\"huber_iterations\\\\\\\\\\\\\": 50, \\\\\\\\\\\\\"trend_phi\\\\\\\\\\\\\": 0.98, \\\\\\\\\\\\\"holiday_countries_used\\\\\\\\\\\\\": false}\\\\\", \\\\\"TransformationParameters\\\\\": \\\\\"{\\\\\\\\\\\\\"fillna\\\\\\\\\\\\\": \\\\\\\\\\\\\"ffill\\\\\\\\\\\\\", \\\\\\\\\\\\\"transformations\\\\\\\\\\\\\": {\\\\\\\\\\\\\"0\\\\\\\\\\\\\": \\\\\\\\\\\\\"ClipOutliers\\\\\\\\\\\\\", \\\\\\\\\\\\\"1\\\\\\\\\\\\\": \\\\\\\\\\\\\"RollingMeanTransformer\\\\\\\\\\\\\", \\\\\\\\\\\\\"2\\\\\\\\\\\\\": \\\\\\\\\\\\\"RollingMeanTransformer\\\\\\\\\\\\\"}, \\\\\\\\\\\\\"transformation_params\\\\\\\\\\\\\": {\\\\\\\\\\\\\"0\\\\\\\\\\\\\": {\\\\\\\\\\\\\"method\\\\\\\\\\\\\": \\\\\\\\\\\\\"clip\\\\\\\\\\\\\", \\\\\\\\\\\\\"std_threshold\\\\\\\\\\\\\": 1, \\\\\\\\\\\\\"fillna\\\\\\\\\\\\\": null}, \\\\\\\\\\\\\"1\\\\\\\\\\\\\": {\\\\\\\\\\\\\"fixed\\\\\\\\\\\\\": true, \\\\\\\\\\\\\"window\\\\\\\\\\\\\": 28, \\\\\\\\\\\\\"macro_micro\\\\\\\\\\\\\": false, \\\\\\\\\\\\\"center\\\\\\\\\\\\\": true, \\\\\\\\\\\\\"mean_type\\\\\\\\\\\\\": \\\\\\\\\\\\\"arithmetic\\\\\\\\\\\\\"}, \\\\\\\\\\\\\"2\\\\\\\\\\\\\": {\\\\\\\\\\\\\"fixed\\\\\\\\\\\\\": true, \\\\\\\\\\\\\"window\\\\\\\\\\\\\": 7, \\\\\\\\\\\\\"macro_micro\\\\\\\\\\\\\": false, \\\\\\\\\\\\\"center\\\\\\\\\\\\\": true, \\\\\\\\\\\\\"mean_type\\\\\\\\\\\\\": \\\\\\\\\\\\\"arithmetic\\\\\\\\\\\\\"}}}\\\\\"}, \\\\\"e0abbf61868995004aa4012d331e208a\\\\\": {\\\\\"Model\\\\\": \\\\\"DMD\\\\\", \\\\\"ModelParameters\\\\\": \\\\\"{\\\\\\\\\\\\\"rank\\\\\\\\\\\\\": 5, \\\\\\\\\\\\\"alpha\\\\\\\\\\\\\": 1, \\\\\\\\\\\\\"amplitude_threshold\\\\\\\\\\\\\": null, \\\\\\\\\\\\\"eigenvalue_threshold\\\\\\\\\\\\\": null}\\\\\", \\\\\"TransformationParameters\\\\\": \\\\\"{\\\\\\\\\\\\\"fillna\\\\\\\\\\\\\": \\\\\\\\\\\\\"akima\\\\\\\\\\\\\", \\\\\\\\\\\\\"transformations\\\\\\\\\\\\\": {\\\\\\\\\\\\\"0\\\\\\\\\\\\\": \\\\\\\\\\\\\"ClipOutliers\\\\\\\\\\\\\", \\\\\\\\\\\\\"1\\\\\\\\\\\\\": \\\\\\\\\\\\\"DifferencedTransformer\\\\\\\\\\\\\", \\\\\\\\\\\\\"2\\\\\\\\\\\\\": \\\\\\\\\\\\\"RollingMeanTransformer\\\\\\\\\\\\\", \\\\\\\\\\\\\"3\\\\\\\\\\\\\": \\\\\\\\\\\\\"SinTrend\\\\\\\\\\\\\"}, \\\\\\\\\\\\\"transformation_params\\\\\\\\\\\\\": {\\\\\\\\\\\\\"0\\\\\\\\\\\\\": {\\\\\\\\\\\\\"method\\\\\\\\\\\\\": \\\\\\\\\\\\\"clip\\\\\\\\\\\\\", \\\\\\\\\\\\\"std_threshold\\\\\\\\\\\\\": 1, \\\\\\\\\\\\\"fillna\\\\\\\\\\\\\": null}, \\\\\\\\\\\\\"1\\\\\\\\\\\\\": {\\\\\\\\\\\\\"lag\\\\\\\\\\\\\": 1, \\\\\\\\\\\\\"fill\\\\\\\\\\\\\": \\\\\\\\\\\\\"zero\\\\\\\\\\\\\"}, \\\\\\\\\\\\\"2\\\\\\\\\\\\\": {\\\\\\\\\\\\\"fixed\\\\\\\\\\\\\": true, \\\\\\\\\\\\\"window\\\\\\\\\\\\\": 7, \\\\\\\\\\\\\"macro_micro\\\\\\\\\\\\\": false, \\\\\\\\\\\\\"center\\\\\\\\\\\\\": true, \\\\\\\\\\\\\"mean_type\\\\\\\\\\\\\": \\\\\\\\\\\\\"arithmetic\\\\\\\\\\\\\"}, \\\\\\\\\\\\\"3\\\\\\\\\\\\\": {}}}\\\\\"}, \\\\\"8d49be36d18c1fe39e7df086fdf25cf8\\\\\": {\\\\\"Model\\\\\": \\\\\"MetricMotif\\\\\", \\\\\"ModelParameters\\\\\": \\\\\"{\\\\\\\\\\\\\"window\\\\\\\\\\\\\": 10, \\\\\\\\\\\\\"point_method\\\\\\\\\\\\\": \\\\\\\\\\\\\"closest\\\\\\\\\\\\\", \\\\\\\\\\\\\"distance_metric\\\\\\\\\\\\\": \\\\\\\\\\\\\"minkowski\\\\\\\\\\\\\", \\\\\\\\\\\\\"k\\\\\\\\\\\\\": 100, \\\\\\\\\\\\\"comparison_transforma",
+  "weeks_made": "12 of 12"
+ }
+]

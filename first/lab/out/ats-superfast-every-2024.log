@@ -1,0 +1,38 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+numpy 2.5.3 pandas 3.0.5 autots 1.0.5
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 27 in generation 0: SeasonalityMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 49 in generation 0: SectionalMotif
+Template Eval Error: ValueError("SectionalMotif with {'0': 'Slice', '1': 'CointegrationTransformer', '2': 'ClipOutliers'} failed to return correct number of series. Returned 15 and requested: 53") in model 56 in generation 0: SectionalMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 58 in generation 0: SectionalMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 125 in generation 2: BasicLinearModel
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 149 in generation 3: BasicLinearModel
+Template Eval Error: ValueError('Model SeasonalityMotif returned NaN for one or more series. fail_on_forecast_nan=True') in model 157 in generation 3: SeasonalityMotif
+Template Eval Error: Exception('Transformer DatepartRegression failed on fit') in model 233 in generation 5: GLS
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 235 in generation 5: AverageValueNaive
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 248 in generation 5: SeasonalityMotif
+{"searched_with_data_to": "2024-11-16", "list": "superfast", "minutes": 32.3, "best": "Ensemble", "tried": 11611, "kinds_that_ran": ["AverageValueNaive", "BasicLinearModel", "ConstantNaive", "Ensemble", "GLS", "LastValueNaive", "SeasonalNaive", "SeasonalityMotif", "SectionalMotif"], "kinds_that_never_ran": [], "best_is_ensemble": 2, "best_settings": "{'model_name': 'Horizontal', 'model_count': 15, 'model_metric': 'Score-min', 'models': {'bc33cc15e35e819bf0802d6087405c46': {'Model': 'SeasonalityMotif', 'ModelParameters': '{\"window\": 10, \"point_method\": \"midhinge\", \"distance_metric\": \"canberra\", \"k\": 10, \"datepart_method\": \"simple_binarized\", \"independent\": false}', 'TransformationParameters': '{\"fillna\": \"ffill\", \"transformations\": {\"0\": \"AlignLastValue\", \"1\": \"CenterSplit\", \"2\": \"AlignLastValue\", \"3\": \"QuantileTransformer\", \"4\": \"ReconciliationTransformer\"}, \"transformation_params\": {\"0\": {\"rows\": 1, \"lag\": 1, \"method\": \"additive\", \"strength\": 1.0, \"first_value_only\": false, \"threshold\": 10, \"threshold_method\": \"max\", \"mean_type\": \"arithmetic\"}, \"1\": {\"fillna\": \"ffill\", \"center\": \"median\"}, \"2\": {\"rows\": 1, \"lag\": 7, \"method\": \"additive\", \"strength\": 1.0, \"first_value_only\": false, \"threshold\": 1, \"threshold_method\": \"max\", \"mean_type\": \"arithmetic\"}, \"3\": {\"output_distribution\": \"uniform\", \"n_quantiles\": 1000}, \"4\": {\"group_size\": 20, \"hierarchy_map\": null, \
+2024-11-23 forecast in 21 s
+2024-12-07 forecast in 21 s
+2024-12-21 forecast in 21 s
+2024-12-28 forecast in 20 s
+2025-01-04 forecast in 20 s
+2025-01-18 forecast in 20 s
+2025-02-01 forecast in 21 s
+2025-02-08 forecast in 20 s
+2025-02-15 forecast in 19 s
+2025-02-22 forecast in 21 s
+2025-03-01 forecast in 20 s
+2025-03-08 forecast in 19 s
+2025-03-15 forecast in 20 s
+2025-03-22 forecast in 21 s
+2025-03-29 forecast in 21 s
+2025-04-05 forecast in 20 s
+2025-04-12 forecast in 20 s
+2025-04-19 forecast in 20 s
+2025-04-26 forecast in 20 s
+2025-05-03 forecast in 20 s
+2025-05-10 forecast in 21 s
+2025-05-17 forecast in 21 s
+2025-05-24 forecast in 20 s
+2025-05-31 forecast in 20 s

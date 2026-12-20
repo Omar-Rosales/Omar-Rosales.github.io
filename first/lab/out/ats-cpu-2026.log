@@ -1,0 +1,458 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+numpy 2.5.3 pandas 3.0.5 autots 1.0.5
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 14 in generation 0: VAR
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 16 in generation 0: DatepartRegression
+Importing plotly failed. Interactive plots will not work.
+Template Eval Error: ValueError('future_regressor not supplied, necessary for regression_type') in model 31 in generation 0: RollingRegression
+Template Eval Error: ValueError("regression_type='User' but future_regressor not passed") in model 33 in generation 0: DynamicFactor
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2026 (int)') in model 35 in generation 0: ARCH
+Template Eval Error: ValueError("regression_type='User' but not future_regressor supplied.") in model 52 in generation 0: MultivariateRegression
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 58 in generation 0: PreprocessingExperts
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 59 in generation 0: PreprocessingRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 64 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 65 in generation 0: VECM
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (60) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (58).') exog train             seasonalitycommonfourier_0  ...  epoch\n2025-07-19                   -0.959383  ...  14262\n2025-07-26                   -0.918547  ...  14262\n2025-08-02                   -0.864408  ...  14262\n2025-08-09                   -0.797750  ...  14262\n2025-08-16                   -0.719539  ...  14263\n2025-08-23                   -0.630907  ...  14263\n2025-08-30                   -0.533137  ...  14263\n2025-09-06                   -0.427646  ...  14263\n2025-09-13                   -0.315962  ...  14263\n2025-09-20                   -0.199702  ...  14263\n2025-09-27                   -0.080549  ...  14263\n2025-10-04                    0.039770  ...  14263\n2025-10-11                    0.159513  ...  14263\n2025-10-18                    0.276946  ...  14263\n2025-10-25                    0.390368  ...  14263\n2025-11-01                    0.498137  ...  14263\n2025-11-08                    0.598691  ...  14263\n2025-11-15                    0.690574  ...  14263\n2025-11-22                    0.772456  ...  14263\n2025-11-29                    0.843151  ...  14263\n2025-12-06                    0.901634  ...  14263\n2025-12-13                    0.947060  ...  14263\n2025-12-20                    0.978769  ...  14263\n2025-12-27                    0.996303  ...  14263\n2026-01-03                    0.999408  ...  14263\n2026-01-10                    0.988039  ...  14263\n2026-01-17                    0.962360  ...  14263\n2026-01-24                    0.922744  ...  14263\n2026-01-31                    0.869764  ...  14263\n2026-02-07                    0.804187  ...  14263\n2026-02-14                    0.726964  ...  14263\n2026-02-21                    0.639212  ...  14263\n2026-02-28                    0.542202  ...  14263\n2026-03-07                    0.437340  ...  14263\n2026-03-14                    0.326144  ...  14263\n2026-03-21                    0.210225  ...  14263\n2026-03-28                    0.091261  ...  14263\n2026-04-04                   -0.029025  ...  14263\n2026-04-11                   -0.148890  ...  14263\n2026-04-18                   -0.266599  ...  14263\n2026-04-25                   -0.380447  ...  14263\n2026-05-02                   -0.488785  ...  14263\n2026-05-09                   -0.590044  ...  14264\n2026-05-16                   -0.682758  ...  14264\n2026-05-23                   -0.765584  ...  14264\n2026-05-30                   -0.837321  ...  14264\n2026-06-06                   -0.896932  ...  14264\n2026-06-13                   -0.943553  ...  14264\n2026-06-20                   -0.976509  ...  14264\n2026-06-27                   -0.995322  ...  14264\n2026-07-04                   -0.999720  ...  14264\n2026-07-11                   -0.989640  ...  14264\n2026-07-18                   -0.965227  ...  14264\n2026-07-25                   -0.926834  ...  14264\n2026-08-01                   -0.875019  ...  14264\n2026-08-08                   -0.810531  ...  14264\n2026-08-15                   -0.734304  ...  14264\n2026-08-22                   -0.647443  ...  14264\n2026-08-29                   -0.551205  ...  14264\n\n[59 rows x 29 columns] and predict             seasonalitycommonfourier_0  ...  epoch\n2026-09-05                   -0.446983  ...  14264\n2026-09-12                   -0.336289  ...  14264\n2026-09-19                   -0.220724  ...  14264\n2026-09-26                   -0.101962  ...  14264\n\n[4 rows x 29 columns]") in model 68 in generation 0: ARDL
+Template Eval Error: Exception('Transformer SinTrend failed on inverse') in model 75 in generation 0: LastValueNaive
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 78 in generation 0: GLM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 81 in generation 0: FBProphet
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 84 in generation 0: UnobservedComponents
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 85 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 86 in generation 0: DynamicFactor
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 89 in generation 0: VAR
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'rolling_mean_24', 'transformations': {'0': 'PowerTransformer', '1': 'MeanPercentSplitter', '2': 'AlignLastValue', '3': 'Constraint'}, 'transformation_params': {'0': {}, '1': {'window': 10, 'min_mean_threshold': 0.001}, '2': {'rows': 1, 'lag': 1, 'method': 'additive', 'strength': 1.0, 'first_value_only': False, 'threshold': 1, 'threshold_method': 'mean', 'mean_type': 'arithmetic'}, '3': {'constraint_method': 'stdev', 'constraint_direction': 'upper', 'constraint_regularization': 1.0, 'constraint_value': 0.5, 'bounds_only': False, 'fillna': None}}}. fail_on_forecast_nan=True") in model 95 in generation 0: SectionalMotif
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 98 in generation 0: DynamicFactorMQ
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2026 (int)') in model 99 in generation 0: ARCH
+Template Eval Error: Exception('Transformer HolidayTransformer failed on inverse') in model 108 in generation 0: MLEnsemble
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 111 in generation 0: BallTreeMultivariateMotif
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 115 in generation 0: BallTreeRegressionMotif
+Template Eval Error: ValueError('Shape of passed values is (10, 53), indices imply (239, 53)') in model 121 in generation 0: PreprocessingRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 124 in generation 0: VAR
+Template Eval Error: Exception('Transformer AlignLastValue failed on inverse') in model 125 in generation 0: RRVAR
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 134 in generation 0: BallTreeMultivariateMotif
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 136 in generation 0: LATC
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 137 in generation 0: PreprocessingRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 138 in generation 0: PreprocessingRegression
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2026 (int)') in model 142 in generation 0: ARCH
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 145 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 146 in generation 0: VECM
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 153 in generation 0: ARDL
+Template Eval Error: ValueError("regression_type='User' but not future_regressor supplied.") in model 155 in generation 0: MultivariateRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 159 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 167 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 169 in generation 0: VECM
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 170 in generation 0: GLM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 174 in generation 0: DynamicFactorMQ
+Template Eval Error: ValueError('future_regressor not supplied, necessary for regression_type') in model 184 in generation 0: RollingRegression
+Template Eval Error: ValueError("FFT with {'0': 'CointegrationTransformer'} failed to return correct number of series. Returned 5 and requested: 53") in model 185 in generation 0: FFT
+Template Eval Error: ValueError('future_regressor not supplied, necessary for regression_type') in model 190 in generation 0: RollingRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 193 in generation 0: DynamicFactor
+Template Eval Error: ValueError("regression_type='User' but no future_regressor supplied") in model 194 in generation 0: UnobservedComponents
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 195 in generation 0: MLEnsemble
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 198 in generation 0: DynamicFactor
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 202 in generation 0: VAR
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 215 in generation 0: BallTreeMultivariateMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 219 in generation 0: FBProphet
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 220 in generation 0: ARIMA
+[LightGBM] [Fatal] Cannot use regression_l1 objective when fitting linear trees.
+Template Eval Error: LightGBMError('Cannot use regression_l1 objective when fitting linear trees.') in model 223 in generation 0: RollingRegression
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 224 in generation 0: GLM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 225 in generation 0: DynamicFactor
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 226 in generation 0: DynamicFactorMQ
+Template Eval Error: ValueError("regression_type='User' but no future_regressor supplied") in model 232 in generation 0: VECM
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 237 in generation 0: ARCH
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 238 in generation 0: DynamicFactor
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill_mean_biased', 'transformations': {'0': 'PowerTransformer', '1': 'AlignLastValue', '2': 'RobustScaler', '3': 'AnomalyRemoval'}, 'transformation_params': {'0': {}, '1': {'rows': 1, 'lag': 1, 'method': 'additive', 'strength': 0.9, 'first_value_only': False, 'threshold': 10, 'threshold_method': 'max', 'mean_type': 'geometric'}, '2': {}, '3': {'method': 'EE', 'method_params': {'contamination': 0.1, 'assume_centered': False, 'support_fraction': None}, 'fillna': 'rolling_mean_24', 'transform_dict': None, 'isolated_only': False, 'on_inverse': False}}}. fail_on_forecast_nan=True") in model 239 in generation 0: NVAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 241 in generation 0: VAR
+[LightGBM] [Fatal] [tweedie]: at least one target label is negative
+Template Eval Error: LightGBMError('[tweedie]: at least one target label is negative') in model 244 in generation 0: RollingRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 248 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 252 in generation 0: VAR
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 1 has size 106') in model 261 in generation 0: PreprocessingRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 265 in generation 0: DynamicFactorMQ
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 269 in generation 0: BallTreeRegressionMotif
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 271 in generation 0: UnobservedComponents
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2026 (int)') in model 277 in generation 0: ARCH
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 281 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 283 in generation 0: VECM
+Template Eval Error: AssertionError() in model 285 in generation 0: MultivariateRegression
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 297 in generation 1: BallTreeMultivariateMotif
+Template Eval Error: Exception('Transformer AlignLastValue failed on inverse') in model 306 in generation 1: MultivariateMotif
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 332 in generation 1: BallTreeRegressionMotif
+No anomalies detected.
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 347 in generation 1: FBProphet
+Template Eval Error: ValueError("RRVAR with {'0': 'ClipOutliers', '1': 'CointegrationTransformer', '2': 'bkfilter', '3': 'RollingMeanTransformer'} failed to return correct number of series. Returned 20 and requested: 53") in model 354 in generation 1: RRVAR
+Template Eval Error: Exception('Transformer AnomalyRemoval failed on fit') in model 359 in generation 1: SectionalMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 370 in generation 1: DatepartRegression
+No anomalies detected.
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 378 in generation 1: Cassandra
+Template Eval Error: Exception('Transformer StandardScaler failed on inverse') in model 388 in generation 1: UnivariateMotif
+Template Eval Error: ValueError("ARDL series pca_0 failed with error ValueError('The number of regressors (26) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (9).') exog train             weekend  quarter      epoch  ...  weekday_4  weekday_5  weekday_6\n2026-06-13        1        2  2461204.5  ...        0.0        1.0        0.0\n2026-06-20        1        2  2461211.5  ...        0.0        1.0        0.0\n2026-06-27        1        2  2461218.5  ...        0.0        1.0        0.0\n2026-07-04        1        3  2461225.5  ...        0.0        1.0        0.0\n2026-07-11        1        3  2461232.5  ...        0.0        1.0        0.0\n2026-07-18        1        3  2461239.5  ...        0.0        1.0        0.0\n2026-07-25        1        3  2461246.5  ...        0.0        1.0        0.0\n2026-08-01        1        3  2461253.5  ...        0.0        1.0        0.0\n2026-08-08        1        3  2461260.5  ...        0.0        1.0        0.0\n2026-08-15        1        3  2461267.5  ...        0.0        1.0        0.0\n2026-08-22        1        3  2461274.5  ...        0.0        1.0        0.0\n2026-08-29        1        3  2461281.5  ...        0.0        1.0        0.0\n\n[12 rows x 22 columns] and predict             weekend  quarter      epoch  ...  weekday_4  weekday_5  weekday_6\n2026-09-05        1        3  2461288.5  ...        0.0        1.0        0.0\n2026-09-12        1        3  2461295.5  ...        0.0        1.0        0.0\n2026-09-19        1        3  2461302.5  ...        0.0        1.0        0.0\n2026-09-26        1        3  2461309.5  ...        0.0        1.0        0.0\n\n[4 rows x 22 columns]") in model 394 in generation 1: ARDL
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 425 in generation 1: LATC
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 437 in generation 1: GLM
+Template Eval Error: ValueError("Some value(s) of y are out of the valid range of the loss 'HalfPoissonLoss'.") in model 444 in generation 1: MultivariateRegression
+Template Eval Error: ValueError("KalmanStateSpace with {'0': 'CointegrationTransformer', '1': 'QuantileTransformer'} failed to return correct number of series. Returned 5 and requested: 53") in model 457 in generation 1: KalmanStateSpace
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 2 has size 212') in model 483 in generation 1: PreprocessingRegression
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 562 in generation 2: MultivariateMotif
+[LightGBM] [Fatal] [gamma]: at least one target label is negative
+Template Eval Error: LightGBMError('[gamma]: at least one target label is negative') in model 566 in generation 2: WindowRegression
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 573 in generation 2: GLM
+Template Eval Error: ValueError("SectionalMotif with {'0': 'CointegrationTransformer', '1': 'SeasonalDifference', '2': 'AlignLastValue'} failed to return correct number of series. Returned 20 and requested: 53") in model 638 in generation 2: SectionalMotif
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (448) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (238).') exog train             seasonalitycommonfourier_0  ...  anchored_segment_us_school_segment4_hour_23\n2022-02-05                    0.824157  ...                                          0.0\n2022-02-12                    0.750154  ...                                          0.0\n2022-02-19                    0.665287  ...                                          0.0\n2022-02-26                    0.570784  ...                                          0.0\n2022-03-05                    0.468015  ...                                          0.0\n...                                ...  ...                                          ...\n2026-08-01                   -0.875019  ...                                          0.0\n2026-08-08                   -0.810531  ...                                          0.0\n2026-08-15                   -0.734304  ...                                          0.0\n2026-08-22                   -0.647443  ...                                          0.0\n2026-08-29                   -0.551205  ...                                          0.0\n\n[239 rows x 223 columns] and predict             seasonalitycommonfourier_0  ...  anchored_segment_us_school_segment4_hour_23\n2026-09-05                   -0.446983  ...                                          0.0\n2026-09-12                   -0.336289  ...                                          0.0\n2026-09-19                   -0.220724  ...                                          0.0\n2026-09-26                   -0.101962  ...                                          0.0\n\n[4 rows x 223 columns]") in model 648 in generation 2: Cassandra
+Template Eval Error: ValueError('Model SeasonalityMotif returned NaN for one or more series. fail_on_forecast_nan=True') in model 688 in generation 2: SeasonalityMotif
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 696 in generation 2: GLM
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (671) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (235).') exog train             weekend  quarter      epoch  month_1  ...  dp271  dp272  dp273  dp274\n2022-02-05        1        1  2459615.5      0.0  ...    0.0    1.0    0.0    0.0\n2022-02-12        1        1  2459622.5      0.0  ...    0.0    1.0    0.0    0.0\n2022-02-19        1        1  2459629.5      0.0  ...    0.0    1.0    0.0    0.0\n2022-02-26        1        1  2459636.5      0.0  ...    0.0    1.0    0.0    0.0\n2022-03-05        1        1  2459643.5      0.0  ...    0.0    1.0    0.0    0.0\n...             ...      ...        ...      ...  ...    ...    ...    ...    ...\n2026-08-01        1        3  2461253.5      0.0  ...    0.0    1.0    0.0    0.0\n2026-08-08        1        3  2461260.5      0.0  ...    0.0    1.0    0.0    0.0\n2026-08-15        1        3  2461267.5      0.0  ...    0.0    1.0    0.0    0.0\n2026-08-22        1        3  2461274.5      0.0  ...    0.0    1.0    0.0    0.0\n2026-08-29        1        3  2461281.5      0.0  ...    0.0    1.0    0.0    0.0\n\n[239 rows x 333 columns] and predict             weekend  quarter      epoch  month_1  ...  dp271  dp272  dp273  dp274\n2026-09-05        1        3  2461288.5      0.0  ...    0.0    1.0    0.0    0.0\n2026-09-12        1        3  2461295.5      0.0  ...    0.0    1.0    0.0    0.0\n2026-09-19        1        3  2461302.5      0.0  ...    0.0    1.0    0.0    0.0\n2026-09-26        1        3  2461309.5      0.0  ...    0.0    1.0    0.0    0.0\n\n[4 rows x 333 columns]") in model 720 in generation 3: ARDL
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 749 in generation 3: BasicLinearModel
+Template Eval Error: Exception('Transformer MaxAbsScaler failed on inverse') in model 764 in generation 3: RRVAR
+Template Eval Error: ValueError('Input X contains NaN.\nKNeighborsRegressor does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values') in model 770 in generation 3: PreprocessingRegression
+Template Eval Error: TypeError("unsupported operand type(s) for /: 'int' and 'NoneType'") in model 772 in generation 3: PreprocessingExperts
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 775 in generation 3: PreprocessingRegression
+20:47:55 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:47:57 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:47:59 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:02 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:04 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:07 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:09 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:12 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:15 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:17 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:20 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:22 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:24 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:26 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:28 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:30 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:32 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:34 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:36 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:38 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:42 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:46 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:47 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:50 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:53 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:55 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:48:59 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:03 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:10 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:12 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:19 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:22 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:27 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:29 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:31 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:33 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:35 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:39 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:41 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:43 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:45 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:48 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:49:52 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 851 in generation 3: PreprocessingRegression
+Template Eval Error: ValueError("Cassandra with {'0': 'KalmanSmoothing', '1': 'CointegrationTransformer', '2': 'IntermittentOccurrence'} failed to return correct number of series. Returned 5 and requested: 53") in model 866 in generation 3: Cassandra
+Template Eval Error: ValueError('operands could not be broadcast together with shapes (239,53) (4,53) ') in model 868 in generation 3: MotifSimulation
+Template Eval Error: ValueError('Input X contains NaN.\nRidge does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values') in model 889 in generation 3: PreprocessingRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 903 in generation 3: Cassandra
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 909 in generation 3: WindowRegression
+Template Eval Error: Exception('Transformer G711Scaler failed on inverse') in model 955 in generation 4: AverageValueNaive
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 967 in generation 4: WindowRegression
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 969 in generation 4: ARDL
+Template Eval Error: ValueError('kth(=9) out of bounds (4)') in model 988 in generation 4: SeasonalityMotif
+Template Eval Error: Exception('Transformer MaxAbsScaler failed on inverse') in model 992 in generation 4: LastValueNaive
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1003 in generation 4: WindowRegression
+Template Eval Error: ValueError('zero-size array to reduction operation maximum which has no identity') in model 1015 in generation 4: Cassandra
+Template Eval Error: LinAlgError('Singular matrix') in model 1030 in generation 4: SectionalMotif
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 1038 in generation 4: ARDL
+Cassandra transformed data is all -0.0! Adding noise...
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1048 in generation 4: SectionalMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1049 in generation 4: WindowRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1051 in generation 4: DatepartRegression
+Template Eval Error: ValueError('TMF fails on constant arrays') in model 1056 in generation 4: TMF
+Template Eval Error: ValueError('TMF fails on constant arrays') in model 1072 in generation 4: TMF
+Template Eval Error: ValueError("MetricMotif with {'0': 'Round', '1': 'CointegrationTransformer', '2': 'MinMaxScaler', '3': 'PositiveShift', '4': 'LevelShiftTransformer'} failed to return correct number of series. Returned 10 and requested: 53") in model 1081 in generation 4: MetricMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1087 in generation 4: TVVAR
+Template Eval Error: ValueError('Model PreprocessingExperts returned NaN for one or more series. fail_on_forecast_nan=True') in model 1089 in generation 4: PreprocessingExperts
+Template Eval Error: ValueError("ARDL series US failed with error TypeError('exog must be array_like, not None') exog train None and predict None") in model 1103 in generation 4: ARDL
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1106 in generation 4: GLM
+Template Eval Error: ValueError('future_regressor not supplied, necessary for regression_type') in model 1117 in generation 4: RollingRegression
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 1120 in generation 4: BallTreeMultivariateMotif
+Template Eval Error: ValueError('Model ETS returned NaN for one or more series. fail_on_forecast_nan=True') in model 1122 in generation 4: ETS
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 1162 in generation 5: Cassandra
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1170 in generation 5: TVVAR
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (238) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (236).') exog train             HolidayFlag_US  weekend  ...  weekdayofmonth_4  weekdayofmonth_5\n2022-02-05             0.0        1  ...               0.0               0.0\n2022-02-12             0.0        1  ...               0.0               0.0\n2022-02-19             0.0        1  ...               0.0               0.0\n2022-02-26             0.0        1  ...               1.0               0.0\n2022-03-05             0.0        1  ...               0.0               0.0\n...                    ...      ...  ...               ...               ...\n2026-08-01             0.0        1  ...               0.0               0.0\n2026-08-08             0.0        1  ...               0.0               0.0\n2026-08-15             0.0        1  ...               0.0               0.0\n2026-08-22             0.0        1  ...               1.0               0.0\n2026-08-29             0.0        1  ...               0.0               1.0\n\n[239 rows x 59 columns] and predict             HolidayFlag_US  weekend  ...  weekdayofmonth_4  weekdayofmonth_5\n2026-09-05             0.0        1  ...               0.0               0.0\n2026-09-12             0.0        1  ...               0.0               0.0\n2026-09-19             0.0        1  ...               0.0               0.0\n2026-09-26             0.0        1  ...               1.0               0.0\n\n[4 rows x 59 columns]") in model 1205 in generation 5: ARDL
+Template Eval Error: XGBoostError('[20:55:50] /__w/xgboost/xgboost/src/objective/regression_obj.cu:116: Check failed: is_valid: `base_score` must be greater than 0 for gamma regression\nStack trace:\n  [bt] (0) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x21ec5c) [0x7f7441a1ec5c]\n  [bt] (1) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0xff8cd4) [0x7f74427f8cd4]\n  [bt] (2) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0xff8f45) [0x7f74427f8f45]\n  [bt] (3) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x665d61) [0x7f7441e65d61]\n  [bt] (4) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x688c33) [0x7f7441e88c33]\n  [bt] (5) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(XGBoosterUpdateOneIter+0x77) [0x7f744192b017]\n  [bt] (6) /usr/lib/x86_64-linux-gnu/libffi.so.8(+0xa056) [0x7f74befed056]\n  [bt] (7) /usr/lib/x86_64-linux-gnu/libffi.so.8(+0x5d13) [0x7f74befe8d13]\n  [bt] (8) /usr/lib/x86_64-linux-gnu/libffi.so.8(ffi_call+0x13e) [0x7f74befeb8ee]\n\n') in model 1207 in generation 5: WindowRegression
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 1229 in generation 5: LATC
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'rolling_mean', 'transformations': {'0': 'ConvolutionFilter', '1': 'AlignLastValue', '2': 'CointegrationTransformer'}, 'transformation_params': {'0': {'weight': 0.6}, '1': {'rows': 1, 'lag': 1, 'method': 'additive', 'strength': 1.0, 'first_value_only': False, 'threshold': None, 'threshold_method': 'max', 'mean_type': 'arithmetic'}, '2': {'n_components': 2, 'max_components': 15, 'shrinkage': 0.001, 'method': 'cca', 'min_periods': 20}}}. fail_on_forecast_nan=True") in model 1249 in generation 5: MotifSimulation
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 1 has size 57') in model 1263 in generation 5: PreprocessingRegression
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 1275 in generation 5: BallTreeMultivariateMotif
+Template Eval Error: ValueError("AverageValueNaive with {'0': 'CointegrationTransformer', '1': 'bkfilter'} failed to return correct number of series. Returned 10 and requested: 53") in model 1284 in generation 5: AverageValueNaive
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 1287 in generation 5: Cassandra
+Template Eval Error: TypeError("unsupported operand type(s) for /: 'int' and 'NoneType'") in model 1292 in generation 5: PreprocessingExperts
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 1307 in generation 5: Cassandra
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 1311 in generation 5: Cassandra
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (922) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (236).') exog train             anchored_warped_us_school_fourier_cos1  ...     phase\n2022-02-05                                1.000000  ...  0.233644\n2022-02-12                                1.000000  ...  0.853670\n2022-02-19                                1.000000  ...  0.898185\n2022-02-26                                1.000000  ...  0.191478\n2022-03-05                                1.000000  ...  0.103300\n...                                            ...  ...       ...\n2026-08-01                                0.309017  ...  0.899916\n2026-08-08                                0.309017  ...  0.204270\n2026-08-15                                0.309017  ...  0.115852\n2026-08-22                                0.309017  ...  0.740579\n2026-08-29                                0.309017  ...  0.971241\n\n[239 rows x 230 columns] and predict             anchored_warped_us_school_fourier_cos1  ...     phase\n2026-09-05                                0.309017  ...  0.331117\n2026-09-12                               -0.809017  ...  0.032361\n2026-09-19                               -0.809017  ...  0.582966\n2026-09-26                               -0.809017  ...  0.999889\n\n[4 rows x 230 columns]") in model 1322 in generation 6: ARDL
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1325 in generation 6: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1328 in generation 6: PreprocessingRegression
+Template Eval Error: ValueError('The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.') in model 1330 in generation 6: GLM
+Template Eval Error: ValueError('Input contains NaN.') in model 1335 in generation 6: BallTreeRegressionMotif
+Template Eval Error: ValueError("MultivariateMotif with {'0': 'CointegrationTransformer', '1': 'Discretize', '2': 'cffilter'} failed to return correct number of series. Returned 5 and requested: 53") in model 1337 in generation 6: MultivariateMotif
+Template Eval Error: Exception('Transformer SeasonalDifference failed on inverse') in model 1405 in generation 6: BallTreeRegressionMotif
+Template Eval Error: ValueError('`x` must contain at least 2 elements.') in model 1411 in generation 6: PreprocessingRegression
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('integer orders must be at least 1 when causal is True.') exog train             HolidayFlag_US  weekend  ...  weekdayofmonth_4  weekdayofmonth_5\n2022-02-05             0.0        1  ...               0.0               0.0\n2022-02-12             0.0        1  ...               0.0               0.0\n2022-02-19             0.0        1  ...               0.0               0.0\n2022-02-26             0.0        1  ...               1.0               0.0\n2022-03-05             0.0        1  ...               0.0               0.0\n...                    ...      ...  ...               ...               ...\n2026-08-01             0.0        1  ...               0.0               0.0\n2026-08-08             0.0        1  ...               0.0               0.0\n2026-08-15             0.0        1  ...               0.0               0.0\n2026-08-22             0.0        1  ...               1.0               0.0\n2026-08-29             0.0        1  ...               0.0               1.0\n\n[239 rows x 59 columns] and predict             HolidayFlag_US  weekend  ...  weekdayofmonth_4  weekdayofmonth_5\n2026-09-05             0.0        1  ...               0.0               0.0\n2026-09-12             0.0        1  ...               0.0               0.0\n2026-09-19             0.0        1  ...               0.0               0.0\n2026-09-26             0.0        1  ...               1.0               0.0\n\n[4 rows x 59 columns]") in model 1413 in generation 6: ARDL
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1416 in generation 6: GLM
+Template Eval Error: TypeError("unsupported operand type(s) for /: 'int' and 'NoneType'") in model 1441 in generation 6: PreprocessingExperts
+Template Eval Error: ValueError("MultivariateMotif with {'0': 'CointegrationTransformer', '1': 'StandardScaler', '2': 'cffilter'} failed to return correct number of series. Returned 5 and requested: 53") in model 1442 in generation 6: MultivariateMotif
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 6 has size 106') in model 1451 in generation 6: PreprocessingRegression
+Template Eval Error: Exception('Transformer AlignLastValue failed on inverse') in model 1471 in generation 6: SeasonalNaive
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('integer orders must be at least 1 when causal is True.') exog train             HolidayFlag_US  weekend  ...  weekdayofmonth_4  weekdayofmonth_5\n2022-02-05             0.0        1  ...               0.0               0.0\n2022-02-12             0.0        1  ...               0.0               0.0\n2022-02-19             0.0        1  ...               0.0               0.0\n2022-02-26             0.0        1  ...               1.0               0.0\n2022-03-05             0.0        1  ...               0.0               0.0\n...                    ...      ...  ...               ...               ...\n2026-08-01             0.0        1  ...               0.0               0.0\n2026-08-08             0.0        1  ...               0.0               0.0\n2026-08-15             0.0        1  ...               0.0               0.0\n2026-08-22             0.0        1  ...               1.0               0.0\n2026-08-29             0.0        1  ...               0.0               1.0\n\n[239 rows x 59 columns] and predict             HolidayFlag_US  weekend  ...  weekdayofmonth_4  weekdayofmonth_5\n2026-09-05             0.0        1  ...               0.0               0.0\n2026-09-12             0.0        1  ...               0.0               0.0\n2026-09-19             0.0        1  ...               0.0               0.0\n2026-09-26             0.0        1  ...               1.0               0.0\n\n[4 rows x 59 columns]") in model 1475 in generation 6: ARDL
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1510 in generation 7: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 1513 in generation 7: Cassandra
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1520 in generation 7: GLM
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 1524 in generation 7: Cassandra
+Template Eval Error: ValueError("UnivariateMotif with {'0': 'CointegrationTransformer'} failed to return correct number of series. Returned 15 and requested: 53") in model 1564 in generation 7: UnivariateMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1569 in generation 7: PreprocessingRegression
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1577 in generation 7: BasicLinearModel
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1595 in generation 7: GLM
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 1596 in generation 7: BallTreeRegressionMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1598 in generation 7: SectionalMotif
+Template Eval Error: ValueError('LATC cannot accept any arrays that are all 0') in model 1600 in generation 7: LATC
+21:04:18 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:18 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:21 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:22 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:22 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:26 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:26 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:31 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:37 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:37 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:38 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:38 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:43 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:43 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:46 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:47 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:47 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:47 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:48 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:49 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:49 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:51 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:51 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:55 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:56 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:56 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:57 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:57 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:02 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:02 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:06 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:07 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:09 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:11 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:11 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:16 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:17 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:17 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:17 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:18 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:18 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+Template Eval Error: Exception('Transformer Slice failed on inverse') in model 1606 in generation 7: PreprocessingExperts
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill', 'transformations': {'0': 'SeasonalDifference', '1': 'DifferencedTransformer', '2': 'ClipOutliers', '3': 'CointegrationTransformer'}, 'transformation_params': {'0': {'lag_1': 4, 'method': 'LastValue'}, '1': {'lag': 1, 'fill': 'bfill'}, '2': {'method': 'remove', 'std_threshold': 5, 'fillna': 'ffill'}, '3': {'n_components': 8, 'max_components': 5, 'shrinkage': 1e-05, 'method': 'cca', 'min_periods': 30}}}. fail_on_forecast_nan=True") in model 1615 in generation 7: AverageValueNaive
+Template Eval Error: IndexError('shape mismatch: indexing arrays could not be broadcast together with shapes (4,106,3) (1,53,1) (1,1,1) ') in model 1628 in generation 7: MetricMotif
+Template Eval Error: ValueError('Input contains NaN.') in model 1643 in generation 7: BallTreeRegressionMotif
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'rolling_mean_24', 'transformations': {'0': 'Slice', '1': 'ShiftFirstValue', '2': 'PowerTransformer'}, 'transformation_params': {'0': {'method': 0.3}, '1': {'rows': 1}, '2': {}}}. fail_on_forecast_nan=True") in model 1658 in generation 7: MAR
+Template Eval Error: ValueError('Input X contains NaN.\nQuietLinearSVR does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values') in model 1685 in generation 8: WindowRegression
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 1707 in generation 8: FBProphet
+Template Eval Error: ValueError('Input contains NaN.') in model 1709 in generation 8: BallTreeRegressionMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1748 in generation 8: TVVAR
+Template Eval Error: ValueError("regression_type='User' but not future_regressor supplied.") in model 1754 in generation 8: MultivariateRegression
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 1756 in generation 8: BallTreeRegressionMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1760 in generation 8: TVVAR
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 5 has size 106') in model 1778 in generation 8: PreprocessingRegression
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'rolling_mean_24', 'transformations': {'0': 'PowerTransformer', '1': 'AlignLastValue', '2': 'PctChangeTransformer', '3': 'AlignLastValue'}, 'transformation_params': {'0': {}, '1': {'rows': 1, 'lag': 1, 'method': 'multiplicative', 'strength': 1.0, 'first_value_only': False, 'threshold': None, 'threshold_method': 'mean', 'mean_type': 'arithmetic'}, '2': {}, '3': {'rows': 7, 'lag': 1, 'method': 'additive', 'strength': 1.0, 'first_value_only': False, 'threshold': 1, 'threshold_method': 'max', 'mean_type': 'arithmetic'}}}. fail_on_forecast_nan=True") in model 1799 in generation 8: BallTreeRegressionMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1852 in generation 9: TVVAR
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 1890 in generation 9: BasicLinearModel
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1894 in generation 9: TVVAR
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 1911 in generation 9: FBProphet
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (401) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (238).') exog train             anchored_segment_us_school_segment0_fourier_cos1  ...  weekday\n2022-02-05                                               1.0  ...        5\n2022-02-12                                               1.0  ...        5\n2022-02-19                                               1.0  ...        5\n2022-02-26                                               1.0  ...        5\n2022-03-05                                               1.0  ...        5\n...                                                      ...  ...      ...\n2026-08-01                                               0.0  ...        5\n2026-08-08                                               0.0  ...        5\n2026-08-15                                               0.0  ...        5\n2026-08-22                                               0.0  ...        5\n2026-08-29                                               0.0  ...        5\n\n[239 rows x 199 columns] and predict             anchored_segment_us_school_segment0_fourier_cos1  ...  weekday\n2026-09-05                                               0.0  ...        5\n2026-09-12                                               0.0  ...        5\n2026-09-19                                               0.0  ...        5\n2026-09-26                                               0.0  ...        5\n\n[4 rows x 199 columns]") in model 1914 in generation 9: ARDL
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 1922 in generation 9: SeasonalNaive
+Template Eval Error: InvalidParameterError("The 'whiten' parameter of FastICA must be a str among {'arbitrary-variance', 'unit-variance'} or a bool among {False}. Got True instead.") in model 1923 in generation 9: RollingRegression
+Template Eval Error: Exception('Transformer HolidayTransformer failed on inverse') in model 1930 in generation 9: AverageValueNaive
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 1940 in generation 9: FBProphet
+Template Eval Error: Exception('Transformer RegressionFilter failed on fit') in model 1966 in generation 9: RRVAR
+Template Eval Error: ZeroDivisionError("Weights sum to zero, can't be normalized") in model 1977 in generation 9: BallTreeMultivariateMotif
+Template Eval Error: Exception('Transformer AnomalyRemoval failed on fit') in model 1990 in generation 9: UnivariateMotif
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 1994 in generation 9: Theta
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill', 'transformations': {'0': 'DifferencedTransformer', '1': 'DifferencedTransformer', '2': 'RollingMeanTransformer', '3': 'CointegrationTransformer'}, 'transformation_params': {'0': {'lag': 1, 'fill': 'zero'}, '1': {'lag': 1, 'fill': 'bfill'}, '2': {'fixed': True, 'window': 2, 'macro_micro': False, 'center': False, 'mean_type': 'arithmetic'}, '3': {'n_components': 3, 'max_components': 5, 'shrinkage': 0.0001, 'method': 'cca', 'min_periods': 20}}}. fail_on_forecast_nan=True") in model 2027 in generation 10: TVVAR
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (611) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (235).') exog train              dp0  dp1  ...  seasonalitycommonfourier_26  seasonalitycommonfourier_27\n2022-02-05   5.0  1.0  ...                    -0.900969                    -0.433884\n2022-02-12  12.0  1.0  ...                     0.433884                    -0.433884\n2022-02-19  19.0  1.0  ...                     0.900969                    -0.433884\n2022-02-26  26.0  1.0  ...                    -0.433884                    -0.433884\n2022-03-05   5.0  1.0  ...                    -0.900969                    -0.433884\n...          ...  ...  ...                          ...                          ...\n2026-08-01   1.0  1.0  ...                     0.900969                    -0.433884\n2026-08-08   8.0  1.0  ...                    -0.433884                    -0.433884\n2026-08-15  15.0  1.0  ...                    -0.900969                    -0.433884\n2026-08-22  22.0  1.0  ...                     0.433884                    -0.433884\n2026-08-29  29.0  1.0  ...                     0.900969                    -0.433884\n\n[239 rows x 303 columns] and predict              dp0  dp1  ...  seasonalitycommonfourier_26  seasonalitycommonfourier_27\n2026-09-05   5.0  1.0  ...                    -0.433884                    -0.433884\n2026-09-12  12.0  1.0  ...                    -0.900969                    -0.433884\n2026-09-19  19.0  1.0  ...                     0.433884                    -0.433884\n2026-09-26  26.0  1.0  ...                     0.900969                    -0.433884\n\n[4 rows x 303 columns]") in model 2060 in generation 10: ARDL
+Template Eval Error: TypeError("unsupported operand type(s) for /: 'int' and 'NoneType'") in model 2062 in generation 10: PreprocessingExperts
+Template Eval Error: ValueError("Some value(s) of y are out of the valid range of the loss 'HalfPoissonLoss'.") in model 2064 in generation 10: WindowRegression
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 2075 in generation 10: Cassandra
+Template Eval Error: ValueError("BallTreeRegressionMotif with {'0': 'CointegrationTransformer', '1': 'BKBandpassFilter', '2': 'MaxAbsScaler', '3': 'DifferencedTransformer', '4': 'RollingMeanTransformer', '5': 'LevelShiftTransformer'} failed to return correct number of series. Returned 15 and requested: 53") in model 2092 in generation 10: BallTreeRegressionMotif
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 1 has size 106') in model 2095 in generation 10: PreprocessingRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 2097 in generation 10: PreprocessingRegression
+Template Eval Error: Exception('Transformer AnomalyRemoval failed on fit') in model 2102 in generation 10: ARDL
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 1 has size 106') in model 2107 in generation 10: PreprocessingRegression
+Template Eval Error: Exception('Transformer STLFilter failed on fit') in model 2111 in generation 10: ETS
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 2135 in generation 10: Cassandra
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 2136 in generation 10: Cassandra
+Template Eval Error: IndexError('too many indices for array: array is 2-dimensional, but 3 were indexed') in model 2178 in generation 11: BallTreeMultivariateMotif
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 2194 in generation 11: FBProphet
+Template Eval Error: ValueError('operands could not be broadcast together with shapes (8,53) (4,53) ') in model 2207 in generation 11: PreprocessingExperts
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (668) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (238).') exog train              dp0  dp1  ...  weekdayofmonth_4  weekdayofmonth_5\n2022-02-05   5.0  1.0  ...               0.0               0.0\n2022-02-12  12.0  1.0  ...               0.0               0.0\n2022-02-19  19.0  1.0  ...               0.0               0.0\n2022-02-26  26.0  1.0  ...               1.0               0.0\n2022-03-05   5.0  1.0  ...               0.0               0.0\n...          ...  ...  ...               ...               ...\n2026-08-01   1.0  1.0  ...               0.0               0.0\n2026-08-08   8.0  1.0  ...               0.0               0.0\n2026-08-15  15.0  1.0  ...               0.0               0.0\n2026-08-22  22.0  1.0  ...               1.0               0.0\n2026-08-29  29.0  1.0  ...               0.0               1.0\n\n[239 rows x 333 columns] and predict              dp0  dp1  ...  weekdayofmonth_4  weekdayofmonth_5\n2026-09-05   5.0  1.0  ...               0.0               0.0\n2026-09-12  12.0  1.0  ...               0.0               0.0\n2026-09-19  19.0  1.0  ...               0.0               0.0\n2026-09-26  26.0  1.0  ...               1.0               0.0\n\n[4 rows x 333 columns]") in model 2230 in generation 11: ARDL
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 2232 in generation 11: WindowRegression
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 1 has size 3') in model 2246 in generation 11: PreprocessingRegression
+Template Eval Error: TypeError("NDFrame.fillna() got an unexpected keyword argument 'method'") in model 2247 in generation 11: PreprocessingRegression
+Template Eval Error: ValueError('Shape of passed values is (10, 53), indices imply (239, 53)') in model 2256 in generation 11: PreprocessingRegression
+21:15:30 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 2304 in generation 12: UnivariateMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 2313 in generation 12: SectionalMotif
+Template Eval Error: Exception('Transformer DatepartRegression failed on fit') in model 2316 in generation 12: MultivariateRegression
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 3 has size 106') in model 2340 in generation 12: PreprocessingRegression
+Template Eval Error: Exception('Transformer Slice failed on inverse') in model 2341 in generation 12: PreprocessingExperts
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (300) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (235).') exog train             HolidayFlag_US  weekend  ...  weekdayofmonth_4  weekdayofmonth_5\n2022-02-05             0.0        1  ...               0.0               0.0\n2022-02-12             0.0        1  ...               0.0               0.0\n2022-02-19             0.0        1  ...               0.0               0.0\n2022-02-26             0.0        1  ...               1.0               0.0\n2022-03-05             0.0        1  ...               0.0               0.0\n...                    ...      ...  ...               ...               ...\n2026-08-01             0.0        1  ...               0.0               0.0\n2026-08-08             0.0        1  ...               0.0               0.0\n2026-08-15             0.0        1  ...               0.0               0.0\n2026-08-22             0.0        1  ...               1.0               0.0\n2026-08-29             0.0        1  ...               0.0               1.0\n\n[239 rows x 59 columns] and predict             HolidayFlag_US  weekend  ...  weekdayofmonth_4  weekdayofmonth_5\n2026-09-05             0.0        1  ...               0.0               0.0\n2026-09-12             0.0        1  ...               0.0               0.0\n2026-09-19             0.0        1  ...               0.0               0.0\n2026-09-26             0.0        1  ...               1.0               0.0\n\n[4 rows x 59 columns]") in model 2354 in generation 12: ARDL
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 2360 in generation 12: WindowRegression
+Template Eval Error: AttributeError("'NoneType' object has no attribute 'scores'") in model 2364 in generation 12: Cassandra
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2020 (int)') in model 2369 in generation 12: PreprocessingExperts
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2020 (int)') in model 2385 in generation 12: PreprocessingExperts
+Template Eval Error: Exception('Transformer Slice failed on inverse') in model 2398 in generation 13: PreprocessingExperts
+Template Eval Error: Exception('Transformer Slice failed on inverse') in model 2441 in generation 13: PreprocessingExperts
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 2450 in generation 13: FBProphet
+Template Eval Error: ValueError('The length of the input vector x must be greater than padlen, which is 15.') in model 2461 in generation 13: PreprocessingRegression
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 2487 in generation 13: FBProphet
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 2504 in generation 13: BallTreeMultivariateMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 2525 in generation 14: SectionalMotif
+Template Eval Error: ValueError('operands could not be broadcast together with shapes (239,53) (4,53) ') in model 2531 in generation 14: BallTreeMultivariateMotif
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 2540 in generation 14: PreprocessingExperts
+Cassandra transformed data is all 0.0! Adding noise...
+Template Eval Error: ValueError('TMF fails on constant arrays') in model 2565 in generation 14: TMF
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 2591 in generation 14: Theta
+Template Eval Error: ValueError("BasicLinearModel with {'0': 'CointegrationTransformer', '1': 'bkfilter', '2': 'bkfilter', '3': 'ClipOutliers'} failed to return correct number of series. Returned 5 and requested: 53") in model 2618 in generation 14: BasicLinearModel
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 2627 in generation 14: Cassandra
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 2635 in generation 14: BallTreeMultivariateMotif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 2640 in generation 14: BasicLinearModel
+Template Eval Error: ValueError("Some value(s) of y are out of the valid range of the loss 'HalfTweedieLoss'.") in model 2651 in generation 14: PreprocessingExperts
+Template Eval Error: Exception('Transformer StandardScaler failed on inverse') in model 2671 in generation 15: FBProphet
+Template Eval Error: ValueError("Parameter window=['exponential', None, 3.0] must be a tuple, a string or a float!") in model 2690 in generation 15: PreprocessingExperts
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (395) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (237).') exog train             HolidayFlag_US  ...  anchored_segment_quarter_end_segment4_hour_23\n2022-02-05             0.0  ...                                            0.0\n2022-02-12             0.0  ...                                            0.0\n2022-02-19             0.0  ...                                            0.0\n2022-02-26             0.0  ...                                            0.0\n2022-03-05             0.0  ...                                            0.0\n...                    ...  ...                                            ...\n2026-08-01             0.0  ...                                            0.0\n2026-08-08             0.0  ...                                            0.0\n2026-08-15             0.0  ...                                            0.0\n2026-08-22             0.0  ...                                            0.0\n2026-08-29             0.0  ...                                            0.0\n\n[239 rows x 196 columns] and predict             HolidayFlag_US  ...  anchored_segment_quarter_end_segment4_hour_23\n2026-09-05             0.0  ...                                            0.0\n2026-09-12             0.0  ...                                            0.0\n2026-09-19             0.0  ...                                            0.0\n2026-09-26             0.0  ...                                            0.0\n\n[4 rows x 196 columns]") in model 2693 in generation 15: Cassandra
+Template Eval Error: ValueError("regression_type='User' but not future_regressor supplied.") in model 2704 in generation 15: MultivariateRegression
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 2715 in generation 15: UnivariateMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 2726 in generation 15: FBProphet
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 2727 in generation 15: FBProphet
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 2729 in generation 15: TVVAR
+Template Eval Error: TypeError("unsupported operand type(s) for /: 'int' and 'NoneType'") in model 2732 in generation 15: PreprocessingExperts
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 2746 in generation 15: DatepartRegression
+Template Eval Error: ZeroDivisionError("Weights sum to zero, can't be normalized") in model 2759 in generation 15: BallTreeRegressionMotif
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 2 has size 57') in model 2764 in generation 15: PreprocessingRegression
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill', 'transformations': {'0': 'PowerTransformer', '1': 'EWMAFilter', '2': 'LevelShiftTransformer', '3': 'HolidayTransformer', '4': 'SeasonalDifference', '5': 'QuantileTransformer'}, 'transformation_params': {'0': {}, '1': {'span': 2}, '2': {'window_size': 70, 'alpha': 2.0, 'grouping_forward_limit': 3, 'max_level_shifts': 5, 'alignment': 'rolling_diff_3nn', 'output': 'multivariate', 'remove_at_shift': True, 'shift_remove_window': 0, 'shift_fillna': 'linear', 'window_method': 'overlap', 'correction_mode': 'additive'}, '3': {'threshold': 0.9, 'splash_threshold': None, 'use_dayofmonth_holidays': True, 'use_wkdom_holidays': True, 'use_wkdeom_holidays': False, 'use_lunar_holidays': False, 'use_lunar_weekday': False, 'use_islamic_holidays': True, 'use_hebrew_holidays': False, 'use_hindu_holidays': True, 'anomaly_detector_params': {'method': 'nonparametric', 'method_params': {'p': None, 'z_init': 1.5, 'z_limit': 10, 'z_step': 0.5, 'inverse': False, 'max_contamination': 0.25, 'mean_weight': 25, 'sd_weight': 25, 'anomaly_count_weight': 1.0}, 'fillna': 'rolling_mean_24', 'transform_dict': None, 'isolated_only': False, 'on_inverse': False}, 'remove_excess_anomalies': True, 'impact': 'median_value', 'regression_params': {}}, '4': {'lag_1': 28, 'method': 'Mean'}, '5': {'output_distribution': 'uniform', 'n_quantiles': 1000}}}. fail_on_forecast_nan=True") in model 434 in generation 0: ConstantNaive
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 452 in generation 0: BallTreeMultivariateMotif
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill', 'transformations': {'0': 'PowerTransformer', '1': 'EWMAFilter', '2': 'LevelShiftTransformer', '3': 'HolidayTransformer', '4': 'SeasonalDifference', '5': 'QuantileTransformer'}, 'transformation_params': {'0': {}, '1': {'span': 2}, '2': {'window_size': 70, 'alpha': 2.0, 'grouping_forward_limit': 3, 'max_level_shifts': 5, 'alignment': 'rolling_diff_3nn', 'output': 'multivariate', 'remove_at_shift': True, 'shift_remove_window': 0, 'shift_fillna': 'linear', 'window_method': 'overlap', 'correction_mode': 'additive'}, '3': {'threshold': 0.9, 'splash_threshold': None, 'use_dayofmonth_holidays': True, 'use_wkdom_holidays': True, 'use_wkdeom_holidays': False, 'use_lunar_holidays': False, 'use_lunar_weekday': False, 'use_islamic_holidays': True, 'use_hebrew_holidays': False, 'use_hindu_holidays': True, 'anomaly_detector_params': {'method': 'nonparametric', 'method_params': {'p': None, 'z_init': 1.5, 'z_limit': 10, 'z_step': 0.5, 'inverse': False, 'max_contamination': 0.25, 'mean_weight': 25, 'sd_weight': 25, 'anomaly_count_weight': 1.0}, 'fillna': 'rolling_mean_24', 'transform_dict': None, 'isolated_only': False, 'on_inverse': False}, 'remove_excess_anomalies': True, 'impact': 'median_value', 'regression_params': {}}, '4': {'lag_1': 28, 'method': 'Mean'}, '5': {'output_distribution': 'uniform', 'n_quantiles': 1000}}}. fail_on_forecast_nan=True") in model 434 in generation 0: ConstantNaive
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 452 in generation 0: BallTreeMultivariateMotif
+{"searched_with_data_to": "2026-09-26", "list": "cpu", "minutes": 61.5, "best": "Ensemble", "tried": 5982, "kinds_that_ran": ["ARDL", "ARIMA", "AverageValueNaive", "BallTreeMultivariateMotif", "BallTreeRegressionMotif", "BasicLinearModel", "Cassandra", "ConstantNaive", "DMD", "DatepartRegression", "ETS", "Ensemble", "FBProphet", "FFT", "GLM", "GLS", "KalmanStateSpace", "LATC", "LastValueNaive", "MAR", "MetricMotif", "MotifSimulation", "MultivariateMotif", "MultivariateRegression", "NVAR", "PreprocessingExperts", "PreprocessingRegression", "RRVAR", "RollingRegression", "SeasonalNaive", "SeasonalityMotif", "SectionalMotif", "TMF", "TVVAR", "Theta", "UnivariateMotif", "WindowRegression"], "kinds_that_never_ran": ["ARCH", "DynamicFactor", "DynamicFactorMQ", "MLEnsemble", "UnobservedComponents", "VAR", "VECM"], "best_is_ensemble": 2, "best_settings": "{'model_name': 'Horizontal', 'model_count': 20, 'model_metric': 'Score', 'models': {'35f9f0a08e1eb30ce1ee426d94060550': {'Model': 'ETS', 'ModelParameters': '{\"damped_trend\": true, \"trend\": \"multiplicative\", \"seasonal\": \"multiplicative\", \"seasonal_periods\": 60, \"method\": null}', 'TransformationParameters': '{\"fillna\": \"zero\", \"transformations\": {\"0\": \"Constraint\", \"1\": \"bkfilter\", \"2\": \"IntermittentOccurrence\", \"3\": \"LocalLinearTrend\", \"4\": \"Constraint\", \"5\": \"ClipOutliers\"}, \"transformation_params\": {\"0\": {\"constraint_method\": \"historic_growth\", \"constraint_direction\": \"upper\", 
+Importing plotly failed. Interactive plots will not work.
+2026-10-03 forecast in 7 s
+2026-10-10 forecast in 8 s
+2026-10-17 forecast in 7 s
+2026-10-24 forecast in 7 s
+2026-10-31 forecast in 7 s
+2026-11-07 forecast in 8 s
+2026-11-14 forecast in 7 s
+2026-11-21 forecast in 7 s
+2026-11-28 forecast in 8 s
+2026-12-05 forecast in 7 s
+2026-12-12 forecast in 8 s
+2026-12-19 forecast in 8 s

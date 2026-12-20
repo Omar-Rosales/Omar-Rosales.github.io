@@ -1,0 +1,49 @@
+[
+ {
+  "searched_with_data_to": "2026-09-26",
+  "list": "fast_parallel",
+  "minutes": 54.4,
+  "best": "Ensemble",
+  "tried": 4887,
+  "kinds_that_ran": [
+   "ARDL",
+   "ARIMA",
+   "AverageValueNaive",
+   "BallTreeMultivariateMotif",
+   "BallTreeRegressionMotif",
+   "BasicLinearModel",
+   "Cassandra",
+   "ConstantNaive",
+   "DMD",
+   "DatepartRegression",
+   "ETS",
+   "Ensemble",
+   "FBProphet",
+   "FFT",
+   "GLM",
+   "GLS",
+   "KalmanStateSpace",
+   "LastValueNaive",
+   "MAR",
+   "MetricMotif",
+   "MultivariateMotif",
+   "NVAR",
+   "RRVAR",
+   "SeasonalNaive",
+   "SeasonalityMotif",
+   "SectionalMotif",
+   "Theta",
+   "UnivariateMotif",
+   "WindowRegression"
+  ],
+  "kinds_that_never_ran": [
+   "ARCH",
+   "UnobservedComponents",
+   "VAR",
+   "VECM"
+  ],
+  "best_is_ensemble": 2,
+  "best_settings": "{'model_name': 'Horizontal', 'model_count': 31, 'model_metric': 'Score', 'models': {'d4d6b56fca55ed2e365c80aa21006ef1': {'Model': 'FBProphet', 'ModelParameters': '{\"holiday\": true, \"regression_type\": null, \"growth\": \"linear\", \"seasonality_mode\": \"multiplicative\", \"changepoint_prior_scale\": 30, \"n_changepoints\": 25, \"changepoint_range\": 0.9, \"changepoint_spacing\": null, \"changepoint_distance_end\": null, \"seasonality_prior_scale\": 10.0, \"yearly_seasonality_prior_scale\": null, \"yearly_seasonality_order\": null, \"weekly_seasonality_prior_scale\": null, \"holidays_prior_scale\": 10.0, \"trend_phi\": 1}', 'TransformationParameters': '{\"fillna\": \"zero\", \"transformations\": {\"0\": \"Slice\"}, \"transformation_params\": {\"0\": {\"method\": 0.5}}}'}, '253c03b17184c193280b16fec6715546': {'Model': 'FBProphet', 'ModelParameters': '{\"holiday\": false, \"regression_type\": null, \"growth\": \"linear\", \"seasonality_mode\": \"additive\", \"changepoint_prior_scale\": 0.05, \"n_changepoints\": 25, \"changepoint_range\": 0.8, \"changepoint_spacing\": 20, \"changepoint_distance_end\": 180, \"seasonality_prior_scale\": 0.1, \"yearly_seasonality_prior_scale\": null, \"yearly_seasonality_order\": null, \"weekly_seasonality_prior_scale\": null, \"holidays_prior_scale\": 10.0, \"trend_phi\": null}', 'TransformationParameters': '{\"fillna\": \"ffill\", \"transformations\": {\"0\": \"LocalLinearTrend\", \"1\": \"AlignLastValue\", \"2\": \"cffilter\", \"3\": \"AnomalyRemoval\"}, \"transformation_params\": {\"0\": {\"rolling_window\": 0.1, \"n_tails\": 30, \"n_future\": 90, \"method\": \"median\", \"macro_micro\": false}, \"1\": {\"rows\": 1, \"lag\": 1, \"method\": \"additive\", \"strength\": 1.0, \"first_value_only\": false, \"threshold\": 1, \"threshold_method\": \"mean\", \"mean_type\": \"arithmetic\"}, \"2\": {}, \"3\": {\"method\": \"mad\", \"method_params\": {\"distribution\": \"norm\", \"alpha\": 0.05}, \"fillna\": \"linear\", \"transform_dict\": {\"fillna\": \"nearest\", \"transformations\": {\"0\": \"PCA\", \"1\": \"AnomalyRemoval\"}, \"transformation_params\": {\"0\": {\"whiten\": false, \"n_components\": null}, \"1\": {\"method\": \"IQR\", \"method_params\": {\"iqr_threshold\": 2.5, \"iqr_quantiles\": [0.25, 0.75]}, \"fillna\": \"rolling_mean_24\", \"transform_dict\": null, \"isolated_only\": false, \"on_inverse\": false}}}, \"isolated_only\": true, \"on_inverse\": false}}}'}, '6244a4ef5a257920ec6fbcd058325357': {'Model': 'UnivariateMotif', 'ModelParameters': '{\"window\": 10, \"point_method\": \"weighted_mean\", \"distance_metric\": \"cosine\", \"k\": 10, \"max_windows\": null}', 'TransformationParameters': '{\"fillna\": \"rolling_mean_24\", \"transformations\": {\"0\": \"cffilter\", \"1\": \"ChangepointDetrend\"}, \"transformation_params\": {\"0\": {}, \"1\": {\"model\": \"ElasticNet\", \"changepoint_spacing\": 360, \"changepoint_distance_end\": 5040, \"datepart_method\": \"simple_2\"}}}'}, '325efd7d65d9113b7124497b281feddc': {'Model': 'SeasonalityMotif', 'ModelParameters': '{\"window\": 7, \"point_method\": \"median\", \"distance_metric\": \"mqae\", \"k\": 1, \"datepart_method\": [\"isoweek_binary\", 24, \"hour\"], \"independent\": false}', 'TransformationParameters': '{\"fillna\": \"zero\", \"transformat",
+  "weeks_made": "12 of 12"
+ }
+]

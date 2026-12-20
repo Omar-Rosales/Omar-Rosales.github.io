@@ -1,0 +1,49 @@
+[
+ {
+  "searched_with_data_to": "2023-10-07",
+  "list": "fast_parallel",
+  "minutes": 122.1,
+  "best": "Ensemble",
+  "tried": 4002,
+  "kinds_that_ran": [
+   "ARDL",
+   "ARIMA",
+   "AverageValueNaive",
+   "BallTreeMultivariateMotif",
+   "BallTreeRegressionMotif",
+   "BasicLinearModel",
+   "Cassandra",
+   "ConstantNaive",
+   "DMD",
+   "DatepartRegression",
+   "ETS",
+   "Ensemble",
+   "FBProphet",
+   "FFT",
+   "GLM",
+   "GLS",
+   "KalmanStateSpace",
+   "LastValueNaive",
+   "MAR",
+   "MetricMotif",
+   "MultivariateMotif",
+   "NVAR",
+   "RRVAR",
+   "SeasonalNaive",
+   "SeasonalityMotif",
+   "SectionalMotif",
+   "Theta",
+   "UnivariateMotif",
+   "WindowRegression"
+  ],
+  "kinds_that_never_ran": [
+   "ARCH",
+   "UnobservedComponents",
+   "VAR",
+   "VECM"
+  ],
+  "best_is_ensemble": 2,
+  "best_settings": "{'model_name': 'Horizontal', 'model_count': 23, 'model_metric': 'Score', 'models': {'19e7b5e754c22a6139192ccd7852a107': {'Model': 'UnivariateMotif', 'ModelParameters': '{\"window\": 60, \"point_method\": \"median\", \"distance_metric\": \"canberra\", \"k\": 10, \"max_windows\": 10000}', 'TransformationParameters': '{\"fillna\": \"KNNImputer\", \"transformations\": {\"0\": \"QuantileTransformer\", \"1\": \"SeasonalDifference\", \"2\": \"MaxAbsScaler\"}, \"transformation_params\": {\"0\": {\"output_distribution\": \"uniform\", \"n_quantiles\": 100}, \"1\": {\"lag_1\": 7, \"method\": \"Mean\"}, \"2\": {}}}'}, 'd4d6b56fca55ed2e365c80aa21006ef1': {'Model': 'FBProphet', 'ModelParameters': '{\"holiday\": true, \"regression_type\": null, \"growth\": \"linear\", \"seasonality_mode\": \"multiplicative\", \"changepoint_prior_scale\": 30, \"n_changepoints\": 25, \"changepoint_range\": 0.9, \"changepoint_spacing\": null, \"changepoint_distance_end\": null, \"seasonality_prior_scale\": 10.0, \"yearly_seasonality_prior_scale\": null, \"yearly_seasonality_order\": null, \"weekly_seasonality_prior_scale\": null, \"holidays_prior_scale\": 10.0, \"trend_phi\": 1}', 'TransformationParameters': '{\"fillna\": \"zero\", \"transformations\": {\"0\": \"Slice\"}, \"transformation_params\": {\"0\": {\"method\": 0.5}}}'}, '6eee832ebafd84e258daedb3555ffc48': {'Model': 'ARDL', 'ModelParameters': '{\"lags\": 3, \"trend\": \"c\", \"order\": 0, \"causal\": false, \"regression_type\": \"simple_3\"}', 'TransformationParameters': '{\"fillna\": \"ffill\", \"transformations\": {\"0\": \"ClipOutliers\", \"1\": \"Detrend\"}, \"transformation_params\": {\"0\": {\"method\": \"clip\", \"std_threshold\": 4.5, \"fillna\": null}, \"1\": {\"model\": \"Linear\", \"phi\": 1, \"window\": 90, \"transform_dict\": {\"fillna\": null, \"transformations\": {\"0\": \"ClipOutliers\"}, \"transformation_params\": {\"0\": {\"method\": \"clip\", \"std_threshold\": 4}}}}}}'}, '9e03cd0f554aeb75d373abfb445bf2fe': {'Model': 'BasicLinearModel', 'ModelParameters': '{\"datepart_method\": [\"dayofweek\", [365.25, 14]], \"changepoint_spacing\": 90, \"changepoint_distance_end\": 360, \"regression_type\": null, \"lambda_\": null, \"linear_model\": \"lstsq\", \"huber_iterations\": 50, \"trend_phi\": 0.98, \"holiday_countries_used\": true}', 'TransformationParameters': '{\"fillna\": \"piecewise_polynomial\", \"transformations\": {\"0\": \"AlignLastValue\", \"1\": \"IntermittentOccurrence\", \"2\": \"RobustScaler\", \"3\": \"Log\"}, \"transformation_params\": {\"0\": {\"rows\": 1, \"lag\": 2, \"method\": \"multiplicative\", \"strength\": 0.9, \"first_value_only\": false, \"threshold\": 1, \"threshold_method\": \"mean\"}, \"1\": {\"center\": \"mean\"}, \"2\": {}, \"3\": {}}}'}, '7fb9afb39d6fa9b428cf0f629c21bf27': {'Model': 'SeasonalityMotif', 'ModelParameters': '{\"window\": 5, \"point_method\": \"trimmed_mean_40\", \"distance_metric\": \"mae\", \"k\": 5, \"datepart_method\": [\"simple_binarized_poly\"], \"independent\": true}', 'TransformationParameters': '{\"fillna\": \"rolling_mean\", \"transformations\": {\"0\": \"Constraint\", \"1\": \"QuantileTransformer\", \"2\": \"AlignLastValue\"}, \"transformation_params\": {\"0\": {\"constraint_method\": \"historic_diff\", \"constraint_direction\": \"lower\", \"constra",
+  "weeks_made": "30 of 30"
+ }
+]

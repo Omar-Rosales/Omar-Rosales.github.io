@@ -1,0 +1,1000 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+numpy 2.5.3 pandas 3.0.5 autots 1.0.5
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 14 in generation 0: VAR
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 16 in generation 0: DatepartRegression
+Importing plotly failed. Interactive plots will not work.
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2024 (int)') in model 31 in generation 0: ARCH
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 35 in generation 0: Cassandra
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 53 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 54 in generation 0: VECM
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (60) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (34).') exog train             seasonalitycommonfourier_0  ...  epoch\n2024-02-24                    0.605558  ...  14260\n2024-03-02                    0.505576  ...  14261\n2024-03-09                    0.398272  ...  14261\n2024-03-16                    0.285201  ...  14261\n2024-03-23                    0.167998  ...  14261\n2024-03-30                    0.048363  ...  14261\n2024-04-06                   -0.071973  ...  14261\n2024-04-13                   -0.191266  ...  14261\n2024-04-20                   -0.307790  ...  14261\n2024-04-27                   -0.419855  ...  14261\n2024-05-04                   -0.525841  ...  14261\n2024-05-11                   -0.624210  ...  14261\n2024-05-18                   -0.713539  ...  14261\n2024-05-25                   -0.792534  ...  14261\n2024-06-01                   -0.860052  ...  14261\n2024-06-08                   -0.915113  ...  14261\n2024-06-15                   -0.956921  ...  14261\n2024-06-22                   -0.984870  ...  14261\n2024-06-29                   -0.998555  ...  14261\n2024-07-06                   -0.997779  ...  14261\n2024-07-13                   -0.982552  ...  14261\n2024-07-20                   -0.953095  ...  14261\n2024-07-27                   -0.909835  ...  14261\n2024-08-03                   -0.853398  ...  14261\n2024-08-10                   -0.784601  ...  14261\n2024-08-17                   -0.704441  ...  14261\n2024-08-24                   -0.614079  ...  14261\n2024-08-31                   -0.514823  ...  14261\n2024-09-07                   -0.408111  ...  14261\n2024-09-14                   -0.295489  ...  14261\n2024-09-21                   -0.178587  ...  14261\n2024-09-28                   -0.059099  ...  14261\n2024-10-05                    0.061245  ...  14261\n2024-10-12                    0.180702  ...  14261\n2024-10-19                    0.297543  ...  14261\n\n[35 rows x 29 columns] and predict             seasonalitycommonfourier_0  ...  epoch\n2024-10-26                    0.410073  ...  14261\n2024-11-02                    0.516665  ...  14261\n2024-11-09                    0.615774  ...  14261\n2024-11-16                    0.705965  ...  14261\n\n[4 rows x 29 columns]") in model 57 in generation 0: ARDL
+Template Eval Error: ValueError('The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.') in model 63 in generation 0: GLM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor supplied") in model 64 in generation 0: UnobservedComponents
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2024 (int)') in model 69 in generation 0: ARCH
+Template Eval Error: ValueError('zero-size array to reduction operation maximum which has no identity') in model 73 in generation 0: GLS
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 75 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 76 in generation 0: VECM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 78 in generation 0: DatepartRegression
+Template Eval Error: Exception('Transformer DatepartRegression failed on fit') in model 79 in generation 0: SectionalMotif
+Template Eval Error: ValueError('Input contains NaN.') in model 89 in generation 0: BallTreeRegressionMotif
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 97 in generation 0: ARCH
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 100 in generation 0: GLS
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 102 in generation 0: UnobservedComponents
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 103 in generation 0: GLM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 106 in generation 0: VAR
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2024 (int)') in model 112 in generation 0: ARCH
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 115 in generation 0: ARDL
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2024 (int)') in model 124 in generation 0: ARCH
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 127 in generation 0: BallTreeRegressionMotif
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 133 in generation 0: ARDL
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 134 in generation 0: VAR
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 136 in generation 0: SectionalMotif
+Template Eval Error: IndexError('tuple index out of range') in model 142 in generation 0: VAR
+Template Eval Error: ValueError('Input contains NaN.') in model 152 in generation 0: BallTreeRegressionMotif
+Template Eval Error: ValueError('Model UnivariateMotif returned NaN for one or more series. fail_on_forecast_nan=True') in model 155 in generation 0: UnivariateMotif
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2024 (int)') in model 162 in generation 0: ARCH
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 165 in generation 0: ARIMA
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 169 in generation 0: BasicLinearModel
+Template Eval Error: ValueError("ETS with {'0': 'CointegrationTransformer', '1': 'AlignLastValue', '2': 'SeasonalDifference', '3': 'ChangepointDetector'} failed to return correct number of series. Returned 10 and requested: 53") in model 171 in generation 0: ETS
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 174 in generation 0: VECM
+Template Eval Error: Exception('Transformer CenterSplit failed on fit') in model 175 in generation 0: FBProphet
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 176 in generation 0: BasicLinearModel
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 178 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 187 in generation 0: VAR
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 189 in generation 0: Theta
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 193 in generation 0: GLM
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2024 (int)') in model 197 in generation 0: ARCH
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 203 in generation 0: BasicLinearModel
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 254 in generation 1: GLM
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 270 in generation 1: ARDL
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 272 in generation 1: GLM
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 288 in generation 1: ARDL
+Template Eval Error: ValueError("ARDL series 0 failed with error ValueError('The number of regressors (589) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (139).') exog train             anchored_segment_us_school_segment0_fourier_cos1  ...  anchored_segment_us_school_segment4_hour_23\n2022-02-05                                               1.0  ...                                          0.0\n2022-02-12                                               1.0  ...                                          0.0\n2022-02-19                                               1.0  ...                                          0.0\n2022-02-26                                               1.0  ...                                          0.0\n2022-03-05                                               1.0  ...                                          0.0\n...                                                      ...  ...                                          ...\n2024-09-21                                               0.0  ...                                          0.0\n2024-09-28                                               0.0  ...                                          0.0\n2024-10-05                                               0.0  ...                                          0.0\n2024-10-12                                               0.0  ...                                          0.0\n2024-10-19                                               0.0  ...                                          0.0\n\n[142 rows x 195 columns] and predict             anchored_segment_us_school_segment0_fourier_cos1  ...  anchored_segment_us_school_segment4_hour_23\n2024-10-26                                               0.0  ...                                          0.0\n2024-11-02                                               0.0  ...                                          0.0\n2024-11-09                                               0.0  ...                                          0.0\n2024-11-16                                               0.0  ...                                          0.0\n\n[4 rows x 195 columns]") in model 301 in generation 1: ARDL
+Template Eval Error: ValueError("SeasonalityMotif with {'0': 'LevelShiftTransformer', '1': 'CointegrationTransformer', '2': 'ReplaceConstant', '3': 'QuantileTransformer', '4': 'Detrend'} failed to return correct number of series. Returned 15 and requested: 53") in model 302 in generation 1: SeasonalityMotif
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'nearest', 'transformations': {'0': 'PowerTransformer', '1': 'AlignLastValue', '2': 'PctChangeTransformer'}, 'transformation_params': {'0': {}, '1': {'rows': 1, 'lag': 1, 'method': 'additive', 'strength': 0.2, 'first_value_only': False, 'threshold': 3, 'threshold_method': 'mean', 'mean_type': 'arithmetic'}, '2': {}}}. fail_on_forecast_nan=True") in model 306 in generation 1: Cassandra
+Template Eval Error: ValueError('The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.') in model 308 in generation 1: GLM
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 312 in generation 1: ARDL
+Template Eval Error: Exception('Transformer SeasonalDifference failed on inverse') in model 316 in generation 1: Cassandra
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 321 in generation 1: Cassandra
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (589) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (139).') exog train             anchored_segment_us_school_segment0_fourier_cos1  ...  anchored_segment_us_school_segment4_hour_23\n2022-02-05                                               1.0  ...                                          0.0\n2022-02-12                                               1.0  ...                                          0.0\n2022-02-19                                               1.0  ...                                          0.0\n2022-02-26                                               1.0  ...                                          0.0\n2022-03-05                                               1.0  ...                                          0.0\n...                                                      ...  ...                                          ...\n2024-09-21                                               0.0  ...                                          0.0\n2024-09-28                                               0.0  ...                                          0.0\n2024-10-05                                               0.0  ...                                          0.0\n2024-10-12                                               0.0  ...                                          0.0\n2024-10-19                                               0.0  ...                                          0.0\n\n[142 rows x 195 columns] and predict             anchored_segment_us_school_segment0_fourier_cos1  ...  anchored_segment_us_school_segment4_hour_23\n2024-10-26                                               0.0  ...                                          0.0\n2024-11-02                                               0.0  ...                                          0.0\n2024-11-09                                               0.0  ...                                          0.0\n2024-11-16                                               0.0  ...                                          0.0\n\n[4 rows x 195 columns]") in model 334 in generation 1: ARDL
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 337 in generation 1: SectionalMotif
+Template Eval Error: Exception('Transformer SeasonalDifference failed on inverse') in model 357 in generation 1: Cassandra
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 364 in generation 1: Cassandra
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 368 in generation 1: ARDL
+Template Eval Error: IndexError('shape mismatch: indexing arrays could not be broadcast together with shapes (4,106,10) (1,53,1) (1,1,1) ') in model 385 in generation 2: MetricMotif
+Template Eval Error: ValueError('zero-size array to reduction operation maximum which has no identity') in model 428 in generation 2: GLS
+Template Eval Error: ValueError('Input contains NaN.') in model 435 in generation 2: BallTreeMultivariateMotif
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill', 'transformations': {'0': 'Log', '1': 'SinTrend', '2': 'AnomalyRemoval'}, 'transformation_params': {'0': {}, '1': {}, '2': {'method': 'IQR', 'method_params': {'iqr_threshold': 2.5, 'iqr_quantiles': [0.4, 0.6]}, 'fillna': 'ffill', 'transform_dict': None, 'isolated_only': False, 'on_inverse': False}}}. fail_on_forecast_nan=True") in model 436 in generation 2: ETS
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 444 in generation 2: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 455 in generation 2: WindowRegression
+Template Eval Error: ValueError("AverageValueNaive with {'0': 'Slice', '1': 'CointegrationTransformer', '2': 'ScipyFilter', '3': 'AlignLastValue'} failed to return correct number of series. Returned 10 and requested: 53") in model 458 in generation 2: AverageValueNaive
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 467 in generation 2: GLM
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on inverse') in model 502 in generation 2: Theta
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill', 'transformations': {'0': 'ShiftFirstValue', '1': 'CointegrationTransformer', '2': 'EWMAFilter'}, 'transformation_params': {'0': {'rows': 28}, '1': {'n_components': None, 'max_components': 10, 'shrinkage': 0.01, 'method': 'cca', 'min_periods': 30}, '2': {'span': 24}}}. fail_on_forecast_nan=True") in model 528 in generation 2: Cassandra
+Template Eval Error: Exception('Transformer HolidayTransformer failed on fit') in model 534 in generation 2: BasicLinearModel
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 537 in generation 2: GLM
+Template Eval Error: Exception('Transformer HolidayTransformer failed on inverse') in model 545 in generation 3: AverageValueNaive
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 550 in generation 3: Cassandra
+Template Eval Error: ValueError('The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.') in model 555 in generation 3: GLM
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 570 in generation 3: Cassandra
+Template Eval Error: Exception('Transformer DiffSmoother failed on fit') in model 584 in generation 3: FFT
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 598 in generation 3: BasicLinearModel
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 603 in generation 3: BallTreeMultivariateMotif
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on inverse') in model 612 in generation 3: UnivariateMotif
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 619 in generation 3: ARDL
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 621 in generation 3: DatepartRegression
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 629 in generation 3: LastValueNaive
+Template Eval Error: ValueError("Theta with {'0': 'UpscaleDownscaleTransformer', '1': 'CointegrationTransformer'} failed to return correct number of series. Returned 10 and requested: 53") in model 643 in generation 3: Theta
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 658 in generation 3: BasicLinearModel
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 677 in generation 3: GLM
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 681 in generation 3: BasicLinearModel
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 703 in generation 4: Cassandra
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'akima', 'transformations': {'0': 'Log', '1': 'SinTrend'}, 'transformation_params': {'0': {}, '1': {}}}. fail_on_forecast_nan=True") in model 710 in generation 4: MultivariateMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 718 in generation 4: DatepartRegression
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 724 in generation 4: GLM
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 731 in generation 4: SectionalMotif
+Template Eval Error: Exception('Transformer CenterSplit failed on fit') in model 749 in generation 4: FBProphet
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 751 in generation 4: BasicLinearModel
+20:45:14 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:14 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:14 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:15 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:15 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:15 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:16 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:16 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:17 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:18 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:18 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:18 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:18 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:19 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:19 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:21 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:45:21 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+Template Eval Error: ValueError('operands could not be broadcast together with shapes (47,1,27) (4,29) ') in model 763 in generation 4: SeasonalityMotif
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 764 in generation 4: GLM
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 777 in generation 4: ARIMA
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 799 in generation 4: DatepartRegression
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'akima', 'transformations': {'0': 'Log', '1': 'CointegrationTransformer', '2': 'G726Filter', '3': 'MinMaxScaler'}, 'transformation_params': {'0': {}, '1': {'n_components': None, 'max_components': 10, 'shrinkage': 0.01, 'method': 'cca', 'min_periods': 15}, '2': {'quant_bits': 5, 'adaptation_rate': 0.9829980243247021, 'prediction_alpha': 0.8093818094783849, 'floor_step': 0.04619875283974212, 'dynamic_range': 1.3673704051888447, 'blend': 0.1577788649318897, 'noise_gate': 0.0, 'fill_method': 'interpolate', 'on_transform': True, 'on_inverse': False, 'quantizer': 'nonuniform', 'use_adaptive_predictor': True, 'predictor_leak': 0.9999314119113775, 'bounds_only': False}, '3': {}}}. fail_on_forecast_nan=True") in model 807 in generation 4: GLS
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 809 in generation 4: GLM
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 810 in generation 4: ARDL
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 831 in generation 4: BasicLinearModel
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+Template Eval Error: ValueError('The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.') in model 868 in generation 5: GLM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 872 in generation 5: FBProphet
+Template Eval Error: Exception('Transformer SinTrend failed on inverse') in model 878 in generation 5: BallTreeRegressionMotif
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on inverse') in model 880 in generation 5: BallTreeMultivariateMotif
+Template Eval Error: ValueError("UnivariateMotif with {'0': 'CointegrationTransformer', '1': 'SeasonalDifference', '2': 'G711Scaler', '3': 'AlignLastValue', '4': 'ChangepointDetrend', '5': 'PositiveShift'} failed to return correct number of series. Returned 10 and requested: 53") in model 904 in generation 5: UnivariateMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 906 in generation 5: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 912 in generation 5: DatepartRegression
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 931 in generation 5: GLM
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 939 in generation 5: Cassandra
+Template Eval Error: ZeroDivisionError("Weights sum to zero, can't be normalized") in model 964 in generation 5: BallTreeMultivariateMotif
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 971 in generation 5: Cassandra
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'akima', 'transformations': {'0': 'Log', '1': 'ReplaceConstant', '2': 'SeasonalDifference', '3': 'HistoricValues', '4': 'DifferencedTransformer', '5': 'DifferencedTransformer'}, 'transformation_params': {'0': {}, '1': {'constant': 0, 'reintroduction_model': {'model': 'SGD', 'model_params': {'learning_rate': 0.1, 'max_iter': 4, 'l2': 0.0, 'column_batch_size': 512, 'probability_threshold': 0.55}, 'vectorized': True, 'datepart_method': ['weekdaymonthofyear', 'quarter', 'dayofweek']}, 'fillna': None}, '2': {'lag_1': 364, 'method': 'LastValue'}, '3': {'window': None}, '4': {'lag': 2, 'fill': 'bfill'}, '5': {'lag': 7, 'fill': 'bfill'}}}. fail_on_forecast_nan=True") in model 993 in generation 6: SectionalMotif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1004 in generation 6: BasicLinearModel
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1044 in generation 6: GLM
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1054 in generation 6: GLM
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1057 in generation 6: GLM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1070 in generation 6: DatepartRegression
+Template Eval Error: Exception('Transformer AnomalyRemoval failed on fit') in model 1078 in generation 6: ETS
+Template Eval Error: ZeroDivisionError("Weights sum to zero, can't be normalized") in model 1125 in generation 7: BallTreeMultivariateMotif
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 1142 in generation 7: GLM
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (57) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (10).') exog train             weekend  quarter      epoch  ...  hour  quarter  midyear\n2024-08-03        1        3  2460525.5  ...     0        3        1\n2024-08-10        1        3  2460532.5  ...     0        3        1\n2024-08-17        1        3  2460539.5  ...     0        3        1\n2024-08-24        1        3  2460546.5  ...     0        3        1\n2024-08-31        1        3  2460553.5  ...     0        3        1\n2024-09-07        1        3  2460560.5  ...     0        3        1\n2024-09-14        1        3  2460567.5  ...     0        3        0\n2024-09-21        1        3  2460574.5  ...     0        3        0\n2024-09-28        1        3  2460581.5  ...     0        3        0\n2024-10-05        1        4  2460588.5  ...     0        4        0\n2024-10-12        1        4  2460595.5  ...     0        4        0\n2024-10-19        1        4  2460602.5  ...     0        4        0\n\n[12 rows x 29 columns] and predict             weekend  quarter      epoch  ...  hour  quarter  midyear\n2024-10-26        1        4  2460609.5  ...     0        4        0\n2024-11-02        1        4  2460616.5  ...     0        4        0\n2024-11-09        1        4  2460623.5  ...     0        4        0\n2024-11-16        1        4  2460630.5  ...     0        4        0\n\n[4 rows x 29 columns]") in model 1149 in generation 7: ARDL
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1158 in generation 7: GLM
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1169 in generation 7: GLM
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 1177 in generation 7: ARDL
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1192 in generation 7: DatepartRegression
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1193 in generation 7: GLM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1214 in generation 7: DatepartRegression
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 1229 in generation 7: SectionalMotif
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill_mean_biased', 'transformations': {'0': 'Log', '1': 'Detrend', '2': 'PctChangeTransformer', '3': 'DifferencedTransformer', '4': 'bkfilter', '5': 'G726Filter'}, 'transformation_params': {'0': {}, '1': {'model': 'Linear', 'phi': 1, 'window': None, 'transform_dict': {'fillna': None, 'transformations': {'0': 'ClipOutliers'}, 'transformation_params': {'0': {'method': 'clip', 'std_threshold': 4}}}}, '2': {}, '3': {'lag': 1, 'fill': 'bfill'}, '4': {}, '5': {'quant_bits': 5, 'adaptation_rate': 0.9583797434953797, 'prediction_alpha': 0.8401952758213104, 'floor_step': 0.0042384084073297, 'dynamic_range': 1.249388262049599, 'blend': 0.10613614975899567, 'noise_gate': 0.0, 'fill_method': 'interpolate', 'on_transform': True, 'on_inverse': False, 'quantizer': 'nonuniform', 'use_adaptive_predictor': True, 'predictor_leak': 0.9997243028283871, 'bounds_only': False}}}. fail_on_forecast_nan=True") in model 1244 in generation 8: SectionalMotif
+Template Eval Error: ValueError('Input X contains NaN.\nBayesianRidge does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values') in model 1252 in generation 8: WindowRegression
+20:53:41 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+20:53:49 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1266 in generation 8: GLM
+No anomalies detected.
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1274 in generation 8: DatepartRegression
+Template Eval Error: ValueError('Input contains NaN.') in model 1297 in generation 8: BallTreeRegressionMotif
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 1299 in generation 8: BallTreeRegressionMotif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 1309 in generation 8: ARIMA
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('integer orders must be at least 1 when causal is True.') exog train             seasonalitycommonfourier_0  ...  epoch\n2022-02-05                    0.824157  ...  14258\n2022-02-12                    0.750154  ...  14258\n2022-02-19                    0.665287  ...  14258\n2022-02-26                    0.570784  ...  14258\n2022-03-05                    0.468015  ...  14258\n...                                ...  ...    ...\n2024-09-21                   -0.178587  ...  14261\n2024-09-28                   -0.059099  ...  14261\n2024-10-05                    0.061245  ...  14261\n2024-10-12                    0.180702  ...  14261\n2024-10-19                    0.297543  ...  14261\n\n[142 rows x 29 columns] and predict             seasonalitycommonfourier_0  ...  epoch\n2024-10-26                    0.410073  ...  14261\n2024-11-02                    0.516665  ...  14261\n2024-11-09                    0.615774  ...  14261\n2024-11-16                    0.705965  ...  14261\n\n[4 rows x 29 columns]") in model 1336 in generation 8: ARDL
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1350 in generation 8: GLM
+Template Eval Error: IndexError('shape mismatch: indexing arrays could not be broadcast together with shapes (4,106,20) (1,53,1) (1,1,1) ') in model 1357 in generation 8: MetricMotif
+Template Eval Error: ValueError('The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.') in model 1390 in generation 9: GLM
+Template Eval Error: ValueError('The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.') in model 1394 in generation 9: GLM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1401 in generation 9: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1409 in generation 9: FBProphet
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1412 in generation 9: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1421 in generation 9: FBProphet
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1427 in generation 9: GLM
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 1438 in generation 9: Theta
+Template Eval Error: ValueError("ARDL series US failed with error TypeError('exog must be array_like, not None') exog train None and predict None") in model 1461 in generation 9: ARDL
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1464 in generation 9: GLM
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 1473 in generation 9: SeasonalNaive
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 1489 in generation 9: GLM
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on inverse') in model 1498 in generation 9: SeasonalNaive
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'akima', 'transformations': {'0': 'Log', '1': 'SinTrend', '2': 'BKBandpassFilter', '3': 'MinMaxScaler'}, 'transformation_params': {'0': {}, '1': {}, '2': {'low': 12, 'high': 32, 'K': 3, 'lanczos_factor': False, 'return_diff': False, 'on_transform': True, 'on_inverse': False}, '3': {}}}. fail_on_forecast_nan=True") in model 1507 in generation 10: DatepartRegression
+Template Eval Error: ValueError('Input y contains NaN.') in model 1511 in generation 10: Cassandra
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1525 in generation 10: GLM
+Template Eval Error: ValueError("ARDL series US failed with error TypeError('exog must be array_like, not None') exog train None and predict None") in model 1526 in generation 10: ARDL
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on inverse') in model 1531 in generation 10: BallTreeRegressionMotif
+Cassandra transformed data is all 0.0! Adding noise...
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 1554 in generation 10: GLS
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 1560 in generation 10: ARDL
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1562 in generation 10: GLM
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 1569 in generation 10: GLM
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1574 in generation 10: GLM
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'akima', 'transformations': {'0': 'Log', '1': 'SinTrend', '2': 'ScipyFilter', '3': 'SeasonalDifference', '4': 'DifferencedTransformer'}, 'transformation_params': {'0': {}, '1': {}, '2': {'method': 'butter', 'method_args': {'N': 5, 'window_size': 364, 'btype': 'highpass', 'analog': False, 'output': 'sos'}}, '3': {'lag_1': 96, 'method': 'Median'}, '4': {'lag': 1, 'fill': 'bfill'}}}. fail_on_forecast_nan=True") in model 1582 in generation 10: AverageValueNaive
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1583 in generation 10: GLM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1597 in generation 11: DatepartRegression
+Template Eval Error: Exception('Transformer HolidayTransformer failed on inverse') in model 1632 in generation 11: UnivariateMotif
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1664 in generation 11: GLM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1666 in generation 11: DatepartRegression
+Template Eval Error: LinAlgError('Singular matrix') in model 1683 in generation 11: MultivariateMotif
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1691 in generation 11: GLM
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1707 in generation 12: GLM
+Template Eval Error: ValueError('Model SeasonalityMotif returned NaN for one or more series. fail_on_forecast_nan=True') in model 1719 in generation 12: SeasonalityMotif
+Template Eval Error: Exception('Transformer FIRFilter failed on fit') in model 1722 in generation 12: Theta
+Template Eval Error: IndexError('index 138 is out of bounds for axis 0 with size 100') in model 1744 in generation 12: MetricMotif
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1758 in generation 12: GLM
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1763 in generation 12: GLM
+Template Eval Error: ValueError("Model returned NaN due to a preprocessing transformer {'fillna': 'ffill', 'transformations': {'0': 'Log', '1': 'SinTrend'}, 'transformation_params': {'0': {}, '1': {}}}. fail_on_forecast_nan=True") in model 1779 in generation 12: DMD
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1786 in generation 12: DatepartRegression
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 1800 in generation 13: FBProphet
+Template Eval Error: ValueError('NaN, inf or invalid value detected in weights, estimation infeasible.') in model 1820 in generation 13: GLM
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 1843 in generation 13: DatepartRegression
+Template Eval Error: ValueError('The first guess on the deviance function returned a nan.  This could be a boundary  problem and should be reported.') in model 1861 in generation 13: GLM
+Template Eval Error: ValueError('Model UnivariateMotif returned NaN for one or more series. fail_on_forecast_nan=True') in model 1862 in generation 13: UnivariateMotif
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 1871 in generation 13: UnivariateMotif
+21:00:29 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:00:53 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:01:09 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:01:52 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:02:06 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:02:07 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:02:17 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:02:33 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:02:33 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:02:34 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:03:09 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:03:12 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:03:38 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:03:43 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:03:50 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:11 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:15 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:04:16 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:01 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:45 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:46 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:05:58 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:06:30 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:04 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:04 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:09 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:24 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:25 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:25 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:25 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:26 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:31 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:59 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:07:59 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:08:42 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:08:54 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:08:54 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:08:55 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:08:55 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:08:55 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:08:56 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:09:26 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:10:00 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:10:43 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:10:43 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:10:44 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:11:21 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:12:04 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:12:06 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:12:07 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:12:22 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:12:33 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+Template Eval Error: ValueError('Model SeasonalityMotif returned NaN for one or more series. fail_on_forecast_nan=True') in model 1881 in generation 13: SeasonalityMotif
+21:14:20 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:14:22 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:14:26 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:14:30 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+Cassandra transformed data is all 0.0! Adding noise...
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 418 in generation 0: BallTreeMultivariateMotif
+21:16:29 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:16:37 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:16:38 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:17:20 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:17:23 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:17:23 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:17:23 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:17:32 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:17:32 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:17:33 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:17:57 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:18:11 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:18:32 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:18:32 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:18:33 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:18:33 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:19:16 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:19:16 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:19:58 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:19:59 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:20:12 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:20:28 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:20:28 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:20:36 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:20:46 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:21:28 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:22:10 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:22:49 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:22:49 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:23:15 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:23:15 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:23:15 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:23:26 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:23:26 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:23:27 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:23:42 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:24:09 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:24:10 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:24:14 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:24:57 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:25:38 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:25:38 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:26:14 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:26:19 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:27:02 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:27:02 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:27:09 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:27:38 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:28:21 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:29:05 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:29:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:29:09 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:29:10 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+k too large for size of data in motif
+Cassandra transformed data is all 0.0! Adding noise...
+Template Eval Error: ValueError('data must be finite, check for nan or inf values') in model 418 in generation 0: BallTreeMultivariateMotif
+21:33:01 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:33:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:33:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:33:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:33:16 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:33:17 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:33:58 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:34:11 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:34:11 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:34:12 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:34:13 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:34:23 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:34:23 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:34:24 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:34:58 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:35:11 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:35:12 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:35:13 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:35:45 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:35:54 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:36:31 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:36:36 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:37:18 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:37:46 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:38:27 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:39:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:39:31 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:39:31 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:39:39 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:40:21 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:40:21 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:40:22 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:40:48 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:41:28 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:41:29 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:41:52 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:42:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:42:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:42:08 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:42:44 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:43:00 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:43:01 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:43:06 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:43:30 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:44:11 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:44:11 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:44:30 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:45:04 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:45:45 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:45:46 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:46:07 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:46:34 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+21:46:45 - cmdstanpy - ERROR - Chain [1] error: code '1' Operation not permitted
+Optimization terminated abnormally. Falling back to Newton.
+{"searched_with_data_to": "2024-11-16", "list": "fast_parallel", "minutes": 73.9, "best": "Ensemble", "tried": 4778, "kinds_that_ran": ["ARDL", "ARIMA", "AverageValueNaive", "BallTreeMultivariateMotif", "BallTreeRegressionMotif", "BasicLinearModel", "Cassandra", "ConstantNaive", "DMD", "DatepartRegression", "ETS", "Ensemble", "FBProphet", "FFT", "GLM", "GLS", "KalmanStateSpace", "LastValueNaive", "MAR", "MetricMotif", "MultivariateMotif", "NVAR", "RRVAR", "SeasonalNaive", "SeasonalityMotif", "SectionalMotif", "Theta", "UnivariateMotif", "WindowRegression"], "kinds_that_never_ran": ["ARCH", "UnobservedComponents", "VAR", "VECM"], "best_is_ensemble": 2, "best_settings": "{'model_name': 'Horizontal', 'model_count': 27, 'model_metric': 'Score', 'models': {'f0862689859066c57084f18d1d028992': {'Model': 'AverageValueNaive', 'ModelParameters': '{\"method\": \"Median\", \"window\": null}', 'TransformationParameters': '{\"fillna\": \"akima\", \"transformations\": {\"0\": \"Log\", \"1\": \"SinTrend\", \"2\": \"ChangepointDetrend\", \"3\": \"AlignLastValue\"}, \"transformation_params\": {\"0\": {}, \"1\": {}, \"2\": {\"model\": \"Linear\", \"changepoint_spacing\": 5040, \"changepoint_distance_end\": 520, \"datepart_method\": \"common_fourier\"}, \"3\": {\"rows\": 1, \"lag\": 1, \"method\": \"additive\", \"strength\": 1.0, \"first_value_only\": true, \"threshold\": null, \"threshold_method\": \"mean\", \"mean_type\": \"arithmetic\"}}}'}, '4b10bd66b09229f3deedea5792c57858': {'Model': 'Metr
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+Importing plotly failed. Interactive plots will not work.
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2024-11-23 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2024-12-07 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2024-12-21 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2024-12-28 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-01-04 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-01-18 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-02-01 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-02-08 forecast in 7 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-02-15 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-02-22 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-03-01 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-03-08 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-03-15 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-03-22 forecast in 7 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-03-29 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-04-05 forecast in 7 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-04-12 forecast in 7 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-04-19 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-04-26 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-05-03 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-05-10 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-05-17 forecast in 7 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-05-24 forecast in 6 s
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+2025-05-31 forecast in 6 s
