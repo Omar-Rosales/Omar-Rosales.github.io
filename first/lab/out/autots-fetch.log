@@ -1,0 +1,8 @@
+total 112012
+drwxr-xr-x  2 runner runner     4096 Dec 20 19:29 .
+drwxr-xr-x 29 runner runner     4096 Dec 20 19:29 ..
+-rw-r--r--  1 runner runner 52591267 Dec 20 19:29 autots-2023.log
+-rw-r--r--  1 runner runner 40723879 Dec 20 19:29 autots-2024.log
+-rw-r--r--  1 runner runner 13791600 Dec 20 19:29 autots-2025.log
+-rw-r--r--  1 runner runner  7576578 Dec 20 19:29 autots-2026.log
+-rw-r--r--  1 runner runner        0 Dec 20 19:29 autots-fetch.log
