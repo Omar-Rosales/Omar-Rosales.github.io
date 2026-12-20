@@ -1,10 +1,12 @@
-"""Second step for the heat by census tract: the daily heat index, low and high of every tract, for the summers of some years.
+"""Second step for the heat by census tract: the daily heat index, high, low and humidity of every tract, for the summers of some years.
 
 Temperatures come from Daymet's 1 km squares (daymet.py). The moisture comes from gridMET, as in the county version, with the
 same corrections from airport records, and is drawn smoothly between its squares of about 4 km. The heat index is worked
 out for every 1 km square where people live, and then averaged over the people of each tract.
 
-    python days.py folder 1980 1981       needs folder/squares.npz, writes folder/days/1980.npz and 1981.npz
+    python days.py folder 1980 1981       needs folder/squares.npz, writes folder/heat-tracts-daily-1980.parquet and so on
+
+Every row of these files is one tract on one day, the days of May 1 first. Other programs can read them as they are.
 """
 import sys
 import time
@@ -13,6 +15,8 @@ from pathlib import Path
 import netCDF4
 import numpy as np
 import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
 import pyproj
 from scipy import sparse
 
@@ -82,19 +86,19 @@ def between(lat, lon, z):
 
 
 def tracts_of(high, low, moist, weights, z, size=200_000):
-    """The daily heat index, low and high of every tract in °F, days x tracts, from the squares"""
+    """The daily heat index, high, low (in °F) and humidity (at the high, in percent) of every tract, days x tracts, from the squares"""
     n, days = len(z["row"]), len(high)
-    out = {k: np.zeros((len(z["tracts"]), days)) for k in ("heat", "low", "high")}
+    out = {k: np.zeros((len(z["tracts"]), days)) for k in ("heat", "high", "low", "humidity")}
     share = sparse.csc_matrix((z["pair_share"], (z["pair_tract"], z["pair_square"])), (len(z["tracts"]), n))
     for a in range(0, n, size):
         s = slice(a, min(a + size, n))
         t, w = high[:, s].T / 100 * 1.8 + 32, low[:, s].T / 100 * 1.8 + 32            # squares x days
         air = weights[s] @ moist.T
-        index = heat_index(t, np.clip(100 * air / county.saturation(t), 0, 100))
+        humidity = np.clip(100 * air / county.saturation(t), 0, 100)
         part = share[:, s]
         rows = np.unique(part.indices)
         part = part.tocsr()[rows]
-        for k, v in (("heat", index), ("low", w), ("high", t)):
+        for k, v in (("heat", heat_index(t, humidity)), ("high", t), ("low", w), ("humidity", humidity)):
             out[k][rows] += part @ v
     return {k: v.T for k, v in out.items()}
 
@@ -114,10 +118,34 @@ def one_year(year, folder, source):
     moist = vapor(year, r, c, z["moist_lat"][r], z["moist_lon"][c], z["pressure"][r, c])
     weights = sparse.csr_matrix((weights.ravel(), (np.repeat(np.arange(len(row)), 4), place.ravel())), (len(row), len(used)))
     out = tracts_of(high, low, moist, weights, z)
-    (folder / "days").mkdir(exist_ok=True)
-    np.savez_compressed(folder / "days" / f"{year}.npz", **{k: np.rint(v * 10).astype("i2") for k, v in out.items()})
-    size = (folder / "days" / f"{year}.npz").stat().st_size
-    print(f"{year}: {len(row):,} squares, {len(z['tracts']):,} tracts, average heat index {out['heat'].mean():.2f}, read in {read - began:.0f} s, done in {time.time() - began:.0f} s, {size / 1e6:.0f} MB", flush=True)
+    path = folder / f"heat-tracts-daily-{year}.parquet"
+    write(path, year, z["tracts"], out)
+    print(f"{year}: {len(row):,} squares, {len(z['tracts']):,} tracts, average heat index {out['heat'].mean():.2f}, read in {read - began:.0f} s, done in {time.time() - began:.0f} s, {path.stat().st_size / 1e6:.0f} MB", flush=True)
+
+
+def write(path, year, tracts, out):
+    """One row for each day and tract, in one group of rows for each month"""
+    n = len(tracts)
+    day = np.repeat(np.arange(np.datetime64(f"{year}-05-01"), np.datetime64(f"{year}-10-01")), n)
+    code = pa.DictionaryArray.from_arrays(pa.array(np.tile(np.arange(n, dtype="i4"), SUMMER)), pa.array([str(t) for t in tracts]))
+    tenth = lambda v: pa.array((np.rint(v * 10) / 10).ravel())
+    table = pa.table({"tract": code, "date": pa.array(day.astype("datetime64[D]")), "heat_index_f": tenth(out["heat"]), "high_f": tenth(out["high"]), "low_f": tenth(out["low"]),
+                      "humidity_pct": pa.array(np.rint(out["humidity"]).astype("i2").ravel())})
+    with pq.ParquetWriter(path, table.schema, compression="zstd", compression_level=12) as f:
+        months, ends = (31, 30, 31, 31, 30), 0
+        for m in months:
+            f.write_table(table.slice(ends * n, m * n), row_group_size=m * n)
+            ends += m
+
+
+def read(path):
+    """The other way around: the tracts and {name: days x tracts} in tenths of a degree, or whole percent"""
+    t = pq.read_table(path)
+    tracts = t["tract"].combine_chunks()
+    tracts = tracts.chunk(0) if isinstance(tracts, pa.ChunkedArray) else tracts
+    tracts = np.array(tracts.dictionary.to_pylist()) if pa.types.is_dictionary(tracts.type) else np.array(tracts.slice(0, t.num_rows // SUMMER).to_pylist())
+    grid = lambda name, k: np.rint(t[name].to_numpy().reshape(SUMMER, -1) * k).astype("i2")
+    return tracts, {"heat": grid("heat_index_f", 10), "high": grid("high_f", 10), "low": grid("low_f", 10), "humidity": grid("humidity_pct", 1)}
 
 
 if __name__ == "__main__":

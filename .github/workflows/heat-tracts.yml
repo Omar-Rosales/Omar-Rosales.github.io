@@ -1,0 +1,57 @@
+# Works out the heat of every census tract from the 1 km grid, one year at a time.
+# run.txt says which years. Years from 2020 on come from NASA and need the secret EARTHDATA_TOKEN.
+name: Heat by census tract
+
+on:
+  push:
+    branches: [more-tools]
+    paths: ["heat-waves/tracts/model/run.txt"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: heat-tracts
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      years: ${{ steps.years.outputs.years }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: years
+        run: python3 -c "import json; a, b = (int(v) for v in open('heat-waves/tracts/model/run.txt').readline().strip().split('-')); print('years=' + json.dumps([f'{y} {min(y + 4, b)}' for y in range(a, b + 1, 5)]))" >> "$GITHUB_OUTPUT"
+      - name: A place for the files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view heat-tracts >/dev/null 2>&1 || gh release create heat-tracts --target main --latest=false --title "Heat by census tract" --notes "Daily heat index, high, low and humidity of every census tract of the lower 48 states, May to September, from the 1 km grid of Daymet. The website explains them: https://omar-rosales.github.io/heat-waves/"
+          gh release upload heat-tracts first/out/squares.npz --clobber
+
+  years:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      max-parallel: 6
+      fail-fast: false
+      matrix:
+        years: ${{ fromJson(needs.plan.outputs.years) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: heat-waves/tracts/model/requirements.txt
+      - name: Work out the years
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+        run: |
+          pip install --quiet -r heat-waves/tracts/model/requirements.txt
+          mkdir -p /tmp/heat && gh release download heat-tracts -p squares.npz -D /tmp/heat
+          set -- ${{ matrix.years }}
+          python heat-waves/tracts/model/days.py /tmp/heat $(seq $1 $2)
+          gh release upload heat-tracts /tmp/heat/heat-tracts-daily-*.parquet --clobber

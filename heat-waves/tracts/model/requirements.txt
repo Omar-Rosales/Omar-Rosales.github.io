@@ -1,0 +1,9 @@
+numpy
+pandas
+scipy
+netCDF4
+numcodecs
+pyproj
+pyarrow
+requests
+h5py
