@@ -1,83 +1,9 @@
 [
 {
-"name": "net-00",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw net made/net-00.csv 0 8"
-},
-{
-"name": "net-01",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw net made/net-01.csv 1 8"
-},
-{
-"name": "net-02",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw net made/net-02.csv 2 8"
-},
-{
-"name": "net-03",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw net made/net-03.csv 3 8"
-},
-{
-"name": "net-04",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw net made/net-04.csv 4 8"
-},
-{
-"name": "net-05",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw net made/net-05.csv 5 8"
-},
-{
-"name": "net-06",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw net made/net-06.csv 6 8"
-},
-{
-"name": "net-07",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw net made/net-07.csv 7 8"
-},
-{
-"name": "trio-00",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw trio made/trio-00.csv 0 8"
-},
-{
-"name": "trio-01",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw trio made/trio-01.csv 1 8"
-},
-{
-"name": "trio-02",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw trio made/trio-02.csv 2 8"
-},
-{
-"name": "trio-03",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw trio made/trio-03.csv 3 8"
-},
-{
-"name": "trio-04",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw trio made/trio-04.csv 4 8"
-},
-{
-"name": "trio-05",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw trio made/trio-05.csv 5 8"
-},
-{
-"name": "trio-06",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw trio made/trio-06.csv 6 8"
-},
-{
-"name": "trio-07",
-"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
-"run": "python first/lab/run.py hub ext/data-raw trio made/trio-07.csv 7 8"
+"name": "autots-fetch",
+"pip": "pip",
+"run": "ls -la made",
+"from_run": "50630624266",
+"pattern": "autots-*"
 }
 ]
-

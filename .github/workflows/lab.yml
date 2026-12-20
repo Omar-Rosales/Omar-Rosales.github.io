@@ -7,6 +7,7 @@ on:
     paths: ["first/lab/go.json"]
 permissions:
   contents: write
+  actions: read
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -38,6 +39,15 @@ jobs:
           git -C ext sparse-checkout set data-raw/influenza-ilinet data-raw/influenza-who-nrevss data-raw/influenza-flusurv
       - name: Packages
         run: pip install --quiet ${{ matrix.job.pip }}
+      - name: Tables of an earlier run, when the job asks for them
+        if: ${{ matrix.job.from_run }}
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ matrix.job.from_run }}
+          github-token: ${{ github.token }}
+          pattern: ${{ matrix.job.pattern }}
+          path: made
+          merge-multiple: true
       - name: Work
         run: |
           mkdir -p made
@@ -54,6 +64,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: more-tools
       - uses: actions/download-artifact@v8
         with:
           path: got
@@ -62,5 +74,10 @@ jobs:
           find got -type f \( -name "*.csv" -o -name "*.log" -o -name "*.json" -o -name "*.txt" \) -exec cp {} first/lab/out/ \;
           for f in first/lab/out/*.csv; do [ -e "$f" ] && gzip -9 -n -f "$f"; done
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
-          git add -A first/lab/out; git commit -q -m "Add tables from the forecast lab" || true
-          for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 5; done
+          # on top of whatever the branch holds by now: files of other runs stay, files of this run win
+          for k in 1 2 3 4 5 6; do
+            git fetch -q origin more-tools && git reset -q FETCH_HEAD && git add --no-all first/lab/out
+            git commit -q -m "Add tables from the forecast lab" || true
+            git push -q origin HEAD:more-tools && break
+            sleep 5
+          done
