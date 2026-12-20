@@ -1,0 +1,162 @@
+[
+{
+"name": "direct_older-00",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-00.csv 0 16"
+},
+{
+"name": "direct_older-01",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-01.csv 1 16"
+},
+{
+"name": "direct_older-02",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-02.csv 2 16"
+},
+{
+"name": "direct_older-03",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-03.csv 3 16"
+},
+{
+"name": "direct_older-04",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-04.csv 4 16"
+},
+{
+"name": "direct_older-05",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-05.csv 5 16"
+},
+{
+"name": "direct_older-06",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-06.csv 6 16"
+},
+{
+"name": "direct_older-07",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-07.csv 7 16"
+},
+{
+"name": "direct_older-08",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-08.csv 8 16"
+},
+{
+"name": "direct_older-09",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-09.csv 9 16"
+},
+{
+"name": "direct_older-10",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-10.csv 10 16"
+},
+{
+"name": "direct_older-11",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-11.csv 11 16"
+},
+{
+"name": "direct_older-12",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-12.csv 12 16"
+},
+{
+"name": "direct_older-13",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-13.csv 13 16"
+},
+{
+"name": "direct_older-14",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-14.csv 14 16"
+},
+{
+"name": "direct_older-15",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct_older made/direct_older-15.csv 15 16"
+},
+{
+"name": "direct-00",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-00.csv 0 16"
+},
+{
+"name": "direct-01",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-01.csv 1 16"
+},
+{
+"name": "direct-02",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-02.csv 2 16"
+},
+{
+"name": "direct-03",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-03.csv 3 16"
+},
+{
+"name": "direct-04",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-04.csv 4 16"
+},
+{
+"name": "direct-05",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-05.csv 5 16"
+},
+{
+"name": "direct-06",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-06.csv 6 16"
+},
+{
+"name": "direct-07",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-07.csv 7 16"
+},
+{
+"name": "direct-08",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-08.csv 8 16"
+},
+{
+"name": "direct-09",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-09.csv 9 16"
+},
+{
+"name": "direct-10",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-10.csv 10 16"
+},
+{
+"name": "direct-11",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-11.csv 11 16"
+},
+{
+"name": "direct-12",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-12.csv 12 16"
+},
+{
+"name": "direct-13",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-13.csv 13 16"
+},
+{
+"name": "direct-14",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-14.csv 14 16"
+},
+{
+"name": "direct-15",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw direct made/direct-15.csv 15 16"
+}
+]
