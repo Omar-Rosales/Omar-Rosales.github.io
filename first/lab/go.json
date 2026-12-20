@@ -1,12 +1,7 @@
 [
 {
-"name": "chronos-short",
-"pip": "-r flu-forecast/model/requirements.txt chronos-forecasting",
-"run": "python first/lab/chronos_lab.py hub ext/data-raw made/chronos-short.csv short"
-},
-{
-"name": "chronos-long",
-"pip": "-r flu-forecast/model/requirements.txt chronos-forecasting",
-"run": "python first/lab/chronos_lab.py hub ext/data-raw made/chronos-long.csv long"
+"name": "delphi-probe",
+"pip": "pip",
+"run": "python first/lab/delphi_probe.py"
 }
 ]
