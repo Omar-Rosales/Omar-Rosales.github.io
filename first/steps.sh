@@ -9,3 +9,4 @@ python heat-waves/tracts/model/files.py /tmp/heat /tmp/out
 ls -la /tmp/out
 gh release upload heat-tracts /tmp/heat/*.parquet /tmp/out/heat-tracts-site.zip /tmp/out/summers.zip --clobber
 cp /tmp/out/site/index.json first/out/
+# go
