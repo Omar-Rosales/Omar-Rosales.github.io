@@ -1,7 +1,57 @@
-2012: 1,738,872 squares, 83,238 tracts, average heat index 85.22, read in 59 s, done in 101 s, 40 MB
-2019: 1,738,872 squares, 83,238 tracts, average heat index 85.16, read in 60 s, done in 102 s, 40 MB
-/dev/root       145G   60G   85G  42% /
-4
-               total        used        free      shared  buff/cache   available
-Mem:              15           1          11           0           2          13
-memory 5.5 GB
+The NASA token is not there yet
+41
+2.8G	/tmp/heat
+heat-tracts-daily-1980.parquet 73 MB to 55 MB
+heat-tracts-daily-1981.parquet 73 MB to 55 MB
+heat-tracts-daily-1982.parquet 73 MB to 54 MB
+heat-tracts-daily-1983.parquet 73 MB to 55 MB
+heat-tracts-daily-1984.parquet 73 MB to 54 MB
+heat-tracts-daily-1985.parquet 73 MB to 54 MB
+heat-tracts-daily-1986.parquet 73 MB to 55 MB
+heat-tracts-daily-1987.parquet 73 MB to 54 MB
+heat-tracts-daily-1988.parquet 73 MB to 55 MB
+heat-tracts-daily-1989.parquet 73 MB to 55 MB
+heat-tracts-daily-1990.parquet 73 MB to 55 MB
+heat-tracts-daily-1991.parquet 73 MB to 54 MB
+heat-tracts-daily-1992.parquet 73 MB to 55 MB
+heat-tracts-daily-1993.parquet 73 MB to 55 MB
+heat-tracts-daily-1994.parquet 73 MB to 55 MB
+heat-tracts-daily-1995.parquet 73 MB to 55 MB
+heat-tracts-daily-1996.parquet 73 MB to 55 MB
+heat-tracts-daily-1997.parquet 73 MB to 55 MB
+heat-tracts-daily-1998.parquet 74 MB to 55 MB
+heat-tracts-daily-1999.parquet 73 MB to 55 MB
+heat-tracts-daily-2000.parquet 74 MB to 55 MB
+heat-tracts-daily-2001.parquet 73 MB to 55 MB
+heat-tracts-daily-2002.parquet 73 MB to 55 MB
+heat-tracts-daily-2003.parquet 74 MB to 55 MB
+heat-tracts-daily-2004.parquet 73 MB to 55 MB
+heat-tracts-daily-2005.parquet 73 MB to 55 MB
+heat-tracts-daily-2006.parquet 73 MB to 55 MB
+heat-tracts-daily-2007.parquet 73 MB to 55 MB
+heat-tracts-daily-2008.parquet 74 MB to 55 MB
+heat-tracts-daily-2009.parquet 74 MB to 55 MB
+heat-tracts-daily-2010.parquet 74 MB to 55 MB
+heat-tracts-daily-2011.parquet 74 MB to 55 MB
+heat-tracts-daily-2012.parquet 74 MB to 55 MB
+heat-tracts-daily-2013.parquet 73 MB to 55 MB
+heat-tracts-daily-2014.parquet 73 MB to 55 MB
+heat-tracts-daily-2015.parquet 73 MB to 54 MB
+heat-tracts-daily-2016.parquet 73 MB to 55 MB
+heat-tracts-daily-2017.parquet 73 MB to 55 MB
+heat-tracts-daily-2018.parquet 73 MB to 54 MB
+heat-tracts-daily-2019.parquet 73 MB to 54 MB
+40 summers, 83,238 tracts, heat index from 26.4 to 135.4 °F, lows from 1.8 to 94.5 °F (49 s)
+limits ['97.3', '94.2', '71.0', '69.4'] from 29 summers (55 s)
+summers (85 s)
+{'mean': [89.53, 87.86, 87.09, 90.03], 'fixed-days-5-2': [11.58, 4.48, 3.69, 10.28], 'fixed-hot-5': [13.97, 6.28, 5.13, 13.12], 'summer-days-5-2': [3.08, 3.11, 2.68, 3.05], 'summer-limit-5': [101.03, 98.18, 96.58, 100.44], 'over-100': [24.83, 17.2, 16.99, 23.06]}
+files of the summers, 29 MB (103 s)
+3,477 files of days, 218 MB (420 s)
+tables, 34 MB (453 s)
+all of it, 247 MB (454 s)
+total 274812
+drwxr-xr-x  3 runner runner      4096 Dec 20 01:38 .
+drwxrwxrwt 13 root   root        4096 Dec 20 01:29 ..
+-rw-r--r--  1 runner runner 247032851 Dec 20 01:38 heat-tracts-site.zip
+drwxr-xr-x  5 runner runner      4096 Dec 20 01:32 site
+-rw-r--r--  1 runner runner  34358623 Dec 20 01:38 summers.zip
