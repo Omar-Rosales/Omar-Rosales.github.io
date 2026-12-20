@@ -3,7 +3,7 @@ import lightgbm
 import numpy as np
 import pandas as pd
 
-from forecast import AHEAD, QUANTILES, middle, spread, unroot
+from forecast import AHEAD, QUANTILES, TREES, line_columns, middle, spread, unroot
 from older import with_source
 
 
@@ -36,6 +36,30 @@ def with_spread(examples, records, version, older=True, bags=5):
     return table(examples, spread(Xall[mine], yall[mine], place, expected, new, change, peak, examples.history.population))
 
 
+def middle_weighted(X, y, new, weight, bags=5, seed=0):
+    """The same two models as `forecast.middle`, with a weight on every row. The weights average 1, so the penalties keep their meaning."""
+    weight = weight / weight.mean()
+    total = np.zeros(len(new))
+    for bag in range(bags):
+        total += lightgbm.train(TREES | dict(seed=seed + bag), lightgbm.Dataset(X, y, weight=weight), 120).predict(new)
+    A = line_columns(X)
+    line = np.linalg.solve(A.T @ (A * weight[:, None]) + 30. * np.eye(A.shape[1]), A.T @ (weight * y))
+    return (total / bags + line_columns(new) @ line) / 2
+
+
+def weighted(examples, records, version, weight=3., bags=5):
+    """The model with older records, in which a row of the admissions counts `weight` times as much as a row of the older records."""
+    Xall, yall, sall, mine, place, new, peak = prepare(examples, records, version, True)
+    w = np.where(mine, weight, 1.)
+    change = middle_weighted(Xall, yall, new, w, bags)
+    expected = np.full(mine.sum(), np.nan)
+    for s in np.unique(sall[mine]):
+        held = mine & (sall == s)
+        if (mine & ~held).sum() > 2000:
+            expected[held[mine]] = middle_weighted(Xall[~held], yall[~held], Xall[held], w[~held], 1, 7)
+    return table(examples, spread(Xall[mine], yall[mine], place, expected, new, change, peak, examples.history.population))
+
+
 QUANTILE_TREES = dict(objective="quantile", num_leaves=31, learning_rate=.1, min_data_in_leaf=20, verbosity=-1, num_threads=4,
                       deterministic=True, force_row_wise=True)
 
@@ -61,4 +85,8 @@ METHODS = {
     "older": lambda e, r, v: with_spread(e, r, v, older=True),
     "direct": lambda e, r, v: direct(e, r, v, older=False),
     "direct_older": lambda e, r, v: direct(e, r, v, older=True),
+    "older_w1": lambda e, r, v: weighted(e, r, v, 1.),
+    "older_w2": lambda e, r, v: weighted(e, r, v, 2.),
+    "older_w4": lambda e, r, v: weighted(e, r, v, 4.),
+    "older_w8": lambda e, r, v: weighted(e, r, v, 8.),
 }

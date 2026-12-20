@@ -1,7 +1,77 @@
 [
 {
-"name": "delphi-probe",
-"pip": "pip",
-"run": "python first/lab/delphi_probe.py"
+"name": "older_w2-00",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w2 made/older_w2-00.csv 0 5"
+},
+{
+"name": "older_w2-01",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w2 made/older_w2-01.csv 1 5"
+},
+{
+"name": "older_w2-02",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w2 made/older_w2-02.csv 2 5"
+},
+{
+"name": "older_w2-03",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w2 made/older_w2-03.csv 3 5"
+},
+{
+"name": "older_w2-04",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w2 made/older_w2-04.csv 4 5"
+},
+{
+"name": "older_w4-00",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w4 made/older_w4-00.csv 0 5"
+},
+{
+"name": "older_w4-01",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w4 made/older_w4-01.csv 1 5"
+},
+{
+"name": "older_w4-02",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w4 made/older_w4-02.csv 2 5"
+},
+{
+"name": "older_w4-03",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w4 made/older_w4-03.csv 3 5"
+},
+{
+"name": "older_w4-04",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w4 made/older_w4-04.csv 4 5"
+},
+{
+"name": "older_w8-00",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w8 made/older_w8-00.csv 0 5"
+},
+{
+"name": "older_w8-01",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w8 made/older_w8-01.csv 1 5"
+},
+{
+"name": "older_w8-02",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w8 made/older_w8-02.csv 2 5"
+},
+{
+"name": "older_w8-03",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w8 made/older_w8-03.csv 3 5"
+},
+{
+"name": "older_w8-04",
+"pip": "-r flu-forecast/model/requirements.txt",
+"run": "python first/lab/run.py hub ext/data-raw older_w8 made/older_w8-04.csv 4 5"
 }
 ]
