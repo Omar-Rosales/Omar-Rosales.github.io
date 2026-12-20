@@ -32,7 +32,7 @@ from heat import heat_waves  # noqa: E402
 
 BASE = range(1991, 2021)
 SUMMER, JUNE, SEPTEMBER = 153, 31, 123               # days from May 1: the pilot's summer is June 1 to August 31
-SIZE = 100                                           # tracts in a file of days, counted along the county's tracts of 2020
+SIZE = 100                                           # tracts in a file of days
 LOWEST = {"heat": 10, "low": -28}                    # the files of days hold half degrees above these
 # The marks that a summer day carries: (hot day, hot night) for each rule and level
 MARKS = {"fixed": {5: (1, 4), 10: (2, 8)}, "summer": {5: (16, 64), 10: (32, 128)}}
@@ -127,7 +127,7 @@ def _summer_table(job):
     return year, out.getvalue().encode()
 
 
-def main(folder, out, areas):
+def main(folder, out):
     folder, out, began = Path(folder), Path(out), time.time()
     say = lambda *text: print(*text, f"({time.time() - began:.0f} s)", flush=True)
     z = np.load(folder / "squares.npz")
@@ -165,19 +165,15 @@ def main(folder, out, areas):
         save(out / "site" / "tracts" / f"{st}.gz", {"ids": " ".join(tracts[i][2:] for i in k), "people": people[k].astype(int).tolist(), "limits": np.concatenate(fixed)[:, k].T.tolist()})
         for name in LAYERS:
             save(out / "site" / "summers" / st / f"{name}.gz", table[name][k].astype("<u2" if name in TENTHS else "u1").tobytes())
-    book = {"first": years[0], "last": years[-1], "baseline": [BASE[0], BASE[-1]], "size": SIZE, "tracts": len(tracts), "people": int(people.sum()), "states": sorted(set(state)), "layers": LAYERS, "national": national}
+    book = {"first": years[0], "last": years[-1], "baseline": [years[base[0]], years[base[-1]]], "size": SIZE, "tracts": len(tracts), "people": int(people.sum()), "states": sorted(set(state)), "layers": LAYERS, "national": national}
     (out / "site" / "index.json").write_text(json.dumps(book, separators=(",", ":")))
     say("files of the summers,", f"{sum(p.stat().st_size for p in (out / 'site').rglob('*.gz')) / 1e6:.0f} MB")
 
-    # Where each tract is among all tracts of its county in 2020, also those without people, says in which file its days are
-    known = gzip.decompress(Path(areas).read_bytes()).decode().split("\n")
-    place, n = {}, {}
-    for t in known:
-        n[t[:5]] = n.get(t[:5], -1) + 1
-        place[t] = f"{t[:5]}-{n[t[:5]] // SIZE}"
-    groups = {}
+    # A county with many tracts has several files of days: the first hundred tracts of its list, the next hundred, and so on
+    groups, n = {}, {}
     for i, t in enumerate(tracts):
-        groups.setdefault(place[t], []).append(i)
+        n[t[:5]] = n.get(t[:5], -1) + 1
+        groups.setdefault(f"{t[:5]}-{n[t[:5]] // SIZE}", []).append(i)
     some = [years.index(y) for y in (1984, 1999, 2011, 2016)]
 
     def jobs():
@@ -206,4 +202,4 @@ def main(folder, out, areas):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], HERE.parents[2] / "deprivation-index" / "data" / "areas" / "tract-2020.gz")
+    main(sys.argv[1], sys.argv[2])

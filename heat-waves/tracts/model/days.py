@@ -6,7 +6,7 @@ out for every 1 km square where people live, and then averaged over the people o
 
     python days.py folder 1980 1981       needs folder/squares.npz, writes folder/heat-tracts-daily-1980.parquet and so on
 
-Every row of these files is one tract on one day, the days of May 1 first. Other programs can read them as they are.
+Every row of these files is one tract on one day. Other programs can read them as they are.
 """
 import sys
 import time
@@ -124,27 +124,20 @@ def one_year(year, folder):
 
 
 def write(path, year, tracts, out):
-    """One row for each day and tract, in one group of rows for each month"""
+    """One row for each tract and day: all days of the first tract, then those of the next one"""
     n = len(tracts)
-    day = np.repeat(np.arange(np.datetime64(f"{year}-05-01"), np.datetime64(f"{year}-10-01")), n)
-    code = pa.DictionaryArray.from_arrays(pa.array(np.tile(np.arange(n, dtype="i4"), SUMMER)), pa.array([str(t) for t in tracts]))
-    tenth = lambda v: pa.array((np.rint(v * 10) / 10).ravel())
-    table = pa.table({"tract": code, "date": pa.array(day.astype("datetime64[D]")), "heat_index_f": tenth(out["heat"]), "high_f": tenth(out["high"]), "low_f": tenth(out["low"]),
-                      "humidity_pct": pa.array(np.rint(out["humidity"]).astype("i2").ravel())})
-    with pq.ParquetWriter(path, table.schema, compression="zstd", compression_level=12) as f:
-        months, ends = (31, 30, 31, 31, 30), 0
-        for m in months:
-            f.write_table(table.slice(ends * n, m * n), row_group_size=m * n)
-            ends += m
+    code = pa.DictionaryArray.from_arrays(pa.array(np.repeat(np.arange(n, dtype="i4"), SUMMER)), pa.array([str(t) for t in tracts]))
+    day = np.tile(np.arange(np.datetime64(f"{year}-05-01"), np.datetime64(f"{year}-10-01")), n)
+    tenth = lambda v: pa.array((np.rint(v * 10) / 10).T.ravel())
+    table = pa.table({"tract": code, "date": pa.array(day), "heat_index_f": tenth(out["heat"]), "high_f": tenth(out["high"]), "low_f": tenth(out["low"]), "humidity_pct": pa.array(np.rint(out["humidity"]).astype("i2").T.ravel())})
+    pq.write_table(table, path, compression="zstd", compression_level=12, row_group_size=8000 * SUMMER)
 
 
 def read(path):
     """The other way around: the tracts and {name: days x tracts} in tenths of a degree, or whole percent"""
     t = pq.read_table(path)
-    tracts = t["tract"].combine_chunks()
-    tracts = tracts.chunk(0) if isinstance(tracts, pa.ChunkedArray) else tracts
-    tracts = np.array(tracts.dictionary.to_pylist()) if pa.types.is_dictionary(tracts.type) else np.array(tracts.slice(0, t.num_rows // SUMMER).to_pylist())
-    grid = lambda name, k: np.rint(t[name].to_numpy().reshape(SUMMER, -1) * k).astype("i2")
+    tracts = t["tract"].cast(pa.string()).to_numpy()[::SUMMER]
+    grid = lambda name, k: np.rint(t[name].to_numpy().reshape(-1, SUMMER).T * k).astype("i2")
     return tracts, {"heat": grid("heat_index_f", 10), "high": grid("high_f", 10), "low": grid("low_f", 10), "humidity": grid("humidity_pct", 1)}
 
 

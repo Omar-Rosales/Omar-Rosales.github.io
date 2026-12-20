@@ -76,6 +76,14 @@ const HEAD = {
   start: /\b(start|begin|beginning|from|first|conception|lmp|index|enrol\w*|entry|onset)\b/, end: /\b(end|to|stop|until|last|birth|dob|delivery|exit|discharge|death|censor\w*)\b/, date: /\b(date|day|dt|dob|admi\w+|event|visit)\b/,
 };
 
+// Which of the columns with dates begin and end a period, by their titles
+export function startAndEnd(titles, days) {
+  const is = (i, kind) => HEAD[kind].test(plain(titles[i])); let start = days.find(i => is(i, 'start')), end = days.find(i => i !== start && is(i, 'end'));
+  if (start === undefined && end !== undefined && days.length > 1) start = days.find(i => i !== end);
+  if (start === undefined) return days.length > 1 ? { start: days[0], end: days[1] } : { start: days[0] };
+  return { start, end: end ?? days.find(i => i !== start) };
+}
+
 // Says which columns hold the place and the dates. rows come from table().
 export function understand(rows, find) {
   const sample = rows.slice(0, 400), width = Math.max(...rows.map(r => r.length)), dated = v => !Number.isNaN(readDate(v)) || !Number.isNaN(readDate(v, true));
@@ -101,10 +109,6 @@ export function understand(rows, find) {
   // Columns that are mostly dates. Day first only if month first is impossible.
   const days = cols.filter(i => i !== place?.column && i !== place?.state && share(i, dated) > .7 && !(/^\d{5}$/.test(some[0]?.[i] ?? '') && !is(i, 'date') && !is(i, 'start') && !is(i, 'end')));
   const dayFirst = days.some(i => share(i, v => !Number.isNaN(readDate(v))) < .98 && share(i, v => !Number.isNaN(readDate(v, true))) > share(i, v => !Number.isNaN(readDate(v))));
-  let start = days.find(i => is(i, 'start')), end = days.find(i => i !== start && is(i, 'end'));
-  if (start === undefined && end !== undefined && days.length > 1) start = days.find(i => i !== end);
-  if (start === undefined) { [start, end] = days.length > 1 ? days : [days[0], undefined]; }
-  else if (end === undefined) end = days.find(i => i !== start);
-  return { titles, body, place, dates: days, start, end, dayFirst };
+  return { titles, body, place, dates: days, ...startAndEnd(titles, days), dayFirst };
 }
 export const placeOf = (find, place, row) => place.kind === 'name' || place.kind === 'parts' ? (place.kind === 'name' ? place.state === undefined ? find.name(row[place.column] ?? '') : find.name(row[place.column] ?? '', row[place.state] ?? '') : find.parts(row[place.state] ?? '', row[place.column] ?? '')) : find[place.kind](row[place.column] ?? '');
