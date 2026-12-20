@@ -1,57 +1,47 @@
 The NASA token is not there yet
-41
-2.8G	/tmp/heat
-heat-tracts-daily-1980.parquet 73 MB to 55 MB
-heat-tracts-daily-1981.parquet 73 MB to 55 MB
-heat-tracts-daily-1982.parquet 73 MB to 54 MB
-heat-tracts-daily-1983.parquet 73 MB to 55 MB
-heat-tracts-daily-1984.parquet 73 MB to 54 MB
-heat-tracts-daily-1985.parquet 73 MB to 54 MB
-heat-tracts-daily-1986.parquet 73 MB to 55 MB
-heat-tracts-daily-1987.parquet 73 MB to 54 MB
-heat-tracts-daily-1988.parquet 73 MB to 55 MB
-heat-tracts-daily-1989.parquet 73 MB to 55 MB
-heat-tracts-daily-1990.parquet 73 MB to 55 MB
-heat-tracts-daily-1991.parquet 73 MB to 54 MB
-heat-tracts-daily-1992.parquet 73 MB to 55 MB
-heat-tracts-daily-1993.parquet 73 MB to 55 MB
-heat-tracts-daily-1994.parquet 73 MB to 55 MB
-heat-tracts-daily-1995.parquet 73 MB to 55 MB
-heat-tracts-daily-1996.parquet 73 MB to 55 MB
-heat-tracts-daily-1997.parquet 73 MB to 55 MB
-heat-tracts-daily-1998.parquet 74 MB to 55 MB
-heat-tracts-daily-1999.parquet 73 MB to 55 MB
-heat-tracts-daily-2000.parquet 74 MB to 55 MB
-heat-tracts-daily-2001.parquet 73 MB to 55 MB
-heat-tracts-daily-2002.parquet 73 MB to 55 MB
-heat-tracts-daily-2003.parquet 74 MB to 55 MB
-heat-tracts-daily-2004.parquet 73 MB to 55 MB
-heat-tracts-daily-2005.parquet 73 MB to 55 MB
-heat-tracts-daily-2006.parquet 73 MB to 55 MB
-heat-tracts-daily-2007.parquet 73 MB to 55 MB
-heat-tracts-daily-2008.parquet 74 MB to 55 MB
-heat-tracts-daily-2009.parquet 74 MB to 55 MB
-heat-tracts-daily-2010.parquet 74 MB to 55 MB
-heat-tracts-daily-2011.parquet 74 MB to 55 MB
-heat-tracts-daily-2012.parquet 74 MB to 55 MB
-heat-tracts-daily-2013.parquet 73 MB to 55 MB
-heat-tracts-daily-2014.parquet 73 MB to 55 MB
-heat-tracts-daily-2015.parquet 73 MB to 54 MB
-heat-tracts-daily-2016.parquet 73 MB to 55 MB
-heat-tracts-daily-2017.parquet 73 MB to 55 MB
-heat-tracts-daily-2018.parquet 73 MB to 54 MB
-heat-tracts-daily-2019.parquet 73 MB to 54 MB
-40 summers, 83,238 tracts, heat index from 26.4 to 135.4 °F, lows from 1.8 to 94.5 °F (49 s)
-limits ['97.3', '94.2', '71.0', '69.4'] from 29 summers (55 s)
-summers (85 s)
+2.1G	/tmp/heat
+heat-tracts-daily-2017.parquet 55 MB, heat-tracts-daily-2017.zip 54 MB
+heat-tracts-daily-2018.parquet 54 MB, heat-tracts-daily-2018.zip 54 MB
+heat-tracts-daily-2019.parquet 54 MB, heat-tracts-daily-2019.zip 54 MB
+1987 39049009312 2 squares; largest difference in °F: high 0.050, low 0.049
+1987 21111002800 2 squares; largest difference in °F: high 0.050, low 0.050
+1987 26163536100 3 squares; largest difference in °F: high 0.050, low 0.050
+1987 36005024400 1 squares; largest difference in °F: high 0.050, low 0.050
+1987 27053108000 2 squares; largest difference in °F: high 0.050, low 0.050
+1987 06059087805 3 squares; largest difference in °F: high 0.050, low 0.050
+2016 06001436602 3 squares; largest difference in °F: high 0.050, low 0.050
+2016 48201554904 2 squares; largest difference in °F: high 0.048, low 0.050
+2016 06037602512 1 squares; largest difference in °F: high 0.050, low 0.050
+2016 36005044200 1 squares; largest difference in °F: high 0.050, low 0.050
+2016 06037900611 3 squares; largest difference in °F: high 0.049, low 0.050
+2016 36081011900 1 squares; largest difference in °F: high 0.050, low 0.050
+largest of all: 0.050 °F
+40 summers, 83,238 tracts, heat index from 26.4 to 135.4 °F, lows from 1.8 to 94.5 °F (50 s)
+limits ['97.3', '94.2', '71.0', '69.4'] from 29 summers (57 s)
+summers (83 s)
 {'mean': [89.53, 87.86, 87.09, 90.03], 'fixed-days-5-2': [11.58, 4.48, 3.69, 10.28], 'fixed-hot-5': [13.97, 6.28, 5.13, 13.12], 'summer-days-5-2': [3.08, 3.11, 2.68, 3.05], 'summer-limit-5': [101.03, 98.18, 96.58, 100.44], 'over-100': [24.83, 17.2, 16.99, 23.06]}
-files of the summers, 29 MB (103 s)
-3,477 files of days, 218 MB (420 s)
-tables, 34 MB (453 s)
-all of it, 247 MB (454 s)
-total 274812
-drwxr-xr-x  3 runner runner      4096 Dec 20 01:38 .
-drwxrwxrwt 13 root   root        4096 Dec 20 01:29 ..
--rw-r--r--  1 runner runner 247032851 Dec 20 01:38 heat-tracts-site.zip
-drwxr-xr-x  5 runner runner      4096 Dec 20 01:32 site
--rw-r--r--  1 runner runner  34358623 Dec 20 01:38 summers.zip
+files of the summers, 29 MB (98 s)
+3,477 files of days, 218 MB (383 s)
+tables, 34 MB (414 s)
+all of it, 247 MB (415 s)
+/tmp/heat:
+total 2132856
+drwxr-xr-x  2 runner runner     4096 Dec 20 01:53 .
+drwxrwxrwt 14 root   root       4096 Dec 20 01:54 ..
+-rw-r--r--  1 runner runner 54325415 Dec 20 01:51 heat-tracts-daily-1980.zip
+-rw-r--r--  1 runner runner 54341114 Dec 20 01:51 heat-tracts-daily-1981.zip
+-rw-r--r--  1 runner runner 53723483 Dec 20 01:51 heat-tracts-daily-1982.zip
+-rw-r--r--  1 runner runner 54045032 Dec 20 01:51 heat-tracts-daily-1983.zip
+-rw-r--r--  1 runner runner 54050722 Dec 20 01:51 heat-tracts-daily-1984.zip
+-rw-r--r--  1 runner runner 54009938 Dec 20 01:51 heat-tracts-daily-1985.zip
+-rw-r--r--  1 runner runner 54369189 Dec 20 01:51 heat-tracts-daily-1986.zip
+-rw-r--r--  1 runner runner 53846714 Dec 20 01:51 heat-tracts-daily-1987.zip
+-rw-r--r--  1 runner runner 54335481 Dec 20 01:51 heat-tracts-daily-1988.zip
+-rw-r--r--  1 runner runner 54278960 Dec 20 01:51 heat-tracts-daily-1989.zip
+-rw-r--r--  1 runner runner 54201806 Dec 20 01:51 heat-tracts-daily-1990.zip
+-rw-r--r--  1 runner runner 53832518 Dec 20 01:52 heat-tracts-daily-1991.zip
+-rw-r--r--  1 runner runner 54428618 Dec 20 01:52 heat-tracts-daily-1992.zip
+-rw-r--r--  1 runner runner 54198411 Dec 20 01:52 heat-tracts-daily-1993.zip
+-rw-r--r--  1 runner runner 54219788 Dec 20 01:52 heat-tracts-daily-1994.zip
+-rw-r--r--  1 runner runner 54478465 Dec 20 01:52 heat-tracts-daily-1995.zip
+43
