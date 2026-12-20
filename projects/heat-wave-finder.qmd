@@ -28,7 +28,7 @@ Here you type a county or paste a list, and the answer is there.
 ## What it does
 
 - Shows every summer since 1979 for any of 3,108 counties, next to a map of the whole country.
-- Has a [second version for 83,238 census tracts](../heat-waves/tracts/index.qmd), on a grid of 1\ kilometer, with the summers from 1980 to [2019]{.tracts-last}.
+- Has a [second version for 83,238 census tracts](../heat-waves/tracts/index.qmd), on a grid of 1\ kilometer, with the summers from 1980 to [2025]{.tracts-last}.
 - Opens a summer day by day, with its hot days, hot nights and longest heat wave marked.
 - Adds heat to a list of places and dates. Every row gets its hot days, heat waves and highest heat index, and a paragraph for the methods section comes with it.
 - Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
@@ -43,7 +43,7 @@ The idea comes from my [pilot for the Houston area](houston-heat.qmd). This vers
 |:---|:---|:---|
 | **Area** | Houston area | Lower 48 states |
 | **Detail** | Every square kilometer | Counties, from squares less than 3 miles wide. Census tracts, from squares of 1\ kilometer |
-| **Years** | 1998 to 2018 | 1979 to now for counties, 1980 to [2019]{.tracts-last} for tracts |
+| **Years** | 1998 to 2018 | 1979 to now for counties, 1980 to [2025]{.tracts-last} for tracts |
 | **Heat index** | Formula of the National Weather Service | The same formula |
 | **Limit for a hot day** | New for each season and year | The same for all years, so that years can be compared. Census tracts have the rule of the pilot as well |
 | **Humidity** | Estimated from temperature | From a climate data set, corrected with airport records |
