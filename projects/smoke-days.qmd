@@ -45,4 +45,4 @@ You can read [more about the checks and the limits](../smoke-days/index.qmd#how-
 
 ## What it shows
 
-The average American had 6 days of medium or heavy smoke in 2011, 28 in 2021 and 40 in 2023. It is no longer a problem of the West alone. In 2023 most of the smokiest counties were in Minnesota, Michigan and Wisconsin.
+The average American had 6 days of medium or heavy smoke in 2011, 28 in 2021 and 40 in 2023. It is no longer a problem of the West alone. In 2023 the smokiest counties were in Minnesota, North Dakota, Wisconsin and Michigan.

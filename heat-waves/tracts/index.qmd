@@ -192,6 +192,10 @@ One step is different from the pilot. It worked out the humidity from the low of
 
 **Over the years.** At 39 airports with records since 1980, the number of hot days goes up and down with the airports' own records from summer to summer, with a correlation of 0.98. From 1980 to 1998 this version has 7.1 hot days per summer and the airports have 7.8. From 2006 to 2025 it is 9.3 and 9.1.
 
+**Against the county version.** Averaged over each county, the daily heat index of 2012 and 2019 was within 3\ °F of the county version on 98% of days. The hot days of each county and summer since 2020 follow those of the county version with a correlation of 0.94.
+
+**By hand.** For 12 small tracts, the highs and lows of six summers were added up again from NASA's own tool for single squares. They agree with the files to 0.05\ °F, which is the rounding of the files.
+
 **Against a second version.** The page and the Python version are tested against each other each time the site is updated.
 
 ## What it cannot tell you
