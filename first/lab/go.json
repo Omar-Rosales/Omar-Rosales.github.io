@@ -1,77 +1,82 @@
 [
 {
-"name": "older_w2-00",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w2 made/older_w2-00.csv 0 5"
+"name": "net-00",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw net made/net-00.csv 0 8"
 },
 {
-"name": "older_w2-01",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w2 made/older_w2-01.csv 1 5"
+"name": "net-01",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw net made/net-01.csv 1 8"
 },
 {
-"name": "older_w2-02",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w2 made/older_w2-02.csv 2 5"
+"name": "net-02",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw net made/net-02.csv 2 8"
 },
 {
-"name": "older_w2-03",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w2 made/older_w2-03.csv 3 5"
+"name": "net-03",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw net made/net-03.csv 3 8"
 },
 {
-"name": "older_w2-04",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w2 made/older_w2-04.csv 4 5"
+"name": "net-04",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw net made/net-04.csv 4 8"
 },
 {
-"name": "older_w4-00",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w4 made/older_w4-00.csv 0 5"
+"name": "net-05",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw net made/net-05.csv 5 8"
 },
 {
-"name": "older_w4-01",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w4 made/older_w4-01.csv 1 5"
+"name": "net-06",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw net made/net-06.csv 6 8"
 },
 {
-"name": "older_w4-02",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w4 made/older_w4-02.csv 2 5"
+"name": "net-07",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw net made/net-07.csv 7 8"
 },
 {
-"name": "older_w4-03",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w4 made/older_w4-03.csv 3 5"
+"name": "trio-00",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw trio made/trio-00.csv 0 8"
 },
 {
-"name": "older_w4-04",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w4 made/older_w4-04.csv 4 5"
+"name": "trio-01",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw trio made/trio-01.csv 1 8"
 },
 {
-"name": "older_w8-00",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w8 made/older_w8-00.csv 0 5"
+"name": "trio-02",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw trio made/trio-02.csv 2 8"
 },
 {
-"name": "older_w8-01",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w8 made/older_w8-01.csv 1 5"
+"name": "trio-03",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw trio made/trio-03.csv 3 8"
 },
 {
-"name": "older_w8-02",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w8 made/older_w8-02.csv 2 5"
+"name": "trio-04",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw trio made/trio-04.csv 4 8"
 },
 {
-"name": "older_w8-03",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w8 made/older_w8-03.csv 3 5"
+"name": "trio-05",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw trio made/trio-05.csv 5 8"
 },
 {
-"name": "older_w8-04",
-"pip": "-r flu-forecast/model/requirements.txt",
-"run": "python first/lab/run.py hub ext/data-raw older_w8 made/older_w8-04.csv 4 5"
+"name": "trio-06",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw trio made/trio-06.csv 6 8"
+},
+{
+"name": "trio-07",
+"pip": "-r flu-forecast/model/requirements.txt scikit-learn",
+"run": "python first/lab/run.py hub ext/data-raw trio made/trio-07.csv 7 8"
 }
 ]

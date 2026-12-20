@@ -3,7 +3,7 @@ import lightgbm
 import numpy as np
 import pandas as pd
 
-from forecast import AHEAD, QUANTILES, TREES, line_columns, middle, spread, unroot
+from forecast import AHEAD, ER, PLAIN, QUANTILES, SCALED, TREES, line_columns, middle, spread, unroot
 from older import with_source
 
 
@@ -60,6 +60,58 @@ def weighted(examples, records, version, weight=3., bags=5):
     return table(examples, spread(Xall[mine], yall[mine], place, expected, new, change, peak, examples.history.population))
 
 
+ALIKE = ["now", "change_1", "change_2", "slope_4", "curve_4", "below_top", "us_slope", "all_slope"]
+
+
+def analog(examples, records, version, older=True, k=400):
+    """The method of analogs: for each place, the k past weeks (any place, any season) that looked most like now.
+    What happened after them, as a change from then, gives the quantiles directly."""
+    Xall, yall, sall, mine, place, new, peak = prepare(examples, records, version, older)
+    columns = [SCALED.index(c) for c in ALIKE] + [len(SCALED) + PLAIN.index("from_christmas")]
+    A, B = Xall[:, columns], new[:, columns]
+    mean, sd = np.nanmean(A, axis=0), np.nanstd(A, axis=0)
+    A, B = np.nan_to_num((A - mean) / sd), np.nan_to_num((B - mean) / sd)
+    change = np.empty((len(new), len(QUANTILES)))
+    for ahead in range(AHEAD):
+        past, now = Xall[:, -1] == ahead, new[:, -1] == ahead
+        distance = ((B[now][:, None, :] - A[past][None, :, :]) ** 2).sum(axis=2)
+        near = np.argpartition(distance, k, axis=1)[:, :k]
+        change[now] = np.quantile(yall[past][near], QUANTILES, axis=1).T
+    new_place = np.tile(np.arange(len(peak)), AHEAD)
+    return table(examples, (new[:, :1] + change) * peak[new_place][:, None])
+
+
+def net_columns(X):
+    """Inputs of the neural network: all columns, the week ahead as four columns, and a mark where emergency visits are missing."""
+    return np.column_stack([X[:, :-1], np.eye(AHEAD)[X[:, -1].astype(int)], np.isnan(X[:, len(SCALED) + len(PLAIN)])])
+
+
+def net(X, y, new, nets=3, seed=0):
+    """A small neural network (two hidden layers) for the change from now, averaged over a few starts."""
+    from sklearn.neural_network import MLPRegressor
+    A, B = net_columns(X), net_columns(new)
+    mean, sd = np.nanmean(A, axis=0), np.nanstd(A, axis=0) + 1e-9
+    A, B = (np.clip(np.nan_to_num((M - mean) / sd), -6, 6) for M in (A, B))
+    total = np.zeros(len(new))
+    for k in range(nets):
+        fitted = MLPRegressor((64, 32), alpha=1e-3, batch_size=512, learning_rate_init=2e-3, max_iter=25, early_stopping=True,
+                              n_iter_no_change=4, random_state=seed + k).fit(A, y)
+        total += fitted.predict(B)
+    return total / nets
+
+
+def with_middle(examples, records, version, full, quick):
+    """The model with older records and another way to get the middle numbers. `quick` is used for the misses that set the ranges."""
+    Xall, yall, sall, mine, place, new, peak = prepare(examples, records, version, True)
+    change = full(Xall, yall, new)
+    expected = np.full(mine.sum(), np.nan)
+    for s in np.unique(sall[mine]):
+        held = mine & (sall == s)
+        if (mine & ~held).sum() > 2000:
+            expected[held[mine]] = quick(Xall[~held], yall[~held], Xall[held])
+    return table(examples, spread(Xall[mine], yall[mine], place, expected, new, change, peak, examples.history.population))
+
+
 QUANTILE_TREES = dict(objective="quantile", num_leaves=31, learning_rate=.1, min_data_in_leaf=20, verbosity=-1, num_threads=4,
                       deterministic=True, force_row_wise=True)
 
@@ -85,6 +137,10 @@ METHODS = {
     "older": lambda e, r, v: with_spread(e, r, v, older=True),
     "direct": lambda e, r, v: direct(e, r, v, older=False),
     "direct_older": lambda e, r, v: direct(e, r, v, older=True),
+    "analog": lambda e, r, v: analog(e, r, v),
+    "net": lambda e, r, v: with_middle(e, r, v, lambda X, y, new: net(X, y, new, 3), lambda X, y, new: net(X, y, new, 1, 7)),
+    "trio": lambda e, r, v: with_middle(e, r, v, lambda X, y, new: (2 * middle(X, y, new, 5) + net(X, y, new, 3)) / 3,
+                                        lambda X, y, new: (2 * middle(X, y, new, 1, 7) + net(X, y, new, 1, 7)) / 3),
     "older_w1": lambda e, r, v: weighted(e, r, v, 1.),
     "older_w2": lambda e, r, v: weighted(e, r, v, 2.),
     "older_w4": lambda e, r, v: weighted(e, r, v, 4.),
