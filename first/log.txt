@@ -4,4 +4,4 @@ Traceback (most recent call last):
     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/model/places.py", line 15, in <module>
     from build import GRIDMET, NOAA, PLACES, get, open_grid
-ImportError: cannot import name 'GRIDMET' from 'build' (/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/tracts/model/build.py)
+ImportError: cannot import name 'GRIDMET' from 'build' (/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/places/model/build.py)
