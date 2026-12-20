@@ -1,10 +1,29 @@
-e691feb Fixes from the second review of the site
-   30 first/out/chromium.txt
-   48 first/out/firefox.txt
-   20 first/out/monkey-chromium.txt
-   20 first/out/monkey-firefox.txt
-   23 first/out/monkey-webkit.txt
-   17 first/out/race-chromium.txt
-   17 first/out/race-webkit.txt
-   32 first/out/webkit.txt
-  207 total
+places/page.js redraws on the next frame: True
+heat-waves/page.js redraws on the next frame: True
+flu-forecast/page.js redraws on the next frame: False
+1280 smoke-days/ notice in 0 of 6 loads []
+1280 drive-times/ notice in 3 of 6 loads []
+1280 light-at-night/ notice in 1 of 6 loads []
+1280 heat-waves/ notice in 0 of 6 loads []
+1280 heat-waves/tracts/ notice in 0 of 6 loads []
+1280 deprivation-index/ notice in 1 of 6 loads []
+1280 tract-converter/ notice in 0 of 6 loads []
+1280 hot-spots/ notice in 0 of 6 loads []
+1280 indice-de-marginacion/ notice in 0 of 6 loads []
+1280 flu-forecast/ notice in 2 of 6 loads []
+1280 trend-charts/ notice in 0 of 6 loads []
+1280 rate-calculator/ notice in 0 of 6 loads []
+1280 index.html notice in 0 of 6 loads []
+390 smoke-days/ notice in 1 of 6 loads []
+390 drive-times/ notice in 0 of 6 loads []
+390 light-at-night/ notice in 0 of 6 loads []
+390 heat-waves/ notice in 0 of 6 loads []
+390 heat-waves/tracts/ notice in 1 of 6 loads []
+390 deprivation-index/ notice in 2 of 6 loads []
+390 tract-converter/ notice in 0 of 6 loads []
+390 hot-spots/ notice in 0 of 6 loads []
+390 indice-de-marginacion/ notice in 3 of 6 loads []
+390 flu-forecast/ notice in 0 of 6 loads []
+390 trend-charts/ notice in 0 of 6 loads []
+390 rate-calculator/ notice in 0 of 6 loads []
+390 index.html notice in 0 of 6 loads []
