@@ -23,13 +23,13 @@ html-math-method: plain
 <section aria-labelledby="t-heat">
 <div class="say">
 <h3 id="t-heat">Heat wave finder</h3>
-<p>Every heat wave since 1979, for any county in the lower 48 states.</p>
-<dl><div><dt>You bring</dt><dd>A county or ZIP code, or a whole list of places and dates</dd></div><div><dt>You get</dt><dd>Hot days, hot nights and heat waves for each one, with a paragraph for your methods section</dd></div></dl>
+<p>Every heat wave since 1979, for any county in the lower 48 states. Census tracts have their own version, on a grid of 1&nbsp;kilometer.</p>
+<dl><div><dt>You bring</dt><dd>A county, census tract or ZIP code, or a whole list of places and dates</dd></div><div><dt>You get</dt><dd>Hot days, hot nights and heat waves for each one, with a paragraph for your methods section</dd></div></dl>
 </div>
 <div class="picture">
 {{< include templates/heat-maps.html >}}
 </div>
-<div class="go"><p class="actions"><a class="btn-main" href="heat-waves/index.html">Open the heat wave finder</a></p>
+<div class="go"><p class="actions"><a class="btn-main" href="heat-waves/index.html">Open the heat wave finder</a><a class="more" href="heat-waves/tracts/index.html">Census tracts</a></p>
 <p class="made"><a href="projects/heat-wave-finder.html">How it was made</a></p></div>
 </section>
 <section aria-labelledby="t-smoke">
@@ -156,6 +156,8 @@ html-math-method: plain
 <li><div><h3>Heat waves by county</h3></div><div><p>Hot days, hot nights, heat waves and the highest heat index for 3,108 counties, in every summer since 1979.</p><p class="links"><button type="button" class="more" id="heat-table">Download the data</button><span class="where" id="heat-say" role="status">Zip file, 1.4 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="heat-dictionary"></dl></details>
 <p class="where">For single days, use the heat wave finder or the Python file below.</p></div></li>
+<li><div><h3>Heat by census tract</h3></div><div><p>The heat index, hot days and heat waves of 83,238 census tracts in every summer from 1980 to <span class="tracts-last">2019</span>, on a grid of 1 kilometer. A second set has every single day, with one file for each year.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/heat-tracts/heat-tracts-by-summer.zip">By summer</a><a class="more" href="heat-waves/tracts/index.html#download">By day</a><span class="where">Zip files, 34 MB and about 54 MB for each year of days</span></p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="tract-heat-dictionary"></dl></details></div></li>
 <li><div><h3>Smoke days</h3></div><div><p>Days under light, medium and heavy wildfire smoke for every county and census tract, in every year since 2011. A third file has the smoke of every county on every day.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/smoke/smoke-days-counties.zip">Counties</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/smoke/smoke-days-tracts.zip">Census tracts</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/smoke/smoke-days-daily.zip">Counties by day</a><span class="where">Zip files, 0.3, 5 and 9 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="smoke-dictionary"></dl></details></div></li>
 <li><div><h3>Light at night</h3></div><div><p>How bright the nights are where people live, for every county, census tract and ZIP code, in every year from 1992 to 2025 except 2009. The tracts come in the borders of 2000, 2010 and 2020.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-counties.zip">Counties</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2020.zip">Tracts of 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2010.zip">Tracts of 2010</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2000.zip">Tracts of 2000</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-zip-codes.zip">ZIP codes</a><span class="where">Zip files, 2 to 28 MB</span></p>
@@ -178,6 +180,7 @@ html-math-method: plain
 <div class="head"><h2 id="h-code">Python code</h2></div>
 <ul class="rows tight offers">
 <li><div><h3><code>heat_exposure.py</code></h3></div><div><p>Adds hot days and heat waves to a table of places and dates, such as births or hospital visits.</p><p class="links"><a class="more" href="heat-waves/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/model/heat_exposure.py">Code on GitHub</a></p></div></li>
+<li><div><h3><code>heat_by_tract.py</code></h3></div><div><p>Does the same for census tracts, and gives the heat of every day as a table.</p><p class="links"><a class="more" href="heat-waves/tracts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/tracts/heat_by_tract.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>smoke_days.py</code></h3></div><div><p>Adds wildfire smoke to a table of places and dates, for the day itself or for the days and weeks before it.</p><p class="links"><a class="more" href="smoke-days/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/smoke-days/smoke_days.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>light_at_night.py</code></h3></div><div><p>Adds light at night to a table of places and years, for the year itself or for the years before it.</p><p class="links"><a class="more" href="light-at-night/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/light-at-night/light_at_night.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>deprivation.py</code></h3></div><div><p>Adds the deprivation index to a table of census tracts, block groups or counties, for the years that fit each row.</p><p class="links"><a class="more" href="deprivation-index/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/deprivation-index/model/deprivation.py">Code on GitHub</a></p></div></li>
@@ -219,7 +222,7 @@ async function offer(name, file) {
 }
 offer('heat', './heat-waves/table.js');
 offer('flu', './flu-forecast/table.js');
-for (const [name, file] of [['smoke', './smoke-days/dictionary.js'], ['light', './light-at-night/dictionary.js'], ['tracts', './tract-converter/dictionary.js'], ['drive', './drive-times/dictionary.js'], ['mexico', './indice-de-marginacion/diccionario.js']]) $(`${name}-dictionary`).closest('details').addEventListener('toggle', async () => (await kit).showDictionary($(`${name}-dictionary`), (await import(file)).default), { once: true });
+for (const [name, file] of [['tract-heat', './heat-waves/tracts/dictionary.js'], ['smoke', './smoke-days/dictionary.js'], ['light', './light-at-night/dictionary.js'], ['tracts', './tract-converter/dictionary.js'], ['drive', './drive-times/dictionary.js'], ['mexico', './indice-de-marginacion/diccionario.js']]) $(`${name}-dictionary`).closest('details').addEventListener('toggle', async () => (await kit).showDictionary($(`${name}-dictionary`), (await import(file)).default), { once: true });
 $('deprivation-dictionary').closest('details').addEventListener('toggle', async () => (await kit).showDictionary($('deprivation-dictionary'), await (await fetch('deprivation-index/data/dictionary.json')).json()), { once: true });
 </script>
 ```

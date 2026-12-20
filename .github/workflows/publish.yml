@@ -30,7 +30,7 @@ jobs:
       # The tools have to give the right answers before anything goes online
       - name: Check the tools
         run: |
-          node --test rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs flu-forecast/tests/table.test.mjs heat-waves/tests/*.test.mjs deprivation-index/tests/*.test.mjs smoke-days/tests/*.test.mjs light-at-night/tests/*.test.mjs drive-times/tests/*.test.mjs indice-de-marginacion/tests/*.test.mjs hot-spots/tests/*.test.mjs tract-converter/tests/*.test.mjs places/tests/*.test.mjs tools/tests/*.test.mjs
+          node --test rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs flu-forecast/tests/table.test.mjs heat-waves/tests/*.test.mjs heat-waves/tracts/tests/*.test.mjs deprivation-index/tests/*.test.mjs smoke-days/tests/*.test.mjs light-at-night/tests/*.test.mjs drive-times/tests/*.test.mjs indice-de-marginacion/tests/*.test.mjs hot-spots/tests/*.test.mjs tract-converter/tests/*.test.mjs places/tests/*.test.mjs tools/tests/*.test.mjs
 
       - name: Find the web address
         id: pages
@@ -50,6 +50,18 @@ jobs:
       - name: Build the site
         run: |
           quarto render
+
+      # The heat by census tract is too large for the repository, so its files are kept in the release heat-tracts
+      - name: Get the heat by census tract
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for try in 1 2 3; do gh release download heat-tracts -p heat-tracts-site.zip -D "$RUNNER_TEMP" --clobber && break; sleep 20; done
+          unzip -q "$RUNNER_TEMP/heat-tracts-site.zip" -d _site/heat-waves/tracts/data
+          node heat-waves/tracts/tests/whole.mjs _site/heat-waves/tracts/data
+          # The text names the years too, so it follows the data
+          last=$(jq '.last' _site/heat-waves/tracts/data/index.json) base=$(jq '.baseline[1]' _site/heat-waves/tracts/data/index.json)
+          grep -rlE 'class="tracts-(last|base)"' _site --include=*.html | xargs sed -i -E "s/(class=\"tracts-last\">)[0-9]{4}/\1$last/g; s/(class=\"tracts-base\">1991 to )[0-9]{4}/\1$base/g"
 
       # Prints cv.qmd to a PDF, so the download always matches the site.
       # If this step ever fails, the copy saved in the repository is used instead.

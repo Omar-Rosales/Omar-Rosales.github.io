@@ -139,6 +139,26 @@ Everything is in `heat-waves/`. A job on GitHub, `.github/workflows/heat-waves.y
 
 After changing `heat_exposure.py`, run `python heat-waves/tests/make_example.py` and make the same change in `exposure.js` and `add.js` until the tests pass. To build every year again, follow the steps at the top of `model/places.py`, `model/build.py`, `model/moisture.py` and `model/finish.py`, in that order. It downloads about 60 GB in all.
 
+### Census tracts
+
+The version on a grid of 1 kilometer is in `heat-waves/tracts/`. Its files are too large for this repository. They are in the release `heat-tracts`, under Releases, and the job that publishes the site brings them along. A second job, `.github/workflows/heat-tracts.yml`, looks on the 6th of each month whether NASA has a new summer. If so, it works it out, checks everything and publishes the site.
+
+**The job needs a token from NASA**, which is free. Sign in at https://urs.earthdata.nasa.gov, choose Generate Token, and save it in this repository as a secret with the name `EARTHDATA_TOKEN`, under Settings, Secrets and variables, Actions. It works for about 90 days. Without it the site stays as it is and the job only leaves a note. NASA puts a year online in the first months of the next one, so one fresh token each spring is enough. After saving it, start the job by hand from the Actions tab, under Update the heat by census tract.
+
+| File | What it does |
+|---|---|
+| `index.qmd`, `index.css` | the words on the page and how it looks, on top of the styles of the heat wave finder |
+| `model/daymet.py` | reads the daily highs and lows of Daymet, from Microsoft's open copy up to 2019 and from NASA after that |
+| `model/squares.py` | finds the squares of 1 kilometer where people live, and their tract. It ran once |
+| `model/days.py` | works out every day of one summer, with the humidity of the county version, and writes the zip file of that year |
+| `model/files.py` | finds the limits, the hot days and the heat waves, and writes the files of the page and the download with every summer |
+| `model/plan.py` | says which summers are missing |
+| `model/tool.py` | becomes `heat_by_tract.py`, the Python version, through `places/model/make_python.py` |
+| `data.js`, `match.js`, `words.js`, `page.js`, `dictionary.js` | read the files, add heat to a pasted list, the sentences, what people press, and the data dictionary |
+| `tests/` | the page against the Python version, and `whole.mjs`, which looks at all files before they go online |
+
+To try the page on your own computer, download `heat-tracts-site.zip` from the release and unzip it into `heat-waves/tracts/data`.
+
 ## The deprivation index
 
 Everything is in `deprivation-index/`. A job on GitHub, `.github/workflows/deprivation-index.yml`, looks every Friday whether the Census Bureau has published the next five years of the American Community Survey. If so, it builds them, checks them, updates the downloads and publishes the site.

@@ -1,7 +1,7 @@
 ---
 title: "Heat wave finder"
 short: "Heat wave finder"
-description: "Every heat wave since 1979, for any county in the lower 48 states. You can look one up or add heat to your own list of places and dates."
+description: "Every heat wave since 1979, for any county in the lower 48 states, with a finer version for census tracts. You can look a place up or add heat to your own list of places and dates."
 order: 0.1
 tool: true
 heat-maps: true
@@ -14,7 +14,7 @@ place: "Lower 48 states"
 number: "3,108"
 number-label: "counties, for every day since 1979"
 themes: [Maps, Informatics, Modeling]
-data: "Daily temperature from NOAA, daily humidity from gridMET, airport weather records, 2020 Census"
+data: "Daily temperature from NOAA and Daymet, daily humidity from gridMET, airport weather records, 2020 Census"
 methods: "Heat index, local percentile limits, population weighting, comparison with airport weather stations"
 tools: "Python, netCDF, JavaScript, GitHub Actions"
 ---
@@ -28,6 +28,7 @@ Here you type a county or paste a list, and the answer is there.
 ## What it does
 
 - Shows every summer since 1979 for any of 3,108 counties, next to a map of the whole country.
+- Has a [second version for 83,238 census tracts](../heat-waves/tracts/index.qmd), on a grid of 1\ kilometer, with the summers from 1980 to [2019]{.tracts-last}.
 - Opens a summer day by day, with its hot days, hot nights and longest heat wave marked.
 - Adds heat to a list of places and dates. Every row gets its hot days, heat waves and highest heat index, and a paragraph for the methods section comes with it.
 - Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
@@ -40,16 +41,16 @@ The idea comes from my [pilot for the Houston area](houston-heat.qmd). This vers
 
 | | Houston pilot | Heat wave finder |
 |:---|:---|:---|
-| **Area** | Houston area | Every county in the lower 48 states |
-| **Detail** | Every square kilometer | Every county, from squares less than 3 miles wide |
-| **Years** | 1998 to 2018 | 1979 to now |
+| **Area** | Houston area | Lower 48 states |
+| **Detail** | Every square kilometer | Counties, from squares less than 3 miles wide. Census tracts, from squares of 1\ kilometer |
+| **Years** | 1998 to 2018 | 1979 to now for counties, 1980 to [2019]{.tracts-last} for tracts |
 | **Heat index** | Formula of the National Weather Service | The same formula |
-| **Limit for a hot day** | New for each season and year | The same for all years, so that years can be compared |
+| **Limit for a hot day** | New for each season and year | The same for all years, so that years can be compared. Census tracts have the rule of the pilot as well |
 | **Humidity** | Estimated from temperature | From a climate data set, corrected with airport records |
 | **Nights** | Not included | Hot nights as well |
-| **Updates** | None | By itself, every week in summer |
+| **Updates** | None | By itself, every week in summer for counties and once a year for tracts |
 
-Counties are what the page shows, and not a limit of the method. For a study that needs more detail, I can [fit it to finer data](../heat-waves/index.qmd#adapt), such as a 1 kilometer grid, your own sensors or satellite images.
+For a study that needs something else, I can [fit the method to it](../heat-waves/index.qmd#adapt), such as your own sensors, satellite images or single addresses.
 
 ## How it was checked
 
@@ -57,9 +58,10 @@ Counties are what the page shows, and not a limit of the method. For a study tha
 - At 39 airports with records since 1979, its count of hot days follows theirs closely from 1999 on. Before that it counts about one less per summer, so the early years are the least certain part.
 - Hot nights rose at those airports too, but less than in the tool, from 6.2 to 8.7 per summer instead of from 5.1 to 10.4.
 - The tests brought out two flaws in the climate data. One source jumps by nearly 3\ °F around 2012, so the tool uses another one for temperature. The humidity drifts in some summers after 2010, so it is corrected with airport records.
-- The page and the Python version are tested against each other each time the site is updated.
+- The census tracts did a little better at the airports, with 82% of days within 3\ °F. Between weather stations, a 1\ kilometer grid is less certain than it looks.
+- The pages and the Python versions are tested against each other each time the site is updated.
 
-You can read [more about the checks](../heat-waves/index.qmd#how-it-was-checked) on the tool's page.
+You can read more about the checks on the pages for [counties](../heat-waves/index.qmd#how-it-was-checked) and [census tracts](../heat-waves/tracts/index.qmd#how-it-was-checked).
 
 ## What it shows
 

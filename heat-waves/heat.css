@@ -2,6 +2,7 @@
 .toolband { padding-block: clamp(18px, 2.6vw, 34px) clamp(44px, 6vw, 80px); }
 .toolhead { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 14px clamp(28px, 4vw, 48px); align-items: end; margin-bottom: clamp(24px, 3vw, 38px); }
 .toolhead h1 { font-size: clamp(2.1rem, 1.5rem + 2vw, 3rem); }
+.versions { grid-column: 1 / -1; display: inline-flex; justify-self: start; gap: 4px; padding: 4px; border-radius: 99px; background: #ffffff1f; } .versions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 99px; color: #fff; font-weight: 600; text-decoration: none; transition: background .15s; } .versions a:hover { background: #ffffff26; } .versions [aria-current] { background: #fff; color: var(--ink); } .versions [aria-current]:hover { background: #fff; }
 .toolhead .lede { margin: 0; color: #e5e0f6; } .toolhead .lede a { color: #fff; text-decoration-color: var(--bright); } .toolhead .lede a:hover { color: var(--bright); }
 .heat { display: grid; grid-template: "county map" auto "rules map" 1fr "rules paper" auto / minmax(0, 24rem) minmax(0, 1fr); gap: clamp(36px, 4vw, 52px) clamp(28px, 4vw, 48px); align-items: start; }
 .sheet { grid-area: county; } .country { grid-area: map; min-width: 0; } .heat > .paper { grid-area: paper; min-width: 0; } .rules { grid-area: rules; position: sticky; top: 92px; }

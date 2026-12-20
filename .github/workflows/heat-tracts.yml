@@ -1,0 +1,91 @@
+# Adds new summers to the heat by census tract and writes the files of its page. It looks for one every month.
+# The temperatures come from Daymet, which has a new year once a year. NASA asks for a sign-in, so the repository needs the
+# secret EARTHDATA_TOKEN: the token of a free Earthdata login from https://urs.earthdata.nasa.gov. It works for about 90 days.
+# You can also start it by hand from the Actions tab.
+name: Update the heat by census tract
+
+on:
+  schedule:
+    - cron: "41 15 6 * *"
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Summers to work out, such as 2020-2025. Leave it empty to look for new ones, or write files to only write the files of the page again."
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: heat-tracts
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      years: ${{ steps.years.outputs.years }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: years
+        if: inputs.years != 'files'
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+          WANTED: ${{ inputs.years }}
+        run: |
+          pip install --quiet numpy
+          last=$(gh release view heat-tracts --json assets --jq '[.assets[].name | capture("daily-(?<y>[0-9]+)").y] | max')
+          python3 heat-waves/tracts/model/plan.py "$last" "$WANTED" >> "$GITHUB_OUTPUT"
+
+  years:
+    needs: plan
+    if: needs.plan.outputs.years && needs.plan.outputs.years != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      max-parallel: 6
+      matrix:
+        year: ${{ fromJson(needs.plan.outputs.years) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: heat-waves/tracts/model/requirements.txt
+      - name: Work out the summer
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+        run: |
+          pip install --quiet -r heat-waves/tracts/model/requirements.txt
+          mkdir -p /tmp/heat && gh release download heat-tracts -p heat-tracts-squares.npz -D /tmp/heat
+          python heat-waves/tracts/model/days.py /tmp/heat ${{ matrix.year }}
+          gh release upload heat-tracts /tmp/heat/heat-tracts-daily-*.zip --clobber
+
+  files:
+    needs: [plan, years]
+    if: always() && (needs.years.result == 'success' || inputs.years == 'files')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: heat-waves/tracts/model/requirements.txt
+      - name: Write the files of the page
+        run: |
+          pip install --quiet -r heat-waves/tracts/model/requirements.txt
+          mkdir -p /tmp/heat /tmp/out && gh release download heat-tracts -p "heat-tracts-daily-*.zip" -p heat-tracts-squares.npz -D /tmp/heat
+          python heat-waves/tracts/model/files.py /tmp/heat /tmp/out
+      # Nothing goes online if a file is missing or a number looks wrong
+      - name: Check them
+        run: node heat-waves/tracts/tests/whole.mjs /tmp/out/site
+      - name: Save them and update the site
+        run: |
+          gh release upload heat-tracts /tmp/out/heat-tracts-by-summer.zip /tmp/out/heat-tracts-site.zip --clobber
+          gh workflow run publish.yml

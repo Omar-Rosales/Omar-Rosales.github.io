@@ -1,0 +1,267 @@
+---
+pagetitle: "Heat wave finder by census tract"
+description: "Heat waves in 83,000 census tracts, summer by summer from 1980 on, from a grid of 1 kilometer. Look one up, or add heat to your own list of places and dates. Free, and your data stays in your browser."
+image: ../../assets/img/heat-tracts-card.png
+image-alt: "Map of San Diego County with its census tracts, from cool at the coast to hot in the desert."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat.css
+  - ../../places/places.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <script>var early = new Map(['data/index.json', '../../places/data/counties.gz', ...(location.hash.length > 5 ? [] : ['data/tracts/08.gz', 'data/summers/08/fixed-days-5-2.gz', '../../deprivation-index/data/shapes/2020/08.gz'])].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
+      <link rel="modulepreload" href="../../places/page.js"><link rel="modulepreload" href="../../places/list.js"><link rel="modulepreload" href="../../places/ui.js"><link rel="modulepreload" href="../../places/store.js"><link rel="modulepreload" href="../figure.js"><link rel="modulepreload" href="../words.js"><link rel="modulepreload" href="data.js"><link rel="modulepreload" href="match.js"><link rel="modulepreload" href="words.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<nav class="versions" aria-label="Versions of this tool"><a href="../">Counties</a><a href="./" aria-current="page">Census tracts</a></nav>
+<h1>Heat wave finder</h1>
+<p class="lede">The same question on a finer grid. This version has the summers of 1980 to <span class="tracts-last">2019</span> for 83,238 census tracts, from squares of 1&nbsp;kilometer. Look one up, or <a href="#add">add heat to your own list</a>.</p>
+</div>
+<noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
+
+<div class="heat" id="heat">
+<section class="sheet" aria-labelledby="h-county">
+<h2 id="h-county"><label for="county">Find a place</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County, ZIP code or tract code"><ul id="options" role="listbox" aria-label="Places" hidden></ul></div>
+<p class="answer" id="answer" role="status"></p>
+<p id="records"></p>
+<table class="weeks">
+<thead><tr id="spans"><th scope="col">An average summer</th><th scope="col"></th><th scope="col"></th></tr></thead>
+<tbody id="numbers"><tr><th scope="row">Days in a heat wave</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Heat waves</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Hot nights</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Days that felt like 100&nbsp;°F or more</th><td>&nbsp;</td><td></td></tr></tbody>
+</table>
+</section>
+
+<section class="country" aria-labelledby="h-map">
+<div class="maphead">
+<h2 id="h-map">Summer of <span id="mapyear"></span></h2>
+<p class="drop"><label for="measure">Show</label><select id="measure"><option>Days in a heat wave</option></select></p>
+</div>
+<div class="mapbox"><canvas id="map" role="img" aria-label="Map of the census tracts of the county. The text below says what they had, and the search box finds a tract by its code."></canvas><div class="tip" id="maptip" hidden></div></div>
+<div class="scale" id="scale" aria-hidden="true"><i></i><ol></ol></div>
+<p id="mapsay" role="status"></p>
+<div class="years"><button type="button" class="btn-line" id="play" aria-label="Play all years">Play</button>
+<div class="strip"><svg id="strip" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="year" min="0" max="45" value="45" step="1" aria-label="Summer"><p aria-hidden="true"><span id="firstyear"></span><span id="lastyear"></span></p></div></div>
+<p class="save"><button type="button" id="savecounty">Save every tract of this county</button></p>
+</section>
+
+<section class="paper" aria-label="Charts of the census tract">
+<div class="one">
+<h2 id="h-summers">Days in a heat wave</h2>
+<p class="soft"><span id="whereis"></span>. Every bar is a summer. Choose one to see it on the map and day by day below.</p>
+<div class="plot"><div id="summers" role="img" aria-label="Every summer"></div><div class="tip" id="yeartip" hidden></div></div>
+<p class="save"><button type="button" id="savesummers">Save the picture</button></p>
+</div>
+<div class="one">
+<h2 id="h-days">Day by day</h2>
+<p class="soft" id="daysay" role="status"></p>
+<p class="legend"><span><i class="k-wave"></i>Heat wave</span><span><i class="k-hot"></i>Hot day on its own</span><span><i class="k-other"></i>Other day</span><span><i class="k-night"></i>Hot night</span></p>
+<div class="plot"><div id="days" role="img" aria-label="One summer, day by day"></div><div class="tip" id="daytip" hidden></div></div>
+<p class="soft">Each line goes from the low of the night up to the highest heat index of the day.</p>
+<p class="save"><button type="button" id="savedays">Save the picture</button><button type="button" id="daynumbers">Save the numbers</button></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">What counts as hot</h2>
+<p id="limit"></p>
+<p class="ask" id="ask-rule">The limit for a hot day</p>
+<div class="chips" id="rule" role="group" aria-labelledby="ask-rule"><button type="button" value="fixed" aria-pressed="true">The same every year</button><button type="button" value="summer" aria-pressed="false">New each summer</button></div>
+<p id="rulesay"></p>
+<p class="ask" id="ask-level">A day is hot when it is among</p>
+<div class="chips" id="level" role="group" aria-labelledby="ask-level"><button type="button" value="5" aria-pressed="true">The hottest 5%</button><button type="button" value="10" aria-pressed="false">The hottest 10%</button></div>
+<p class="ask" id="ask-shortest">A heat wave lasts at least</p>
+<div class="chips" id="shortest" role="group" aria-labelledby="ask-shortest"><button type="button" value="2" aria-pressed="true">2 days</button><button type="button" value="3" aria-pressed="false">3 days</button></div>
+<p class="fresh">The numbers go through the summer of <span class="tracts-last">2019</span>. <span id="soon" hidden>Newer ones are not in yet. </span>For this week, use the <a href="../">county version</a>.</p>
+</section>
+</div>
+</div></header>
+
+<section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
+<div class="say">
+<h2 id="h-add">Add heat to your own data</h2>
+<p>Do you have births, hospital visits, deaths or study sites, each with a place and a date? Paste the list here. Every row gets the hot days, the heat waves and the heat index of its census tract in that period.</p>
+<p>The place can be a census tract of 2000, 2010 or 2020, a block group or a ZIP code. The page works out which one it is.</p>
+<p>Your list stays in this browser. The page only asks this website for the heat files of the tracts in it.</p>
+</div>
+<div class="work">
+<p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
+<textarea id="list" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="id, tract, start, end&#10;1, 08059009834, 2012-05-20, 2012-08-31"></textarea>
+<p class="open"><button type="button" class="second" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><span id="opened"></span></p>
+<p id="listsay" role="status"></p>
+<div id="columns" hidden>
+<div class="fields">
+<p><label for="place">Place</label><select id="place"></select></p>
+<p id="kindbox" hidden><label for="kind">The codes are</label><select id="kind"></select></p>
+<p><label for="when">First day</label><select id="when"></select></p>
+<p><label for="end">Last day</label><select id="end"></select></p>
+<p id="window"><label for="before">Days to add before the date</label><input type="number" id="before" min="0" max="365" value="6" inputmode="numeric"></p>
+<p><label for="hotrule">The limit for a hot day is</label><select id="hotrule" data-like="rule"><option value="fixed">the same every year</option><option value="summer">new each summer</option></select></p>
+<p><label for="hotness">A hot day is among</label><select id="hotness" data-like="level"><option value="5">the hottest 5% of days</option><option value="10">the hottest 10% of days</option></select></p>
+<p><label for="length">A heat wave lasts at least</label><select id="length" data-like="shortest"><option value="2">2 days</option><option value="3">3 days</option></select></p>
+</div>
+<p><button type="button" class="go" id="go">Add the heat</button></p>
+</div>
+<div id="result" hidden>
+<h3 id="resultsay" role="status"></h3>
+<p id="nearsay" hidden></p>
+<div class="scroll"><table id="preview"><thead></thead><tbody></tbody></table></div>
+<p id="more"></p>
+<p><button type="button" class="go" id="take">Download the file</button></p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p><button type="button" class="second" id="copy">Copy this text</button></p>
+</div>
+</div>
+</div></section>
+<script type="module" src="page.js"></script>
+```
+
+## When to use this version
+
+The method is the same in both versions, and each one is better at something.
+
+```{=html}
+<div class="scroll"><table class="plain versus">
+<thead><tr><td></td><th scope="col">Counties</th><th scope="col">Census tracts</th></tr></thead>
+<tbody>
+<tr><th scope="row">Grid</th><td>Squares of about 3 miles</td><td>Squares of 1 kilometer</td></tr>
+<tr><th scope="row">Summers</th><td>1979 to this week</td><td>1980 to <span class="tracts-last">2019</span></td></tr>
+<tr><th scope="row">New numbers</th><td>Every week in summer</td><td>Once a year</td></tr>
+<tr><th scope="row">Limit for a hot day</th><td>The same every year</td><td>The same every year, or new each summer</td></tr>
+<tr><th scope="row">Best for</th><td>Change over the decades, and this week</td><td>Differences inside a county</td></tr>
+</tbody>
+</table></div>
+```
+
+The finer grid matters most where the land is uneven or the sea is near. On an average summer day, the hottest and the coolest tract of Los Angeles County are 26\ °F apart. In Jefferson County, Colorado, it is 13\ °F. But half of all Americans live in a county where the tracts differ by 2\ °F or less, and Harris County, where Houston is, is one of them. There the county version does nearly as well.
+
+## Download the data {#download}
+
+Every zip file has the data, a data dictionary that explains every column, and a read-me.
+
+```{=html}
+<ul class="files" id="files">
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/heat-tracts/heat-tracts-by-summer.zip" data-file="heat-tracts-by-summer">Every census tract, by summer</a> <span></span></li>
+</ul>
+<p class="daily"><label for="dailyyear">Every census tract, by day, in the summer of</label> <select id="dailyyear"><option>2019</option></select> <a class="more" id="dailyfile" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/heat-tracts/heat-tracts-daily-2019.zip">Download</a> <span class="soft" id="dailysize"></span></p>
+<p>The daily table of one summer has 12.7 million rows, with the heat index, the high, the low and the humidity. It is a Parquet file, which R and Python can read and Excel cannot.</p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+```
+
+## How it works
+
+1. **The temperature** comes from [Daymet](https://doi.org/10.3334/ORNLDAAC/2129), which Oak Ridge National Laboratory makes for NASA. It works out the high and the low of every day between weather stations, for squares of 1 kilometer, and takes the height of the land into account.
+2. **The humidity** comes from gridMET, on squares of about 4 kilometers. From 2010 on it is corrected with airport records, as in the county version.
+3. **The heat index** puts the two together for every square where people live. It says what the air feels like in the shade, by the steps that the National Weather Service uses.
+4. **Each tract counts where its people live.** Every census block is tied to the square around its middle. A tract is the average of its squares, weighted by the people in each one.
+5. **Each tract is compared with itself.** You can choose between two limits for a hot day, which are explained below.
+
+### Two limits for a hot day
+
+- **The same every year.** A day is hot when its heat index goes over a limit that only 5% of the tract's summer days went over from [1991 to 2019]{.tracts-base}. Summer runs from May 1 to September 30. This is the rule of the county version, and it shows whether heat waves become more common.
+- **New each summer.** A day is hot when it is among the hottest 5% of that year's days from June 1 to August 31. This is the rule of my [Houston pilot](../../projects/houston-heat.qmd). It finds the hottest stretches of each summer, also in a mild one. Every summer gets about five hot days, so it can't show whether heat waves become more common.
+
+Two hot days in a row make a heat wave. Hot nights work in the same two ways, with the lowest temperature of the day.
+
+One step is different from the pilot. It worked out the humidity from the low of the day, which is a common shortcut. That makes the air too humid, above all in dry places. At the Phoenix airport, a typical summer day came out 27\ °F too hot. This version takes the humidity from gridMET instead.
+
+## How it was checked
+
+**At airports.** Airports measure heat and humidity every hour. The table has 283,000 days from May to September, 2010 to 2025, that felt like 80\ °F or more at 182 airports. Each airport was left out of the correction of the humidity.
+
+```{=html}
+<table class="plain">
+<thead><tr><th scope="col">Heat index</th><th scope="col">This version</th><th scope="col">County version</th></tr></thead>
+<tbody>
+<tr><th scope="row">Within 3&nbsp;°F of the airport</th><td>82% of days</td><td>80%</td></tr>
+<tr><th scope="row">Within 5&nbsp;°F</th><td>95% of days</td><td>94%</td></tr>
+<tr><th scope="row">On days that felt like 100&nbsp;°F or more</th><td>1.2&nbsp;°F too low</td><td>1.4&nbsp;°F too low</td></tr>
+</tbody>
+</table>
+```
+
+**Away from weather stations.** Daymet uses the thermometers of these airports, so they make it look better than it is elsewhere. [Its authors](https://doi.org/10.1038/s41597-021-00973-0) tested it by leaving out one weather station at a time. Across North America, the daily high was then off by 2.7\ °F on average, and the daily low by 3.2\ °F.
+
+**Over the years.** At 39 airports with records since 1980, the number of hot days goes up and down with the airports' own records from summer to summer, with a correlation of 0.98. From 1980 to 1998 this version has 7.1 hot days per summer and the airports have 7.8. From 2006 to 2025 it is 9.3 and 9.1.
+
+**Against a second version.** The page and the Python version are tested against each other each time the site is updated.
+
+## What it cannot tell you
+
+- **The heat of a single block.** Daymet works out the temperature between weather stations, from their distance and from the height of the land. It does not see streets, trees or roofs. The map shows coasts, hills and valleys, but not the heat island of a city.
+- **How much hotter it has become.** NOAA corrects the temperatures of the county version for changes in instruments, and Daymet does that only in part. The average American had 7.0 hot days per summer from 1980 to 1999 and 7.4 from 2000 to 2019 in the county version. Here it is <span data-hot="1980 1999">7.8</span> and <span data-hot="2000 2019">7.4</span>. For change over the decades, use the county version.
+- **The rest of the year.** Only May to September have numbers.
+- **Sun and wind.** The heat index is for the shade.
+- **What people felt.** It is the heat outdoors where they live. Homes, cooling and work can make it very different.
+- **Alaska, Hawaii and Puerto Rico.** The humidity does not cover them.
+
+The tracts are those of the 2020 census, also for earlier years. Codes of older censuses are matched to the tract of 2020 where most of their people live now, and ZIP codes to the tract where most of their people live.
+
+## I can fit this to your data {#adapt}
+
+The method is not tied to census tracts or to this grid. If your study needs something else, I can run it another way:
+
+- **Other places.** Addresses, schools, clinics or neighborhoods, with the value of the square that each one is in.
+- **Your own measurements.** Temperature and humidity from your sensors or weather stations.
+- **Satellite images.** They show how hot the ground and the roofs get, which is not the same as the air. The result is a measure of hot surfaces instead of a heat index.
+- **Other rules.** Another season, another limit or another definition of a heat wave.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Heat%20wave%20finder%20by%20census%20tract) with a few lines about your study. Please leave patient data out of the message.
+
+## The same thing in Python
+
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [heat_by_tract.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/tracts/heat_by_tract.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+
+```python
+import pandas as pd
+from heat_by_tract import add_heat, daily_heat
+
+births = pd.read_csv("births.csv", dtype={"tract": str})
+
+# From conception to birth
+births = add_heat(births, place="tract", start="conception", end="birth")
+
+# The same with a new limit each summer, as in the Houston pilot
+births = add_heat(births, place="tract", start="conception", end="birth", rule="summer")
+
+# Every day of three summers in two tracts
+days = daily_heat(["08059009834", "08031004404"], 2010, 2012)
+```
+
+It downloads the heat files of the counties in your table, and nothing about your table leaves your computer.
+
+The code that makes the numbers is [in the same place](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/heat-waves/tracts/model).
+
+## Data and credit
+
+- Temperature: Daymet Version 4 R1, by [Thornton and others, 2022](https://doi.org/10.3334/ORNLDAAC/2129). The method is in [Thornton and others, 2021](https://doi.org/10.1038/s41597-021-00973-0).
+- Humidity: gridMET, by [Abatzoglou, 2013](https://doi.org/10.1002/joc.3413).
+- Heat index: the [steps of the National Weather Service](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml).
+- People and places: 2020 Census, by block.
+- Airport records for the checks and for the correction of the humidity: [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/).
+
+This is an independent project. NASA, NOAA and the Census Bureau did not make or review it, and it is not medical advice.
+
+## Cite this tool {#cite}
+
+If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite Daymet and gridMET as well, which you find under [Data and credit](#data-and-credit).
+
+You may use, change and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both ask you to give credit.
+
+```{=html}
+<div class="citing" data-title="Heat wave finder by census tract" data-path="heat-waves/tracts/" data-year="2026" data-key="rosales-heat-tracts">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Heat wave finder by census tract. 2026. https://omar-rosales.github.io/heat-waves/tracts/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the heat wave finder used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../../assets/cite.js"></script>
+```

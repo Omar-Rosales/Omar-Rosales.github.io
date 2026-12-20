@@ -15,7 +15,7 @@ def dictionary(rows, example):
     return pd.DataFrame([(c, m, u, v, example.get(c, "")) for c, m, u, v in rows], columns=["column", "what_it_means", "unit_or_type", "possible_values", "example"])
 
 
-def read_me(title, about, files, know, sources, path, codes, also=(), table=None, license="CC BY"):
+def read_me(title, about, files, know, sources, path, codes, also=(), table=None, license="CC BY", how=None):
     day = date.today()
     today, first = f"{day:%B} {day.day}, {day.year}", table or next(iter(files))
     many = len(files) > 1 and len(set(files.values())) == 1     # one file for each year
@@ -24,8 +24,8 @@ def read_me(title, about, files, know, sources, path, codes, also=(), table=None
     named = [f"- {first} and the {len(files) - 1} like it: one file for each year, so that Excel can open them"] if many else [f"- {name}: {what}" for name, what in files.items()]
     lines = [title.upper(), "", *about, "", "THE FILES", *named, "- data-dictionary.csv: what every column means, with its unit, its possible values and an example", "- read-me.txt: this page", "",
              "GOOD TO KNOW", *(f"- {k}" for k in know), "",
-             "HOW TO OPEN IT", f"- Excel: choose Data, then From Text/CSV, and set {' and '.join(codes)} to Text. Otherwise the codes lose a zero at the start.",
-             *([f'- Python, all years: pd.concat(pd.read_csv(f, dtype={{{kinds}}}) for f in sorted(glob.glob("{every}")))', f'- R, all years: readr::read_csv(Sys.glob("{every}"), col_types = readr::cols({cols}))'] if many else
+             "HOW TO OPEN IT", *([f"- {h}" for h in how] if how else [f"- Excel: choose Data, then From Text/CSV, and set {' and '.join(codes)} to Text. Otherwise the codes lose a zero at the start."]),
+             *([] if how else [f'- Python, all years: pd.concat(pd.read_csv(f, dtype={{{kinds}}}) for f in sorted(glob.glob("{every}")))', f'- R, all years: readr::read_csv(Sys.glob("{every}"), col_types = readr::cols({cols}))'] if many else
                [f'- Python: pd.read_csv("{first}", dtype={{{kinds}}})', f'- R: readr::read_csv("{first}", col_types = readr::cols({cols}))']), "",
              "WHERE IT COMES FROM", *(f"- {s}" for s in sources), f"- How it was made and checked: {SITE}{path}", "",
              "LICENSE", f"- {LICENSES[license]}", "",

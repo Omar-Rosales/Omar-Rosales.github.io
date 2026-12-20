@@ -1,6 +1,6 @@
 // Reads the list that somebody brings, finds the codes and the dates in it, and adds the numbers of a tool to every row.
 // The list stays in the browser. Only the files for the places in it are asked for.
-import { CHANGED, readDate, table } from '../heat-waves/list.js';
+import { CHANGED, readDate, startAndEnd, table } from '../heat-waves/list.js';
 import { censusOf, codeOf, digits, kindOf, yearOf } from '../deprivation-index/match.js';
 import { areas, counties, newer, zips } from './store.js';
 import { $, busy, copyText, handOver, option, toCsv } from './ui.js';
@@ -45,7 +45,7 @@ export async function toTracts(rows, way) {
   const [list, to] = await Promise.all([areas(+way), newer(way)]), at = new Map(list.map((c, i) => [c, i])); return rows.map(r => { const i = r.note ? undefined : at.get(old(r.code, way)); return i === undefined || to[i] < 0 ? null : now[to[i]]; });
 }
 
-// config: { join(rows) can add a column made of others, example, when: 'year' or 'date', first, last, options: [ids], need, run({ rows, kind, way, one, say }) which sets cells or note, columns(), head(), preview(row), summary(rows), methods({ way }), file, codes }
+// config: { join(rows) can add a column made of others, only: the kinds of codes that the tool can use, example, when: 'year' or 'date', first, last, options: [ids], need, run({ rows, kind, way, one, say }) which sets cells or note, columns(), head(), preview(row), summary(rows), methods({ way }), file, codes }
 export class ListTool {
   constructor(config) {
     Object.assign(this, { codes: american }, config); this.seen = null; this.brought = null; this.asked = 0; let soon;
@@ -67,10 +67,12 @@ export class ListTool {
     const number = v => /\d{3}/.test(v) && !/[a-z]{3}/i.test(String(v).replace(/us\d|^g\d/i, '')), titled = !rows[0].some(number), width = Math.max(...rows.map(r => r.length)), titles = Array.from({ length: width }, (_, i) => titled && rows[0][i] || `${W.column} ${i + 1}`), body = titled ? rows.slice(1) : rows, some = body.slice(0, 400); if (!body.length) return;
     this.known ??= this.codes === american ? new Set((await counties()).ids) : null;
     const values = i => some.map(r => r[i] ?? ''), rate = (i, test) => { const v = values(i).filter(Boolean); return v.length ? v.filter(test).length / v.length : 0; }, cols = titles.map((_, i) => i), dated = v => this.when === 'date' ? !Number.isNaN(readDate(v)) || !Number.isNaN(readDate(v, true)) : (y => y >= 1900 && y <= 2060)(yearOf(v));
-    const kinds = cols.map(i => this.codes.kind(titles[i], values(i), this.known)), dates = cols.filter(i => rate(i, dated) > .6), best = (list, head) => list.find(i => titled && head.test(spaced(titles[i]))) ?? list[0];
+    const usable = k => !k || !this.only ? k : this.only.includes(k.ways[0]) ? { ...k, ways: k.ways.filter(w => this.only.includes(w)) } : null, kinds = cols.map(i => usable(this.codes.kind(titles[i], values(i), this.known))), dates = cols.filter(i => rate(i, dated) > .6), best = (list, head) => list.find(i => titled && head.test(spaced(titles[i]))) ?? list[0];
     let codes = cols.filter(i => kinds[i] && !(dates.includes(i) && cols.some(j => j !== i && kinds[j]))); const long = codes.filter(i => kinds[i].level === 'tract'), code = best(codes, HEAD.code) ?? best(codes, HEAD.zip), chosen = long.length && !(titled && HEAD.code.test(spaced(titles[code]))) ? long[0] : code, date = best(dates.filter(i => i !== chosen), HEAD.year);
     this.seen = { titles, body, kinds }; const none = this.when === 'date' ? W.noDate : W.sameYear;
     $('place').replaceChildren(...(codes.length ? codes.map(i => option(i, titles[i])) : [option('', W.noColumn)])); $('place').value = chosen ?? ''; $('when').replaceChildren(...dates.filter(i => !codes.includes(i) || i === date).map(i => option(i, titles[i])), ...(this.when === 'date' && dates.length ? [] : [option('', none)])); $('when').value = date ?? '';
+    // A period has a second column with dates
+    if ($('end')) { const days = dates.filter(i => i !== chosen && !codes.includes(i)), p = startAndEnd(titled ? titles : titles.map(() => ''), days); $('end').replaceChildren(option('', W.oneDate), ...days.map(i => option(i, titles[i]))); $('when').value = p.start ?? ''; $('end').value = p.end ?? ''; }
     $('columns').hidden = false; await this.check();
   }
   async check(event) {
@@ -81,8 +83,8 @@ export class ListTool {
       if (kind.level === 'tract') { $('listsay').textContent = W.looking; try { await Promise.all([loadRegions()]); const all = s.body.map(r => this.codes.code(r[+p] ?? '', kind, '2020').code).filter(Boolean), found = await this.codes.census(all); if (mine !== this.asked) return; share = found.share; ways = [found.best, ...ways.filter(y => y !== found.best)]; } catch (error) { console.error(error); if (mine === this.asked) $('listsay').textContent = W.noList; return; } }
       $('kind').replaceChildren(...ways.map(k => option(k, W.kinds[k] + (share ? ` (${W.found(share[k])})` : '')))); $('kind').value = ways[0]; s.way = ways[0]; $('kindbox').hidden = ways.length < 2;
     } else s.way = $('kind').value;
-    const way = s.way, one = $('one') ? +$('one').value : null, dayFirst = this.when === 'date' && w !== '' && (() => { const v = s.body.slice(0, 2000).map(r => r[+w] ?? '').filter(Boolean); return v.filter(t => Number.isNaN(readDate(t))).length > v.length * .02 && v.filter(t => Number.isNaN(readDate(t, true))).length < v.filter(t => Number.isNaN(readDate(t))).length; })();
-    s.rows = s.body.map(r => { const c = this.codes.code(r[+p] ?? '', kind, way); if (c.note) return { ...c, text: r[+p] ?? '' }; if (this.when === 'date') { const day = w === '' ? NaN : readDate(r[+w] ?? '', dayFirst); return Number.isNaN(day) ? { note: 'date', code: c.code } : { ...c, day, year: new Date(day * 864e5).getUTCFullYear() }; } if (w === '') return { ...c, year: one }; const year = yearOf(r[+w] ?? ''); return Number.isNaN(year) ? { note: 'year', code: c.code } : { ...c, year }; });
+    const way = s.way, one = $('one') ? +$('one').value : null, ends = $('end')?.value ?? '', turned = k => { const v = s.body.slice(0, 2000).map(r => r[+k] ?? '').filter(Boolean); return v.filter(t => Number.isNaN(readDate(t))).length > v.length * .02 && v.filter(t => Number.isNaN(readDate(t, true))).length < v.filter(t => Number.isNaN(readDate(t))).length; }, dayFirst = this.when === 'date' && [w, ends].some(k => k !== '' && turned(k));
+    s.rows = s.body.map(r => { const c = this.codes.code(r[+p] ?? '', kind, way); if (c.note) return { ...c, text: r[+p] ?? '' }; if (this.when === 'date') { const day = w === '' ? NaN : readDate(r[+w] ?? '', dayFirst), to = ends === '' ? undefined : readDate(r[+ends] ?? '', dayFirst); return Number.isNaN(day) || Number.isNaN(to) ? { note: 'date', code: c.code } : to < day ? { note: 'order', code: c.code } : { ...c, day, ...(to === undefined ? {} : { to }), year: new Date(day * 864e5).getUTCFullYear() }; } if (w === '') return { ...c, year: one }; const year = yearOf(r[+w] ?? ''); return Number.isNaN(year) ? { note: 'year', code: c.code } : { ...c, year }; });
     const good = s.rows.filter(r => !r.note), bad = {}; for (const r of s.rows) if (r.note) bad[r.note] = (bad[r.note] || 0) + 1;
     $('listsay').textContent = `${W.rows(s.rows.length)} ${W.with(W.kinds[way].replace(/^tracts/, 'codes of tracts'))}. ${Object.keys(bad).length ? `${Object.entries(bad).map(([k, n]) => W.bad(n, W.why[k])).join(', ')}.` : W.all}`; go.disabled = !good.length;
   }

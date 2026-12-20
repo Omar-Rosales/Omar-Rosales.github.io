@@ -16,8 +16,9 @@ include-in-header:
 ```{=html}
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
+<nav class="versions" aria-label="Versions of this tool"><a href="./" aria-current="page">Counties</a><a href="tracts/">Census tracts</a></nav>
 <h1>Heat wave finder</h1>
-<p class="lede">Every heat wave since 1979, for any county in the lower 48 states. Look one up, or <a href="#add">add heat to your own list</a> of places and dates. If you have finer data, <a href="#adapt">I can fit the method to it</a>.</p>
+<p class="lede">Every heat wave since 1979, for any county in the lower 48 states. Look one up, or <a href="#add">add heat to your own list</a> of places and dates. <a href="tracts/">Census tracts</a> have their own version, on a grid of 1&nbsp;kilometer.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -142,7 +143,7 @@ The test also brought out two flaws in the climate data, and both are dealt with
 
 ## What it cannot tell you
 
-- It has one value for a whole county. A street without trees can be much hotter than a park nearby, and homes without cooling can be hotter than both. For more detail, the method [works with finer data](#adapt) too.
+- It has one value for a whole county. Where the land is uneven or the sea is near, the [version for census tracts](tracts/index.qmd) shows more. Neither one sees that a street without trees can be much hotter than a park nearby, or that homes without cooling can be hotter than both.
 - The heat index is for the shade. It leaves out sun and wind.
 - Alaska, Hawaii and Puerto Rico are missing, because NOAA’s grid does not cover them.
 - A ZIP code can cross a county line. It gets the county where most of its people live.
@@ -153,10 +154,9 @@ This is an independent project. It is not a NOAA product, and it is not medical 
 
 ## I can fit this to finer data {#adapt}
 
-The page shows counties so that it can cover 48 states and every summer since 1979, but the method is not tied to them. Behind the page, the heat index is worked out for squares less than 3 miles wide and then averaged over the people of each county. If your study needs more detail, I can run it another way:
+The method is not tied to counties or to this grid. The [version for census tracts](tracts/index.qmd) already runs it on squares of 1 kilometer. If your study needs something else, I can fit it:
 
-- **Smaller areas.** Values for single squares, census tracts or the places in your study.
-- **A finer grid.** My [pilot for Houston](../projects/houston-heat.qmd) had squares of 1 kilometer.
+- **Other places.** Values for single squares, addresses or the sites in your study.
 - **Your own measurements.** Temperature and humidity from your sensors or weather stations.
 - **Satellite images.** They show how hot the ground and the roofs get, which is not the same as the air. The result is a measure of hot surfaces instead of a heat index.
 - **Other rules.** Another season, another limit or another definition of a heat wave.
@@ -204,7 +204,7 @@ The code that makes the numbers is [in the same place](https://github.com/Omar-R
 
 For wet bulb globe temperature and other measures from 2000 to 2020, see [Spangler and others, 2022](https://doi.org/10.1038/s41597-022-01405-3).
 
-This tool grew out of my [pilot study of extreme heat in Houston](../projects/houston-heat.qmd).
+This tool grew out of my [pilot study of extreme heat in Houston](../projects/houston-heat.qmd). The [version for census tracts](tracts/index.qmd) uses the grid of that pilot, and has its rule for a hot day as a choice.
 
 ## Cite this tool {#cite}
 
