@@ -141,6 +141,8 @@ The method is the same in both versions, and each one is better at something.
 
 The finer grid matters most where the land is uneven or the sea is near. On an average summer day, the hottest and the coolest tract of Los Angeles County are 26\ °F apart. In Jefferson County, Colorado, it is 13\ °F. But half of all Americans live in a county where the tracts differ by 2\ °F or less, and Harris County, where Houston is, is one of them. There the county version does nearly as well.
 
+To see these differences on the map, choose the average heat index under Show. Heat waves compare each tract with itself, so a cool tract can have as many as a hot one.
+
 ## Download the data {#download}
 
 Every zip file has the data, a data dictionary that explains every column, and a read-me.
