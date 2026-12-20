@@ -94,7 +94,7 @@ def net(X, y, new, nets=3, seed=0):
     A, B = (np.clip(np.nan_to_num((M - mean) / sd), -6, 6) for M in (A, B))
     total = np.zeros(len(new))
     for k in range(nets):
-        fitted = MLPRegressor((64, 32), alpha=1e-3, batch_size=512, learning_rate_init=2e-3, max_iter=25, early_stopping=True,
+        fitted = MLPRegressor(hidden_layer_sizes=(64, 32), alpha=1e-3, batch_size=512, learning_rate_init=2e-3, max_iter=25, early_stopping=True,
                               n_iter_no_change=4, random_state=seed + k).fit(A, y)
         total += fitted.predict(B)
     return total / nets
