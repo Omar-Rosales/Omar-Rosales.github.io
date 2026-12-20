@@ -176,7 +176,7 @@ Nobody else shares the other periods, as far as I know, so they cannot be compar
 
 ## What it cannot tell you
 
-- The numbers are estimates from a survey, and they are shakier for small places. From one period to the next, about 1 in 25 tracts and 1 in 9 block groups move by more than 10 points. The periods share four of their five years, so much of that has to be chance.
+- The numbers are estimates from a survey, and they are shakier for small places. From one period to the next, about 1 in 18 tracts and 1 in 8 block groups move by more than 10 points in the periods that end in 2020 or later. In the earlier ones it was about 1 in 30 tracts and 1 in 10 block groups. The periods share four of their five years, so much of that has to be chance.
 - It describes places, not people.
 - Rents and home values count, so places with expensive housing, such as New York and Los Angeles, come out less deprived than many people would expect.
 - Census tracts are redrawn every ten years. The same code can mean another area after 2010 or 2020, so do not subtract one census from the next.

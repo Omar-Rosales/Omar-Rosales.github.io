@@ -34,7 +34,7 @@ export class CountyPage {
     $('map').onpointermove = e => this.overTracts(e); $('map').onpointerleave = leave($('maptip')); $('map').onclick = e => this.pickTract(e);
     $('country').onpointermove = e => this.overCountry(e); $('country').onpointerleave = leave($('maptip')); $('country').onclick = e => { const d = this.dots?.find(e), i = d ? this.where.get(d.fips) : undefined; if (i !== undefined) { this.choose(i); this.setView('county'); } };
     const m = $('measure'); if (m) m.onchange = () => this.setMeasure(m.value);
-    new ResizeObserver(() => { if (this.view === 'county') this.map.draw(); else this.dots?.redraw(); this.draw(); }).observe($('heat'));
+    new ResizeObserver(() => requestAnimationFrame(() => { if (this.view === 'county') this.map.draw(); else this.dots?.redraw(); this.draw(); })).observe($('heat'));
     addEventListener('hashchange', () => { const i = this.where.get(location.hash.slice(1)); if (i !== undefined) this.choose(i, false); });
     this.legend(); if (this.view !== 'county') this.setView(this.view).catch(e => this.failed(e)); await this.showCounty(); $('heat').classList.add('ready'); document.fonts?.ready.then(() => { forget(); this.draw(); });
   }

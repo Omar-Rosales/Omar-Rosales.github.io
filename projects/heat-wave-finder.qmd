@@ -39,7 +39,7 @@ Here you type a county or paste a list, and the answer is there.
 
 The idea comes from my [pilot for the Houston area](houston-heat.qmd). This version was written from scratch with public data.
 
-| | Houston pilot | Heat wave finder |
+| [What]{.visually-hidden} | Houston pilot | Heat wave finder |
 |:---|:---|:---|
 | **Area** | Houston area | Lower 48 states |
 | **Detail** | Every square kilometer | Counties, from squares less than 3 miles wide. Census tracts, from squares of 1\ kilometer |

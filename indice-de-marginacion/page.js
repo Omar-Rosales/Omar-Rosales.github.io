@@ -61,7 +61,7 @@ async function start() {
   [d, book] = await Promise.all([store.json('municipios.gz'), store.json('index.json')]); const where = new Map(d.claves.map((c, j) => [c, j])), last = d.anios.length - 1;
   new Finder($('county'), $('options'), { items: d.claves.map((c, j) => ({ name: d.nombres[j], more: di.estado(d.estados[c.slice(0, 2)]), weight: d.pob[last][j] })), choose, now: () => `${d.nombres[i]}, ${estado()}`, code: async q => { const j = where.get(q.padStart(5, '0')); return j === undefined ? [] : [[j, `Clave ${d.claves[j]}`]]; } });
   map = new TractMap($('map'), g => g === undefined ? NADA : MAPA[g]); i = where.get(location.hash.slice(1)) ?? where.get('20067'); choose(i, false); $('heat').classList.add('ready');
-  addEventListener('hashchange', () => { const j = where.get(location.hash.slice(1)); if (j !== undefined) choose(j, false); }); new ResizeObserver(() => { map.draw(); draw(); }).observe($('heat')); document.fonts?.ready.then(() => { forget(); draw(); });
+  addEventListener('hashchange', () => { const j = where.get(location.hash.slice(1)); if (j !== undefined) choose(j, false); }); new ResizeObserver(() => requestAnimationFrame(() => { map.draw(); draw(); })).observe($('heat')); document.fonts?.ready.then(() => { forget(); draw(); });
   shapes = unpackOutlines(await store.json('mapa.gz')); drawMap();
 }
 takeAlong(store, './diccionario.js', import.meta.url);
