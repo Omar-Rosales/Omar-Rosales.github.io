@@ -143,7 +143,7 @@ After changing `heat_exposure.py`, run `python heat-waves/tests/make_example.py`
 
 The version on a grid of 1 kilometer is in `heat-waves/tracts/`. Its files are too large for this repository. They are in the release `heat-tracts`, under Releases, and the job that publishes the site brings them along. A second job, `.github/workflows/heat-tracts.yml`, looks on the 6th of each month whether NASA has a new summer. If so, it works it out, checks everything and publishes the site.
 
-**The job needs a token from NASA**, which is free. Sign in at https://urs.earthdata.nasa.gov, choose Generate Token, and save it in this repository as a secret with the name `EARTHDATA_TOKEN`, under Settings, Secrets and variables, Actions. It works for about 90 days. Without it the site stays as it is and the job only leaves a note. NASA puts a year online in the first months of the next one, so one fresh token each spring is enough. After saving it, start the job by hand from the Actions tab, under Update the heat by census tract.
+**The job needs a token from NASA**, which is free. Sign in at https://urs.earthdata.nasa.gov, choose Generate Token, and save it in this repository as a secret with the name `EARTHDATA_TOKEN`, under Settings, Secrets and variables, Actions. It works for 60 days. Without it the site stays as it is and the job only leaves a note. NASA puts a year online in the first months of the next one, so one fresh token each spring is enough. After saving it, start the job by hand from the Actions tab, under Update the heat by census tract.
 
 | File | What it does |
 |---|---|
