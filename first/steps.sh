@@ -5,3 +5,4 @@ python heat-waves/tracts/model/squares.py /tmp/heat
 ls -la /tmp/heat
 cp /tmp/heat/squares.npz first/out/
 # again
+# and again
