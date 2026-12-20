@@ -6,10 +6,10 @@ sys.path.insert(0, "heat-waves/tracts/model")
 import days
 from daymet import LEFT, PROJECTION, TOP, fetch, may_first
 f = Path(sys.argv[1]); z = dict(np.load(f / "heat-tracts-squares.npz")); n = np.bincount(z["pair_tract"]); rng = np.random.default_rng(11); pick = rng.choice(np.flatnonzero(n <= 3), 12, replace=False)
-back = pyproj.Transformer.from_crs(PROJECTION, "EPSG:4326", always_xy=True); worst = 0
-for year in (1987, 2016):
+back = pyproj.Transformer.from_crs(PROJECTION, "EPSG:4326", always_xy=True); worst, years = 0, [int(y) for y in sys.argv[2:]] or [1987, 2016]
+for q, year in enumerate(years):
     tracts, v = days.read(f / f"heat-tracts-daily-{year}.zip")
-    for t in pick[:6] if year == 1987 else pick[6:]:
+    for t in np.array_split(pick, len(years))[q]:
         total = 0
         for k in np.flatnonzero(z["pair_tract"] == t):
             s = z["pair_square"][k]; lon, lat = back.transform(LEFT + z["col"][s] * 1000., TOP - z["row"][s] * 1000.)
