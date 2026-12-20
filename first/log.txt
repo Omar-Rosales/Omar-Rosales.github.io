@@ -1,16 +1,23 @@
-The NASA token is there
-2020 tmax 13.8 GB, pieces of (10, 300, 300), read in 26 s, largest difference 0.000 °C, average 29.62
-2020 tmin 14.0 GB, pieces of (10, 300, 300), read in 25 s, largest difference 0.000 °C, average 17.08
-2021 tmax 13.7 GB, pieces of (10, 300, 300), read in 27 s, largest difference 0.000 °C, average 29.31
-2021 tmin 14.0 GB, pieces of (10, 300, 300), read in 27 s, largest difference 0.000 °C, average 17.23
-2022 tmax 13.6 GB, pieces of (10, 300, 300), read in 25 s, largest difference 0.000 °C, average 29.66
-2022 tmin 13.9 GB, pieces of (10, 300, 300), read in 26 s, largest difference 0.000 °C, average 17.25
-2023 tmax 13.6 GB, pieces of (10, 300, 300), read in 25 s, largest difference 0.000 °C, average 29.49
-2023 tmin 13.9 GB, pieces of (10, 300, 300), read in 25 s, largest difference 0.000 °C, average 17.16
-2024 tmax 13.8 GB, pieces of (10, 300, 300), read in 29 s, largest difference 0.000 °C, average 29.76
-2024 tmin 14.1 GB, pieces of (10, 300, 300), read in 24 s, largest difference 0.000 °C, average 17.53
-2025 tmax 13.7 GB, pieces of (10, 300, 300), read in 25 s, largest difference 0.000 °C, average 29.25
-2025 tmin 14.0 GB, pieces of (10, 300, 300), read in 24 s, largest difference 0.000 °C, average 17.24
-/dev/mapper/cow-root  145G   57G   89G  39% /
-Mem:              15           0          12           0           2          14
-4
+total 329468
+drwxr-xr-x  2 runner runner     4096 Dec 20 05:38 .
+drwxrwxrwt 12 root   root       4096 Dec 20 05:38 ..
+-rw-r--r--  1 runner runner 54409376 Dec 20 05:38 heat-tracts-daily-2020.zip
+-rw-r--r--  1 runner runner 54204280 Dec 20 05:38 heat-tracts-daily-2021.zip
+-rw-r--r--  1 runner runner 54099407 Dec 20 05:38 heat-tracts-daily-2022.zip
+-rw-r--r--  1 runner runner 53989638 Dec 20 05:38 heat-tracts-daily-2023.zip
+-rw-r--r--  1 runner runner 53747826 Dec 20 05:38 heat-tracts-daily-2024.zip
+-rw-r--r--  1 runner runner 53958717 Dec 20 05:38 heat-tracts-daily-2025.zip
+-rw-r--r--  1 runner runner 12940134 Dec 20 05:38 heat-tracts-squares.npz
+2020 39049009312 2 squares; largest difference in °F: high 0.050, low 0.049
+2020 21111002800 2 squares; largest difference in °F: high 0.050, low 0.050
+2020 26163536100 3 squares; largest difference in °F: high 0.050, low 0.050
+2021 36005024400 1 squares; largest difference in °F: high 0.050, low 0.050
+2021 27053108000 2 squares; largest difference in °F: high 0.050, low 0.050
+2021 06059087805 3 squares; largest difference in °F: high 0.050, low 0.049
+2023 06001436602 3 squares; largest difference in °F: high 0.049, low 0.050
+2023 48201554904 2 squares; largest difference in °F: high 0.050, low 0.050
+2023 06037602512 1 squares; largest difference in °F: high 0.050, low 0.050
+2025 36005044200 1 squares; largest difference in °F: high 0.050, low 0.050
+2025 06037900611 3 squares; largest difference in °F: high 0.050, low 0.050
+2025 36081011900 1 squares; largest difference in °F: high 0.050, low 0.050
+largest of all: 0.050 °F
