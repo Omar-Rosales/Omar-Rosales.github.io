@@ -62,3 +62,8 @@ def _():
 def _():
     from indice_marginacion import agregar_marginacion
     show(agregar_marginacion(pd.DataFrame({"clave_municipio": ["19039", "20067", "08008"], "anio_dx": [2019, 2012, 2021]}), clave="clave_municipio", anio="anio_dx"))
+@part("heat by tract")
+def _():
+    from heat_by_tract import add_heat, daily_heat
+    births = pd.DataFrame({"tract": ["08059009834", "48201310200", "06037207400", "80045"], "conception": ["2021-10-02", "2022-12-11", "2017-11-30", "2012-01-01"], "birth": ["2022-07-01", "2023-09-05", "2018-08-22", "2012-09-09"]})
+    show(add_heat(births, place="tract", start="conception", end="birth")); show(add_heat(births, place="tract", start="conception", end="birth", rule="summer", level=10, shortest=3)); show(daily_heat(["08059009834"], 2023, 2025).describe().T)
