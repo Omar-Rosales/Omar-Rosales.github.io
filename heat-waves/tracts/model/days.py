@@ -77,7 +77,8 @@ def between(lat, lon, z):
         cells[k], weights[k] = 0, 0
         cells[k, 0] = (lambda m: i[m] * len(lons) + j[m])(((lats[i] - lat[k])**2 + ((lons[j] - lon[k]) * np.cos(np.radians(lat[k])))**2).argmin())
         weights[k, 0], total[k] = 1, 1
-    return cells, weights / total[:, None]
+    best = cells[np.arange(len(cells)), weights.argmax(1)]               # a square without weight is not read
+    return np.where(weights > 0, cells, best[:, None]), weights / total[:, None]
 
 
 def tracts_of(high, low, moist, weights, z, size=200_000):
