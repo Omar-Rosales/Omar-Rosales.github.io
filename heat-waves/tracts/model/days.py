@@ -4,10 +4,8 @@ Temperatures come from Daymet's 1 km squares (daymet.py). The moisture comes fro
 same corrections from airport records, and is drawn smoothly between its squares of about 4 km. The heat index is worked
 out for every 1 km square where people live, and then averaged over the people of each tract.
 
-    python build.py folder 1980 1981       needs folder/squares.npz, writes folder/days/1980.npz and 1981.npz
+    python days.py folder 1980 1981       needs folder/squares.npz, writes folder/days/1980.npz and 1981.npz
 """
-import importlib.util
-import os
 import sys
 import time
 from pathlib import Path
@@ -19,22 +17,10 @@ import pyproj
 from scipy import sparse
 
 HERE = Path(__file__).resolve().parent
-COUNTY = HERE.parents[1] / "model"
-sys.path[:0] = [str(HERE), str(COUNTY)]
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "model")]
+import build as county  # noqa: E402  the county version
 from daymet import LEFT, PROJECTION, SUMMER, TOP, OpenCopy, may_first  # noqa: E402
 from heat import heat_index  # noqa: E402
-
-
-def county_module(name):
-    """A file of the county version. It has a build.py as well, so this one is loaded under another name."""
-    spec = importlib.util.spec_from_file_location(f"county_{name}", COUNTY / f"{name}.py")
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[f"county_{name}"] = module
-    spec.loader.exec_module(module)
-    return module
-
-
-county = county_module("build")
 
 
 def spread(off, lat, lon, at_lat, at_lon, reach=200., pull=.5):

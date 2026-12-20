@@ -16,7 +16,7 @@ import pyproj
 from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parents[1] / "model"), str(HERE.parents[2] / "places" / "model")]
+sys.path[:0] = [str(HERE), str(HERE.parents[2] / "places" / "model"), str(HERE.parents[1] / "model")]
 from blocks import STATES, blocks  # noqa: E402
 from daymet import COLS, HIGH, LEFT, PROJECTION, ROWS, TOP, WIDE, OpenCopy  # noqa: E402
 from places import both_grids  # noqa: E402
