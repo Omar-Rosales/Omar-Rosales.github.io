@@ -1,9 +1,7 @@
-Traceback (most recent call last):
-  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/one_year.py", line 8, in <module>
-    for y in (2012, 2019): days.one_year(y, f, days.OpenCopy())
-                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/tracts/model/days.py", line 113, in one_year
-    moist = vapor(year, r, c, z["moist_lat"][r], z["moist_lon"][c], z["pressure"][r, c])
-  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/tracts/model/days.py", line 48, in vapor
-    raise ValueError(f"sph_{year} has days without data")
-ValueError: sph_2012 has days without data
+2012: 1,738,872 squares, 83,238 tracts, average heat index 85.22, read in 59 s, done in 101 s, 40 MB
+2019: 1,738,872 squares, 83,238 tracts, average heat index 85.16, read in 60 s, done in 102 s, 40 MB
+/dev/root       145G   60G   85G  42% /
+4
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          11           0           2          13
+memory 5.5 GB
