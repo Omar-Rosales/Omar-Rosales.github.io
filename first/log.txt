@@ -1,58 +1,9 @@
-AL 128,366 blocks, 5,024,279 people, 53,517 squares 2 s
-AZ 107,938 blocks, 7,151,502 people, 25,743 squares 3 s
-AR 88,121 blocks, 3,011,524 people, 39,733 squares 4 s
-CA 377,591 blocks, 39,538,223 people, 83,849 squares 7 s
-CO 99,899 blocks, 5,773,714 people, 28,581 squares 8 s
-CT 42,008 blocks, 3,605,944 people, 12,365 squares 8 s
-DE 15,317 blocks, 989,948 people, 4,140 squares 9 s
-DC 4,500 blocks, 689,545 people, 565 squares 9 s
-FL 289,652 blocks, 21,538,187 people, 58,696 squares 12 s
-GA 165,333 blocks, 10,711,908 people, 69,718 squares 13 s
-ID 46,134 blocks, 1,839,106 people, 18,060 squares 14 s
-IL 278,166 blocks, 12,812,508 people, 74,813 squares 17 s
-IN 162,739 blocks, 6,785,528 people, 57,248 squares 18 s
-IA 124,175 blocks, 3,190,369 people, 57,669 squares 19 s
-KS 109,149 blocks, 2,937,880 people, 44,158 squares 21 s
-KY 91,572 blocks, 4,505,836 people, 44,226 squares 22 s
-LA 92,180 blocks, 4,657,757 people, 32,454 squares 23 s
-ME 30,548 blocks, 1,362,359 people, 17,353 squares 24 s
-MD 65,274 blocks, 6,177,224 people, 18,418 squares 24 s
-MA 88,207 blocks, 7,029,917 people, 19,985 squares 26 s
-MI 198,244 blocks, 10,077,331 people, 73,574 squares 27 s
-MN 137,689 blocks, 5,706,494 people, 64,106 squares 29 s
-MS 77,426 blocks, 2,961,279 people, 40,922 squares 30 s
-MO 169,004 blocks, 6,154,913 people, 71,325 squares 31 s
-MT 43,717 blocks, 1,084,225 people, 19,444 squares 32 s
-NE 79,779 blocks, 1,961,504 people, 31,334 squares 33 s
-NV 35,249 blocks, 3,104,614 people, 7,760 squares 34 s
-NH 25,317 blocks, 1,377,529 people, 11,194 squares 34 s
-NJ 113,212 blocks, 9,288,994 people, 19,757 squares 36 s
-NM 56,605 blocks, 2,117,522 people, 18,754 squares 37 s
-NY 230,339 blocks, 20,201,249 people, 76,925 squares 39 s
-NC 174,988 blocks, 10,439,388 people, 67,878 squares 40 s
-ND 40,198 blocks, 779,094 people, 21,766 squares 41 s
-OH 219,669 blocks, 11,799,448 people, 75,196 squares 43 s
-OK 121,826 blocks, 3,959,353 people, 46,951 squares 44 s
-OR 79,081 blocks, 4,237,256 people, 24,599 squares 45 s
-PA 275,023 blocks, 13,002,700 people, 76,243 squares 48 s
-RI 21,382 blocks, 1,097,379 people, 3,239 squares 48 s
-SC 105,469 blocks, 5,118,425 people, 39,763 squares 49 s
-SD 40,766 blocks, 886,667 people, 22,479 squares 50 s
-TN 133,846 blocks, 6,910,840 people, 56,613 squares 51 s
-TX 449,085 blocks, 29,145,505 people, 133,395 squares 55 s
-UT 46,792 blocks, 3,271,616 people, 11,136 squares 56 s
-VT 17,976 blocks, 643,077 people, 10,368 squares 56 s
-VA 117,361 blocks, 8,631,393 people, 49,341 squares 58 s
-WA 111,441 blocks, 7,705,281 people, 32,992 squares 59 s
-WV 51,850 blocks, 1,793,716 people, 23,437 squares 60 s
-WI 144,948 blocks, 5,893,718 people, 62,449 squares 61 s
-WY 22,857 blocks, 576,851 people, 9,182 squares 62 s
-113 pieces of the grid, 11,098,543 squares with data
-people in squares without data: 21,178 of 329,260,619
-left out, with their people: {'12087980100': 11} | moved by 5 km or more: 11
-land heights from oceanwatch.pifsc.noaa.gov (1561, 3571) highest 4121.27001953125
-83,238 tracts, 329,260,608 people, 1,738,872 squares, 1,963,330 pairs; squares in a tract: median 8, from 1 to 480; 109 s
-total 12648
-drwxr-xr-x  2 runner runner     4096 Dec 20 00:51 .
-drwxrwxrwt 12 root   root       4096 Dec 20 00:50 ..
--rw-r--r--  1 runner runner 12940134 Dec 20 00:51 squares.npz
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/first/one_year.py", line 8, in <module>
+    for y in (2012, 2019): days.one_year(y, f, days.OpenCopy())
+                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/tracts/model/days.py", line 113, in one_year
+    moist = vapor(year, r, c, z["moist_lat"][r], z["moist_lon"][c], z["pressure"][r, c])
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/tracts/model/days.py", line 48, in vapor
+    raise ValueError(f"sph_{year} has days without data")
+ValueError: sph_2012 has days without data
