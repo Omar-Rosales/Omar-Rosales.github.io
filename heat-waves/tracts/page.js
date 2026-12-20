@@ -141,7 +141,7 @@ async function start() {
   const open = hash => { const id = hash.slice(1), i = where.get(id.slice(0, 5)); return i === undefined ? null : [i, id.length === 11 ? id : null]; };
   listTool(); const [i, id] = open(location.hash) ?? [where.get(HOME[0]), HOME[1]]; state.county = list[i]; change0(); await choose(i, id, false); $('heat').classList.add('ready');
   addEventListener('hashchange', () => { const to = open(location.hash); if (to) choose(...to, false); });
-  new ResizeObserver(() => { map.draw(); drawTract(); drawSummer(); }).observe($('heat')); document.fonts?.ready.then(() => { forget(); drawTract(); drawSummer(); });
+  new ResizeObserver(() => requestAnimationFrame(() => { map.draw(); drawTract(); drawSummer(); })).observe($('heat')); document.fonts?.ready.then(() => { forget(); drawTract(); drawSummer(); });
 }
 function change0() { const m = $('measure'); m.replaceChildren(...ORDER[state.rule].map(k => option(k, MEASURES[k].name))); m.value = state.measure; $('rulesay').textContent = say.RULES.fixed; }
 takeAlong(heat.files, './dictionary.js', import.meta.url);

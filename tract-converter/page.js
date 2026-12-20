@@ -107,6 +107,6 @@ async function start() {
   for (const b of $('examples').querySelectorAll('button')) b.onclick = () => { brought = null; $('opened').textContent = ''; $('list').value = EXAMPLES[b.value]; read(); };
   $('place').onchange = place; $('kind').onchange = () => { target(); ready(); }; $('to').onchange = ready; $('mode').onchange = () => { columns(); ready(); }; $('region').onchange = ready; $('go').onclick = go; busy('take', () => handOver(fileName(`moved to tracts of ${$('to').value}`, '.csv'), toCsv(result))); $('copy').onclick = () => copyText($('copy'), $('methods'));
   addEventListener('hashchange', () => { const [f, t] = location.hash.slice(1).split('/'), i = where.get(f); if (i !== undefined) { wanted = t ?? null; open(i, false); } });
-  new ResizeObserver(() => { map.draw(); flow(); }).observe($('heat')); await show(); $('heat').classList.add('ready'); document.fonts?.ready.then(() => { forget(); flow(); }); takeAlong(store, './dictionary.js', import.meta.url);
+  new ResizeObserver(() => requestAnimationFrame(() => { map.draw(); flow(); })).observe($('heat')); await show(); $('heat').classList.add('ready'); document.fonts?.ready.then(() => { forget(); flow(); }); takeAlong(store, './dictionary.js', import.meta.url);
 }
 start().catch(failed);

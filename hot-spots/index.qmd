@@ -129,7 +129,7 @@ Your table stays in this browser. The page only asks this website for outlines.
 
 - **Why.** A hot spot shows where something clusters. It does not say what causes it.
 - **Small clusters.** The map knows counties and tracts. A cluster inside one of them stays hidden.
-- **Whether a trend is certain.** The trend test treats the years as independent. With the year before as a neighbor, two years in a row share half of their data. So even where nothing changes, it finds a trend in about 15% of places instead of 5%, and in about 30% with the 2 years before. ArcGIS works the same way. Read “intensifying” and “diminishing” with that in mind.
+- **Whether a trend is certain.** The trend test treats the years as independent. With the year before as a neighbor, two years in a row share half of their data. So even where nothing changes, it finds a trend in about 15% of places instead of 5%, and in about 25% with the 2 years before. ArcGIS works the same way. Read “intensifying” and “diminishing” with that in mind.
 - **Short or small tables.** The patterns need about 10 years and 30 places.
 - **The same answer as ArcGIS in every case.** The rules are the same, but Esri does not publish every detail, such as the level of its trend test. ArcGIS also builds its neighborhoods from distances unless you choose otherwise.
 
