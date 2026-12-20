@@ -1,3 +1,4 @@
 set -e
 mkdir -p first/out
-python first/open_copies.py
+pip install --quiet numpy numcodecs pyproj
+python first/zarr_look.py
