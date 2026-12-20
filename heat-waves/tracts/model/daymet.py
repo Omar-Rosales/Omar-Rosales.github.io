@@ -138,8 +138,8 @@ class Remote(io.RawIOBase):
 
 
 class Nasa:
-    """NASA's own files: one for each variable and year, for all of North America, cut into pieces of single days.
-    Only the pieces with the squares and the summer are read, about a seventh of a file."""
+    """NASA's own files: one for each variable and year, for all of North America, cut into pieces of some days by some
+    squares. Only the pieces with the squares and the summer are read, about a seventh of a file."""
     def __init__(self, base=NASA, token=None):
         self.base, self.token, self.lock, self.signed = base, token or os.environ.get("EARTHDATA_TOKEN", "").strip(), threading.Lock(), {}
 
@@ -193,27 +193,28 @@ class Nasa:
         with h5py.File(Remote(lambda a, b: self.bytes(file, a, b), self.size(file)), "r") as f:
             v, x, y, when = f[variable], f["x"][:], f["y"][:], f["yearday"][:].astype(int)
             assert v.shape == (DAYS, ROWS, COLS) and abs(x[0] - LEFT) < 1 and abs(y[0] - TOP) < 1 and (when == np.arange(1, DAYS + 1)).all(), (v.shape, x[0], y[0], when[[0, -1]])
-            days, high, wide = v.chunks
+            deep, high, wide = v.chunks                  # 10 days by 300 by 300 squares in 2020
             steps = [v.id.get_create_plist().get_filter(k)[0] for k in range(v.id.get_create_plist().get_nfilters())]
-            assert days == 1 and v.dtype == np.dtype("<f4") and set(steps) <= {1, 2}, (v.chunks, v.dtype, steps)
+            assert v.dtype == np.dtype("<f4") and set(steps) <= {1, 2}, (v.chunks, v.dtype, steps)
             none, tile = float(v.fillvalue), row // high * 1000 + col // wide
             order = np.argsort(tile, kind="stable")
             groups = np.split(order, np.flatnonzero(np.diff(tile[order])) + 1)
             jobs = []
-            for d in range(n):
+            for start in range(first // deep * deep, first + n, deep):
                 for k in groups:
                     i, j = divmod(int(tile[k[0]]), 1000)
-                    at = v.id.get_chunk_info_by_coord((first + d, i * high, j * wide))
+                    at = v.id.get_chunk_info_by_coord((start, i * high, j * wide))
                     assert at.filter_mask == 0 and at.size
-                    jobs.append((d, k, at.byte_offset, at.size))
+                    jobs.append((start, k, at.byte_offset, at.size))
 
         def one(job):
-            d, k, start, size = job
-            raw = self.bytes(file, start, start + size - 1)
+            start, k, place, size = job
+            raw = self.bytes(file, place, place + size - 1)
             for step in reversed(steps):
                 raw = zlib.decompress(raw) if step == 1 else np.frombuffer(raw, "u1").reshape(4, -1).T.tobytes()
-            t = np.frombuffer(raw, "<f4").reshape(high, wide)[row[k] % high, col[k] % wide]
-            out[d, k] = np.where(np.isfinite(t) & (t != none) & (t > -200), np.rint(t * 100), -32768)
+            a, b = max(start, first), min(start + deep, first + n)                     # the days of the piece that are wanted
+            t = np.frombuffer(raw, "<f4").reshape(deep, high, wide)[a - start:b - start, row[k] % high, col[k] % wide]
+            out[a - first:b - first, k] = np.where(np.isfinite(t) & (t != none) & (t > -200), np.rint(t * 100), -32768)
         with ThreadPoolExecutor(threads) as pool:
             list(pool.map(one, jobs))
         return out
