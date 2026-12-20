@@ -1,9 +1,82 @@
 [
 {
-"name": "autots-fetch",
+"name": "ats-cpu-2023",
 "pip": "pip",
-"run": "ls -la made",
-"from_run": "50630624266",
-"pattern": "autots-*"
+"run": "LAB_ENSEMBLES=simple,distance,horizontal-max bash first/lab/autots_job.sh 2023 made/ats-cpu-2023.csv 45 cpu 30 180 320"
+},
+{
+"name": "ats-cpu-2024",
+"pip": "pip",
+"run": "LAB_ENSEMBLES=simple,distance,horizontal-max bash first/lab/autots_job.sh 2024 made/ats-cpu-2024.csv 45 cpu 30 180 320"
+},
+{
+"name": "ats-cpu-2025",
+"pip": "pip",
+"run": "LAB_ENSEMBLES=simple,distance,horizontal-max bash first/lab/autots_job.sh 2025 made/ats-cpu-2025.csv 45 cpu 30 180 320"
+},
+{
+"name": "ats-cpu-2026",
+"pip": "pip",
+"run": "LAB_ENSEMBLES=simple,distance,horizontal-max bash first/lab/autots_job.sh 2026 made/ats-cpu-2026.csv 45 cpu 30 180 320"
+},
+{
+"name": "ats-fastpar-2023",
+"pip": "pip",
+"run": "LAB_ENSEMBLES=simple,distance,horizontal-max bash first/lab/autots_job.sh 2023 made/ats-fastpar-2023.csv 30 fast_parallel 20 150 320"
+},
+{
+"name": "ats-fastpar-2024",
+"pip": "pip",
+"run": "LAB_ENSEMBLES=simple,distance,horizontal-max bash first/lab/autots_job.sh 2024 made/ats-fastpar-2024.csv 30 fast_parallel 20 150 320"
+},
+{
+"name": "ats-fastpar-2025",
+"pip": "pip",
+"run": "LAB_ENSEMBLES=simple,distance,horizontal-max bash first/lab/autots_job.sh 2025 made/ats-fastpar-2025.csv 30 fast_parallel 20 150 320"
+},
+{
+"name": "ats-fastpar-2026",
+"pip": "pip",
+"run": "LAB_ENSEMBLES=simple,distance,horizontal-max bash first/lab/autots_job.sh 2026 made/ats-fastpar-2026.csv 30 fast_parallel 20 150 320"
+},
+{
+"name": "ats-fast-every-2023",
+"pip": "pip",
+"run": "bash first/lab/autots_job.sh 2023 made/ats-fast-every-2023.csv 20 fast 10 240 320"
+},
+{
+"name": "ats-fast-every-2024",
+"pip": "pip",
+"run": "bash first/lab/autots_job.sh 2024 made/ats-fast-every-2024.csv 20 fast 10 240 320"
+},
+{
+"name": "ats-fast-every-2025",
+"pip": "pip",
+"run": "bash first/lab/autots_job.sh 2025 made/ats-fast-every-2025.csv 20 fast 10 240 320"
+},
+{
+"name": "ats-fast-every-2026",
+"pip": "pip",
+"run": "bash first/lab/autots_job.sh 2026 made/ats-fast-every-2026.csv 20 fast 10 240 320"
+},
+{
+"name": "ats-superfast-every-2023",
+"pip": "pip",
+"run": "bash first/lab/autots_job.sh 2023 made/ats-superfast-every-2023.csv 5 superfast 5 200 320"
+},
+{
+"name": "ats-superfast-every-2024",
+"pip": "pip",
+"run": "bash first/lab/autots_job.sh 2024 made/ats-superfast-every-2024.csv 5 superfast 5 200 320"
+},
+{
+"name": "ats-superfast-every-2025",
+"pip": "pip",
+"run": "bash first/lab/autots_job.sh 2025 made/ats-superfast-every-2025.csv 5 superfast 5 200 320"
+},
+{
+"name": "ats-superfast-every-2026",
+"pip": "pip",
+"run": "bash first/lab/autots_job.sh 2026 made/ats-superfast-every-2026.csv 5 superfast 5 200 320"
 }
 ]
