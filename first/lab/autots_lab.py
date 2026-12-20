@@ -22,7 +22,6 @@ sys.path[:0] = [str(HERE), str(HERE.parents[1] / "flu-forecast/model")]
 warnings.filterwarnings("ignore")
 
 import forecast as fc      # noqa: E402
-from autots import AutoTS  # noqa: E402
 
 RANGES = [.98, .95, .9, .8, .7, .6, .5, .4, .3, .2, .1]
 MONTHS = (10, 11, 12, 1, 2, 3, 4, 5)
@@ -53,6 +52,7 @@ def quantiles(model, history, ranges=RANGES):
 
 
 def main(hub, year, out, minutes=90, models="all", searches=1):
+    from autots import AutoTS
     places = fc.read_places(hub)
     history = fc.History(fc.read_versions(hub, list(places.index)), places.population)
     versions = [v for v in history.versions if fc.season(v) == year and v + fc.WEEK >= pd.Timestamp("2023-10-14") and (v + fc.WEEK).month in MONTHS]

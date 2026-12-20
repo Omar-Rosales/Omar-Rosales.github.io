@@ -1,25 +1,5 @@
 [
 {
-"name": "autots-2023",
-"pip": "pip",
-"run": "bash first/lab/autots_job.sh 2023 made/autots-2023.csv 90 all 1"
-},
-{
-"name": "autots-2024",
-"pip": "pip",
-"run": "bash first/lab/autots_job.sh 2024 made/autots-2024.csv 90 all 1"
-},
-{
-"name": "autots-2025",
-"pip": "pip",
-"run": "bash first/lab/autots_job.sh 2025 made/autots-2025.csv 90 all 1"
-},
-{
-"name": "autots-2026",
-"pip": "pip",
-"run": "bash first/lab/autots_job.sh 2026 made/autots-2026.csv 90 all 1"
-},
-{
 "name": "chronos-short",
 "pip": "-r flu-forecast/model/requirements.txt chronos-forecasting",
 "run": "python first/lab/chronos_lab.py hub ext/data-raw made/chronos-short.csv short"
