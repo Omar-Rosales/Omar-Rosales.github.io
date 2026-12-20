@@ -6,4 +6,4 @@
 #quarto-content .versus { max-width: 46rem; } #quarto-content .versus :is(th, td) { text-align: left; vertical-align: top; padding-left: 20px; font-weight: 400; } #quarto-content .versus :is(th, td):first-child { padding-left: 0; } #quarto-content .versus tbody th { color: var(--soft); } main section.level2 .scroll { margin-top: 0; }
 /* While a new place loads */
 .heat :is(.answer, #records, .weeks, .mapbox, #mapsay, .paper .one) { transition: opacity .2s; }
-.heat.waiting :is(.answer, #records, .weeks, .mapbox, #mapsay, .paper .one) { opacity: .3; transition-delay: .15s; }
+.heat.late-map :is(.mapbox, #mapsay), .heat.late-numbers :is(.answer, #records, .weeks, .paper .one:first-child), .heat.late-days .paper .one:last-child { opacity: .3; transition-delay: .15s; }
