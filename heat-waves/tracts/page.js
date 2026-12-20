@@ -54,7 +54,7 @@ async function showTract() {
   $('records').textContent = say.records(state.measure, state.rule, values, book.first, book.last);
   fillTable(spans.map(p => p.join(' to ')), [['Days in a heat wave', days], ['Heat waves', some], state.rule === 'fixed' ? ['Hot nights', third] : ['Limit for a hot day, °F', third], ['Days that felt like 100\u00a0°F or more', over]].map(([t, v]) => [t, ...spans.map(p => tenth(average(v, p)))]));
   $('spans').firstElementChild.textContent = 'An average summer'; $('limit').textContent = say.limitText(name, state.rule, limitNow(), state.level, book.baseline, state.year);
-  $('h-summers').textContent = `${MEASURES[state.measure].name} in ${name}`; $('whereis').textContent = full(state.county); drawTract(); await showSummer();
+  $('h-summers').textContent = `${MEASURES[state.measure].name} in ${name}`; $('whereis').textContent = full(state.county); drawTract(); return [showSummer().catch(failed)];       // nobody has to wait for the days
 }
 const barData = () => { const m = MEASURES[state.measure]; return { values: tract.values, first: book.first, year: state.year, floor: m.floor, periods: spans.map((p, i) => ({ from: p[0], to: p[1], average: [tract.then, tract.now][i], text: m.bracket([tract.then, tract.now][i]) })) }; };
 function drawTract() { if (!tract) return; bars = chart('summers', drawSummers, barData(), w => w < 460 ? 270 : 300, `Chart of every summer. ${$('answer').textContent} ${$('records').textContent}`); }
@@ -70,14 +70,15 @@ function drawSummer() {
 }
 
 // ---- choosing ----
-// The numbers of the last place turn pale until those of the new one are there
-let under = 0;
-async function choose(i, ...more) { if (i === undefined) return; under++; $('heat').classList.add('waiting'); try { await goTo(i, ...more); } finally { if (!--under) $('heat').classList.remove('waiting'); } }
-async function goTo(i, id = null, keep = true) {
-  const moved = state.county !== list[i]; years.stop(); state.county = list[i]; $('county').value = full(state.county); tip($('maptip'), '');
-  const s = await heat.state(state.county.fips.slice(0, 2)).catch(failed); if (!s || state.county !== list[i]) return; const mine = s.of(state.county.fips);
+// What still belongs to the last place turns pale until the new numbers are there. Gives back what ends it.
+const loading = {}, pale = name => { const mark = n => $('heat').classList.toggle(`late-${name}`, (loading[name] = (loading[name] ?? 0) + n) > 0); mark(1); return () => mark(-1); };
+async function choose(i, id = null, keep = true) {
+  if (i === undefined) return; const moved = state.county !== list[i], [map, numbers, days] = ['map', 'numbers', 'days'].map(pale); years.stop(); state.county = list[i]; $('county').value = full(state.county); tip($('maptip'), '');
+  const s = await heat.state(state.county.fips.slice(0, 2)).catch(failed); if (!s || state.county !== list[i]) return [map, numbers, days].forEach(end => end()); const mine = s.of(state.county.fips);
   state.tract = id && s.find(id) >= 0 ? id : s.ids[mine.reduce((a, b) => s.people[b] > s.people[a] ? b : a)];       // without a tract, the one with the most people
-  if (keep) history.replaceState(null, '', `#${id ? state.tract : state.county.fips}`); await Promise.all([moved || !loaded ? showCounty() : drawMap(), showTract()]).catch(failed);
+  if (keep) history.replaceState(null, '', `#${id ? state.tract : state.county.fips}`);
+  const tract = showTract().finally(numbers); tract.then(d => d?.[0]).catch(() => {}).finally(days);
+  await Promise.all([(moved || !loaded ? showCounty() : Promise.resolve(drawMap())).finally(map), tract]).catch(failed);
 }
 function setYear(year, moving) { state.year = year; drawMap(); drawTract(); if (!moving) showSummer(); }
 function change() {
