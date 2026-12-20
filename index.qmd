@@ -82,7 +82,7 @@ include-in-header:
 <div class="band sea tryit"><div class="wrap head"><h2>Free tools</h2><a class="more" href="tools.qmd">All tools, data and code</a></div><div class="wrap">
 <div>
 <h3>See how often heat waves come now</h3>
-<p>The heat wave finder has every heat wave since 1979 for any county in the lower 48 states, and on a finer grid for 83,000 census tracts. It can also add heat to your own list of places and dates, for a study of births, hospital visits or deaths.</p>
+<p>The heat wave finder has every heat wave since 1979 for any county in the lower 48 states, and a second version for 83,000 census tracts on a grid of 1&nbsp;kilometer. It can also add heat to your own list of places and dates, for a study of births, hospital visits or deaths.</p>
 <p class="actions"><a class="btn-main" href="heat-waves/index.html">Open the heat wave finder</a></p>
 </div>
 {{< include templates/heat-maps.html >}}

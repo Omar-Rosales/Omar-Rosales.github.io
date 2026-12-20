@@ -30,13 +30,13 @@ jobs:
       years: ${{ steps.years.outputs.years }}
     steps:
       - uses: actions/checkout@v7
+      - run: pip install --quiet numpy
       - id: years
         if: inputs.years != 'files'
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
           WANTED: ${{ inputs.years }}
         run: |
-          pip install --quiet numpy
           last=$(gh release view heat-tracts --json assets --jq '[.assets[].name | capture("daily-(?<y>[0-9]+)").y] | max')
           python3 heat-waves/tracts/model/plan.py "$last" "$WANTED" >> "$GITHUB_OUTPUT"
 
@@ -56,11 +56,11 @@ jobs:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: heat-waves/tracts/model/requirements.txt
+      - run: pip install --quiet -r heat-waves/tracts/model/requirements.txt
       - name: Work out the summer
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
         run: |
-          pip install --quiet -r heat-waves/tracts/model/requirements.txt
           mkdir -p /tmp/heat && gh release download heat-tracts -p heat-tracts-squares.npz -D /tmp/heat
           python heat-waves/tracts/model/days.py /tmp/heat ${{ matrix.year }}
           gh release upload heat-tracts /tmp/heat/heat-tracts-daily-*.zip --clobber
