@@ -49,11 +49,11 @@ async function showTract() {
   const key = tractKey(), id = state.tract, st = id.slice(0, 2), s = await heat.state(st), i = s.find(id), get = async m => (await heat.layer(st, fileOf(m, settings()))).row(i).map(v => threeOrMore(v, m));
   const last = state.rule === 'fixed' ? 'night' : 'limit', [values, days, some, third, over, limit] = await Promise.all([state.measure, 'days', 'waves', last, 'over-100', 'limit'].map(get)); if (key !== tractKey()) return;
   const average = (v, [a, b]) => mean(v.slice(a - book.first, b - book.first + 1)), [then, now] = spans.map(p => average(values, p)); tract = { key, values, then, now, limit };
-  const name = tractTitle(id), title = name[0].toUpperCase() + name.slice(1);
-  $('answer').innerHTML = say.answer(title, state.measure, state.rule, { then, now, spans }).replace(/(From June to August the heat index of |The limit for a hot day in |A day is hot in )C/, '$1c');
+  const name = tractTitle(id);
+  $('answer').innerHTML = say.answer(name, state.measure, state.rule, { then, now, spans });
   $('records').textContent = say.records(state.measure, state.rule, values, book.first, book.last);
   fillTable(spans.map(p => p.join(' to ')), [['Days in a heat wave', days], ['Heat waves', some], state.rule === 'fixed' ? ['Hot nights', third] : ['Limit for a hot day, °F', third], ['Days that felt like 100\u00a0°F or more', over]].map(([t, v]) => [t, ...spans.map(p => tenth(average(v, p)))]));
-  $('spans').firstElementChild.textContent = 'An average summer'; $('limit').textContent = say.limitText(name, state.rule, limitNow(), state.level, state.shortest, state.year);
+  $('spans').firstElementChild.textContent = 'An average summer'; $('limit').textContent = say.limitText(name, state.rule, limitNow(), state.level, book.baseline, state.year);
   $('h-summers').textContent = `${MEASURES[state.measure].name} in ${name}`; $('whereis').textContent = full(state.county); drawTract(); await showSummer();
 }
 const barData = () => { const m = MEASURES[state.measure]; return { values: tract.values, first: book.first, year: state.year, floor: m.floor, periods: spans.map((p, i) => ({ from: p[0], to: p[1], average: [tract.then, tract.now][i], text: m.bracket([tract.then, tract.now][i]) })) }; };
@@ -65,7 +65,7 @@ async function showSummer() {
 const dayData = () => ({ ...summer, limit: limitNow(), level: state.level, shortest: state.shortest, limitText: `Hot over ${Math.round(limitNow())} °F`, lengthText: n => count(n, 'day') });
 function drawSummer() {
   if (!summer || summer.key !== summerKey() || !tract) return; const { year, level, shortest } = state, has = b => summer.flags.reduce((a, f) => a + (f & b ? 1 : 0), 0), runs = waves(summer.flags, HOT[level], shortest);
-  $('h-days').textContent = `The summer of ${year}, day by day`; $('daysay').textContent = summerText(year, runs, has(HOT[level]), has(NIGHT[level]), SUMMER); $('limit').textContent = say.limitText(tractTitle(state.tract), state.rule, limitNow(), level, shortest, year);
+  $('h-days').textContent = `The summer of ${year}, day by day`; $('daysay').textContent = summerText(year, runs, has(HOT[level]), has(NIGHT[level]), SUMMER); $('limit').textContent = say.limitText(tractTitle(state.tract), state.rule, limitNow(), level, book.baseline, year);
   sticks = chart('days', drawDays, dayData(), w => w < 460 ? 300 : 320, `Chart of the summer of ${year} in ${tractTitle(state.tract)}. ${$('daysay').textContent}`);
 }
 
@@ -91,9 +91,9 @@ $('days').onpointermove = $('days').onpointerdown = e => { const d = sticks?.fin
 $('days').onpointerleave = leave($('daytip'));
 
 // ---- files to take along ----
-const about = () => say.definition(state.rule, state.level, state.shortest, limitNow()), ofTract = () => `${tractTitle(state.tract)}, ${full(state.county)}`, there = () => tract?.key === tractKey(), dayThere = () => there() && summer?.key === summerKey();
-busy('savesummers', () => caughtUp(there, () => picture(drawSummers, barData(), { title: `${MEASURES[state.measure].name} in ${ofTract()}`, about: ['mean', 'over-100', 'highest'].includes(state.measure) ? (state.measure === 'mean' ? 'The highest heat index of each day, averaged over June, July and August.' : 'Every summer from May to September, by the highest heat index of each day.') : about(), source: say.SOURCE(book.last) }, `${MEASURES[state.measure].name} tract ${state.tract}`)));
-busy('savedays', () => caughtUp(dayThere, () => picture(drawDays, dayData(), { title: `The summer of ${state.year} in ${ofTract()}`, about: `${$('daysay').textContent} Each line runs from the low of the night to the highest heat index of the day.`, marks: [[COLORS.WAVE, 'Day in a heat wave'], [COLORS.HOTTER, 'Hot day on its own'], [COLORS.OTHER, 'Other day'], [COLORS.NIGHTS, 'Hot night']], source: say.SOURCE(book.last) }, `summer ${state.year} tract ${state.tract}`)));
+const about = () => say.definition(state.rule, state.level, state.shortest, limitNow(), book.baseline), ofTract = () => `${tractTitle(state.tract)}, ${full(state.county)}`, there = () => tract?.key === tractKey(), dayThere = () => there() && summer?.key === summerKey();
+busy('savesummers', () => caughtUp(there, () => picture(drawSummers, barData(), { title: `${MEASURES[state.measure].name} in ${ofTract()}`, about: ['mean', 'over-100', 'highest'].includes(state.measure) ? (state.measure === 'mean' ? 'The highest heat index of each day, averaged over June, July and August.' : 'Every summer from May to September, by the highest heat index of each day.') : about(), source: say.SOURCE(book) }, `${MEASURES[state.measure].name} tract ${state.tract}`)));
+busy('savedays', () => caughtUp(dayThere, () => picture(drawDays, dayData(), { title: `The summer of ${state.year} in ${ofTract()}`, about: `${$('daysay').textContent} Each line runs from the low of the night to the highest heat index of the day.`, marks: [[COLORS.WAVE, 'Day in a heat wave'], [COLORS.HOTTER, 'Hot day on its own'], [COLORS.OTHER, 'Other day'], [COLORS.NIGHTS, 'Hot night']], source: say.SOURCE(book) }, `summer ${state.year} tract ${state.tract}`)));
 const FIELDS = [['heat_index_mean', 'mean'], ['heat_index_highest', 'highest'], ['days_90', 'over-90'], ['days_100', 'over-100'], ['hot_day_limit', 'limit'], ['heat_waves', 'waves'], ['heat_wave_days', 'days'], ['longest_heat_wave', 'longest']];
 // Every tract of the county with every summer, by the rule that is chosen
 busy('savecounty', async () => {
@@ -107,14 +107,14 @@ const before = () => Math.min(365, Math.max(0, Math.round(+$('before').value) ||
 function listTool() {
   new ListTool({
     when: 'date', options: ['end', 'before', 'hotrule', 'hotness', 'length'], file: 'list-with-heat.csv', only: ['2020', '2010', '2000', 'zip'],
-    example: 'id,tract,conception,birth\n1,08059009834,2011-10-02,2012-07-01\n2,08059012060,2012-06-20,2013-03-14\n3,08031004107,2011-09-01,2012-05-28\n4,48201311500,2010-12-11,2011-09-05\n5,06037207400,2017-11-30,2018-08-22\n6,04013107500,2016-10-15,2017-07-09',
+    example: 'id,tract,conception,birth\n1,08059009834,2011-10-02,2012-07-01\n2,08059012060,2012-06-20,2013-03-14\n3,08031004404,2011-09-01,2012-05-28\n4,48201310200,2010-12-11,2011-09-05\n5,06037207400,2017-11-30,2018-08-22\n6,04013107500,2016-10-15,2017-07-09',
     need: 'Every row needs a Census code or a ZIP code: 11 digits for a tract, 12 for a block group, 5 for a ZIP code. For county codes, use the county version.', columns: () => COLUMNS,
     changed: () => { $('window').hidden = $('end').value !== ''; },
     run: ({ rows, way, say: tell }) => addHeat({ rows, way, ...settings(), before: $('end').value === '' ? before() : 0, heat, toTracts, tell }),
     head: () => ['Tract', 'Days', 'In summer', 'Mean', 'Highest', 'Hot days', 'Heat waves', 'Days in one'], preview: r => [r.id, r.heat.days, r.heat.summerDays, r.cells[3] && `${Math.round(+r.cells[3])} °F`, r.cells[4] && `${Math.round(+r.cells[4])} °F`, r.heat.hotDays, r.heat.waves, r.heat.waveDays],
     summary: good => { const n = good.filter(r => r.heat.waves).length; return `${n === good.length && n > 1 ? 'All of them' : n ? n.toLocaleString('en-US') : 'None'} had at least one heat wave day.`; },
     remark: good => { const n = good.filter(r => !r.heat.summerDays).length; return n ? `${count(n, 'period')} had no day from May to September, so ${n === 1 ? 'it has' : 'they have'} no heat index.` : ''; },
-    methods: ({ way }) => say.methods({ way, ...settings(), before: before(), periods: $('end').value !== '', first: book.first, last: book.last }),
+    methods: ({ way }) => say.methods({ way, ...settings(), before: before(), periods: $('end').value !== '', first: book.first, last: book.last, base: book.baseline }),
   });
   for (const o of document.querySelectorAll('[data-like]')) { const then = o.onchange; o.onchange = e => { state[o.dataset.like] = o.dataset.like === 'rule' ? o.value : +o.value; change(); then?.(e); }; }
 }
@@ -124,7 +124,7 @@ async function start() {
   if (tooOld()) { $('answer').textContent = 'This browser is too old to open the numbers. Any browser from 2023 or later can.'; return; }
   const [b, c] = await Promise.all([heat.start(), counties()]); book = b; const here = new Set(book.states);
   list = c.ids.flatMap((fips, i) => here.has(fips.slice(0, 2)) ? [{ fips, name: c.names[i], people: c.people[i], state: STATES[fips.slice(0, 2)][0], stateName: STATES[fips.slice(0, 2)][1] }] : []); where = new Map(list.map((x, i) => [x.fips, i]));
-  spans = [[book.first, book.first + 19], [book.last - 19, book.last]]; state.year = book.last; for (const e of document.querySelectorAll('[data-first]')) e.textContent = book.first; for (const e of document.querySelectorAll('[data-last]')) e.textContent = book.last;
+  spans = [[book.first, book.first + 19], [book.last - 19, book.last]]; state.year = book.last; for (const e of document.querySelectorAll('[data-first]')) e.textContent = book.first; for (const e of document.querySelectorAll('[data-last]')) e.textContent = book.last; for (const e of document.querySelectorAll('[data-base]')) e.textContent = book.baseline.join(' to ');
   map = new TractMap($('map'), v => v === undefined ? NOBODY : color(v)); $('scale').firstElementChild.style.background = ramp; years = new Years(Array.from({ length: book.years }, (_, i) => book.first + i), state.year, setYear);
   const finder = new Finder($('county'), $('options'), { items: list.map(x => ({ name: x.name, more: x.stateName, also: x.state, weight: x.people })), choose: i => choose(i), now: () => full(state.county), none: 'No county with this name in the lower 48 states', code: async q => {
     if (q.length === 11) { const s = here.has(q.slice(0, 2)) && await heat.state(q.slice(0, 2)), i = where.get(q.slice(0, 5)); return s && s.find(q) >= 0 ? [[i, `Census tract ${tractName(q)}`, q]] : []; } if (q.length !== 5) return [];
@@ -140,4 +140,11 @@ async function start() {
 }
 function change0() { const m = $('measure'); m.replaceChildren(...ORDER[state.rule].map(k => option(k, MEASURES[k].name))); m.value = state.measure; $('rulesay').textContent = say.RULES.fixed; }
 takeAlong(heat.files, './dictionary.js', import.meta.url);
+// The daily table of one summer
+async function daily() {
+  const sizes = await heat.files.json('downloads.json'), pick = $('dailyyear'), link = $('dailyfile'), list = Object.keys(sizes).filter(k => k.startsWith('heat-tracts-daily-')).map(k => k.slice(-4)).sort().reverse();
+  const show = () => { const name = `heat-tracts-daily-${pick.value}`; link.href = `https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/heat-tracts/${name}.zip`; $('dailysize').textContent = `${Math.round(sizes[name] / 1e6)} MB`; };
+  pick.replaceChildren(...list.map(y => option(y, y))); pick.onchange = show; show();
+}
+daily().catch(console.error);
 start().catch(failed);

@@ -9,6 +9,7 @@ project:
     - "trend-charts/index.qmd"
     - "flu-forecast/index.qmd"
     - "heat-waves/index.qmd"
+    - "heat-waves/tracts/index.qmd"
     - "deprivation-index/index.qmd"
     - "smoke-days/index.qmd"
     - "light-at-night/index.qmd"
@@ -35,6 +36,7 @@ project:
     - heat-waves/*.js
     - heat-waves/map.json
     - heat-waves/data/**
+    - heat-waves/tracts/*.js
     - deprivation-index/*.js
     - deprivation-index/data/**
     - places/*.js

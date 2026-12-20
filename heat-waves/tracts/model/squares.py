@@ -3,7 +3,7 @@
 Every census block with people is tied to the square around its middle. A tract is then the average of its squares, and
 each square counts as much as the people of the tract who live in it.
 
-    python squares.py folder        writes folder/squares.npz
+    python squares.py folder        writes folder/heat-tracts-squares.npz
 """
 import sys
 import time
@@ -76,7 +76,7 @@ def main(folder):
     tract = people.index.get_indexer(d.tract)
     order = np.argsort(which, kind="stable")
     _, moist, pressure = both_grids()
-    np.savez_compressed(folder / "squares.npz", tracts=np.array(list(people.index), "U11"), people=people.values.astype("i4"), row=squares.row.values.astype("i2"), col=squares.col.values.astype("i2"),
+    np.savez_compressed(folder / "heat-tracts-squares.npz", tracts=np.array(list(people.index), "U11"), people=people.values.astype("i4"), row=squares.row.values.astype("i2"), col=squares.col.values.astype("i2"),
                         pair_square=which[order].astype("i4"), pair_tract=tract[order].astype("i4"), pair_share=d.share.values[order].astype("f4"),
                         moist_has=moist[0], moist_lat=moist[1], moist_lon=moist[2], pressure=pressure.astype("f4"))
     n = d.groupby("tract").size()

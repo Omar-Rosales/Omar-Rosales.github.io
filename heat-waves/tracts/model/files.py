@@ -10,7 +10,7 @@ There are two ways to say which days are hot, and every file has both:
 
 A heat wave is two or three hot days in a row, or more. Hot nights work in the same two ways with the low of the day.
 
-    python files.py folder out       reads folder/heat-tracts-daily-*.parquet and folder/squares.npz
+    python files.py folder out       reads folder/heat-tracts-daily-*.zip and folder/heat-tracts-squares.npz
 """
 import csv
 import gzip
@@ -26,9 +26,10 @@ import numpy as np
 from scipy.sparse.csgraph import breadth_first_order, minimum_spanning_tree
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parents[1] / "model")]
-from days import read  # noqa: E402
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "model"), str(HERE.parents[2] / "places")]
+from days import ALSO, SOURCES, read  # noqa: E402
 from heat import heat_waves  # noqa: E402
+from share import dictionary, write_zip  # noqa: E402
 
 BASE = range(1991, 2021)
 SUMMER, JUNE, SEPTEMBER = 153, 31, 123               # days from May 1: the pilot's summer is June 1 to August 31
@@ -111,6 +112,24 @@ def _days_file(job):
     return path.stat().st_size
 
 
+NAME = "heat-tracts-by-summer"
+COLUMNS = [("tract", "The Census code of the tract. The first two digits are the state, and the first five the county.", "text with 11 digits", "tracts of the 2020 census"),
+           ("summer", "The year of the summer.", "year", "1980 or later"),
+           ("heat_index_mean", "The highest heat index of each day, averaged over June, July and August.", "°F", ""),
+           ("heat_index_highest", "The highest heat index of the summer.", "°F", "whole degrees"),
+           ("days_90", "Days from May to September with a heat index of 90 °F or more.", "days", "0 to 153"),
+           ("days_100", "Days from May to September with a heat index of 100 °F or more.", "days", "0 to 153"),
+           ("hot_days", "Days from May to September when the heat index went over hot_day_limit_f.", "days", "0 to 153"),
+           ("hot_nights", "Days from May to September when the lowest temperature stayed over hot_night_limit_f.", "days", "0 to 153"),
+           ("heat_waves", "How many heat waves there were. A heat wave is two or more hot days in a row.", "count", "0 or more"),
+           ("heat_wave_days", "Hot days that were part of a heat wave.", "days", "0 to 153"),
+           ("longest_heat_wave", "The length of the longest heat wave. It is 0 in a summer without one.", "days", "0, or 2 to 153"),
+           ("hot_day_limit_f", "The limit for a hot day in this tract. Only 5% of its days from May to September, 1991 to 2020, had a higher heat index. It is the same in every year.", "°F", "one for each tract"),
+           ("hot_night_limit_f", "The limit for a hot night in this tract, worked out in the same way from the lowest temperature of each day.", "°F", "one for each tract"),
+           ("own_limit_f", "The limit for a hot day in this summer alone. Only 5% of its days from June to August had a higher heat index.", "°F", "one for each tract and summer"),
+           ("own_heat_waves", "How many heat waves there were by that limit.", "count", "0 to 2"),
+           ("own_heat_wave_days", "Hot days by that limit that were part of a heat wave.", "days", "0 to 5"),
+           ("own_longest_heat_wave", "The length of the longest heat wave by that limit.", "days", "0, or 2 to 5")]
 HEAD = ["tract", "summer", "heat_index_mean", "heat_index_highest", "days_90", "days_100", "hot_days", "hot_nights", "heat_waves", "heat_wave_days", "longest_heat_wave", "hot_day_limit_f", "hot_night_limit_f",
         "own_limit_f", "own_heat_waves", "own_heat_wave_days", "own_longest_heat_wave"]
 
@@ -130,9 +149,9 @@ def _summer_table(job):
 def main(folder, out):
     folder, out, began = Path(folder), Path(out), time.time()
     say = lambda *text: print(*text, f"({time.time() - began:.0f} s)", flush=True)
-    z = np.load(folder / "squares.npz")
+    z = np.load(folder / "heat-tracts-squares.npz")
     tracts, people = [str(t) for t in z["tracts"]], z["people"].astype(float)
-    files = {int(p.stem.rsplit("-", 1)[1]): p for p in folder.glob("heat-tracts-daily-*.parquet")}
+    files = {int(p.stem.rsplit("-", 1)[1]): p for p in folder.glob("heat-tracts-daily-*.zip")}
     years = sorted(files)
     assert years == list(range(years[0], years[-1] + 1)) and set(BASE) - {2020} <= set(years), years
     heat, low = np.empty((len(years), SUMMER, len(tracts)), "i2"), np.empty((len(years), SUMMER, len(tracts)), "i2")
@@ -190,10 +209,15 @@ def main(folder, out):
         total += sum(w.result() for w in waiting)
         say(f"{len(groups):,} files of days, {total / 1e6:.0f} MB")
         tables = pool.map(_summer_table, ((y, tracts, {k: table[k][:, i] for k in LAYERS}, (fixed[0][0], fixed[1][0])) for i, y in enumerate(years)))
-        with zipfile.ZipFile(out / "summers.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as f:
-            for year, text in tables:
-                f.writestr(f"heat-tracts-{year}.csv", text)
-    say(f"tables, {(out / 'summers.zip').stat().st_size / 1e6:.0f} MB")
+        tables = {f"{NAME}-{year}.csv": ("the data", text) for year, text in tables}
+    lines = tables[f"{NAME}-2012.csv"][1].decode().split("\n")
+    example = dict(zip(HEAD, next(x for x in lines if x.startswith("08031004404")).split(",")))
+    size = write_zip(out / f"{NAME}.zip", tables, dictionary([(c, m.replace("1991 to 2020", f"{years[base[0]]} to {years[base[-1]]}"), u, v) for c, m, u, v in COLUMNS], example), title=f"Heat waves by census tract, {years[0]} to {years[-1]}", about=[f"How hot every summer from {years[0]} to {years[-1]} was in {len(tracts):,} census tracts of the lower 48 states and D.C. One row is one tract in one summer.", "Hot days are counted in two ways. Columns that begin with own_ use a limit that is new in each summer. All others use one limit for all years."],
+                     know=["Each tract is compared with itself. To compare places by the same number, use heat_index_mean, days_90, days_100 or heat_index_highest.", "Hot days with the limit for all years count from May to September. Those with the limit of the summer count from June to August, and every summer gets about five of them.",
+                           "To see how heat changed over the decades, the county version is better, because its temperatures are corrected for changes in instruments.", "The tracts are those of 2020, also for earlier years. Connecticut has its eight old counties."],
+                     sources=SOURCES, path="heat-waves/tracts/", codes=["tract"], also=ALSO)
+    (out / "site" / "downloads.json").write_text(json.dumps({NAME: size, **{f"heat-tracts-daily-{y}": files[y].stat().st_size for y in years}}))
+    say(f"tables, {size / 1e6:.0f} MB")
     with zipfile.ZipFile(out / "heat-tracts-site.zip", "w", zipfile.ZIP_STORED) as f:
         for p in sorted((out / "site").rglob("*")):
             if p.is_file():

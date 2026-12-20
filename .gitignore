@@ -7,3 +7,6 @@ node_modules/
 
 **/*.quarto_ipynb
 __pycache__/
+
+# The heat by census tract is too large for the repository. publish.yml gets it from the release heat-tracts.
+heat-waves/tracts/data

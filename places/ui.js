@@ -32,12 +32,12 @@ export const leave = note => e => { clearTimeout(note.later); if (e.pointerType 
 // items: [{ name, more, weight }]. code(text) gives [[place in items, text]] for a number that somebody types, and may take time.
 export class Finder {
   constructor(input, list, { items, code, choose, now, none = W.noName }) {
-    Object.assign(this, { input, list, items, code, choose, now, none }); this.names = items.map(c => plain(`${c.name} ${c.more} ${c.also ?? ''}`).split(' ')); this.firsts = items.map(c => plain(c.name)); this.shown = []; this.active = -1;
+    Object.assign(this, { input, list, items, code, choose, now, none }); this.names = items.map(c => plain(`${c.name} ${c.more} ${c.also ?? ''}`).split(' ')); this.firsts = items.map(c => plain(c.name)); this.states = items.map(c => plain(c.also ?? '')); this.shown = []; this.active = -1;
     input.oninput = () => this.suggest(); input.onkeydown = e => this.keys(e); input.onfocus = () => input.select(); input.onclick = () => { if (list.hidden) setTimeout(() => input.select()); }; input.onblur = () => { this.close(); input.value = now(); };
   }
   async search(text) {
     const q = plain(text); if (!q) return []; if (/^\d{3,}$/.test(q)) return this.code(q);
-    const words = q.split(' '), hits = []; this.names.forEach((parts, i) => { if (words.every(w => parts.some(p => p.startsWith(w)))) hits.push([this.firsts[i] === q ? 0 : this.firsts[i].startsWith(q) ? 1 : this.firsts[i].startsWith(words[0]) ? 2 : 3, -this.items[i].weight, i]); });
+    const words = q.split(' '), hits = []; this.names.forEach((parts, i) => { if (words.every(w => parts.some(p => p.startsWith(w)))) hits.push([words.length > 1 && this.states[i] && words.at(-1) === this.states[i] ? -1 : this.firsts[i] === q ? 0 : this.firsts[i].startsWith(q) ? 1 : this.firsts[i].startsWith(words[0]) ? 2 : 3, -this.items[i].weight, i]); });   // Jefferson CO means Colorado
     return hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 8).map(h => [h[2], this.items[h[2]].more]);
   }
   close() { this.list.hidden = true; this.input.setAttribute('aria-expanded', 'false'); this.input.removeAttribute('aria-activedescendant'); this.active = -1; }

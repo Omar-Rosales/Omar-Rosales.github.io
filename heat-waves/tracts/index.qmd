@@ -124,11 +124,35 @@ include-in-header:
 
 ## When to use this version
 
-TEXT-GAIN
+The method is the same in both versions, and each one is better at something.
+
+```{=html}
+<div class="scroll"><table class="plain versus">
+<thead><tr><td></td><th scope="col">Counties</th><th scope="col">Census tracts</th></tr></thead>
+<tbody>
+<tr><th scope="row">Grid</th><td>Squares of about 3 miles</td><td>Squares of 1 kilometer</td></tr>
+<tr><th scope="row">Summers</th><td>1979 to this week</td><td><span data-first>1980</span> to <span data-last>2025</span></td></tr>
+<tr><th scope="row">New numbers</th><td>Every week in summer</td><td>Once a year</td></tr>
+<tr><th scope="row">Limit for a hot day</th><td>The same every year</td><td>The same every year, or new each summer</td></tr>
+<tr><th scope="row">Best for</th><td>Change over the decades, and this week</td><td>Differences inside a county</td></tr>
+</tbody>
+</table></div>
+```
+
+The finer grid matters most where the land is uneven or the sea is near. On an average summer day, the hottest and the coolest tract of Los Angeles County are 26\ °F apart. In Jefferson County, Colorado, it is 13\ °F. But half of all Americans live in a county where the tracts differ by 2\ °F or less, and Harris County, where Houston is, is one of them. There the county version does nearly as well.
 
 ## Download the data {#download}
 
-DOWNLOADS
+Every zip file has the data, a data dictionary that explains every column, and a read-me.
+
+```{=html}
+<ul class="files" id="files">
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/heat-tracts/heat-tracts-by-summer.zip" data-file="heat-tracts-by-summer">Every census tract, by summer</a> <span></span></li>
+</ul>
+<p class="daily"><label for="dailyyear">Every census tract, by day, in the summer of</label> <select id="dailyyear"><option>2019</option></select> <a class="more" id="dailyfile" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/heat-tracts/heat-tracts-daily-2019.zip">Download</a> <span class="soft" id="dailysize"></span></p>
+<p>The daily table of one summer has 12.7 million rows, with the heat index, the high, the low and the humidity. It is a Parquet file, which R and Python can read and Excel cannot.</p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+```
 
 ## How it works
 
@@ -140,20 +164,44 @@ DOWNLOADS
 
 ### Two limits for a hot day
 
-- **The same every year.** A day is hot when its heat index goes over a limit that only 5% of the tract's summer days went over from 1991 to 2020. Summer runs from May 1 to September 30. This is the rule of the county version, and it shows whether heat waves become more common.
+- **The same every year.** A day is hot when its heat index goes over a limit that only 5% of the tract's summer days went over from [1991 to 2020]{data-base=""}. Summer runs from May 1 to September 30. This is the rule of the county version, and it shows whether heat waves become more common.
 - **New each summer.** A day is hot when it is among the hottest 5% of that year's days from June 1 to August 31. This is the rule of my [Houston pilot](../../projects/houston-heat.qmd). It finds the hottest stretches of each summer, also in a mild one. Every summer gets about five hot days, so it can't show whether heat waves become more common.
 
 Two hot days in a row make a heat wave. Hot nights work in the same two ways, with the lowest temperature of the day.
 
-One step is different from the pilot. The pilot worked out the humidity from the low of the day, and TEXT-PILOT
+One step is different from the pilot. It worked out the humidity from the low of the day, which is a common shortcut. That makes the air too humid, above all in dry places. At the Phoenix airport, a typical summer day came out 27\ °F too hot. This version takes the humidity from gridMET instead.
 
 ## How it was checked
 
-TEXT-CHECK
+**At airports.** Airports measure heat and humidity every hour. The table has 283,000 days from May to September, 2010 to 2025, that felt like 80\ °F or more at 182 airports. Each airport was left out of the correction of the humidity.
+
+```{=html}
+<table class="plain">
+<thead><tr><th scope="col">Heat index</th><th scope="col">This version</th><th scope="col">County version</th></tr></thead>
+<tbody>
+<tr><th scope="row">Within 3&nbsp;°F of the airport</th><td>82% of days</td><td>80%</td></tr>
+<tr><th scope="row">Within 5&nbsp;°F</th><td>95% of days</td><td>94%</td></tr>
+<tr><th scope="row">On days that felt like 100&nbsp;°F or more</th><td>1.2&nbsp;°F too low</td><td>1.4&nbsp;°F too low</td></tr>
+</tbody>
+</table>
+```
+
+**Away from weather stations.** Daymet uses the thermometers of these airports, so they make it look better than it is elsewhere. [Its authors](https://doi.org/10.1038/s41597-021-00973-0) tested it by leaving out one weather station at a time. Across North America, the daily high was then off by 2.7\ °F on average, and the daily low by 3.2\ °F.
+
+**Over the years.** At 39 airports with records since 1980, the number of hot days goes up and down with the airports' own records from summer to summer, with a correlation of 0.98. From 1980 to 1998 this version has 7.1 hot days per summer and the airports have 7.8. From 2006 to 2025 it is 9.3 and 9.1.
+
+**Against a second version.** The page and the Python version are tested against each other each time the site is updated.
 
 ## What it cannot tell you
 
-TEXT-LIMITS
+- **The heat of a single block.** Daymet works out the temperature between weather stations, from their distance and from the height of the land. It does not see streets, trees or roofs. The map shows coasts, hills and valleys, but not the heat island of a city.
+- **How much hotter it has become.** NOAA corrects the temperatures of the county version for changes in instruments, and Daymet does that only in part. The average American had 7.0 hot days per summer from 1980 to 1999 and 7.4 from 2000 to 2019 in the county version. Here it is 7.8 and 7.4. For change over the decades, use the county version.
+- **The rest of the year.** Only May to September have numbers.
+- **Sun and wind.** The heat index is for the shade.
+- **What people felt.** It is the heat outdoors where they live. Homes, cooling and work can make it very different.
+- **Alaska, Hawaii and Puerto Rico.** The humidity does not cover them.
+
+The tracts are those of the 2020 census, also for earlier years. Codes of older censuses are matched to the tract of 2020 where most of their people live now, and ZIP codes to the tract where most of their people live.
 
 ## I can fit this to your data {#adapt}
 
@@ -183,7 +231,7 @@ births = add_heat(births, place="tract", start="conception", end="birth")
 births = add_heat(births, place="tract", start="conception", end="birth", rule="summer")
 
 # Every day of three summers in two tracts
-days = daily_heat(["08059009834", "08031004107"], 2022, 2024)
+days = daily_heat(["08059009834", "08031004404"], 2022, 2024)
 ```
 
 It downloads the heat files of the counties in your table, and nothing about your table leaves your computer.
