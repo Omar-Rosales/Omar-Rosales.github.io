@@ -1,0 +1,32 @@
+smoke-days/ 1280: 117 actions in 31 s, 1 findings
+    script: 'NoneType' object is not subscriptable | after ["paste '1,2,3\\n4,5,6\\n7,8,9'", 'click strip 1127,393', 'range']
+smoke-days/ 390: 118 actions in 31 s, 0 findings
+drive-times/ 1280: 118 actions in 37 s, 1 findings
+    uncaught: ResizeObserver loop completed with undelivered notifications. | after ['start']
+drive-times/ 390: 119 actions in 30 s, 0 findings
+light-at-night/ 1280: 118 actions in 35 s, 0 findings
+light-at-night/ 390: 119 actions in 30 s, 0 findings
+heat-waves/ 1280: 119 actions in 31 s, 0 findings
+heat-waves/ 390: 114 actions in 37 s, 0 findings
+heat-waves/tracts/ 1280: 119 actions in 37 s, 0 findings
+heat-waves/tracts/ 390: 118 actions in 34 s, 0 findings
+deprivation-index/ 1280: 118 actions in 39 s, 0 findings
+deprivation-index/ 390: 117 actions in 31 s, 0 findings
+tract-converter/ 1280: 108 actions in 19 s, 0 findings
+tract-converter/ 390: 111 actions in 22 s, 0 findings
+hot-spots/ 1280: 113 actions in 38 s, 0 findings
+hot-spots/ 390: 110 actions in 45 s, 0 findings
+indice-de-marginacion/ 1280: 111 actions in 30 s, 0 findings
+indice-de-marginacion/ 390: 104 actions in 23 s, 0 findings
+flu-forecast/ 1280: 91 actions in 21 s, 1 findings
+    script: 'NoneType' object is not subscriptable | after ['select season 2023', 'key Escape', 'button NC\n▲']
+flu-forecast/ 390: 89 actions in 20 s, 1 findings
+    script: 'NoneType' object is not subscriptable | after ['select place 46', 'button WI\n▲▲', 'select season 2026']
+rate-calculator/ 1280: 87 actions in 14 s, 0 findings
+rate-calculator/ 390: 76 actions in 12 s, 0 findings
+trend-charts/ 1280: 94 actions in 22 s, 0 findings
+trend-charts/ 390: 85 actions in 20 s, 0 findings
+calculadora-de-tasas/ 1280: 73 actions in 12 s, 0 findings
+calculadora-de-tasas/ 390: 86 actions in 17 s, 0 findings
+graficas-de-tendencias/ 1280: 88 actions in 26 s, 0 findings
+graficas-de-tendencias/ 390: 91 actions in 20 s, 0 findings
