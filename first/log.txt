@@ -1,11 +1,7 @@
-22 8 2012 same: True whole 94 MB 4.8 s, summer 3.0 s blocks 262144
-one day (1, 284, 584) 28.26 35.96 1.4 s
-17 7 2011 same: True whole 166 MB 5.9 s, summer 4.1 s blocks 262144
-one day (1, 284, 584) 20.4 32.35 1.9 s
-[('MXF', 'Elevation: 49 meters', 16790), ('DHN', 'Elevation: 117 meters', 16790), ('BFM', 'Elevation: 10 meters', 16790)] {16790} 183
-['Latitude: 44.77  Longitude: -106.97', 'X & Y on Lambert Conformal Conic: -525613.02 262458.13', 'Tile: 12097', 'Elevation: 1192 meters', 'All years; all variables; Daymet Software Version 4.0', 'How to cite: Thornton; M.M.; R. Shrestha; Y. Wei; P.E. Thornton; S-C. Kao; and B.E. Wilson. 2022. Daymet: Daily Surface Weather Data on a 1-km Grid for North America; Version 4 R1. ORNL DAAC; Oak Ridge; Tennessee; USA. https://doi.org/10.3334/ORNLDAAC/2129', 'year,yday,tmax (deg c),tmin (deg c),vp (Pa)', '1980,1,8.77,-8.60,319.15']
-total 13980
-drwxr-xr-x 2 runner runner     4096 Dec 20 00:39 .
-drwxr-xr-x 3 runner runner     4096 Dec 20 00:33 ..
--rw-r--r-- 1 runner runner     5837 Dec 20 00:39 daymet_airports.csv
--rw-r--r-- 1 runner runner 14297131 Dec 20 00:39 daymet_airports.npz
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/tracts/model/squares.py", line 22, in <module>
+    from places import both_grids  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/model/places.py", line 15, in <module>
+    from build import GRIDMET, NOAA, PLACES, get, open_grid
+ImportError: cannot import name 'GRIDMET' from 'build' (/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/heat-waves/tracts/model/build.py)
