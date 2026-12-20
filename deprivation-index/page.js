@@ -260,7 +260,7 @@ async function start() {
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('methods').textContent); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('methods')); $('copy').textContent = 'Selected, now copy it'; } setTimeout(() => { $('copy').textContent = 'Copy this text'; }, 2500); };
   showFiles();
   $('dictionary').closest('details').addEventListener('toggle', async () => showDictionary($('dictionary'), await (await store.load('dictionary.json')).json()), { once: true });
-  new ResizeObserver(() => requestAnimationFrame(() => { if (state.view === 'county') map.draw(); else dots?.map.redraw(); drawLine(); drawProfile(); })).observe($('heat'));
+  new ResizeObserver(() => { if (state.view === 'county') map.draw(); else dots?.map.redraw(); drawLine(); drawProfile(); }).observe($('heat'));
   addEventListener('hashchange', () => { const i = where.get(location.hash.slice(1)); if (i !== undefined) choose(i, false); });
   await showCounty(); $('heat').classList.add('ready'); document.fonts?.ready.then(() => { widths.clear(); drawLine(); drawProfile(); });
 }

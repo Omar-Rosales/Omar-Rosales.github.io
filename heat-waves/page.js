@@ -265,7 +265,7 @@ async function start() {
   };
   $('example').onclick = () => { brought = null; $('opened').textContent = ''; $('list').value = EXAMPLE; readList(); }; $('go').onclick = runList; busy('take', () => handOver('list-with-heat.csv', toCsv(done.sheet.map(r => r.map(String)))));
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('methods').textContent); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('methods')); $('copy').textContent = 'Selected, now copy it'; } setTimeout(() => { $('copy').textContent = 'Copy this text'; }, 2500); };
-  new ResizeObserver(() => requestAnimationFrame(() => { map.redraw(); drawCounty(); drawSummer(); })).observe($('heat'));
+  new ResizeObserver(() => { map.redraw(); drawCounty(); drawSummer(); }).observe($('heat'));
   addEventListener('hashchange', () => { const i = where.get(location.hash.slice(1)); if (i !== undefined) choose(i, false); });
   await Promise.all([showMap(), showCounty()]); $('heat').classList.add('ready');
   document.fonts?.ready.then(() => { widths.clear(); drawCounty(); drawSummer(); });
