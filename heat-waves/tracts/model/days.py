@@ -23,7 +23,7 @@ from scipy import sparse
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1] / "model")]
 import build as county  # noqa: E402  the county version
-from daymet import LEFT, PROJECTION, SUMMER, TOP, OpenCopy, may_first  # noqa: E402
+from daymet import LEFT, PROJECTION, SUMMER, TOP, may_first, source  # noqa: E402
 from heat import heat_index  # noqa: E402
 
 
@@ -103,11 +103,11 @@ def tracts_of(high, low, moist, weights, z, size=200_000):
     return {k: v.T for k, v in out.items()}
 
 
-def one_year(year, folder, source):
-    began = time.time()
+def one_year(year, folder):
+    began, daymet = time.time(), source(year)
     z = dict(np.load(folder / "squares.npz"))
     row, col = z["row"].astype(int), z["col"].astype(int)
-    high, low = source.squares("tmax", year, row, col), source.squares("tmin", year, row, col)
+    high, low = daymet.squares("tmax", year, row, col), daymet.squares("tmin", year, row, col)
     if (high == -32768).any() or (low == -32768).any():
         raise ValueError(f"Daymet has gaps in {year}")
     read = time.time()
@@ -151,4 +151,4 @@ def read(path):
 if __name__ == "__main__":
     folder, years = Path(sys.argv[1]), [int(y) for y in sys.argv[2:]]
     for y in years:
-        one_year(y, folder, OpenCopy())
+        one_year(y, folder)
