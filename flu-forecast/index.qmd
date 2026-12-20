@@ -102,6 +102,16 @@ Each forecast is saved before the real counts arrive, and it is never changed af
 
 This is an independent project. It is not a CDC product, and it is not medical advice.
 
+## I can fit this to your data {#adapt}
+
+The model learns from weekly counts, and they do not have to be about the flu. I can fit it to other data:
+
+- **Other infections.** COVID-19 or RSV, for example.
+- **Smaller places.** Counties, or the admissions of your own hospitals. I have [made forecasts by county](../projects/county-forecasting.qmd) before, from laboratory tests.
+- **Other weeks.** More or fewer weeks ahead than four.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Flu%20forecast) with a few lines about your study. Please leave patient data out of the message.
+
 ## Every forecast in one file
 
 This table has every forecast next to the count that was reported later, for every place and week. It comes as a zip file with a data dictionary, which explains every column, and a read-me.

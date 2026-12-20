@@ -19,6 +19,8 @@ export function chart(id, draw, data, height, label) {
 }
 export async function picture(draw, data, words, name, size) { const f = toSave(draw, data, words, arial, size); await handOver(fileName(name, '.png'), await toPng(f, 2, 192)); }
 export const busy = (id, work) => { $(id).onclick = async () => { const b = $(id), was = b.textContent; b.disabled = true; try { await work(); } catch (error) { console.error(error); b.textContent = W.failed; setTimeout(() => { b.textContent = was; }, 4000); } b.disabled = false; }; };
+// What is saved has to belong to the place and the year that the page names at that moment, so this waits until their numbers are there
+export async function caughtUp(there, then) { for (let k = 0; k < 150; k++) { if (there()) return then(); await new Promise(next => setTimeout(next, 100)); } throw new Error('The numbers did not load'); }
 export async function copyText(button, from) { const was = button.textContent; try { await navigator.clipboard.writeText(from.textContent); button.textContent = W.copied; } catch { getSelection().selectAllChildren(from); button.textContent = W.selected; } setTimeout(() => { button.textContent = was; }, 2500); }
 
 // ---- notes that follow the pointer ----

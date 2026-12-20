@@ -2,7 +2,7 @@
 import { overTime, tenths } from '../places/chart.js';
 import { ListTool, old } from '../places/list.js';
 import { CountyPage, fillTable, full, ramp, tractName } from '../places/page.js';
-import { $, busy, chart, fileName, handOver, leave, picture, tip, toCsv } from '../places/ui.js';
+import { $, busy, caughtUp, chart, fileName, handOver, leave, picture, tip, toCsv } from '../places/ui.js';
 import { takeAlong } from '../places/files.js';
 import { addLight, COLUMNS, rank } from './match.js';
 import * as say from './words.js';
@@ -32,7 +32,7 @@ page.charts.push(() => { if (!page.tracts().length) return; const d = tenthData(
 $('line').onpointermove = e => { const y = line?.find(e.clientX - $('line').getBoundingClientRect().left), v = y && page.value(y); if (y && v !== null) tip($('linetip'), `<b>${y}</b><br>${page.measure === 'light' ? `${say.watts(v)} nanowatts<br>` : ''}Rank ${Math.round(toRank(v, y))}`, line.middle(y), line.at(v)); };
 $('line').onpointerleave = leave($('linetip')); $('line').onclick = e => { const y = line?.find(e.clientX - $('line').getBoundingClientRect().left); if (y) { page.years.stop(); page.years.set(y); } };
 busy('saveyears', () => picture(overTime, lineData([page.county.name, 'Country']), { title: `Light at night in ${full(page.county)}`, about: page.measure === 'light' ? 'Nanowatts per square centimeter and steradian where the average resident lives, as satellites see it.' : 'Rank of the place where its average resident lives among all Americans, from 0 (darkest) to 100 (brightest).', source: say.SOURCE }, `light at night ${full(page.county)}`));
-busy('savesecond', () => picture(tenths, tenthData(), { title: `How bright the neighborhoods of ${full(page.county)} are`, about: `Share of its people in each tenth of the country, from the darkest to the brightest, ${page.year}. The dotted line is the country.`, source: say.SOURCE }, `light at night neighborhoods ${full(page.county)}`));
+busy('savesecond', () => caughtUp(() => page.tracts().length, () => picture(tenths, tenthData(), { title: `How bright the neighborhoods of ${full(page.county)} are`, about: `Share of its people in each tenth of the country, from the darkest to the brightest, ${page.year}. The dotted line is the country.`, source: say.SOURCE }, `light at night neighborhoods ${full(page.county)}`)));
 busy('savenumbers', () => { const c = page.county, { light, long } = page.counts.layers; return handOver(fileName(`light at night ${full(c)}`, '.csv'), toCsv([['fips', 'county', 'year', 'light', 'light_rank', 'long_rank'], ...Array.from({ length: long.count }, (_, i) => long.first + i).map(y => { const v = light.at(c.k, y); return [c.fips, full(c), y, v ?? '', v === null ? '' : rank(v, steps(y)).toFixed(1), long.at(c.k, y) ?? ''].map(String); })])); });
 
 // ---- your own list ----

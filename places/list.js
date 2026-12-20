@@ -48,7 +48,7 @@ export async function toTracts(rows, way) {
 // config: { join(rows) can add a column made of others, example, when: 'year' or 'date', first, last, options: [ids], need, run({ rows, kind, way, one, say }) which sets cells or note, columns(), head(), preview(row), summary(rows), methods({ way }), file, codes }
 export class ListTool {
   constructor(config) {
-    Object.assign(this, { codes: american }, config); this.seen = null; this.brought = null; let soon;
+    Object.assign(this, { codes: american }, config); this.seen = null; this.brought = null; this.asked = 0; let soon;
     $('list').oninput = () => { this.brought = null; $('opened').textContent = ''; clearTimeout(soon); soon = setTimeout(() => this.read(), 250); };
     for (const id of ['place', 'when', 'one', 'kind', ...this.options]) if ($(id)) $(id).onchange = e => this.check(e);
     $('open').onclick = () => $('file').click(); $('file').onchange = async e => {
@@ -58,8 +58,10 @@ export class ListTool {
     $('example').onclick = () => { this.brought = null; $('opened').textContent = ''; $('list').value = this.example; this.read(); }; $('go').onclick = () => this.go(); this.label = $('go').textContent;
     busy('take', () => handOver(this.file, toCsv(this.done.map(r => r.map(v => String(v ?? ''))), this.separator))); $('copy').onclick = () => copyText($('copy'), $('methods'));
   }
+  // Every change of the list or of its settings starts over, so that an answer to what was asked before is thrown away
+  startOver() { $('result').hidden = true; $('go').textContent = this.label; return ++this.asked; }
   async read() {
-    const text = this.brought ?? $('list').value; $('result').hidden = true; $('listsay').textContent = ''; if (!text.trim()) { this.seen = null; $('columns').hidden = true; return; }
+    const text = this.brought ?? $('list').value; this.startOver(); $('listsay').textContent = ''; if (!text.trim()) { this.seen = null; $('columns').hidden = true; return; }
     if (/^PK/.test(text) && text.includes('\u0003')) { $('listsay').textContent = W.excel; $('columns').hidden = true; return; }
     let rows = table(text); if (!rows.length) return; if (rows.every(r => r.length === 1) && text.trim().split('\n').length > rows.length) rows = text.trim().split('\n').map(l => [l.trim()]); if (this.join) rows = this.join(rows);
     const number = v => /\d{3}/.test(v) && !/[a-z]{3}/i.test(String(v).replace(/us\d|^g\d/i, '')), titled = !rows[0].some(number), width = Math.max(...rows.map(r => r.length)), titles = Array.from({ length: width }, (_, i) => titled && rows[0][i] || `${W.column} ${i + 1}`), body = titled ? rows.slice(1) : rows, some = body.slice(0, 400); if (!body.length) return;
@@ -72,11 +74,11 @@ export class ListTool {
     $('columns').hidden = false; await this.check();
   }
   async check(event) {
-    $('result').hidden = true; const s = this.seen; if (!s) return; const p = $('place').value, w = $('when').value, go = $('go'); go.disabled = true; if ($('onebox')) $('onebox').hidden = this.when === 'date' || w !== ''; this.changed?.();
+    const mine = this.startOver(), s = this.seen; if (!s) return; const p = $('place').value, w = $('when').value, go = $('go'); go.disabled = true; if ($('onebox')) $('onebox').hidden = this.when === 'date' || w !== ''; this.changed?.();
     const kind = p === '' ? null : s.kinds[+p]; if (!kind) { $('listsay').textContent = this.need; $('kindbox').hidden = true; return; }
     if (s.place !== p || event?.target?.id === 'place' || !s.way) {
       let ways = kind.ways, share = null; s.place = p;
-      if (kind.level === 'tract') { $('listsay').textContent = W.looking; try { await Promise.all([loadRegions()]); const all = s.body.map(r => this.codes.code(r[+p] ?? '', kind, '2020').code).filter(Boolean), found = await this.codes.census(all); if (this.seen !== s) return; share = found.share; ways = [found.best, ...ways.filter(y => y !== found.best)]; } catch (error) { console.error(error); $('listsay').textContent = W.noList; return; } }
+      if (kind.level === 'tract') { $('listsay').textContent = W.looking; try { await Promise.all([loadRegions()]); const all = s.body.map(r => this.codes.code(r[+p] ?? '', kind, '2020').code).filter(Boolean), found = await this.codes.census(all); if (mine !== this.asked) return; share = found.share; ways = [found.best, ...ways.filter(y => y !== found.best)]; } catch (error) { console.error(error); if (mine === this.asked) $('listsay').textContent = W.noList; return; } }
       $('kind').replaceChildren(...ways.map(k => option(k, W.kinds[k] + (share ? ` (${W.found(share[k])})` : '')))); $('kind').value = ways[0]; s.way = ways[0]; $('kindbox').hidden = ways.length < 2;
     } else s.way = $('kind').value;
     const way = s.way, one = $('one') ? +$('one').value : null, dayFirst = this.when === 'date' && w !== '' && (() => { const v = s.body.slice(0, 2000).map(r => r[+w] ?? '').filter(Boolean); return v.filter(t => Number.isNaN(readDate(t))).length > v.length * .02 && v.filter(t => Number.isNaN(readDate(t, true))).length < v.filter(t => Number.isNaN(readDate(t))).length; })();
@@ -85,11 +87,11 @@ export class ListTool {
     $('listsay').textContent = `${W.rows(s.rows.length)} ${W.with(W.kinds[way].replace(/^tracts/, 'codes of tracts'))}. ${Object.keys(bad).length ? `${Object.entries(bad).map(([k, n]) => W.bad(n, W.why[k])).join(', ')}.` : W.all}`; go.disabled = !good.length;
   }
   async go() {
-    const s = this.seen, go = $('go'); go.disabled = true; const rows = s.rows.map(r => ({ ...r }));
+    const s = this.seen, go = $('go'), mine = this.asked, still = () => mine === this.asked; go.disabled = true; const rows = s.rows.map(r => ({ ...r }));
     try {
-      await this.run({ rows, way: s.way, say: text => { go.textContent = text; } }); const names = this.columns(s.way).map(c => c[0]), taken = new Set(s.titles.map(t => t.toLowerCase())), free = names.map(n => { let name = n, k = 2; while (taken.has(name)) name = `${n}_${k++}`; return name; });
+      await this.run({ rows, way: s.way, say: text => { if (still()) go.textContent = text; } }); if (!still()) return; const names = this.columns(s.way).map(c => c[0]), taken = new Set(s.titles.map(t => t.toLowerCase())), free = names.map(n => { let name = n, k = 2; while (taken.has(name)) name = `${n}_${k++}`; return name; });
       this.done = [[...s.titles, ...free], ...s.body.map((b, i) => [...s.titles.map((_, k) => b[k] ?? ''), ...(rows[i].cells ?? names.map((_, k) => k === names.length - 1 ? W.notes[rows[i].note] ?? '' : ''))])]; this.show(rows, names.length);
-    } catch (error) { console.error(error); $('listsay').textContent = W.noFiles; }
+    } catch (error) { console.error(error); if (!still()) return; $('listsay').textContent = W.noFiles; }
     go.textContent = this.label; go.disabled = false;
   }
   show(rows, added) {

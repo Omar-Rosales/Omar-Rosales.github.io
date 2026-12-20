@@ -9,7 +9,7 @@ css: heat.css
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
-      <link rel="preload" href="data/index.json" as="fetch" crossorigin><link rel="preload" href="map.json" as="fetch" crossorigin>
+      <script>var early = new Map(['data/index.json', 'map.json'].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
       <link rel="modulepreload" href="data.js"><link rel="modulepreload" href="exposure.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="map.js"><link rel="modulepreload" href="list.js"><link rel="modulepreload" href="add.js"><link rel="modulepreload" href="words.js">
 ---
 
@@ -17,7 +17,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Heat wave finder</h1>
-<p class="lede">Every heat wave since 1979, for any county in the lower 48 states. Look one up, or <a href="#add">add heat to your own list</a> of places and dates.</p>
+<p class="lede">Every heat wave since 1979, for any county in the lower 48 states. Look one up, or <a href="#add">add heat to your own list</a> of places and dates. If you have finer data, <a href="#adapt">I can fit the method to it</a>.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -142,7 +142,7 @@ The test also brought out two flaws in the climate data, and both are dealt with
 
 ## What it cannot tell you
 
-- It has one value for a whole county. A street without trees can be much hotter than a park nearby, and homes without cooling can be hotter than both.
+- It has one value for a whole county. A street without trees can be much hotter than a park nearby, and homes without cooling can be hotter than both. For more detail, the method [works with finer data](#adapt) too.
 - The heat index is for the shade. It leaves out sun and wind.
 - Alaska, Hawaii and Puerto Rico are missing, because NOAA’s grid does not cover them.
 - A ZIP code can cross a county line. It gets the county where most of its people live.
@@ -150,6 +150,18 @@ The test also brought out two flaws in the climate data, and both are dealt with
 - The correction of the humidity ends with 2026. Later summers use the humidity as it comes, until it has been checked again.
 
 This is an independent project. It is not a NOAA product, and it is not medical advice.
+
+## I can fit this to finer data {#adapt}
+
+The page shows counties so that it can cover 48 states and every summer since 1979, but the method is not tied to them. Behind the page, the heat index is worked out for squares less than 3 miles wide and then averaged over the people of each county. If your study needs more detail, I can run it another way:
+
+- **Smaller areas.** Values for single squares, census tracts or the places in your study.
+- **A finer grid.** My [pilot for Houston](../projects/houston-heat.qmd) had squares of 1 kilometer.
+- **Your own measurements.** Temperature and humidity from your sensors or weather stations.
+- **Satellite images.** They show how hot the ground and the roofs get, which is not the same as the air. The result is a measure of hot surfaces instead of a heat index.
+- **Other rules.** Another season, another limit or another definition of a heat wave.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Heat%20wave%20finder) with a few lines about your study. Please leave patient data out of the message.
 
 ## Every county in one file
 

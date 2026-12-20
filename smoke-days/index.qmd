@@ -12,7 +12,7 @@ css:
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
-      <link rel="preload" href="data/index.json" as="fetch" crossorigin><link rel="preload" href="data/counties.gz" as="fetch" crossorigin><link rel="preload" href="../places/data/counties.gz" as="fetch" crossorigin>
+      <script>var early = new Map(['data/index.json', 'data/counties.gz', '../places/data/counties.gz'].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
       <link rel="modulepreload" href="../places/page.js"><link rel="modulepreload" href="../places/list.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/chart.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="match.js">
 ---
 
@@ -168,6 +168,16 @@ It does not work the other way around. A third of the days over 35 had no smoke 
 - **The years before 2011.** The outlines go back to 2005, but most plumes had no density at first.
 
 NOAA has no file for five days since 2011. They count as days without smoke in the yearly numbers, and as unknown in your list. On a few other days, such as June 3, 2017, its map is empty although there was smoke the day before and the day after. They count as days without smoke.
+
+## I can fit this to your data {#adapt}
+
+The page counts days under smoke for counties and census tracts. The steps behind it work with other places and other maps as well, so I can run them for your study:
+
+- **Air on the ground.** A daily grid of fine particles, or the readings of your own monitors, instead of the smoke that satellites see.
+- **Other places.** Addresses, school districts or the area that a clinic serves.
+- **Other rules.** Another window of days, or another limit for a smoke day.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Smoke%20day%20finder) with a few lines about your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 

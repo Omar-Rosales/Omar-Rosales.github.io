@@ -9,7 +9,7 @@ html-math-method: plain
 ```{=html}
 <header class="quarto-title-block phead shelf"><div class="wrap">
 <div><h1>Tools</h1>
-<p class="lede">Free tools, data and code for health research. The tools open in your browser, with nothing to install and no account to make.</p></div>
+<p class="lede">Free tools, data and code for health research. The tools open in your browser, with nothing to install and no account to make. If you have finer data or another question, <a href="#h-ask">I can fit a tool to your study</a>.</p></div>
 </div>
 <nav class="wrap toolindex" aria-label="All tools">
 <div><h2>Add to your data</h2><ul><li><a href="heat-waves/index.html">Heat wave finder</a></li><li><a href="smoke-days/index.html">Smoke day finder</a></li><li><a href="light-at-night/index.html">Light at night finder</a></li><li><a href="deprivation-index/index.html">Deprivation index</a></li><li><a href="drive-times/index.html">Drive time finder</a></li><li><a href="tract-converter/index.html">Census tract converter</a></li></ul></div>
@@ -203,7 +203,8 @@ html-math-method: plain
 
 <section class="band deep" aria-labelledby="h-ask"><div class="wrap split">
 <h2 id="h-ask">Use one in your study</h2>
-<div><p class="lede">I like to work with other researchers, in English or in Spanish. If one of these could help you, or would with a small change, write to me.</p>
+<div><p class="lede">The tools show one way to use each method, not the only one. If you have finer data, such as a 1 kilometer climate grid or satellite images, or need another place or another definition, I can fit the method to your study.</p>
+<p>I like to work with other researchers, in English or in Spanish. Write to me with a few lines about what you need, and please leave patient data out of the message.</p>
 <p>If one of them ends up in your paper, poster or grant, please cite it. Every tool has the reference ready to copy at the end of its page, with a file for Zotero or EndNote and a line for your acknowledgments.</p>
 <p class="links"><a class="more" href="mailto:omar.rosales@cuanschutz.edu">omar.rosales@cuanschutz.edu</a></p></div>
 </div></section>

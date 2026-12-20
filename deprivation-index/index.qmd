@@ -11,7 +11,7 @@ css:
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
-      <link rel="preload" href="data/index.json" as="fetch" crossorigin><link rel="preload" href="data/counties.gz" as="fetch" crossorigin>
+      <script>var early = new Map(['data/index.json', 'data/counties.gz'].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
       <link rel="modulepreload" href="data.js"><link rel="modulepreload" href="map.js"><link rel="modulepreload" href="match.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="words.js">
 ---
 
@@ -182,6 +182,16 @@ Nobody else shares the other periods, as far as I know, so they cannot be compar
 - Census tracts are redrawn every ten years. The same code can mean another area after 2010 or 2020, so do not subtract one census from the next.
 - Connecticut has had planning regions instead of counties since 2022. They start anew in 2018 to 2022.
 - It is not the index of the [Neighborhood Atlas](https://www.neighborhoodatlas.medicine.wisc.edu/), which puts 17 measures together in another way.
+
+## I can fit this to your study {#adapt}
+
+The page ranks counties, census tracts and block groups against the whole country and against their state. The same method can answer other questions, so I can run it another way:
+
+- **Other areas.** ZIP codes or school districts.
+- **Another comparison.** Ranks within one metro area, or within the area that a hospital serves.
+- **Other measures.** The index without home values, for example, or with something else that matters for your question.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Deprivation%20index) with a few lines about your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 

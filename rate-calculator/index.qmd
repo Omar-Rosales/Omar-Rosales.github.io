@@ -104,6 +104,16 @@ Other sources have other limits. With [Medicare data](https://resdac.org/node/15
 
 If only one group is held back and you also give a total, readers can subtract their way to the missing number. The calculator warns you when that could happen.
 
+## I can fit this to your data {#adapt}
+
+The page is made for a table that you paste. If you have more than that, I can set it up for your study or your registry:
+
+- **Many tables at once.** Every county, cancer and year in one run.
+- **Other standards.** Another standard population, or age groups of your own.
+- **Your rules.** The limit for small counts that your registry uses, and charts in the style of your reports.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Rate%20calculator) with a few lines about your study. Please leave patient data out of the message.
+
 ## The same thing in Python
 
 The page has a Python twin that works on a pandas table and gives the same answers.

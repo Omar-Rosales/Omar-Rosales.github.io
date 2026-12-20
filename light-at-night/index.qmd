@@ -12,7 +12,7 @@ css:
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
-      <link rel="preload" href="data/index.json" as="fetch" crossorigin><link rel="preload" href="data/counties.gz" as="fetch" crossorigin><link rel="preload" href="../places/data/counties.gz" as="fetch" crossorigin>
+      <script>var early = new Map(['data/index.json', 'data/counties.gz', '../places/data/counties.gz'].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
       <link rel="modulepreload" href="../places/page.js"><link rel="modulepreload" href="../places/list.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/chart.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="match.js">
 ---
 
@@ -163,6 +163,16 @@ The long record leaves out 2009. In the picture of that year, almost a third of 
 - **Blue light.** The satellites of both records miss most of it. White LED street lights look darker to them than the old yellow ones. Part of the fall in Washington, D.C. and Chicago comes from new street lights, not from darker nights.
 - **Light alone.** Bright places also have more traffic, noise and dirty air. A review of 20 studies found [a 12% higher risk of breast cancer](https://doi.org/10.1016/j.scitotenv.2024.177059) with more light outside. In the Sister Study, with 47,145 women in the U.S., [no link was left](https://doi.org/10.1016/j.envint.2022.107495) once dirty air, noise and green space were taken into account.
 - **The hour.** The measured light is that of about 1:30 in the morning. The older satellites passed in the evening.
+
+## I can fit this to finer data {#adapt}
+
+The page gives one value to each census tract, county or ZIP code. The steps behind it also work on a smaller scale, so I can run them for your study:
+
+- **Exact places.** The light at an address or a study site, or the average within a distance that you choose.
+- **Other images.** Monthly pictures, or satellites that see smaller details.
+- **Other areas.** School districts, or the neighborhoods of one city.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Light%20at%20night%20finder) with a few lines about your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 

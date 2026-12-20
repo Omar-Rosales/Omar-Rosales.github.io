@@ -12,7 +12,7 @@ css:
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
-      <link rel="preload" href="data/index.json" as="fetch" crossorigin><link rel="preload" href="data/counties.gz" as="fetch" crossorigin><link rel="preload" href="../places/data/counties.gz" as="fetch" crossorigin>
+      <script>var early = new Map(['data/index.json', 'data/counties.gz', '../places/data/counties.gz'].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
       <link rel="modulepreload" href="../places/page.js"><link rel="modulepreload" href="../places/list.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/chart.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="match.js"><link rel="modulepreload" href="figure.js">
 ---
 
@@ -152,6 +152,16 @@ Every zip file has the data, a data dictionary that explains every column, and a
 - **Alaska and many islands.** The tool follows roads inside the United States only, so Alaska has no numbers. In Hawaii, only the island with Honolulu has them. Nantucket, Martha's Vineyard and the San Juan Islands have none either. The same goes for four tracts on the mainland where the map has no public streets, such as Fort Irwin in California.
 - **Ferries.** A ferry counts only where OpenStreetMap says that it takes cars, with 15 minutes for getting on. The one from Bainbridge Island to Seattle lacks that mark, so its people drive around.
 - **Children.** St. Jude in Memphis is left out because it only treats children.
+
+## I can fit this to other places {#adapt}
+
+The page knows the designated cancer centers. The router behind it can drive to any other place as well, so I can run it for your study:
+
+- **Other places to go.** Trial sites, dialysis centers, trauma centers or the clinics of your own network.
+- **Other places to start.** Block groups or addresses instead of census tracts.
+- **Other questions.** The second closest center, for example, or how many people live within an hour of a new site.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Drive%20time%20finder) with a few lines about your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 
