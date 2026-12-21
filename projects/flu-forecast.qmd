@@ -11,7 +11,7 @@ image: ../assets/img/flu-forecast-card.png
 image-alt: "Flu forecast for Colorado, with the weekly hospital admissions of this season and the likely range for the next four weeks."
 place: "All states, DC and Puerto Rico"
 themes: [Modeling, Clinical data, Informatics]
-data: "Weekly hospital admissions and emergency visits for the flu that CDC collects from hospitals"
+data: "Weekly hospital admissions and emergency visits for the flu that CDC collects from hospitals, and CDC's older records of flu-like illness, laboratory tests and hospitalization rates"
 methods: "Time series forecasting, gradient boosted trees, ridge regression, backtesting, weighted interval score"
 tools: "Python, pandas, LightGBM, GitHub Actions, JavaScript"
 ---
@@ -35,6 +35,8 @@ The newest counts are usually too low, because some hospitals report late. The m
 
 Then two models learn from every state and every week from September to May since 2022 how admissions move next. One is made of boosted decision trees and the other is a linear model. The best guess is their average, and the likely range comes from how far they missed in seasons they had not seen.
 
+Hospital counts by state only go back to 2022. So the models also learn from two older records of the flu in the same places. One is an estimate of the share of doctor visits that were for the flu, and the other is the hospitalization rates of CDC's FluSurv-NET sites. Each is measured against its own usual peak, so what carries over is the shape of a season.
+
 The models also use the share of emergency visits that are for the flu. People often go to an emergency room before they are admitted, so these numbers move first.
 
 You can [read the code](../flu-forecast/index.qmd#the-code) on the forecast's page.
@@ -42,10 +44,12 @@ You can [read the code](../flu-forecast/index.qmd#the-code) on the forecast's pa
 ## How it was checked
 
 - The forecast was remade for 94 past weeks with only the counts that were known in each of them. An automatic test makes sure that it never looks ahead.
-- The likely range should hold the real count 80% of the time. One week ahead it held 86% of the counts, and four weeks ahead 79%. From December to February it was 75%, and most of the misses were counts above the range.
-- Emergency visits were only added after a test. Over the 39 forecast weeks for which CDC has kept them as they were known at the time, they made the error about 8% smaller, although with so few weeks the real gain could be anything from none to 14%. Temperature was tried as well and left out, because it added too little.
-- Across the states, its error was 10% lower than that of CDC's baseline in 2023–24, 31% lower in 2024–25 and 46% lower in 2025–26.
-- CDC's combined forecast, which draws on the teams that take part in FluSight, had the smaller error in 2023–24. In 2024–25 the two were about even, and in 2025–26 this one was ahead. For the country as a whole, CDC's was ahead in every season but that one.
-- The model was designed with these past seasons in view, so they flatter it a little. The fair test is the live forecast, which began in December 2026.
+- The likely range should hold the real count 80% of the time. One week ahead it held 85% of the counts, and four weeks ahead 82%. From December to February it was 79%, and most of the misses were counts above the range.
+- Emergency visits were only added after a test. Over the 39 forecast weeks for which CDC has kept them as they were known at the time, they made the error about 6% smaller, although with so few weeks the real gain could be anything from none to 12%. Temperature was tried as well and left out, because it added too little.
+- Across the states, its error was 36% lower than that of CDC's baseline in 2023–24, 42% lower in 2024–25 and 44% lower in 2025–26.
+- Against CDC's combined forecast, which draws on the teams that take part in FluSight, its error across the states was 17% lower in 2023–24, 16% lower in 2024–25 and 20% lower in 2025–26. In the weeks of 2026–27 before launch the two were even. For the country as a whole it was ahead in the three full seasons, and CDC's was ahead in the weeks before launch.
+- The older records were added after a test as well. They made the error 13% smaller over the test weeks, and the real gain could be anything from 4% to 21%. It came in 2023–24 and 2024–25. In 2025–26 they made no clear difference.
+- Other ways to forecast were tried on the same weeks, and none did better. Ranges fitted directly with boosted trees came closest. Over all test weeks their error was 14% below that of CDC's combined forecast, where this model is 17% below. An analog method was 6% below and a pretrained time-series model (Chronos-2) 3% below, a small neural network was 7% above, and AutoTS, which searches for the best model for each state by itself, had about twice CDC's error in each of four versions.
+- These forecasts were remade afterwards, and the model was designed with these past seasons in view, the choice of the older records included. CDC's combined forecast was made live. So the comparison flatters this model. The fair test is the live forecast, which began in December 2026.
 
 This is an independent project. It is not a CDC product.

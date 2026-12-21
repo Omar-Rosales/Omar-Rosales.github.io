@@ -106,6 +106,7 @@ Everything is in `flu-forecast/`. A job on GitHub, `.github/workflows/flu-foreca
 |---|---|
 | `index.qmd` | the words on the page |
 | `model/forecast.py` | the model, shown in full on the page |
+| `model/older_records.py`, `model/older-records.csv.gz` | older flu records that the model also learns from, and how they are read. `model/build_older.py` made the file |
 | `model/update.py` | the weekly job. It stops, and nothing changes online, if a forecast cannot be right |
 | `model/score.py` | compares forecasts with what happened, and with CDC's baseline and combined forecast |
 | `model/backtest.py` | remakes the forecast for every past week and scores it |
@@ -115,7 +116,7 @@ Everything is in `flu-forecast/`. A job on GitHub, `.github/workflows/flu-foreca
 | `figure.js`, `words.js`, `page.js`, `flu.css` | the chart, the sentences, what people press, and how it looks |
 | `tests/` | the model on made-up seasons, the chart and the sentences, and the data files |
 
-After changing the model, run `python flu-forecast/model/backtest.py HUB`, where `HUB` is a copy of [CDC's folder](https://github.com/cdcepi/FluSight-forecast-hub). It takes about five minutes. Then update the numbers in the text of `flu-forecast/index.qmd` and `projects/flu-forecast.qmd`. After changing `figure.js` or `words.js`, run `node tools/make_flu_chart.mjs`, which redraws the parts on the home page.
+After changing the model, run `python flu-forecast/model/backtest.py HUB`, where `HUB` is a copy of [CDC's folder](https://github.com/cdcepi/FluSight-forecast-hub). It takes about twenty minutes. Then update the numbers in the text of `flu-forecast/index.qmd` and `projects/flu-forecast.qmd`. After changing `figure.js` or `words.js`, run `node tools/make_flu_chart.mjs`, which redraws the parts on the home page.
 
 From June to September there are no forecasts, and the page says so. The job starts again by itself in October. If CDC moves its files, the job fails and GitHub shows it in red under Actions.
 

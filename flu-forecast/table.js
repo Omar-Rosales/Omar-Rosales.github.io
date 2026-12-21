@@ -44,8 +44,10 @@ export async function forDownload(base, get) {
       `The admissions go through the week of ${longDate(book.through)}. CDC corrects them for months, so a later download can have other numbers.`,
       'The likely range on the page goes from q0.1 to q0.9. It should hold 80% of the real numbers.',
       'From the week of November 22, 2025 on, the remade forecasts also use the share of emergency visits that are for the flu. The live ones do from the second one on.',
+      'The remade forecasts, and the live ones from the second one on, come from a model that also learns from older flu records. The first live forecast was made before they were added.',
       'Puerto Rico has no numbers for emergency visits, so its forecasts do without.',
     ],
-    sources: ['Admissions and emergency visits: CDC, as shared with the teams of FluSight, https://github.com/cdcepi/FluSight-forecast-hub'],
+    sources: ['Admissions and emergency visits: CDC, as shared with the teams of FluSight, https://github.com/cdcepi/FluSight-forecast-hub',
+      'Older flu records that the model learns from (ILINet, WHO/NREVSS laboratories and FluSurv-NET): CDC, as kept with the Flusion model, https://github.com/reichlab/flusion'],
   } });
 }

@@ -9,8 +9,8 @@ export const nameOf = p => p.id === 'US' ? 'United States' : p.name;
 export const inPlace = p => p.id === 'US' || p.id === '11' ? `the ${nameOf(p)}` : nameOf(p);
 const people = n => about(n) === '1' ? '1 person' : `${about(n)} people`;
 export const range = q => `${about(q[0])} to ${about(q[4])}`;
-// In the states, the range held less often in the three winters of the test, above all in the weeks before the peak
-const held80 = (place, t) => place.id !== 'US' && [11, 0, 1].includes(new Date(t).getUTCMonth()) ? 'In past winters, the real number landed inside such a range about 7 times out of 10. When it missed, it was mostly higher.' : 'The real number should land inside it 8 times out of 10.';
+// In the states, the range held about as often as it should in the three winters of the test. Its misses were mostly counts above it
+const held80 = (place, t) => place.id !== 'US' && [11, 0, 1].includes(new Date(t).getUTCMonth()) ? 'In past winters, the real number landed inside such a range about 8 times out of 10. When it missed, it was mostly higher.' : 'The real number should land inside it 8 times out of 10.';
 const list = words => words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
 
 // A forecast is old when its four weeks have passed. That is normal in summer, when there is nothing to forecast.

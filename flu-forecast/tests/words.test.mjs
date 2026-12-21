@@ -11,7 +11,7 @@ const plain = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 test('the answer in words', () => {
   const say = plain(now(colorado, index, day('2026-12-18')));
-  assert.match(say, /^About 400 people in Colorado will probably be hospitalized with the flu in the week ending January 2\. The likely range is 200 to 720\. In past winters, the real number landed inside such a range about 7 times out of 10\. When it missed, it was mostly higher\. The last count/);
+  assert.match(say, /^About 400 people in Colorado will probably be hospitalized with the flu in the week ending January 2\. The likely range is 200 to 720\. In past winters, the real number landed inside such a range about 8 times out of 10\. When it missed, it was mostly higher\. The last count/);
   assert.match(plain(now({ ...colorado, id: 'US', name: 'US' }, index)), /should land inside it 8 times out of 10\./); assert.match(plain(now(colorado, { ...index, ref: '2027-03-06' })), /should land inside it 8 times out of 10\./);
   assert.match(say, /The last count was 317, for the week ending December 12\. Late reports will probably raise it to about 360\./); assert.doesNotMatch(plain(now({ ...colorado, full: 320 }, index)), /Late reports/); assert.match(say, /Dec 19 380 240 to 570 Dec 26 430 230 to 730 Jan 2 400 200 to 720 Jan 9 330 160 to 590/); assert.match(say, /The next forecast is due on December 23\.$/);
   assert.match(plain(now({ ...colorado, id: 'US', ab: 'US', name: 'US' }, index)), /in the United States will/); assert.match(plain(now({ ...colorado, id: '11', name: 'District of Columbia' }, index)), /in the District of Columbia will/);

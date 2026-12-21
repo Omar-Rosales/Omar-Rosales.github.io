@@ -9,9 +9,12 @@ are for the flu, and gives 23 quantiles for each of the next four weeks: a middl
    (LightGBM) and a linear model with a small penalty (ridge). The middle number is their average.
    Emergency visits help because people often go there before they are admitted. CDC has shared them week by
    week since November 2025, so forecasts for earlier weeks do without.
-3. The ranges come from how far these models missed in seasons that they had not seen.
+3. Admissions by state only exist since 2022. So the models also learn from older flu records of the same
+   places (older_records.py), each in units of its place's own usual peak: more winters to learn from.
+4. The ranges come from how far these models missed on the admissions of seasons that they had not seen.
 
-Nothing looks ahead: a forecast made from week w only uses the numbers as they stood in week w.
+Nothing looks ahead: a forecast made from week w only uses the numbers as they stood in week w, and of the
+older records only seasons that were over by then.
 
 Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
@@ -270,13 +273,14 @@ def miss_columns(X, change, peak, population, place):
     return np.column_stack([np.eye(AHEAD)[ahead], size, size ** 2, z, moving, holiday, country]), np.eye(len(peak))[place]
 
 
-def misses(X, y, seasons, bags=1, seed=7):
-    """The change that the models expected in each season when they had only seen the others."""
-    expected = np.full(len(y), np.nan)
-    for s in np.unique(seasons):
+def misses(X, y, seasons, mine, bags=1, seed=7):
+    """The change that the models expected for the admissions (the rows marked mine) of each season,
+    when they had seen nothing of that season, in the admissions or in an older record."""
+    expected = np.full(mine.sum(), np.nan)
+    for s in np.unique(seasons[mine]):
         held = seasons == s
-        if (~held).sum() > 2000:
-            expected[held] = middle(X[~held], y[~held], X[held], bags, seed)
+        if (mine & ~held).sum() > 2000:
+            expected[held[mine]] = middle(X[~held], y[~held], X[mine & held], bags, seed)
     return expected
 
 
@@ -295,12 +299,22 @@ def spread(X, y, place, expected, new, change, peak, population, pull=300.):
     return ((new[:, 0] + change) * peak[new_place])[:, None] + size[:, None] * standard
 
 
-def forecast(examples, version, bags=5):
-    """23 quantiles for every place and each of the next four weeks, made from one version of the table."""
+def with_source(X, source=0):
+    """Adds the column that says which record a row comes from (0: the admissions), before the last one, the weeks ahead."""
+    return np.column_stack([X[:, :-1], np.full(len(X), source), X[:, -1]])
+
+
+def forecast(examples, version, records=(), bags=5):
+    """23 quantiles for every place and each of the next four weeks, made from one version of the table.
+    records are the older flu records of older_records.read_records, which add winters to learn from."""
     h = examples.history
     X, y, seasons, place, new, peak = examples.up_to(version)
+    parts = [(with_source(X), y, seasons), *(record.before(version) for record in records)]
+    X, y, seasons = (np.concatenate([part[k] for part in parts]) for k in range(3))
+    new = with_source(new)
+    mine = np.arange(len(y)) < len(place)                 # the rows of the admissions come first
     change = middle(X, y, new, bags)
-    z = spread(X, y, place, misses(X, y, seasons), new, change, peak, h.population)
+    z = spread(X[mine], y[mine], place, misses(X, y, seasons, mine), new, change, peak, h.population)
     counts = unroot(z, np.tile(h.population, AHEAD)[:, None])
     index = pd.MultiIndex.from_product([range(AHEAD), h.places], names=["horizon", "location"])
     return pd.DataFrame(np.maximum.accumulate(counts, axis=1), index=index, columns=QUANTILES)
