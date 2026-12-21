@@ -1,0 +1,346 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+numpy 2.5.3 pandas 3.0.5 autots 1.0.5
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 14 in generation 0: VAR
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 16 in generation 0: DatepartRegression
+Importing plotly failed. Interactive plots will not work.
+Template Eval Error: ValueError('future_regressor not supplied, necessary for regression_type') in model 31 in generation 0: RollingRegression
+Template Eval Error: ValueError("regression_type='User' but future_regressor not passed") in model 33 in generation 0: DynamicFactor
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2023 (int)') in model 35 in generation 0: ARCH
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 39 in generation 0: Cassandra
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 46 in generation 0: FBProphet
+Template Eval Error: ValueError("regression_type='User' but not future_regressor supplied.") in model 52 in generation 0: MultivariateRegression
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 58 in generation 0: PreprocessingExperts
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 59 in generation 0: PreprocessingRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 64 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 65 in generation 0: VECM
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (60) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (20).') exog train             seasonalitycommonfourier_0  ...  epoch\n2023-04-22                   -0.328176  ...  14259\n2023-04-29                   -0.439273  ...  14259\n2023-05-06                   -0.544008  ...  14259\n2023-05-13                   -0.640864  ...  14259\n2023-05-20                   -0.728438  ...  14259\n2023-05-27                   -0.805463  ...  14259\n2023-06-03                   -0.870823  ...  14259\n2023-06-10                   -0.923571  ...  14260\n2023-06-17                   -0.962943  ...  14260\n2023-06-24                   -0.988368  ...  14260\n2023-07-01                   -0.999480  ...  14260\n2023-07-08                   -0.996116  ...  14260\n2023-07-15                   -0.978326  ...  14260\n2023-07-22                   -0.946367  ...  14260\n2023-07-29                   -0.900702  ...  14260\n2023-08-05                   -0.841993  ...  14260\n2023-08-12                   -0.771089  ...  14260\n2023-08-19                   -0.689017  ...  14260\n2023-08-26                   -0.596967  ...  14260\n2023-09-02                   -0.496271  ...  14260\n2023-09-09                   -0.388388  ...  14260\n\n[21 rows x 29 columns] and predict             seasonalitycommonfourier_0  ...  epoch\n2023-09-16                   -0.274879  ...  14260\n2023-09-23                   -0.157390  ...  14260\n2023-09-30                   -0.037621  ...  14260\n2023-10-07                    0.082692  ...  14260\n\n[4 rows x 29 columns]") in model 68 in generation 0: ARDL
+Template Eval Error: ValueError('regression_type=user and no future_regressor passed') in model 78 in generation 0: GLM
+No anomalies detected.
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 81 in generation 0: FBProphet
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 84 in generation 0: UnobservedComponents
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 85 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 86 in generation 0: DynamicFactor
+Template Eval Error: ValueError("WindowRegression regression_type='user' requires numpy >= 1.20") in model 88 in generation 0: WindowRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 89 in generation 0: VAR
+Template Eval Error: Exception('Transformer SeasonalDifference failed on inverse') in model 92 in generation 0: MultivariateMotif
+Template Eval Error: Exception('Transformer AlignLastValue failed on inverse') in model 93 in generation 0: NVAR
+Template Eval Error: ValueError("regression_type='User' but not future_regressor supplied.") in model 94 in generation 0: MultivariateRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 98 in generation 0: DynamicFactorMQ
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2023 (int)') in model 99 in generation 0: ARCH
+Template Eval Error: Exception('Transformer ChangepointDetrend failed on fit') in model 103 in generation 0: LATC
+Template Eval Error: ValueError('nan values in x_array') in model 106 in generation 0: Cassandra
+Template Eval Error: ValueError('kth(=99) out of bounds (66)') in model 107 in generation 0: SeasonalityMotif
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 109 in generation 0: PreprocessingRegression
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 116 in generation 0: PreprocessingExperts
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 119 in generation 0: UnobservedComponents
+Template Eval Error: ValueError('future_regressor not supplied, necessary for regression_type') in model 120 in generation 0: RollingRegression
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 126 in generation 0: ARCH
+Template Eval Error: ValueError("regression_type='User' but future_regressor not passed") in model 128 in generation 0: DynamicFactor
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 132 in generation 0: VAR
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 134 in generation 0: SeasonalityMotif
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 137 in generation 0: DynamicFactorMQ
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 141 in generation 0: ARIMA
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 144 in generation 0: VAR
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 146 in generation 0: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 147 in generation 0: PreprocessingRegression
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/autots/models/statsmodels.py:217: ValueWarning: Negative binomial dispersion parameter alpha not set. Using default value alpha=1.0.
+  current_series.to_numpy(), X, family=NegativeBinomial(), missing='drop'
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+  wls_results = wls_model.fit(method=wls_method2)
+Template Eval Error: ValueError('kth(=99) out of bounds (67)') in model 150 in generation 0: MLEnsemble
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 153 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 155 in generation 0: VECM
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 159 in generation 0: TVVAR
+Template Eval Error: Exception('Transformer MinMaxScaler failed on inverse') in model 163 in generation 0: MLEnsemble
+Template Eval Error: TypeError("ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''") in model 169 in generation 0: MotifSimulation
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2023 (int)') in model 171 in generation 0: ARCH
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (476) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (82).') exog train             year  ...  anchored_segment_us_school_segment4_hour_23\n2022-02-05  2022  ...                                          0.0\n2022-02-12  2022  ...                                          0.0\n2022-02-19  2022  ...                                          0.0\n2022-02-26  2022  ...                                          0.0\n2022-03-05  2022  ...                                          0.0\n...          ...  ...                                          ...\n2023-08-12  2023  ...                                          0.0\n2023-08-19  2023  ...                                          0.0\n2023-08-26  2023  ...                                          0.0\n2023-09-02  2023  ...                                          0.0\n2023-09-09  2023  ...                                          0.0\n\n[84 rows x 474 columns] and predict             year  ...  anchored_segment_us_school_segment4_hour_23\n2023-09-16  2023  ...                                          0.0\n2023-09-23  2023  ...                                          0.0\n2023-09-30  2023  ...                                          0.0\n2023-10-07  2023  ...                                          0.0\n\n[4 rows x 474 columns]") in model 178 in generation 0: ARDL
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 180 in generation 0: UnobservedComponents
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 182 in generation 0: DatepartRegression
+Template Eval Error: ValueError("loss='poisson' requires non-negative y and sum(y) > 0.") in model 185 in generation 0: MultivariateRegression
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 189 in generation 0: UnobservedComponents
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 192 in generation 0: WindowRegression
+Template Eval Error: Exception('Transformer Slice failed on inverse') in model 201 in generation 0: PreprocessingExperts
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 203 in generation 0: PreprocessingRegression
+Template Eval Error: TypeError('random_state must be an instance of RandomState or None; got 2023 (int)') in model 204 in generation 0: ARCH
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 207 in generation 0: VECM
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 210 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 212 in generation 0: DynamicFactorMQ
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 216 in generation 0: Cassandra
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 219 in generation 0: DynamicFactor
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 220 in generation 0: DynamicFactorMQ
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 221 in generation 0: ARIMA
+Template Eval Error: ValueError('The number of observations (9) is too small; the covariance matrix is singular. For observations with 10 dimensions, at least 11 observations are required.') in model 230 in generation 0: SectionalMotif
+Template Eval Error: Exception('Transformer FIRFilter failed on inverse') in model 234 in generation 0: ETS
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 236 in generation 0: DynamicFactorMQ
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 237 in generation 0: DynamicFactorMQ
+Template Eval Error: ValueError('future_regressor not supplied, necessary for regression_type') in model 238 in generation 0: RollingRegression
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 241 in generation 0: ARDL
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 247 in generation 0: BasicLinearModel
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 251 in generation 0: FBProphet
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 252 in generation 0: VAR
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 257 in generation 0: DynamicFactorMQ
+Template Eval Error: ValueError("regression_type='User' but no future_regressor supplied") in model 259 in generation 0: VECM
+Template Eval Error: ValueError('Input X contains NaN.\nRegressorChain does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values') in model 261 in generation 0: WindowRegression
+Template Eval Error: ValueError("Some value(s) of y are out of the valid range of the loss 'HalfPoissonLoss'.") in model 267 in generation 0: WindowRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 269 in generation 0: PreprocessingRegression
+Template Eval Error: ValueError('negative dimensions are not allowed') in model 270 in generation 0: LATC
+Template Eval Error: ValueError('The given frequency argument is incompatible with the given index.') in model 274 in generation 0: VAR
+Template Eval Error: ValueError('zero-size array to reduction operation maximum which has no identity') in model 275 in generation 0: GLS
+Template Eval Error: XGBoostError('[20:44:54] /__w/xgboost/xgboost/src/objective/regression_obj.cu:116: Check failed: is_valid: `base_score` must be greater than 0 for gamma regression\nStack trace:\n  [bt] (0) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x21ec5c) [0x7f3453a1ec5c]\n  [bt] (1) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0xff8cd4) [0x7f34547f8cd4]\n  [bt] (2) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0xff8f45) [0x7f34547f8f45]\n  [bt] (3) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x665d61) [0x7f3453e65d61]\n  [bt] (4) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(+0x688c33) [0x7f3453e88c33]\n  [bt] (5) /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/xgboost/lib/libxgboost.so(XGBoosterUpdateOneIter+0x77) [0x7f345392b017]\n  [bt] (6) /usr/lib/x86_64-linux-gnu/libffi.so.8(+0xa056) [0x7f34ce4cc056]\n  [bt] (7) /usr/lib/x86_64-linux-gnu/libffi.so.8(+0x5d13) [0x7f34ce4c7d13]\n  [bt] (8) /usr/lib/x86_64-linux-gnu/libffi.so.8(ffi_call+0x13e) [0x7f34ce4ca8ee]\n\n') in model 296 in generation 1: RollingRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 310 in generation 1: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 312 in generation 1: DatepartRegression
+Template Eval Error: AttributeError("'float' object has no attribute 'date'") in model 314 in generation 1: FBProphet
+Template Eval Error: ValueError("regression_type=='User' but no future_regressor supplied") in model 327 in generation 1: MLEnsemble
+[LightGBM] [Fatal] [tweedie]: at least one target label is negative
+Template Eval Error: LightGBMError('[tweedie]: at least one target label is negative') in model 352 in generation 1: WindowRegression
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 354 in generation 1: DatepartRegression
+Template Eval Error: ValueError("regression_type='User' but future_regressor not supplied") in model 376 in generation 1: ARIMA
+Template Eval Error: Exception('Transformer Detrend failed on fit') in model 417 in generation 1: MLEnsemble
+Template Eval Error: ValueError('all the input array dimensions except for the concatenation axis must match exactly, but along dimension 1, the array at index 0 has size 53 and the array at index 1 has size 10') in model 421 in generation 1: PreprocessingRegression
+Template Eval Error: ValueError('window shape cannot be larger than input array shape') in model 422 in generation 1: UnivariateMotif
+Template Eval Error: ValueError('window shape cannot be larger than input array shape') in model 425 in generation 1: UnivariateMotif
+Template Eval Error: ValueError("regression_type='User' but no future_regressor passed") in model 437 in generation 1: WindowRegression
+Template Eval Error: TypeError("ufunc 'isnan' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''") in model 446 in generation 1: MotifSimulation
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+Template Eval Error: ValueError('future_regressor not supplied, necessary for regression_type') in model 467 in generation 1: RollingRegression
+Template Eval Error: ValueError('Input contains NaN.') in model 473 in generation 1: BallTreeMultivariateMotif
+Template Eval Error: ValueError("ARDL series US failed with error ValueError('The number of regressors (118) including deterministics, lags of the endog, lags of the exogenous, and fixed regressors is larger than the sample available for estimation (83).') exog train             weekend  quarter  ...  weekdayofmonth_4  weekdayofmonth_5\n2022-02-05        1        1  ...               0.0               0.0\n2022-02-12        1        1  ...               0.0               0.0\n2022-02-19        1        1  ...               0.0               0.0\n2022-02-26        1        1  ...               1.0               0.0\n2022-03-05        1        1  ...               0.0               0.0\n...             ...      ...  ...               ...               ...\n2023-08-12        1        3  ...               0.0               0.0\n2023-08-19        1        3  ...               0.0               0.0\n2023-08-26        1        3  ...               1.0               0.0\n2023-09-02        1        3  ...               0.0               0.0\n2023-09-09        1        3  ...               0.0               0.0\n\n[84 rows x 58 columns] and predict             weekend  quarter  ...  weekdayofmonth_4  weekdayofmonth_5\n2023-09-16        1        3  ...               0.0               0.0\n2023-09-23        1        3  ...               1.0               0.0\n2023-09-30        1        3  ...               0.0               1.0\n2023-10-07        1        4  ...               0.0               0.0\n\n[4 rows x 58 columns]") in model 482 in generation 1: Cassandra
+Template Eval Error: ValueError('kth(=99) out of bounds (71)') in model 501 in generation 1: Cassandra
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/sklearn/experimental/enable_iterative_imputer.py:18: UserWarning: Since version 1.10, it is not needed to import enable_iterative_imputer anymore. IterativeImputer is now stable and can be normally imported from sklearn.impute.
+  warnings.warn(
+{"list": "cpu", "search": "did not finish: stopped after 180 minutes (cap 180), exit None"}
