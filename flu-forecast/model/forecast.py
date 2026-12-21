@@ -13,7 +13,8 @@ are for the flu, and gives 23 quantiles for each of the next four weeks: a middl
    places (older_records.py), each in units of its place's own usual peak: more winters to learn from.
 4. The ranges come from how far these models missed on the admissions of seasons that they had not seen.
 
-Nothing looks ahead: a forecast made from week w only uses the numbers as they stood in week w.
+Nothing looks ahead: a forecast made from week w only uses the numbers as they stood in week w, and of the
+older records only seasons that were over by then.
 
 Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """

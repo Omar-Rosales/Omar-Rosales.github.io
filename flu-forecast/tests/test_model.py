@@ -97,8 +97,7 @@ class Model(unittest.TestCase):
             came = np.array([self.truth.loc[week + (ahead + 1) * f.WEEK, place] for ahead, place in without.index])
             ours.append(np.abs(np.log((with_records + 1) / (came + 1))).mean())
             alone.append(np.abs(np.log((without + 1) / (came + 1))).mean())
-        print('with records', round(float(np.mean(ours)), 4), 'without', round(float(np.mean(alone)), 4))
-        self.assertLess(np.mean(ours), np.mean(alone))
+        self.assertLess(np.mean(ours), .9 * np.mean(alone))
 
     def test_the_saved_older_records_can_be_read(self):
         ili, flusurv = older_records.read_records(pd.DataFrame({"population": POPULATION}))

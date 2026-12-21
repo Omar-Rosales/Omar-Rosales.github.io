@@ -18,6 +18,7 @@ its version of June 19, 2024. The numbers are CDC's. build_older.py made the fil
 
 Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -42,7 +43,8 @@ def describe(z, us, week, log_population):
     this_season = np.where(np.isnan(z[began:]), -1, z[began:])
     change, slope = z[-1] - z[-2], fit(4, 1)[1]
     every = lambda value: np.full(n, value)
-    with np.errstate(invalid="ignore"):
+    with np.errstate(invalid="ignore"), warnings.catch_warnings():
+        warnings.simplefilter("ignore")                  # weeks from before the states reported have nothing to average
         f = {"now": z[-1], "change_1": change, "change_2": z[-2] - z[-3], "change_3": z[-3] - z[-4],
              "mean_2": z[-2:].mean(axis=0) - z[-1], "mean_4": z[-4:].mean(axis=0) - z[-1],
              "slope_3": fit(3, 1)[1], "slope_4": slope, "slope_6": fit(6, 1)[1], "curve_4": fit(4, 2)[2], "curve_6": fit(6, 2)[2],
