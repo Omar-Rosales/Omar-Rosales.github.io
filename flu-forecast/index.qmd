@@ -129,7 +129,7 @@ downloadButton($('whole'), $('wholesay'), () => forDownload()); showDictionary($
 
 ## The code
 
-The model is written in Python with pandas and LightGBM. You can make any week’s forecast on your own computer in a few seconds. First get [the folder with the model](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/flu-forecast/model) and the part of CDC’s files that it needs.
+The model is written in Python with pandas and LightGBM. You can make any week’s forecast on your own computer in under a minute. First get [the folder with the model](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/flu-forecast/model) and the part of CDC’s files that it needs.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/cdcepi/FluSight-forecast-hub
@@ -138,6 +138,7 @@ git -C FluSight-forecast-hub sparse-checkout set target-data auxiliary-data
 
 ```python
 from forecast import VISITS, Examples, History, forecast, read_places, read_versions
+from older_records import read_records
 
 hub = "FluSight-forecast-hub"
 places = read_places(hub)
@@ -145,7 +146,7 @@ counts, visits = read_versions(hub, places.index), read_versions(hub, places.ind
 history = History(counts, places.population, visits)
 
 # The newest forecast for Colorado, with 23 quantiles for each of the four weeks
-table = forecast(Examples(history), history.versions[-1])
+table = forecast(Examples(history), history.versions[-1], read_records(places))
 table.xs("08", level="location")
 ```
 
@@ -154,6 +155,15 @@ table.xs("08", level="location")
 
 ```{.python filename="forecast.py"}
 {{< include model/forecast.py >}}
+```
+
+</details>
+
+<details class="code">
+<summary>Show how the older records are read</summary>
+
+```{.python filename="older_records.py"}
+{{< include model/older_records.py >}}
 ```
 
 </details>

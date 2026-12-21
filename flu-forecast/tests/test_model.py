@@ -8,6 +8,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "model"))
 import forecast as f  # noqa: E402
+import older_records  # noqa: E402
 import score  # noqa: E402
 import update  # noqa: E402
 
@@ -43,6 +44,21 @@ def visits_for(truth, versions, since="2024-10-05"):
     return {v: share[:v] for v in versions if v >= pd.Timestamp(since)}
 
 
+def made_up_record(first=2011, last=2019, seed=5, source=1):
+    """An older record with the same kind of winters as the made-up counts, as rates per 100,000."""
+    rng, weeks = np.random.default_rng(seed), pd.date_range(f"{first}-08-06", f"{last + 1}-07-25", freq="7D")
+    table = pd.DataFrame(index=weeks, columns=PLACES, dtype=float)
+    for s in range(first, last + 1):
+        middle = rng.normal(1, 4)
+        part = [w for w in weeks if f.season(w) == s]
+        christmas = np.array([f.from_christmas(w) for w in part])
+        for place in PLACES[1:]:
+            x = christmas - middle - rng.normal(0, 1)
+            table.loc[part, place] = (.2 + rng.uniform(4, 9) * np.exp(-.5 * (x / 4) ** 2)) * rng.lognormal(0, .06, len(part))
+    table["US"] = table[PLACES[1:]].mean(axis=1)
+    return older_records.Record(table, source, POPULATION), table
+
+
 class Model(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -58,6 +74,41 @@ class Model(unittest.TestCase):
         then = f.History(before(self.versions), POPULATION, before(self.visits))
         a, b = (f.forecast(f.Examples(h), week, bags=1) for h in (self.history, then))
         np.testing.assert_allclose(a.to_numpy(), b.to_numpy(), rtol=1e-9)
+
+    def test_older_records_only_count_once_their_season_is_over(self):
+        record, table = made_up_record(last=2023)
+        week = pd.Timestamp("2024-01-06")
+        X, y, seasons = record.before(week)
+        self.assertEqual(seasons.max(), 2022)
+        self.assertFalse(set(seasons) & older_records.SKIP)
+        self.assertGreater(len(y), 5000)
+        self.assertEqual(X.shape[1], f.with_source(f.Examples(self.history).up_to(self.newest)[0]).shape[1])
+        self.assertTrue((X[:, -2] == 1).all() and set(X[:, -1]) == {0, 1, 2, 3})
+        # nothing changes when the record ends with the last season that was over: later numbers are not used, not even for the usual peak
+        short = older_records.Record(table[:"2023-07-29"], 1, POPULATION)
+        for a, b in zip(record.before(week), short.before(week)):
+            np.testing.assert_allclose(a, b, rtol=1e-9, equal_nan=True)
+
+    def test_older_records_help_while_the_admissions_are_few(self):
+        record, _ = made_up_record()
+        examples, ours, alone = f.Examples(self.history), [], []
+        for week in [w for w in self.history.versions if w.month in (11, 12, 1, 2) and f.season(w) == 2023][::2]:
+            with_records, without = (f.forecast(examples, week, records, bags=1)[.5] for records in ([record], []))
+            came = np.array([self.truth.loc[week + (ahead + 1) * f.WEEK, place] for ahead, place in without.index])
+            ours.append(np.abs(np.log((with_records + 1) / (came + 1))).mean())
+            alone.append(np.abs(np.log((without + 1) / (came + 1))).mean())
+        self.assertLess(np.mean(ours), .9 * np.mean(alone))
+
+    def test_the_saved_older_records_can_be_read(self):
+        ili, flusurv = older_records.read_records(pd.DataFrame({"population": POPULATION}))
+        self.assertEqual((len(ili.places), len(flusurv.places)), (53, 15))
+        self.assertTrue("US" in ili.places and "08" in ili.places and "US" in flusurv.places)
+        for record, least in ((ili, 80000), (flusurv, 15000)):
+            X, y, seasons = record.before(pd.Timestamp("2026-12-12"))
+            self.assertGreater(len(y), least)
+            self.assertFalse(set(seasons) & older_records.SKIP)
+            self.assertTrue(np.isfinite(y).all() and np.isfinite(X[:, :len(f.SCALED)]).all())
+            self.assertTrue((np.abs(y) < 3).all())
 
     def test_emergency_visits_count_from_when_they_were_shared(self):
         without = f.History(self.versions, POPULATION)

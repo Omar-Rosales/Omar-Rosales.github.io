@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 from forecast import AHEAD, QUANTILES, VISITS, WEEK, Examples, History, forecast, read_places, read_versions
+from older_records import read_records
 from score import KEYS, against_baseline, read_team, scores
 
 PAGE = Path(__file__).resolve().parent.parent
@@ -46,14 +47,14 @@ def check(table, history):
     assert last / 3 < table.loc[(0, "US"), .5] < last * 3, "The forecast for the country is far from the last count."
 
 
-def make(examples, today, page=PAGE):
+def make(examples, today, records=(), page=PAGE):
     """The forecast for CDC's newest week, if it is due and not there yet. Returns its file, or None."""
     version = examples.history.versions[-1]
     reference = version + WEEK
     file = page / f"forecasts/{reference:%Y-%m-%d}.csv"
     if file.exists() or reference.month not in SEASON or today - version > OLDEST:
         return None
-    table = rounded(forecast(examples, version))
+    table = rounded(forecast(examples, version, records))
     check(table, examples.history)
     file.parent.mkdir(exist_ok=True)
     table.to_csv(file, float_format="%.7g")
@@ -108,7 +109,7 @@ def main(hub, today=None):
     places = places.loc[[p for p in places.index if versions[max(versions)][p].notna().any()]]
     history = History(versions, places.population, read_versions(hub, list(places.index), VISITS))
     today = today or pd.Timestamp(datetime.now(timezone.utc).date())
-    file = make(Examples(history), today)
+    file = make(Examples(history), today, read_records(places))
     print(f"CDC's newest week is {history.versions[-1]:%Y-%m-%d}.", f"New forecast {file.name}." if file else "No new forecast is due.")
     publish(hub, history, places)
 
