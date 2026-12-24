@@ -1,10 +1,11 @@
 ---
-pagetitle: "Health informatics and data science"
+pagetitle: "Omar Rosales, MPH, MS | Health informatics and data science"
+title-prefix: ""
 open-graph:
   title: "Omar Rosales, health informatics and data science"
 twitter-card:
   title: "Omar Rosales, health informatics and data science"
-description: "Biomedical informatician and epidemiologist in the Denver area. Data pipelines, maps and forecasts for health research."
+description: "Omar Rosales, MPH, MS, is a biomedical informatician and epidemiologist in the Denver area. Free tools and data for health research, projects and papers."
 image: assets/img/share-card.png
 image-alt: "Omar Rosales, MPH, MS. Data pipelines, maps and forecasts for health research."
 html-math-method: plain
@@ -26,10 +27,7 @@ listing:
     sort: false
     template: templates/papers-home.ejs
 include-in-header:
-  - text: |
-      <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Person","name":"Omar Rosales","honorificSuffix":"MPH, MS","jobTitle":"Senior Professional Research Associate","worksFor":{"@type":"Organization","name":"University of Colorado Cancer Center"},"alumniOf":["UTHealth Houston","The University of Texas at Dallas","Houston City College"],"knowsAbout":["Health informatics","Epidemiology","Geospatial analysis","Time series forecasting"],"knowsLanguage":["English","Spanish"],"url":"https://omar-rosales.github.io","sameAs":["https://www.linkedin.com/in/omar-rosales-phd/","https://orcid.org/0000-0002-7045-6447","https://scholar.google.com/citations?user=2Qm2_jUAAAAJ","https://www.researchgate.net/profile/Omar-Rosales"]}
-      </script>
+  - assets/identity.html
 ---
 
 ```{=html}

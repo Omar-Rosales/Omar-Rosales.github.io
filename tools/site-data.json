@@ -1,0 +1,93 @@
+{
+  "site": "https://omar-rosales.github.io",
+  "person": {
+    "@type": "Person",
+    "@id": "https://omar-rosales.github.io/#omar-rosales",
+    "name": "Omar Rosales",
+    "url": "https://omar-rosales.github.io/",
+    "sameAs": "https://orcid.org/0000-0002-7045-6447"
+  },
+  "codeLicense": "https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE",
+  "apps": [
+    "heat-waves",
+    "heat-waves/tracts",
+    "smoke-days",
+    "light-at-night",
+    "deprivation-index",
+    "drive-times",
+    "tract-converter",
+    "hot-spots",
+    "rate-calculator",
+    "trend-charts",
+    "flu-forecast",
+    "calculadora-de-tasas",
+    "graficas-de-tendencias",
+    "indice-de-marginacion"
+  ],
+  "datasets": {
+    "heat-waves": {
+      "name": "Heat waves by U.S. county, every summer since 1979",
+      "description": "Hot days, hot nights, heat waves and the highest heat index for 3,108 counties of the lower 48 states, in every summer since 1979. The zip file has the data, a data dictionary that explains each column, and a read-me with the sources, the license and how to cite the data.",
+      "keywords": ["heat waves", "heat index", "extreme heat", "counties", "climate and health", "environmental epidemiology"],
+      "temporalCoverage": "1979/..",
+      "spatialCoverage": "Contiguous United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "heat-waves/tracts": {
+      "name": "Heat index, hot days and heat waves by U.S. census tract, every summer since 1980",
+      "description": "The heat index, hot days and heat waves of 83,238 census tracts of the lower 48 states, in every summer from 1980 on, worked out on a grid of 1 kilometer. A second set has every single day, with one file for each year. Each zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": ["heat waves", "heat index", "extreme heat", "census tracts", "1 km grid", "climate and health", "environmental epidemiology"],
+      "temporalCoverage": "1980/..",
+      "spatialCoverage": "Contiguous United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "smoke-days": {
+      "name": "Wildfire smoke days by U.S. county and census tract, every year since 2011",
+      "description": "Days under light, medium and heavy wildfire smoke for every county and census tract of the 50 states and D.C., in every year since 2011. A third file has the smoke of every county on every day. Each zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": ["wildfire smoke", "smoke days", "air quality", "counties", "census tracts", "environmental epidemiology"],
+      "temporalCoverage": "2011/..",
+      "spatialCoverage": "United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "light-at-night": {
+      "name": "Light at night by U.S. county, census tract and ZIP code, since 1992",
+      "description": "How bright the nights are where people live, as satellites have seen them, for every county, census tract and ZIP code of the 50 states and D.C., in every year since 1992 except 2009. The tracts come in the borders of 2000, 2010 and 2020. Each zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": ["artificial light at night", "nighttime lights", "VIIRS", "DMSP", "counties", "census tracts", "ZIP codes", "environmental epidemiology"],
+      "temporalCoverage": "1992/..",
+      "spatialCoverage": "United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "deprivation-index": {
+      "name": "Deprivation index by U.S. county, census tract and block group, five-year periods since 2005",
+      "description": "The rank, quartile, quintile and decile of every county, census tract and block group of the 50 states and D.C., in the country and in its state, for each five-year period of the American Community Survey since 2005. The files have the measures behind the index and follow the published ReADI method. Each zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": ["area deprivation index", "neighborhood deprivation", "social determinants of health", "American Community Survey", "census tracts", "block groups", "counties"],
+      "temporalCoverage": "2005/..",
+      "spatialCoverage": "United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "drive-times": {
+      "name": "Drive times to NCI-designated cancer centers, for every year since 1985",
+      "description": "Minutes and miles to the closest NCI-designated cancer center of each year since 1985, for every county, census tract and ZIP code of the 50 states and D.C., counting only the centers that had their designation in that year. The file with the counties also lists the centers, with the dates of their designation. Each zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": ["drive time", "travel time", "access to cancer care", "NCI-designated cancer centers", "counties", "census tracts", "ZIP codes"],
+      "temporalCoverage": "1985/..",
+      "spatialCoverage": "United States",
+      "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "tract-converter": {
+      "name": "How the U.S. census tracts of 2000, 2010 and 2020 fit together",
+      "description": "Every piece that the census tracts of two censuses share, with its people and the share that you need to move a count in either direction, for the tracts of 2000, 2010 and 2020. Each zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": ["census tracts", "crosswalk", "relationship files", "population weights", "2000 Census", "2010 Census", "2020 Census"],
+      "temporalCoverage": "2000/2020",
+      "spatialCoverage": "United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "flu-forecast": {
+      "name": "Flu hospital admission forecasts by U.S. state, 2023 to now",
+      "description": "Weekly forecasts of flu hospital admissions for every state, each as 23 quantiles for each of the next four weeks, next to the count that was reported later. New forecasts are saved every week before the real counts arrive. The older ones were remade with only what was known at the time. The zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": ["influenza", "flu forecast", "hospital admissions", "probabilistic forecast", "quantile forecast", "states"],
+      "temporalCoverage": "2023/..",
+      "spatialCoverage": "United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  }
+}

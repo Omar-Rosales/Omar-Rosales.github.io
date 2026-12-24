@@ -1,5 +1,6 @@
 ---
 title: "Light at night finder"
+pagetitle: "Light at night finder, how it was made"
 short: "Light at night"
 description: "How bright the nights are in every U.S. county and census tract, as satellites have seen them since 1992. You can look up a place or add light to your own list."
 order: 0.12

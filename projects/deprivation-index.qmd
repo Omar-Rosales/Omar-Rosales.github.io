@@ -1,5 +1,6 @@
 ---
 title: "Deprivation index"
+pagetitle: "Deprivation index, how it was made"
 short: "Deprivation index"
 description: "How deprived every U.S. neighborhood is, in each five-year period since 2005. You can look up a county or add the index to your own list of census tracts."
 order: 0.15

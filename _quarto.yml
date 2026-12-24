@@ -59,7 +59,7 @@ project:
 website:
   title: "Omar Rosales"
   site-url: "https://omar-rosales.github.io"
-  description: "Health informatics, data science and epidemiology. Projects, publications and experience."
+  description: "Omar Rosales, MPH, MS. Health informatics, data science and epidemiology. Tools, projects, publications and experience."
   favicon: assets/img/favicon.svg
   image: assets/img/share-card.png
   open-graph: true
@@ -91,12 +91,19 @@ website:
     right:
       - text: "LinkedIn"
         href: "https://www.linkedin.com/in/omar-rosales-phd/"
+        rel: me
+      - text: "GitHub"
+        href: "https://github.com/Omar-Rosales"
+        rel: me
       - text: "ORCID"
         href: "https://orcid.org/0000-0002-7045-6447"
+        rel: me
       - text: "Google Scholar"
         href: "https://scholar.google.com/citations?user=2Qm2_jUAAAAJ"
+        rel: me
       - text: "ResearchGate"
         href: "https://www.researchgate.net/profile/Omar-Rosales"
+        rel: me
 
 format:
   html:

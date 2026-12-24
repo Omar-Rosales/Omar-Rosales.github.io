@@ -1,5 +1,15 @@
 ```{=html}
 <% const years = [...new Set(items.map(p => p.year))]; %>
+<%
+// The same list in the form that search engines read, with each paper tied to its DOI and to the author of this site
+const me = 'https://omar-rosales.github.io/#omar-rosales', group = /Consortium|Group|Network|Collaborat|Investigators/;
+const who = name => name === 'Rosales O' ? { '@type': 'Person', '@id': me, name: 'Omar Rosales' } : { '@type': group.test(name) ? 'Organization' : 'Person', name };
+const papers = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Peer-reviewed papers by Omar Rosales', numberOfItems: items.length,
+  itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'ScholarlyArticle', '@id': 'https://doi.org/' + p.doi, name: p.title,
+    author: p.authors.split(', ').map(who), datePublished: String(p.year), isPartOf: { '@type': 'Periodical', name: p.journal },
+    url: 'https://doi.org/' + p.doi, sameAs: 'https://pubmed.ncbi.nlm.nih.gov/' + p.pubmed + '/' } })) };
+%>
+<script type="application/ld+json"><%= JSON.stringify(papers).replace(/</g, '\\u003c') %></script>
 <% for (const y of years) { %>
 <section class="yeargroup split" id="y<%- y %>"><h2><%- y %></h2>
 <ol class="papers">

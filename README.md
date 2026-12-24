@@ -12,6 +12,8 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | Skills on the CV | `cv.qmd` |
 | A project | its file in `projects/` |
 | The Tools page | `tools.qmd`. Each tool also has a file in `projects/` that tells how it was made |
+| What search engines are told about me (job title, degrees, profiles elsewhere) | `assets/identity.html` |
+| What search engines are told about each tool and data set | `tools/site-data.json`. A new tool has to be added there |
 | The picture on the About page | `data/timeline.yml` for jobs and degrees. Papers are added by themselves |
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | The rate calculator | the folder `rate-calculator/`, described below |

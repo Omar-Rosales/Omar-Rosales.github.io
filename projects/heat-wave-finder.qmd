@@ -1,5 +1,6 @@
 ---
 title: "Heat wave finder"
+pagetitle: "Heat wave finder, how it was made"
 short: "Heat wave finder"
 description: "Every heat wave since 1979, for any county in the lower 48 states, with a finer version for census tracts. You can look a place up or add heat to your own list of places and dates."
 order: 0.1

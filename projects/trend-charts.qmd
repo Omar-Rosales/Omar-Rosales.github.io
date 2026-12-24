@@ -1,5 +1,6 @@
 ---
 title: "Joinpoint trend chart maker"
+pagetitle: "Joinpoint trend chart maker, how it was made"
 short: "Joinpoint trend charts"
 description: "Joinpoint regression in the browser, with a Python twin. It finds when a disease rate changed course and draws a chart ready for a paper."
 order: 0.5

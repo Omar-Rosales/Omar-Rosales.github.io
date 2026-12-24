@@ -1,5 +1,6 @@
 ---
 title: "Hot spot tracker"
+pagetitle: "Hot spot tracker, how it was made"
 short: "Hot spot tracker"
 description: "Finds where high rates cluster on the map, and whether each hot spot is new, growing, steady or fading. It works with your own numbers by county or census tract."
 order: 0.6

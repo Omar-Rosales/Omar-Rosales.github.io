@@ -1,5 +1,6 @@
 ---
 title: "Age-adjusted rate calculator"
+pagetitle: "Age-adjusted rate calculator, how it was made"
 short: "Rate calculator"
 description: "A free web tool, with a Python twin, for comparing disease rates between younger and older places."
 order: 0

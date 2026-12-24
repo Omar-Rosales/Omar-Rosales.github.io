@@ -1,6 +1,8 @@
 ---
 pagetitle: "Experience"
 description: "Work history, education, awards and service for Omar Rosales, MPH, MS."
+include-in-header:
+  - assets/identity.html
 ---
 
 ```{=html}

@@ -1,6 +1,8 @@
 ---
 pagetitle: "Publications"
 description: "Peer-reviewed papers and conference presentations by Omar Rosales, with links to each article."
+include-in-header:
+  - assets/identity.html
 html-math-method: plain
 listing:
   - id: stack

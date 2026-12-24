@@ -1,5 +1,6 @@
 ---
 title: "Smoke day finder"
+pagetitle: "Smoke day finder, how it was made"
 short: "Smoke day finder"
 description: "Which days every U.S. county and census tract was under wildfire smoke, since 2011. You can look up a place or add smoke to your own list of places and dates."
 order: 0.11

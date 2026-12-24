@@ -51,6 +51,11 @@ jobs:
         run: |
           quarto render
 
+      # Lists each page in the sitemap by its own address, and tells search engines what each tool and data set is
+      - name: Finish the pages for search engines
+        run: |
+          node tools/finish_site.mjs _site
+
       # The heat by census tract is too large for the repository, so its files are kept in the release heat-tracts
       - name: Get the heat by census tract
         env:

@@ -1,6 +1,11 @@
 ---
-pagetitle: "About"
-description: "Omar Rosales is a biomedical informatician and epidemiologist based in the Denver area."
+pagetitle: "About Omar Rosales, MPH, MS"
+title-prefix: ""
+description: "Omar Rosales, MPH, MS, is a biomedical informatician and epidemiologist in the Denver area. How he went from health education to health data, with his jobs and degrees."
+include-in-header:
+  - assets/identity.html
+  - text: |
+      <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "@id": "https://omar-rosales.github.io/about.html#page", "url": "https://omar-rosales.github.io/about.html", "name": "About Omar Rosales", "inLanguage": "en", "isPartOf": {"@id": "https://omar-rosales.github.io/#website"}, "mainEntity": {"@id": "https://omar-rosales.github.io/#omar-rosales"}}</script>
 image: assets/img/share-card.png
 image-alt: "Omar Rosales. Data pipelines, maps and forecasts for health research."
 html-math-method: plain
@@ -16,7 +21,7 @@ listing:
 ```{=html}
 <header class="quarto-title-block phead me"><div class="wrap">
 <div><h1><span class="keep">From health education</span> to health data</h1>
-<p class="lede">I’m a biomedical informatician and epidemiologist in the Denver area. I take health data while it is still messy and get it ready for the people who make decisions with it.</p></div>
+<p class="lede">I’m Omar Rosales, a biomedical informatician and epidemiologist in the Denver area. I take health data while it is still messy and get it ready for the people who make decisions with it.</p></div>
 <img class="bigportrait" src="assets/img/omar-rosales.jpg" width="320" height="370" alt="Portrait of Omar Rosales">
 </div></header>
 ```
