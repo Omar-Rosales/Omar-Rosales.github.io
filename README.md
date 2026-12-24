@@ -1,6 +1,10 @@
 # Omar Rosales, personal website
 
-Source files for my website. It is built with [Quarto](https://quarto.org) and published to GitHub Pages. Every change saved to the `main` branch goes online in about two minutes.
+**[omar-rosales.github.io](https://omar-rosales.github.io)**
+
+I'm Omar Rosales, MPH, MS, a biomedical informatician and epidemiologist in the Denver area. The site has my [projects](https://omar-rosales.github.io/projects.html), my [papers](https://omar-rosales.github.io/publications.html) and a set of [free tools and data for health research](https://omar-rosales.github.io/tools.html), among them a [heat wave finder](https://omar-rosales.github.io/heat-waves/), a [smoke day finder](https://omar-rosales.github.io/smoke-days/), a [deprivation index](https://omar-rosales.github.io/deprivation-index/), [drive times to cancer centers](https://omar-rosales.github.io/drive-times/), [joinpoint trend charts](https://omar-rosales.github.io/trend-charts/) and a weekly [flu forecast](https://omar-rosales.github.io/flu-forecast/).
+
+These are the source files for the site. It is built with [Quarto](https://quarto.org) and published to GitHub Pages. Every change saved to the `main` branch goes online in about two minutes.
 
 ## Where things are
 
@@ -14,6 +18,7 @@ Source files for my website. It is built with [Quarto](https://quarto.org) and p
 | The Tools page | `tools.qmd`. Each tool also has a file in `projects/` that tells how it was made |
 | What search engines are told about me (job title, degrees, profiles elsewhere) | `assets/identity.html` |
 | What search engines are told about each tool and data set | `tools/site-data.json`. A new tool has to be added there |
+| The notice to Bing and other search engines when a page changes | `tools/tell_search_engines.mjs`. The file with the long name of letters and digits at the top level is its key, and it has to stay |
 | The picture on the About page | `data/timeline.yml` for jobs and degrees. Papers are added by themselves |
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | The rate calculator | the folder `rate-calculator/`, described below |

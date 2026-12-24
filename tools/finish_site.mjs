@@ -1,8 +1,9 @@
 // Finishes the built site for search engines: node tools/finish_site.mjs _site
 // 1. The sitemap lists each page by the same address that the page itself gives, and leaves out the pages that ask not to be listed.
 // 2. Every tool page says, in a form that search engines read, what the tool is, who made it and which data it offers.
+// 3. Tool and project pages give the trail that leads to them (Home, Tools, the tool), which search results can show in place of the address.
 // What the tools and data sets are is in tools/site-data.json. Titles, descriptions and pictures come from the built pages.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,7 +17,7 @@ export function readHead(html) {
   const head = html.slice(0, html.indexOf('</head>')), meta = (key, name) =>
     plain(head.match(new RegExp(`<meta ${key}="${name}" content="([^"]*)"`))?.[1] ?? '');
   return {
-    title: meta('property', 'og:title'), description: meta('name', 'description'), image: meta('property', 'og:image'),
+    title: meta('property', 'og:title').replace(/ – Omar Rosales$/, ''), description: meta('name', 'description'), image: meta('property', 'og:image'),
     address: plain(head.match(/<link rel="canonical" href="([^"]*)"/)?.[1] ?? ''),
     language: html.match(/<html[^>]*\blang="([^"]*)"/)?.[1] ?? 'en',
     hidden: /<meta name="robots" content="[^"]*noindex/.test(head),
@@ -49,6 +50,19 @@ export function describeData(page, set, data) {
   };
 }
 
+// The trail to a page: the home page, the list that the page belongs to, and the page itself
+export function describeTrail(page, list, data) {
+  const step = (name, item, position) => ({ '@type': 'ListItem', position, name, item });
+  return { '@type': 'BreadcrumbList', '@id': page.address + '#trail',
+    itemListElement: [step('Home', data.site + '/', 1), step(list.name, list.address, 2), step(page.title, page.address, 3)] };
+}
+
+// The list that a project page links back to, as in <p class="crumb"><a href="../tools.html">All tools</a></p>
+export function readList(html, data) {
+  const link = html.match(/<p class="crumb"><a href="\.\.\/([a-z-]+\.html)">All ([a-z ]+)<\/a><\/p>/);
+  return link && { name: link[2][0].toUpperCase() + link[2].slice(1), address: `${data.site}/${link[1]}` };
+}
+
 const MARK = '<script type="application/ld+json" id="about-this-page">';
 export function addToHead(html, things) {
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': things }).replace(/</g, '\\u003c');
@@ -68,14 +82,23 @@ export function finish(folder, data) {
     if (!page.title || !page.description || !page.address) throw new Error(`The page of ${tool} lacks a title, a description or its address`);
     const things = [describeTool(page, data)];
     if (data.datasets[tool]) things.push(describeData(page, data.datasets[tool], data));
+    things.push(describeTrail(page, { name: 'Tools', address: data.site + '/tools.html' }, data));
     writeFileSync(path, addToHead(html, things));
   }
+  let trails = 0;
+  const projects = join(folder, 'projects');
+  for (const name of existsSync(projects) ? readdirSync(projects).filter(n => n.endsWith('.html')).sort() : []) {
+    const path = join(projects, name), html = readFileSync(path, 'utf8'), page = readHead(html), list = readList(html, data);
+    if (!list || !page.title || !page.address) continue;   // a page that only sends visitors on has no trail
+    writeFileSync(path, addToHead(html, [describeTrail(page, list, data)]));
+    trails += 1;
+  }
   const count = text => (text.match(/<url>/g) ?? []).length;
-  return { listed: count(after), leftOut: count(before) - count(after), tools: data.apps.length, datasets: Object.keys(data.datasets).length };
+  return { listed: count(after), leftOut: count(before) - count(after), tools: data.apps.length, datasets: Object.keys(data.datasets).length, trails };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const data = JSON.parse(readFileSync(new URL('site-data.json', import.meta.url), 'utf8'));
   const done = finish(process.argv[2] ?? '_site', data);
-  console.log(`Sitemap: ${done.listed} pages listed, ${done.leftOut} left out. Structured data: ${done.tools} tools, ${done.datasets} data sets.`);
+  console.log(`Sitemap: ${done.listed} pages listed, ${done.leftOut} left out. Structured data: ${done.tools} tools, ${done.datasets} data sets, ${done.trails} project pages with a trail.`);
 }

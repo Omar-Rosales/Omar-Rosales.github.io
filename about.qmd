@@ -72,3 +72,9 @@ I like it best when health data turns into something people use. That can be a [
 ## Mentoring and service
 
 I have mentored college students through Project GRAD Houston and [co-supervised]{.nb} five undergraduate interns at Baylor. I also review papers for JMIR Public Health and Surveillance.
+
+## Short bio
+
+This one is for programs and introductions.
+
+Omar Rosales, MPH, MS, is a biomedical informatician and epidemiologist at the University of Colorado Cancer Center, in the Denver area. He builds data pipelines, maps and forecasts for health research, and he has coauthored more than 20 [peer-reviewed]{.nb} papers on kidney care, cancer, extreme heat and neighborhood health. Before he moved to Colorado he spent more than five years at Baylor College of Medicine in Houston. He holds an MPH in epidemiology and an MS in biomedical informatics from UTHealth Houston, and he works in English and Spanish.

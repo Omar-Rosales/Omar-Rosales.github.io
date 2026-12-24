@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { readHead, tidySitemap, describeTool, describeData, addToHead, finish, plain } from '../finish_site.mjs';
+import { readHead, tidySitemap, describeTool, describeData, describeTrail, readList, addToHead, finish, plain } from '../finish_site.mjs';
 
 const root = new URL('../../', import.meta.url), read = name => readFileSync(new URL(name, root), 'utf8');
 const data = JSON.parse(read('tools/site-data.json')), SITE = 'https://omar-rosales.github.io';
@@ -22,6 +22,7 @@ test('a page is read the way it was built', () => {
   assert.deepEqual(seen, { title: 'Smoke day finder', description: "Days of smoke & more, for Omar's list.", image: `${SITE}/assets/img/card.png`,
     address: `${SITE}/smoke-days/`, language: 'en', hidden: false, year: '2026' });
   assert.equal(readHead(page('CV', '\n<meta name="robots" content="noindex">')).hidden, true);
+  assert.equal(readHead(page('MINDSET – Omar Rosales')).title, 'MINDSET');   // some pages carry the name of the site in this title
   assert.equal(plain('a &lt; b &#x26; c&nbsp;d &unknown;'), 'a < b & c\u00a0d &unknown;');
 });
 
@@ -46,6 +47,10 @@ test('a tool and its data are described in full, and only once', () => {
   assert.equal(once, twice);
   const block = once.match(/<script type="application\/ld\+json" id="about-this-page">([\s\S]*?)<\/script>\n<\/head>/);
   assert.deepEqual(JSON.parse(block[1])['@graph'].map(t => t['@type']), ['WebApplication', 'Dataset']);
+  const trail = describeTrail(seen, { name: 'Tools', address: `${SITE}/tools.html` }, data);
+  assert.deepEqual(trail.itemListElement.map(step => [step.position, step.name]), [[1, 'Home'], [2, 'Tools'], [3, 'Smoke day finder']]);
+  assert.deepEqual(readList('<p class="crumb"><a href="../projects.html">All projects</a></p>', data), { name: 'Projects', address: `${SITE}/projects.html` });
+  assert.equal(readList('<p>no list</p>', data), null);
   assert.ok(!addToHead(html, [{ name: '</script><b>' }]).includes('</script><b>'));
 });
 
@@ -71,8 +76,16 @@ test('a built site is finished in place', () => {
   writeFileSync(join(folder, 'smoke-days/index.html'), page('Smoke day finder'));
   writeFileSync(join(folder, 'cv.html'), page('CV', '\n<meta name="robots" content="noindex">'));
   writeFileSync(join(folder, 'sitemap.xml'), `<urlset>\n  <url>\n    <loc>${SITE}/smoke-days/index.html</loc>\n  </url>\n  <url>\n    <loc>${SITE}/cv.html</loc>\n  </url>\n</urlset>\n`);
-  assert.deepEqual(finish(folder, small), { listed: 1, leftOut: 1, tools: 1, datasets: Object.keys(data.datasets).length });
+  mkdirSync(join(folder, 'projects'));
+  writeFileSync(join(folder, 'projects/smoke-days.html'), page('Smoke day finder, how it was made').replace('/smoke-days/"', '/projects/smoke-days.html"')
+    .replace('<body>', '<body><p class="crumb"><a href="../tools.html">All tools</a></p>'));
+  writeFileSync(join(folder, 'projects/moved.html'), '<html><head><meta http-equiv="refresh" content="0; url=x.html"></head></html>');
+  assert.deepEqual(finish(folder, small), { listed: 1, leftOut: 1, tools: 1, datasets: Object.keys(data.datasets).length, trails: 1 });
   assert.match(readFileSync(join(folder, 'smoke-days/index.html'), 'utf8'), /"@type":"Dataset"/);
+  const project = readFileSync(join(folder, 'projects/smoke-days.html'), 'utf8').match(/id="about-this-page">([\s\S]*?)<\/script>/);
+  assert.deepEqual(JSON.parse(project[1])['@graph'][0].itemListElement.map(step => step.item),
+    [`${SITE}/`, `${SITE}/tools.html`, `${SITE}/projects/smoke-days.html`]);
+  assert.ok(!readFileSync(join(folder, 'projects/moved.html'), 'utf8').includes('about-this-page'));
   assert.equal(readFileSync(join(folder, 'sitemap.xml'), 'utf8'), `<urlset>\n  <url>\n    <loc>${SITE}/smoke-days/</loc>\n  </url>\n</urlset>\n`);
   assert.throws(() => finish(folder, { ...data, apps: ['no-such-tool'] }), /has no page/);
 });

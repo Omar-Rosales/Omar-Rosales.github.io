@@ -1,5 +1,6 @@
 ---
-pagetitle: "CV"
+pagetitle: "Omar Rosales, MPH, MS, curriculum vitae"
+title-prefix: ""
 description: "Curriculum vitae of Omar Rosales, MPH, MS."
 html-math-method: plain
 listing:

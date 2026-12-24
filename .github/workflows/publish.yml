@@ -77,6 +77,12 @@ jobs:
           test -s cv.pdf
           mv cv.pdf _site/omar-rosales-cv.pdf
 
+      # Notes which pages differ from the ones that are online now. The list is sent to search engines in the last step.
+      - name: Note which pages changed
+        continue-on-error: true
+        run: |
+          node tools/tell_search_engines.mjs note _site "$RUNNER_TEMP/changed.json"
+
       - name: Upload the pages
         uses: actions/upload-pages-artifact@v5
         with:
@@ -96,3 +102,12 @@ jobs:
         id: again
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v5
+
+      # Bing and the other search engines that take part in IndexNow are told which pages changed, so they read them soon.
+      # The wait gives the new pages time to reach every server first.
+      - name: Tell search engines which pages changed
+        if: steps.deploy.outcome == 'success' || steps.again.outcome == 'success'
+        continue-on-error: true
+        run: |
+          sleep 45
+          node tools/tell_search_engines.mjs send "$RUNNER_TEMP/changed.json"

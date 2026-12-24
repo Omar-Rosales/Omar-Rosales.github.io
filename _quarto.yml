@@ -54,6 +54,8 @@ project:
     - tract-converter/*.js
     - tract-converter/data/**
     - robots.txt
+    - 026c634dcb2e1abce4065ad0cc6518ab.txt
+    - apple-touch-icon.png
     - .nojekyll
 
 website:
