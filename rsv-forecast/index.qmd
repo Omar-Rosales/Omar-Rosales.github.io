@@ -24,7 +24,7 @@ A forecast is useful only if its track record is visible. This one was therefore
 
 {{< include ../flu-forecast/_score.qmd >}}
 
-The baseline assumes that every coming week will resemble the last one, and the combined forecast is the median of the forecasts that participating teams submit to CDC’s [RSV Forecast Hub](https://github.com/CDCgov/rsv-forecast-hub). CDC has published combined forecasts for RSV since September 2025. In the two seasons since then, the combined forecast was the more accurate one across the states. The error of this forecast was 9% to 11% larger, and 10% to 25% smaller than the error of the baseline. At the national level this forecast had the smaller error in 2025–26, and the combined forecast in the weeks of 2026–27.
+The baseline assumes that every coming week will resemble the last one, and the combined forecast is the median of the forecasts that participating teams submit to CDC’s [RSV Forecast Hub](https://github.com/CDCgov/rsv-forecast-hub). CDC has published combined forecasts for RSV since September 2025. In the two seasons since then, the combined forecast was the more accurate one across the states. The error of this forecast was 9% to 11% larger than the error of the combined forecast, and 10% to 25% smaller than the error of the baseline. At the national level this forecast had the smaller error in 2025–26, and the combined forecast in the weeks of 2026–27.
 
 The likely range should contain the observed count 8 times out of 10. Across the states it contained 88% of the counts one week ahead and 91% four weeks ahead, so the range is wider than it needs to be.
 
