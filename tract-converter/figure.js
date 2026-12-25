@@ -1,6 +1,6 @@
 // Draws how the people of some old tracts ended up in the new ones: bars on both sides, and a band for every piece
 import { tractName } from './words.js';
-const INK = '#1a1536', SOFT = '#5a5478', BAR = '#b9b1d8', BAND = '#dcd6ef', STRONG = '#1f7f78', STRONGBAND = '#8fcdc4', r1 = v => Math.round(v * 10) / 10;
+const INK = '#12151b', SOFT = '#565e6c', BAR = '#bbc2ce', BAND = '#dce1e9', STRONG = '#1f7f78', STRONGBAND = '#8fcdc4', r1 = v => Math.round(v * 10) / 10;
 
 export const flowHeight = (f, size) => Math.max(230, size * 3 + Math.max(f.old.length, f.now.length) * size * 3.1);
 // f comes from family() in convert.js

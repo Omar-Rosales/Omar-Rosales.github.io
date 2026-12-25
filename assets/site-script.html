@@ -26,7 +26,7 @@
     const cv = $('canvas', land), g = cv.getContext('2d'), pick = $('#combpick'), say = $('#combsay'), rest = say.textContent;
     const nodes = $$('li', land), links = $$('a', land), name = a => $('span', a).textContent.replace(/\s+/g, ' ').trim();
     const near = links.map(a => a.dataset.near.split(' ').map(Number)), base = links.map(a => a.classList.contains('top') ? 1.6 : 1);
-    const colors = ['#4b2f80', '#49408c', '#425392', '#386794', '#2d7a92', '#238d8f', '#22a286', '#42b972', '#78cd52', '#b5db32', '#ece41f'], levels = [.05, .13, .25, .4, .56, .735, .92, 1.16, 1.42, 1.7, 2.05];
+    const colors = ['#1a2740', '#1c325c', '#1f3e79', '#224b97', '#2559b5', '#2b6bd1', '#337fe6', '#4897f0', '#66b1f6', '#8ccbfa', '#bfe6ff'], levels = [.05, .13, .25, .4, .56, .735, .92, 1.16, 1.42, 1.7, 2.05];
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let now = base.slice(), goal = base.slice(), hot = -1, glow = 0, grow = 1, born = 0, frame = 0, last = 0, home = [], size = {};
 
@@ -75,7 +75,7 @@
         }
         g.stroke();
       });
-      if (hot >= 0 && glow > .02) { g.strokeStyle = 'rgba(253,231,37,' + .85 * glow + ')'; g.lineWidth = 1.5; g.beginPath(); near[hot].forEach(j => { g.moveTo(...at[hot]); g.lineTo(...at[j]); }); g.stroke(); }
+      if (hot >= 0 && glow > .02) { g.strokeStyle = 'rgba(143,225,255,' + .85 * glow + ')'; g.lineWidth = 1.5; g.beginPath(); near[hot].forEach(j => { g.moveTo(...at[hot]); g.lineTo(...at[j]); }); g.stroke(); }
       if (grow < 1) nodes.forEach((li, i) => { li.style.translate = (at[i][0] - home[i][0]) + 'px ' + (at[i][1] - home[i][1]) + 'px'; });
     };
     const tick = t => {

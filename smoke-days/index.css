@@ -1,4 +1,4 @@
 /* What the smoke day finder adds to the shared styles */
 .heat { --strong: #9a3f12; } .keys { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px !important; font-size: .9rem; color: var(--soft); } .keys span { display: inline-flex; align-items: center; gap: 7px; } .keys i { width: 14px; height: 14px; border-radius: 3px; }
-.s0 { background: #ebe7f5; } .s1 { background: #ead9b4; } .s2 { background: #e39a45; } .s3 { background: #97380f; } #days { min-height: 340px; } #daysay { min-height: 3em; color: var(--ink); } #hot[aria-pressed="true"] { background: var(--night); color: #fff; } #hotsay { margin-top: 8px; font-size: .95rem; color: var(--soft); } #hotsay:empty { display: none; }
+.s0 { background: #eaedf2; } .s1 { background: #ead9b4; } .s2 { background: #e39a45; } .s3 { background: #97380f; } #days { min-height: 340px; } #daysay { min-height: 3em; color: var(--ink); } #hot[aria-pressed="true"] { background: var(--night); color: #fff; } #hotsay { margin-top: 8px; font-size: .95rem; color: var(--soft); } #hotsay:empty { display: none; }
 @media (max-width: 575.98px) { #days { min-height: 300px; } }

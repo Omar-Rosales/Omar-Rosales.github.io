@@ -14,7 +14,7 @@ export function ramp(stops) {
   return { color, css: `linear-gradient(90deg, ${stops.map(([v]) => `${at(v)} ${v * 100}%`).join(', ')})` };
 }
 export const full = c => `${c.name}, ${c.state}`;
-const NOTHING = '#6b6396';
+const NOTHING = '#5c6880';
 
 // config: { base, home, opens (the year to begin with), view ('county' or 'country'), measures: { key: { paint(value) => 0 to 1, scale: [[percent, text]] } }, measure, colors, show(page), tract(page, id, value), place(page, county, value), map(page), country(page), heading(page) }
 export class CountyPage {

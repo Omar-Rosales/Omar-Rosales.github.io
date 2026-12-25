@@ -51,7 +51,7 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | Conference presentations | `data/presentations.yml` |
 | Name and credentials at the top of every page | `title` under `navbar` in `_quarto.yml`. The CV has its own copy at the top of `cv.qmd` |
 | Email and links in the footer | `_quarto.yml`. The CV has its own copy at the top of `cv.qmd` |
-| Colors and fonts | the top of `styles/site.scss` |
+| Colors and fonts | the top of `styles/site.scss`. The lines of the map on the home page take their eleven blues from `assets/site-script.html`. Charts of data keep their own color scales, which are set in each tool |
 | Photo | replace `assets/img/omar-rosales.jpg` and keep the name |
 
 You can edit any of these files on github.com. Open the file, choose the pencil, make the change and commit it.
@@ -64,7 +64,7 @@ Copy a file in `projects/`, rename it, and change the lines between the two `---
 |---|---|
 | `title`, `description` | the heading and the sentence under it |
 | `order` | position in the list, with 1 first |
-| `featured: true` | makes its point yellow on the home page map. With `number` and `number-label`, it also appears under Selected projects |
+| `featured: true` | makes its point larger and lighter on the home page map. With `number` and `number-label`, it also appears under Selected projects |
 | `short` | its name on the home page map. Two or three short words fit best |
 | `area` | the place on the small map, and the row it counts toward on the Projects page. Use `us`, a state such as `new-mexico`, a list such as `[arizona, texas]`, or `houston`, `harris`, `border` or `cities` |
 | `place` | the same area in words |

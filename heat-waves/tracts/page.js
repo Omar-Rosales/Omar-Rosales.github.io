@@ -14,7 +14,7 @@ import { DAY, fileOf, marksOf, mayFirst, TractHeat } from './data.js';
 import { addHeat, COLUMNS } from './match.js';
 import * as say from './words.js';
 
-const { MEASURES, ORDER } = say, heat = new TractHeat(new URL('data/', import.meta.url)), HOME = ['08059', '08059009834'], NOBODY = '#6b6396';
+const { MEASURES, ORDER } = say, heat = new TractHeat(new URL('data/', import.meta.url)), HOME = ['08059', '08059009834'], NOBODY = '#5c6880';
 const state = { county: null, tract: null, measure: 'days', rule: 'fixed', level: 5, shortest: 2, year: 0 };
 let book, list, where, map, years, spans, loaded = null, tract = null, summer = null, bars, sticks, outline = null;
 

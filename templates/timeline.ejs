@@ -8,8 +8,8 @@ const at = (ym, after) => { if (ym === 'present') return today.getFullYear() + (
 const say = ym => ym === 'present' ? 'now' : months[ym.split('-')[1] - 1] + ' ' + ym.split('-')[0];
 const from = Math.floor(Math.min(...jobs.map(j => at(j.start))) * 2) / 2, last = Math.max(today.getFullYear(), ...Object.keys(papers).map(Number)), to = last + 1;
 const pc = t => +((t - from) / (to - from) * 100).toFixed(2);
-// The same colors as the papers on the Publications page, with bluer steps for the years before them
-const ramp = ['#7a68c2','#6a6fc0','#5577b4','#4179a6','#347a98','#21918c','#20a386','#3dbc74','#75d054','#b8de29','#fde725'];
+// The same colors as the papers on the Publications page, with deeper steps for the years before them
+const ramp = ['#3c5aa0','#3f64b3','#426fc6','#467bd8','#4b87e6','#5594ef','#63a2f3','#74b0f6','#88bff8','#a0cffb','#bfe6ff'];
 const shade = y => ramp[Math.max(0, ramp.length - 1 - (last - y))];
 const years = []; for (let y = Math.ceil(from); y < to; y++) years.push(y);
 const grad = [Math.floor(from), ...years].filter((y, i, a) => a.indexOf(y) === i).map(y => shade(y) + ' ' + pc(y + .5) + '%').join(', ');

@@ -1,7 +1,7 @@
 // A map of areas: counties of the whole country, or census tracts of some states
 export const COLORS = {
   hot: { intensifying: '#ff3d2e', persistent: '#ff8552', consecutive: '#ffb27a', new: '#ffe98a', sporadic: '#d98f86', oscillating: '#e58ad0', diminishing: '#b3574e', historical: '#8a4d5c' },
-  cold: { intensifying: '#1f8fff', persistent: '#58b4f5', consecutive: '#93d3ff', new: '#c8fbff', sporadic: '#86a9cf', oscillating: '#9a93f0', diminishing: '#3d78ad', historical: '#49658c' }, none: '#4b4183', missing: '#271c58', year: { 1: '#ff7a45', '-1': '#4fb3ff', 0: '#4b4183' },
+  cold: { intensifying: '#1f8fff', persistent: '#58b4f5', consecutive: '#93d3ff', new: '#c8fbff', sporadic: '#86a9cf', oscillating: '#9a93f0', diminishing: '#3d78ad', historical: '#49658c' }, none: '#39445a', missing: '#1a212e', year: { 1: '#ff7a45', '-1': '#4fb3ff', 0: '#39445a' },
 };
 
 // Outlines in a plane with x to the right and y down: { lines, shapes: [{ id, rings }], ends }. ends are the two points where a line meets others.
@@ -52,7 +52,7 @@ export class AreaMap {
     const groups = new Map(); this.paths.forEach((p, i) => { const f = this.fill(i) ?? COLORS.missing; if (!groups.has(f)) groups.set(f, []); groups.get(f).push(p); });
     for (const [f, list] of groups) { pen.fillStyle = f; for (const p of list) pen.fill(p, 'evenodd'); } pen.strokeStyle = 'rgba(29,20,71,.75)'; pen.lineWidth = thin; for (const p of this.paths) pen.stroke(p);
     if (this.areas.borders.length) { pen.strokeStyle = 'rgba(255,255,255,.55)'; pen.lineWidth = .8 / k; pen.stroke(this.lines); }
-    const on = this.paths[this.chosen]; if (on && canvas === this.canvas) { pen.strokeStyle = '#1d1447'; pen.lineWidth = 5 / k; pen.stroke(on); pen.strokeStyle = '#fff'; pen.lineWidth = 2.4 / k; pen.stroke(on); }
+    const on = this.paths[this.chosen]; if (on && canvas === this.canvas) { pen.strokeStyle = '#0f1218'; pen.lineWidth = 5 / k; pen.stroke(on); pen.strokeStyle = '#fff'; pen.lineWidth = 2.4 / k; pen.stroke(on); }
   }
   find(event) {
     if (!this.view) return -1; const box = this.canvas.getBoundingClientRect(), pen = this.canvas.getContext('2d'), sharp = this.canvas.width / box.width, x = (event.clientX - box.left) * sharp, y = (event.clientY - box.top) * sharp;

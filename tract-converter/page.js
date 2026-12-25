@@ -91,7 +91,7 @@ const EXAMPLES = {
 async function start() {
   if (tooOld()) { $('answer').textContent = W.old; return; }
   const [info, got] = await Promise.all([store.json('index.json'), counties()]); book = info; where = new Map(got.ids.map((f, i) => [f, i])); list = got.ids.map((fips, i) => ({ fips, name: got.names[i], people: got.people[i], state: STATES[fips.slice(0, 2)][0], stateName: STATES[fips.slice(0, 2)][1] }));
-  map = new TractMap($('map'), t => t ? say.KINDS[t.kind][1] : '#2b2160'); const [hash, code] = location.hash.slice(1).split('/'); county = list[where.get(hash) ?? where.get('08031')]; if (code?.length === 11) wanted = code;
+  map = new TractMap($('map'), t => t ? say.KINDS[t.kind][1] : '#1c2431'); const [hash, code] = location.hash.slice(1).split('/'); county = list[where.get(hash) ?? where.get('08031')]; if (code?.length === 11) wanted = code;
   const open = (i, keep = true) => { county = list[i]; $('county').value = full(county); tip($('maptip'), ''); if (keep) history0(); show().catch(failed); }, history0 = () => window.history.replaceState(null, '', '#' + county.fips);
   const finder = new Finder($('county'), $('options'), { items: list.map(c => ({ name: c.name, more: c.stateName, also: c.state, weight: c.people })), choose: i => open(i), now: () => full(county), none: 'No county with this name', code: async q => {
     if (q.length === 11 || q.length === 10) { const t = old(q.padStart(11, '0')), i = where.get(t.slice(0, 5)); if (i === undefined) return []; wanted = t; return [[i, `tract ${say.tractName(t)}`]]; } if (q.length !== 5) return []; wanted = null;

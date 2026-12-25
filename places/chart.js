@@ -1,5 +1,5 @@
 // The charts that the tools about places share
-const INK = '#1a1536', SOFT = '#5a5478', GRID = '#e6e2f1', AXIS = '#8f88b0', OTHER = '#8f88b0';
+const INK = '#12151b', SOFT = '#565e6c', GRID = '#e5e8ee', AXIS = '#9299a6', OTHER = '#9299a6';
 const r1 = v => Math.round(v * 10) / 10;
 export const niceStep = (range, most) => { const p = 10 ** Math.floor(Math.log10(range / most || 1)); return [1, 2, 5, 10].map(s => s * p).find(s => range / s <= most) ?? 10 * p; };
 

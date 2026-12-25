@@ -1,6 +1,6 @@
 // One year day by day: a row for each month, with the color of the densest smoke of every day
-export const SMOKE = ['#ebe7f5', '#ead9b4', '#e39a45', '#97380f'], NAMES = ['No smoke', 'Light', 'Medium', 'Heavy'];
-const INK = '#1a1536', SOFT = '#5a5478', MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const SMOKE = ['#eaedf2', '#ead9b4', '#e39a45', '#97380f'], NAMES = ['No smoke', 'Light', 'Medium', 'Heavy'];
+const INK = '#12151b', SOFT = '#565e6c', MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const monthName = m => MONTHS[m];
 const r1 = v => Math.round(v * 10) / 10;
 
@@ -11,7 +11,7 @@ export function calendar(p, { year, codes, hot }, { x, y, width, height, size },
   const paths = new Map(), add = (color, d) => paths.set(color, (paths.get(color) ?? '') + d);
   for (let i = 0, t = Date.UTC(year, 0, 1); new Date(t).getUTCFullYear() === year; i++, t += 864e5) {
     const day = new Date(t), m = day.getUTCMonth(), d = day.getUTCDate() - 1, a = left + d * each + gap / 2, b = head + m * tall + gap / 2, w = each - gap, h = tall - gap * 1.6, c = codes[i]; cells.push([m, d, i]);
-    if (c === undefined || c > 3) { p.out.push(`<rect x="${r1(a)}" y="${r1(b)}" width="${r1(w)}" height="${r1(h)}" rx="2" fill="none" stroke="#d6d0e6" stroke-width="1"/>`); continue; }
+    if (c === undefined || c > 3) { p.out.push(`<rect x="${r1(a)}" y="${r1(b)}" width="${r1(w)}" height="${r1(h)}" rx="2" fill="none" stroke="#d6dae0" stroke-width="1"/>`); continue; }
     const r = Math.min(3, w / 4); add(SMOKE[c], `M${r1(a + r)} ${r1(b)}h${r1(w - 2 * r)}q${r1(r)} 0 ${r1(r)} ${r1(r)}v${r1(h - 2 * r)}q0 ${r1(r)} ${r1(-r)} ${r1(r)}h${r1(2 * r - w)}q${r1(-r)} 0 ${r1(-r)} ${r1(-r)}v${r1(2 * r - h)}q0 ${r1(-r)} ${r1(r)} ${r1(-r)}z`);
     if (hot?.[i]) add('hot' + (c === 3 ? 'light' : ''), `M${r1(a + w / 2 - Math.min(w, h) * .19)} ${r1(b + h / 2)}a${r1(Math.min(w, h) * .19)} ${r1(Math.min(w, h) * .19)} 0 1 0 ${r1(Math.min(w, h) * .38)} 0a${r1(Math.min(w, h) * .19)} ${r1(Math.min(w, h) * .19)} 0 1 0 ${r1(-Math.min(w, h) * .38)} 0z`);
   }

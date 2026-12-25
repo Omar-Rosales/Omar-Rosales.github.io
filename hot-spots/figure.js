@@ -1,7 +1,7 @@
 // The chart of one place: its number in every year, with the years in which it was hot or cold
 import { niceStep } from '../places/chart.js';
-export const BARS = { 1: '#e0482a', '-1': '#2b78c2', 0: '#b9b2d4' };
-const INK = '#1a1536', SOFT = '#5a5478', GRID = '#e6e2f1', AXIS = '#8f88b0';
+export const BARS = { 1: '#e0482a', '-1': '#2b78c2', 0: '#bac1cc' };
+const INK = '#12151b', SOFT = '#565e6c', GRID = '#e5e8ee', AXIS = '#9299a6';
 export const short = v => { const a = Math.abs(v); return a >= 1e4 ? Math.round(v).toLocaleString('en-US') : a >= 100 || Number.isInteger(v) ? String(Math.round(v)) : a >= 10 ? v.toFixed(1).replace(/\.0$/, '') : a >= 1 ? v.toFixed(2).replace(/\.?0+$/, '') : v === 0 ? '0' : v.toPrecision(2).replace(/(\.\d*?)0+$/, '$1'); };
 
 // years, values and spots (1, -1, 0, or 9 for a missing year), typical: the middle of all places in each year

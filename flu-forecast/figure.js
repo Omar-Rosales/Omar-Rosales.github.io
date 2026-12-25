@@ -1,7 +1,7 @@
 // Draws one season of weekly admissions with one forecast as SVG. The page uses this drawing, and so does
 // tools/make_flu_chart.mjs, which draws the chart for the home page each time there is a new forecast.
 
-export const COLORS = { ink: '#1a1536', soft: '#5a5478', grid: '#e6e3ef', axis: '#a7a1ba', past: '#bab4cf', band: '#21918c', middle: '#146c68', came: '#d1570a' };
+export const COLORS = { ink: '#12151b', soft: '#565e6c', grid: '#e6e8ec', axis: '#a7acb4', past: '#bbc0c8', band: '#2f6fed', middle: '#1c4fc4', came: '#d1570a' };
 const FONT = "'Funnel Sans', 'Segoe UI', system-ui, sans-serif";
 const DAY = 864e5, WEEK = 7 * DAY, DAYS = 264;   // a season runs from October 1 to June 21, when the last forecast of May ends
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

@@ -51,7 +51,7 @@ include-in-header:
 :::
 
 ```{=html}
-<p class="combsay" id="combsay" aria-live="polite">Each point is a project or a tool, and those with similar data and methods sit near each other. The yellow ones are a good place to start.</p>
+<p class="combsay" id="combsay" aria-live="polite">Each point is a project or a tool, and those with similar data and methods sit near each other. The larger, lighter ones are a good place to start.</p>
 <div class="chips" id="combpick" role="group" aria-label="Light up one type of work">
 <button type="button" value="" aria-pressed="true">All work</button>
 <button type="button" value="Informatics" aria-pressed="false">Informatics</button>

@@ -1,7 +1,7 @@
 // Draws the two charts of a county: every summer since 1979, and one summer day by day
 import { HOT, NIGHT, SUMMER, waves } from './exposure.js';
 
-const INK = '#1a1536', SOFT = '#5a5478', GRID = '#e6e2f1', WAVE = '#c8421b', HOTTER = '#f2a65e', OTHER = '#cdc6e6', NIGHTS = '#5b3f9e', BAR = '#e0793a';
+const INK = '#12151b', SOFT = '#565e6c', GRID = '#e5e8ee', WAVE = '#c8421b', HOTTER = '#f2a65e', OTHER = '#ced4de', NIGHTS = '#5b3f9e', BAR = '#e0793a';
 export const COLORS = { WAVE, HOTTER, OTHER, NIGHTS, BAR };
 const r1 = v => Math.round(v * 10) / 10, safe = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const FONT = '"Funnel Sans", "Segoe UI", system-ui, sans-serif';
@@ -24,7 +24,7 @@ export function summers(p, { values, first, year, periods, floor = 0 }, { x, y, 
   const n = values.length, top = Math.max(floor + 5, ...values), gap = step(top - floor, 5), ceiling = Math.ceil(top / gap) * gap;
   const left = x + Math.max(measure(String(ceiling), size), measure(String(floor), size)) + 10, right = x + width, head = y + size * 3.3, foot = y + height - size * 1.7, each = (right - left) / n;
   const at = v => foot - (v - floor) / (ceiling - floor) * (foot - head), bar = Math.max(1.5, each - Math.max(1, each * .22));
-  for (let v = floor; v <= ceiling; v += gap) { p.line(left, at(v), right, at(v), v === floor ? '#8f88b0' : GRID); p.put(v, left - 8, at(v) + size * .35, { size, anchor: 'end', fill: SOFT }); }
+  for (let v = floor; v <= ceiling; v += gap) { p.line(left, at(v), right, at(v), v === floor ? '#9299a6' : GRID); p.put(v, left - 8, at(v) + size * .35, { size, anchor: 'end', fill: SOFT }); }
   values.forEach((v, i) => { if (v > floor) p.box(left + i * each + (each - bar) / 2, at(v), bar, foot - at(v), first + i === year ? '#8c2a0c' : BAR); });
   for (let t = Math.ceil(first / 10) * 10; t < first + n; t += 10) p.put(t, left + (t - first + .5) * each, foot + size * 1.4, { size, anchor: 'middle', fill: SOFT });
   for (const q of periods) {
@@ -48,7 +48,7 @@ export function days(p, { heat, low, flags, limit, level, shortest, limitText, l
   for (let d = 0; d < n; d++) { piece(inWave[d] ? WAVE : flags[d] & HOT[level] ? HOTTER : OTHER, d, at(low[d]), Math.min(at(heat[d]), at(low[d]) - 1.5)); if (flags[d] & NIGHT[level]) piece(NIGHTS, d, track, track + size * .6); }
   for (const [c, d] of Object.entries(paths)) if (d) p.out.push(`<path d="${d}" fill="none" stroke="${c}" stroke-width="${r1(bar)}"/>`);
   p.line(left, at(limit), right, at(limit), INK, 1.4, ' stroke-dasharray="5 4"');
-  p.line(left, track + size * .6 + 1, right, track + size * .6 + 1, '#b9b2d4');
+  p.line(left, track + size * .6 + 1, right, track + size * .6 + 1, '#bac1cc');
   // The limit is named at the end of the summer where fewer days reach it
   const room = measure(limitText, size), reach = (a, b) => { let m = -Infinity; for (let d = Math.max(0, a); d < Math.min(n, b); d++) m = Math.max(m, heat[d]); return m; }, span = Math.ceil(room / each) + 1;
   const early = reach(0, span) < reach(SUMMER - span, SUMMER) && n > 0;
@@ -58,7 +58,7 @@ export function days(p, { heat, low, flags, limit, level, shortest, limitText, l
     const [a, b] = longest, peak = reach(a, b + 1), text = lengthText(b - a + 1), wide = measure(text, size) / 2, up = Math.max(at(peak) - 7, head + size), mid = Math.min(right - wide, Math.max(left + wide, (place(a) + place(b + 1)) / 2));
     p.line(place(a), up, place(b + 1), up, WAVE, 2); p.put(text, mid, up - 5, { size, anchor: 'middle', bold: true, halo: true });
   }
-  for (const [long, brief, from, length] of MONTHS) { const name = measure(long, size) < length * each - 6 ? long : brief; p.put(name, place(from + length / 2), y + height - size * .35, { size, anchor: 'middle', fill: SOFT }); if (from) p.line(place(from), track + size * .6 + 1, place(from), track + size * .6 + 6, '#b9b2d4'); }
+  for (const [long, brief, from, length] of MONTHS) { const name = measure(long, size) < length * each - 6 ? long : brief; p.put(name, place(from + length / 2), y + height - size * .35, { size, anchor: 'middle', fill: SOFT }); if (from) p.line(place(from), track + size * .6 + 1, place(from), track + size * .6 + 6, '#bac1cc'); }
   return { left, right, each, head, foot, at, runs, find: px => { const d = Math.floor((px - left) / each); return d >= 0 && d < n ? d : null; }, middle: d => place(d + .5) };
 }
 

@@ -5,7 +5,7 @@ import { t } from './words.js';
 
 export const COLORS = ['#2b50c8', '#d95f02', '#00998a', '#4a148c', '#8e1526', '#9b6ef3', '#55555f', '#0f2a5c'];
 const GREYS = ['#111111', '#767676', '#444444', '#999999', '#111111', '#767676', '#444444', '#999999'], DASHES = ['', '', '7 3', '7 3', '2 2.6', '2 2.6', '9 3 2 3', '9 3 2 3'];
-const INK = '#1b1b1f', SOFT = '#5d5d66', GRID = '#e3e3e8', REST = '#c9c9d1';
+const INK = '#171b23', SOFT = '#5d5d66', GRID = '#e4e5e7', REST = '#cbcccf';
 export const FONT = "Arial, Helvetica, 'Liberation Sans', Arimo, sans-serif";
 
 const safe = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

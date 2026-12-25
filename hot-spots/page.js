@@ -50,8 +50,8 @@ function show() {
 const key = r => r.pattern ? `${r.kind}-${r.pattern}` : r.last ? 'none' : 'missing';
 function fill(k, palette = COLORS) {
   const i = now.at[k]; if (i < 0) return null; const r = now.result.places[i];
-  if (state.view === 'year') { const s = now.result.spot[i * now.T + state.year]; return s === 9 ? null : state.only && state.only !== String(s) && palette === COLORS ? '#35296d' : palette.year[s]; }
-  if (!r.last) return null; if (state.only && state.only !== key(r) && palette === COLORS) return '#35296d'; return r.pattern ? palette[r.kind][r.pattern] : palette.none;
+  if (state.view === 'year') { const s = now.result.spot[i * now.T + state.year]; return s === 9 ? null : state.only && state.only !== String(s) && palette === COLORS ? '#232c3b' : palette.year[s]; }
+  if (!r.last) return null; if (state.only && state.only !== key(r) && palette === COLORS) return '#232c3b'; return r.pattern ? palette[r.kind][r.pattern] : palette.none;
 }
 function drawMap() {
   map.show(now.areas, fill, now.at.indexOf(state.place)); const { places, spot } = now.result, y = now.years[state.year];
@@ -103,14 +103,14 @@ async function go() {
 
 // ---- files to take along ----
 const title = () => `Hot and cold spots${now.what ? ` of ${now.what}` : ''}`, SIZE = [2560, 1600];
-const PRINT = { hot: { ...COLORS.hot, intensifying: '#c4161c', persistent: '#ef6548', consecutive: '#fdae6b', new: '#ffd400', sporadic: '#e3a39b', oscillating: '#d66bbd', diminishing: '#96453c', historical: '#7a4453' }, cold: { ...COLORS.cold, intensifying: '#084fa8', persistent: '#4292d6', consecutive: '#9ccbf0', new: '#19c5d8', sporadic: '#93abc7', oscillating: '#7c74d8', diminishing: '#2f5f8a', historical: '#4a5f7d' }, none: '#e6e2f0', year: { 1: '#e0482a', '-1': '#2b78c2', 0: '#e6e2f0' } };
+const PRINT = { hot: { ...COLORS.hot, intensifying: '#c4161c', persistent: '#ef6548', consecutive: '#fdae6b', new: '#ffd400', sporadic: '#e3a39b', oscillating: '#d66bbd', diminishing: '#96453c', historical: '#7a4453' }, cold: { ...COLORS.cold, intensifying: '#084fa8', persistent: '#4292d6', consecutive: '#9ccbf0', new: '#19c5d8', sporadic: '#93abc7', oscillating: '#7c74d8', diminishing: '#2f5f8a', historical: '#4a5f7d' }, none: '#e4e7ec', year: { 1: '#e0482a', '-1': '#2b78c2', 0: '#e4e7ec' } };
 async function mapPicture() {
   const [W0, H0] = SIZE, out = Object.assign(document.createElement('canvas'), { width: W0, height: H0 }), pen = out.getContext('2d'), k = 2, part = document.createElement('canvas'), all = state.view === 'all'; pen.fillStyle = '#fff'; pen.fillRect(0, 0, W0, H0);
   const rows = all ? ['hot', 'cold'].map(kind => [kind === 'hot' ? 'Hot' : 'Cold', say.ORDER.map(p => [PRINT[kind][p], say.NAMES[p], now.result.places.filter(r => r.kind === kind && r.pattern === p).length]).filter(x => x[2])]).filter(r => r[1].length) : [['', [[PRINT.year[1], 'Hot'], [PRINT.year['-1'], 'Cold']]]], foot = 44 * k + rows.length * 30 * k, high = H0 - 128 * k - foot;
-  const draw = new AreaMap(part); draw.areas = now.areas; draw.fill = i => { const f = fill(i, PRINT); return f ?? '#f6f4fa'; }; draw.draw(part, 1184, high / k, k); pen.drawImage(part, 48 * k, 112 * k);
-  const text = (t, x, y, size, bold, color = '#1a1536') => { pen.fillStyle = color; pen.font = `${bold ? '700 ' : ''}${size * k}px Arial, Helvetica, sans-serif`; pen.fillText(t, x * k, y * k); return pen.measureText(t).width / k; };
-  let size = 32; pen.font = `700 ${size * k}px Arial`; while (pen.measureText(title()).width > 1184 * k && size > 18) { size--; pen.font = `700 ${size * k}px Arial`; } text(title(), 48, 60, size, true); text(all ? `Pattern of every ${now.unit[0]} over ${now.years[0]} to ${now.years.at(-1)}` : `${now.years[state.year]}`, 48, 92, 20, false, '#5a5478');
-  rows.forEach(([name, list], r) => { let x = 48; const y = (H0 - foot) / k + 26 + r * 30; if (name) x += text(name, x, y, 17, true) + 18; for (const [c, t, n] of list) { pen.fillStyle = c; pen.fillRect(x * k, (y - 14) * k, 16 * k, 16 * k); x += 23; x += text(`${t}${n ? ` (${n.toLocaleString('en-US')})` : ''}`, x, y, 17) + 24; } }); text(SOURCE, 48, H0 / k - 18, 14, false, '#5a5478');
+  const draw = new AreaMap(part); draw.areas = now.areas; draw.fill = i => { const f = fill(i, PRINT); return f ?? '#f5f7f9'; }; draw.draw(part, 1184, high / k, k); pen.drawImage(part, 48 * k, 112 * k);
+  const text = (t, x, y, size, bold, color = '#12151b') => { pen.fillStyle = color; pen.font = `${bold ? '700 ' : ''}${size * k}px Arial, Helvetica, sans-serif`; pen.fillText(t, x * k, y * k); return pen.measureText(t).width / k; };
+  let size = 32; pen.font = `700 ${size * k}px Arial`; while (pen.measureText(title()).width > 1184 * k && size > 18) { size--; pen.font = `700 ${size * k}px Arial`; } text(title(), 48, 60, size, true); text(all ? `Pattern of every ${now.unit[0]} over ${now.years[0]} to ${now.years.at(-1)}` : `${now.years[state.year]}`, 48, 92, 20, false, '#565e6c');
+  rows.forEach(([name, list], r) => { let x = 48; const y = (H0 - foot) / k + 26 + r * 30; if (name) x += text(name, x, y, 17, true) + 18; for (const [c, t, n] of list) { pen.fillStyle = c; pen.fillRect(x * k, (y - 14) * k, 16 * k, 16 * k); x += 23; x += text(`${t}${n ? ` (${n.toLocaleString('en-US')})` : ''}`, x, y, 17) + 24; } }); text(SOURCE, 48, H0 / k - 18, 14, false, '#565e6c');
   const blob = await new Promise(r => out.toBlob(r, 'image/png')); await handOver(fileName(title() + (all ? '' : ` ${now.years[state.year]}`), '.png'), blob);
 }
 async function results() {

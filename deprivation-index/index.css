@@ -1,10 +1,10 @@
 /* What the deprivation index adds to the styles of the heat wave finder */
 #map, #country { display: block; width: 100%; aspect-ratio: 948 / 596; touch-action: manipulation; -webkit-tap-highlight-color: transparent; } #map[hidden], #country[hidden] { display: none; }
-#map { border-radius: 18px; background: #160f36; }
+#map { border-radius: 18px; background: #0b0e13; }
 .country .chips button { min-height: 44px; padding: 0 16px; font-size: .95rem; } .scale { max-width: 30rem; }
 .answer b { color: #1f6f68; } .weeks th:first-child { line-height: 1.35; } #ranks { min-height: 280px; cursor: pointer; touch-action: pan-y; } #behind { min-height: 520px; }
 .maphead h2 { font-variant-numeric: tabular-nums; } .choose { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; margin: 18px 0 8px; } .choose label { display: block; margin-bottom: 5px; font-size: .93rem; color: var(--soft); }
-.choose select { min-width: 13rem; height: 48px; padding: 0 36px 0 12px; border: 1.5px solid #a79dd3; border-radius: 10px; font: inherit; color: inherit; -webkit-appearance: none; appearance: none; background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231a1536' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M1.5 1.5 6 6l4.5-4.5'/%3e%3c/svg%3e") no-repeat right 14px center / 12px #fff; }
+.choose select { min-width: 13rem; height: 48px; padding: 0 36px 0 12px; border: 1.5px solid #9aa6ba; border-radius: 10px; font: inherit; color: inherit; -webkit-appearance: none; appearance: none; background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231a1536' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M1.5 1.5 6 6l4.5-4.5'/%3e%3c/svg%3e") no-repeat right 14px center / 12px #fff; }
 @media (max-width: 575.98px) { #map { border-radius: 0; aspect-ratio: 1; } #ranks { min-height: 250px; } #behind { min-height: 760px; } .choose > * { flex: 1 1 100%; } .choose select { width: 100%; } }
 .files { list-style: none; max-width: 34rem; margin: 10px 0 14px; padding: 0; } .files li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; border-top: 1px solid var(--rule); } .files li[hidden] { display: none; } .files li:last-child { border-bottom: 1px solid var(--rule); }
 .files a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; } .files span { color: var(--soft); font-variant-numeric: tabular-nums; }

@@ -9,7 +9,7 @@ import { addIndex, COLUMNS, GRADOS, join, mexican } from './claves.js';
 import { grados, indicadores } from './figura.js';
 import * as di from './palabras.js';
 
-const MAPA = ['#4b4590', '#8559a0', '#c8607f', '#f0904f', '#ffe07a'], NADA = '#6b6396', store = new Store(new URL('data/', import.meta.url));
+const MAPA = ['#4b4590', '#8559a0', '#c8607f', '#f0904f', '#ffe07a'], NADA = '#5c6880', store = new Store(new URL('data/', import.meta.url));
 let d, book, shapes, map, i = 0, year = 2020, view = 'estado';
 const k = () => d.anios.indexOf(year), st = (j = i) => d.claves[j].slice(0, 2), estado = (j = i) => di.estado(d.estados[st(j)]), mine = s => d.claves.flatMap((c, j) => c.startsWith(s) ? [j] : []), at = (list, j = i, y = k()) => d[list][y][j];
 // The share of the people of some municipalities in each grade, from the lowest to the highest
