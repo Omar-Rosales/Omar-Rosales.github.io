@@ -65,6 +65,14 @@ When I planned the move of a [cancer registry to REDCap](projects/redcap-migrati
 
 I take notes as I go, so that somebody else can run the work again and get the same numbers. Each tool on this site was compared with a source that I did not make, and one page shows [how each of them was checked](checks.qmd). The [Colorado dashboard](projects/colorado-at-a-glance.qmd) has a button that shows where the numbers in each chart came from. I mostly work in Python, and I use SQL, R, SAS and ArcGIS Pro when a project calls for them.
 
+### I keep score
+
+Before I report a number, I ask what it will be compared with. The tools on this site have [KPIs](kpis.qmd) with targets that were set first, and a script counts them at every update. The flu forecast shows its misses next to CDC's own forecasts.
+
+### I inspect the work before it leaves
+
+I plan quality control into the work as a set of [inspections](inspections.qmd), each with a pass mark. On the registry move, the plan compares record counts, missing values and distributions before and after. On this site, nothing goes online until every test has passed.
+
 ## What I like working on
 
 I like it best when health data turns into something people use. That can be a [forecast](projects/county-forecasting.qmd) for a county health team, a [tool](projects/mindset.qmd) for a clinic visit or a [page](projects/colorado-at-a-glance.qmd) that sums up a whole state. The [free tools](tools.qmd) on this site are my own try at that.

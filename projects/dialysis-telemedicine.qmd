@@ -12,6 +12,8 @@ number-label: "Medicare patients in the first study"
 themes: [Clinical data, Maps]
 data: "Medicare claims and dialysis health records"
 methods: "Cohort building, regression, mapping"
+kpi: "Share of dialysis visits done by telemedicine"
+kpi-use: "Measured in national Medicare claims over time and by place, after the code lists were checked. It was then set next to measures of care, such as patients seen four or more times a month and hospital stays."
 tools: "SAS, R, SQL, ArcGIS Pro"
 ---
 

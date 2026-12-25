@@ -12,6 +12,8 @@ number-label: "ahead at most, tested in all nine Census divisions"
 themes: [Informatics, Modeling]
 data: "Quest laboratory test records"
 methods: "Empirical Bayes smoothing, clustering, ensemble forecasting, backtesting"
+kpi: "Forecast error on weeks that were held out"
+kpi-use: "The last 8 to 13 weeks in each Census division were held out, and the forecasts were scored against them next to simple baselines such as persistence and seasonal naive. Each division got its own error metrics."
 tools: "Python, pandas, scikit-learn, AutoTS, GeoPandas, Plotly"
 ---
 

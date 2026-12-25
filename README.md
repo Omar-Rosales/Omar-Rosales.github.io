@@ -21,6 +21,9 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | A project | its file in `projects/` |
 | The page on how the work is checked | `checks.qmd`. A test compares every number on it with the project page that it points to, so change the project page first |
 | The checks that run in a visitor's browser, at the top of that page | `assets/live-checks.js` has the checks and the published answers. After changing it, run `node tools/make_live_checks.mjs`, which writes the table in `templates/live-checks.html` |
+| The page on KPIs | `kpis.qmd`. The scorecard on it is counted at each build by `tools/quality_report.mjs`, which also holds the targets. The KPIs of the projects come from the lines `kpi` and `kpi-use` at the top of each file in `projects/` |
+| The page on inspections | `inspections.qmd`. Its sheet for each tool is counted from the files. Its record of runs comes from GitHub (`tools/run_record.mjs` writes `data/run-record.json`) |
+| Audits that a person started, such as the accessibility scores | `data/audits.json`. Change it after a new audit |
 | The four checks on the home page | The list under "How I know the numbers are right" in `index.qmd`. The same test covers them |
 | Counts that pages state, such as the number of tests and how far each data set goes | Nothing to edit. `tools/site_facts.mjs` counts them at each build and writes `_variables.yml`. A page uses one as `{{< var tests >}}` |
 | The skills with the projects behind them, on the Experience page | Nothing to edit. `templates/skills.ejs` makes the list from the `tools`, `methods` and `data` lines at the top of each file in `projects/` |

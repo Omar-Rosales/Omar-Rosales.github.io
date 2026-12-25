@@ -106,7 +106,7 @@ Medicare claims, health records, laboratory results, cancer and trauma registrie
 Methods
 :::
 ::: {.what}
-Time series forecasting and backtesting, spatial statistics, geocoding and drive-time analysis, regression and survival models, joinpoint trend analysis, quality checks and documentation
+Time series forecasting and backtesting, spatial statistics, geocoding and drive-time analysis, regression and survival models, joinpoint trend analysis, KPIs and scorecards, quality control inspections and documentation
 :::
 :::
 ::: {.job}

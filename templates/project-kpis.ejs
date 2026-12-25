@@ -1,0 +1,11 @@
+```{=html}
+<%
+// The KPIs of the projects, read from the lines kpi and kpi-use at the top of each project page
+const withKpi = items.filter(p => p.kpi);
+%>
+<div class="checks kpis">
+<% for (const p of withKpi) { %>
+<div class="job"><div class="when"><p><a href="<%- p.path %>"><%= p.short ?? p.title %></a></p><% if (p.org) { %><p class="org"><%= p.org %></p><% } %></div><div class="what"><h3><%= p.kpi %></h3><p><%= p['kpi-use'] %></p></div></div>
+<% } %>
+</div>
+```

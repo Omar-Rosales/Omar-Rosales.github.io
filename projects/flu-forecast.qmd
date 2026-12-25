@@ -14,6 +14,8 @@ place: "All states, DC and Puerto Rico"
 themes: [Modeling, Clinical data, Informatics]
 data: "Weekly hospital admissions and emergency visits for the flu that CDC collects from hospitals, and CDC's older records of flu-like illness, laboratory tests and hospitalization rates"
 methods: "Time series forecasting, gradient boosted trees, ridge regression, backtesting, weighted interval score"
+kpi: "Forecast error next to CDC's baseline and its combined forecast"
+kpi-use: "Every forecast is scored when the real counts arrive, and the score stays on the page, misses included. A second measure is how often the likely range held the real count, which should be 80% of the time."
 tools: "Python, pandas, LightGBM, GitHub Actions, JavaScript"
 ---
 

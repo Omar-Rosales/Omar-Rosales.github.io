@@ -1,0 +1,229 @@
+---
+pagetitle: "Quality control inspections"
+description: "How code, data and process are inspected in the work of Omar Rosales. Inspection points with a written pass mark, a sheet for each tool, findings with their corrective actions, and the public record of every run."
+html-math-method: plain
+html-table-processing: none
+---
+
+```{=html}
+<header class="quarto-title-block phead"><div class="wrap">
+<div><h1>Inspections of code, data and process</h1>
+<p class="lede">I treat quality control as a set of inspections. Each one has a fixed point in the work, a pass mark that is written down, and a record. When one fails, the work stops there.</p>
+<p class="actions"><a class="btn-main" href="#record">See the record</a><a class="btn-line" href="kpis.qmd">The KPIs of this site</a></p></div>
+</div></header>
+```
+
+::::: {.wrap .xsec .checks}
+
+## Where the inspections are
+
+Every tool on this site passes these points. The first three inspect the code, the next two inspect the data, and the last three inspect the process around them.
+
+::: {.job}
+::: {.when}
+Code
+:::
+::: {.what}
+### Every change is tested before it goes online
+
+{{< var tests >}} automated tests run on each change. The pass mark is all of them. A single failure stops the update, and the site stays as it was.
+:::
+:::
+
+::: {.job}
+::: {.when}
+Code
+:::
+::: {.what}
+### Two versions have to agree
+
+Most tools exist twice, once in JavaScript for the page and once in Python. On saved cases the two have to give the same numbers. For the rate calculator that means 120 tables to nine digits, and for the trend tool 70 series to six.
+:::
+:::
+
+::: {.job}
+::: {.when}
+Code
+:::
+::: {.what}
+### Published answers have to come out
+
+SEER's worked example, the table of Fay and Feuer and NCI's sample analyses are part of the tests. The same three checks [run in your browser](checks.qmd).
+:::
+:::
+
+::: {.job}
+::: {.when}
+Data
+:::
+::: {.what}
+### New data is inspected when it arrives
+
+Each scheduled job has a step between the calculation and the update. Nothing goes online if a number is missing or looks wrong. A count that did not come leaves a gap and not a zero, and a forecast has to be there for all 53 places.
+:::
+:::
+
+::: {.job}
+::: {.when}
+Data
+:::
+::: {.what}
+### A download has to match its dictionary
+
+The dictionary has to name every column of the file, and the zip file has to open, in Python too.
+:::
+:::
+
+::: {.job}
+::: {.when}
+Process
+:::
+::: {.what}
+### A run that fails changes nothing
+
+The site is only replaced after every step has passed. A run that does not finish leaves the last good version online, and it stays in the [record](#record).
+:::
+:::
+
+::: {.job}
+::: {.when}
+Process
+:::
+::: {.what}
+### The claims on these pages are tested too
+
+A test compares every number on the page about [how the work is checked](checks.qmd) with the project page that it comes from.
+:::
+:::
+
+::: {.job}
+::: {.when}
+Process
+:::
+::: {.what}
+### The whole site gets a review
+
+Twice in December 2026 every method was checked again against an independent calculation or source, and every page was opened in three browsers. An audit also scores each page for accessibility, and its result is on the [scorecard](kpis.qmd#scorecard).
+:::
+:::
+
+:::::
+
+::::: {.wrap .xsec}
+
+## An inspection sheet for each tool {#sheet}
+
+A tool went online with four things on file. This sheet is counted from the files of the site each time it is built.
+
+```{=html}
+{{< include templates/inspection-sheet.html >}}
+```
+
+Checks written up are the comparisons that the page of the tool describes, each with its result. The second version in Python does the same work as the page, so that one can be tested against the other.
+
+:::::
+
+::::: {.wrap .xsec}
+
+## The record {#record}
+
+GitHub keeps the result and the log of every run. This table is read from that record each time the site is built, and the [runs themselves](https://github.com/Omar-Rosales/omar-rosales.github.io/actions) are public.
+
+```{=html}
+{{< include templates/run-record.html >}}
+```
+
+A run that does not finish changes nothing online. On December 19, 2026 one update stopped at its last step, the hand-over to the web host. On December 20 a run of the heat data stopped while it worked out two summers. The site kept its last good version both times.
+
+:::::
+
+::::: {.wrap .xsec .checks}
+
+## Findings and what was done {#findings}
+
+An inspection is worth the most when it finds something. These came out of the checks of the tools, each with its corrective action.
+
+::: {.job}
+::: {.when}
+[Heat wave finder](projects/heat-wave-finder.qmd)
+:::
+::: {.what}
+### One climate source jumps by nearly 3\ °F around 2012
+
+The tool takes its temperature from another source. In some summers after 2010 the humidity drifts as well, and it is corrected with the records of airports.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Heat by census tract](heat-waves/tracts/index.qmd)
+:::
+::: {.what}
+### A common humidity shortcut ran 27\ °F too hot at the Phoenix airport
+
+This version takes the humidity from another source instead of working it out from the low of the day.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Light at night finder](projects/light-at-night.qmd)
+:::
+::: {.what}
+### In 2009 almost a third of all neighborhoods share the same highest value
+
+The older satellite record cannot tell them apart in that year, so the tool leaves the year out.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Deprivation index](projects/deprivation-index.qmd)
+:::
+::: {.what}
+### Older Census files still hold medians that the Bureau now hides
+
+Those medians count as missing in every period, so all periods follow one rule.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Drive time finder](projects/drive-times.qmd)
+:::
+::: {.what}
+### Medicare's yearly hospital files were too unreliable for finding radiation therapy
+
+They were tested as a source and left out.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Flu forecast](projects/flu-forecast.qmd)
+:::
+::: {.what}
+### A popular forecasting package had about twice the error of CDC's combined forecast
+
+AutoTS was tried in four versions. The forecast uses the model that did best on the same weeks.
+:::
+:::
+
+:::::
+
+::::: {.wrap .xsec}
+
+## Inspections in my research projects
+
+The tools came later. The habits come from research projects, where the data belongs to patients.
+
+::: {.lines .ruled}
+- **A registry moved to REDCap.** Field-level crosswalks record where each value came from and what to watch for on import. The pilot plan compares record counts, missing values and distributions before and after the [move](projects/redcap-migration.qmd).
+- **Vaccine uptake in Houston.** The data checks came before the maps, and tracts with unreliable numbers were [left out](projects/vaccine-uptake.qmd).
+- **Telemedicine in dialysis.** The code lists that define a visit were checked before the [cohorts](projects/dialysis-telemedicine.qmd) were built.
+- **Kidney transplants in children.** Quality checks on the linked records came before the [maps and tables](projects/transplant-access.qmd).
+- **Forecasts by county.** The features came only from weeks before the test window, so nothing leaked in from the [future](projects/county-forecasting.qmd).
+- **Colorado at a glance.** A button on the [dashboard](projects/colorado-at-a-glance.qmd) lists where the numbers in each chart come from and how they were prepared.
+:::
+
+:::::

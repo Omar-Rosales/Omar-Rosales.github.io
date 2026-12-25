@@ -1,6 +1,8 @@
 project:
   type: website
-  pre-render: node tools/site_facts.mjs
+  pre-render:
+    - node tools/site_facts.mjs
+    - node tools/quality_report.mjs
   output-dir: _site
   render:
     - "*.qmd"
@@ -81,6 +83,8 @@ website:
         href: tools.qmd
       - text: "Projects"
         href: projects.qmd
+      - text: "Quality"
+        href: checks.qmd
       - text: "Publications"
         href: publications.qmd
       - text: "Experience"

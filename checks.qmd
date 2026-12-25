@@ -2,13 +2,15 @@
 pagetitle: "How the work is checked"
 description: "Every tool on this site is compared with an outside source, tested each time it changes and kept current by scheduled jobs. The results of those checks, tool by tool."
 html-math-method: plain
+html-table-processing: none
 ---
 
 ```{=html}
 <header class="quarto-title-block phead"><div class="wrap">
 <div><h1>How the work is checked</h1>
 <p class="lede">A number is only useful if it is right. Every tool on this site is compared with a source that I did not make, tested again each time it changes, and kept current by jobs that run on a schedule.</p>
-<p class="actions"><a class="btn-main" href="tools.qmd">See the tools</a><a class="btn-line" href="https://github.com/Omar-Rosales/omar-rosales.github.io">Read the code</a></p></div>
+<p class="actions"><a class="btn-main" href="tools.qmd">See the tools</a><a class="btn-line" href="https://github.com/Omar-Rosales/omar-rosales.github.io">Read the code</a></p>
+<p class="herolinks"><a href="kpis.qmd">KPIs and the scorecard</a><a href="inspections.qmd">Inspections of code, data and process</a></p></div>
 </div></header>
 ```
 
@@ -328,11 +330,13 @@ It gets CDC's counts, makes the forecast, checks it and updates the site. When C
 ## Open to inspection
 
 ::: {.lines .ruled}
+- **The work is inspected at fixed points.** The page on [inspections](inspections.qmd) has the points, a sheet for each tool and the record of every run.
+- **The site keeps score.** Its [KPIs](kpis.qmd) have targets, and a script counts them at every build.
 - **The code is public.** Every tool, every job and every test is in [one repository](https://github.com/Omar-Rosales/omar-rosales.github.io), under the MIT license.
 - **The data comes with a dictionary.** Each of the {{< var datasets >}} data sets has a file that explains every column, a read-me with its sources, and a license that allows reuse.
 - **The limits are written down.** Most tools have a section on what they cannot tell you, next to the one on how they were checked.
 - **Your data stays with you.** The tools work in your browser. A list that you paste is not sent anywhere.
-- **Everybody can use the pages.** In December 2026 an automated audit with Lighthouse gave each of the 52 pages 100 out of 100 for accessibility.
+- **Everybody can use the pages.** An automated audit with Lighthouse scores every page for accessibility. The result of the last one is on the [scorecard](kpis.qmd#scorecard).
 :::
 
 :::::

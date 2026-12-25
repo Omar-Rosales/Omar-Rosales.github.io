@@ -11,6 +11,8 @@ number-label: "share of transplants done before dialysis, from the least to the 
 themes: [Clinical data, Maps]
 data: "Transplant registry records, 2000 to 2022"
 methods: "Geocoding, Area Deprivation Index linkage, group comparisons"
+kpi: "Share of kidney transplants done before dialysis"
+kpi-use: "Compared across neighborhoods by how disadvantaged they are. It fell from 34% in the least disadvantaged areas to 10% in the most."
 tools: "ArcGIS Pro"
 ---
 

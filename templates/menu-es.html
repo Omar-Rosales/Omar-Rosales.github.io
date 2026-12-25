@@ -1,7 +1,7 @@
 <script>
 // The tools in Spanish get their menu and footer in Spanish too. The pages that the menu opens are in English.
 (() => {
-  const words = { Tools: 'Herramientas', Projects: 'Proyectos', Publications: 'Publicaciones', Experience: 'Experiencia', About: 'Sobre mí', 'Get in touch': 'Contacto' };
+  const words = { Tools: 'Herramientas', Projects: 'Proyectos', Quality: 'Calidad', Publications: 'Publicaciones', Experience: 'Experiencia', About: 'Sobre mí', 'Get in touch': 'Contacto' };
   const translate = where => document.querySelectorAll(where).forEach(el => {
     const es = words[el.textContent.trim()]; if (!es) return;
     el.textContent = es; const a = el.closest('a'); if (a) { a.hreflang = 'en'; a.title = 'En inglés'; }

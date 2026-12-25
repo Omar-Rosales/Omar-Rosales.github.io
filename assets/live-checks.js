@@ -96,7 +96,7 @@ if (typeof document !== 'undefined' && document.getElementById('live')) {
       cell.classList.toggle('same', row.same); cell.classList.toggle('differs', !row.same);
       // The answer and its word are one piece, like the text that held their place, so nothing below moves
       const got = document.createElement('span'), mark = document.createElement('span');
-      mark.className = 'mark'; mark.textContent = row.same ? 'Same' : 'Differs';
+      mark.className = 'verdict'; mark.textContent = row.same ? 'Same' : 'Differs';
       got.append(row.answer ?? 'No answer', ' ', mark);
       cell.replaceChildren(got);
     }

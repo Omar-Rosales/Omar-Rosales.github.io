@@ -1,0 +1,121 @@
+{
+ "asOf": "2026-12-25",
+ "first": "2026-12-18",
+ "days": 90,
+ "runs": 99,
+ "passed": 94,
+ "stopped": 2,
+ "replaced": 3,
+ "scheduled": 7,
+ "scheduledPassed": 7,
+ "jobs": [
+  {
+   "name": "Publish site",
+   "kind": "publish",
+   "runs": 59,
+   "passed": 55,
+   "stopped": 1,
+   "replaced": 3,
+   "scheduled": 0,
+   "scheduledPassed": 0,
+   "last": "2026-12-25",
+   "lastStopped": "2026-12-19"
+  },
+  {
+   "name": "Check the trend charts",
+   "kind": "code",
+   "runs": 8,
+   "passed": 8,
+   "stopped": 0,
+   "replaced": 0,
+   "scheduled": 0,
+   "scheduledPassed": 0,
+   "last": "2026-12-25",
+   "lastStopped": null
+  },
+  {
+   "name": "Check the flu forecast",
+   "kind": "code",
+   "runs": 7,
+   "passed": 7,
+   "stopped": 0,
+   "replaced": 0,
+   "scheduled": 0,
+   "scheduledPassed": 0,
+   "last": "2026-12-21",
+   "lastStopped": null
+  },
+  {
+   "name": "Check the calculator",
+   "kind": "code",
+   "runs": 6,
+   "passed": 6,
+   "stopped": 0,
+   "replaced": 0,
+   "scheduled": 0,
+   "scheduledPassed": 0,
+   "last": "2026-12-25",
+   "lastStopped": null
+  },
+  {
+   "name": "Update the flu forecast",
+   "kind": "data",
+   "runs": 8,
+   "passed": 8,
+   "stopped": 0,
+   "replaced": 0,
+   "scheduled": 5,
+   "scheduledPassed": 5,
+   "last": "2026-12-25",
+   "lastStopped": null
+  },
+  {
+   "name": "Update the heat by census tract",
+   "kind": "data",
+   "runs": 4,
+   "passed": 3,
+   "stopped": 1,
+   "replaced": 0,
+   "scheduled": 0,
+   "scheduledPassed": 0,
+   "last": "2026-12-20",
+   "lastStopped": "2026-12-20"
+  },
+  {
+   "name": "Update the heat waves",
+   "kind": "data",
+   "runs": 4,
+   "passed": 4,
+   "stopped": 0,
+   "replaced": 0,
+   "scheduled": 1,
+   "scheduledPassed": 1,
+   "last": "2026-12-24",
+   "lastStopped": null
+  },
+  {
+   "name": "Update the smoke days",
+   "kind": "data",
+   "runs": 2,
+   "passed": 2,
+   "stopped": 0,
+   "replaced": 0,
+   "scheduled": 1,
+   "scheduledPassed": 1,
+   "last": "2026-12-21",
+   "lastStopped": null
+  },
+  {
+   "name": "Update the deprivation index",
+   "kind": "data",
+   "runs": 1,
+   "passed": 1,
+   "stopped": 0,
+   "replaced": 0,
+   "scheduled": 0,
+   "scheduledPassed": 0,
+   "last": "2026-12-19",
+   "lastStopped": null
+  }
+ ]
+}

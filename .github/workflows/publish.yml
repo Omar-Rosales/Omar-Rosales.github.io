@@ -11,6 +11,8 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # To read the results of earlier runs, for the page on inspections
+  actions: read
 
 # One at a time. A run that has begun to put the site online is never stopped halfway.
 concurrency:
@@ -34,6 +36,13 @@ jobs:
         run: |
           node --test --test-reporter=tap rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs flu-forecast/tests/table.test.mjs heat-waves/tests/*.test.mjs heat-waves/tracts/tests/*.test.mjs deprivation-index/tests/*.test.mjs smoke-days/tests/*.test.mjs light-at-night/tests/*.test.mjs drive-times/tests/*.test.mjs indice-de-marginacion/tests/*.test.mjs hot-spots/tests/*.test.mjs tract-converter/tests/*.test.mjs places/tests/*.test.mjs tools/tests/*.test.mjs | tee "$RUNNER_TEMP/tests.txt"
           node tools/site_facts.mjs --tests "$RUNNER_TEMP/tests.txt"
+
+      # The results of the runs so far, for the pages on inspections and KPIs. If GitHub does not answer, the saved record stays
+      - name: Get the record of runs
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/run_record.mjs
 
       - name: Find the web address
         id: pages

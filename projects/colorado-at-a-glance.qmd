@@ -17,6 +17,8 @@ number-label: "Coloradans summarized on one page"
 themes: [Informatics, Registries]
 data: "U.S. Cancer Statistics, NCHS mortality data, American Community Survey, BRFSS"
 methods: "Age-adjusted rates, confidence intervals, small-count suppression, interactive charts"
+kpi: "New cancer cases and deaths per 100,000 people, with screening and risk factors"
+kpi-use: "For the Office of Community Outreach and Engagement, which turns cancer data into priorities for its partners. Rates are age-adjusted, small counts are held back, and the state sits next to the country. A button lists where each number comes from."
 tools: "Python, pandas, SEER*Stat, HTML, CSS, JavaScript"
 ---
 

@@ -238,6 +238,8 @@ main .terrain a:hover { color: var(--bright); } .terrain a:hover i, .terrain a:f
 .plist > li { border-top: 1px solid var(--rule); padding-block: 24px; }
 .plist h2 { font-size: 1.4rem; line-height: 1.25; margin-bottom: 6px; }
 .plist p { margin: 0 0 4px; }
+// The headline number of a project, where it has one
+.plist .stat { margin: 8px 0 6px; color: var(--soft); } .plist .stat b { font-family: var(--display); font-size: 1.15rem; font-weight: 600; color: var(--blue); margin-right: 4px; }
 
 // ---- project pages ----
 .facts { border-bottom: 1px solid var(--rule); padding-block: clamp(30px, 3.8vw, 52px); }
@@ -288,18 +290,28 @@ main:has(.facts) figcaption { font-size: .93rem; color: var(--soft); text-align:
 // The page on how the work is checked. The tool is on the left, and what its check showed is on the right.
 .checks .job .when p { color: var(--ink); font-weight: 600; }
 .checks .job .what h3 { margin-bottom: 6px; text-wrap: balance; } .checks .job .what p:last-child { margin-bottom: 0; }
-// The checks that run in the visitor's browser. Each answer sits next to the published one, with a word that says whether they are the same.
-.livesay { font-weight: 600; max-width: 62ch; margin: 0 0 16px; min-height: 3.3em; }
+// Tables that keep score: the checks that run in the visitor's browser, the scorecard of KPIs, the inspection sheet and the record of runs.
+// Each value sits next to what it should be, with a word that says whether it is.
+.livesay, .scoresay { font-weight: 600; max-width: 62ch; margin: 0 0 16px; } .livesay { min-height: 3.3em; }
 .live button { min-height: 46px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--night); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .15s; }
 .live button:hover { background: var(--teal-text); } .live button:disabled { opacity: .55; cursor: default; } .live p:has(button) { margin: 0; min-height: 46px; }
-.live table { width: 100%; border-collapse: collapse; margin: 22px 0 0; font-variant-numeric: tabular-nums; }
-.live caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.live th, .live td { text-align: left; vertical-align: top; font-weight: 400; padding: 11px 20px 11px 0; border-top: 1px solid var(--rule); }
-.live thead th { border-top: 0; border-bottom: 1px solid var(--ink); padding-block: 0 10px; font-size: .92rem; font-weight: 600; color: var(--soft); width: 33%; } .live thead th:first-child { width: 34%; }
-.live .from th { border-top: 0; padding-top: 30px; font-weight: 600; } .live tbody:first-of-type .from th { padding-top: 20px; }
+.live, .score {
+  table { width: 100%; border-collapse: collapse; margin: 22px 0 0; font-variant-numeric: tabular-nums; }
+  caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  th, td { text-align: left; vertical-align: top; font-weight: 400; padding: 11px 20px 11px 0; border-top: 1px solid var(--rule); }
+  thead th { border-top: 0; border-bottom: 1px solid var(--ink); padding-block: 0 10px; font-size: .92rem; font-weight: 600; color: var(--soft); vertical-align: bottom; }
+  .from th { border-top: 0; padding-top: 30px; font-weight: 600; } tbody:first-of-type .from th { padding-top: 20px; }
+  .verdict { display: inline-block; padding: 0 9px; border-radius: 99px; font-size: .82rem; font-weight: 600; line-height: 1.7; white-space: nowrap; }
+}
+.live thead th { width: 33%; } .live thead th:first-child { width: 34%; }
 .live .from span { display: block; font-weight: 400; font-size: .95rem; color: var(--soft); margin-top: 2px; } .live .from span a { color: var(--soft); }
-.live .mark { display: inline-block; margin-left: 4px; padding: 0 9px; border-radius: 99px; font-size: .82rem; font-weight: 600; line-height: 1.7; white-space: nowrap; }
-.live .same .mark { background: #e0f3ef; color: var(--teal-text); } .live .differs .mark { background: #fde8e8; color: #8a1c1c; }
+.live .verdict { margin-left: 4px; } .live .same .verdict, .score .on .verdict { background: #e0f3ef; color: var(--teal-text); } .live .differs .verdict, .score .off .verdict { background: #fde8e8; color: #8a1c1c; }
+.score .wait .verdict { background: var(--pale); color: var(--soft); } .score .none { color: var(--soft); }
+.score tbody th[scope="row"] { width: 42%; } .score td[data-th="Now"] { white-space: nowrap; } .score tbody th span { display: block; font-size: .9rem; color: var(--soft); margin-top: 2px; line-height: 1.45; }
+.score .why { display: block; font-size: .9rem; color: var(--soft); margin-top: 5px; line-height: 1.45; }
+.score.sheet tbody th[scope="row"], .score.record tbody th[scope="row"] { width: 34%; } .score + p { margin-top: 26px; }
+.pairhead { margin: 26px 0 18px; font-size: 1.05rem; color: var(--teal-text); } .vouches.pair { margin-top: 0; } .vouches.pair li { padding-bottom: 0; }
+.relay.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .relay p a { color: var(--ink); }
 
 // The five steps of an update, side by side on a wide screen and under each other on a phone. The line joins the steps.
 .relay { list-style: none; counter-reset: step; margin: 34px 0 40px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(16px, 2.2vw, 32px); }
@@ -512,10 +524,15 @@ pre.sourceCode { font-size: .86rem; padding: 14px 16px; }
   section.level2 > *, section.level2 > h2 { grid-column: 1; grid-row: auto; }
   section.level2 > h2 { margin-bottom: 12px; }
   .kit, .two { grid-template-columns: minmax(0, 1fr); }
-  .live table, .live tbody, .live tr, .live th, .live td { display: block; } .live thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .live tbody tr:not(.from) { padding-block: 11px; border-top: 1px solid var(--rule); } .live tbody th, .live tbody td { border: 0; padding: 0; }
-  .live .from th { padding: 26px 0 12px; } .live tbody th[scope="row"] { font-weight: 600; margin-bottom: 4px; }
-  .live td { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); column-gap: 10px; padding-block: 2px; } .live td::before { content: attr(data-th); color: var(--soft); font-size: .9rem; padding-top: .1em; }
+  .live, .score {
+    table, tbody, tr, th, td { display: block; } thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr:not(.from) { padding-block: 11px; border-top: 1px solid var(--rule); } tbody th, tbody td { border: 0; padding: 0; }
+    .from th { padding: 26px 0 12px; } tbody th[scope="row"] { font-weight: 600; margin-bottom: 4px; width: auto; }
+    td { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); column-gap: 10px; padding-block: 2px; } td::before { content: attr(data-th); color: var(--soft); font-size: .9rem; padding-top: .1em; }
+  }
+  .score.sheet tbody th[scope="row"], .score.record tbody th[scope="row"], .score tbody th[scope="row"] { width: auto; }
+  .score tbody th span { font-weight: 400; } .score td > .verdict { justify-self: start; } .score .why { grid-column: 2; } .score.sheet td, .score.record td { grid-template-columns: 11.5em minmax(0, 1fr); }
+  .relay.four { grid-template-columns: minmax(0, 1fr); }
   .relay { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .relay li { padding: 0 0 24px 52px; min-height: 58px; } .relay li:last-child { padding-bottom: 0; min-height: 0; }
   .relay li::after { top: 34px; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 1.5px solid var(--rule); }
   .proof li { grid-template-columns: minmax(0, 1fr); row-gap: 3px; } .vouches { grid-template-columns: minmax(0, 1fr); } .vouches li { padding-bottom: 26px; }

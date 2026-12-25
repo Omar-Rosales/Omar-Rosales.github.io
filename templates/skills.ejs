@@ -17,7 +17,8 @@ const often = tools.filter(([, used]) => used.length > 1), once = tools.filter((
 const groups = {
   Methods: [['Time series forecasting and backtesting', 'methods', /forecast|backtest/i], ['Spatial statistics and hot spot analysis', 'methods', /hot spot|moran|getis|scan statistic|spatial/i],
     ['Geocoding and drive-time analysis', 'methods', /geocod|drive-time|network analysis|shortest path|proximity/i], ['Regression and survival models', 'methods', /(?<!joinpoint )regression|cox|survival/i],
-    ['Joinpoint trend analysis', 'methods', /joinpoint/i], ['Quality checks and documentation', 'methods', /quality check|comparison with (the published|airport|fine particles)|checks against|comparison of two/i]],
+    ['Joinpoint trend analysis', 'methods', /joinpoint/i], ['Quality control inspections', 'methods', /quality check|comparison with (the published|airport|fine particles)|checks against|comparison of two/i],
+    ['KPIs and scorecards', 'kpi', /\S/]],
   Data: [['Medicare claims and health records', 'data', /medicare|claims|medical records|health records/i], ['Laboratory test results', 'data', /laborator/i],
     ['Cancer and trauma registries', 'data', /registr|u\.s\. cancer statistics|trauma center/i], ['Census and American Community Survey', 'data', /\d{4} census|census blocks|census bureau|american community survey/i],
     ['Behavioral health surveys (BRFSS)', 'data', /brfss/i], ['Daily climate and air pollution grids', 'data', /temperature|climate|daymet|gridmet|smoke|air pollution|weather|humidity/i]],

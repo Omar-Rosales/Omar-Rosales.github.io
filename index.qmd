@@ -162,6 +162,8 @@ Every tool is compared with a source that I did not make, and {{< var tests >}} 
 <li><h3>Within 3&nbsp;°F of the airport on 80% of hot days, at 183 airports</h3><p><a href="projects/heat-wave-finder.qmd#how-it-was-checked">Heat wave finder</a></p></li>
 <li><h3>The same hot spot scores as PySAL, to 14 digits</h3><p><a href="projects/hot-spots.qmd#how-it-was-checked">Hot spot tracker</a></p></li>
 </ul>
+<h3 class="pairhead">Keeping score, and inspecting before anything goes out</h3>
+{{< include templates/quality-line.html >}}
 ```
 
 ::::
@@ -192,7 +194,8 @@ Every tool is compared with a source that I did not make, and {{< var tests >}} 
 - [Geocoding and drive-time analysis](experience.qmd#skill-geocoding-and-drive-time-analysis)
 - [Regression and survival models](experience.qmd#skill-regression-and-survival-models)
 - [Joinpoint trend analysis](experience.qmd#skill-joinpoint-trend-analysis)
-- [Quality checks and documentation](experience.qmd#skill-quality-checks-and-documentation)
+- [Quality control inspections](experience.qmd#skill-quality-control-inspections)
+- [KPIs and scorecards](experience.qmd#skill-kpis-and-scorecards)
 :::
 ::: {}
 ### Tools

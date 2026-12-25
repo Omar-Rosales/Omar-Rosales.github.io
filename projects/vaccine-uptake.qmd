@@ -11,6 +11,8 @@ number-label: "people reached at three events, and 205 got a vaccine or booster"
 themes: [Maps]
 data: "Census tract vaccination data from Harris County Public Health"
 methods: "Global Moran’s I, Getis-Ord Gi* hot spots, Poisson regression"
+kpi: "COVID-19 vaccine uptake by census tract, then people reached and vaccinated"
+kpi-use: "Uptake by neighborhood decided where the outreach went. Three events followed. 865 people received vaccine education and 205 got a vaccine or booster."
 tools: "ArcGIS Pro"
 ---
 

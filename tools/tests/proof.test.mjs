@@ -38,11 +38,11 @@ test('the facts are counted from the files, and the saved copy has every one of 
 });
 
 test('a page only uses facts that exist', () => {
-  const saved = fromYaml(read('_variables.yml')), pages = ['index.qmd', 'checks.qmd', 'experience.qmd', 'about.qmd', 'tools.qmd'];
+  const saved = fromYaml(read('_variables.yml')), pages = ['index.qmd', 'checks.qmd', 'experience.qmd', 'about.qmd', 'tools.qmd', 'kpis.qmd', 'inspections.qmd', 'cv.qmd'];
   let used = 0;
   for (const page of pages) for (const [, name] of read(page).matchAll(/\{\{< var ([a-z-]+) >\}\}/g)) { used += 1; assert.ok(name in saved, `${page} uses ${name}`); }
   assert.ok(used >= 5, 'the pages use the counted facts');
-  assert.match(read('_quarto.yml'), /^ {2}pre-render: node tools\/site_facts\.mjs$/m);
+  assert.match(read('_quarto.yml'), /^ {2}pre-render:\n {4}- node tools\/site_facts\.mjs\n {4}- node tools\/quality_report\.mjs$/m);
   assert.match(read('.github/workflows/publish.yml'), /node tools\/site_facts\.mjs --tests "\$RUNNER_TEMP\/tests\.txt"/);
 });
 
@@ -90,8 +90,8 @@ test('the four checks on the home page are on the checks page and on their proje
 
 test('each skill on the home page leads to a row of the skills list', () => {
   const template = read('templates/skills.ejs'), home = read('index.qmd');
-  const families = [...template.matchAll(/\['([^']+)', '(methods|data)', (\/.+?\/i)\]/g)].map(([, name, field, words]) => ({ name, field, words: new RegExp(words.slice(1, -2), 'i') }));
-  assert.equal(families.length, 12);
+  const families = [...template.matchAll(/\['([^']+)', '(methods|data|kpi)', (\/.+?\/i?)\]/g)].map(([, name, field, words]) => ({ name, field, words: new RegExp(words.replace(/^\/|\/i?$/g, ''), 'i') }));
+  assert.equal(families.length, 13);
   const field = (text, name) => text.match(new RegExp(`^${name}: "?(.*?)"?$`, 'm'))?.[1] ?? '';
   const rows = new Set(['skill-also']);
   for (const { name, field: from, words } of families) {
@@ -103,7 +103,7 @@ test('each skill on the home page leads to a row of the skills list', () => {
   for (const text of projects) for (const tool of field(text, 'tools').split(',').map(part => part.trim()).filter(Boolean)) tools.set(tool, (tools.get(tool) ?? 0) + 1);
   for (const [tool, count] of tools) if (count > 1) rows.add(slug(tool));
   const links = [...home.matchAll(/\]\(experience\.qmd#(skill-[a-z0-9-]+)\)/g)].map(found => found[1]);
-  assert.equal(links.length, 16);
+  assert.equal(links.length, 17);
   for (const to of links) assert.ok(rows.has(to), `no row for ${to}`);
   // A project counts under Census data only when it names a census or the American Community Survey
   const census = families.find(({ name }) => name.startsWith('Census')).words;

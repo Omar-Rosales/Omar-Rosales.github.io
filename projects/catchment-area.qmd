@@ -11,6 +11,8 @@ number-label: ""
 themes: [Registries, Maps]
 data: "Registry incidence, BRFSS surveys, American Community Survey"
 methods: "Data harmonization, mapping, dashboard-ready tables"
+kpi: "Cancer burden, screening and population in the area that a cancer center serves"
+kpi-use: "Centers designated by the National Cancer Institute have to describe the people they serve. The sources use different years, areas and definitions, so the work was to bring them into one dataset that a dashboard can read."
 tools: ""
 ---
 

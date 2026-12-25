@@ -1,0 +1,75 @@
+---
+pagetitle: "KPIs"
+description: "How Omar Rosales defines and tracks KPIs. The site's own scorecard with a target for each key performance indicator, counted at every build, and KPIs from projects in cancer, kidney care, outreach and forecasting."
+html-math-method: plain
+html-table-processing: none
+listing:
+  - id: project-kpis
+    contents:
+      - "projects/*.qmd"
+    sort: "order"
+    template: templates/project-kpis.ejs
+---
+
+```{=html}
+<header class="quarto-title-block phead"><div class="wrap">
+<div><h1>KPIs and how I keep score</h1>
+<p class="lede">A KPI is a number that somebody decides by. This page shows how I set one up, the KPIs that this site holds itself to, and the ones from my projects.</p>
+<p class="actions"><a class="btn-main" href="#scorecard">See the scorecard</a><a class="btn-line" href="inspections.qmd">How the numbers are inspected</a></p></div>
+</div></header>
+```
+
+::::: {.wrap .xsec}
+
+## How I set up a KPI
+
+Research calls them measures or indicators, and a team that runs something calls them key performance indicators. The work is the same, and it takes four steps.
+
+```{=html}
+<ol class="relay four">
+<li><h3>Start from the decision</h3><p>A KPI earns its place when somebody will act on it. <a href="projects/vaccine-uptake.qmd">Vaccine uptake by neighborhood</a> was worth mapping because it decided where the outreach went.</p></li>
+<li><h3>Write the definition down</h3><p>Who counts, what counts and over which period. On the <a href="projects/dialysis-telemedicine.qmd">dialysis studies</a> the code lists that define a visit were checked before any rate was made.</p></li>
+<li><h3>Set the target first</h3><p>A target that is set after the result always gets met. The <a href="projects/flu-forecast.qmd">flu forecast</a> knew what it had to beat before its first week, which was CDC’s own forecasts.</p></li>
+<li><h3>Report it the same way every time</h3><p>One script makes the number at every update. The misses stay on the page next to the hits.</p></li>
+</ol>
+```
+
+:::::
+
+::::: {.wrap .xsec}
+
+## The scorecard of this site {#scorecard}
+
+These are the KPIs that this site holds itself to. A script counts them each time the site is built, so nobody types them in. A KPI that is off target stays on the list, because that is what the list is for.
+
+```{=html}
+{{< include templates/scorecard.html >}}
+```
+
+Each target follows from how its number is made. CDC shares flu counts once a week, so counts that are more than 14 days old mean that an update was missed. The range of the forecast should hold 80% of the real counts, and a range that holds many more of them is too wide to plan with.
+
+:::::
+
+::::: {.wrap .xsec .checks}
+
+## KPIs from my projects
+
+Each of these was defined for somebody who had a decision to make. The links lead to the project and its papers.
+
+::: {#project-kpis}
+:::
+
+:::::
+
+::::: {.wrap .xsec}
+
+## What keeps a KPI honest
+
+::: {.lines .ruled}
+- **One definition, in code.** The same script makes the number every time, and anybody can [read it](https://github.com/Omar-Rosales/omar-rosales.github.io).
+- **Something to compare it with.** The state sits next to the country, the forecast next to CDC's, and this year next to the ten before it.
+- **The misses are reported.** The [flu forecast](flu-forecast/index.qmd) keeps every old forecast on its page next to what really happened.
+- **It is inspected first.** The numbers behind each KPI pass the [inspections](inspections.qmd) before anyone sees them, and one page shows [how each tool was checked](checks.qmd).
+:::
+
+:::::
