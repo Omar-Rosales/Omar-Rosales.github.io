@@ -1,5 +1,6 @@
 // The words and small tables around the chart. Everything here returns text or HTML, so that the page and
 // tools/make_flu_chart.mjs say the same thing.
+import { ILL } from './disease.js';
 import { about, count, day, longDate, outcome, seasonName, seasonOf, series, shortDate, week } from './figure.js';
 
 export const HEADLINE = 2;          // the headline and the map look at the third week, which ends about two weeks from now
@@ -10,12 +11,12 @@ export const inPlace = p => p.id === 'US' || p.id === '11' ? `the ${nameOf(p)}` 
 const people = n => about(n) === '1' ? '1 person' : `${about(n)} people`;
 export const range = q => `${about(q[0])} to ${about(q[4])}`;
 // In the states, the range held about as often as it should in the three winters of the test. Its misses were mostly counts above it
-const held80 = (place, t) => place.id !== 'US' && [11, 0, 1].includes(new Date(t).getUTCMonth()) ? 'In past winters, the real number landed inside such a range about 8 times out of 10. When it missed, it was mostly higher.' : 'The real number should land inside it 8 times out of 10.';
+const held80 = (place, t) => ILL.key === 'flu' && place.id !== 'US' && [11, 0, 1].includes(new Date(t).getUTCMonth()) ? 'In past winters, the real number landed inside such a range about 8 times out of 10. When it missed, it was mostly higher.' : 'The real number should land inside it 8 times out of 10.';
 const list = words => words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
 
 // A forecast is old when its four weeks have passed. That is normal in summer, when there is nothing to forecast.
 export const old = (index, today) => week(day(index.ref), 3) < today;
-export const over = (index, today) => old(index, today) && new Date(today).getUTCMonth() > 4 && new Date(today).getUTCMonth() < 9;
+export const over = (index, today) => old(index, today) && !!ILL.rests && new Date(today).getUTCMonth() >= ILL.rests[0] && new Date(today).getUTCMonth() <= ILL.rests[1];
 // CDC shares the counts of a week on the Wednesday after it, so the next ones come 11 days after the newest week
 export function timing(index, today) {
   const due = day(index.through) + 11 * DAY;
@@ -27,10 +28,10 @@ export function now(place, index, today) {
   const ref = day(index.ref), k = HEADLINE, last = place.last.at(-1), known = longDate(week(ref, -1));
   const rows = place.q.map((q, i) => `<tr><th scope="row">${shortDate(week(ref, i))}</th><td>${about(q[2])}</td><td>${range(q)}</td></tr>`).join('');
   const table = `<table class="weeks"><thead><tr><th scope="col">Week ending</th><th scope="col">Best guess</th><th scope="col">Likely range</th></tr></thead><tbody>${rows}</tbody></table>`;
-  if (today && old(index, today)) return `<p class="answer">${over(index, today) ? 'The flu season is over. New forecasts start in October.' : 'This forecast is out of date. CDC’s new counts have not arrived here yet.'}</p>
+  if (today && old(index, today)) return `<p class="answer">${over(index, today) ? `The ${ILL.word} season is over. New forecasts start in ${ILL.next}.` : 'This forecast is out of date. CDC’s new counts have not arrived here yet.'}</p>
 <p>The last forecast for ${inPlace(place)} used the counts through ${known}. You can look back at all the others.</p>
 ${table}`;
-  return `<p class="answer">About <b>${people(place.q[k][2])}</b> in ${inPlace(place)} will probably be hospitalized with the flu in the week ending ${longDate(week(ref, k))}.</p>
+  return `<p class="answer">About <b>${people(place.q[k][2])}</b> in ${inPlace(place)} will probably be hospitalized with ${ILL.with} in the week ending ${longDate(week(ref, k))}.</p>
 <p>The likely range is ${range(place.q[k])}. ${held80(place, week(ref, k))}${last === null ? '' : ` The last count was ${count(last)}, for the week ending ${known}.${place.full > last * 1.03 && about(place.full) !== about(last) ? ` Late reports will probably raise it to about ${about(place.full)}.` : ''}`}</p>
 ${table}
 ${today ? `<p class="small">${timing(index, today)}</p>` : ''}`;
@@ -72,7 +73,7 @@ export function results(place, n) {
 // For people who cannot see the chart
 export function describe(place, entry, n) {
   const f = place.made[n], known = week(day(f.ref), -1), s = seasonOf(day(f.ref)), last = f.seen.at(-1);
-  return `Line chart of weekly flu hospital admissions in ${inPlace(entry)} in the ${seasonName(s)} season, with earlier seasons behind it. ${last === null ? '' : `The count for the week ending ${longDate(known)} was ${count(last)}. `}The forecast for the next four weeks is ${list(f.q.map(q => about(q[2])))}.`;
+  return `Line chart of weekly ${ILL.word} hospital admissions in ${inPlace(entry)} in the ${seasonName(s)} season, with earlier seasons behind it. ${last === null ? '' : `The count for the week ending ${longDate(known)} was ${count(last)}. `}The forecast for the next four weeks is ${list(f.q.map(q => about(q[2])))}.`;
 }
 
 // ---- how good the forecasts were ----

@@ -12,6 +12,8 @@ project:
     - "sir-calculator/index.qmd"
     - "trend-charts/index.qmd"
     - "flu-forecast/index.qmd"
+    - "covid-forecast/index.qmd"
+    - "rsv-forecast/index.qmd"
     - "heat-waves/index.qmd"
     - "heat-waves/tracts/index.qmd"
     - "deprivation-index/index.qmd"
@@ -41,6 +43,12 @@ project:
     - flu-forecast/data/*.json
     - flu-forecast/forecasts/*.csv
     - flu-forecast/model/tested.csv.gz
+    - covid-forecast/data/*.json
+    - covid-forecast/forecasts/*.csv
+    - covid-forecast/model/tested.csv.gz
+    - rsv-forecast/data/*.json
+    - rsv-forecast/forecasts/*.csv
+    - rsv-forecast/model/tested.csv.gz
     - heat-waves/*.js
     - heat-waves/map.json
     - heat-waves/data/**

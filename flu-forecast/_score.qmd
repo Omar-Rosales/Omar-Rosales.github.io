@@ -1,0 +1,7 @@
+```{=html}
+<div class="chips onwhite" id="whose" role="group" aria-label="Show the scores of">
+<button type="button" value="states" aria-pressed="true">All states</button>
+<button type="button" value="place" aria-pressed="false">Colorado</button>
+</div>
+<div id="score" aria-live="polite"></div>
+```

@@ -14,7 +14,7 @@ html-math-method: plain
 <nav class="wrap toolindex" aria-label="All tools">
 <div><h2>Add to your data</h2><ul><li><a href="exposures/index.html">Exposure linker</a></li><li><a href="heat-waves/index.html">Heat wave finder</a></li><li><a href="smoke-days/index.html">Smoke day finder</a></li><li><a href="light-at-night/index.html">Light at night finder</a></li><li><a href="deprivation-index/index.html">Deprivation index</a></li><li><a href="drive-times/index.html">Drive time finder</a></li><li><a href="tract-converter/index.html">Census tract converter</a></li></ul></div>
 <div><h2>Work with your numbers</h2><ul><li><a href="rate-calculator/index.html">Rate calculator</a></li><li><a href="sir-calculator/index.html">SIR calculator</a></li><li><a href="trend-charts/index.html">Joinpoint trend chart maker</a></li><li><a href="hot-spots/index.html">Hot spot tracker</a></li></ul></div>
-<div><h2>Look ahead</h2><ul><li><a href="flu-forecast/index.html">Flu forecast</a></li></ul><h2 lang="es">En español</h2><ul lang="es"><li><a href="indice-de-marginacion/index.html" hreflang="es">Índice de marginación</a></li><li><a href="calculadora-de-tasas/index.html" hreflang="es">Calculadora de tasas</a></li><li><a href="graficas-de-tendencias/index.html" hreflang="es">Gráficas joinpoint</a></li></ul></div>
+<div><h2>Look ahead</h2><ul><li><a href="flu-forecast/index.html">Flu forecast</a></li><li><a href="covid-forecast/index.html">COVID-19 forecast</a></li><li><a href="rsv-forecast/index.html">RSV forecast</a></li></ul><h2 lang="es">En español</h2><ul lang="es"><li><a href="indice-de-marginacion/index.html" hreflang="es">Índice de marginación</a></li><li><a href="calculadora-de-tasas/index.html" hreflang="es">Calculadora de tasas</a></li><li><a href="graficas-de-tendencias/index.html" hreflang="es">Gráficas joinpoint</a></li></ul></div>
 <div><h2>Data and code</h2><ul><li><a href="#data">Data to download</a></li><li><a href="#code">Python code</a></li><li><a href="#reuse">Licenses</a></li><li><a href="checks.html">How the tools are checked</a></li><li><a href="inspections.html#sheet">Inspection sheet for each tool</a></li><li><a href="kpis.html#scorecard">The scorecard of this site</a></li></ul></div>
 </nav></header>
 <div class="band sea tryit shelf" id="toollist">
@@ -155,6 +155,26 @@ html-math-method: plain
 </div>
 <div class="go"><p class="actions"><a class="btn-main" href="flu-forecast/index.html">Open the forecast</a></p>
 <p class="made"><a href="projects/flu-forecast.html">How it was made</a></p></div>
+</section>
+<section aria-labelledby="t-covid">
+<div class="say">
+<h3 id="t-covid">COVID-19 forecast</h3>
+<p>COVID-19 hospital admissions for the next four weeks in every state, all year, from the model of the flu forecast.</p>
+<dl><div><dt>You provide</dt><dd>Nothing. Choose a state</dd></div><div><dt>You receive</dt><dd>A best guess and a likely range for each of the next four weeks, with the record of every earlier forecast</dd></div></dl>
+</div>
+<div class="picture"><figure class="tractmap"><img src="assets/img/covid-forecast.webp" alt="Line chart of weekly COVID-19 hospital admissions in the United States since August, with the forecast for the next four weeks as a shaded range and earlier seasons behind it." width="920" height="796" loading="lazy"><figcaption>The United States in the week of December 19, 2026, with the forecast made from it.</figcaption></figure></div>
+<div class="go"><p class="actions"><a class="btn-main" href="covid-forecast/index.html">Open the COVID-19 forecast</a></p>
+<p class="made"><a href="projects/covid-forecast.html">How it was made</a></p></div>
+</section>
+<section aria-labelledby="t-rsv">
+<div class="say">
+<h3 id="t-rsv">RSV forecast</h3>
+<p>RSV hospital admissions for the next four weeks in every state, from September to May.</p>
+<dl><div><dt>You provide</dt><dd>Nothing. Choose a state</dd></div><div><dt>You receive</dt><dd>A best guess and a likely range for each of the next four weeks, with the record of every earlier forecast</dd></div></dl>
+</div>
+<div class="picture"><figure class="tractmap"><img src="assets/img/rsv-forecast.webp" alt="Line chart of weekly RSV hospital admissions in the United States since September, with the forecast for the next four weeks as a shaded range and earlier seasons behind it." width="920" height="796" loading="lazy"><figcaption>The United States in the week of December 19, 2026, with the forecast made from it.</figcaption></figure></div>
+<div class="go"><p class="actions"><a class="btn-main" href="rsv-forecast/index.html">Open the RSV forecast</a></p>
+<p class="made"><a href="projects/rsv-forecast.html">How it was made</a></p></div>
 </section>
 </div></div>
 <div class="wrap toolset" id="espanol" lang="es"><div class="head over"><h2>En español</h2><p>Para quienes investigan en México. La <a href="calculadora-de-tasas/index.html" hreflang="es">calculadora de tasas</a> y las <a href="graficas-de-tendencias/index.html" hreflang="es">gráficas de tendencias joinpoint</a> también están en español.</p></div>

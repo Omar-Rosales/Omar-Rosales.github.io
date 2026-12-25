@@ -1,0 +1,16 @@
+## Every forecast in one file
+
+This table has every forecast beside the count that was reported later, for every place and week. It is provided as a zip file with a data dictionary, which explains every column, and a read-me.
+
+```{=html}
+<p class="links"><button type="button" class="more" id="whole">Download the table</button><span class="where" id="wholesay" role="status">Zip file</span></p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+<script type="module">
+import { downloadButton, showDictionary } from '../assets/download.js';
+import { use } from '../flu-forecast/disease.js';
+import { dictionaryNow, forDownload } from '../flu-forecast/table.js';
+const $ = id => document.getElementById(id);
+use($('flu').dataset.disease);
+downloadButton($('whole'), $('wholesay'), () => forDownload(new URL('./', document.baseURI))); showDictionary($('dictionary'), dictionaryNow());
+</script>
+```

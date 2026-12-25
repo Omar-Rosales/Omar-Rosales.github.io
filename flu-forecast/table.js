@@ -4,6 +4,7 @@ import { LICENSE, bundle } from '../assets/download.js';
 import { unzip } from '../heat-waves/data.js';
 import { toCsv } from '../trend-charts/save.js';
 import { longDate } from '../heat-waves/words.js';
+import { ILL } from './disease.js';
 
 const QUANTILES = ['0.01', '0.025', '0.05', '0.1', '0.15', '0.2', '0.25', '0.3', '0.35', '0.4', '0.45', '0.5', '0.55', '0.6', '0.65', '0.7', '0.75', '0.8', '0.85', '0.9', '0.95', '0.975', '0.99'];
 const share = q => `${+(100 * q).toFixed(1)}%`;
@@ -23,6 +24,9 @@ export const DICTIONARY = [
 const lines = text => text.trim().split(/\r?\n/).slice(1).map(l => l.split(','));
 const later = (day, weeks) => new Date(Date.parse(day) + weeks * 7 * 864e5).toISOString().slice(0, 10);
 
+// The same dictionary for the illness of the page: its name, and the first week that its forecasts were made from
+export const dictionaryNow = () => ILL.key === 'flu' ? DICTIONARY : DICTIONARY.map(d => d.column === 'admissions' ? { ...d, meaning: d.meaning.replace('confirmed flu', ILL.confirmed) } : d.column === 'made_from' ? { ...d, values: `${ILL.first} to now` } : d);
+
 export async function everyForecast(base = new URL('./', import.meta.url), get = ask) {
   const load = async name => { const a = await get(new URL(name, base)); if (!a.ok) throw new Error(`${name}: ${a.status}`); return a; };
   const [book, counts, remade] = await Promise.all([load('data/index.json').then(a => a.json()), load('data/counts.json').then(a => a.json()), load('model/tested.csv.gz').then(a => a.arrayBuffer()).then(unzip).then(b => new TextDecoder().decode(b))]);
@@ -30,24 +34,25 @@ export async function everyForecast(base = new URL('./', import.meta.url), get =
   const came = (place, week) => { const v = counts.places[place]?.[Math.round((Date.parse(week) - Date.parse(counts.first)) / (7 * 864e5))]; return v === undefined || v === null ? '' : String(v); };
   const row = (kind, reference, [ahead, place, ...q]) => { const week = later(reference, +ahead); return [kind, later(reference, -1), week, String(+ahead + 1), place, names.get(place), came(place, week), ...q]; };
   const rows = [DICTIONARY.map(d => d.column), ...lines(remade).map(([reference, ...r]) => row('remade', reference, r)), ...live.flatMap(([f, text]) => lines(text).map(r => row('live', f, r)))];
-  const example = rows.find(r => r[0] === 'live' && r[4] === '08' && r[3] === '1'), dictionary = DICTIONARY.map((d, i) => ({ ...d, example: example[i] }));
-  return { name: 'flu-forecasts-by-state', csv: toCsv(rows), rows, dictionary, book };
+  const example = rows.find(r => r[0] === 'live' && r[4] === '08' && r[3] === '1'), dictionary = dictionaryNow().map((d, i) => ({ ...d, example: example[i] }));
+  return { name: ILL.file, csv: toCsv(rows), rows, dictionary, book };
 }
 
 export async function forDownload(base, get) {
   const { name, csv, dictionary, book } = await everyForecast(base, get);
   return bundle({ csv, dictionary, words: {
-    name, license: LICENSE, path: 'flu-forecast/', codes: ['place_code'], title: 'Flu forecasts by state, 2023 to now',
-    about: ['Weekly forecasts of hospital admissions with confirmed flu for the country, every state, D.C. and Puerto Rico, and the number that came. One row is one place in one week, as it was forecast one to four weeks before.'],
+    name, license: LICENSE, path: ILL.path, codes: ['place_code'], title: ILL.title,
+    about: [`Weekly forecasts of hospital admissions with ${ILL.confirmed} for the country, every state, D.C. and Puerto Rico, and the number that came. One row is one place in one week, as it was forecast one to four weeks before.`],
     know: [
-      `The live forecasts begin with the week of ${longDate(book.live)}. Only they are a fair test, because the model was designed with the earlier weeks in view.`,
+      `The live forecasts begin with the week of ${longDate(book.live)}. Only they are a fair test, because ${ILL.key === 'flu' ? 'the model was designed with the earlier weeks in view' : 'the earlier ones were made after the fact, each with the counts that CDC had in its week'}.`,
       `The admissions go through the week of ${longDate(book.through)}. CDC corrects them for months, so a later download can have other numbers.`,
       'The likely range on the page goes from q0.1 to q0.9. It should hold 80% of the real numbers.',
-      'From the week of November 22, 2025 on, the remade forecasts also use the share of emergency visits that are for the flu. The live ones do from the second one on.',
-      'The remade forecasts, and the live ones from the second one on, come from a model that also learns from older flu records. The first live forecast was made before they were added.',
+      ...(ILL.key === 'flu' ? ['From the week of November 22, 2025 on, the remade forecasts also use the share of emergency visits that are for the flu. The live ones do from the second one on.',
+        'The remade forecasts, and the live ones from the second one on, come from a model that also learns from older flu records. The first live forecast was made before they were added.']
+        : [`The forecasts also use the share of emergency visits that are for ${ILL.with}, from the first week for which CDC shared it with the forecasting teams.`, 'The model is the one of the flu forecast, without its older records, which exist for the flu only.']),
       'Puerto Rico has no numbers for emergency visits, so its forecasts do without.',
     ],
-    sources: ['Admissions and emergency visits: CDC, as shared with the teams of FluSight, https://github.com/cdcepi/FluSight-forecast-hub',
-      'Older flu records that the model learns from (ILINet, WHO/NREVSS laboratories and FluSurv-NET): CDC, as kept with the Flusion model, https://github.com/reichlab/flusion'],
+    sources: [`Admissions and emergency visits: CDC, as shared with ${ILL.hub}`,
+      ...(ILL.key === 'flu' ? ['Older flu records that the model learns from (ILINet, WHO/NREVSS laboratories and FluSurv-NET): CDC, as kept with the Flusion model, https://github.com/reichlab/flusion'] : [])],
   } });
 }

@@ -158,6 +158,39 @@ class Model(unittest.TestCase):
         self.assertLess(np.mean(ours), .7 * np.mean(same))
 
 
+class Illnesses(unittest.TestCase):
+    """COVID-19 and RSV use the same functions with other settings."""
+
+    def tearDown(self):
+        update.use("flu")
+
+    def test_a_span_of_months_can_run_over_new_year(self):
+        months = np.arange(1, 13)
+        self.assertEqual(months[f.in_months(months, (9, 5))].tolist(), [1, 2, 3, 4, 5, 9, 10, 11, 12])
+        self.assertEqual(months[f.in_months(months, (10, 4))].tolist(), [1, 2, 3, 4, 10, 11, 12])
+        self.assertTrue(f.in_months(months, (1, 12)).all())
+
+    def test_each_illness_has_its_own_counts_months_and_folder(self):
+        for key, months in (("covid", 12), ("rsv", 9), ("flu", 8)):
+            page = update.use(key)
+            self.assertEqual(page.name, f"{key}-forecast")
+            self.assertEqual(f.SET["target"], key)
+            self.assertEqual(len(update.NOW["months"]), months)
+            self.assertTrue(all(key[:3] in team.lower() for team in update.NOW["teams"]))
+        self.assertEqual(f.SET, f.DISEASES["flu"])
+        self.assertTrue(update.NOW["older"])
+
+    def test_covid_learns_from_summer_weeks_and_the_flu_does_not(self):
+        truth, versions = made_up()
+        history = f.History(versions, POPULATION, visits_for(truth, versions))
+        examples, rows = f.Examples(history), {}
+        for key in ("flu", "rsv", "covid"):
+            f.use(key)
+            rows[key] = len(examples.up_to(history.versions[-1])[1])
+        self.assertEqual(rows["flu"], rows["rsv"])
+        self.assertGreater(rows["covid"], 1.2 * rows["flu"])
+
+
 class Score(unittest.TestCase):
     def test_it_is_the_weighted_interval_score(self):
         rng = np.random.default_rng(3)

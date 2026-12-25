@@ -1,0 +1,2 @@
+/* For the forecast pages that are filled in by the script alone: room for the parts before they arrive, so that the page does not jump */
+#now:empty { min-height: 21rem; } #drawing:empty { aspect-ratio: 100 / 58; max-height: 430px; min-height: 270px; } #score:empty { min-height: 30rem; }

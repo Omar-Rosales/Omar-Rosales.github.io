@@ -1,6 +1,8 @@
 """The weekly update of the flu forecast page.
 
-    python update.py HUB
+    python update.py HUB             the flu
+    python update.py HUB covid       COVID-19, with a copy of github.com/CDCgov/covid19-forecast-hub
+    python update.py HUB rsv         RSV, with a copy of github.com/CDCgov/rsv-forecast-hub
 
 HUB is a copy of CDC's public folder, github.com/cdcepi/FluSight-forecast-hub. When it holds a new week,
 this makes the forecast, saves it in forecasts/ and never changes that file again. Then it rewrites the
@@ -14,14 +16,27 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+import forecast as model
 from forecast import AHEAD, QUANTILES, VISITS, WEEK, Examples, History, forecast, read_places, read_versions
 from older_records import read_records
 from score import KEYS, against_baseline, read_team, scores
 
 PAGE = Path(__file__).resolve().parent.parent
 SHOWN = [.1, .25, .5, .75, .9]                   # the quantiles that the page draws
-SEASON = [10, 11, 12, 1, 2, 3, 4, 5]             # months that get a forecast
+SEASON = [10, 11, 12, 1, 2, 3, 4, 5]             # months that get a flu forecast
+# Each illness has its own folder on the site, its own teams in CDC's folder and its own months. Only the flu has older records.
+ABOUT = {"flu": dict(folder="flu-forecast", teams=("FluSight-baseline", "FluSight-ensemble"), months=SEASON, older=True),
+         "covid": dict(folder="covid-forecast", teams=("CovidHub-baseline", "CovidHub-ensemble"), months=list(range(1, 13)), older=False),
+         "rsv": dict(folder="rsv-forecast", teams=("RSVHub-baseline", "RSVHub-ensemble"), months=[9, 10, 11, 12, 1, 2, 3, 4, 5], older=False)}
+NOW = dict(ABOUT["flu"])
 OLDEST = pd.Timedelta(days=10)                   # with older numbers than this, wait for CDC
+
+
+def use(disease):
+    """Switches the model and this file to another illness, and gives the folder of its page."""
+    NOW.update(ABOUT[disease])
+    model.use(disease)
+    return PAGE.parent / NOW["folder"]
 
 
 def read_forecasts(page=PAGE):
@@ -52,7 +67,7 @@ def make(examples, today, records=(), page=PAGE):
     version = examples.history.versions[-1]
     reference = version + WEEK
     file = page / f"forecasts/{reference:%Y-%m-%d}.csv"
-    if file.exists() or reference.month not in SEASON or today - version > OLDEST:
+    if file.exists() or reference.month not in NOW["months"] or today - version > OLDEST:
         return None
     table = rounded(forecast(examples, version, records))
     check(table, examples.history)
@@ -77,7 +92,7 @@ def publish(hub, history, places, page=PAGE):
     newest = history.versions[-1]
     counts = pd.DataFrame(history.seen[newest], index=history.weeks, columns=history.places)
     before = json.loads((page / "model/tested-scores.json").read_text())
-    since = scores(live, *(read_team(hub, team, live.index.unique("reference_date")) for team in ("FluSight-baseline", "FluSight-ensemble")), counts, places.population)
+    since = scores(live, *(read_team(hub, team, live.index.unique("reference_date")) for team in NOW["teams"]), counts, places.population)
     every = pd.concat([tested, live])
     latest = every.index.get_level_values("reference_date").max()
 
@@ -103,16 +118,17 @@ def publish(hub, history, places, page=PAGE):
     write(page / "data/counts.json", {"first": f"{history.weeks[0]:%Y-%m-%d}", "places": {location: whole(counts[location]) for location in places.index}})
 
 
-def main(hub, today=None):
+def main(hub, today=None, disease="flu"):
+    page = use(disease)
     places = read_places(hub)
     versions = read_versions(hub, list(places.index))
     places = places.loc[[p for p in places.index if versions[max(versions)][p].notna().any()]]
     history = History(versions, places.population, read_versions(hub, list(places.index), VISITS))
     today = today or pd.Timestamp(datetime.now(timezone.utc).date())
-    file = make(Examples(history), today, read_records(places))
+    file = make(Examples(history), today, read_records(places) if NOW["older"] else (), page)
     print(f"CDC's newest week is {history.versions[-1]:%Y-%m-%d}.", f"New forecast {file.name}." if file else "No new forecast is due.")
-    publish(hub, history, places)
+    publish(hub, history, places, page)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], disease=sys.argv[2] if len(sys.argv) > 2 else "flu")

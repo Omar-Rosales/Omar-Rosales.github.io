@@ -28,13 +28,31 @@ import pandas as pd
 QUANTILES = np.array([.01, .025, .05, .1, .15, .2, .25, .3, .35, .4, .45, .5,
                       .55, .6, .65, .7, .75, .8, .85, .9, .95, .975, .99])
 AHEAD = 4                        # weeks in one forecast
+# What differs between illnesses: the name in CDC's files, the months to learn from, the months that set the size of a
+# usual peak, the month in which a season begins, and how many weeks a version of CDC's table needs to be of any use.
+# COVID-19 has waves in summer too, so every month counts. The settings of the flu are the ones this model was built with.
+DISEASES = {"flu": dict(target="flu", learn=(9, 5), peak=(10, 4), season=8, least=0),
+            "covid": dict(target="covid", learn=(1, 12), peak=(1, 12), season=8, least=52),
+            "rsv": dict(target="rsv", learn=(9, 5), peak=(10, 4), season=8, least=0)}
+SET = dict(DISEASES["flu"])
+
+
+def use(disease):
+    """Switches every function here to another illness: "flu", "covid" or "rsv"."""
+    SET.update(DISEASES[disease])
+
+
+def in_months(month, span):
+    """Whether a month lies in a span such as (10, 4), which runs over New Year, or (1, 12)."""
+    first, last = span
+    return (month >= first) | (month <= last) if first > last else (month >= first) & (month <= last)
 WEEK = pd.Timedelta(days=7)
 FLOOR = .01                      # added to rates per 100,000, so that a week without admissions has a root
 
 
 def season(day):
-    """The year in which the flu season of this day began. Seasons begin in August here."""
-    return day.year if day.month >= 8 else day.year - 1
+    """The year in which the season of this day began. Seasons begin in August here."""
+    return day.year if day.month >= SET["season"] else day.year - 1
 
 
 def from_christmas(day):
@@ -50,13 +68,13 @@ def read_places(hub):
     return places.set_index("location")[["abbreviation", "location_name", "population"]]
 
 
-ADMISSIONS = "wk inc flu hosp", "target-hospital-admissions"
-VISITS = "wk inc flu prop ed visits", "target-ed-visits-prop"        # the share of all emergency visits
+ADMISSIONS = "hosp", "target-hospital-admissions"
+VISITS = "prop ed visits", "target-ed-visits-prop"        # the share of all emergency visits
 
 
 def read_versions(hub, places, what=ADMISSIONS):
     """Every weekly version of one of CDC's tables: {its newest week: numbers by week and place}."""
-    target, name = what
+    target, name = f"wk inc {SET['target']} {what[0]}", what[1]
     rows = pd.read_parquet(Path(hub) / "target-data/time-series.parquet",
                            columns=["as_of", "target", "target_end_date", "location", "observation"])
     rows = rows[rows.target == target]
@@ -68,7 +86,8 @@ def read_versions(hub, places, what=ADMISSIONS):
     for part in parts:
         table = part.assign(date=pd.to_datetime(part.date)).pivot(index="date", columns="location", values="value")
         table = table.reindex(columns=places).dropna(how="all").astype(float)
-        versions.setdefault(table.index.max(), table)
+        if len(table) >= SET["least"]:                  # CDC's first COVID-19 table held two weeks
+            versions.setdefault(table.index.max(), table)
     return versions
 
 
@@ -146,7 +165,7 @@ def describe_visits(history, week, version, now):
     e = table[table.index <= week].reindex(pd.date_range(week - 60 * WEEK, week, freq="7D"))
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")                  # places without any numbers stay empty
-        e = e.to_numpy() / e[(e.index.month >= 10) | (e.index.month <= 4)].quantile(.95).to_numpy()
+        e = e.to_numpy() / e[in_months(e.index.month, SET["peak"])].quantile(.95).to_numpy()
         z = root(history.counts[version], history.population)
         top = np.nanmax(np.where(np.isfinite(z), z, -1), axis=0)
         change = e[-1] - e[-2]
@@ -167,7 +186,7 @@ def describe(history, week, version):
 
     n, us = z.shape[1], history.places.index("US")
     states = np.arange(n) != us
-    began = max(0, newest - round((week - pd.Timestamp(season(week), 8, 1)).days / 7))
+    began = max(0, newest - round((week - pd.Timestamp(season(week), SET["season"], 1)).days / 7))
     this_season = np.where(np.isnan(z[began:]), -1, z[began:])
     change, slope = z[-1] - z[-2], fit(4, 1)[1]
     every = lambda value: np.full(n, value)
@@ -188,15 +207,16 @@ class Examples:
 
     def __init__(self, history, start="2022-04-02"):
         self.history, self.known = history, {}
+        start = max(pd.Timestamp(start), history.weeks[8])        # a week needs eight weeks before it
         for week in history.weeks[history.weeks >= start]:
             first_version = min(v for v in history.versions if v >= week)
             self.known[week] = describe(history, week, first_version)
 
     def up_to(self, version):
-        """Everything that could be learned when this version was the newest. Only weeks from September to May count."""
+        """Everything that could be learned when this version was the newest. For the flu and RSV only weeks from September to May count."""
         h = self.history
         z = root(h.counts[version], h.population)
-        winter = [h.row[w] for w in h.weeks if w <= version and (w.month >= 10 or w.month <= 4)]
+        winter = [h.row[w] for w in h.weeks if w <= version and in_months(w.month, SET["peak"])]
         peak = np.nanquantile(z[winter], .95, axis=0)
         n, place = len(peak), np.arange(len(peak))
 
@@ -207,7 +227,7 @@ class Examples:
 
         X, y, who = [], [], []
         for week, known in self.known.items():
-            if week >= version or not (week.month >= 9 or week.month <= 5):
+            if week >= version or not in_months(week.month, SET["learn"]):
                 continue
             for ahead in range(min(AHEAD, h.row[version] - h.row[week])):
                 X.append(in_peaks(known, ahead))

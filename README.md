@@ -40,6 +40,7 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | The SIR calculator | the folder `sir-calculator/`. `sir.js` has the arithmetic, `sir_calculator.py` is the Python version, and `tests/make_cases.py` saves the answers that the tests compare. After changing the example, run `node tools/make_sir_chart.mjs` |
 | The joinpoint trend chart maker | the folder `trend-charts/`, described below |
 | The flu forecast | the folder `flu-forecast/`, described below. It updates itself each week |
+| The COVID-19 and RSV forecasts | the folders `covid-forecast/` and `rsv-forecast/`. They use the model, the page scripts and the weekly job of the flu forecast, which take the illness as a setting. `python flu-forecast/model/backtest.py HUB covid` tests one on past weeks, with a copy of its own folder of CDC |
 | The heat wave finder | the folder `heat-waves/`, described below. It updates itself too |
 | The deprivation index | the folder `deprivation-index/`, described below. It adds new years by itself |
 | The smoke day finder | the folder `smoke-days/`, described below. It updates itself each week |
@@ -125,6 +126,8 @@ After changing the math in the Python, run `python trend-charts/tests/make_cases
 
 Everything is in `flu-forecast/`. A job on GitHub, `.github/workflows/flu-forecast.yml`, looks for CDC's new counts on Wednesdays and a few more times in the days after. When there is a new week it makes the forecast, saves it, rewrites the page's data and publishes the site. You can also start it by hand from the Actions tab, under Update the flu forecast.
 
+The same run then makes the COVID-19 and RSV forecasts from CDC's folders for those illnesses. If one of them fails, its page stays as it was, the other forecasts still go online, and the run ends as failed so that the problem shows.
+
 | File | What it does |
 |---|---|
 | `index.qmd` | the words on the page |
@@ -137,7 +140,9 @@ Everything is in `flu-forecast/`. A job on GitHub, `.github/workflows/flu-foreca
 | `forecasts/` | one file for each live forecast, from the day it was made. Do not change these, they are the record |
 | `data/` | what the page reads. The weekly job writes it |
 | `figure.js`, `words.js`, `page.js`, `flu.css` | the chart, the sentences, what people press, and how it looks |
-| `tests/` | the model on made-up seasons, the chart and the sentences, and the data files |
+| `disease.js` | what differs between the flu, COVID-19 and RSV on the page, such as the months of a season and the names of the files |
+| `_tool.qmd`, `_score.qmd`, `_download.qmd`, `others.css` | the parts of the page that the COVID-19 and RSV pages share |
+| `tests/` | the model on made-up seasons, the chart and the sentences, and the data files. `tests/other.mjs` holds the checks of the COVID-19 and RSV pages |
 
 After changing the model, run `python flu-forecast/model/backtest.py HUB`, where `HUB` is a copy of [CDC's folder](https://github.com/cdcepi/FluSight-forecast-hub). It takes about twenty minutes. Then update the numbers in the text of `flu-forecast/index.qmd` and `projects/flu-forecast.qmd`. After changing `figure.js` or `words.js`, run `node tools/make_flu_chart.mjs`, which redraws the parts on the home page.
 

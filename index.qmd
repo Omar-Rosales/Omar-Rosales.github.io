@@ -140,6 +140,21 @@ include-in-header:
 <p>Age-adjusted rates with confidence intervals, and a warning when a count is too small to publish.</p>
 <p class="links"><a class="more" href="rate-calculator/index.html">Open the calculator</a></p>
 </div>
+<div>
+<h3>Link several exposures in one step</h3>
+<p>Heat, wildfire smoke, light at night, deprivation and drive time to a cancer center for one list of places and dates, returned as a single file.</p>
+<p class="links"><a class="more" href="exposures/index.html">Open the exposure linker</a></p>
+</div>
+<div>
+<h3>Compare observed and expected cases</h3>
+<p>Standardized incidence and mortality ratios with exact confidence intervals, from your counts and reference rates.</p>
+<p class="links"><a class="more" href="sir-calculator/index.html">Open the SIR calculator</a></p>
+</div>
+<div>
+<h3>Forecast COVID-19 and RSV admissions</h3>
+<p>Hospital admissions for the next four weeks in every state, from the model of the flu forecast, with the record of every earlier forecast.</p>
+<p class="links"><a class="more" href="covid-forecast/index.html">Open the COVID-19 forecast</a><a class="more" href="rsv-forecast/index.html">Open the RSV forecast</a></p>
+</div>
 <div lang="es">
 <h3>Herramientas en español</h3>
 <p>Para quienes investigan en México, el <a href="indice-de-marginacion/index.html" hreflang="es">índice de marginación</a>, la <a href="calculadora-de-tasas/index.html" hreflang="es">calculadora de tasas</a> y las <a href="graficas-de-tendencias/index.html" hreflang="es">gráficas de tendencias joinpoint</a>. También hay una <a href="es/index.html" hreflang="es">página de inicio en español</a>.</p>

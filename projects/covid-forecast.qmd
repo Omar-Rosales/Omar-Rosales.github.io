@@ -1,0 +1,50 @@
+---
+title: "COVID-19 forecast"
+pagetitle: "COVID-19 forecast, how it was made"
+short: "COVID-19 forecast"
+description: "A weekly forecast of COVID-19 hospital admissions for every state, produced by the model of the flu forecast and scored against CDC’s combined forecast."
+order: 0.31
+tool: true
+still: "../assets/img/covid-forecast.webp"
+still-alt: "Chart of weekly COVID-19 hospital admissions in the United States with the forecast for the next four weeks and its likely range."
+live: "covid-forecast/index.html"
+live-label: "Open the COVID-19 forecast"
+image: ../assets/img/covid-forecast-card.png
+image-alt: "COVID-19 forecast, with the weekly hospital admissions of this season and the likely range for the next four weeks."
+area: "us"
+place: "50 states, D.C. and Puerto Rico"
+number: "100"
+number-label: "past weeks on which the forecast was tested against CDC’s combined forecast"
+themes: [Modeling, Informatics]
+data: "Weekly hospital admissions and emergency department visits from CDC’s COVID-19 Forecast Hub"
+methods: "Gradient-boosted trees, ridge regression, quantile forecasts, weighted interval score, backtesting on data vintages"
+tools: "Python, pandas, LightGBM, JavaScript, GitHub Actions"
+---
+
+## Why it is useful
+
+COVID-19 still fills hospital beds in waves that arrive in summer as well as in winter, and hospitals and health departments plan staff and beds a few weeks ahead. A forecast is useful for that only when it states how uncertain it is and when its past performance can be inspected.
+
+This page gives a best guess and a likely range for each of the next four weeks in every state, and it keeps every earlier forecast beside the count that was later observed.
+
+## What it does
+
+- Produces a new forecast each week for the country, every state, D.C. and Puerto Rico, when CDC releases new counts.
+- Shows the forecast as a chart with the earlier seasons behind it, and lets you step back through every earlier forecast.
+- Reports its own accuracy beside the accuracy of CDC’s baseline and of CDC’s combined forecast.
+- Offers every forecast and the observed counts as one table with a data dictionary.
+
+## How it works
+
+The model is the one behind the [flu forecast](flu-forecast.qmd). Boosted decision trees and a linear model learn from every state how admissions change from one week to the next, and the likely range comes from their errors on seasons that they had not seen. The code takes the illness as a setting, so the same tested functions produce all three forecasts.
+
+The [method is described](../covid-forecast/index.qmd#how-it-works) on the forecast’s page, with the code.
+
+## How it was checked
+
+- The forecast was regenerated for 100 past weeks, from November 2024 to December 2026, each time with only the counts that CDC had in that week.
+- Across the states its error was 8% to 9% smaller than the error of CDC’s combined forecast in each of the three seasons, and 27% to 43% smaller than the error of CDC’s baseline.
+- The likely range, which should contain 8 of 10 observed counts, contained 82% of them one week ahead and 89% four weeks ahead.
+- The flu forecasts are unchanged by the code that the two new forecasts share with them, which a comparison of saved forecasts confirmed to the last digit.
+
+The live forecast began on December 26, 2026, and it is the fair test. This is an independent project and not a CDC product.

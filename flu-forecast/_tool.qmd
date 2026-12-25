@@ -1,0 +1,45 @@
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>{{< meta ill.name >}} forecast</h1>
+<p class="lede">A forecast of {{< meta ill.name >}} hospital admissions for each of the next four weeks. A new forecast for every state appears here each week, when CDC releases new counts, and the earlier forecasts remain beside the counts that were later observed.</p>
+</div>
+<noscript><p class="lede">The forecast needs JavaScript, which is turned off in this browser.</p></noscript>
+
+<div class="flu" id="flu" data-disease="{{< meta ill.key >}}">
+<section class="sheet" aria-labelledby="h-now">
+<h2 id="h-now">The next four weeks</h2>
+<p class="pick"><label for="place">In</label><select id="place"><option value="08">Colorado</option></select></p>
+<div id="now" aria-live="polite"></div>
+</section>
+
+<section class="picture" aria-labelledby="h-chart">
+<div class="paper" id="paper">
+<h2 id="h-chart">{{< meta ill.name >}} hospital admissions per week in <span id="where">Colorado</span></h2>
+<p class="legend"><span><i class="k-known"></i>Counted</span><span><i class="k-late"></i>With late reports</span><span><i class="k-forecast"></i>Forecast</span><span><i class="k-past"></i>Earlier seasons</span><span id="k-came" class="off"><i class="k-came"></i>What happened</span></p>
+<div id="drawing" role="img" aria-label="The season so far and the forecast"></div>
+<div class="tip" id="tip" hidden></div>
+</div>
+</section>
+
+<section class="look" aria-labelledby="h-look">
+<h2 id="h-look">Look back at earlier forecasts</h2>
+<div class="controls">
+<p><label for="season">Season</label><select id="season"></select></p>
+<div class="slide"><label for="when">Forecast</label><div><button type="button" id="earlier" aria-label="One week earlier">‹</button><input type="range" id="when" min="0" max="1" value="1" step="1"><button type="button" id="later" aria-label="One week later">›</button></div></div>
+<p class="play"><button type="button" class="btn-line" id="play">Play the season</button></p>
+</div>
+<p class="verdict" id="verdict" role="status"></p>
+<div id="results"></div>
+</section>
+
+<section class="map" aria-labelledby="h-map">
+<h2 id="h-map">Where it is heading</h2>
+<p id="mapsay"></p>
+<div class="tiles" id="tiles" role="group" aria-labelledby="h-map"></div>
+<ul class="steps" id="steps"></ul>
+</section>
+</div>
+</div></header>
+<script type="module" src="../flu-forecast/page.js"></script>
+```

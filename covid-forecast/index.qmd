@@ -1,0 +1,113 @@
+---
+pagetitle: "COVID-19 forecast"
+description: "A forecast of COVID-19 hospital admissions for the next four weeks in every state, updated each week, with a record of how the earlier forecasts performed."
+image: ../assets/img/covid-forecast-card.png
+image-alt: "COVID-19 forecast, with the weekly hospital admissions of this season and the likely range for the next four weeks."
+html-math-method: plain
+css:
+  - ../flu-forecast/flu.css
+  - ../flu-forecast/others.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="modulepreload" href="../flu-forecast/words.js"><link rel="modulepreload" href="../flu-forecast/figure.js"><link rel="modulepreload" href="../flu-forecast/disease.js">
+ill:
+  key: covid
+  name: "COVID-19"
+---
+
+{{< include ../flu-forecast/_tool.qmd >}}
+
+## How good it is
+
+A forecast is useful only if its track record is visible. This one was therefore regenerated for 100 past weeks, from November 2024 to December 2026, each time using only the counts that CDC had in that week, and compared with the counts that were later observed.
+
+{{< include ../flu-forecast/_score.qmd >}}
+
+The baseline assumes that every coming week will resemble the last one, and the combined forecast is the median of the forecasts that participating teams submit to CDC’s [COVID-19 Forecast Hub](https://github.com/CDCgov/covid19-forecast-hub). Across the states, this forecast had the smaller error in each of the three seasons, by 8% to 9%. At the national level it also had the smaller error in all three.
+
+The likely range should contain the observed count 8 times out of 10. Across the states it contained 82% of the counts one week ahead and 89% four weeks ahead, so the range is wider than it needs to be for the later weeks.
+
+These numbers should be read with caution. The combined forecast was produced live, week after week, whereas this one was regenerated after the fact. The model was built for the [flu forecast](../flu-forecast/index.qmd) and applied to COVID-19 with the two differences described below, so it was not tuned to these weeks. A regenerated forecast still cannot fail on the day, as a live one can. The fair test is the live forecast, which began on December 26, 2026, and its score will appear here once the first counts are in.
+
+## How it works
+
+1. CDC collects the number of people hospitalized with confirmed COVID-19 in every state and releases the new counts on Wednesdays. A job on GitHub checks for them, produces the forecast and updates this page.
+2. The most recent count is usually too low because some hospitals report late, so the model adjusts it upward by the amount that was missing from earlier reports.
+3. Two models learn how admissions change from one week to the next, using every state and every week of the year since April 2022. One is a set of boosted decision trees and the other is a linear model, and the point forecast is their average.
+4. The models also use the share of emergency department visits that are for COVID-19, because many patients visit an emergency department before they are admitted. CDC has shared this series with forecasting teams week by week since June 2025.
+5. The likely range is derived from the size of both models’ errors on seasons that they had not seen. It is wider for small states and for later weeks.
+
+The model is the one behind the flu forecast, with two differences. COVID-19 also has waves in summer, so the model learns from every month of the year and forecasts all year, whereas the flu model learns from September to May only. The flu model also learns from older surveillance records of the flu, which have no counterpart for COVID-19.
+
+Each forecast is saved before the observed counts arrive, and it is never changed afterward. [The saved files](https://github.com/Omar-Rosales/omar-rosales.github.io/commits/main/covid-forecast/forecasts) have their dates on GitHub.
+
+## What it cannot tell you
+
+- It counts people who were admitted to a hospital with confirmed COVID-19, and most people who are infected are never hospitalized.
+- It has seen hospital counts since 2022 only, so a new variant or an unusual season can still surprise it.
+- From May to October 2024 hospitals were not required to report, so the counts of those months are less complete. Reporting has been required again [since November 2024](https://www.cdc.gov/nhsn/psc/hospital-respiratory-reporting.html).
+- It knows nothing about a single hospital, city or county.
+- Counts are revised for weeks after they are first released, so a past forecast can move into or out of the likely range.
+
+This is an independent project. It is not a CDC product, and it is not medical advice.
+
+## I can fit this to your data {#adapt}
+
+The model learns from weekly counts of any kind, so I can adapt it to other data in the following ways.
+
+- **Smaller places.** Counties, or the admissions of your own hospitals. I have previously [produced forecasts by county](../projects/county-forecasting.qmd) from laboratory tests.
+- **Other weeks.** More or fewer weeks ahead than four.
+- **Other signals.** Wastewater, test positivity or visits to your own clinics as additional inputs.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=COVID-19%20forecast) with a brief description of your study. Please leave patient data out of the message.
+
+{{< include ../flu-forecast/_download.qmd >}}
+
+## The code
+
+The model is written in Python with pandas and LightGBM, and it is the same code as the flu forecast. First download [the folder with the model](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/flu-forecast/model) and the part of CDC’s files that it needs.
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/CDCgov/covid19-forecast-hub
+git -C covid19-forecast-hub sparse-checkout set target-data auxiliary-data
+```
+
+```python
+import forecast
+from forecast import VISITS, Examples, History, read_places, read_versions
+
+forecast.use("covid")
+hub = "covid19-forecast-hub"
+places = read_places(hub)
+counts, visits = read_versions(hub, places.index), read_versions(hub, places.index, VISITS)
+history = History(counts, places.population, visits)
+
+# The newest forecast for Colorado, with 23 quantiles for each of the four weeks
+table = forecast.forecast(Examples(history), history.versions[-1])
+table.xs("08", level="location")
+```
+
+The whole model is shown on the page of the [flu forecast](../flu-forecast/index.qmd#the-code).
+
+## Data and credit
+
+The counts come from CDC’s [National Healthcare Safety Network](https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/mpgq-jmmr/about_data), in the version that CDC prepares for the [COVID-19 Forecast Hub](https://github.com/CDCgov/covid19-forecast-hub). The baseline and the combined forecast are the hub’s own, and the emergency department visits come from CDC’s National Syndromic Surveillance Program through the same hub.
+
+## Cite this tool {#cite}
+
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the CDC’s data, which is listed under [Data and credit](#data-and-credit).
+
+You may use, modify and share the forecasts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both require attribution.
+
+```{=html}
+<div class="citing" data-title="COVID-19 forecast" data-path="covid-forecast/" data-year="2026" data-key="rosales-covid-forecast">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. COVID-19 forecast. 2026. https://omar-rosales.github.io/covid-forecast/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the COVID-19 forecast used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

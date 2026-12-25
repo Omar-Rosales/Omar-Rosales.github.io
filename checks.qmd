@@ -109,6 +109,28 @@ The forecast was regenerated for 94 past weeks using only the counts that were a
 
 ::: {.job}
 ::: {.when}
+[COVID-19 forecast](projects/covid-forecast.qmd#how-it-was-checked)
+:::
+::: {.what}
+### Tested on 100 past weeks against CDC's combined forecast
+
+Each forecast was regenerated with only the counts that CDC had in that week. Across the states its error was 8% to 9% smaller than the error of the combined forecast in each of the three seasons, and its likely range contained 82% of the counts one week ahead and 89% four weeks ahead.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[RSV forecast](projects/rsv-forecast.qmd#how-it-was-checked)
+:::
+::: {.what}
+### Tested on 74 past weeks, where CDC's combined forecast is ahead
+
+Across the states its error was 10% to 25% smaller than the error of CDC's baseline, and 9% to 11% larger than the error of the combined forecast. Its likely range contained 88% of the counts one week ahead and 91% four weeks ahead, which is wider than necessary.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Drive time finder](projects/drive-times.qmd#how-it-was-checked)
 :::
 ::: {.what}

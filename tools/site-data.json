@@ -26,6 +26,8 @@
     "sir-calculator",
     "trend-charts",
     "flu-forecast",
+    "covid-forecast",
+    "rsv-forecast",
     "calculadora-de-tasas",
     "graficas-de-tendencias",
     "indice-de-marginacion"
@@ -154,6 +156,36 @@
         "states"
       ],
       "temporalCoverage": "2023/..",
+      "spatialCoverage": "United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "covid-forecast": {
+      "name": "COVID-19 hospital admission forecasts by U.S. state, 2024 to now",
+      "description": "Weekly forecasts of COVID-19 hospital admissions for every state, each as 23 quantiles for each of the next four weeks, next to the count that was reported later. New forecasts are saved every week before the real counts arrive. The older ones were remade with only what was known at the time. The zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": [
+        "COVID-19",
+        "COVID-19 forecast",
+        "hospital admissions",
+        "probabilistic forecast",
+        "quantile forecast",
+        "states"
+      ],
+      "temporalCoverage": "2024/..",
+      "spatialCoverage": "United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "rsv-forecast": {
+      "name": "RSV hospital admission forecasts by U.S. state, 2024 to now",
+      "description": "Weekly forecasts of RSV hospital admissions for every state, each as 23 quantiles for each of the next four weeks, next to the count that was reported later. New forecasts are saved every week before the real counts arrive. The older ones were remade with only what was known at the time. The zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": [
+        "respiratory syncytial virus",
+        "RSV forecast",
+        "hospital admissions",
+        "probabilistic forecast",
+        "quantile forecast",
+        "states"
+      ],
+      "temporalCoverage": "2024/..",
       "spatialCoverage": "United States",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     }

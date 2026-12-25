@@ -1,4 +1,5 @@
 # Makes a new flu forecast each week, when CDC shares its new counts, and then updates the site.
+# The COVID-19 and RSV forecasts are made in the same run, with the same model.
 # You can also start it by hand from the Actions tab.
 name: Update the flu forecast
 
@@ -54,6 +55,26 @@ jobs:
       - name: Check it
         run: node --test flu-forecast/tests/*.test.mjs
 
+      # COVID-19 and RSV have their own public folders at CDC. A problem with one of them leaves its page
+      # as it was and does not hold back the others. The run then ends as failed, so that it shows.
+      - name: Make and check the COVID-19 and RSV forecasts
+        run: |
+          one() {
+            git clone --quiet --depth 1 --filter=blob:none --sparse "https://github.com/CDCgov/$2.git" "$RUNNER_TEMP/$1" &&
+            git -C "$RUNNER_TEMP/$1" sparse-checkout set target-data auxiliary-data "model-output/$3-baseline" "model-output/$3-ensemble" &&
+            python flu-forecast/model/update.py "$RUNNER_TEMP/$1" "$1" &&
+            node --test "$1-forecast/tests/"*.test.mjs
+          }
+          for each in "covid covid19-forecast-hub CovidHub" "rsv rsv-forecast-hub RSVHub"; do
+            set -- $each
+            if ! one "$@"; then
+              echo "::error::The $1 forecast was not updated. Its page stays as it was."
+              git checkout --quiet -- "$1-forecast"
+              git clean --quiet -fd "$1-forecast"
+              echo "$1" >> "$RUNNER_TEMP/held-back"
+            fi
+          done
+
       - name: Save it and update the site
         env:
           GH_TOKEN: ${{ github.token }}
@@ -69,8 +90,17 @@ jobs:
             fi
             exit 0
           fi
-          git add flu-forecast/forecasts flu-forecast/data templates
-          git commit --quiet -m "Update the flu forecast with CDC's counts through $(node -p 'require("./flu-forecast/data/index.json").through')"
+          git add flu-forecast/forecasts flu-forecast/data templates covid-forecast/forecasts covid-forecast/data rsv-forecast/forecasts rsv-forecast/data
+          # The newest week among the three, because COVID-19 gets a forecast all year and the flu does not
+          through=$(node -p '["flu", "covid", "rsv"].map(key => require(`./${key}-forecast/data/index.json`).through).sort().pop()')
+          git commit --quiet -m "Update the forecasts with CDC's counts through $through"
           git pull --quiet --rebase
           git push --quiet
           gh workflow run publish.yml
+
+      - name: Say so if a forecast was held back
+        run: |
+          if [ -s "$RUNNER_TEMP/held-back" ]; then
+            echo "Held back: $(tr '\n' ' ' < "$RUNNER_TEMP/held-back")"
+            exit 1
+          fi

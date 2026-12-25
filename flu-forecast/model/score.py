@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from forecast import AHEAD, QUANTILES, WEEK, season
+from forecast import SET, AHEAD, QUANTILES, WEEK, season
 
 KEYS = ["reference_date", "horizon", "location"]
 
@@ -22,7 +22,7 @@ def read_team(hub, team, dates):
         file = Path(hub) / f"model-output/{team}/{date:%Y-%m-%d}-{team}.csv"
         if file.exists():
             rows = pd.read_csv(file, dtype={"location": str, "output_type_id": str}, usecols=["target", "horizon", "location", "output_type", "output_type_id", "value"])
-            rows = rows[(rows.target == "wk inc flu hosp") & (rows.output_type == "quantile") & rows.horizon.isin(range(AHEAD))]
+            rows = rows[(rows.target == f"wk inc {SET['target']} hosp") & (rows.output_type == "quantile") & rows.horizon.isin(range(AHEAD))]
             table = rows.assign(output_type_id=rows.output_type_id.astype(float).round(3), horizon=rows.horizon.astype(int)).pivot(index=["horizon", "location"], columns="output_type_id", values="value")
             tables.append(pd.concat({date: table[QUANTILES]}, names=["reference_date"]))
     return pd.concat(tables) if tables else pd.DataFrame(columns=QUANTILES, index=pd.MultiIndex.from_arrays([[]] * 3, names=KEYS), dtype=float)

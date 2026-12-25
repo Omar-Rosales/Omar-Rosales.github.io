@@ -107,7 +107,7 @@ This is an independent project. It is not a CDC product, and it is not medical a
 
 The model learns from weekly counts, which do not have to be about the flu, so I can adapt it to other data in the following ways.
 
-- **Other infections.** COVID-19 or RSV, for example.
+- **Other infections.** The same model already produces the [COVID-19 forecast](../covid-forecast/index.qmd) and the [RSV forecast](../rsv-forecast/index.qmd), and it can be fitted to another illness that has weekly counts.
 - **Smaller places.** Counties, or the admissions of your own hospitals. I have previously [produced forecasts by county](../projects/county-forecasting.qmd) from laboratory tests.
 - **Other weeks.** More or fewer weeks ahead than four.
 

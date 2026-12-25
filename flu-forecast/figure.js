@@ -1,9 +1,11 @@
 // Draws one season of weekly admissions with one forecast as SVG. The page uses this drawing, and so does
 // tools/make_flu_chart.mjs, which draws the chart for the home page each time there is a new forecast.
 
+import { ILL } from './disease.js';
+
 export const COLORS = { ink: '#12151b', soft: '#565e6c', grid: '#e6e8ec', axis: '#a7acb4', past: '#bbc0c8', band: '#2f6fed', middle: '#1c4fc4', came: '#d1570a' };
 const FONT = "'Funnel Sans', 'Segoe UI', system-ui, sans-serif";
-const DAY = 864e5, WEEK = 7 * DAY, DAYS = 264;   // a season runs from October 1 to June 21, when the last forecast of May ends
+const DAY = 864e5, WEEK = 7 * DAY;   // a flu season runs from October 1 to June 21, when the last forecast of May ends. disease.js has the others
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export const day = text => Date.parse(`${text}T00:00:00Z`);
@@ -28,7 +30,7 @@ const f1 = v => +v.toFixed(1);
 // oldest first, and full is what the newest one should grow to once late reports are in. q has five numbers for each
 // week: 10, 25, 50, 75 and 90 percent of the chances lie below them.
 export function draw(place, n, { width: W, height, text: b = 14, id = 'f' }, measure) {
-  const forecast = place.made[n], data = series(place.weeks), ref = day(forecast.ref), known = week(ref, -1), s = seasonOf(ref), start = y => Date.UTC(y, 9, 1);
+  const forecast = place.made[n], data = series(place.weeks), ref = day(forecast.ref), known = week(ref, -1), s = seasonOf(ref), DAYS = ILL.days, start = y => Date.UTC(y, ILL.start[0], ILL.start[1]);
   const H = height ?? Math.round(Math.max(270, Math.min(430, W * .58))), small = f1(b * .92), out = [], hits = [];
   const put = (text, x, y, { anchor, fill = COLORS.soft, size = b, halo } = {}) => out.push(`<text x="${f1(x)}" y="${f1(y)}" font-size="${size}"${anchor ? ` text-anchor="${anchor}"` : ''} fill="${fill}"${halo ? ' stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"' : ''}>${text}</text>`);
 
@@ -41,9 +43,9 @@ export function draw(place, n, { width: W, height, text: b = 14, id = 'f' }, mea
   const x0 = Math.ceil(Math.max(...ticks.map(v => measure(count(v), b)))) + 9, x1 = W - 4, y0 = Math.round(b * .7), y1 = H - Math.round(b * 1.9);
   const X = t => x0 + 8 + (t - start(s)) / DAY / DAYS * (x1 - x0 - 14), Y = v => y1 - v / top * (y1 - y0), P = (t, v) => `${f1(X(t))} ${f1(Y(v))}`, path = list => `M${list.map(q => P(q.t, q.v)).join('L')}`;
   for (const v of ticks) { out.push(`<path d="M${x0} ${f1(Y(v))}H${x1}" stroke="${v ? COLORS.grid : COLORS.axis}"/>`); put(count(v), x0 - 8, Y(v) + b * .34, { anchor: 'end' }); }
-  for (let m = 9; m < 18; m++) {
+  for (let m = ILL.start[0]; m < ILL.start[0] + ILL.months; m++) {
     const a = X(Date.UTC(s, m, 1)), e = Math.min(x1, X(Date.UTC(s, m + 1, 1)));
-    if (m > 9) out.push(`<path d="M${f1(a)} ${y1}v5" stroke="${COLORS.axis}"/>`);
+    if (m > ILL.start[0]) out.push(`<path d="M${f1(a)} ${y1}v5" stroke="${COLORS.axis}"/>`);
     put(MONTHS[m % 12].slice(0, 3), (a + e) / 2, y1 + b * 1.4, { anchor: 'middle' });
   }
   out.push(`<clipPath id="${id}clip"><path d="M${x0} 0H${W}V${y1 + 1}H${x0}Z"/></clipPath>`);
