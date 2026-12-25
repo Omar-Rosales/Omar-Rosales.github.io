@@ -7,6 +7,8 @@
     el.textContent = es; const a = el.closest('a'); if (a) { a.hreflang = 'en'; a.title = 'En inglés'; }
   });
   translate('#quarto-header .menu-text');
+  // The name at the top leads to the home page in Spanish
+  document.querySelector('#quarto-header .navbar-brand')?.setAttribute('href', '/es/');
   document.querySelector('#quarto-header nav')?.setAttribute('aria-label', 'Sitio');
   document.querySelector('.navbar-toggler')?.setAttribute('aria-label', 'Abrir o cerrar el menú');
   addEventListener('DOMContentLoaded', () => translate('footer p'));

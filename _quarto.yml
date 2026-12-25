@@ -19,6 +19,7 @@ project:
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
     - "indice-de-marginacion/index.qmd"
+    - "es/index.qmd"
   resources:
     - assets/img/share-card.png
     - assets/img/omar-rosales-276.jpg

@@ -15,6 +15,7 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | Awards and memberships, on the Experience page and the CV | `_service.qmd` |
 | Skills on the CV | `cv.qmd` |
 | A project | its file in `projects/` |
+| The home page in Spanish | `es/index.qmd`. It is shorter than the English one and has its own text |
 | The Tools page | `tools.qmd`. Each tool also has a file in `projects/` that tells how it was made |
 | What search engines are told about me (job title, degrees, profiles elsewhere) | `assets/identity.html` |
 | What search engines are told about each tool and data set | `tools/site-data.json`. A new tool has to be added there |

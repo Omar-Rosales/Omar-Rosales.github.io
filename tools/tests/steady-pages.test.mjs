@@ -36,3 +36,15 @@ test('the round portrait on the home page has a small copy, and the full one sta
   assert.ok(existsSync(new URL('assets/img/omar-rosales-276.jpg', root)));
   assert.match(read('_quarto.yml'), /^    - assets\/img\/omar-rosales-276\.jpg$/m);
 });
+
+test('the home page has a Spanish version, and each points to the other', () => {
+  const es = read('es/index.qmd'), en = read('index.qmd');
+  assert.match(es, /^lang: es-MX$/m);
+  for (const page of [es, en]) {
+    assert.match(page, /<link rel="alternate" hreflang="es" href="https:\/\/omar-rosales\.github\.io\/es\/">/);
+    assert.match(page, /<link rel="alternate" hreflang="en" href="https:\/\/omar-rosales\.github\.io\/">/);
+  }
+  assert.match(es, /hreflang="en" lang="en">In English<\/a>/);
+  assert.match(en, /<a href="es\/index\.html" hreflang="es">/);
+  assert.match(read('templates/menu-es.html'), /navbar-brand'\)\?\.setAttribute\('href', '\/es\/'\)/);
+});

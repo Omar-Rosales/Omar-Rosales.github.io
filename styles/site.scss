@@ -81,6 +81,8 @@ section.level2 { max-width: 1280px; margin-inline: auto; padding: clamp(26px, 3.
 section.level2 > * { grid-column: 2; }
 section.level2 > h2 { grid-column: 1; grid-row: 1 / span 30; font-size: clamp(1.45rem, 1.2rem + .9vw, 1.8rem); }
 section.level2 > :last-child { margin-bottom: 0; }
+// On the pages about me, a list is as wide as the paragraphs around it
+main:has(.phead.me) > section.level2 > ul { padding-left: 1.3em; max-width: 68ch; margin-bottom: 1em; } main:has(.phead.me) > section.level2 > ul > li + li { margin-top: 6px; }
 
 .band section.level2, .xsec section.level2, .band section.level3 { display: block; max-width: none; margin: 0; padding: 0; }
 

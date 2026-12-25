@@ -7,6 +7,9 @@ import { reference } from '../../assets/cite.js';
 const root = new URL('../../', import.meta.url), read = name => readFileSync(new URL(name, root), 'utf8');
 const day = new Date(2027, 0, 5), tool = { title: 'Heat wave finder', path: 'heat-waves/', year: '2026', key: 'rosales-heat-wave-finder' };
 
+// The folders with a tool. The folder es holds the home page in Spanish, which is not a tool.
+const toolFolders = () => [...read('_quarto.yml').matchAll(/"([a-z-]+)\/index\.qmd"/g)].map(m => m[1]).filter(folder => folder !== 'es');
+
 test('a reference reads well in every style', () => {
   const en = reference(tool, day, false), es = reference({ ...tool, title: 'Calculadora de tasas', path: 'calculadora-de-tasas/' }, day, true);
   assert.equal(en.first, 'Rosales O. Heat wave finder. 2026. Accessed January 5, 2027. https://omar-rosales.github.io/heat-waves/');
@@ -18,7 +21,7 @@ test('a reference reads well in every style', () => {
 });
 
 test('every tool says how to cite it, with its own address', () => {
-  const folders = [...read('_quarto.yml').matchAll(/"([a-z-]+)\/index\.qmd"/g)].map(m => m[1]);
+  const folders = toolFolders();
   assert.ok(folders.length >= 6);
   for (const folder of folders) {
     const page = read(`${folder}/index.qmd`), box = page.match(/<div class="citing" data-title="([^"]+)" data-path="([^"]+)"[^>]*data-year="(\d{4})" data-key="([^"]+)">/);
@@ -31,7 +34,7 @@ test('every tool says how to cite it, with its own address', () => {
 });
 
 test('every tool says what people may do with it', () => {
-  const folders = [...read('_quarto.yml').matchAll(/"([a-z-]+)\/index\.qmd"/g)].map(m => m[1]), repo = 'https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/';
+  const folders = toolFolders(), repo = 'https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/';
   for (const folder of folders) {
     const page = read(`${folder}/index.qmd`), cite = page.slice(page.indexOf('{#cite}'));
     assert.ok(cite.includes(`](${repo}LICENSE)`), `${folder} names the license of the code`);
@@ -49,7 +52,7 @@ test('every Python file that people save has its copyright line', () => {
 });
 
 test('every tool says that it can be fitted to other data, and asks to leave patients out of the message', () => {
-  const folders = [...read('_quarto.yml').matchAll(/"([a-z-]+)\/index\.qmd"/g)].map(m => m[1]);
+  const folders = toolFolders();
   for (const folder of folders) {
     const page = read(`${folder}/index.qmd`), part = page.match(/^## .+ \{#adapta?r?\}$([\s\S]+?)(?=^## )/m)?.[1];
     assert.ok(part, folder);

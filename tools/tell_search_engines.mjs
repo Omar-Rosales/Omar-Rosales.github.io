@@ -18,17 +18,29 @@ export const VERSIONS = 'page-versions.json';
 export const fileOf = (address, site) => address.slice(site.length + 1).replace(/\/$/, '/index.html') || 'index.html';
 export const listed = sitemap => [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map(found => found[1]);
 
+// What a visitor reads on a page: its title, its description and its main part. The menu, the footer and the names of
+// style and script files are left out, so a change to the look of the whole site does not count as a change to every page.
+export const HOW = 'title, description and main part';
+export function readable(html) {
+  const title = html.match(/<title>[\s\S]*?<\/title>/)?.[0] ?? '', about = html.match(/<meta name="description"[^>]*>/)?.[0] ?? '';
+  const main = html.match(/<main[\s\S]*<\/main>/)?.[0];
+  return main ? title + about + main : html;
+}
+
 export function fingerprints(folder, site) {
   const pages = {};
   for (const address of listed(readFileSync(join(folder, 'sitemap.xml'), 'utf8')))
-    pages[address] = createHash('sha256').update(readFileSync(join(folder, fileOf(address, site)))).digest('hex').slice(0, 16);
-  return pages;
+    pages[address] = createHash('sha256').update(readable(readFileSync(join(folder, fileOf(address, site)), 'utf8'))).digest('hex').slice(0, 16);
+  return { how: HOW, pages };
 }
 
 // New pages, changed pages and pages that are gone. With nothing to compare to, every page counts as new.
+// When the earlier list was made in another way, the fingerprints cannot be compared, so only new and removed pages count.
 export function changed(before, now) {
-  const fresh = Object.keys(now).filter(address => before?.[address] !== now[address]);
-  const gone = Object.keys(before ?? {}).filter(address => !(address in now));
+  if (!before) return Object.keys(now.pages).sort();
+  const same = before.how === now.how, earlier = before.pages ?? before;
+  const fresh = Object.keys(now.pages).filter(address => !(address in earlier) || (same && earlier[address] !== now.pages[address]));
+  const gone = Object.keys(earlier).filter(address => address !== 'how' && !(address in now.pages));
   return [...fresh, ...gone].sort();
 }
 
@@ -51,7 +63,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const now = fingerprints(first, data.site), list = changed(before, now);
     writeFileSync(join(first, VERSIONS), JSON.stringify(now, null, 1) + '\n');
     writeFileSync(second, JSON.stringify(list));
-    console.log(before ? `${list.length} of ${Object.keys(now).length} pages changed.` : `No earlier list was found, so all ${list.length} pages count as new.`);
+    console.log(!before ? `No earlier list was found, so all ${list.length} pages count as new.`
+      : before.how !== now.how ? `The earlier list was made in another way, so only new and removed pages count. There are ${list.length}.`
+      : `${list.length} of ${Object.keys(now.pages).length} pages changed.`);
     for (const address of list.slice(0, 60)) console.log('  ' + address);
   } else if (what === 'send') {
     const list = JSON.parse(readFileSync(first, 'utf8'));

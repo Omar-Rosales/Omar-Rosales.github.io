@@ -55,7 +55,7 @@ test('a tool and its data are described in full, and only once', () => {
 });
 
 test('every tool and data set in the list has a page, and what search engines ask for', () => {
-  const pages = [...read('_quarto.yml').matchAll(/"([a-z/-]+)\/index\.qmd"/g)].map(m => m[1]);
+  const pages = [...read('_quarto.yml').matchAll(/"([a-z/-]+)\/index\.qmd"/g)].map(m => m[1]).filter(page => page !== 'es');   // es is the home page in Spanish, not a tool
   assert.deepEqual([...data.apps].sort(), [...pages].sort());
   for (const [tool, set] of Object.entries(data.datasets)) {
     assert.ok(data.apps.includes(tool), tool);

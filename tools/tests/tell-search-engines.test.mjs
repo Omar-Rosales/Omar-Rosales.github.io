@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fingerprints, changed, notice, fileOf, listed, VERSIONS } from '../tell_search_engines.mjs';
+import { fingerprints, changed, notice, fileOf, listed, readable, HOW, VERSIONS } from '../tell_search_engines.mjs';
 
 const root = new URL('../../', import.meta.url), read = name => readFileSync(new URL(name, root), 'utf8');
 const data = JSON.parse(read('tools/site-data.json')), SITE = 'https://omar-rosales.github.io';
@@ -27,23 +27,36 @@ test('an address leads to its file', () => {
 });
 
 test('only new, changed and removed pages are sent', () => {
-  const before = { a: '1', b: '2', c: '3' }, now = { a: '1', b: '9', d: '4' };
+  const list = pages => ({ how: HOW, pages }), before = list({ a: '1', b: '2', c: '3' }), now = list({ a: '1', b: '9', d: '4' });
   assert.deepEqual(changed(before, now), ['b', 'c', 'd']);
   assert.deepEqual(changed(before, before), []);
   assert.deepEqual(changed(null, now), ['a', 'b', 'd']);    // the first time, every page is new
+  // a list that was made in another way cannot be compared, so only the new page and the removed one count
+  assert.deepEqual(changed({ a: 'x', b: 'y', c: 'z' }, now), ['c', 'd']);
+  assert.deepEqual(changed({ how: 'another way', pages: { a: 'x', b: 'y', c: 'z' } }, now), ['c', 'd']);
 });
 
-test('a page gets a new fingerprint only when it changes', () => {
+test('a page gets a new fingerprint only when what a visitor reads changes', () => {
+  const page = (css, text, title = 'Smoke') => `<html><head><title>${title}</title><meta name="description" content="Days of smoke"><link href="site_libs/bootstrap-${css}.min.css" rel="stylesheet"></head><body><nav>Menu</nav><main><h1>${text}</h1></main><footer>Contact</footer></body></html>`;
   const folder = mkdtempSync(join(tmpdir(), 'site-'));
   mkdirSync(join(folder, 'smoke-days'));
-  writeFileSync(join(folder, 'index.html'), '<h1>Home</h1>');
-  writeFileSync(join(folder, 'smoke-days/index.html'), '<h1>Smoke</h1>');
+  writeFileSync(join(folder, 'index.html'), page('aaa', 'Home'));
+  writeFileSync(join(folder, 'smoke-days/index.html'), page('aaa', 'Smoke'));
   writeFileSync(join(folder, 'sitemap.xml'), `<urlset><url><loc>${SITE}/</loc></url><url><loc>${SITE}/smoke-days/</loc></url></urlset>`);
   const first = fingerprints(folder, SITE);
-  assert.deepEqual(Object.keys(first), [`${SITE}/`, `${SITE}/smoke-days/`]);
-  assert.match(first[`${SITE}/`], /^[a-f0-9]{16}$/);
-  writeFileSync(join(folder, 'smoke-days/index.html'), '<h1>Smoke days</h1>');
+  assert.equal(first.how, HOW);
+  assert.deepEqual(Object.keys(first.pages), [`${SITE}/`, `${SITE}/smoke-days/`]);
+  assert.match(first.pages[`${SITE}/`], /^[a-f0-9]{16}$/);
+  // a new style sheet for the whole site is not a change to any page
+  writeFileSync(join(folder, 'index.html'), page('bbb', 'Home'));
+  writeFileSync(join(folder, 'smoke-days/index.html'), page('bbb', 'Smoke'));
+  assert.deepEqual(changed(first, fingerprints(folder, SITE)), []);
+  // new words, or a new title, are
+  writeFileSync(join(folder, 'smoke-days/index.html'), page('bbb', 'Smoke days'));
   assert.deepEqual(changed(first, fingerprints(folder, SITE)), [`${SITE}/smoke-days/`]);
+  writeFileSync(join(folder, 'smoke-days/index.html'), page('bbb', 'Smoke', 'Smoke day finder'));
+  assert.deepEqual(changed(first, fingerprints(folder, SITE)), [`${SITE}/smoke-days/`]);
+  assert.equal(readable('<p>no main part</p>'), '<p>no main part</p>');
   assert.equal(VERSIONS, 'page-versions.json');
 });
 

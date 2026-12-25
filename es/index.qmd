@@ -1,0 +1,55 @@
+---
+pagetitle: "Omar Rosales, MPH, MS | Informática en salud y ciencia de datos"
+title-prefix: ""
+description: "Omar Rosales, MPH, MS, es informático biomédico y epidemiólogo en el área de Denver, Colorado. Herramientas gratuitas en español para la investigación en salud, proyectos y publicaciones."
+lang: es-MX
+open-graph:
+  locale: es_MX
+image: ../assets/img/share-card.png
+image-alt: "Tarjeta con el nombre de Omar Rosales y un mapa de puntos que representa sus proyectos."
+html-math-method: plain
+include-in-header:
+  - ../assets/identity.html
+  - text: |
+      <link rel="alternate" hreflang="es" href="https://omar-rosales.github.io/es/"><link rel="alternate" hreflang="en" href="https://omar-rosales.github.io/"><link rel="alternate" hreflang="x-default" href="https://omar-rosales.github.io/">
+---
+
+```{=html}
+{{< include ../templates/menu-es.html >}}
+<header class="quarto-title-block phead me"><div class="wrap">
+<div><h1><span class="keep">Soy Omar Rosales.</span> Convierto datos de salud en herramientas para la investigación.</h1>
+<p class="lede">Soy informático biomédico y epidemiólogo en el área de Denver, Colorado. Trabajo con registros de cáncer, reclamaciones médicas, resultados de laboratorio y datos del clima, en inglés y en español.</p>
+<p class="otherlang"><a href="../index.html" hreflang="en" lang="en">In English</a></p></div>
+<img class="bigportrait" src="../assets/img/omar-rosales.jpg" width="320" height="370" fetchpriority="high" alt="Retrato de Omar Rosales">
+</div></header>
+```
+
+## Herramientas en español
+
+Son gratuitas y funcionan en tu navegador. Tus datos no salen de tu computadora.
+
+- **[Índice de marginación](../indice-de-marginacion/index.qmd).** El índice de CONAPO para cada municipio, localidad y AGEB urbana de México. Busca un lugar o agrega el índice a tu propia lista.
+- **[Calculadora de tasas ajustadas por edad](../calculadora-de-tasas/index.qmd).** Pega los casos y la población por edad y obtén las tasas ajustadas con sus intervalos de confianza.
+- **[Gráficas de tendencias joinpoint](../graficas-de-tendencias/index.qmd).** Encuentra los años en que cambió una tendencia y descarga una gráfica lista para un artículo.
+
+## Otras herramientas
+
+Las demás están en inglés y cubren Estados Unidos. Entre ellas hay un buscador de olas de calor, uno de días con humo de incendios forestales, uno de luz nocturna, un índice de privación por vecindario, los tiempos de traslado a centros oncológicos y un pronóstico semanal de influenza.
+
+[Ver todas las herramientas](../tools.qmd){hreflang="en"}
+
+## Mi trayectoria
+
+Estudié la maestría en salud pública con especialidad en epidemiología en UTHealth Houston y la terminé en 2020. Después trabajé más de cinco años en Baylor College of Medicine, en Houston, en estudios sobre cuidado renal, cáncer, calor extremo y la influencia del vecindario en la salud.
+
+En 2026 me mudé a Colorado para trabajar en el University of Colorado Cancer Center, y ese mismo año terminé una maestría en informática biomédica. Soy coautor de más de 20 artículos revisados por pares.
+
+Las [publicaciones](../publications.qmd){hreflang="en"}, los [proyectos](../projects.qmd){hreflang="en"} y la [experiencia](../experience.qmd){hreflang="en"} están en inglés.
+
+## Colaboremos
+
+Me interesa colaborar con equipos de investigación en México y en el resto de América Latina. Si trabajas con registros de cáncer, estadísticas de mortalidad o indicadores por municipio y necesitas apoyo con el análisis, los mapas o una herramienta a la medida, escríbeme.
+
+[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Colaboraci%C3%B3n){.btn-main}
+
+Por favor no incluyas datos de pacientes en el mensaje.
