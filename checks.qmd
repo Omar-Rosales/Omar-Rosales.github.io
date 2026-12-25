@@ -1,0 +1,338 @@
+---
+pagetitle: "How the work is checked"
+description: "Every tool on this site is compared with an outside source, tested each time it changes and kept current by scheduled jobs. The results of those checks, tool by tool."
+html-math-method: plain
+---
+
+```{=html}
+<header class="quarto-title-block phead"><div class="wrap">
+<div><h1>How the work is checked</h1>
+<p class="lede">A number is only useful if it is right. Every tool on this site is compared with a source that I did not make, tested again each time it changes, and kept current by jobs that run on a schedule.</p>
+<p class="actions"><a class="btn-main" href="tools.qmd">See the tools</a><a class="btn-line" href="https://github.com/Omar-Rosales/omar-rosales.github.io">Read the code</a></p></div>
+</div></header>
+```
+
+::::: {.wrap .xsec}
+
+## Three checks that run in your browser
+
+This table is not a picture. Your browser runs the code of two tools, the same files that their own pages load, and compares the answers with numbers that other people published.
+
+```{=html}
+{{< include templates/live-checks.html >}}
+```
+
+:::::
+
+::::: {.wrap .xsec .checks}
+
+## Each tool against an outside source
+
+::: {.job}
+::: {.when}
+[Joinpoint trend chart maker](projects/trend-charts.qmd#how-it-was-checked)
+:::
+::: {.what}
+### The same as NCI's Joinpoint program on 303 published trends
+
+With the same number of joinpoints, every percent change, interval and p-value agrees to the last printed digit. Left to choose the number, it picked the same one in 301 of them.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Age-adjusted rate calculator](projects/rate-calculator.qmd#how-it-was-checked)
+:::
+::: {.what}
+### Both answers of SEER's worked example
+
+It also gives all five confidence intervals of the 1997 paper that introduced the method, and it matches the epitools package for R on 300 random tables.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Deprivation index](projects/deprivation-index.qmd#how-it-was-checked)
+:::
+::: {.what}
+### The same rank as the published files for 99.9% of census tracts
+
+In 2011 to 2015 and in 2018 to 2022, the two periods that have finished files, at least 99.7% of counties got the same rank too.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Heat wave finder](projects/heat-wave-finder.qmd#how-it-was-checked)
+:::
+::: {.what}
+### Within 3\ °F of the airport on 80% of hot days
+
+The test used 300,000 summer days since 2010 at 183 airports. The version for census tracts did a little better, with 82%.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Flu forecast](projects/flu-forecast.qmd#how-it-was-checked)
+:::
+::: {.what}
+### An error 17% below that of CDC's combined forecast, in a backtest
+
+The forecast was remade for 94 past weeks with only the counts that were known in each of them. A backtest is made afterwards, so it flatters the model. The fair test is the live forecast, which began in December 2026 and keeps its score on the page.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Drive time finder](projects/drive-times.qmd#how-it-was-checked)
+:::
+::: {.what}
+### 44% of people within an hour of a cancer center, where a published study found 45%
+
+On 9,511 census tracts of three states, the distances also agree within a few percent with another router that many people use.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Hot spot tracker](projects/hot-spots.qmd#how-it-was-checked)
+:::
+::: {.what}
+### The same scores as PySAL, to 14 digits
+
+PySAL is the standard library for spatial statistics in Python. The trend test matches the pymannkendall library, and every pattern has a test made by hand from the rules that Esri published.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Smoke day finder](projects/smoke-days.qmd#how-it-was-checked)
+:::
+::: {.what}
+### More fine particles on the ground at every level of smoke
+
+On 2.5 million county days, EPA's air monitors averaged 7\ µg/m³ without smoke overhead, 9 under light, 13 under medium and 24 under heavy smoke.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Light at night finder](projects/light-at-night.qmd#how-it-was-checked)
+:::
+::: {.what}
+### The people add up to the census, to the last person
+
+That holds for all three censuses. Two satellite records were also compared in the years that both have, and they put 93% to 98% of people in the same fifth of the country or the next one.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Census tract converter](projects/tract-converter.qmd#how-it-was-checked)
+:::
+::: {.what}
+### About 2% of people in the wrong tract
+
+The 2010 counts of Hispanic and of Black residents were moved to the tracts of 2020 and compared with the true counts. Dividing the tracts by land area, a common shortcut, gets about 5% wrong.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Marginalization index of Mexico](projects/indice-de-marginacion.qmd#how-it-was-checked)
+:::
+::: {.what}
+### The same number of municipalities as CONAPO's tables in all three years
+
+The tool does not recalculate the index. It shows the one that CONAPO published, and each of its quintiles holds a fifth of the people of the country.
+:::
+:::
+
+:::::
+
+::::: {.wrap .xsec}
+
+## What the checks turned up
+
+A check is worth the most when it fails. These are flaws in the source data that the comparisons brought out, and what each tool does about them.
+
+::: {.lines .ruled}
+- **A temperature record that jumps.** One climate source jumps by nearly 3\ °F around 2012. The [heat wave finder](projects/heat-wave-finder.qmd) uses another one for temperature.
+- **Humidity that drifts.** In some summers after 2010 the humidity drifts, so it is corrected with the records of airports.
+- **A shortcut that overheats the desert.** My first heat project worked out the humidity from the low of the day, which is a common shortcut. At the Phoenix airport, a typical summer day came out 27\ °F too hot. The [version for census tracts](heat-waves/tracts/index.qmd) takes the humidity from another source instead.
+- **A satellite year that cannot be used.** In 2009, almost a third of all neighborhoods have the same highest value in the older record. The [light at night finder](projects/light-at-night.qmd) leaves that year out.
+- **A rule that is easy to miss.** The Census Bureau hides a median that is smaller than its own margin of error, but its older files still hold it. In the [deprivation index](projects/deprivation-index.qmd) those medians now count as missing in every period.
+- **A source that was not good enough.** Medicare's yearly files on hospitals were tested as a way to find every place with radiation therapy. They were too unreliable, so the [drive time finder](projects/drive-times.qmd) leaves them out.
+- **A popular method that lost.** AutoTS, a package that searches for the best forecasting model by itself, had about twice the error of CDC's combined forecast on the flu in each of four versions. The [flu forecast](projects/flu-forecast.qmd) uses the model that did best on the same weeks.
+:::
+
+:::::
+
+::::: {.wrap .xsec}
+
+## Tests before every update
+
+The pages have {{< var tests >}} automated tests, and the flu model has {{< var model-tests >}} more of its own. The tests of the pages all run before a change goes online, and a single failure stops the update. Most tools also exist twice, once on the page and once in Python, and the two versions are compared with each other every time.
+
+The names of the tests say what they guard against. These are a few of them.
+
+::: {.lines .ruled}
+- It never looks ahead
+- Wrong forecasts are stopped
+- A state that did not report keeps its last count
+- Age groups that Excel turned into dates
+- A CDC WONDER export, with codes, totals, ages not stated and notes at the end
+- SEER's worked example, with 20 and with 19 age groups
+:::
+
+The first one belongs to the flu forecast. It makes the forecast for one week twice, once with everything known today and once with only what was known in that week, and the two have to agree.
+
+```python
+def test_it_never_looks_ahead(self):
+    week = pd.Timestamp("2025-01-04")
+    before = lambda tables: {v: t for v, t in tables.items() if v <= week}
+    then = f.History(before(self.versions), POPULATION, before(self.visits))
+    a, b = (f.forecast(f.Examples(h), week, bags=1) for h in (self.history, then))
+    np.testing.assert_allclose(a.to_numpy(), b.to_numpy(), rtol=1e-9)
+```
+
+You can run the tests yourself. Get the files, then run one command in their folder. It needs Node 22 and nothing else to install. That run also includes the tests of the flu data, which belong to the weekly job.
+
+```bash
+git clone --depth 1 https://github.com/Omar-Rosales/omar-rosales.github.io
+cd omar-rosales.github.io
+node --test
+```
+
+:::::
+
+::::: {.wrap .xsec .checks}
+
+## Data that keeps itself current
+
+Scheduled jobs get new data, run the numbers again, test the result and update the site. Nobody has to start them. Every update takes the same five steps.
+
+```{=html}
+<ol class="relay">
+<li><h3>A schedule starts the job</h3><p>{{< var jobs >}} jobs run on GitHub, each on its own days.</p></li>
+<li><h3>It gets the new data</h3><p>From CDC, NOAA, NASA or the Census Bureau, straight from the source.</p></li>
+<li><h3>It runs the numbers again</h3><p>With the same code that anybody can read.</p></li>
+<li><h3>It checks the result</h3><p>If a check fails, the job stops here and the site keeps its last good version.</p></li>
+<li><h3>The site updates</h3><p>All the tests run once more. Then search engines are told which pages changed.</p></li>
+</ol>
+```
+
+These are the jobs and how far each one has come.
+
+::: {.job}
+::: {.when}
+[Flu forecast](flu-forecast/index.qmd)
+:::
+::: {.what}
+### Counts through {{< var flu-through >}}
+
+A new forecast every week, as soon as CDC shares its counts. Each forecast is saved before the real counts arrive, so it can be scored later.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Smoke day finder](smoke-days/index.qmd)
+:::
+::: {.what}
+### Smoke through {{< var smoke-through >}}
+
+Every Monday, from the outlines of smoke that NOAA draws from satellite images.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Heat wave finder](heat-waves/index.qmd)
+:::
+::: {.what}
+### Weather through {{< var heat-through >}}
+
+Every week from May to October for the counties, and once a month in the other months. The version for census tracts looks once a month for a new summer of 1\ kilometer data.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Deprivation index](deprivation-index/index.qmd)
+:::
+::: {.what}
+### The newest period is {{< var deprivation-last >}}
+
+Every Friday the job looks for a new release of the American Community Survey. When one is out, it builds the index for the new period and compares it with the last one.
+:::
+:::
+
+:::::
+
+::::: {.wrap .xsec .checks .readfirst}
+
+## Four files to read first
+
+Reading code is the fastest way to judge it. Each of these four shows a different kind of work.
+
+::: {.job}
+::: {.when}
+[flu-forecast/model/forecast.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/flu-forecast/model/forecast.py)
+:::
+::: {.what}
+### A forecasting model in Python
+
+Two models learn from every state and every earlier week. The ranges come from how far they missed on seasons that they had not seen. The first lines of the file explain the method in plain words.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[rate-calculator/age_adjusted_rates.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/rate-calculator/age_adjusted_rates.py)
+:::
+::: {.what}
+### A statistics module that others can import
+
+Age-adjusted rates with confidence intervals and a check for small counts, by the formulas that SEER*Stat documents. It takes a table and gives back a table.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[trend-charts/trends.js](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/trend-charts/trends.js)
+:::
+::: {.what}
+### Joinpoint regression that runs in a browser
+
+The search for the joinpoints, the shuffle test that decides how many there are, and the intervals. The statistical distributions are written out, because a browser does not have them.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[.github/workflows/flu-forecast.yml](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/.github/workflows/flu-forecast.yml)
+:::
+::: {.what}
+### A job that runs by itself
+
+It gets CDC's counts, makes the forecast, checks it and updates the site. When CDC is late, it tries again on the following days.
+:::
+:::
+
+:::::
+
+::::: {.wrap .xsec}
+
+## Open to inspection
+
+::: {.lines .ruled}
+- **The code is public.** Every tool, every job and every test is in [one repository](https://github.com/Omar-Rosales/omar-rosales.github.io), under the MIT license.
+- **The data comes with a dictionary.** Each of the {{< var datasets >}} data sets has a file that explains every column, a read-me with its sources, and a license that allows reuse.
+- **The limits are written down.** Most tools have a section on what they cannot tell you, next to the one on how they were checked.
+- **Your data stays with you.** The tools work in your browser. A list that you paste is not sent anywhere.
+- **Everybody can use the pages.** In December 2026 an automated audit with Lighthouse gave each of the 52 pages 100 out of 100 for accessibility.
+:::
+
+:::::

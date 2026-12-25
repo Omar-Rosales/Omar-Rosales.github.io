@@ -1,0 +1,39 @@
+```{=html}
+<%
+// Each skill with the work that used it. Nothing here is typed in by hand: the tools, methods and data come from the
+// first lines of every project page, so a skill only shows up when a project names it.
+const parts = text => String(text ?? '').split(',').map(part => part.trim()).filter(Boolean);
+const slug = name => 'skill-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const link = p => `<a href="${p.path}">${p.short ?? p.title}</a>`;
+const row = (name, used) => `<li id="${slug(name)}"><span class="skill">${name}</span><span class="where">${used.map(link).join(', ')}</span></li>`;
+
+// Tools, exactly as the project pages name them, with the ones used most first
+const byTool = new Map();
+for (const p of items) for (const tool of parts(p.tools)) byTool.set(tool, [...(byTool.get(tool) ?? []), p]);
+const tools = [...byTool].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+const often = tools.filter(([, used]) => used.length > 1), once = tools.filter(([, used]) => used.length === 1);
+
+// Methods and kinds of data, in the same words as on the home page. A project counts when its own list matches.
+const groups = {
+  Methods: [['Time series forecasting and backtesting', 'methods', /forecast|backtest/i], ['Spatial statistics and hot spot analysis', 'methods', /hot spot|moran|getis|scan statistic|spatial/i],
+    ['Geocoding and drive-time analysis', 'methods', /geocod|drive-time|network analysis|shortest path|proximity/i], ['Regression and survival models', 'methods', /(?<!joinpoint )regression|cox|survival/i],
+    ['Joinpoint trend analysis', 'methods', /joinpoint/i], ['Quality checks and documentation', 'methods', /quality check|comparison with (the published|airport|fine particles)|checks against|comparison of two/i]],
+  Data: [['Medicare claims and health records', 'data', /medicare|claims|medical records|health records/i], ['Laboratory test results', 'data', /laborator/i],
+    ['Cancer and trauma registries', 'data', /registr|u\.s\. cancer statistics|trauma center/i], ['Census and American Community Survey', 'data', /\d{4} census|census blocks|census bureau|american community survey/i],
+    ['Behavioral health surveys (BRFSS)', 'data', /brfss/i], ['Daily climate and air pollution grids', 'data', /temperature|climate|daymet|gridmet|smoke|air pollution|weather|humidity/i]],
+};
+%>
+<div class="skills">
+<section aria-labelledby="h-skill-tools"><h3 id="h-skill-tools">Tools</h3>
+<ul class="proof">
+<%= often.map(([name, used]) => row(name, used)).join('\n') %>
+<li id="skill-also"><span class="skill">Also used</span><span class="where"><%= once.map(([name, used]) => `${name} (${link(used[0])})`).join(', ') %></span></li>
+</ul></section>
+<% for (const [title, list] of Object.entries(groups)) { %>
+<section aria-labelledby="h-skill-<%= title.toLowerCase() %>"><h3 id="h-skill-<%= title.toLowerCase() %>"><%= title %></h3>
+<ul class="proof">
+<%= list.map(([name, field, words]) => [name, items.filter(p => words.test(String(p[field] ?? '')))]).filter(([, used]) => used.length).map(([name, used]) => row(name, used)).join('\n') %>
+</ul></section>
+<% } %>
+</div>
+```

@@ -4,6 +4,10 @@
 
 I'm Omar Rosales, MPH, MS, a biomedical informatician and epidemiologist in the Denver area. The site has my [projects](https://omar-rosales.github.io/projects.html), my [papers](https://omar-rosales.github.io/publications.html) and a set of [free tools and data for health research](https://omar-rosales.github.io/tools.html), among them a [heat wave finder](https://omar-rosales.github.io/heat-waves/), a [smoke day finder](https://omar-rosales.github.io/smoke-days/), a [deprivation index](https://omar-rosales.github.io/deprivation-index/), [drive times to cancer centers](https://omar-rosales.github.io/drive-times/), [joinpoint trend charts](https://omar-rosales.github.io/trend-charts/) and a weekly [flu forecast](https://omar-rosales.github.io/flu-forecast/).
 
+[![Tests and publishing](https://github.com/Omar-Rosales/omar-rosales.github.io/actions/workflows/publish.yml/badge.svg)](https://github.com/Omar-Rosales/omar-rosales.github.io/actions/workflows/publish.yml)
+
+Every tool is compared with a source that I did not make, and the tests run before each update. The page on [how the work is checked](https://omar-rosales.github.io/checks.html) has the results. To run the tests yourself, run `node --test` in this folder. It needs Node 22 and nothing else.
+
 These are the source files for the site. It is built with [Quarto](https://quarto.org) and published to GitHub Pages. Every change saved to the `main` branch goes online in about two minutes.
 
 ## Where things are
@@ -15,6 +19,11 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | Awards and memberships, on the Experience page and the CV | `_service.qmd` |
 | Skills on the CV | `cv.qmd` |
 | A project | its file in `projects/` |
+| The page on how the work is checked | `checks.qmd`. A test compares every number on it with the project page that it points to, so change the project page first |
+| The checks that run in a visitor's browser, at the top of that page | `assets/live-checks.js` has the checks and the published answers. After changing it, run `node tools/make_live_checks.mjs`, which writes the table in `templates/live-checks.html` |
+| The four checks on the home page | The list under "How I know the numbers are right" in `index.qmd`. The same test covers them |
+| Counts that pages state, such as the number of tests and how far each data set goes | Nothing to edit. `tools/site_facts.mjs` counts them at each build and writes `_variables.yml`. A page uses one as `{{< var tests >}}` |
+| The skills with the projects behind them, on the Experience page | Nothing to edit. `templates/skills.ejs` makes the list from the `tools`, `methods` and `data` lines at the top of each file in `projects/` |
 | The home page in Spanish | `es/index.qmd`. It is shorter than the English one and has its own text |
 | The Tools page | `tools.qmd`. Each tool also has a file in `projects/` that tells how it was made |
 | What search engines are told about me (job title, degrees, profiles elsewhere) | `assets/identity.html` |

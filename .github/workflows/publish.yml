@@ -28,9 +28,12 @@ jobs:
         uses: actions/checkout@v7
 
       # The tools have to give the right answers before anything goes online
+      # The number of tests that ran goes into the site's facts, for the page on how the work is checked
       - name: Check the tools
+        shell: bash
         run: |
-          node --test rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs flu-forecast/tests/table.test.mjs heat-waves/tests/*.test.mjs heat-waves/tracts/tests/*.test.mjs deprivation-index/tests/*.test.mjs smoke-days/tests/*.test.mjs light-at-night/tests/*.test.mjs drive-times/tests/*.test.mjs indice-de-marginacion/tests/*.test.mjs hot-spots/tests/*.test.mjs tract-converter/tests/*.test.mjs places/tests/*.test.mjs tools/tests/*.test.mjs
+          node --test --test-reporter=tap rate-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs flu-forecast/tests/table.test.mjs heat-waves/tests/*.test.mjs heat-waves/tracts/tests/*.test.mjs deprivation-index/tests/*.test.mjs smoke-days/tests/*.test.mjs light-at-night/tests/*.test.mjs drive-times/tests/*.test.mjs indice-de-marginacion/tests/*.test.mjs hot-spots/tests/*.test.mjs tract-converter/tests/*.test.mjs places/tests/*.test.mjs tools/tests/*.test.mjs | tee "$RUNNER_TEMP/tests.txt"
+          node tools/site_facts.mjs --tests "$RUNNER_TEMP/tests.txt"
 
       - name: Find the web address
         id: pages

@@ -1,0 +1,15 @@
+# Written by tools/site_facts.mjs each time the site is built. Do not edit by hand.
+tests: 212
+model-tests: 12
+tools: 11
+projects: 19
+datasets: 8
+papers: 23
+journals: 19
+jobs: 5
+flu-through: "December 19, 2026"
+heat-through: "December 10, 2026"
+smoke-through: "December 21, 2026"
+deprivation-last: "2020 to 2024"
+light-last: 2025
+drive-last: 2026

@@ -42,6 +42,7 @@ include-in-header:
 <h1><span class="keep">I’m Omar Rosales.</span> I build data pipelines, maps and forecasts for health research.</h1>
 <p class="lede">I am a biomedical informatician and epidemiologist in the Denver area. I turn claims, lab results, registries and climate data into tools that health teams can use.</p>
 <p class="actions"><a class="btn-main" href="projects.qmd">See the projects</a><a class="btn-line" href="tools.qmd">Try the tools</a></p>
+<p class="herolinks"><a href="omar-rosales-cv.pdf">Download my CV</a><a href="checks.qmd">How the work is checked</a></p>
 ```
 :::
 
@@ -146,38 +147,59 @@ include-in-header:
 </div><div class="wrap head"><h3>Do you have finer data, or another question?</h3><a class="more" href="tools.qmd#h-ask">I can fit a tool to your study</a></div></div>
 ```
 
+::::: {.band .vouch}
+:::: {.wrap}
+```{=html}
+<div class="head"><h2>How I know the numbers are right</h2><a class="more" href="checks.qmd">How every tool was checked</a></div>
+```
+
+Every tool is compared with a source that I did not make, and {{< var tests >}} automated tests run before each update. These are four of the results.
+
+```{=html}
+<ul class="vouches">
+<li><h3>The same as NCI’s Joinpoint program on 303 published trends</h3><p><a href="projects/trend-charts.qmd#how-it-was-checked">Joinpoint trend chart maker</a></p></li>
+<li><h3>The same rank as the published files for 99.9% of census tracts</h3><p><a href="projects/deprivation-index.qmd#how-it-was-checked">Deprivation index</a></p></li>
+<li><h3>Within 3&nbsp;°F of the airport on 80% of hot days, at 183 airports</h3><p><a href="projects/heat-wave-finder.qmd#how-it-was-checked">Heat wave finder</a></p></li>
+<li><h3>The same hot spot scores as PySAL, to 14 digits</h3><p><a href="projects/hot-spots.qmd#how-it-was-checked">Hot spot tracker</a></p></li>
+</ul>
+```
+
+::::
+:::::
+
 ::::: {.band .deep}
 :::: {.wrap}
 
 ```{=html}
 <h2>What I work with</h2>
+<p class="kitnote">The underlined lines lead to the projects that used them.</p>
 ```
 
 ::: {.kit}
 ::: {}
 ### Data
-- Medicare claims and health records
-- Laboratory test results
-- Cancer and trauma registries
-- Census and American Community Survey
-- Behavioral health surveys (BRFSS)
-- Daily climate and air pollution grids
+- [Medicare claims and health records](experience.qmd#skill-medicare-claims-and-health-records)
+- [Laboratory test results](experience.qmd#skill-laboratory-test-results)
+- [Cancer and trauma registries](experience.qmd#skill-cancer-and-trauma-registries)
+- [Census and American Community Survey](experience.qmd#skill-census-and-american-community-survey)
+- [Behavioral health surveys (BRFSS)](experience.qmd#skill-behavioral-health-surveys-brfss)
+- [Daily climate and air pollution grids](experience.qmd#skill-daily-climate-and-air-pollution-grids)
 :::
 ::: {}
 ### Methods
-- Time series forecasting and backtesting
-- Spatial statistics and hot spot analysis
-- Geocoding and drive-time analysis
-- Regression and survival models
-- Joinpoint trend analysis
-- Quality checks and documentation
+- [Time series forecasting and backtesting](experience.qmd#skill-time-series-forecasting-and-backtesting)
+- [Spatial statistics and hot spot analysis](experience.qmd#skill-spatial-statistics-and-hot-spot-analysis)
+- [Geocoding and drive-time analysis](experience.qmd#skill-geocoding-and-drive-time-analysis)
+- [Regression and survival models](experience.qmd#skill-regression-and-survival-models)
+- [Joinpoint trend analysis](experience.qmd#skill-joinpoint-trend-analysis)
+- [Quality checks and documentation](experience.qmd#skill-quality-checks-and-documentation)
 :::
 ::: {}
 ### Tools
-- Python and SQL
-- R, SAS, Stata and SPSS
-- ArcGIS Pro
-- REDCap and SQL Server
+- [Python and SQL](experience.qmd#skill-python)
+- [R, SAS, Stata and SPSS](experience.qmd#skill-r)
+- [ArcGIS Pro](experience.qmd#skill-arcgis-pro)
+- [REDCap and SQL Server](experience.qmd#skill-also)
 - Tableau, Power BI and R Shiny
 - Snowflake and Google Cloud
 :::

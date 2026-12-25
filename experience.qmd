@@ -3,16 +3,34 @@ pagetitle: "Experience"
 description: "Work history, education, awards and service for Omar Rosales, MPH, MS."
 include-in-header:
   - assets/identity.html
+html-math-method: plain
+listing:
+  - id: skill-list
+    contents:
+      - "projects/*.qmd"
+    sort: "order"
+    template: templates/skills.ejs
 ---
 
 ```{=html}
 <header class="quarto-title-block phead"><div class="wrap">
 <div><p class="printonly">Omar Rosales, MPH, MS</p><h1>Experience</h1>
 <p class="lede">Eight years in public health research, from clinic outreach to claims analysis and disease forecasting.</p>
-<p class="actions"><a class="btn-main" href="omar-rosales-cv.pdf" download>Download CV (PDF)</a></p></div>
+<p class="actions"><a class="btn-main" href="omar-rosales-cv.pdf" download>Download CV (PDF)</a><a class="btn-line" href="#skills">Skills, with proof</a></p></div>
 </div></header>
 ```
 
 {{< include _work.qmd >}}
+
+::::: {.wrap .xsec}
+
+## Skills, with the work behind them {#skills}
+
+Every tool, method and kind of data below is followed by the projects that used it. The list is made from the project pages themselves, so nothing is on it without work to show for it. How the tools are tested is on the page about [how the work is checked](checks.qmd).
+
+::: {#skill-list}
+:::
+
+:::::
 
 {{< include _service.qmd >}}

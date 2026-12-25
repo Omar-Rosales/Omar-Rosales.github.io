@@ -63,7 +63,7 @@ When I planned the move of a [cancer registry to REDCap](projects/redcap-migrati
 
 ### I write it down so someone else can run it
 
-I take notes as I go, so that somebody else can run the work again and get the same numbers. The [Colorado dashboard](projects/colorado-at-a-glance.qmd) has a button that shows where the numbers in each chart came from. I mostly work in Python, and I use SQL, R, SAS and ArcGIS Pro when a project calls for them.
+I take notes as I go, so that somebody else can run the work again and get the same numbers. Each tool on this site was compared with a source that I did not make, and one page shows [how each of them was checked](checks.qmd). The [Colorado dashboard](projects/colorado-at-a-glance.qmd) has a button that shows where the numbers in each chart came from. I mostly work in Python, and I use SQL, R, SAS and ArcGIS Pro when a project calls for them.
 
 ## What I like working on
 

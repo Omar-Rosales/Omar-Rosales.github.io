@@ -1,5 +1,6 @@
 project:
   type: website
+  pre-render: node tools/site_facts.mjs
   output-dir: _site
   render:
     - "*.qmd"

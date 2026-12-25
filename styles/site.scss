@@ -275,6 +275,51 @@ main:has(.facts) figcaption { font-size: .93rem; color: var(--soft); text-align:
 .job .what h3 { margin: 0 0 3px; } .job .what section { margin: 0; }
 .job .what p { margin-bottom: .7em; }
 .org { color: var(--soft); }
+
+// Skills with the projects that used them, on the Experience page. The columns line up with the jobs above.
+.skills section + section { margin-top: 40px; }
+.skills h3 { color: var(--teal-text); margin: 0 0 6px; }
+.proof { list-style: none; margin: 0; padding: 0; }
+.proof li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(24px, 4vw, 56px); padding-block: 13px; border-top: 1px solid var(--rule); scroll-margin-top: 96px; }
+.proof .skill { font-weight: 600; }
+.proof .where { color: var(--soft); line-height: 1.6; } .proof .where a { color: var(--ink); }
+.proof li:target .skill { box-shadow: inset 0 -.55em 0 var(--bright); width: fit-content; }
+
+// The page on how the work is checked. The tool is on the left, and what its check showed is on the right.
+.checks .job .when p { color: var(--ink); font-weight: 600; }
+.checks .job .what h3 { margin-bottom: 6px; text-wrap: balance; } .checks .job .what p:last-child { margin-bottom: 0; }
+// The checks that run in the visitor's browser. Each answer sits next to the published one, with a word that says whether they are the same.
+.livesay { font-weight: 600; max-width: 62ch; margin: 0 0 16px; min-height: 3.3em; }
+.live button { min-height: 46px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--night); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .15s; }
+.live button:hover { background: var(--teal-text); } .live button:disabled { opacity: .55; cursor: default; } .live p:has(button) { margin: 0; min-height: 46px; }
+.live table { width: 100%; border-collapse: collapse; margin: 22px 0 0; font-variant-numeric: tabular-nums; }
+.live caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.live th, .live td { text-align: left; vertical-align: top; font-weight: 400; padding: 11px 20px 11px 0; border-top: 1px solid var(--rule); }
+.live thead th { border-top: 0; border-bottom: 1px solid var(--ink); padding-block: 0 10px; font-size: .92rem; font-weight: 600; color: var(--soft); width: 33%; } .live thead th:first-child { width: 34%; }
+.live .from th { border-top: 0; padding-top: 30px; font-weight: 600; } .live tbody:first-of-type .from th { padding-top: 20px; }
+.live .from span { display: block; font-weight: 400; font-size: .95rem; color: var(--soft); margin-top: 2px; } .live .from span a { color: var(--soft); }
+.live .mark { display: inline-block; margin-left: 4px; padding: 0 9px; border-radius: 99px; font-size: .82rem; font-weight: 600; line-height: 1.7; white-space: nowrap; }
+.live .same .mark { background: #e0f3ef; color: var(--teal-text); } .live .differs .mark { background: #fde8e8; color: #8a1c1c; }
+
+// The five steps of an update, side by side on a wide screen and under each other on a phone. The line joins the steps.
+.relay { list-style: none; counter-reset: step; margin: 34px 0 40px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: clamp(16px, 2.2vw, 32px); }
+.relay li { counter-increment: step; position: relative; padding-top: 50px; }
+.relay li::before { content: counter(step); position: absolute; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--teal); color: var(--teal-text); background: #fff; font-weight: 600; font-size: .95rem; display: grid; place-items: center; z-index: 1; }
+.relay li::after { content: ""; position: absolute; top: 17px; left: 34px; right: calc(-1 * clamp(16px, 2.2vw, 32px)); border-top: 1.5px solid var(--rule); }
+.relay li:last-child::after { display: none; } .relay li:last-child::before { background: var(--bright); border-color: var(--bright); color: var(--night); }
+.relay h3 { font-size: 1.05rem; line-height: 1.3; margin: 0 0 6px; text-wrap: balance; } .relay p { margin: 0; color: var(--soft); font-size: .95rem; line-height: 1.5; }
+.readfirst .job .when a { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86rem; font-weight: 500; overflow-wrap: anywhere; }
+.xsec .ruled { max-width: 74ch; } .xsec .ruled li { padding-block: 11px; } .xsec .ruled + p, .xsec .ruled + .sourceCode { margin-top: 26px; }
+
+// On the home page: two more links under the buttons, the band with four checks, and the note above the skills
+.herolinks { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 22px 0 0; max-width: none; }
+main .herolinks a { color: #fff; font-weight: 600; text-decoration-color: var(--bright); } main .herolinks a:hover { color: var(--bright); }
+.vouch { padding-bottom: clamp(40px, 5vw, 72px); } .vouch .head { margin-bottom: 14px; }
+.vouches { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 56px); }
+.vouches li { border-top: 1px solid var(--ink); padding: 20px 0 34px; }
+.vouches h3 { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); line-height: 1.25; margin: 0 0 10px; text-wrap: balance; max-width: 32ch; }
+.vouches p { margin: 0; color: var(--soft); }
+.kitnote { margin: 12px 0 0; color: var(--soft); max-width: 62ch; }
 section.level2.xsec, .xsec { display: block; padding: clamp(40px, 5vw, 68px) var(--gutter) 0; }
 .xsec:last-of-type { padding-bottom: clamp(44px, 6vw, 84px); }
 section.level2.xsec:last-of-type { padding-bottom: 0; }
@@ -467,6 +512,13 @@ pre.sourceCode { font-size: .86rem; padding: 14px 16px; }
   section.level2 > *, section.level2 > h2 { grid-column: 1; grid-row: auto; }
   section.level2 > h2 { margin-bottom: 12px; }
   .kit, .two { grid-template-columns: minmax(0, 1fr); }
+  .live table, .live tbody, .live tr, .live th, .live td { display: block; } .live thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .live tbody tr:not(.from) { padding-block: 11px; border-top: 1px solid var(--rule); } .live tbody th, .live tbody td { border: 0; padding: 0; }
+  .live .from th { padding: 26px 0 12px; } .live tbody th[scope="row"] { font-weight: 600; margin-bottom: 4px; }
+  .live td { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); column-gap: 10px; padding-block: 2px; } .live td::before { content: attr(data-th); color: var(--soft); font-size: .9rem; padding-top: .1em; }
+  .relay { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .relay li { padding: 0 0 24px 52px; min-height: 58px; } .relay li:last-child { padding-bottom: 0; min-height: 0; }
+  .relay li::after { top: 34px; bottom: 0; left: 17px; right: auto; border-top: 0; border-left: 1.5px solid var(--rule); }
+  .proof li { grid-template-columns: minmax(0, 1fr); row-gap: 3px; } .vouches { grid-template-columns: minmax(0, 1fr); } .vouches li { padding-bottom: 26px; }
   .facts dl, .facts.wide dl { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .phead figure:not(.chart) { max-width: 420px; }
   .stack { justify-content: flex-start; }

@@ -79,6 +79,14 @@ In Spanish
 Mexico's marginalization index, age-adjusted rates and joinpoint trends
 :::
 :::
+::: {.job}
+::: {.when}
+Checks
+:::
+::: {.what}
+Each tool is compared with a source outside the project, such as NCI's Joinpoint program, SEER's worked example and the records of 183 airports. {{< var tests >}} automated tests run before every update. Results at [omar-rosales.github.io/checks.html](https://omar-rosales.github.io/checks.html)
+:::
+:::
 :::::
 
 ::::: {.wrap .xsec .cvskills}
