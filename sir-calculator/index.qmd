@@ -74,7 +74,7 @@ A standardized incidence ratio compares the number of cases observed in a group 
 
 The method is known as indirect standardization. It is the usual choice for small populations, such as a county, a census tract, a cohort of workers or the patients of one clinic, because it needs only the total number of cases in the group. Direct age adjustment needs a stable rate in every age group, which a small population cannot provide. For direct adjustment, use the [age-adjusted rate calculator](../rate-calculator/index.qmd).
 
-In the example, Alder has 650 observed cases against 656 expected, and its interval contains 1. Birch has 40% more cases than expected, and its interval lies entirely above 1. Dogwood has 4 cases, which is too few to publish under most data use agreements, so the page flags it.
+In the example, Alder has 650 observed cases against 656 expected, and its interval contains 1. Birch has 40% more cases than expected, and its interval lies entirely above 1. Dogwood has 4 cases, which is too few to publish under the usual suppression rules, so the page flags it.
 
 ## Getting your table ready
 
@@ -109,8 +109,8 @@ The page also reports when a group has fewer than 1 expected case, because a rat
 
 - **It does not compare two study groups with each other.** Each ratio is weighted by the age structure of its own group. Two SIRs can be compared directly only when the groups have similar age structures. To compare groups, use directly adjusted rates.
 - **It treats the reference rates as exact.** That is reasonable when the reference is a state or a country. When the reference is small, the expected count has its own uncertainty and the true interval is wider.
-- **It is biased toward 1 when the study group is a large part of the reference.** A county that holds a third of a state’s population contributes a third of the state’s rate. Where possible, exclude the study group from the reference. The page warns when the study population exceeds 20% of the reference population.
-- **A ratio above 1 is not evidence of a cause.** Screening, diagnostic practice, migration and the completeness of the registry all change the observed count. When many ratios are calculated, about 1 in 20 will fall outside a 95% interval by chance alone.
+- **It is biased toward 1 when the study group is a large part of the reference.** A county that holds a third of a state’s population supplies about a third of the cases behind the state’s rate. Where possible, exclude the study group from the reference. The page warns when the study population exceeds 20% of the reference population.
+- **A ratio above 1 is not evidence of a cause.** Screening, diagnostic practice, migration and the completeness of the registry all change the observed count. When many ratios are calculated and none truly differs from 1, up to 1 in 20 of the 95% intervals will still exclude 1 by chance.
 - **The populations must match the cases.** Errors in small-area population estimates between censuses go directly into the expected count.
 
 ## I can fit this to your data {#adapt}

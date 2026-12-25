@@ -1,0 +1,169 @@
+---
+pagetitle: "Comorbidity calculator, NCI index, Charlson and Elixhauser from diagnosis codes"
+description: "Paste claims with ICD-9-CM or ICD-10-CM diagnosis codes to obtain the NCI Comorbidity Index, the Charlson score and the Elixhauser conditions for each person. The tool is free, and your data stays in your browser."
+image: ../assets/img/comorbidity-card.png
+image-alt: "Comorbidity calculator, with the conditions of six example patients and their NCI index and Charlson scores."
+html-math-method: plain
+css: [../rate-calculator/calculator.css, comorbidity.css]
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+      <link rel="modulepreload" href="codes.js"><link rel="modulepreload" href="score.js"><link rel="modulepreload" href="table.js"><link rel="modulepreload" href="words.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea calcband"><div class="wrap">
+<div class="calchead">
+<h1>Comorbidity calculator</h1>
+<div><p class="lede">Paste claims with diagnosis codes to obtain the NCI Comorbidity Index, the Charlson score and the Elixhauser conditions for each person.</p></div>
+</div>
+<noscript><p class="lede">The calculator needs JavaScript, which is turned off in this browser.</p></noscript>
+
+<div class="calc" id="calc">
+<section class="sheet" aria-labelledby="h-data">
+<h2 id="h-data">Your claims</h2>
+<div class="say" id="say" role="status"><!--say--><p>This example of six fictional people has 16 claims. I read patient_id as the person, from_date as the start of the claim, thru_date as the end of the claim, claim_type as the type of claim, dx1, dx2, dx3 as the diagnosis codes and diagnosis_date as the index date.</p><p>Hospital claims are those of type inpatient.</p><p>Paste your own table to replace it.</p><!--/say--></div>
+
+<div class="ways">
+<button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Paste a table</button>
+<button type="button" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden aria-label="CSV file">
+<button type="button" id="example">Show the example</button>
+</div>
+<div class="paste" id="drawer" hidden>
+<label for="paste">Paste the cells here</label>
+<textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="patient_id&#9;from_date&#9;thru_date&#9;claim_type&#9;dx1&#9;dx2&#9;diagnosis_date&#10;A&#9;2018-08-02&#9;2018-08-06&#9;inpatient&#9;I50.9&#9;E11.22&#9;2019-06-17&#10;A&#9;2018-11-14&#9;2018-11-14&#9;physician&#9;E11.22&#9;&#9;2019-06-17"></textarea>
+<p class="help" id="paste-help">One row for each claim, with a first line that names the columns. The table needs a column for the person and at least one column of diagnosis codes. Dates, the type of claim and an index date are optional, and each one makes the result more specific.</p>
+</div>
+<p class="help">Nothing is uploaded, and this page is not able to send data anywhere. For protected health information, run the <a href="#python">Python version</a> inside your own secure environment.</p>
+</section>
+
+<section class="out" id="out" aria-labelledby="h-out">
+<div class="top"><h2 id="h-out">Results</h2><div class="chips" id="index" role="group" aria-label="Index to show"><button type="button" value="nci" aria-pressed="true">NCI index</button><button type="button" value="charlson" aria-pressed="false">Charlson</button><button type="button" value="elixhauser" aria-pressed="false">Elixhauser</button></div></div>
+<p class="setline" id="setline"><!--setline-->Claims that end before October 1, 2015 are read as ICD-9-CM and later ones as ICD-10-CM. Claims count when they start in the 12 calendar months before the month of the index date. A condition counts when it is on a hospital claim or on two claims more than 30 days apart.<!--/setline--></p>
+<details class="settings" id="settings"><summary>Change the settings</summary>
+<div class="fields">
+<p><label for="o-version">Version of the codes</label><select id="o-version"><option value="date">By the date of the claim</option><option value="10">ICD-10-CM</option><option value="9">ICD-9-CM</option></select></p>
+<p id="datebox"><label for="o-rule">Claims outside the hospital</label><select id="o-rule"><option value="confirm">Count a condition seen twice, more than 30 days apart</option><option value="every">Count every claim</option></select></p>
+<p id="monthbox"><label for="o-months">Calendar months before the index date</label><input id="o-months" inputmode="numeric" autocomplete="off" value="12"></p>
+</div></details>
+
+<p id="sum" role="status"><!--sum-->6 people have a claim in the window. 67% have at least one of the 16 conditions, and the median NCI index is 0.78.<!--/sum--></p>
+<div class="notes" id="notes"></div>
+<h3 class="small" id="barhead"><!--barhead-->The 16 conditions of the NCI index, by how many people have them<!--/barhead--></h3>
+<div class="bars" id="bars"><!--bars--><ul><li><span>Chronic obstructive pulmonary disease</span><b><i style="width:100%"></i></b><em>2</em><small>33%</small></li><li><span>Diabetes</span><b><i style="width:100%"></i></b><em>2</em><small>33%</small></li><li><span>Congestive heart failure</span><b><i style="width:50%"></i></b><em>1</em><small>17%</small></li><li><span>Cerebrovascular disease</span><b><i style="width:50%"></i></b><em>1</em><small>17%</small></li><li><span>Hemiplegia or paraplegia</span><b><i style="width:50%"></i></b><em>1</em><small>17%</small></li><li><span>Diabetes with complications</span><b><i style="width:50%"></i></b><em>1</em><small>17%</small></li><li><span>Moderate or severe renal disease</span><b><i style="width:50%"></i></b><em>1</em><small>17%</small></li><li><span>Rheumatologic disease</span><b><i style="width:50%"></i></b><em>1</em><small>17%</small></li></ul><!--/bars--></div>
+<h3 class="small">Scores of each person</h3>
+<div class="people" id="people"><!--people--><table><thead><tr><th scope="col">Person</th><th scope="col" title="NCI Comorbidity Index" class="on">NCI index</th><th scope="col" title="Charlson score without cancer, as NCI computes it" class="on">Charlson, no cancer</th><th scope="col" title="Charlson score, weights of 1987">Charlson</th><th scope="col" title="Charlson score, Quan’s weights of 2011">Charlson, Quan</th><th scope="col" title="van Walraven score">van Walraven</th><th scope="col" title="Number of Elixhauser conditions">Elixhauser conditions</th></tr></thead><tbody><tr><th scope="row">A</th><td class="on">1.41</td><td class="on">5</td><td>5</td><td>4</td><td>12</td><td>3</td></tr><tr><th scope="row">B</th><td class="on">0.82</td><td class="on">2</td><td>2</td><td>1</td><td>0</td><td>3</td></tr><tr><th scope="row">C</th><td class="on">0.00</td><td class="on">0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">D</th><td class="on">0.97</td><td class="on">4</td><td>4</td><td>2</td><td>12</td><td>4</td></tr><tr><th scope="row">E</th><td class="on">0.00</td><td class="on">0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">F</th><td class="on">0.74</td><td class="on">2</td><td>2</td><td>2</td><td>3</td><td>2</td></tr></tbody></table><!--/people--></div>
+
+<div class="take" id="take">
+<p class="actions"><button type="button" class="btn-main" id="save">Download all columns</button><button type="button" class="btn-line" id="copy">Copy the scores</button><span class="where" id="savesay" role="status">Zip file with a data dictionary</span></p>
+<div class="cite"><h3>For your methods section</h3><p id="methods"><!--methods-->Comorbid conditions were identified from ICD-9-CM and ICD-10-CM diagnosis codes with the coding algorithms of Quan et al. (2005), and claims that ended before October 1, 2015 were read as ICD-9-CM. Conditions were sought on claims in the 12 calendar months before the month of the index date. A condition was counted when it appeared on a hospital claim or on two claims more than 30 days apart, following the rule-out algorithm of the comorbidity macro of the National Cancer Institute (2021 version). The NCI Comorbidity Index was computed with the weights of that macro, the Charlson score with the weights of Charlson et al. (1987) and of Quan et al. (2011), and the Elixhauser conditions were summarized with the score of van Walraven et al. (2009). The calculation was done with the comorbidity calculator of Omar Rosales (omar-rosales.github.io/comorbidity).<!--/methods--></p><button type="button" class="plainbtn" id="copymethods">Copy this text</button></div>
+</div>
+<p class="sr" id="live" role="status"></p>
+</section>
+</div>
+</div></header>
+<script type="module" src="page.js"></script>
+```
+
+## What the three indices measure
+
+Comorbidity indices summarize the other illnesses of a patient from the diagnosis codes on claims or discharge records. Studies use them to describe a cohort and to adjust for the health of patients before a diagnosis or a treatment.
+
+The **Charlson score** adds weights for chronic conditions that predicted death within one year in a cohort of medical patients. In claims it is computed from 17 conditions. Deyo and colleagues translated the conditions into ICD-9-CM codes, and Quan and colleagues wrote the ICD-10 lists and revised the ICD-9-CM lists in 2005. This tool uses those lists. It reports the score with the original weights of 1987 and with the weights that Quan and colleagues estimated again in 2011, under which five conditions no longer count.
+
+The **NCI Comorbidity Index** was developed by Klabunde and colleagues at the National Cancer Institute for studies of cancer patients with claims. It leaves out cancer, which is the disease under study, and it keeps the remaining 16 conditions. Its weights come from models of death from causes other than cancer among Medicare patients with cancer. NCI publishes the index as a SAS macro, and this tool follows the version of 2021, which also returns a Charlson score without the cancer conditions.
+
+The **Elixhauser conditions** are a longer list, with 31 conditions in the coding of Quan and colleagues. It adds hypertension, obesity, depression, substance use and others that the Charlson list lacks. Elixhauser and colleagues advised against reducing the conditions to a single index, because they affect outcomes differently in different groups of patients. The tool reports each of them, their number, and the single score of van Walraven and colleagues, which was built to predict death in the hospital.
+
+For a cohort of cancer patients, the NCI index or the Charlson score without cancer is the usual choice. The Charlson score with cancer suits cohorts that were not selected by a cancer diagnosis.
+
+## How the claims are read
+
+The tool applies the rules of NCI's macro to all three indices.
+
+1. **Version of the codes.** A claim that ends before October 1, 2015 is read as ICD-9-CM, and a later one as ICD-10-CM. A table without dates is read in one version, which the settings determine.
+2. **Window.** With an index date, claims count when they start in the 12 calendar months before the month of that date, which is the window that NCI recommends before a cancer diagnosis. For a diagnosis on June 17, 2019 the window runs from June 1, 2018 to May 31, 2019. The table can instead carry the start and the end of a window in two columns.
+3. **Claims outside the hospital.** A diagnosis on a single physician or outpatient claim can be a condition that was only being ruled out. A condition therefore counts when it appears on a hospital claim, or on two claims more than 30 days apart. Claims up to 30 days outside the window can confirm a condition inside it. The settings can turn this rule off, as the macro can.
+4. **Codes.** Codes are compared without dots, in capitals, on their first characters, so that 428.0 and 4280 are the same code.
+5. **People.** A person appears in the result when at least one claim starts in the window, with or without a condition.
+
+A milder form of a condition is reported as found, but it does not count in a score beside the severe form. This applies to diabetes with and without complications, to mild and severe liver disease, and to cancer with and without metastasis.
+
+## What it cannot tell you
+
+- Diagnosis codes record what was billed. A condition that was never coded is missing, and a person without claims in the window does not appear in the result.
+- The macro of 2021 uses diagnosis codes only. Earlier versions of NCI's macro also used procedure codes, so their results can differ.
+- The weights of the NCI index were estimated among Medicare patients with cancer. Among younger patients, or in commercial and Medicaid claims, the conditions can still be identified, but the weights are borrowed from that population.
+- The Elixhauser lists are those of Quan and colleagues from 2005. The software that AHRQ maintains for ICD-10-CM uses different lists and is not reproduced here.
+- Quan's ICD-10 lists were written for the international version of ICD-10 and are applied to ICD-10-CM by their first characters, as NCI's macro and other software do.
+- I did not run NCI's SAS macro. The agreement described on the [project page](../projects/comorbidity.qmd#how-it-was-checked) is with a step by step transcription of its code and with two open packages.
+
+This is an independent project. It is not a product of the National Cancer Institute.
+
+## The same thing in Python {#python}
+
+[comorbidity.py](comorbidity.py) is a single file that needs only pandas. It applies the same lists and rules to a table of any size, so it can run where protected data has to stay.
+
+```python
+import pandas as pd
+from comorbidity import comorbidity
+
+claims = pd.read_csv("claims.csv", dtype=str)          # one row for each claim
+scores = comorbidity(claims, id="patient_id", codes=["dx1", "dx2", "dx3"],
+                     date="from_date", end="thru_date", hospital="claim_type",
+                     index_date="diagnosis_date", months=12)
+
+scores[["nci_index", "nci_charlson", "cci_charlson", "cci_quan", "elix_count"]].describe()
+```
+
+The result has one row for each person, with the six scores and a column of 1 or 0 for each of the 64 conditions. With `version="10"` and no dates, the function scores a plain list of codes, such as hospital discharge records.
+
+## I can fit this to your data {#adapt}
+
+The tool covers the three indices that most studies report, and I can extend it in the following ways.
+
+- **Other indices.** The weights of the NCI index for breast, prostate, colorectal and lung cancer, the combined score of Gagne and colleagues, or a claims-based frailty index.
+- **Other claims.** The layout of an all-payer claims database, of Medicaid or of commercial claims, where the types of claims and the diagnosis fields differ from Medicare.
+- **Other windows.** Conditions before each treatment or each admission, or time-varying comorbidity for survival models.
+- **Other languages.** A version in R or in SQL that runs inside a data warehouse.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Comorbidity%20calculator) with a brief description of your study. Please leave patient data out of the message.
+
+## Every column
+
+The download has one row for each person and the columns below.
+
+```{=html}
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+```
+
+## Sources
+
+- Charlson ME, Pompei P, Ales KL, MacKenzie CR. A new method of classifying prognostic comorbidity in longitudinal studies. J Chronic Dis. 1987;40(5):373-383. [doi:10.1016/0021-9681(87)90171-8](https://doi.org/10.1016/0021-9681(87)90171-8)
+- Deyo RA, Cherkin DC, Ciol MA. Adapting a clinical comorbidity index for use with ICD-9-CM administrative databases. J Clin Epidemiol. 1992;45(6):613-619. [doi:10.1016/0895-4356(92)90133-8](https://doi.org/10.1016/0895-4356(92)90133-8)
+- Quan H, Sundararajan V, Halfon P, et al. Coding algorithms for defining comorbidities in ICD-9-CM and ICD-10 administrative data. Med Care. 2005;43(11):1130-1139. [doi:10.1097/01.mlr.0000182534.19832.83](https://doi.org/10.1097/01.mlr.0000182534.19832.83)
+- Quan H, Li B, Couris CM, et al. Updating and validating the Charlson comorbidity index and score for risk adjustment in hospital discharge abstracts using data from 6 countries. Am J Epidemiol. 2011;173(6):676-682. [doi:10.1093/aje/kwq433](https://doi.org/10.1093/aje/kwq433)
+- Klabunde CN, Potosky AL, Legler JM, Warren JL. Development of a comorbidity index using physician claims data. J Clin Epidemiol. 2000;53(12):1258-1267. [doi:10.1016/s0895-4356(00)00256-0](https://doi.org/10.1016/s0895-4356(00)00256-0)
+- Klabunde CN, Legler JM, Warren JL, Baldwin LM, Schrag D. A refined comorbidity measurement algorithm for claims-based studies of breast, prostate, colorectal, and lung cancer patients. Ann Epidemiol. 2007;17(8):584-590. [doi:10.1016/j.annepidem.2007.03.011](https://doi.org/10.1016/j.annepidem.2007.03.011)
+- Elixhauser A, Steiner C, Harris DR, Coffey RM. Comorbidity measures for use with administrative data. Med Care. 1998;36(1):8-27. [doi:10.1097/00005650-199801000-00004](https://doi.org/10.1097/00005650-199801000-00004)
+- van Walraven C, Austin PC, Jennings A, Quan H, Forster AJ. A modification of the Elixhauser comorbidity measures into a point system for hospital death using administrative data. Med Care. 2009;47(6):626-633. [doi:10.1097/MLR.0b013e31819432e5](https://doi.org/10.1097/MLR.0b013e31819432e5)
+- National Cancer Institute. [Comorbidity SAS macro, 2021 version](https://healthcaredelivery.cancer.gov/seermedicare/considerations/macro-2021.html), with the [NCI Comorbidity Index overview](https://healthcaredelivery.cancer.gov/seermedicare/considerations/comorbidity.html) and its [technical report](https://healthcaredelivery.cancer.gov/seermedicare/considerations/comorbidity-report.pdf).
+- The open packages [comorbidity](https://github.com/ellessenne/comorbidity) for R and [comorbidipy](https://github.com/vvcb/comorbidipy) for Python, against which the lists and scores were compared.
+
+## Cite this tool {#cite}
+
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the papers behind the index that you report, which are listed under [Sources](#sources).
+
+You may use, modify and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), which requires attribution.
+
+```{=html}
+<div class="citing" data-title="Comorbidity calculator" data-path="comorbidity/" data-year="2026" data-key="rosales-comorbidity-calculator">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Comorbidity calculator. 2026. https://omar-rosales.github.io/comorbidity/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the comorbidity calculator used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

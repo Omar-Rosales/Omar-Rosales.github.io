@@ -1,0 +1,52 @@
+---
+title: "Comorbidity calculator"
+pagetitle: "Comorbidity calculator, how it was made"
+short: "Comorbidity calculator"
+description: "A free web tool, with a matching Python version, that turns diagnosis codes on claims into the NCI Comorbidity Index, the Charlson score and the Elixhauser conditions."
+order: 0.06
+tool: true
+still: "../assets/img/comorbidity.webp"
+still-alt: "The results of the comorbidity calculator for six example patients, with the conditions found and the NCI index, Charlson and Elixhauser scores of each person."
+live: "comorbidity/index.html"
+live-label: "Open the comorbidity calculator"
+image: ../assets/img/comorbidity-card.png
+image-alt: "Comorbidity calculator, with the conditions of six example patients and their NCI index and Charlson scores."
+place: "Any claims or discharge data"
+number: "64"
+number-label: "conditions identified from ICD-9-CM and ICD-10-CM codes, in three indices"
+themes: [Informatics, Registries]
+data: "Claims or discharge records with diagnosis codes that you bring"
+methods: "Charlson, NCI and Elixhauser comorbidity indices, coding algorithms of Quan et al., rule-out algorithm for outpatient claims, look-back windows"
+tools: "Python, pandas, JavaScript"
+---
+
+## Why it is useful
+
+Studies that link a cancer registry to claims need a measure of how sick each patient was before the diagnosis. The measure decides who is comparable with whom, so a mistake in it moves every adjusted estimate that follows. The standard measures are the Charlson score, the NCI Comorbidity Index and the Elixhauser conditions, and the reference implementation of the NCI index is a SAS macro written for Medicare files.
+
+This tool computes all three from one table of claims, in a browser for a quick look and in Python for data that has to stay in a secure environment. It applies the same rules to every index, so the results can be compared with one another.
+
+## What it does
+
+- Reads a table with one row for each claim, in which only the person and the diagnosis codes are required.
+- Reads ICD-9-CM and ICD-10-CM codes, and chooses between them by the date of each claim as NCI's macro does.
+- Applies a look-back window before an index date, by default the 12 calendar months before the month of diagnosis.
+- Counts a condition from physician and outpatient claims only when it appears twice more than 30 days apart, or once on a hospital claim.
+- Returns six scores and 64 conditions for each person, with a data dictionary and a paragraph for the methods section.
+
+## How it works
+
+The code lists are those of Quan and colleagues, which NCI's macro of 2021 also uses for the 16 conditions of its index. For each person the tool finds the first and the last claim that names a condition and whether a hospital claim names it, and then applies the rule for outpatient claims. The scores are sums of published weights over the conditions that remain.
+
+The [method is described](../comorbidity/index.qmd#how-the-claims-are-read) on the tool's page, with the sources.
+
+## How it was checked
+
+- The lists typed from NCI's macro were compared with Quan's Charlson lists, as two open packages carry them, on every string that has the form of a code. Among 133,100 strings for ICD-9 and 3,715,920 for ICD-10 they differ only in the three codes that the macro says it leaves out, which are 437.3, E12 and E14.
+- NCI's macro was written out a second time, step by step as its SAS code runs, and both versions were given 4,920 made-up claims of 242 people. They agree on the index, the Charlson score and all 16 conditions for every person, with the rule for outpatient claims and without it.
+- The 14 weights of the NCI index equal those in NCI's technical report.
+- The Charlson and Elixhauser conditions and scores equal those of the Python package comorbidipy for 712 lists of codes, and the code lists and weights equal those of the R package comorbidity.
+- The comparison found one difference between the two packages. comorbidipy 0.8.0 gives AIDS/HIV 2 points under Quan's updated weights, whereas the R package gives 4, which is the value that secondary sources reproduce from Quan's paper. This tool uses 4.
+- The page and the Python version agree on every one of 479,420 strings that have the form of a code and on all scores of the made-up claims.
+
+NCI's SAS macro itself was not run for these checks, because SAS was not available. Running the macro on the same made-up claims is the remaining check. This is an independent project and not a product of the National Cancer Institute.

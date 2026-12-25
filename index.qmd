@@ -136,9 +136,9 @@ include-in-header:
 <p class="links"><a class="more" href="hot-spots/index.html">Open the hot spot tracker</a></p>
 </div>
 <div>
-<h3>Compare age-adjusted rates</h3>
-<p>Age-adjusted rates with confidence intervals, and a warning when a count is too small to publish.</p>
-<p class="links"><a class="more" href="rate-calculator/index.html">Open the calculator</a></p>
+<h3>Compare rates and ratios</h3>
+<p>Age-adjusted rates and standardized incidence ratios with confidence intervals, and a warning when a count is too small to publish.</p>
+<p class="links"><a class="more" href="rate-calculator/index.html">Open the rate calculator</a><a class="more" href="sir-calculator/index.html">Open the SIR calculator</a></p>
 </div>
 <div>
 <h3>Link several exposures in one step</h3>
@@ -146,9 +146,9 @@ include-in-header:
 <p class="links"><a class="more" href="exposures/index.html">Open the exposure linker</a></p>
 </div>
 <div>
-<h3>Compare observed and expected cases</h3>
-<p>Standardized incidence and mortality ratios with exact confidence intervals, from your counts and reference rates.</p>
-<p class="links"><a class="more" href="sir-calculator/index.html">Open the SIR calculator</a></p>
+<h3>Score comorbidity from claims</h3>
+<p>The NCI Comorbidity Index, the Charlson score and the Elixhauser conditions from diagnosis codes, with NCI’s rules for look-back windows and outpatient claims.</p>
+<p class="links"><a class="more" href="comorbidity/index.html">Open the comorbidity calculator</a></p>
 </div>
 <div>
 <h3>Forecast COVID-19 and RSV admissions</h3>

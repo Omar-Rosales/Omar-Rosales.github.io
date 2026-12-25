@@ -65,6 +65,17 @@ It also reproduces a textbook example of a standardized mortality ratio to six d
 
 ::: {.job}
 ::: {.when}
+[Comorbidity calculator](projects/comorbidity.qmd#how-it-was-checked)
+:::
+::: {.what}
+### NCI's macro, written out step by step, on 4,920 made-up claims
+
+Both versions agree on the NCI index, the Charlson score and all 16 conditions for each of 242 people. The code lists were compared with two open packages on 3,715,920 possible ICD-10 codes and 133,100 possible ICD-9 codes, where they differ only in the three codes that NCI leaves out. NCI's SAS macro itself was not run.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Exposure linker](projects/exposures.qmd#how-it-was-checked)
 :::
 ::: {.what}

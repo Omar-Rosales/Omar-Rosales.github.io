@@ -1,0 +1,30 @@
+/* The comorbidity calculator. The frame comes from the rate calculator's style sheet. */
+#sum { margin: 0 0 22px; font-size: 1.16rem; line-height: 1.45; }
+#sum:empty, #bars:empty { min-height: 60px; } #people:empty { min-height: 300px; }
+.out.none #barhead, .out.none .take { display: none; }
+.out h3.small { margin: 26px 0 10px; font-size: 1rem; font-weight: 600; }
+.bars ul { margin: 0; padding: 0; list-style: none; }
+.bars li { display: grid; grid-template-columns: minmax(0, 15em) minmax(40px, 1fr) 3.2em 3em; gap: 4px 12px; align-items: center; padding: 5px 0; font-size: .95rem; line-height: 1.3; }
+.bars li b { display: block; height: 10px; border-radius: 5px; background: rgb(255 255 255 / .08); }
+.bars li i { display: block; height: 100%; border-radius: 5px; background: var(--bright); }
+.bars li em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.bars li small { color: var(--haze); text-align: right; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.bars .empty { color: var(--haze); }
+.people { overflow-x: auto; }
+.calc .people table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; background: transparent !important; color: inherit; --bs-table-bg: transparent; --bs-table-color: inherit; }
+.calc .people tr, .calc .people th, .calc .people td { background: transparent !important; box-shadow: none; }
+.people th, .people td { padding: 7px 0 7px 14px; text-align: right; border-bottom: 1px solid rgb(255 255 255 / .12); white-space: nowrap; }
+.people th:first-child { padding-left: 0; text-align: left; }
+.people thead th { max-width: 6.2em; color: var(--haze); font-size: .84rem; font-weight: 400; white-space: normal; vertical-align: bottom; line-height: 1.25; }
+.calc .people th, .calc .people td { padding-left: 10px; } .calc .people th:first-child { padding-left: 0; }
+.people tbody th { font-weight: 600; }
+.people .on { color: #fff; font-weight: 700; } .people thead .on { color: var(--bright); }
+.people td:not(.on) { color: var(--haze); }
+.people .plainbtn { margin-top: 12px; }
+.take .where { margin-left: 4px; color: var(--haze); font-size: .9rem; }
+details.dictionary { margin-top: 18px; }
+.bars li span { grid-area: 1 / 1; } .bars li b { grid-area: 1 / 2; } .bars li em { grid-area: 1 / 3; } .bars li small { grid-area: 1 / 4; }
+@media (max-width: 560px) {
+  .bars li { grid-template-columns: minmax(0, 1fr) 3.2em 3em; }
+  .bars li b { grid-area: 2 / 1 / 3 / -1; } .bars li em { grid-area: 1 / 2; } .bars li small { grid-area: 1 / 3; }
+}

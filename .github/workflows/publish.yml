@@ -34,7 +34,7 @@ jobs:
       - name: Check the tools
         shell: bash
         run: |
-          node --test --test-reporter=tap rate-calculator/tests/*.test.mjs sir-calculator/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs flu-forecast/tests/table.test.mjs covid-forecast/tests/*.test.mjs rsv-forecast/tests/*.test.mjs heat-waves/tests/*.test.mjs heat-waves/tracts/tests/*.test.mjs deprivation-index/tests/*.test.mjs smoke-days/tests/*.test.mjs light-at-night/tests/*.test.mjs drive-times/tests/*.test.mjs indice-de-marginacion/tests/*.test.mjs hot-spots/tests/*.test.mjs tract-converter/tests/*.test.mjs places/tests/*.test.mjs exposures/tests/*.test.mjs tools/tests/*.test.mjs | tee "$RUNNER_TEMP/tests.txt"
+          node --test --test-reporter=tap rate-calculator/tests/*.test.mjs sir-calculator/tests/*.test.mjs comorbidity/tests/*.test.mjs trend-charts/tests/*.test.mjs flu-forecast/tests/figure.test.mjs flu-forecast/tests/words.test.mjs flu-forecast/tests/table.test.mjs covid-forecast/tests/*.test.mjs rsv-forecast/tests/*.test.mjs heat-waves/tests/*.test.mjs heat-waves/tracts/tests/*.test.mjs deprivation-index/tests/*.test.mjs smoke-days/tests/*.test.mjs light-at-night/tests/*.test.mjs drive-times/tests/*.test.mjs indice-de-marginacion/tests/*.test.mjs hot-spots/tests/*.test.mjs tract-converter/tests/*.test.mjs places/tests/*.test.mjs exposures/tests/*.test.mjs tools/tests/*.test.mjs | tee "$RUNNER_TEMP/tests.txt"
           node tools/site_facts.mjs --tests "$RUNNER_TEMP/tests.txt"
 
       # The results of the runs so far, for the pages on inspections and KPIs. If GitHub does not answer, the saved record stays

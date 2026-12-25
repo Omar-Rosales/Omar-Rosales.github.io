@@ -10,6 +10,7 @@ project:
     - "projects/*.ipynb"
     - "rate-calculator/index.qmd"
     - "sir-calculator/index.qmd"
+    - "comorbidity/index.qmd"
     - "trend-charts/index.qmd"
     - "flu-forecast/index.qmd"
     - "covid-forecast/index.qmd"
@@ -38,6 +39,8 @@ project:
     - dashboards/*.html
     - rate-calculator/*.js
     - sir-calculator/*.js
+    - comorbidity/*.js
+    - comorbidity/comorbidity.py
     - trend-charts/*.js
     - flu-forecast/*.js
     - flu-forecast/data/*.json
