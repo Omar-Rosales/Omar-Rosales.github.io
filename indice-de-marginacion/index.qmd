@@ -32,8 +32,9 @@ include-in-header:
 <section class="sheet" aria-labelledby="h-county">
 <h2 id="h-county"><label for="county">Busca un municipio</label></h2>
 <div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nombre o clave del municipio"><ul id="options" role="listbox" aria-label="Municipios" hidden></ul></div>
-<p class="answer" id="answer" role="status"></p>
-<p id="records"></p>
+<!-- The hidden text holds the room that the first answer takes, so the page does not jump when the numbers arrive. The page replaces it. -->
+<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true">En 2020, Oaxaca de Juárez, Oaxaca, tuvo un grado de marginación <b>muy bajo</b>.</span></p>
+<p id="records"><span class="hold" aria-hidden="true">Ocupaba el lugar 2,278 de los 2,469 municipios del país, del más al menos marginado. En Oaxaca ocupaba el lugar 563 de 570. En 2010 su grado era muy bajo.</span></p>
 <table class="weeks">
 <thead><tr><td></td><th scope="col">2010</th><th scope="col">2015</th><th scope="col">2020</th></tr></thead>
 <tbody id="numbers"><tr><th scope="row">Grado</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">Lugar en el país</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">Índice de 0 a 1</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">Población</th><td>&nbsp;</td><td></td><td></td></tr></tbody>

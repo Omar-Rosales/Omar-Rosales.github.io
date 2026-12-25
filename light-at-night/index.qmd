@@ -29,11 +29,12 @@ include-in-header:
 <h2 id="h-county"><label for="county">Find a county</label></h2>
 <div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County name or ZIP code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
 <p class="measure"><label for="measure">Show</label><select id="measure"><option value="light">Measured light, 2012 to 2024</option><option value="long">Long record, 1992 to 2025</option></select></p>
-<p class="answer" id="answer" role="status"></p>
-<p id="records"></p>
+<!-- The hidden text holds the room that the first answer takes, so the page does not jump when the numbers arrive. The page replaces it. -->
+<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true">The average person in Denver County lives under <b>49 nanowatts</b> of light at night. It is brighter there than where 88% of Americans live.</span></p>
+<p id="records"><span class="hold" aria-hidden="true">That is 2.0 times the average of the country, 24. It has hardly changed since 2012.</span></p>
 <table class="weeks">
-<thead><tr id="spans"><td></td><th scope="col"></th><th scope="col"></th></tr></thead>
-<tbody id="numbers"><tr><th scope="row">Nanowatts</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Rank among Americans, 0 to 100</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Rank in the long record</th><td>&nbsp;</td><td></td></tr></tbody>
+<thead><tr id="spans"><td></td><th scope="col"><span class="hold" aria-hidden="true">2012</span></th><th scope="col"><span class="hold" aria-hidden="true">2024</span></th></tr></thead>
+<tbody id="numbers"><tr><th scope="row">Nanowatts</th><td><span class="hold" aria-hidden="true">49</span></td><td><span class="hold" aria-hidden="true">49</span></td></tr><tr><th scope="row">Rank among Americans, 0 to 100</th><td><span class="hold" aria-hidden="true">89</span></td><td><span class="hold" aria-hidden="true">88</span></td></tr><tr><th scope="row">Rank in the long record</th><td><span class="hold" aria-hidden="true">92</span></td><td><span class="hold" aria-hidden="true">90</span></td></tr></tbody>
 </table>
 </section>
 

@@ -21,6 +21,7 @@ project:
     - "indice-de-marginacion/index.qmd"
   resources:
     - assets/img/share-card.png
+    - assets/img/omar-rosales-276.jpg
     - assets/*.js
     - omar-rosales-cv.pdf
     - assets/fonts/cv/*.woff2

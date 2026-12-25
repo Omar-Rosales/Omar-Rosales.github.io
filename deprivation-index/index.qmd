@@ -27,17 +27,18 @@ include-in-header:
 <section class="sheet" aria-labelledby="h-county">
 <h2 id="h-county"><label for="county">Find a county</label></h2>
 <div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County name or ZIP code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
-<p class="answer" id="answer" role="status"></p>
-<p id="records"></p>
+<!-- The hidden text holds the room that the first answer takes, so the page does not jump when the numbers arrive. The page replaces it. -->
+<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true">Denver County ranks <b>4 out of 100</b> from 2020 to 2024. It was more deprived than 4% of the counties in the country.</span></p>
+<p id="records"><span class="hold" aria-hidden="true">From 2005 to 2009 it ranked 20. Compared with other counties it became less deprived.</span></p>
 <table class="weeks">
-<thead><tr id="spans"><td></td><th scope="col"></th><th scope="col"></th></tr></thead>
+<thead><tr id="spans"><td></td><th scope="col"><span class="hold" aria-hidden="true">2005 to 2009</span></th><th scope="col"><span class="hold" aria-hidden="true">2020 to 2024</span></th></tr></thead>
 <tbody id="numbers">
-<tr data-row="rank"><th scope="row">Rank among counties</th><td>&nbsp;</td><td></td></tr>
-<tr data-row="state"><th scope="row">Rank within the state</th><td>&nbsp;</td><td></td></tr>
-<tr data-row="top"><th scope="row">Its tracts in the most deprived fifth of the country</th><td>&nbsp;</td><td></td></tr>
-<tr data-row="bottom"><th scope="row">Its tracts in the least deprived fifth</th><td>&nbsp;</td><td></td></tr>
-<tr data-row="median_income"><th scope="row">Median household income</th><td>&nbsp;</td><td></td></tr>
-<tr data-row="poverty"><th scope="row">Households in poverty</th><td>&nbsp;</td><td></td></tr>
+<tr data-row="rank"><th scope="row">Rank among counties</th><td><span class="hold" aria-hidden="true">20</span></td><td><span class="hold" aria-hidden="true">4</span></td></tr>
+<tr data-row="state"><th scope="row">Rank within the state</th><td><span class="hold" aria-hidden="true">48</span></td><td><span class="hold" aria-hidden="true">19</span></td></tr>
+<tr data-row="top"><th scope="row">Its tracts in the most deprived fifth of the country</th><td><span class="hold" aria-hidden="true">19%</span></td><td><span class="hold" aria-hidden="true">6%</span></td></tr>
+<tr data-row="bottom"><th scope="row">Its tracts in the least deprived fifth</th><td><span class="hold" aria-hidden="true">18%</span></td><td><span class="hold" aria-hidden="true">43%</span></td></tr>
+<tr data-row="median_income"><th scope="row">Median household income</th><td><span class="hold" aria-hidden="true">$45,438</span></td><td><span class="hold" aria-hidden="true">$94,718</span></td></tr>
+<tr data-row="poverty"><th scope="row">Households in poverty</th><td><span class="hold" aria-hidden="true">16%</span></td><td><span class="hold" aria-hidden="true">11%</span></td></tr>
 </tbody>
 </table>
 </section>

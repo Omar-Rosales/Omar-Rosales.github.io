@@ -24,7 +24,7 @@ include-in-header:
 <div class="maker" id="maker">
 <section class="sheet" aria-labelledby="h-data">
 <h2 id="h-data">Your data</h2>
-<div class="say" id="say" role="status"></div>
+<div class="say" id="say" role="status"><p class="hold" aria-hidden="true">This is an example with colorectal cancer in the SEER registries. Bring your own rates to replace it.</p></div>
 <div class="ways">
 <button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Paste a table</button>
 <button type="button" id="open">Open files</button><input type="file" id="file" multiple accept=".txt,.csv,.tsv,text/csv,text/plain" hidden aria-label="Files with rates or with results from NCI’s program">

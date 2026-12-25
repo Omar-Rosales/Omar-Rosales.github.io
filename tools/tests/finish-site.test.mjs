@@ -1,10 +1,10 @@
 // Checks what the site tells search engines: node --test tools/tests/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { readHead, tidySitemap, describeTool, describeData, describeTrail, readList, addToHead, finish, plain } from '../finish_site.mjs';
+import { readHead, tidySitemap, describeTool, describeData, describeTrail, readList, addToHead, dropIcons, finish, plain } from '../finish_site.mjs';
 
 const root = new URL('../../', import.meta.url), read = name => readFileSync(new URL(name, root), 'utf8');
 const data = JSON.parse(read('tools/site-data.json')), SITE = 'https://omar-rosales.github.io';
@@ -80,7 +80,7 @@ test('a built site is finished in place', () => {
   writeFileSync(join(folder, 'projects/smoke-days.html'), page('Smoke day finder, how it was made').replace('/smoke-days/"', '/projects/smoke-days.html"')
     .replace('<body>', '<body><p class="crumb"><a href="../tools.html">All tools</a></p>'));
   writeFileSync(join(folder, 'projects/moved.html'), '<html><head><meta http-equiv="refresh" content="0; url=x.html"></head></html>');
-  assert.deepEqual(finish(folder, small), { listed: 1, leftOut: 1, tools: 1, datasets: Object.keys(data.datasets).length, trails: 1 });
+  assert.deepEqual(finish(folder, small), { listed: 1, leftOut: 1, tools: 1, datasets: Object.keys(data.datasets).length, trails: 1, lighter: 0 });
   assert.match(readFileSync(join(folder, 'smoke-days/index.html'), 'utf8'), /"@type":"Dataset"/);
   const project = readFileSync(join(folder, 'projects/smoke-days.html'), 'utf8').match(/id="about-this-page">([\s\S]*?)<\/script>/);
   assert.deepEqual(JSON.parse(project[1])['@graph'][0].itemListElement.map(step => step.item),
@@ -102,4 +102,16 @@ test('the pages about Omar name him and his other profiles', () => {
   for (const name of ['index.qmd', 'about.qmd', 'experience.qmd', 'publications.qmd']) assert.match(read(name), /assets\/identity\.html/, name);
   assert.match(read('index.qmd'), /^pagetitle: "Omar Rosales/m);
   assert.match(read('robots.txt'), /^Sitemap: https:\/\/omar-rosales\.github\.io\/sitemap\.xml$/m);
+});
+
+test('no page asks for the icon style sheet, and no page needs it', () => {
+  const head = '<link href="../site_libs/bootstrap/bootstrap-1.min.css" rel="stylesheet">\n<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">\n<script src="x.js"></script>';
+  assert.equal(dropIcons(head), '<link href="../site_libs/bootstrap/bootstrap-1.min.css" rel="stylesheet">\n<script src="x.js"></script>');
+  assert.equal(dropIcons('<p>nothing to take out</p>'), '<p>nothing to take out</p>');
+  // An icon from Bootstrap (a class such as bi-download) would show as an empty box. Draw the icon as a picture instead,
+  // or take dropIcons out of tools/finish_site.mjs.
+  const skip = /^(\.|_site|node_modules|site_libs|flu-forecast\/data|heat-waves\/data)/;
+  const sources = readdirSync(new URL('.', root), { recursive: true }).filter(n => /\.(qmd|ejs|html|js|mjs|scss|css)$/.test(n) && !skip.test(n) && !n.includes('/tests/') && !n.startsWith('dashboards'));
+  const users = sources.filter(n => /class(Name)?\s*[=:]\s*["'`][^"'`]*\bbi-[a-z]/.test(read(n)));
+  assert.deepEqual(users, []);
 });

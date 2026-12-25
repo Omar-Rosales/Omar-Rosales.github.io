@@ -36,7 +36,7 @@ include-in-header:
 
 ::: {}
 ```{=html}
-<img class="portrait" src="assets/img/omar-rosales.jpg" width="132" height="152" alt="Portrait of Omar Rosales">
+<img class="portrait" src="assets/img/omar-rosales.jpg" srcset="assets/img/omar-rosales-276.jpg 276w, assets/img/omar-rosales.jpg 591w" sizes="92px" width="132" height="152" alt="Portrait of Omar Rosales">
 <h1><span class="keep">I’m Omar Rosales.</span> I build data pipelines, maps and forecasts for health research.</h1>
 <p class="lede">I am a biomedical informatician and epidemiologist in the Denver area. I turn claims, lab results, registries and climate data into tools that health teams can use.</p>
 <p class="actions"><a class="btn-main" href="projects.qmd">See the projects</a><a class="btn-line" href="tools.qmd">Try the tools</a></p>

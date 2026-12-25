@@ -29,8 +29,9 @@ include-in-header:
 <h2 id="h-county"><label for="county">Find a county</label></h2>
 <div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County, ZIP code or tract code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
 <p class="measure"><label for="pair">Compare</label><select id="pair"><option value="2010-2020">2010 and 2020</option><option value="2000-2020">2000 and 2020</option><option value="2000-2010">2000 and 2010</option></select></p>
-<p class="answer" id="answer" role="status"></p>
-<p id="records"></p>
+<!-- The hidden text holds the room that the first answer takes, so the page does not jump when the numbers arrive. The page replaces it. -->
+<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true">Denver County went from <b>144 tracts</b> in 2010 to <b>177</b> in 2020.</span></p>
+<p id="records"><span class="hold" aria-hidden="true">68% of its people live in a tract that is still the same. In the whole country it is 71%.</span></p>
 <table class="weeks">
 <thead><tr><td></td><th scope="col">Tracts</th><th scope="col">People</th></tr></thead>
 <tbody id="kinds"><tr><th scope="row">Still the same</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Part of a split</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Merged</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Redrawn</th><td>&nbsp;</td><td></td></tr></tbody>

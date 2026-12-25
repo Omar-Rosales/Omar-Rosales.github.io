@@ -1,5 +1,8 @@
 <meta name="author" content="Omar Rosales">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- The two fonts are fetched right away, so the text does not change shape and jump after the page appears -->
+<link rel="preload" href="/site_libs/bootstrap/assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/site_libs/bootstrap/assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 // When a part of a tool does not arrive, the page loads once more by itself. If that does not help, it says so.
 addEventListener('error', e => {

@@ -35,6 +35,9 @@
 /* ---- the chart, shown as it will be saved ---- */
 .paper { position: relative; min-height: 120px; padding: 8px; border-radius: 16px; background: #fff; color: var(--ink); }
 #drawing svg { display: block; width: 100%; height: auto; margin-inline: auto; }
+/* Until the first chart is drawn, the box already has the shape of the example chart, so nothing below it jumps */
+#drawing:empty { aspect-ratio: 672 / 569; }
+@media (max-width: 575.98px) { #drawing:empty { aspect-ratio: 375 / 470; } }
 .paper.none #drawing { padding: 48px 28px; }
 .tip { position: absolute; z-index: 3; display: grid; width: max-content; max-width: 240px; padding: 8px 12px 9px; border-radius: 9px; background: var(--ink); color: #fff; font-size: .86rem; line-height: 1.42; font-variant-numeric: tabular-nums; pointer-events: none; }
 .tip b { font-weight: 600; } .tip span { color: #e5e0f6; }

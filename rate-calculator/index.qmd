@@ -24,7 +24,7 @@ include-in-header:
 <div class="calc" id="calc">
 <section class="sheet" aria-labelledby="h-data">
 <h2 id="h-data">Your data</h2>
-<div class="say" id="say" role="status"></div>
+<div class="say" id="say" role="status"><p class="hold" aria-hidden="true">This is an example with four made-up counties. Type over any number, or bring your own table.</p></div>
 
 <div class="ways">
 <button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Paste a table</button>
@@ -49,7 +49,7 @@ include-in-header:
 
 <section class="out" aria-labelledby="h-out">
 <div class="top"><h2 id="h-out">Results</h2><div class="chips" id="sort" role="group" aria-label="Order of the groups"><button type="button" value="" aria-pressed="true">As entered</button><button type="button" value="high" aria-pressed="false">Highest first</button></div></div>
-<p class="setline" id="setline"></p>
+<p class="setline" id="setline"><span class="hold" aria-hidden="true">Rates per 100,000, adjusted to the 2000 U.S. standard population. Counts under 16 are flagged.</span></p>
 <details class="settings" id="settings"><summary>Change the settings</summary>
 <div class="fields">
 <p><label for="o-standard">Standard population</label><select id="o-standard"><option value="us2000">2000 U.S. standard</option><option value="who">World, WHO 2000 to 2025</option><option value="segi">World, Segi 1960</option></select></p>

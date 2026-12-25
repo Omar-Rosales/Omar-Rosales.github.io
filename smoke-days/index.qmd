@@ -29,17 +29,18 @@ include-in-header:
 <h2 id="h-county"><label for="county">Find a county</label></h2>
 <div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County name or ZIP code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
 <p class="measure"><label for="measure">Count the days with</label><select id="measure"><option value="medium">Medium or heavy smoke</option><option value="heavy">Heavy smoke</option><option value="any">Any smoke, light smoke included</option></select></p>
-<p class="answer" id="answer" role="status"></p>
-<p id="records"></p>
+<!-- The hidden text holds the room that the first answer takes, so the page does not jump when the numbers arrive. The page replaces it. -->
+<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true"><b>56 days</b> of medium or heavy smoke over Sacramento County in 2020.</span></p>
+<p id="records"><span class="hold" aria-hidden="true">The average American had 15 days. It was the smokiest year there since 2011.</span></p>
 <table class="weeks">
-<thead><tr id="spans"><td></td><th scope="col"></th><th scope="col"></th></tr></thead>
-<tbody id="numbers"><tr><th scope="row">Days of medium or heavy smoke a year</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Days of heavy smoke</th><td>&nbsp;</td><td></td></tr><tr><th scope="row">Days of any smoke, light included</th><td>&nbsp;</td><td></td></tr></tbody>
+<thead><tr id="spans"><td></td><th scope="col"><span class="hold" aria-hidden="true">2011 to 2015</span></th><th scope="col"><span class="hold" aria-hidden="true">2021 to 2025</span></th></tr></thead>
+<tbody id="numbers"><tr><th scope="row">Days of medium or heavy smoke a year</th><td><span class="hold" aria-hidden="true">4.0</span></td><td><span class="hold" aria-hidden="true">15.8</span></td></tr><tr><th scope="row">Days of heavy smoke</th><td><span class="hold" aria-hidden="true">0.6</span></td><td><span class="hold" aria-hidden="true">6.0</span></td></tr><tr><th scope="row">Days of any smoke, light included</th><td><span class="hold" aria-hidden="true">23.8</span></td><td><span class="hold" aria-hidden="true">57.8</span></td></tr></tbody>
 </table>
 </section>
 
 <section class="country" aria-labelledby="h-map">
 <div class="maphead">
-<h2 id="h-map">Smoke days</h2>
+<h2 id="h-map"><span class="hold" aria-hidden="true">Medium or heavy smoke, 2020</span></h2>
 <div class="chips" id="view" role="group" aria-label="What the map shows"><button type="button" value="county" aria-pressed="true">This county</button><button type="button" value="country" aria-pressed="false">Whole country</button></div>
 </div>
 <div class="mapbox"><canvas id="map" role="img" aria-label="Map of the census tracts of the county. The text below says how many smoke days they had."></canvas><canvas id="country" role="img" aria-label="Map of the lower 48 states. Each dot has the color of the county under it. The search box gives the same numbers in words." hidden></canvas><div class="tip" id="maptip" hidden></div></div>

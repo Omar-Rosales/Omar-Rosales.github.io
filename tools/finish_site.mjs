@@ -2,6 +2,7 @@
 // 1. The sitemap lists each page by the same address that the page itself gives, and leaves out the pages that ask not to be listed.
 // 2. Every tool page says, in a form that search engines read, what the tool is, who made it and which data it offers.
 // 3. Tool and project pages give the trail that leads to them (Home, Tools, the tool), which search results can show in place of the address.
+// 4. No page asks for the style sheet of Bootstrap's icons, because no page uses them. That is one file less to wait for before a page shows.
 // What the tools and data sets are is in tools/site-data.json. Titles, descriptions and pictures come from the built pages.
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -63,6 +64,9 @@ export function readList(html, data) {
   return link && { name: link[2][0].toUpperCase() + link[2].slice(1), address: `${data.site}/${link[1]}` };
 }
 
+// Quarto adds this style sheet to every page. The only icon on the site, on the button that copies code, is drawn as a picture.
+export const dropIcons = html => html.replace(/<link href="[^"]*site_libs\/bootstrap\/bootstrap-icons\.css" rel="stylesheet">\n?/, '');
+
 const MARK = '<script type="application/ld+json" id="about-this-page">';
 export function addToHead(html, things) {
   const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': things }).replace(/</g, '\\u003c');
@@ -75,6 +79,11 @@ export function finish(folder, data) {
   const map = join(folder, 'sitemap.xml'), before = readFileSync(map, 'utf8');
   const after = tidySitemap(before, address => address.startsWith(data.site + '/') && existsSync(file(address)) && readHead(readFileSync(file(address), 'utf8')).hidden);
   writeFileSync(map, after);
+  let lighter = 0;
+  for (const name of readdirSync(folder, { recursive: true }).filter(n => n.endsWith('.html') && !n.startsWith('site_libs'))) {
+    const path = join(folder, name), html = readFileSync(path, 'utf8'), without = dropIcons(html);
+    if (without !== html) { writeFileSync(path, without); lighter += 1; }
+  }
   for (const tool of data.apps) {
     const path = join(folder, tool, 'index.html');
     if (!existsSync(path)) throw new Error(`The tool ${tool} is in tools/site-data.json but has no page in ${folder}`);
@@ -94,11 +103,11 @@ export function finish(folder, data) {
     trails += 1;
   }
   const count = text => (text.match(/<url>/g) ?? []).length;
-  return { listed: count(after), leftOut: count(before) - count(after), tools: data.apps.length, datasets: Object.keys(data.datasets).length, trails };
+  return { listed: count(after), leftOut: count(before) - count(after), tools: data.apps.length, datasets: Object.keys(data.datasets).length, trails, lighter };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const data = JSON.parse(readFileSync(new URL('site-data.json', import.meta.url), 'utf8'));
   const done = finish(process.argv[2] ?? '_site', data);
-  console.log(`Sitemap: ${done.listed} pages listed, ${done.leftOut} left out. Structured data: ${done.tools} tools, ${done.datasets} data sets, ${done.trails} project pages with a trail.`);
+  console.log(`Sitemap: ${done.listed} pages listed, ${done.leftOut} left out. Structured data: ${done.tools} tools, ${done.datasets} data sets, ${done.trails} project pages with a trail. ${done.lighter} pages no longer ask for the icon style sheet.`);
 }

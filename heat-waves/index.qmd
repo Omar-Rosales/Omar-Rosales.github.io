@@ -26,15 +26,16 @@ include-in-header:
 <section class="sheet" aria-labelledby="h-county">
 <h2 id="h-county"><label for="county">Find a county</label></h2>
 <div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County name or ZIP code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
-<p class="answer" id="answer" role="status"></p>
-<p id="records"></p>
+<!-- The hidden text holds the room that the first answer takes, so the page does not jump when the numbers arrive. The page replaces it. -->
+<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true">Harris County now has <b>13 days</b> in a heat wave in an average summer. From 1979 to 1998 it had <b>2</b>.</span></p>
+<p id="records"><span class="hold" aria-hidden="true">The summer of 2026 had 17. The most was 58, in 2023.</span></p>
 <table class="weeks">
-<thead><tr id="spans"><th scope="col">An average summer</th><th scope="col"></th><th scope="col"></th></tr></thead>
+<thead><tr id="spans"><th scope="col">An average summer</th><th scope="col"><span class="hold" aria-hidden="true">1979 to 1998</span></th><th scope="col"><span class="hold" aria-hidden="true">2007 to 2026</span></th></tr></thead>
 <tbody id="numbers">
-<tr data-measure="days"><th scope="row">Days in a heat wave</th><td>&nbsp;</td><td></td></tr>
-<tr data-measure="waves"><th scope="row">Heat waves</th><td>&nbsp;</td><td></td></tr>
-<tr data-measure="night"><th scope="row">Hot nights</th><td>&nbsp;</td><td></td></tr>
-<tr data-measure="over-100"><th scope="row">Days that felt like 100&nbsp;°F or more</th><td>&nbsp;</td><td></td></tr>
+<tr data-measure="days"><th scope="row">Days in a heat wave</th><td><span class="hold" aria-hidden="true">2.5</span></td><td><span class="hold" aria-hidden="true">12.9</span></td></tr>
+<tr data-measure="waves"><th scope="row">Heat waves</th><td><span class="hold" aria-hidden="true">0.8</span></td><td><span class="hold" aria-hidden="true">2.5</span></td></tr>
+<tr data-measure="night"><th scope="row">Hot nights</th><td><span class="hold" aria-hidden="true">1.6</span></td><td><span class="hold" aria-hidden="true">16.9</span></td></tr>
+<tr data-measure="over-100"><th scope="row">Days that felt like 100&nbsp;°F or more</th><td><span class="hold" aria-hidden="true">63.3</span></td><td><span class="hold" aria-hidden="true">82.2</span></td></tr>
 </tbody>
 </table>
 </section>

@@ -28,6 +28,13 @@ $code-bg: #f4f2fb;
 $enable-smooth-scroll: false;
 
 /*-- scss:rules --*/
+// Text that only holds room until a tool has its first answer, so the page does not jump while it loads. The tool replaces it.
+.hold { visibility: hidden; }
+
+// The button that copies code draws its icon as a picture. Without this line the browser still fetched the whole icon font
+// for it, 180 kB on every page with code.
+.code-copy-button > .bi::before { font-family: inherit !important; }
+
 @font-face { font-family: "Funnel Display"; src: url("assets/fonts/funnel-display.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
 @font-face { font-family: "Funnel Sans"; src: url("assets/fonts/funnel-sans.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
 

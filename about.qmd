@@ -22,7 +22,7 @@ listing:
 <header class="quarto-title-block phead me"><div class="wrap">
 <div><h1><span class="keep">From health education</span> to health data</h1>
 <p class="lede">I’m Omar Rosales, a biomedical informatician and epidemiologist in the Denver area. I take health data while it is still messy and get it ready for the people who make decisions with it.</p></div>
-<img class="bigportrait" src="assets/img/omar-rosales.jpg" width="320" height="370" alt="Portrait of Omar Rosales">
+<img class="bigportrait" src="assets/img/omar-rosales.jpg" width="320" height="370" fetchpriority="high" alt="Portrait of Omar Rosales">
 </div></header>
 ```
 

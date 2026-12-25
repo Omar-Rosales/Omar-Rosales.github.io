@@ -28,7 +28,7 @@ include-in-header:
 <div class="maker" id="maker">
 <section class="sheet" aria-labelledby="h-data">
 <h2 id="h-data">Tus datos</h2>
-<div class="say" id="say" role="status"></div>
+<div class="say" id="say" role="status"><p class="hold" aria-hidden="true">Este es un ejemplo con el cáncer colorrectal en los registros SEER de Estados Unidos. Trae tus propias tasas para reemplazarlo.</p></div>
 <div class="ways">
 <button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Pegar una tabla</button>
 <button type="button" id="open">Abrir archivos</button><input type="file" id="file" multiple accept=".txt,.csv,.tsv,text/csv,text/plain" hidden aria-label="Archivos con tasas o con resultados del programa del NCI">

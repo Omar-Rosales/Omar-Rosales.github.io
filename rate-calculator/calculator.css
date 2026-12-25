@@ -67,6 +67,10 @@
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-bottom: 10px; } #quarto-content .top h2 { margin: 0; }
 .top .chips { gap: 6px; } .top .chips button { min-height: 38px; padding: 0 14px; font-size: .93rem; }
 .setline { margin: 0; max-width: 60ch; font-size: .97rem; line-height: 1.5; color: #e5e0f6; }
+/* Until the first chart is drawn, its box already has the height of the example, so nothing below it jumps.
+   The chart has a tall shape where its column is narrow and a short one where it is wide. */
+#forest:empty { min-height: 377px; }
+@media (max-width: 620px), (min-width: 861px) and (max-width: 1180px) { #forest:empty { min-height: 528px; } }
 .settings { margin-top: 2px; }
 .settings summary { display: inline-block; padding: 8px 0; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--bright); text-decoration-thickness: 2px; text-underline-offset: 4px; list-style: none; }
 .settings summary::-webkit-details-marker { display: none; }

@@ -19,6 +19,7 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | What search engines are told about me (job title, degrees, profiles elsewhere) | `assets/identity.html` |
 | What search engines are told about each tool and data set | `tools/site-data.json`. A new tool has to be added there |
 | The notice to Bing and other search engines when a page changes | `tools/tell_search_engines.mjs`. The file with the long name of letters and digits at the top level is its key, and it has to stay |
+| Hidden text that holds the room for a tool's first answer, so the page does not jump while it loads | The `hold` spans near the top of each tool's `index.qmd`. When a tool's first place or wording changes, change that text too |
 | The picture on the About page | `data/timeline.yml` for jobs and degrees. Papers are added by themselves |
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | The rate calculator | the folder `rate-calculator/`, described below |
