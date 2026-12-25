@@ -13,7 +13,7 @@ html-math-method: plain
 </div>
 <nav class="wrap toolindex" aria-label="All tools">
 <div><h2>Add to your data</h2><ul><li><a href="heat-waves/index.html">Heat wave finder</a></li><li><a href="smoke-days/index.html">Smoke day finder</a></li><li><a href="light-at-night/index.html">Light at night finder</a></li><li><a href="deprivation-index/index.html">Deprivation index</a></li><li><a href="drive-times/index.html">Drive time finder</a></li><li><a href="tract-converter/index.html">Census tract converter</a></li></ul></div>
-<div><h2>Work with your numbers</h2><ul><li><a href="rate-calculator/index.html">Rate calculator</a></li><li><a href="trend-charts/index.html">Joinpoint trend chart maker</a></li><li><a href="hot-spots/index.html">Hot spot tracker</a></li></ul></div>
+<div><h2>Work with your numbers</h2><ul><li><a href="rate-calculator/index.html">Rate calculator</a></li><li><a href="sir-calculator/index.html">SIR calculator</a></li><li><a href="trend-charts/index.html">Joinpoint trend chart maker</a></li><li><a href="hot-spots/index.html">Hot spot tracker</a></li></ul></div>
 <div><h2>Look ahead</h2><ul><li><a href="flu-forecast/index.html">Flu forecast</a></li></ul><h2 lang="es">En español</h2><ul lang="es"><li><a href="indice-de-marginacion/index.html" hreflang="es">Índice de marginación</a></li><li><a href="calculadora-de-tasas/index.html" hreflang="es">Calculadora de tasas</a></li><li><a href="graficas-de-tendencias/index.html" hreflang="es">Gráficas joinpoint</a></li></ul></div>
 <div><h2>Data and code</h2><ul><li><a href="#data">Data to download</a></li><li><a href="#code">Python code</a></li><li><a href="#reuse">Licenses</a></li><li><a href="checks.html">How the tools are checked</a></li><li><a href="inspections.html#sheet">Inspection sheet for each tool</a></li><li><a href="kpis.html#scorecard">The scorecard of this site</a></li></ul></div>
 </nav></header>
@@ -96,6 +96,18 @@ html-math-method: plain
 </div>
 <div class="go"><p class="actions"><a class="btn-main" href="rate-calculator/index.html">Open the calculator</a><a class="btn-line" href="calculadora-de-tasas/index.html" hreflang="es" lang="es">En español</a></p>
 <p class="made"><a href="projects/rate-calculator.html">How it was made</a></p></div>
+</section>
+<section aria-labelledby="t-sir">
+<div class="say">
+<h3 id="t-sir">SIR calculator</h3>
+<p>Standardized incidence and mortality ratios, which compare the cases observed in a group with the number expected from reference rates.</p>
+<dl><div><dt>You provide</dt><dd>Observed cases and populations by age group, with reference rates, reference counts or expected cases</dd></div><div><dt>You receive</dt><dd>The ratio for each group with an exact confidence interval, a p-value, a chart, and a warning when a count is too small to publish</dd></div></dl>
+</div>
+<div class="picture">
+{{< include templates/sir-chart.html >}}
+</div>
+<div class="go"><p class="actions"><a class="btn-main" href="sir-calculator/index.html">Open the SIR calculator</a></p>
+<p class="made"><a href="projects/sir-calculator.html">How it was made</a></p></div>
 </section>
 <section aria-labelledby="t-trends">
 <div class="say">
@@ -187,6 +199,7 @@ html-math-method: plain
 <li><div><h3><code>drive_times.py</code></h3></div><div><p>Adds the drive to the closest cancer center to a table of places and years, counting only the centers that were designated by then.</p><p class="links"><a class="more" href="drive-times/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/drive-times/drive_times.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>tract_converter.py</code></h3></div><div><p>Converts a table from the census tracts of 2000, 2010 or 2020 to those of another census, or assigns the new tract to each row of a list.</p><p class="links"><a class="more" href="tract-converter/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/tract-converter/tract_converter.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>age_adjusted_rates.py</code></h3></div><div><p>Age-adjusted rates with gamma confidence intervals, for a pandas table of any size.</p><p class="links"><a class="more" href="rate-calculator/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/rate-calculator/age_adjusted_rates.py">Code on GitHub</a></p></div></li>
+<li><div><h3><code>sir_calculator.py</code></h3></div><div><p>Standardized incidence and mortality ratios for a pandas table, with exact, mid-P and approximate confidence intervals.</p><p class="links"><a class="more" href="sir-calculator/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/sir-calculator/sir_calculator.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>trend_charts.py</code></h3></div><div><p>Joinpoint regression on a pandas table. It estimates the years in which a trend changed, reports the annual percent change and draws the chart.</p><p class="links"><a class="more" href="trend-charts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/trend-charts/trend_charts.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>hot_spots.py</code></h3></div><div><p>Identifies hot and cold spots in a table of places and years, and assigns each place one of 17 patterns.</p><p class="links"><a class="more" href="hot-spots/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/hot-spots/hot_spots.py">Code on GitHub</a></p></div></li>
 <li lang="es"><div><h3><code>indice_marginacion.py</code></h3></div><div><p>Agrega el índice de marginación a una tabla con claves de municipio, localidad o AGEB.</p><p class="links"><a class="more" href="indice-de-marginacion/index.html#lo-mismo-en-python">Cómo se usa</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/indice-de-marginacion/indice_marginacion.py">Código en GitHub</a></p></div></li>

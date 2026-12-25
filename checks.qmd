@@ -54,6 +54,17 @@ It also reproduces all five confidence intervals of the 1997 paper that introduc
 
 ::: {.job}
 ::: {.when}
+[SIR calculator](projects/sir-calculator.qmd#how-it-was-checked)
+:::
+::: {.what}
+### The worked example in CDC's guidelines
+
+It also reproduces a textbook example of a standardized mortality ratio to six decimals, and its exact limits match a published table of Poisson limits at the 95% and 99% levels. The page and the Python version agree to nine digits on 252 confidence limits and 168 p-values.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Deprivation index](projects/deprivation-index.qmd#how-it-was-checked)
 :::
 ::: {.what}

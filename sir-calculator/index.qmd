@@ -1,0 +1,184 @@
+---
+pagetitle: "SIR calculator, standardized incidence and mortality ratios"
+description: "Paste observed cases, populations and reference rates to obtain standardized incidence or mortality ratios with exact confidence intervals. The tool is free, and your data stays in your browser."
+image: ../assets/img/sir-calculator-card.png
+image-alt: "SIR calculator, with a chart of standardized incidence ratios and confidence intervals for three example counties."
+html-math-method: plain
+css: [../rate-calculator/calculator.css, sir.css]
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+      <link rel="modulepreload" href="words.js"><link rel="modulepreload" href="sir.js"><link rel="modulepreload" href="table.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea calcband"><div class="wrap">
+<div class="calchead">
+<h1>SIR calculator</h1>
+<div><p class="lede">Paste observed cases, populations and reference rates to obtain standardized incidence or mortality ratios with exact confidence intervals.</p></div>
+</div>
+<noscript><p class="lede">The calculator needs JavaScript, which is turned off in this browser.</p></noscript>
+
+<div class="calc" id="calc">
+<section class="sheet" aria-labelledby="h-data">
+<h2 id="h-data">Your data</h2>
+<div class="say" id="say" role="status"><p class="hold" aria-hidden="true">This example uses three fictional counties. Paste your own table to replace it.</p></div>
+
+<div class="ways">
+<button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Paste a table</button>
+<button type="button" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden aria-label="CSV file">
+<button type="button" id="example">Show the example</button>
+</div>
+<div class="paste" id="drawer" hidden>
+<label for="paste">Paste the cells here</label>
+<textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="County&#9;Age&#9;Observed&#9;Population&#9;Reference rate&#10;Adams&#9;40-49&#9;12&#9;34,567&#9;0.0011&#10;Adams&#9;50-59&#9;19&#9;33,210&#9;0.0068"></textarea>
+<p class="help" id="paste-help">Copy them from Excel, SEER*Stat or any table. The table needs the observed cases and a reference, which can be rates, reference cases with their population, or expected cases.</p>
+</div>
+<p class="help">Nothing is uploaded. Your numbers stay in this browser.</p>
+
+<details class="strata" id="strata"><summary>See the expected cases by stratum</summary><div id="stratabox"></div></details>
+</section>
+
+<section class="out" aria-labelledby="h-out">
+<div class="top"><h2 id="h-out">Results</h2><div class="chips" id="sort" role="group" aria-label="Order of the groups"><button type="button" value="" aria-pressed="true">As entered</button><button type="button" value="high" aria-pressed="false">Highest first</button><button type="button" value="low" aria-pressed="false">Lowest first</button></div></div>
+<p class="setline" id="setline"><span class="hold" aria-hidden="true">SIR with 95% confidence intervals from exact Poisson limits (Garwood, 1936). Observed counts under 16 are flagged.</span></p>
+<details class="settings" id="settings"><summary>Change the settings</summary>
+<div class="fields">
+<p><label for="o-method">Interval method</label><select id="o-method"><option value="exact">Exact Poisson, Garwood</option><option value="midp">Mid-P exact</option><option value="byar">Byar’s approximation</option><option value="root">Square root, as in CDC’s guidelines</option></select></p>
+<p><label for="o-level">Confidence level</label><select id="o-level"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></p>
+<p><label for="o-rule">Flag small counts</label><select id="o-rule"><option value="uscs">Under 16, cancer statistics</option><option value="medicare">1 to 10, Medicare data</option><option value="wonder">1 to 9, CDC WONDER</option><option value="five">Under 5</option><option value="own">Another limit</option><option value="none">Do not flag</option></select></p>
+<p id="ownbox" hidden><label for="o-own">Flag counts from 1 to</label><input id="o-own" inputmode="numeric" autocomplete="off" value="5"></p>
+<p><label for="o-hundred">Show the ratio as</label><select id="o-hundred"><option value="1">SIR, where 1 is as expected</option><option value="100">SIR × 100, where 100 is as expected</option></select></p>
+<p id="perbox"><label for="o-per">Reference rates are per</label><select id="o-per"><option value="auto">Work it out from the table</option><option value="1">1 person</option><option value="1000">1,000 people</option><option value="10000">10,000 people</option><option value="100000">100,000 people</option><option value="1000000">1,000,000 people</option></select></p>
+</div></details>
+
+<p class="key"><span><i class="dot"></i><span id="key-level">SIR and 95% interval</span></span><span><i class="one"></i>As expected</span></p>
+<div class="rates" id="forest"></div>
+<div class="notes" id="notes"></div>
+
+<div class="take" id="take">
+<p class="hide" id="hidebox"><label><input type="checkbox" id="hide" checked> Leave out the numbers of flagged groups</label></p>
+<p class="actions"><button type="button" class="btn-main" id="copy">Copy the table</button><button type="button" class="btn-line" id="save">Download CSV</button></p>
+<div class="cite"><h3>For your methods section</h3><p id="methods"></p><button type="button" class="plainbtn" id="copymethods">Copy this text</button></div>
+</div>
+<p class="sr" id="live" role="status"></p>
+</section>
+</div>
+</div></header>
+<script type="module" src="page.js"></script>
+```
+
+## What an SIR measures
+
+A standardized incidence ratio compares the number of cases observed in a group with the number that would be expected if the group had the rates of a reference population, age group by age group. A ratio of 1 means that the group had as many cases as expected. A ratio of 1.4 means 40% more cases than expected, and a ratio of 0.8 means 20% fewer. For deaths the same quantity is called a standardized mortality ratio, and the calculation is identical.
+
+The method is known as indirect standardization. It is the usual choice for small populations, such as a county, a census tract, a cohort of workers or the patients of one clinic, because it needs only the total number of cases in the group. Direct age adjustment needs a stable rate in every age group, which a small population cannot provide. For direct adjustment, use the [age-adjusted rate calculator](../rate-calculator/index.qmd).
+
+In the example, Alder has 650 observed cases against 656 expected, and its interval contains 1. Birch has 40% more cases than expected, and its interval lies entirely above 1. Dogwood has 4 cases, which is too few to publish under most data use agreements, so the page flags it.
+
+## Getting your table ready
+
+- Use one row for each stratum of each group. A stratum is usually an age group, and it can also combine age with sex, race or calendar period.
+- Give the observed cases and the population or person-years of the study group in every row. Keep the rows with 0 cases, because their population still contributes expected cases.
+- Give the reference in one of three ways. The first is a column of reference rates. The second is two columns with the cases and the population of the reference, from which the page calculates the rates. The third is a column of expected cases that you have already calculated, in which case no population is needed.
+- Add a column for the county, cohort or period if the table holds several groups. The page returns one ratio for each.
+- The reference rates must cover the same strata, the same years and the same case definition as the observed cases.
+
+The page identifies the columns from their titles, such as Observed, Population, Reference rate, Reference cases, Reference population and Expected. Rows labeled as totals are excluded, and the page reports how many it left out.
+
+## How the numbers are worked out
+
+The expected number of cases is the sum over the strata of the study population in each stratum multiplied by the reference rate of that stratum. The SIR is the observed number divided by the expected number.
+
+The confidence interval treats the observed count as a Poisson variable and the expected count as fixed. Four methods are available in the settings.
+
+- **Exact Poisson.** The limits of Garwood (1936), calculated from the chi-square distribution as Liddell (1984) and Ulm (1990) describe for the standardized mortality ratio. This is the default, and its coverage is never below the stated level.
+- **Mid-P exact.** A less conservative exact method that counts only half of the probability of the observed count in each tail. Its intervals are slightly narrower.
+- **Byar’s approximation.** The formula in Breslow and Day (1987), which stays within 1% of the exact limits for counts of 10 or more.
+- **Square root approximation.** The formula of Vandenbroucke (1982), which is the one in [CDC’s guidelines](https://www.cdc.gov/cancer-environment/php/guidelines/statistical-considerations.html) for examining unusual patterns of cancer. Its upper limit falls below the exact one by up to 7% at a count of 10 and by up to 4% at a count of 20, so it is suitable only for large counts.
+
+The p-value is two-sided and exact. It is twice the smaller of the two Poisson tail probabilities, which keeps it consistent with the exact interval, so the interval excludes 1 whenever the p-value is below the corresponding level. With the mid-P method the p-value is the mid-P version.
+
+## When a count is too small
+
+A ratio based on a few cases is unstable, and a small count can make individuals identifiable. The page flags groups by their observed count, with the same thresholds as the rate calculator. [U.S. Cancer Statistics](https://www.cdc.gov/united-states-cancer-statistics/technical-notes/suppression.html) suppresses counts under 16, [Medicare data](https://resdac.org/node/1506) may not show counts from 1 to 10, and [CDC WONDER](https://wonder.cdc.gov/wonder/help/ucd-expanded.html) suppresses 1 to 9 deaths. Your data use agreement may be stricter, and it takes precedence.
+
+The page also reports when a group has fewer than 1 expected case, because a ratio with so small a denominator changes greatly with a single case.
+
+## What an SIR cannot tell you
+
+- **It does not compare two study groups with each other.** Each ratio is weighted by the age structure of its own group. Two SIRs can be compared directly only when the groups have similar age structures. To compare groups, use directly adjusted rates.
+- **It treats the reference rates as exact.** That is reasonable when the reference is a state or a country. When the reference is small, the expected count has its own uncertainty and the true interval is wider.
+- **It is biased toward 1 when the study group is a large part of the reference.** A county that holds a third of a state’s population contributes a third of the state’s rate. Where possible, exclude the study group from the reference. The page warns when the study population exceeds 20% of the reference population.
+- **A ratio above 1 is not evidence of a cause.** Screening, diagnostic practice, migration and the completeness of the registry all change the observed count. When many ratios are calculated, about 1 in 20 will fall outside a 95% interval by chance alone.
+- **The populations must match the cases.** Errors in small-area population estimates between censuses go directly into the expected count.
+
+## I can fit this to your data {#adapt}
+
+The page is designed for a single pasted table. For larger needs, I can adapt it to your study or your registry in the following ways.
+
+- **Many tables at once.** Every county, cancer site and period in one run, with the reference rates built in.
+- **Other designs.** Cohorts with person-years by age and calendar period, or expected counts from a regression model.
+- **Your rules.** The suppression threshold that your registry uses, and charts in the style of your reports.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=SIR%20calculator) with a brief description of your study. Please leave patient data out of the message.
+
+## The same thing in Python
+
+The page has a matching Python version that works on a pandas table and returns the same results.
+
+```python
+import pandas as pd
+from sir_calculator import sir
+
+# The table has the columns county, age, observed, population and reference_rate
+counts = pd.read_csv("counts.csv")
+sir(counts, by="county", reference_rate="reference_rate", per=100000)
+```
+
+<details class="code">
+<summary>Show the whole module</summary>
+
+```{.python filename="sir_calculator.py"}
+{{< include sir_calculator.py >}}
+```
+
+</details>
+
+## How it was checked
+
+- It reproduces the worked example in [CDC’s guidelines](https://www.cdc.gov/cancer-environment/php/guidelines/statistical-considerations.html), with 650 observed cases, 656 expected, an SIR of 0.99 and an interval from 0.92 to 1.07.
+- It reproduces Bland’s example of cirrhosis deaths among male doctors as [StatsDirect prints it](https://statsdirect.co.uk/help/rates/smr.htm), with 4.4966 expected deaths, a ratio of 3.113463 and exact limits of 1.702159 and 5.223862.
+- Its exact limits match a [published table of Poisson limits](https://faculty.washington.edu/heagerty/Books/Biostatistics/TABLES/Poisson/index.html) at the 95% and 99% levels for 10 counts from 0 to 100.
+- The page and the Python version, which uses SciPy, agree to nine digits on 252 confidence limits, 168 p-values and 71 groups in 24 random tables.
+
+This is an independent tool and not a product of the CDC or the National Cancer Institute.
+
+## Sources
+
+::: {.sources}
+- Garwood F. [Fiducial limits for the Poisson distribution](https://doi.org/10.1093/biomet/28.3-4.437). *Biometrika.* 1936;28(3-4):437-442.
+- Liddell FD. [Simple exact analysis of the standardised mortality ratio](https://doi.org/10.1136/jech.38.1.85). *J Epidemiol Community Health.* 1984;38(1):85-88.
+- Ulm K. [A simple method to calculate the confidence interval of a standardized mortality ratio (SMR)](https://doi.org/10.1093/oxfordjournals.aje.a115507). *Am J Epidemiol.* 1990;131(2):373-375.
+- Vandenbroucke JP. A shortcut method for calculating the 95 percent confidence interval of the standardized mortality ratio. *Am J Epidemiol.* 1982;115(2):303-304.
+- Breslow NE, Day NE. *Statistical Methods in Cancer Research. Volume II, The Design and Analysis of Cohort Studies.* IARC Scientific Publications No. 82. International Agency for Research on Cancer; 1987.
+- CDC and ATSDR. [Guidelines for Examining Unusual Patterns of Cancer and Environmental Concerns, Appendix A](https://www.cdc.gov/cancer-environment/php/guidelines/statistical-considerations.html). 2022.
+:::
+
+## Cite this tool {#cite}
+
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the method, which is listed under [Sources](#sources).
+
+You may use, modify and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), which requires that you keep the copyright notice.
+
+```{=html}
+<div class="citing" data-title="SIR calculator" data-path="sir-calculator/" data-year="2026" data-key="rosales-sir-calculator">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. SIR calculator. 2026. https://omar-rosales.github.io/sir-calculator/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the SIR calculator used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

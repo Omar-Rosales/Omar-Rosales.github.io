@@ -13,7 +13,7 @@ test('each tool holds the room for its first answer', () => {
     assert.match(page, /<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true">\S/, tool);
     assert.match(page, /<p id="records"><span class="hold" aria-hidden="true">[^<]/, tool);
   }
-  for (const tool of ['trend-charts', 'graficas-de-tendencias', 'rate-calculator', 'calculadora-de-tasas'])
+  for (const tool of ['trend-charts', 'graficas-de-tendencias', 'rate-calculator', 'calculadora-de-tasas', 'sir-calculator'])
     assert.match(read(`${tool}/index.qmd`), /<div class="say" id="say" role="status"><p class="hold" aria-hidden="true">[^<]/, tool);
   assert.match(read('styles/site.scss'), /^\.hold \{ visibility: hidden; \}$/m);
   assert.match(read('trend-charts/charts.css'), /#drawing:empty \{ aspect-ratio:/);

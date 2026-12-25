@@ -1,0 +1,11 @@
+/* What the SIR calculator adds to the styles of the rate calculator */
+.strata { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.strata summary { font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.strata .which { margin: 12px 0 0; } .strata select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid #9aa6ba; border-radius: 10px; background: #fff; font: inherit; color: inherit; }
+.strata table { width: 100%; margin-top: 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .93rem; }
+.strata th, .strata td { padding: 3px 0 3px 8px; text-align: right; line-height: 1.35; } .strata th:first-child { padding-left: 0; text-align: left; font-weight: 400; }
+.strata thead th { padding-bottom: 6px; color: var(--soft); font-size: .86rem; font-weight: 400; vertical-align: bottom; }
+.strata tfoot th, .strata tfoot td { padding-top: 8px; border-top: 1px solid var(--rule); font-weight: 700; }
+#forest:empty { min-height: 300px; }
+@media (max-width: 620px), (min-width: 861px) and (max-width: 1180px) { #forest:empty { min-height: 396px; } }
+@media (max-width: 480px) { .strata select { font-size: 16px; } .strata table { font-size: .86rem; } }

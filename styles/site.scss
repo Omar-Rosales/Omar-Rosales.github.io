@@ -405,6 +405,9 @@ main .dots a:hover i { background: #fff; }
 .rates .flag .iv { background: repeating-linear-gradient(90deg, #8792a5 0 5px, transparent 5px 9px); border-radius: 0; }
 .rates .flag .dot { background: #8792a5; } .rates .flag .rate { color: var(--haze); }
 .rates .none .what { grid-column: 1 / -1; } .rates .none .plot, .rates .none .num { display: none; }
+// The line where a ratio is as expected, in the SIR calculator
+.rates .plot .one { left: calc(var(--o) * 1%); top: 8px; bottom: 8px; width: 2px; margin-left: -1px; border-radius: 2px; background: #ffffff8c; transition: none; }
+.key .one { width: 2px; height: 16px; border-radius: 2px; background: #ffffff8c; }
 .rates .axis { margin-top: 8px; font-size: .9rem; color: var(--haze); font-variant-numeric: tabular-nums; } .rates .axis:first-child { margin: 0 0 4px; }
 .rates .axis > div { grid-column: 2; position: relative; height: 1.5em; }
 .rates .axis span { position: absolute; left: calc(var(--t) * 1%); transform: translateX(-50%); }

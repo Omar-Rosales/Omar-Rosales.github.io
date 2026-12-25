@@ -5,6 +5,7 @@ format:
       - ../templates/title-block.html
       - ../templates/map.html
       - ../templates/rate-chart.html
+      - ../templates/sir-chart.html
       - ../templates/trend-chart.html
       - ../templates/heat-maps.html
       - ../templates/flu-chart.html

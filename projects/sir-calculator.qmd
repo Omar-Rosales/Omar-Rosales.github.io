@@ -1,0 +1,48 @@
+---
+title: "SIR calculator"
+pagetitle: "SIR calculator, how it was made"
+short: "SIR calculator"
+description: "A free web tool, with a matching Python version, for standardized incidence and mortality ratios with exact confidence intervals."
+order: 0.05
+tool: true
+sir-chart: true
+live: "sir-calculator/index.html"
+live-label: "Open the SIR calculator"
+image: ../assets/img/sir-calculator-card.png
+image-alt: "SIR calculator, with a chart of standardized incidence ratios and confidence intervals for three example counties."
+place: "Any place with case counts"
+themes: [Informatics, Registries]
+data: "Observed cases, populations and reference rates that you bring"
+methods: "Indirect standardization, exact Poisson confidence intervals, mid-P and approximate intervals, small-count suppression"
+tools: "Python, pandas, SciPy, JavaScript"
+---
+
+## Why it is useful
+
+When residents ask whether their community has more cancer than it should, the usual answer is a standardized incidence ratio, which compares the cases observed with the number expected from the rates of a larger population. Registries, health departments and cohort studies calculate it constantly, most often in a spreadsheet that someone built years ago.
+
+With this tool, you paste the table and receive the ratio for every group with a confidence interval, a p-value and a chart.
+
+## What it does
+
+- Reads tables from Excel, SEER*Stat or CDC WONDER and identifies the columns from their titles.
+- Accepts the reference as rates, as reference cases with their population, or as expected cases that are already calculated.
+- Offers four interval methods. The default is the exact Poisson interval, and the square root approximation in CDC’s guidelines is available for agencies that follow them.
+- Flags counts under 16, the suppression threshold in U.S. Cancer Statistics, with the thresholds for Medicare data and CDC WONDER in the settings.
+- Warns when a group has fewer than 1 expected case, and when the study population is a large part of the reference.
+- Returns the results as a table for Word or Excel and a sentence for your methods section.
+
+## How it works
+
+The page performs all calculations in the browser and uses no external libraries. Health data is never uploaded, because the page has no server to send it to.
+
+The Python version has the same functions for pandas tables and uses SciPy for the distributions, which makes it an independent implementation of the same formulas. Automated tests keep the two consistent. The [code is available](../sir-calculator/index.qmd#the-same-thing-in-python) on the calculator’s page.
+
+## How it was checked
+
+- It reproduces the worked example in [CDC’s guidelines](https://www.cdc.gov/cancer-environment/php/guidelines/statistical-considerations.html) for examining unusual patterns of cancer, with 650 observed cases and 656 expected.
+- It reproduces Bland’s example of cirrhosis deaths among male doctors to six decimals, as [StatsDirect prints it](https://statsdirect.co.uk/help/rates/smr.htm).
+- Its exact limits match a [published table of Poisson limits](https://faculty.washington.edu/heagerty/Books/Biostatistics/TABLES/Poisson/index.html) at the 95% and 99% levels.
+- The page and the Python version agree to nine digits on 252 confidence limits, 168 p-values and 71 groups in 24 random tables.
+
+This is an independent project and not a product of the CDC or the National Cancer Institute.
