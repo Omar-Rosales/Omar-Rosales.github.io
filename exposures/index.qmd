@@ -56,7 +56,7 @@ include-in-header:
 <p class="tick"><label><input type="checkbox" id="p-drive" checked> Drive to a cancer center</label></p>
 </fieldset>
 <div class="fields">
-<p id="daysbox"><label for="days">Count heat and smoke over</label><select id="days"><option value="30">the 30 days before the date</option><option value="90">the 90 days before the date</option><option value="365" selected>the 365 days before the date</option></select></p>
+<p id="daysbox"><label for="daily">Count heat and smoke over</label><select id="daily"><option value="30">the 30 days before the date</option><option value="90">the 90 days before the date</option><option value="365" selected>the 365 days before the date</option></select></p>
 <p id="annualbox"><label for="annual">Take the yearly measures from</label><select id="annual"><option value="before">the year before the date</option><option value="same">the year of the date</option></select></p>
 <p id="recordbox"><label for="record">Record of light at night</label><select id="record"><option value="long">Long record, 1992 to 2025, ranks only</option><option value="light">Measured light, 2012 to 2024</option></select></p>
 </div>

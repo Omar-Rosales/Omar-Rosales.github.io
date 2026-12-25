@@ -17,9 +17,9 @@ const sources = {
 };
 acsCode.set(RENAMED);
 
-const parts = () => PARTS.filter(p => $(`p-${p}`).checked), days = () => +$('days').value, annual = () => $('annual').value, record = () => $('record').value;
+const parts = () => PARTS.filter(p => $(`p-${p}`).checked), days = () => +$('daily').value, annual = () => $('annual').value, record = () => $('record').value;
 const tool = new ListTool({
-  when: 'date', options: ['days', 'annual', 'record', ...PARTS.map(p => `p-${p}`)], only: ['2020', '2010', '2000', 'zip'], file: 'list-with-exposures.csv',
+  when: 'date', options: ['daily', 'annual', 'record', ...PARTS.map(p => `p-${p}`)], only: ['2020', '2010', '2000', 'zip'], file: 'list-with-exposures.csv',
   example: 'id,tract,diagnosis_date\n1,08031001701,2019-03-14\n2,08031004107,2016-11-02\n3,08059009834,2021-07-19\n4,48201310200,2018-05-30\n5,06037207400,2020-09-08\n6,04013107500,2017-01-25',
   need: 'Every row needs a Census code or a ZIP code: 11 digits for a tract, 12 for a block group, 5 for a ZIP code. For counties, download the county file below.',
   columns: () => columns(parts(), record()),
