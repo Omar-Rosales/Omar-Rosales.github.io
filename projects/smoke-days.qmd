@@ -2,7 +2,7 @@
 title: "Smoke day finder"
 pagetitle: "Smoke day finder, how it was made"
 short: "Smoke day finder"
-description: "Which days every U.S. county and census tract was under wildfire smoke, since 2011. You can look up a place or add smoke to your own list of places and dates."
+description: "Days of wildfire smoke over every U.S. county and census tract since 2011. Look up a place or attach smoke exposure to your own list of places and dates."
 order: 0.11
 tool: true
 still: "../assets/img/smoke-days.webp"
@@ -23,27 +23,27 @@ tools: "Python, Shapely, JavaScript, GitHub Actions"
 
 ## Why it is useful
 
-Wildfire smoke travels far. In June 2023, smoke from Canada turned the sky over New York orange. To study what it does to people, you need to know which days each place was under it, and air monitors stand in only a fifth of all counties.
+Wildfire smoke travels long distances, as it did in June 2023 when smoke from Canada turned the sky over New York orange. Studying its health effects requires knowing which days each place was under smoke, yet only a fifth of all counties have an air quality monitor.
 
-NOAA's analysts have drawn the smoke that satellites see every day for years. Here those drawings are counted up for every county and census tract, so that a list of places and dates can get its smoke in a minute.
+For years, analysts at NOAA have outlined the smoke visible in satellite imagery every day. This tool tallies those outlines for every county and census tract, so that smoke exposure can be attached to a list of places and dates in about a minute.
 
 ## What it does
 
-- Shows every day of any year for any county, next to a map of its census tracts and one of the whole country.
-- Adds smoke to a list of census tracts, block groups, counties or ZIP codes with dates. It can count the day itself or the days and weeks before it, and it writes a paragraph for the methods section.
-- Marks the hot days in the same calendar, from the [heat wave finder](heat-wave-finder.qmd). Heat and smoke often come together.
-- Offers all of the data as files, with a data dictionary and a read-me.
-- Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
+- Shows every day of any year for any county, alongside a map of its census tracts and a national map.
+- Attaches smoke exposure to a list of census tracts, block groups, counties or ZIP codes with dates. It can count the day itself or the days and weeks before it, and it writes a paragraph for the methods section.
+- Marks the hot days from the [heat wave finder](heat-wave-finder.qmd) in the same calendar, because heat and smoke often occur together.
+- Provides all of the data as downloadable files, with a data dictionary and a read-me.
+- Keeps the list private, because all processing happens in the browser and the rows are never uploaded.
 - Updates itself every week.
 
 ## How it was checked
 
-- It was compared with EPA's air monitors on 2.5 million county days. Fine particles averaged 7 µg/m³ without smoke overhead, 9 under light, 13 under medium and 24 under heavy smoke.
-- Two well-known events come out where they should. New York City had heavy smoke on June 6 to 8, 2023, and Portland, Oregon, from September 9 to 18, 2020.
-- The page and the Python version are tested against each other each time the site is updated.
+- The smoke record was compared with EPA's air quality monitors on 2.5 million county days. Fine particulate matter averaged 7 µg/m³ with no smoke overhead, 9 under light smoke, 13 under medium smoke and 24 under heavy smoke.
+- Two well-known events appear where they should. New York City shows heavy smoke on June 6 to 8, 2023, and Portland, Oregon, from September 9 to 18, 2020.
+- The web page and the Python version are tested against each other every time the site is updated.
 
-You can read [more about the checks and the limits](../smoke-days/index.qmd#how-it-was-checked) on the tool's page.
+The checks and the limitations are described [in more detail](../smoke-days/index.qmd#how-it-was-checked) on the tool's page.
 
 ## What it shows
 
-The average American had 6 days of medium or heavy smoke in 2011, 28 in 2021 and 40 in 2023. It is no longer a problem of the West alone. In 2023 the smokiest counties were in Minnesota, North Dakota, Wisconsin and Michigan.
+The average American experienced 6 days of medium or heavy smoke in 2011, 28 in 2021 and 40 in 2023. Smoke is no longer a problem of the West alone, and in 2023 the smokiest counties were in Minnesota, North Dakota, Wisconsin and Michigan.

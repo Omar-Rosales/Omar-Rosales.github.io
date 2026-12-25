@@ -1,7 +1,7 @@
 ---
 title: "Planning a study after the Arkema fire"
 short: "Arkema fire"
-description: "Mapping who lives near a chemical plant that burned after Hurricane Harvey, to plan a health study."
+description: "Mapping the population near a chemical plant that burned after Hurricane Harvey, in preparation for a health study."
 order: 20
 org: "Baylor College of Medicine"
 area: "harris"
@@ -20,10 +20,10 @@ After Hurricane Harvey in 2017, a fire at the Arkema chemical plant in Crosby, T
 
 ## My part
 
-I drew and refined the study area in GIS, counted parcels and county coverage inside candidate buffer distances, and helped design distance zones to guide sampling. The maps and counts went into the protocol and the ethics review submission.
+I delineated and refined the study area in GIS, counted parcels and county coverage within candidate buffer distances, and helped design distance zones to guide sampling. The maps and counts were included in the protocol and the ethics review submission.
 
 ## Status
 
-This was planning work. Data collection had not started when it was written up, so there are no results yet.
+This was planning work, and data collection had not begun when it was documented, so there are no results to report yet.
 
 [Read the Chemical Safety Board's page on the fire](https://www.csb.gov/arkema-inc-chemical-plant-fire-/).

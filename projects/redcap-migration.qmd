@@ -1,7 +1,7 @@
 ---
-title: "Moving a clinical registry to REDCap"
+title: "Migrating a clinical registry to REDCap"
 short: "REDCap registry"
-description: "Rebuilding a legacy urologic oncology registry in REDCap without losing what the old data meant."
+description: "Rebuilding a legacy urologic oncology registry in REDCap while preserving the meaning of the original data."
 order: 3
 featured: true
 org: ""
@@ -17,18 +17,18 @@ tools: "REDCap, SQL Server"
 
 ## The problem
 
-The registry covers patients with urologic cancers seen at Baylor St. Luke's Medical Center in Houston. It lived in CAISIS, an older system that runs on SQL Server. The goal was to move it into REDCap, keep the meaning and structure of the old records, and end up with something easier to maintain and analyze.
+The registry covers patients with urologic cancers seen at Baylor St. Luke's Medical Center in Houston, and it was held in CAISIS, an older system that runs on SQL Server. The goal was to migrate it to REDCap while preserving the meaning and structure of the original records, and to end with a registry that is easier to maintain and analyze.
 
 ## My part
 
-I built and revised the patient, encounter and consent forms in REDCap, turning feedback from the clinical team into changes to fields, validation rules and branching logic. I also wrote the field-level crosswalks from CAISIS tables to REDCap variables. They record data types, where each value came from, and what to watch for on import, so they guide both the ETL code and the quality checks.
+I built and revised the patient, encounter and consent forms in REDCap, translating feedback from the clinical team into changes to fields, validation rules and branching logic. I also wrote the field-level crosswalks from CAISIS tables to REDCap variables. Each crosswalk records data types, the source of every value and the issues to watch for on import, so it guides both the ETL code and the quality checks.
 
-## Two problems worth getting right
+## Two problems that required care
 
-**Medical record numbers.** CAISIS kept one number in the patient table and others, by site, in a separate table. Treating them as separate things avoided guessing which one was primary and kept every record traceable after the move.
+**Medical record numbers.** CAISIS stored one number in the patient table and others, by site, in a separate table. Treating them as distinct identifiers avoided guessing which one was primary and kept every record traceable after the migration.
 
-**Race and ethnicity.** The old field held many near-duplicate spellings and blanks. The plan kept the raw value for audit and mapped it to controlled categories for reporting.
+**Race and ethnicity.** The original field contained many near-duplicate spellings and blank entries. The plan retained the raw value for auditing and mapped it to controlled categories for reporting.
 
-## How the move gets checked
+## How the migration is verified
 
-The pilot plan compares record counts, missing values and distributions before and after the move, so problems show up before anyone relies on the new registry.
+The pilot plan compares record counts, missing values and distributions before and after the migration, so that problems surface before anyone relies on the new registry.

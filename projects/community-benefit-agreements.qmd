@@ -1,7 +1,7 @@
 ---
 title: "Community benefit agreements and displacement"
 short: "Community benefit agreements"
-description: "Comparing neighborhoods in seven cities to see whether agreements with developers limit displacement."
+description: "Comparing neighborhoods in seven cities to assess whether agreements with developers limit displacement."
 order: 9
 org: "ACEND study, led by Washington University School of Medicine"
 area: "cities"
@@ -16,7 +16,7 @@ tools: "Python"
 
 ## The question
 
-A community benefit agreement is a deal in which a developer promises local benefits in return for community support. The ACEND study asks how far these agreements soften the effects of residential segregation on Black communities.
+A community benefit agreement is an arrangement in which a developer commits to local benefits in exchange for community support. The ACEND study asks to what extent these agreements mitigate the effects of residential segregation on Black communities.
 
 ## The design
 
@@ -24,7 +24,7 @@ The study compares census tracts covered by an agreement with similar tracts in 
 
 ## My part
 
-I work on the neighborhood data in Python, from cleaning and linking census measures to mapping and charts.
+I work on the neighborhood data in Python, from cleaning and linking census measures to producing maps and charts.
 
 ## Status
 

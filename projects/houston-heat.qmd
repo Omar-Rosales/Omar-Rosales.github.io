@@ -1,7 +1,7 @@
 ---
 title: "Extreme heat in Houston"
 short: "Houston heat"
-description: "The pilot behind the heat wave finder. It looked for heat waves on a 1 kilometer grid across the Houston area, from 1998 to 2018."
+description: "The pilot study behind the heat wave finder, which identified heat waves on a 1 kilometer grid across the Houston area from 1998 to 2018."
 order: 1.5
 featured: true
 org: "Baylor College of Medicine and Texas Children’s Hospital"
@@ -17,31 +17,31 @@ tools: "ArcGIS Pro, Python"
 
 ## Why it matters
 
-Studies of heat and health need to know how hot it was where people lived, day by day. This pilot built that measure for the Houston metropolitan area.
+Studies of heat and health depend on knowing how hot it was where people lived on each day. This pilot built that daily measure for the Houston metropolitan area.
 
 ## My part
 
-I created nearly all of this analysis myself at Baylor College of Medicine, in collaboration with researchers at Texas Children's Hospital. We presented it as a poster at the ISES-ISEE meeting in Atlanta in August 2025. In 2026 I extended the daily data to all of Texas and to the years 1995 to 2024.
+I developed nearly all of this analysis at Baylor College of Medicine, in collaboration with researchers at Texas Children's Hospital, and we presented it as a poster at the ISES-ISEE meeting in Atlanta in August 2025. In 2026 I extended the daily data to all of Texas and to the years 1995 to 2024.
 
 I am also second author on a related study of ambient heat and birth defects in 1.7\ million Houston births.
 
 ## How it works
 
-1. **Get the climate data.** Daily high and low temperatures come from Daymet on a 1\ kilometer grid, and relative humidity is estimated from them.
+1. **Obtain the climate data.** Daily maximum and minimum temperatures come from Daymet on a 1\ kilometer grid, and relative humidity is estimated from them.
 2. **Compute the heat index.** Temperature and humidity are combined into a daily heat index for every grid cell.
-3. **Set limits by season.** Each December is grouped with the following January and February. In every grid cell, the days above the 90th and 95th percentiles of that season and year are marked as extreme.
-4. **Find the heat waves.** Two or more extreme days in a row count as a heat wave. The method then measures how often heat waves happen, how long they last and how intense they are.
+3. **Set limits by season.** Each December is grouped with the following January and February, and in every grid cell the days above the 90th and 95th percentiles of that season and year are flagged as extreme.
+4. **Identify the heat waves.** Two or more consecutive extreme days count as a heat wave, and the method then measures the frequency, duration and intensity of the heat waves.
 
-The limits start fresh every year, so an extreme day is one that stood out in its own season. The counts are not made for comparing hot years with mild ones.
+Because the limits are recalculated every year, an extreme day is one that stood out within its own season, and the counts are not suited to comparing hot years with mild ones.
 
 ## What it showed
 
-The heat index varied a lot within one metro area on the same day. On June 21, 2018, it ranged from about 94 to 100\ °F, with the highest values in the north and northwest. Grouping the winter months together kept cold-season extremes from being split across two calendar years.
+The heat index varied considerably within the metropolitan area on a single day. On June 21, 2018, it ranged from about 94 to 100\ °F, with the highest values in the north and northwest. Grouping the winter months together kept cold-season extremes from being split across two calendar years.
 
 ## What came next
 
-This was preliminary work, and it led to something larger. The [heat wave finder](heat-wave-finder.qmd) is a free tool that I built from scratch with public data. It covers every county in the lower 48 states since 1979, adds hot nights, and keeps the same limit for all years, so that a hot summer can be compared with a mild one.
+This preliminary work led to a larger project. The [heat wave finder](heat-wave-finder.qmd) is a free tool that I built from scratch with public data. It covers every county in the lower 48 states since 1979, adds hot nights, and applies the same limit to all years so that a hot summer can be compared with a mild one.
 
-The finder also has a [version for census tracts](../heat-waves/tracts/index.qmd), on the 1\ kilometer grid of this pilot. There you can choose between one limit for all years and a new limit each summer, which is the rule of the pilot.
+The finder also has a [version for census tracts](../heat-waves/tracts/index.qmd) that uses the 1\ kilometer grid of this pilot. It offers a choice between one limit for all years and a new limit each summer, which is the rule that the pilot used.
 
 ![Poster from ISES-ISEE 2025, by Omar Rosales, Elyse Burgess, Jeremy Schraw and Abiodun Oluyomi](../assets/img/heat-poster.jpg){fig-alt="Conference poster titled A High-Resolution Methodological Approach for Identifying Extreme Heat Events and Heatwave Trends in the Houston Metropolitan Statistical Area, with a four-step workflow and maps of the heat index in summer and winter."}

@@ -1,6 +1,6 @@
 ---
 pagetitle: "Hot spot tracker"
-description: "Finds where high rates cluster on the map, and whether each hot spot is new, growing, steady or fading. Paste numbers by county or census tract and year. Free, and your data stays in your browser."
+description: "Identifies where high rates cluster on the map and whether each hot spot is new, intensifying, persistent or diminishing. Paste data by county or census tract and year. The tool is free, and your data stays in your browser."
 image: ../assets/img/hot-spots-card.png
 image-alt: "Map of U.S. counties with hot spots in red and orange and cold spots in blue."
 html-math-method: plain
@@ -20,7 +20,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Hot spot tracker</h1>
-<p class="lede">Where do high numbers cluster on the map, and is each cluster new, growing, steady or fading? Paste your numbers by place and year, and see.</p>
+<p class="lede">This tool shows where high values cluster on the map and whether each cluster is new, intensifying, persistent or diminishing. Paste your data by place and year to begin.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -48,7 +48,7 @@ include-in-header:
 <div class="fields">
 <p><label for="lag">Neighbors in time</label><select id="lag"><option value="0">the same year only</option><option value="1" selected>the same year and the year before</option><option value="2">the same year and the 2 years before</option></select></p>
 <p><label for="compare">High and low compared with</label><select id="compare"><option value="all">all places in all years</option><option value="year">all places in the same years</option></select></p>
-<p class="soft">With all years, you see what became higher than it used to be, but a change in the whole country makes nearly every place hot or cold. With the same years, you see what is high for its time. Counts start with the same years.</p>
+<p class="soft">A comparison with all years shows what became higher than it used to be, but a nationwide change then makes nearly every place hot or cold. A comparison within the same years shows what is high for its time, and this is the default for counts.</p>
 <p><label for="alpha">Level of the tests</label><select id="alpha"><option>0.1</option><option selected>0.05</option><option>0.01</option></select></p>
 </div>
 <p class="tick"><label><input type="checkbox" id="correct" checked> Correct for doing many tests</label></p>
@@ -76,7 +76,7 @@ include-in-header:
 <div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Name or code"><ul id="options" role="listbox" aria-label="Places" hidden></ul></div>
 <p id="placesay" role="status"></p>
 <div class="plot"><div id="place-chart" role="img" aria-label="The numbers of one place"></div><div class="tip" id="placetip" hidden></div></div>
-<p class="soft">Red years were part of a hot spot and blue ones of a cold spot. The dotted line is the typical place. Click a place on the map to see it here.</p>
+<p class="soft">Red years were part of a hot spot and blue years part of a cold spot, and the dotted line is the typical place. Select a place on the map to display it here.</p>
 </div>
 <div class="one">
 <h2>Save your results</h2>
@@ -89,15 +89,15 @@ include-in-header:
 
 <section class="rules" aria-labelledby="h-rules">
 <h2 id="h-rules">What the patterns mean</h2>
-<p>A place is hot in a year when it and its neighbors together are higher than chance would explain. These are the patterns of hot spots. Those of cold spots work the same way.</p>
+<p>A place is hot in a year when it and its neighbors together are higher than chance would explain. The patterns of hot spots are listed below, and those of cold spots are defined in the same way.</p>
 <dl>
 <dt>New</dt><dd>Hot in the last year, and never before.</dd>
 <dt>Consecutive</dt><dd>Hot in at least the last two years in a row, and never before that.</dd>
-<dt>Intensifying</dt><dd>Hot in at least 90% of the years and in the last one, and more so over time.</dd>
+<dt>Intensifying</dt><dd>Hot in at least 90% of the years, including the last, with increasing intensity over time.</dd>
 <dt>Persistent</dt><dd>Hot in at least 90% of the years, without a clear change.</dd>
-<dt>Diminishing</dt><dd>Hot in at least 90% of the years and in the last one, but less and less so.</dd>
+<dt>Diminishing</dt><dd>Hot in at least 90% of the years, including the last, with decreasing intensity over time.</dd>
 <dt>Sporadic</dt><dd>Hot in the last year, and on and off before.</dd>
-<dt>Oscillating</dt><dd>Hot in the last year, but cold in some year before.</dd>
+<dt>Oscillating</dt><dd>Hot in the last year, but cold in at least one earlier year.</dd>
 <dt>Historical</dt><dd>Hot in at least 90% of the years, but not in the last one.</dd>
 </dl>
 </section>
@@ -108,44 +108,44 @@ include-in-header:
 
 ## How it works
 
-1. **Neighbors.** Two places are neighbors when their borders touch, even in one point. An island gets the two nearest counties. The year before counts as a neighbor too, which makes the result steadier. It also means that one very high year can show up twice, in its own year and in the next one. If a year is missing from your table, the last one before it takes its place.
-2. **Hot and cold.** For every place and year, the Getis-Ord Gi* statistic asks whether the place and its neighbors are higher or lower than chance would make them. It compares them with all places in all years, or with all places in the same years.
-3. **Many tests.** With thousands of places and years, some look hot by luck. The limit is made stricter so that at most 5% of the spots found are expected to be false. With very uneven numbers, such as rates that are mostly 0, more false ones slip through.
-4. **Change.** The Mann-Kendall test looks at whether the statistic of a place rose or fell over the years.
-5. **Patterns.** Every place gets one of 17 patterns, by the rules that Esri published for the [Emerging Hot Spot Analysis](https://pro.arcgis.com/en/pro-app/latest/tool-reference/space-time-pattern-mining/learnmoreemerging.htm) of ArcGIS Pro.
+1. **Neighbors.** Two places are neighbors when their borders touch, even at a single point, and an island is assigned the two nearest counties. The preceding year also counts as a neighbor, which makes the result more stable. It also means that one very high year can appear twice, in its own year and in the next. If a year is missing from your table, the most recent earlier year takes its place.
+2. **Hot and cold.** For every place and year, the Getis-Ord Gi* statistic tests whether the place and its neighbors are higher or lower than expected by chance, relative to all places in all years or to all places in the same years.
+3. **Multiple testing.** With thousands of places and years, some appear hot by chance. The significance threshold is tightened so that at most 5% of the spots identified are expected to be false. With highly skewed data, such as rates that are mostly 0, more false positives occur.
+4. **Trend.** The Mann-Kendall test evaluates whether the statistic of a place rose or fell over the years.
+5. **Patterns.** Every place is assigned one of 17 patterns, following the rules that Esri published for the [Emerging Hot Spot Analysis](https://pro.arcgis.com/en/pro-app/latest/tool-reference/space-time-pattern-mining/learnmoreemerging.htm) of ArcGIS Pro.
 
-When you bring counts and people, the page works out the rates and steadies those of small places with an empirical Bayes smoother. Otherwise a county with 500 people would jump from very high to very low by chance.
+When you provide counts and populations, the page calculates the rates and stabilizes those of small places with an empirical Bayes smoother. Without it, a county with 500 people would swing from very high to very low by chance.
 
-Your table stays in this browser. The page only asks this website for outlines.
+Your table stays in this browser, and the page requests only the map outlines from this website.
 
 ## How it was checked
 
 - For single years, the Gi* scores are the same as those of PySAL, the standard library for spatial statistics in Python, to 14 digits.
 - The trend test gives the same as the pymannkendall library.
-- Every pattern has a test with an example made by hand from Esri’s rules.
-- The page and the Python version are tested against each other each time the site is updated.
+- Every pattern has a test with an example constructed by hand from Esri’s rules.
+- The web page and the Python version are tested against each other every time the site is updated.
 
 ## What it cannot tell you
 
-- **Why.** A hot spot shows where something clusters. It does not say what causes it.
-- **Small clusters.** The map knows counties and tracts. A cluster inside one of them stays hidden.
-- **Whether a trend is certain.** The trend test treats the years as independent. With the year before as a neighbor, two years in a row share half of their data. So even where nothing changes, it finds a trend in about 15% of places instead of 5%, and in about 25% with the 2 years before. ArcGIS works the same way. Read “intensifying” and “diminishing” with that in mind.
+- **Causes.** A hot spot shows where something clusters, but it does not explain why.
+- **Small clusters.** The map is limited to counties and tracts, so a cluster within one of them remains hidden.
+- **The certainty of a trend.** The trend test treats the years as independent, but with the preceding year as a neighbor, two consecutive years share half of their data. As a result, even where nothing changes, the test finds a trend in about 15% of places instead of 5%, and in about 25% when the 2 preceding years are included. ArcGIS behaves the same way, so “intensifying” and “diminishing” should be interpreted with that in mind.
 - **Short or small tables.** The patterns need about 10 years and 30 places.
-- **The same answer as ArcGIS in every case.** The rules are the same, but Esri does not publish every detail, such as the level of its trend test. ArcGIS also builds its neighborhoods from distances unless you choose otherwise.
+- **The same answer as ArcGIS in every case.** The rules are the same, but Esri does not publish every detail, such as the significance level of its trend test. ArcGIS also defines its neighborhoods by distance unless you choose otherwise.
 
 ## I can fit this to your map {#adapt}
 
-The page knows U.S. counties and census tracts and goes year by year. The method works on any map, so I can set it up for your study:
+The page covers U.S. counties and census tracts and works year by year. The method applies to any map, so I can adapt it to your study in the following ways.
 
 - **Another map.** ZIP codes, districts in another country or a fine grid over one city.
 - **Another step of time.** Months or weeks instead of years.
 - **Other neighbors.** Everything within 20 miles, for example, instead of the places that touch.
 
-[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Hot%20spot%20tracker) with a few lines about your study. Please leave patient data out of the message.
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Hot%20spot%20tracker) with a brief description of your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 
-Use the Python version for other maps, such as ZIP codes or places in another country. Save [hot_spots.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/hot-spots/hot_spots.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+Use the Python version for other maps, such as ZIP codes or places in another country. Save [hot_spots.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/hot-spots/hot_spots.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
 
 ```python
 import pandas as pd
@@ -174,9 +174,9 @@ This is an independent project. Esri did not make or review it. ArcGIS is a trad
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. The papers behind the method are listed under [Data and credit](#data-and-credit).
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. The papers behind the method are listed under [Data and credit](#data-and-credit).
 
-You may use, change and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). It asks you to keep the copyright notice.
+You may use, modify and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), which requires that you keep the copyright notice.
 
 ```{=html}
 <div class="citing" data-title="Hot spot tracker" data-path="hot-spots/" data-year="2026" data-key="rosales-hot-spots">

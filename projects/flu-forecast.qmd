@@ -2,7 +2,7 @@
 title: "Flu forecast"
 pagetitle: "Flu forecast, how it was made"
 short: "Flu forecast"
-description: "A forecast of flu hospital admissions for every state. It updates itself each week and shows how its earlier forecasts turned out."
+description: "A forecast of flu hospital admissions for every state, updated automatically each week, with a record of how its earlier forecasts performed."
 order: 0.3
 tool: true
 flu-chart: true
@@ -15,44 +15,44 @@ themes: [Modeling, Clinical data, Informatics]
 data: "Weekly hospital admissions and emergency visits for the flu that CDC collects from hospitals, and CDC's older records of flu-like illness, laboratory tests and hospitalization rates"
 methods: "Time series forecasting, gradient boosted trees, ridge regression, backtesting, weighted interval score"
 kpi: "Forecast error next to CDC's baseline and its combined forecast"
-kpi-use: "Every forecast is scored when the real counts arrive, and the score stays on the page, misses included. A second measure is how often the likely range held the real count, which should be 80% of the time."
+kpi-use: "Every forecast is scored when the observed counts arrive, and the score remains on the page, including the misses. A second measure is how often the likely range contained the observed count, which should be 80% of the time."
 tools: "Python, pandas, LightGBM, GitHub Actions, JavaScript"
 ---
 
 ## Why it is useful
 
-When the flu rises, hospitals need beds and staff within days. A forecast for the next few weeks gives them time to prepare, as long as it is honest about what it does not know.
+When influenza activity rises, hospitals need beds and staff within days. A forecast for the coming weeks gives them time to prepare, provided that it is candid about its uncertainty.
 
-Here every forecast comes with a likely range, and every old forecast stays on the page next to what really happened.
+Each forecast here comes with a likely range, which is an 80% prediction interval, and every past forecast remains on the page beside the counts that were later observed.
 
 ## What it does
 
 - Forecasts the number of people who will be hospitalized with the flu in each of the next four weeks, for the country, every state, DC and Puerto Rico.
-- Updates itself when CDC shares new counts. A scheduled job gets the data, makes the forecast, checks it, saves it and updates the site.
-- Lets you step back through three past seasons and see what the forecast would have said in each week.
-- Keeps score, misses included, next to CDC's own baseline and its combined forecast.
+- Updates automatically when CDC releases new counts. A scheduled job retrieves the data, produces the forecast, validates it, saves it and updates the site.
+- Lets you step back through three past seasons to see what the forecast would have shown in each week.
+- Reports its accuracy, including the misses, beside CDC's own baseline and its combined forecast.
 
 ## How it works
 
-The newest counts are usually too low, because some hospitals report late. The model first raises them by what was missing from earlier ones.
+The most recent counts are usually too low because some hospitals report late, so the model first adjusts them upward by the amount that was missing from earlier reports.
 
-Then two models learn from every state and every week from September to May since 2022 how admissions move next. One is made of boosted decision trees and the other is a linear model. The best guess is their average, and the likely range comes from how far they missed in seasons they had not seen.
+Two models then learn how admissions change from one week to the next, using every state and every week from September to May since 2022. One is a set of boosted decision trees and the other is a linear model. The point forecast is their average, and the likely range is derived from the size of their errors in seasons that they had not seen.
 
-Hospital counts by state only go back to 2022. So the models also learn from two older records of the flu in the same places. One is an estimate of the share of doctor visits that were for the flu, and the other is the hospitalization rates of CDC's FluSurv-NET sites. Each is measured against its own usual peak, so what carries over is the shape of a season.
+Because hospital counts by state go back only to 2022, the models also learn from two older records of influenza in the same places. One is an estimate of the share of outpatient visits that were for the flu, and the other is the hospitalization rate at CDC's FluSurv-NET sites. Each record is scaled to its own typical peak, so what carries over is the shape of a season.
 
-The models also use the share of emergency visits that are for the flu. People often go to an emergency room before they are admitted, so these numbers move first.
+The models also use the share of emergency department visits that are for the flu. Because patients often visit an emergency department before they are admitted, this series tends to move first.
 
-You can [read the code](../flu-forecast/index.qmd#the-code) on the forecast's page.
+The [code is available](../flu-forecast/index.qmd#the-code) on the forecast's page.
 
 ## How it was checked
 
-- The forecast was remade for 94 past weeks with only the counts that were known in each of them. An automatic test makes sure that it never looks ahead.
-- The likely range should hold the real count 80% of the time. One week ahead it held 85% of the counts, and four weeks ahead 82%. From December to February it was 79%, and most of the misses were counts above the range.
-- Emergency visits were only added after a test. Over the 39 forecast weeks for which CDC has kept them as they were known at the time, they made the error about 6% smaller, although with so few weeks the real gain could be anything from none to 12%. Temperature was tried as well and left out, because it added too little.
+- The forecast was regenerated for 94 past weeks using only the counts that were available in each of them, and an automated test confirms that it never looks ahead.
+- The likely range should contain the observed count 80% of the time. It contained 85% of the counts one week ahead and 82% four weeks ahead. From December to February the figure was 79%, and most of the misses were counts above the range.
+- Emergency department visits were added only after testing. Over the 39 forecast weeks for which CDC has preserved the data as it was known at the time, they reduced the error by about 6%, although with so few weeks the true gain could be anywhere from none to 12%. Temperature was also tested and excluded because it added too little.
 - Across the states, its error was 36% lower than that of CDC's baseline in 2023–24, 42% lower in 2024–25 and 44% lower in 2025–26.
-- Against CDC's combined forecast, which draws on the teams that take part in FluSight, its error across the states was 17% lower in 2023–24, 16% lower in 2024–25 and 20% lower in 2025–26. In the weeks of 2026–27 before launch the two were even. For the country as a whole it was ahead in the three full seasons, and CDC's was ahead in the weeks before launch.
-- The older records were added after a test as well. They made the error 13% smaller over the test weeks, and the real gain could be anything from 4% to 21%. It came in 2023–24 and 2024–25. In 2025–26 they made no clear difference.
-- Other ways to forecast were tried on the same weeks, and none did better. Ranges fitted directly with boosted trees came closest. Over all test weeks their error was 14% below that of CDC's combined forecast, where this model is 17% below. An analog method was 6% below and a pretrained time-series model (Chronos-2) 3% below, a small neural network was 7% above, and AutoTS, which searches for the best model for each state by itself, had about twice CDC's error in each of four versions.
-- These forecasts were remade afterwards, and the model was designed with these past seasons in view, the choice of the older records included. CDC's combined forecast was made live. So the comparison flatters this model. The fair test is the live forecast, which began in December 2026.
+- Compared with CDC's combined forecast, which draws on the teams that participate in FluSight, its error across the states was 17% lower in 2023–24, 16% lower in 2024–25 and 20% lower in 2025–26. In the weeks of 2026–27 before launch the two were even. At the national level it was ahead in the three full seasons, and CDC's forecast was ahead in the weeks before launch.
+- The older records were also added only after testing. They reduced the error by 13% over the test weeks, with a plausible range of 4% to 21%. The gain came in 2023–24 and 2024–25, and in 2025–26 they made no clear difference.
+- Other forecasting methods were tested on the same weeks, and none performed better. Intervals fitted directly with boosted trees came closest, with an error 14% below that of CDC's combined forecast over all test weeks, compared with 17% below for this model. An analog method was 6% below and a pretrained time-series model (Chronos-2) was 3% below, a small neural network was 7% above, and AutoTS, which searches for the best model for each state separately, had about twice CDC's error in each of four configurations.
+- These forecasts were regenerated after the fact, and the model was designed with these past seasons in view, including the choice of the older records, whereas CDC's combined forecast was produced live. The comparison therefore favors this model, and the fair test is the live forecast, which began in December 2026.
 
-This is an independent project. It is not a CDC product.
+This is an independent project and not a CDC product.

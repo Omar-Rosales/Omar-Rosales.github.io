@@ -35,26 +35,26 @@ export function scorecard({ tests, tools, checked, live, flu, smoke, heat, recor
   const heatLimit = summer ? LIMITS.heatSummer : LIMITS.heatWinter, score = flu.scores, lived = score.live;
   const inside = score.inside.reduce((sum, share) => sum + share, 0) / score.inside.length, ratio = lived ? lived.ours / lived.combined : null;
   const list = [
-    kpi('The answers are right', 'Automated tests that pass before an update', 'Counted by the job that puts the site online, at every update', 'All of them', `${count(tests)} of ${count(tests)}`, tests > 0 ? 'on' : 'off'),
-    kpi('The answers are right', 'Numbers that match published answers', 'The checks that also run in a visitor’s browser, run again at every update', 'All of them', `${same} of ${all}`, same === all ? 'on' : 'off'),
-    kpi('The answers are right', 'Tools compared with an outside source', 'A tool counts when its page says what it was compared with and how close it came', 'Every tool', `${checked} of ${tools}`, checked === tools ? 'on' : 'off'),
+    kpi('The results are correct', 'Automated tests that pass before an update', 'Counted at every update by the job that publishes the site', 'All of them', `${count(tests)} of ${count(tests)}`, tests > 0 ? 'on' : 'off'),
+    kpi('The results are correct', 'Numbers that match published results', 'The same checks that run in a visitor’s browser, repeated at every update', 'All of them', `${same} of ${all}`, same === all ? 'on' : 'off'),
+    kpi('The results are correct', 'Tools validated against an independent source', 'A tool counts when its page states what it was compared with and how closely it agreed', 'Every tool', `${checked} of ${tools}`, checked === tools ? 'on' : 'off'),
 
-    kpi('The data is current', 'Age of the newest flu counts', `Counts through ${day(flu.through)}`, `${LIMITS.flu} days or less, from October to May`, fluSeason ? days(age(flu.through)) : 'Between seasons', fluSeason ? fresh(flu.through, LIMITS.flu) : 'wait'),
-    kpi('The data is current', 'Age of the newest smoke days', `Smoke through ${day(smoke.through)}`, `${LIMITS.smoke} days or less`, days(age(smoke.through)), fresh(smoke.through, LIMITS.smoke)),
-    kpi('The data is current', 'Age of the newest heat data', `Weather through ${day(heat.through)}`, `${LIMITS.heatSummer} days or less from May to October, ${LIMITS.heatWinter} in other months`, days(age(heat.through)), fresh(heat.through, heatLimit)),
-    kpi('The data is current', 'Scheduled runs that finished', `Runs that a schedule started since ${day(record.first)}`, 'All of them', `${record.scheduledPassed} of ${record.scheduled}`, record.scheduledPassed === record.scheduled ? 'on' : 'off'),
+    kpi('The data is current', 'Age of the most recent flu counts', `Counts through ${day(flu.through)}`, `${LIMITS.flu} days or less, from October to May`, fluSeason ? days(age(flu.through)) : 'Between seasons', fluSeason ? fresh(flu.through, LIMITS.flu) : 'wait'),
+    kpi('The data is current', 'Age of the most recent smoke data', `Smoke through ${day(smoke.through)}`, `${LIMITS.smoke} days or less`, days(age(smoke.through)), fresh(smoke.through, LIMITS.smoke)),
+    kpi('The data is current', 'Age of the most recent heat data', `Weather through ${day(heat.through)}`, `${LIMITS.heatSummer} days or less from May to October, ${LIMITS.heatWinter} in other months`, days(age(heat.through)), fresh(heat.through, heatLimit)),
+    kpi('The data is current', 'Scheduled runs that completed', `Runs started by a schedule since ${day(record.first)}`, 'All of them', `${record.scheduledPassed} of ${record.scheduled}`, record.scheduledPassed === record.scheduled ? 'on' : 'off'),
 
     lived
-      ? kpi('The forecast earns its place', 'Error of the live flu forecast next to CDC’s baseline', `${count(lived.n)} live forecasts scored so far. Below 1.00 means a smaller error than the baseline`, 'Below 1.00', lived.ours.toFixed(2), lived.ours < 1 ? 'on' : 'off')
-      : kpi('The forecast earns its place', 'Error of the live flu forecast next to CDC’s baseline', 'No live forecast has been scored yet', 'Below 1.00', 'No score yet', 'wait'),
+      ? kpi('The forecast is accurate', 'Error of the live flu forecast relative to CDC’s baseline', `${count(lived.n)} live forecasts scored so far. Below 1.00 means a smaller error than the baseline`, 'Below 1.00', lived.ours.toFixed(2), lived.ours < 1 ? 'on' : 'off')
+      : kpi('The forecast is accurate', 'Error of the live flu forecast relative to CDC’s baseline', 'No live forecast has been scored yet', 'Below 1.00', 'No score yet', 'wait'),
     lived
-      ? kpi('The forecast earns its place', 'Error of the live flu forecast next to CDC’s combined forecast', `The same ${count(lived.n)} forecasts. At 1.00 the two are even`, '1.00 or less', ratio.toFixed(2), ratio <= 1 ? 'on' : 'off',
+      ? kpi('The forecast is accurate', 'Error of the live flu forecast relative to CDC’s combined forecast', `The same ${count(lived.n)} forecasts. A value of 1.00 means that the two are equal`, '1.00 or less', ratio.toFixed(2), ratio <= 1 ? 'on' : 'off',
         ratio > 1 ? `CDC’s combined forecast is ahead after ${count(lived.n)} forecasts.` : '')
-      : kpi('The forecast earns its place', 'Error of the live flu forecast next to CDC’s combined forecast', 'No live forecast has been scored yet', '1.00 or less', 'No score yet', 'wait'),
-    kpi('The forecast earns its place', 'Real counts inside the range that should hold 80% of them', `${count(score.n)} scored forecasts, past seasons included, one to four weeks ahead`, '75% to 85%', percent(inside), inside >= .75 && inside <= .85 ? 'on' : 'off'),
+      : kpi('The forecast is accurate', 'Error of the live flu forecast relative to CDC’s combined forecast', 'No live forecast has been scored yet', '1.00 or less', 'No score yet', 'wait'),
+    kpi('The forecast is accurate', 'Observed counts inside the range that should contain 80% of them', `${count(score.n)} scored forecasts, past seasons included, one to four weeks ahead`, '75% to 85%', percent(inside), inside >= .75 && inside <= .85 ? 'on' : 'off'),
 
-    kpi('Everybody can use the pages', 'Pages with an accessibility score of 100', `${audits.accessibility.tool}, audit of ${day(audits.accessibility.date)}`, 'Every page', `${audits.accessibility.at100} of ${audits.accessibility.pages}`, audits.accessibility.at100 === audits.accessibility.pages ? 'on' : 'off'),
-    kpi('Everybody can use the pages', 'Broken links inside the site', `${count(audits.links.links)} links followed, audit of ${day(audits.links.date)}`, 'None', String(audits.links.broken), audits.links.broken === 0 ? 'on' : 'off'),
+    kpi('The pages are accessible', 'Pages with an accessibility score of 100', `${audits.accessibility.tool}, audit of ${day(audits.accessibility.date)}`, 'Every page', `${audits.accessibility.at100} of ${audits.accessibility.pages}`, audits.accessibility.at100 === audits.accessibility.pages ? 'on' : 'off'),
+    kpi('The pages are accessible', 'Broken internal links', `${count(audits.links.links)} links checked, audit of ${day(audits.links.date)}`, 'None', String(audits.links.broken), audits.links.broken === 0 ? 'on' : 'off'),
   ];
   const counted = list.filter(item => item.status !== 'wait');
   return { today, list, on: counted.filter(item => item.status === 'on').length, counted: counted.length };
@@ -105,10 +105,10 @@ export function sheetHtml(lines) {
   const yes = flag => flag ? '<span class="verdict">Yes</span>' : '<span class="none">No</span>';
   return `<div class="score sheet">
 <table role="table">
-<caption>What each tool went through before it went online</caption>
-<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Tool</th><th scope="col" role="columnheader">Checks written up</th><th scope="col" role="columnheader">Automated tests</th><th scope="col" role="columnheader">Second version in Python</th><th scope="col" role="columnheader">Limits written down</th></tr></thead>
+<caption>What each tool had on file when it was published</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Tool</th><th scope="col" role="columnheader">Documented checks</th><th scope="col" role="columnheader">Automated tests</th><th scope="col" role="columnheader">Python implementation</th><th scope="col" role="columnheader">Documented limitations</th></tr></thead>
 <tbody role="rowgroup">
-${lines.map(line => `<tr role="row"><th scope="row" role="rowheader"><a href="${line.to}">${safe(line.title)}</a></th><td role="cell" data-th="Checks written up">${line.checks}</td><td role="cell" data-th="Automated tests">${line.tests}</td><td role="cell" data-th="Second version in Python" class="on">${yes(line.python)}</td><td role="cell" data-th="Limits written down" class="on">${yes(line.limits)}</td></tr>`).join('\n')}
+${lines.map(line => `<tr role="row"><th scope="row" role="rowheader"><a href="${line.to}">${safe(line.title)}</a></th><td role="cell" data-th="Documented checks">${line.checks}</td><td role="cell" data-th="Automated tests">${line.tests}</td><td role="cell" data-th="Python implementation" class="on">${yes(line.python)}</td><td role="cell" data-th="Documented limitations" class="on">${yes(line.limits)}</td></tr>`).join('\n')}
 </tbody>
 </table>
 </div>
@@ -137,7 +137,7 @@ ${record.jobs.map(line).join('\n')}
 // Two lines for the home page
 export const lineHtml = (card, record) => `<ul class="vouches pair">
 <li><h3>${card.on} of ${card.counted} KPIs on target</h3><p><a href="kpis.qmd">The site’s scorecard, and KPIs from my projects</a></p></li>
-<li><h3>Every update is inspected before it goes online</h3><p><a href="inspections.qmd">Inspections of code, data and process, with the record of ${count(record.runs)} runs</a></p></li>
+<li><h3>Every update is inspected before it is published</h3><p><a href="inspections.qmd">Inspections of code, data and process, with the record of ${count(record.runs)} runs</a></p></li>
 </ul>
 `;
 

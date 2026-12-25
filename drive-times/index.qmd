@@ -1,6 +1,6 @@
 ---
 pagetitle: "Drive time finder"
-description: "How long people in every U.S. county and census tract drive to the closest NCI-designated cancer center, for every year since 1985. Look up a place, or add drive times to your own list. Free, and your data stays in your browser."
+description: "Drive time from every U.S. county and census tract to the nearest NCI-designated cancer center, for every year since 1985. Look up a place or attach drive times to your own list. The tool is free, and your data stays in your browser."
 image: ../assets/img/drive-times-card.png
 image-alt: "Map of the United States made of dots. The areas around the cancer centers are bright. The northern Plains, much of the Mountain West and the lower Mississippi valley are dark."
 html-math-method: plain
@@ -20,7 +20,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Drive time finder</h1>
-<p class="lede">How long people drive to the closest NCI-designated cancer center, counting only the centers that were there in that year. Look up a county, or <a href="#add">add drive times to your own list</a> of places and diagnosis years.</p>
+<p class="lede">Drive time to the nearest NCI-designated cancer center, counting only the centers that held the designation in that year. Look up a county, or <a href="#add">attach drive times to your own list</a> of places and diagnosis years.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -54,14 +54,14 @@ include-in-header:
 <section class="paper" aria-label="Charts of the county">
 <div class="one">
 <h2 id="h-line">The county over the years</h2>
-<p class="soft">The average drive of its people to the closest center of each year. The thin line is the average of the country.</p>
+<p class="soft">The population-weighted average drive to the nearest center in each year. The thin line is the national average.</p>
 <div class="plot"><div id="line" role="img" aria-label="Average drive in every year"></div><div class="tip" id="linetip" hidden></div></div>
 <p class="save"><button type="button" id="saveyears">Save the picture</button><button type="button" id="savenumbers">Save the numbers</button></p>
-<ul class="changes" id="changes"></ul><p class="soft" id="nochange" hidden>The closest center has been the same since 1985 for nearly everybody in this county.</p>
+<ul class="changes" id="changes"></ul><p class="soft" id="nochange" hidden>The nearest center has been the same since 1985 for nearly all residents of this county.</p>
 </div>
 <div class="one">
 <h2 id="h-bands">How far its people live</h2>
-<p class="soft">Share of the people of this county by their drive to the closest center. The dark lines are the whole country.</p>
+<p class="soft">Share of this county’s population by drive time to the nearest center. The dark lines show the whole country.</p>
 <div class="plot"><div id="bands" role="img" aria-label="People of the county by their drive"></div></div>
 <p class="save"><button type="button" id="savesecond">Save the picture</button></p>
 </div>
@@ -69,9 +69,9 @@ include-in-header:
 
 <section class="rules" aria-labelledby="h-rules">
 <h2 id="h-rules">What the number means</h2>
-<p>It is the fastest drive from where people live to the main campus of the closest center, on today's streets and without traffic jams.</p>
-<p>Only the centers that were designated on December 31 of the chosen year count. So for somebody diagnosed in 2018, look at 2017.</p>
-<p>Designated is not the same as opened. The National Cancer Institute designates centers for their research. Many of them had treated cancer for decades before, and many good hospitals never applied.</p>
+<p>The value is the fastest drive from where people live to the main campus of the nearest center, on the current road network and without congestion.</p>
+<p>Only the centers that were designated as of December 31 of the selected year are counted, so for a patient diagnosed in 2018 the relevant year is 2017.</p>
+<p>Designation is not the same as opening. The National Cancer Institute designates centers on the basis of their research, and many of them had treated cancer for decades beforehand, while many good hospitals have never applied.</p>
 </section>
 </div>
 </div></header>
@@ -79,9 +79,9 @@ include-in-header:
 <section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
 <div class="say">
 <h2 id="h-add">Add it to your own data</h2>
-<p>Do you have patients with a place and a year of diagnosis? Paste the list here. Every row gets the drive to the closest center that was designated by then, and the name of that center.</p>
-<p>The place can be a census tract of 2000, 2010 or 2020, a block group, a county or a ZIP code. The page works out which one it is.</p>
-<p>Your list stays in this browser. The page only asks this website for the drive times of the states in it.</p>
+<p>If you have patients with a place and a year of diagnosis, paste the list here. Every row receives the drive to the nearest center that was designated by then, together with the name of that center.</p>
+<p>The place can be a census tract of 2000, 2010 or 2020, a block group, a county or a ZIP code. The page detects which one it is.</p>
+<p>Your list stays in this browser, and the page requests only the drive times for the states that it contains.</p>
 </div>
 <div class="work">
 <p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
@@ -115,7 +115,7 @@ include-in-header:
 
 ## Download the data {#download}
 
-Every zip file has the data, a data dictionary that explains every column, and a read-me. The one with the counties also has the list of centers with the time of their designation.
+Every zip file has the data, a data dictionary that explains every column, and a read-me. The county file also includes the list of centers with the dates of their designation.
 
 ```{=html}
 <ul class="files" id="files">
@@ -131,42 +131,42 @@ Every zip file has the data, a data dictionary that explains every column, and a
 ## How it works
 
 1. **The centers** are those that the [National Cancer Institute has designated](https://www.cancer.gov/research/infrastructure/cancer-centers/find) and that treat patients. Each counts from the first to the last day of the grant that comes with the designation, as listed in [NIH RePORTER](https://reporter.nih.gov/).
-2. **The people** come from the census. The drive begins at the middle of the people of each tract, worked out from its census blocks.
-3. **The drive** is the fastest one over all streets in OpenStreetMap. Speeds follow the posted limits. In cities and towns they are lower, because of lights, stops and turns. The last bit from the house to the street counts too.
-4. **The closest center** is the one with the shortest drive among the centers of that year. A county has the average over its people. They are counted where they lived in 2020, for every year, so a change comes from the centers and not from people who moved.
+2. **The population** comes from the census. Each drive begins at the center of population of the tract, calculated from its census blocks.
+3. **The drive** is the fastest route over the full OpenStreetMap road network. Speeds follow the posted limits and are reduced in cities and towns to account for signals, stops and turns. The short segment from the residence to the road is included as well.
+4. **The closest center** is the one with the shortest drive among the centers designated in that year. A county takes the population-weighted average. The population is held at its 2020 distribution for every year, so that a change reflects the centers and not migration.
 
 ## How it was checked
 
-- **Against another router.** The drives from all 9,511 census tracts of Colorado, Oklahoma and Texas were compared with [OSRM](https://project-osrm.org), which many people use. The two order the drives almost the same way, with a correlation of 0.999. The typical distance is the same to within 1% on long drives and 5% on short ones. For drives under an hour, the typical difference lies between 4 minutes less and 1 minute more. Longer drives take 11% to 18% less time here. OSRM drives at 80% of the posted limit everywhere, and this tool drives at the limit on rural highways.
-- **Against a published study.** [Onega and colleagues](https://doi.org/10.1002/cncr.23229) measured travel times in the lower 48 states with the people of the 2000 census. They found 45% within an hour of a designated center, and a median drive of 78 minutes. With the same people and the centers of 2004, this tool gets 44% and 72 minutes.
-- **The list of centers.** It has as many centers that treat patients as the National Cancer Institute listed on its own pages on five dates between 2008 and 2026.
-- **The page and the Python version** are tested against each other each time the site is updated.
+- **Against another routing engine.** The drives from all 9,511 census tracts of Colorado, Oklahoma and Texas were compared with [OSRM](https://project-osrm.org), which is widely used. The two rank the drives almost identically, with a correlation of 0.999. The typical distance is the same to within 1% on long drives and 5% on short ones. For drives under an hour, the typical difference lies between 4 minutes less and 1 minute more. Longer drives take 11% to 18% less time here, because OSRM assumes 80% of the posted limit everywhere and this tool assumes the limit on rural highways.
+- **Against a published study.** [Onega and colleagues](https://doi.org/10.1002/cncr.23229) measured travel times in the lower 48 states with the population of the 2000 census. They found 45% within an hour of a designated center and a median drive of 78 minutes. With the same population and the centers of 2004, this tool obtains 44% and 72 minutes.
+- **The list of centers.** The number of centers that treat patients matches the number that the National Cancer Institute listed on its own pages on five dates between 2008 and 2026.
+- **The web page and the Python version** are tested against each other every time the site is updated.
 
 ## What it cannot tell you
 
-- **Every place that treats cancer.** Many hospitals without this designation treat cancer too, and they are often closer. The yearly Medicare files list which hospitals have radiation therapy, but they are too unreliable to use: in 2024 they list it for one in five of the smallest rural hospitals.
-- **Other sites of a center.** Many centers also see patients in other towns. Only the main campus counts, and for the Mayo Clinic its three campuses.
-- **The streets of earlier years.** Today's streets count for every year. A few highways are new, and a few centers have moved within their city.
-- **Traffic and breaks.** At rush hour a drive in a big city can take twice as long, and nobody drives ten hours without a stop.
-- **The exact year of a designation.** The day the grant began is what counts here. A center's own history can name the year before, when the decision was made. The one in Colorado is listed with 1987 and with 1988, and its grant began in March 1988. The list of grants starts with 1985, so centers that were designated earlier show as "1985 or earlier". Omaha had a grant for a laboratory center at first, so it counts from August 2000, when it became a clinical one.
-- **Two centers of the 1980s.** Galveston, until May 1988, and Hershey, until March 1987, had grants too. The records do not say whether they treated patients, so they are left out.
-- **Alaska and many islands.** The tool follows roads inside the United States only, so Alaska has no numbers. In Hawaii, only the island with Honolulu has them. Nantucket, Martha's Vineyard and the San Juan Islands have none either. The same goes for four tracts on the mainland where the map has no public streets, such as Fort Irwin in California.
-- **Ferries.** A ferry counts only where OpenStreetMap says that it takes cars, with 15 minutes for getting on. The one from Bainbridge Island to Seattle lacks that mark, so its people drive around.
-- **Children.** St. Jude in Memphis is left out because it only treats children.
+- **Every place that treats cancer.** Many hospitals without this designation also treat cancer, and they are often closer. The annual Medicare files list which hospitals offer radiation therapy, but they are too unreliable to use. In 2024, for example, they list it for one in five of the smallest rural hospitals.
+- **Other sites of a center.** Many centers also see patients at other locations. Only the main campus is counted, or in the case of the Mayo Clinic its three campuses.
+- **The road network of earlier years.** The current road network is used for every year, although a few highways are new and a few centers have moved within their city.
+- **Traffic and breaks.** At rush hour a drive in a large city can take twice as long, and a ten-hour drive is not made without stops.
+- **The exact year of a designation.** The tool uses the day on which the grant began. A center's own history may cite the preceding year, when the decision was made. The one in Colorado is listed with 1987 and with 1988, and its grant began in March 1988. The list of grants starts with 1985, so centers that were designated earlier appear as "1985 or earlier". Omaha initially held a grant for a laboratory center, so it is counted from August 2000, when it became a clinical center.
+- **Two centers of the 1980s.** Galveston, until May 1988, and Hershey, until March 1987, also held grants. The records do not indicate whether they treated patients, so they are excluded.
+- **Alaska and many islands.** The tool follows roads within the United States only, so Alaska has no values, and in Hawaii only the island that includes Honolulu has them. Nantucket, Martha's Vineyard and the San Juan Islands also have none, and the same applies to four mainland tracts where the map has no public roads, such as Fort Irwin in California.
+- **Ferries.** A ferry is included only where OpenStreetMap indicates that it carries cars, with 15 minutes added for boarding. The ferry from Bainbridge Island to Seattle lacks that tag, so its residents are routed by road.
+- **Children.** St. Jude in Memphis is excluded because it treats only children.
 
 ## I can fit this to other places {#adapt}
 
-The page knows the designated cancer centers. The router behind it can drive to any other place as well, so I can run it for your study:
+The page covers the designated cancer centers. The routing engine behind it can calculate drives to any other destination as well, so I can run it for your study in the following ways.
 
-- **Other places to go.** Trial sites, dialysis centers, trauma centers or the clinics of your own network.
-- **Other places to start.** Block groups or addresses instead of census tracts.
-- **Other questions.** The second closest center, for example, or how many people live within an hour of a new site.
+- **Other destinations.** Trial sites, dialysis centers, trauma centers or the clinics of your own network.
+- **Other origins.** Block groups or addresses instead of census tracts.
+- **Other questions.** The second nearest center, for example, or how many people live within an hour of a new site.
 
-[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Drive%20time%20finder) with a few lines about your study. Please leave patient data out of the message.
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Drive%20time%20finder) with a brief description of your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 
-Use the Python version for very long lists, or when your data may not be opened in a browser. Save [drive_times.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/drive-times/drive_times.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [drive_times.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/drive-times/drive_times.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
 
 ```python
 import pandas as pd
@@ -181,7 +181,7 @@ cases = add_drive_time(cases, place="tract", year="diagnosis_year")
 cases = add_drive_time(cases, place="tract", year="diagnosis_year", same_year=True)
 ```
 
-It downloads the drive times of the states in your table, and nothing about your table leaves your computer. The router behind the numbers is there as well, in [roads.cpp](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/drive-times/model/roads.cpp).
+It downloads the drive times of the states in your table, and nothing about your table leaves your computer. The routing engine behind the numbers is available there as well, in [roads.cpp](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/drive-times/model/roads.cpp).
 
 ## Data and credit
 
@@ -193,9 +193,9 @@ This is an independent project. None of these groups made or reviewed it.
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please name OpenStreetMap as the source of the streets as well, which you find under [Data and credit](#data-and-credit).
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please name OpenStreetMap as the source of the streets as well, which you find under [Data and credit](#data-and-credit).
 
-The drive times are under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), because the streets come from OpenStreetMap. You may use, change and share them if you name both sources, and if you publish a database made from them, it has to keep the same license. The code is under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE).
+The drive times are under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), because the streets come from OpenStreetMap. You may use, modify and share them if you name both sources, and if you publish a database made from them, it has to keep the same license. The code is under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE).
 
 ```{=html}
 <div class="citing" data-title="Drive time finder" data-path="drive-times/" data-year="2026" data-key="rosales-drive-times">

@@ -16,7 +16,7 @@ tools: "NCI Joinpoint"
 
 ## The question
 
-Hepatocellular carcinoma is the most common form of liver cancer. The team updated the national trend and asked whether it looks the same in every part of the country.
+Hepatocellular carcinoma is the most common form of liver cancer. The team updated the national trend and examined whether it is consistent across regions of the country.
 
 ## My part
 
@@ -24,7 +24,7 @@ I prepared the registry data, ran the joinpoint models, and built the tables and
 
 ## What we found
 
-National incidence rose by about 2.5 percent a year on average from 2001 to 2021, but it fell from 2018 to 2021. The recent drop was steepest in New England. Rates leveled off in the East South Central and West South Central divisions, and trends differed by race and ethnicity.
+National incidence rose by an average of about 2.5 percent a year from 2001 to 2021, although it declined from 2018 to 2021. The recent decline was steepest in New England, rates leveled off in the East South Central and West South Central divisions, and trends differed by race and ethnicity.
 
 ## Paper
 

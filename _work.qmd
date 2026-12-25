@@ -11,7 +11,7 @@ March 2026 to present
 
 [University of Colorado Cancer Center, Population Health Shared Resource, Aurora, Colorado]{.org}
 
-Data analyst for several investigators and program leaders at once, working with registry, claims and health record data. Designed [Colorado at a glance](projects/colorado-at-a-glance.qmd), a working mockup of a dashboard that sums up cancer in the whole state for ECCO, the center's public cancer data map.
+Data analyst for several investigators and program leaders at once, working with registry, claims and health record data. Designed [Colorado at a glance](projects/colorado-at-a-glance.qmd), a working prototype of a dashboard that summarizes cancer across the state for ECCO, the center's public cancer data map.
 :::
 :::
 
@@ -37,11 +37,11 @@ December 2020 to May 2026
 
 [Baylor College of Medicine, Section of Epidemiology and Population Sciences, Houston, Texas]{.org}
 
-Started as a research technician and moved up through research assistant to research associate in December 2025. Analyst on studies of kidney care, extreme heat, air pollution, cancer and neighborhood health, many of them with Texas Children's Hospital.
+Started as a research technician and advanced through research assistant to research associate in December 2025. Analyst on studies of kidney care, extreme heat, air pollution, cancer and neighborhood health, many of them with Texas Children's Hospital.
 
-Created nearly all of the [extreme heat analysis](projects/houston-heat.qmd) for the Houston area, which finds heat waves on a 1\ kilometer grid and was presented at ISES-ISEE 2025.
+Created nearly all of the [extreme heat analysis](projects/houston-heat.qmd) for the Houston area, which identifies heat waves on a 1\ kilometer grid and was presented at ISES-ISEE 2025.
 
-Built cohorts from claims and registries, geocoded addresses, linked area measures such as the Area Deprivation Index, wrote procedures, and prepared maps, tables and methods text for papers. Co-supervised five undergraduate interns.
+Built cohorts from claims and registries, geocoded addresses, linked area measures such as the Area Deprivation Index, wrote standard procedures, and prepared maps, tables and methods text for papers. Co-supervised five undergraduate interns.
 :::
 :::
 
@@ -102,7 +102,7 @@ May 2017 to May 2018
 
 [The University of Texas at Dallas, Student Wellness Center]{.org}
 
-Gave talks to first-year students on mental health, suicide prevention, alcohol and drugs, sexual health, nutrition and fitness, and told students where to find help on campus and nearby.
+Delivered presentations to first-year students on mental health, suicide prevention, alcohol and drugs, sexual health, nutrition and fitness, and referred students to resources on campus and nearby.
 :::
 :::
 
@@ -115,7 +115,7 @@ September 2016 to May 2018
 
 [The University of Texas at Dallas, Department of Community Engagement]{.org}
 
-Helped high school students apply to college, mostly at their own schools and at community sites.
+Advised high school students on their college applications, mostly at their own schools and at community sites.
 :::
 :::
 

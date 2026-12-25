@@ -16,7 +16,7 @@ listing:
 <header class="quarto-title-block phead"><div class="wrap">
 <div><p class="printonly">Omar Rosales, MPH, MS</p><h1>Experience</h1>
 <p class="lede">Eight years in public health research, from clinic outreach to claims analysis and disease forecasting.</p>
-<p class="actions"><a class="btn-main" href="omar-rosales-cv.pdf" download>Download CV (PDF)</a><a class="btn-line" href="#skills">Skills, with proof</a></p></div>
+<p class="actions"><a class="btn-main" href="omar-rosales-cv.pdf" download>Download CV (PDF)</a><a class="btn-line" href="#skills">Skills and the work behind them</a></p></div>
 </div></header>
 ```
 
@@ -26,7 +26,7 @@ listing:
 
 ## Skills, with the work behind them {#skills}
 
-Every tool, method and kind of data below is followed by the projects that used it. The list is made from the project pages themselves, so nothing is on it without work to show for it. How the tools are tested is on the page about [how the work is checked](checks.qmd).
+Each tool, method and data source below is followed by the projects in which it was used. The list is generated from the project pages themselves, so every entry is backed by documented work. The testing of the tools is described on the page about [how the work is checked](checks.qmd).
 
 ::: {#skill-list}
 :::

@@ -1,6 +1,6 @@
 ---
 pagetitle: "Age-adjusted rate calculator"
-description: "Paste case counts and populations by age. Get age-adjusted rates, confidence intervals and a warning when a count is too small to publish. Free, and your numbers stay in your browser."
+description: "Paste case counts and populations by age to obtain age-adjusted rates, confidence intervals and a warning when a count is too small to publish. The tool is free, and your data stays in your browser."
 image: ../assets/img/rate-calculator-card.png
 image-alt: "Age-adjusted rate calculator, with a chart of rates and confidence intervals for four example counties."
 html-math-method: plain
@@ -16,7 +16,7 @@ include-in-header:
 <header class="quarto-title-block band sea calcband"><div class="wrap">
 <div class="calchead">
 <h1>Age-adjusted rate calculator</h1>
-<div><p class="lede">Paste case counts and populations by age. You get age-adjusted rates, confidence intervals and a warning when a count is too small to publish.</p>
+<div><p class="lede">Paste case counts and populations by age to obtain age-adjusted rates, confidence intervals and a warning when a count is too small to publish.</p>
 <p class="otherlang"><a href="../calculadora-de-tasas/index.html" hreflang="es" lang="es">En español</a></p></div>
 </div>
 <noscript><p class="lede">The calculator needs JavaScript, which is turned off in this browser.</p></noscript>
@@ -24,7 +24,7 @@ include-in-header:
 <div class="calc" id="calc">
 <section class="sheet" aria-labelledby="h-data">
 <h2 id="h-data">Your data</h2>
-<div class="say" id="say" role="status"><p class="hold" aria-hidden="true">This is an example with four made-up counties. Type over any number, or bring your own table.</p></div>
+<div class="say" id="say" role="status"><p class="hold" aria-hidden="true">This example uses four fictional counties. Edit any number, or paste your own table.</p></div>
 
 <div class="ways">
 <button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Paste a table</button>
@@ -39,7 +39,7 @@ include-in-header:
 <div class="paste" id="drawer" hidden>
 <label for="paste">Paste the cells here</label>
 <textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="County&#9;Age&#9;Cases&#9;Population&#10;Adams&#9;45-49&#9;12&#9;34,567&#10;Adams&#9;50-54&#9;19&#9;33,210"></textarea>
-<p class="help" id="paste-help">Copy them from Excel, SEER*Stat or any table. It needs an age, a cases and a population column.</p>
+<p class="help" id="paste-help">Copy them from Excel, SEER*Stat or any table. The table needs columns for age, cases and population.</p>
 </div>
 <p class="help">Nothing is uploaded. Your numbers stay in this browser.</p>
 
@@ -78,45 +78,45 @@ include-in-header:
 
 ## Why adjust for age
 
-Cancer is mostly a disease of older people. A county with many retirees will have a high crude rate even when its residents are at ordinary risk for their age. Age adjustment asks what each rate would be if every place had the same mix of ages.
+Cancer is predominantly a disease of older people, so a county with many retirees will have a high crude rate even when its residents are at ordinary risk for their age. Age adjustment estimates what each rate would be if every place had the same age distribution.
 
-In the example, Chestnut has the highest crude rate. Once age is taken into account it has the lowest rate of the three larger counties, and Alder, where many students live, moves to the top.
+In the example, Chestnut has the highest crude rate. After age adjustment it has the lowest rate of the three larger counties, and Alder, where many students live, has the highest.
 
 ## Getting your table ready
 
 - Use one row for each age group, with the cases and the population. Add a column for the county, sex or year if you have several groups.
-- Keep the rows with 0 cases. Those people still count in the population.
-- To combine years, leave out the year column. Rows for the same group and age are added together.
-- Any age groups work with the U.S. and WHO standards, such as 45-49, 18-64 or 65+. If some ages are left out, the rate covers only the ages you have.
-- If nobody of some age lives in a place, the rate at that age counts as 0 and lowers the total. The page says so when it happens. To avoid it, join those ages with the group before.
+- Keep the rows with 0 cases, because those people still count in the population.
+- To combine years, omit the year column, and the rows for the same group and age will be added together.
+- Any age groups work with the U.S. and WHO standards, such as 45-49, 18-64 or 65+. If some ages are omitted, the rate covers only the ages provided.
+- If a place has no residents in an age group, the rate at that age counts as 0 and lowers the total. The page reports this when it happens. To avoid it, combine those ages with the preceding group.
 
 ## How the numbers are worked out
 
-Each age group’s rate is multiplied by that group’s share of a standard population, and the results are added up. This is the direct method, with the [formulas that SEER*Stat documents](https://seer.cancer.gov/help/seerstat/equations-and-algorithms/rate-algorithms). The [standard populations](https://seer.cancer.gov/stdpopulations/) also come from SEER.
+Each age group’s rate is multiplied by that group’s share of a standard population, and the results are summed. This is the direct method, using the [formulas that SEER*Stat documents](https://seer.cancer.gov/help/seerstat/equations-and-algorithms/rate-algorithms). The [standard populations](https://seer.cancer.gov/stdpopulations/) also come from SEER.
 
-The confidence intervals use the gamma method of Fay and Feuer, with the change that Tiwari and colleagues proposed in 2006. The original is in the settings. It gives wider intervals when a very small age group carries a lot of weight.
+The confidence intervals use the gamma method of Fay and Feuer, with the modification that Tiwari and colleagues proposed in 2006. The original method is available in the settings, and it gives wider intervals when a very small age group carries a large weight.
 
 ## When a count is too small
 
-A rate based on a handful of cases can swing widely from year to year, and it can point to the people behind it. [U.S. Cancer Statistics](https://www.cdc.gov/united-states-cancer-statistics/technical-notes/suppression.html) does not show counts under 16 or the rates based on them, so that is the starting setting.
+A rate based on a small number of cases can vary widely from year to year, and it can make individuals identifiable. [U.S. Cancer Statistics](https://www.cdc.gov/united-states-cancer-statistics/technical-notes/suppression.html) suppresses counts under 16 and the rates based on them, so that is the default setting.
 
-Other sources have other limits. With [Medicare data](https://resdac.org/node/1506) you may not show a count from 1 to 10, and [CDC WONDER](https://wonder.cdc.gov/wonder/help/ucd-expanded.html) holds back 1 to 9 deaths. Your data agreement may be stricter, so check it before you publish.
+Other sources apply different thresholds. With [Medicare data](https://resdac.org/node/1506) a count from 1 to 10 may not be shown, and [CDC WONDER](https://wonder.cdc.gov/wonder/help/ucd-expanded.html) suppresses 1 to 9 deaths. Your data use agreement may be stricter, so check it before you publish.
 
-If only one group is held back and you also give a total, readers can subtract their way to the missing number. The calculator warns you when that could happen.
+If only one group is suppressed and a total is also reported, readers can recover the missing number by subtraction. The calculator warns you when that is possible.
 
 ## I can fit this to your data {#adapt}
 
-The page is made for a table that you paste. If you have more than that, I can set it up for your study or your registry:
+The page is designed for a single pasted table. For larger needs, I can adapt it to your study or your registry in the following ways.
 
 - **Many tables at once.** Every county, cancer and year in one run.
 - **Other standards.** Another standard population, or age groups of your own.
-- **Your rules.** The limit for small counts that your registry uses, and charts in the style of your reports.
+- **Your rules.** The suppression threshold that your registry uses, and charts in the style of your reports.
 
-[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Rate%20calculator) with a few lines about your study. Please leave patient data out of the message.
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Rate%20calculator) with a brief description of your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 
-The page has a Python twin that works on a pandas table and gives the same answers.
+The page has a matching Python version that works on a pandas table and returns the same results.
 
 ```python
 import pandas as pd
@@ -138,12 +138,12 @@ adjusted_rates(counts, by="county")
 
 ## How it was checked
 
-- It gives both answers in [SEER’s worked example](https://seer.cancer.gov/seerstat/tutorials/aarates/step3.html), 130.934 with 19 age groups and 130.998 with 20.
-- It gives all five rates and intervals in the table that introduced the gamma method (Fay and Feuer, 1997).
+- It reproduces both results in [SEER’s worked example](https://seer.cancer.gov/seerstat/tutorials/aarates/step3.html), 130.934 with 19 age groups and 130.998 with 20.
+- It reproduces all five rates and intervals in the table that introduced the gamma method (Fay and Feuer, 1997).
 - It matches the epitools package for R on 300 random tables.
 - The page and the Python version agree on 20,000 random tables.
 
-This is an independent tool. It is not a product of the National Cancer Institute or the CDC.
+This is an independent tool and not a product of the National Cancer Institute or the CDC.
 
 ## Sources
 
@@ -155,9 +155,9 @@ This is an independent tool. It is not a product of the National Cancer Institut
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the method as well, which you find under [Sources](#sources).
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the method, which is listed under [Sources](#sources).
 
-You may use, change and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). It asks you to keep the copyright notice.
+You may use, modify and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), which requires that you keep the copyright notice.
 
 ```{=html}
 <div class="citing" data-title="Rate calculator" data-path="rate-calculator/" data-year="2026" data-key="rosales-rate-calculator">

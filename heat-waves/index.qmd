@@ -1,6 +1,6 @@
 ---
 pagetitle: "Heat wave finder"
-description: "See every heat wave since 1979 in any county of the lower 48 states, or add heat to your own list of places and dates. Free, and your data stays in your browser."
+description: "Every heat wave since 1979 in any county of the lower 48 states. Look up a county or attach heat exposure to your own list of places and dates. The tool is free, and your data stays in your browser."
 image: ../assets/img/heat-waves-card.png
 image-alt: "Map of the United States made of glowing dots that show the days each county spent in a heat wave."
 html-math-method: plain
@@ -18,7 +18,7 @@ include-in-header:
 <div class="toolhead">
 <nav class="versions" aria-label="Versions of this tool"><a href="./" aria-current="page">Counties</a><a href="tracts/">Census tracts</a></nav>
 <h1>Heat wave finder</h1>
-<p class="lede">Every heat wave since 1979, for any county in the lower 48 states. Look one up, or <a href="#add">add heat to your own list</a> of places and dates. <a href="tracts/">Census tracts</a> have their own version, on a grid of 1&nbsp;kilometer.</p>
+<p class="lede">Every heat wave since 1979 for any county in the lower 48 states. Look up a county, or <a href="#add">attach heat exposure to your own list</a> of places and dates. A separate version covers <a href="tracts/">census tracts</a> on a 1&nbsp;kilometer grid.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -55,7 +55,7 @@ include-in-header:
 <section class="paper" aria-label="Charts of the county">
 <div class="one">
 <h2 id="h-summers">Days in a heat wave</h2>
-<p class="soft">Every bar is a summer. Choose one to see it on the map and day by day below.</p>
+<p class="soft">Every bar represents a summer. Select one to see it on the map and day by day below.</p>
 <div class="plot"><div id="summers" role="img" aria-label="Every summer since 1979"></div><div class="tip" id="yeartip" hidden></div></div>
 <p class="save"><button type="button" id="savesummers">Save the picture</button><button type="button" id="summernumbers">Save the numbers</button></p>
 </div>
@@ -64,7 +64,7 @@ include-in-header:
 <p class="soft" id="daysay" role="status"></p>
 <p class="legend"><span><i class="k-wave"></i>Heat wave</span><span><i class="k-hot"></i>Hot day on its own</span><span><i class="k-other"></i>Other day</span><span><i class="k-night"></i>Hot night</span></p>
 <div class="plot"><div id="days" role="img" aria-label="One summer, day by day"></div><div class="tip" id="daytip" hidden></div></div>
-<p class="soft">Each line goes from the low of the night up to the highest heat index of the day.</p>
+<p class="soft">Each line runs from the overnight minimum to the highest heat index of the day.</p>
 <p class="save"><button type="button" id="savedays">Save the picture</button><button type="button" id="daynumbers">Save the numbers</button></p>
 </div>
 </section>
@@ -76,7 +76,7 @@ include-in-header:
 <div class="chips" id="level" role="group" aria-labelledby="ask-level"><button type="button" value="5" aria-pressed="true">The hottest 5%</button><button type="button" value="10" aria-pressed="false">The hottest 10%</button></div>
 <p class="ask" id="ask-shortest">A heat wave lasts at least</p>
 <div class="chips" id="shortest" role="group" aria-labelledby="ask-shortest"><button type="button" value="2" aria-pressed="true">2 days</button><button type="button" value="3" aria-pressed="false">3 days</button></div>
-<p class="fresh">The numbers go through <span id="through">the last update</span>. New ones come in every week in summer and every month after that.</p>
+<p class="fresh">The data runs through <span id="through">the last update</span>. It is updated every week in summer and every month for the rest of the year.</p>
 </section>
 </div>
 </div></header>
@@ -84,8 +84,8 @@ include-in-header:
 <section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
 <div class="say">
 <h2 id="h-add">Add heat to your own data</h2>
-<p>Do you have births, hospital visits, deaths or study sites, each with a place and a date? Paste the list here. Every row gets the hot days, the heat waves and the highest heat index of its county in that period.</p>
-<p>Your list stays in this browser. The page only asks this website for the heat files of the states and years in it.</p>
+<p>If you have births, hospital visits, deaths or study sites, each with a place and a date, paste the list here. Every row receives the hot days, the heat waves and the highest heat index of its county in that period.</p>
+<p>Your list stays in this browser, and the page requests only the heat files for the states and years that it contains.</p>
 </div>
 <div class="work">
 <p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
@@ -120,53 +120,53 @@ include-in-header:
 
 ## How it works
 
-1. **The temperature** comes from NOAA. Its daily grid covers the lower 48 states in squares less than 3 miles wide, and it is made so that old and new years can be compared.
-2. **The humidity** comes from gridMET, which the University of California, Merced keeps up to date. From 2010 on it is corrected with airport records.
-3. **The heat index** puts the two together. It says what the air feels like in the shade, by the steps that the National Weather Service uses. The tool takes the highest temperature of the day and the average humidity of the day.
-4. **Each county counts where its people live.** Its value is the average of the squares around its census tracts, so an empty desert does not speak for a city.
-5. **Each county is compared with itself.** A day is hot when its heat index goes over a limit that only 5% of the county’s summer days went over from 1991 to 2020. That is 109 °F in Houston and 82 °F in San Francisco.
-6. **The limit never changes,** so a hot summer gets more hot days than a mild one. Two hot days in a row make a heat wave. Summer runs from May 1 to September 30.
+1. **The temperature** comes from NOAA. Its daily grid covers the lower 48 states in cells less than 3 miles wide, and it is homogenized so that early and recent years can be compared.
+2. **The humidity** comes from gridMET, which the University of California, Merced maintains. From 2010 onward it is corrected with airport records.
+3. **The heat index** combines the two. It describes how the air feels in the shade, following the algorithm of the National Weather Service. The tool uses the daily maximum temperature and the daily mean humidity.
+4. **Each county counts where its people live.** Its value is the population-weighted average of the grid cells around its census tracts, so that an empty desert does not represent a city.
+5. **Each county is compared with itself.** A day is hot when its heat index exceeds a limit that only 5% of the county’s summer days exceeded from 1991 to 2020. That is 109 °F in Houston and 82 °F in San Francisco.
+6. **The limit is fixed,** so a hot summer has more hot days than a mild one. Two consecutive hot days constitute a heat wave. Summer runs from May 1 to September 30.
 
-Hot nights work the same way, with the lowest temperature of the day, which nearly always comes in the early morning.
+Hot nights are defined in the same way from the daily minimum temperature, which nearly always occurs in the early morning.
 
 ## How it was checked
 
-Airports measure heat and humidity every hour, so they make a good test. At 183 airports, every summer day since 2010 was compared with the airport's own records. On the 300,000 days that felt like 80 °F or more, the heat index here was within 3 °F of the airport 80% of the time, and within 5 °F 94% of the time. Days that felt like 100 °F or more come out about 1.4 °F too low.
+Airports record temperature and humidity every hour, which makes them a good benchmark. At 183 airports, every summer day since 2010 was compared with the airport's own records. On the 300,000 days with a heat index of 80 °F or more, the value here was within 3 °F of the airport 80% of the time and within 5 °F 94% of the time. Days with a heat index of 100 °F or more are about 1.4 °F too low.
 
-The number of hot days was checked at 39 airports with records since 1979. From 1999 on, the two agree closely summer by summer. Before that, the tool counts about one hot day less per summer. Most airports got new instruments in the 1990s, and NOAA corrects its temperatures for such changes. So the rise is larger here than in the airports' own records. From 1979 to 1998 the tool has 6.6 hot days per summer and the airports have 7.6. From 2007 to 2026 it is 9.9 and 9.5. (The archive of the airport records changed how it works out the daily high in 2009, 2020 and 2026, and that was evened out first.)
+The number of hot days was checked at 39 airports with records since 1979. From 1999 onward, the two agree closely summer by summer. Before that, the tool counts about one fewer hot day per summer. Most airports received new instruments in the 1990s, and NOAA adjusts its temperatures for such changes, so the increase is larger here than in the airports' own records. From 1979 to 1998 the tool has 6.6 hot days per summer and the airports have 7.6. From 2007 to 2026 the figures are 9.9 and 9.5. (The archive of the airport records changed how it calculates the daily maximum in 2009, 2020 and 2026, and those changes were harmonized first.)
 
-Hot nights follow the airports less closely. From June to August, the low is within 3 °F of the airport on 70% of the days. At the 39 airports, hot nights went from 6.2 per summer to 8.7 over the same years. In the tool they went from 5.1 to 10.4.
+Hot nights track the airports less closely. From June to August, the daily minimum is within 3 °F of the airport on 70% of the days. At the 39 airports, hot nights increased from 6.2 per summer to 8.7 over the same years, compared with 5.1 to 10.4 in the tool.
 
-The test also brought out two flaws in the climate data, and both are dealt with:
+The test also revealed two flaws in the climate data, and both have been addressed.
 
-- gridMET has temperatures as well, but they jump by nearly 3 °F around 2012. That is why the tool uses NOAA's.
-- gridMET's humidity drifts in some summers from 2010 on. In July 2012 it was about 20% too low in Iowa. It is now corrected with the airports nearby. For the test, each airport was left out of its own correction.
+- gridMET also provides temperatures, but they shift by nearly 3 °F around 2012, which is why the tool uses NOAA's.
+- gridMET's humidity drifts in some summers from 2010 on. In July 2012 it was about 20% too low in Iowa. It is now corrected with nearby airports. For the test, each airport was excluded from its own correction.
 
 ## What it cannot tell you
 
-- It has one value for a whole county. Where the land is uneven or the sea is near, the [version for census tracts](tracts/index.qmd) shows more. Neither one sees that a street without trees can be much hotter than a park nearby, or that homes without cooling can be hotter than both.
-- The heat index is for the shade. It leaves out sun and wind.
-- Alaska, Hawaii and Puerto Rico are missing, because NOAA’s grid does not cover them.
-- A ZIP code can cross a county line. It gets the county where most of its people live.
+- It provides one value for a whole county. Where the terrain is varied or the coast is near, the [version for census tracts](tracts/index.qmd) shows more detail. Neither version captures the fact that a street without trees can be much hotter than a nearby park, or that homes without cooling can be hotter than both.
+- The heat index describes conditions in the shade and does not account for sun or wind.
+- Alaska, Hawaii and Puerto Rico are not included, because NOAA’s grid does not cover them.
+- A ZIP code can cross a county line, in which case it is assigned the county where most of its population lives.
 - Summers before 1999 are less certain than later ones, as the test with the airports shows.
-- The correction of the humidity ends with 2026. Later summers use the humidity as it comes, until it has been checked again.
+- The humidity correction ends with 2026. Later summers use the uncorrected humidity until it has been checked again.
 
 This is an independent project. It is not a NOAA product, and it is not medical advice.
 
 ## I can fit this to finer data {#adapt}
 
-The method is not tied to counties or to this grid. The [version for census tracts](tracts/index.qmd) already runs it on squares of 1 kilometer. If your study needs something else, I can fit it:
+The method is not tied to counties or to this grid. The [version for census tracts](tracts/index.qmd) already applies it to a 1 kilometer grid. If your study has different requirements, I can adapt it in the following ways.
 
-- **Other places.** Values for single squares, addresses or the sites in your study.
+- **Other places.** Values for individual grid cells, addresses or the sites in your study.
 - **Your own measurements.** Temperature and humidity from your sensors or weather stations.
-- **Satellite images.** They show how hot the ground and the roofs get, which is not the same as the air. The result is a measure of hot surfaces instead of a heat index.
-- **Other rules.** Another season, another limit or another definition of a heat wave.
+- **Satellite imagery.** It measures the temperature of the ground and of roofs, which differs from air temperature, so the result is a measure of surface heat and not a heat index.
+- **Other rules.** A different season, a different limit or a different definition of a heat wave.
 
-[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Heat%20wave%20finder) with a few lines about your study. Please leave patient data out of the message.
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Heat%20wave%20finder) with a brief description of your study. Please leave patient data out of the message.
 
 ## Every county in one file
 
-This table has every county and every summer since 1979, with the definition of a heat wave that the page starts with. That is the hottest 5% of days, and two or more of them in a row. It comes as a zip file with a data dictionary, which explains every column, and a read-me with the sources and how to cite them.
+This table has every county and every summer since 1979, using the page’s default definition of a heat wave, which is two or more consecutive days among the hottest 5%. It is provided as a zip file with a data dictionary, which explains every column, and a read-me with the sources and how to cite them.
 
 ```{=html}
 <p class="save"><button type="button" id="whole">Download the table</button><span class="soft" id="wholesay" role="status">Zip file, 1.4 MB</span></p>
@@ -175,7 +175,7 @@ This table has every county and every summer since 1979, with the definition of 
 
 ## The same thing in Python
 
-Use the Python version for very long lists, or when your data may not be opened in a browser. Save [heat_exposure.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/model/heat_exposure.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [heat_exposure.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/model/heat_exposure.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
 
 ```python
 import pandas as pd
@@ -191,7 +191,7 @@ visits = pd.read_csv("visits.csv", dtype={"zip": str})
 visits = add_heat(visits, place="zip", start="date", before=6, zip_codes=True)
 ```
 
-It downloads the heat files of the states and years in your table, and nothing about your table leaves your computer. If that computer has no internet, copy the [data folder](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/heat-waves/data) to it once and add `source="path/to/data"`.
+It downloads the heat files of the states and years in your table, and nothing about your table leaves your computer. If that computer has no internet access, copy the [data folder](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/heat-waves/data) to it once and add `source="path/to/data"`.
 
 The code that makes the numbers is [in the same place](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/heat-waves/model).
 
@@ -199,19 +199,19 @@ The code that makes the numbers is [in the same place](https://github.com/Omar-R
 
 - Temperature: NOAA nClimGrid-Daily, by [Durre and others, 2022](https://doi.org/10.1175/JTECH-D-22-0024.1).
 - Humidity: gridMET, by [Abatzoglou, 2013](https://doi.org/10.1002/joc.3413).
-- Heat index: the [steps of the National Weather Service](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml). [Anderson and others, 2013](https://doi.org/10.1289/ehp.1206273) compared 21 ways to compute it in health studies and built their software on this one.
+- Heat index: the [steps of the National Weather Service](https://www.wpc.ncep.noaa.gov/html/heatindex_equation.shtml). [Anderson and others, 2013](https://doi.org/10.1289/ehp.1206273) compared 21 algorithms used in health studies and based their software on this one.
 - People and places: 2020 Census, with centers of population for census tracts.
 - Airport records for the checks and for the correction of the humidity: [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/).
 
 For wet bulb globe temperature and other measures from 2000 to 2020, see [Spangler and others, 2022](https://doi.org/10.1038/s41597-022-01405-3).
 
-This tool grew out of my [pilot study of extreme heat in Houston](../projects/houston-heat.qmd). The [version for census tracts](tracts/index.qmd) uses the grid of that pilot, and has its rule for a hot day as a choice.
+This tool grew out of my [pilot study of extreme heat in Houston](../projects/houston-heat.qmd). The [version for census tracts](tracts/index.qmd) uses the grid of that pilot, and offers its rule for a hot day as an option.
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the climate data as well, which you find under [Data and credit](#data-and-credit).
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the climate data, which is listed under [Data and credit](#data-and-credit).
 
-You may use, change and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both ask you to give credit.
+You may use, modify and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both require attribution.
 
 ```{=html}
 <div class="citing" data-title="Heat wave finder" data-path="heat-waves/" data-year="2026" data-key="rosales-heat-wave-finder">

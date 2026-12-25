@@ -1,7 +1,7 @@
 ---
 title: "Social conditions and childhood lupus"
 short: "Childhood lupus"
-description: "How neighborhood, insurance and access to care relate to how sick children are when lupus is diagnosed."
+description: "How neighborhood, insurance and access to care relate to disease severity in children at the time lupus is diagnosed."
 order: 12
 org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "houston"
@@ -16,15 +16,15 @@ tools: "ArcGIS Pro"
 
 ## The question
 
-Lupus that starts in childhood varies a lot in how severe it is at diagnosis. The team asked how much of that difference tracks with social conditions.
+Childhood-onset lupus varies widely in severity at diagnosis, and the team examined how much of that variation is associated with social conditions.
 
 ## My part
 
-I geocoded the cases and linked each child's census tract to area deprivation, pollution burden and food access. I also measured distance to the hospital and to community health centers.
+I geocoded the cases and linked each child's census tract to measures of area deprivation, pollution burden and food access, and I measured the distance to the hospital and to community health centers.
 
 ## What we found
 
-Non-Hispanic Black patients had the most severe disease at diagnosis. Children who were uninsured or publicly insured used more inpatient care at diagnosis and lived in areas with more pollution and more disadvantage.
+Non-Hispanic Black patients had the most severe disease at diagnosis. Children who were uninsured or publicly insured used more inpatient care at diagnosis and lived in areas with greater pollution burden and disadvantage.
 
 ## Paper
 

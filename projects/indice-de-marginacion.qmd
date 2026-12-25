@@ -21,26 +21,26 @@ tools: "Python, JavaScript, mapshaper"
 
 ## Why it is useful
 
-Mexico measures how marginalized its communities are with an index from the National Population Council (CONAPO). Researchers there use it the way we use a deprivation index in the United States. The numbers are public, but they come in several spreadsheets, and joining them to a list of patients takes time and goes wrong easily.
+Mexico measures the marginalization of its communities with an index from the National Population Council (CONAPO), which researchers there use much as a deprivation index is used in the United States. The data is public, but it is spread across several spreadsheets, and linking it to a list of patients is slow and prone to error.
 
-This tool does it in the browser, in Spanish.
+This tool performs the linkage in the browser, in Spanish.
 
 ## What it does
 
 - Shows the index of any municipality, its place in the country and in its state, and the nine indicators behind it, for 2010, 2015 and 2020.
 - Maps every state and the whole country.
-- Adds the index to a list with codes of municipalities, localities or urban neighborhoods (AGEB). If the state and the municipality are in two columns, as in the national death records, it puts them together.
-- Adds a quintile of the population, which CONAPO does not publish and which makes it easier to compare groups of the same size.
-- Offers all of the data as files, with a data dictionary in Spanish.
-- Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
+- Attaches the index to a list with codes for municipalities, localities or urban neighborhoods (AGEB). When the state and the municipality are in two columns, as in the national death records, it combines them.
+- Adds a population quintile, which CONAPO does not publish and which makes it easier to compare groups of equal size.
+- Provides all of the data as downloadable files, with a data dictionary in Spanish.
+- Keeps the list private, because all processing happens in the browser and the rows are never uploaded.
 
 ## How it was checked
 
 - The index of each place is the one that CONAPO published. The tool does not recalculate it.
-- The number of municipalities matches the published tables in all three years: 2,456, 2,457 and 2,469.
-- Each quintile holds a fifth of the people of the country.
-- The page and the Python version are tested against each other each time the site is updated.
+- The number of municipalities matches the published tables in all three years, at 2,456, 2,457 and 2,469.
+- Each quintile contains a fifth of the national population.
+- The web page and the Python version are tested against each other every time the site is updated.
 
 ## Good to know
 
-A high value of the index means little marginalization, which surprises many people. The tool says so next to the number and always shows the grade in words. It also explains why the values of two years can only be compared roughly, and compares the rank and the nine indicators instead.
+A high value of the index indicates low marginalization, which many users find counterintuitive. The tool states this beside the number and always shows the grade in words. It also explains why the values from two different years can be compared only approximately, and it compares the rank and the nine indicators instead.

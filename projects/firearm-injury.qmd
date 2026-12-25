@@ -1,7 +1,7 @@
 ---
 title: "Firearm injury and neighborhood disadvantage"
 short: "Firearm injury"
-description: "Linking trauma center and medical examiner records on children hurt by firearms to neighborhood conditions."
+description: "Linking trauma center and medical examiner records on children injured by firearms to neighborhood conditions."
 order: 19
 org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "harris"
@@ -16,15 +16,15 @@ tools: "ArcGIS Pro"
 
 ## The question
 
-Most studies of firearm injury in children count only deaths and do not separate injuries by intent. The team built one dataset of fatal and nonfatal injuries to see whether neighborhood disadvantage differs by intent.
+Most studies of firearm injury in children count only deaths and do not distinguish injuries by intent. The team built a single dataset of fatal and nonfatal injuries to examine whether neighborhood disadvantage differs by intent.
 
 ## My part
 
-I helped build the linked dataset, geocoded where the children lived, and linked each address to the Area Deprivation Index.
+I helped build the linked dataset, geocoded the children's residential addresses, and linked each address to the Area Deprivation Index.
 
 ## What we found
 
-Before adjustment, children from more disadvantaged areas were more likely to have been hurt by interpersonal violence than by self-harm. After accounting for age, gender, and race and ethnicity, the difference was no longer significant.
+Before adjustment, children from more disadvantaged areas were more likely to have been injured by interpersonal violence than by self-harm. After adjustment for age, gender, and race and ethnicity, the difference was no longer significant.
 
 ## Paper
 

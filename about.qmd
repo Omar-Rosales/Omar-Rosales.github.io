@@ -21,7 +21,7 @@ listing:
 ```{=html}
 <header class="quarto-title-block phead me"><div class="wrap">
 <div><h1><span class="keep">From health education</span> to health data</h1>
-<p class="lede">I’m Omar Rosales, a biomedical informatician and epidemiologist in the Denver area. I take health data while it is still messy and get it ready for the people who make decisions with it.</p></div>
+<p class="lede">I’m Omar Rosales, a biomedical informatician and epidemiologist in the Denver area. I take health data in its raw state and prepare it for the researchers and health teams who make decisions with it.</p></div>
 <img class="bigportrait" src="assets/img/omar-rosales.jpg" width="320" height="370" fetchpriority="high" alt="Portrait of Omar Rosales">
 </div></header>
 ```
@@ -43,7 +43,7 @@ In March 2026 I moved to Colorado to join the University of Colorado Cancer Cent
 
 ## Work and study, side by side
 
-I finished my last three degrees while working in research. Each dot at the bottom is a paper, and the [Experience page](experience.qmd) has the details.
+I completed my last three degrees while working in research. Each dot along the bottom marks a paper, and the [Experience page](experience.qmd) has the details.
 
 ::: {#timeline}
 :::
@@ -53,36 +53,36 @@ I finished my last three degrees while working in research. Each dot at the bott
 
 ## How I work
 
-### I start with the definitions
+### Definitions before models
 
-Some questions sound dull and still decide the result. Who counts as a patient? Which codes mean a visit? I settle those before I fit a model. On the [dialysis studies](projects/dialysis-telemedicine.qmd) that meant building the patient groups from Medicare claims and checking the code lists.
+A result often depends on definitions that are settled long before any model is fit, such as who counts as a patient and which billing codes define a visit. On the [dialysis studies](projects/dialysis-telemedicine.qmd), that meant building the patient cohorts from Medicare claims and verifying the code lists before any rate was calculated.
 
-### I keep the raw data
+### Raw data stays intact
 
-When I planned the move of a [cancer registry to REDCap](projects/redcap-migration.qmd), I kept the raw values next to the cleaned ones. If a number ever looks wrong, the record can be followed back to where it started.
+When I planned the migration of a [cancer registry to REDCap](projects/redcap-migration.qmd), I kept the original values alongside the cleaned ones, so that any number that looks wrong can be traced back to its source record.
 
-### I write it down so someone else can run it
+### Documentation that someone else can run
 
-I take notes as I go, so that somebody else can run the work again and get the same numbers. Each tool on this site was compared with a source that I did not make, and one page shows [how each of them was checked](checks.qmd). The [Colorado dashboard](projects/colorado-at-a-glance.qmd) has a button that shows where the numbers in each chart came from. I mostly work in Python, and I use SQL, R, SAS and ArcGIS Pro when a project calls for them.
+I document the work as I go, so that a colleague can run it again and reach the same numbers. Each tool on this site was validated against an independent source, and one page describes [how each of them was checked](checks.qmd). The [Colorado dashboard](projects/colorado-at-a-glance.qmd) includes a button that lists the source of the numbers in each chart. Most of my work is in Python, and I use SQL, R, SAS and ArcGIS Pro when a project calls for them.
 
-### I keep score
+### Measures with targets
 
-Before I report a number, I ask what it will be compared with. The tools on this site have [KPIs](kpis.qmd) with targets that were set first, and a script counts them at every update. The flu forecast shows its misses next to CDC's own forecasts.
+Before I report a number, I establish what it will be compared with. The tools on this site have [KPIs](kpis.qmd) whose targets were set in advance, and a script recalculates them at every update. The flu forecast, for example, reports its errors beside those of CDC's own forecasts.
 
-### I inspect the work before it leaves
+### Inspection before release
 
-I plan quality control into the work as a set of [inspections](inspections.qmd), each with a pass mark. On the registry move, the plan compares record counts, missing values and distributions before and after. On this site, nothing goes online until every test has passed.
+I build quality control into a project as a series of [inspections](inspections.qmd), each with a written acceptance criterion. For the registry migration, the plan compares record counts, missing values and distributions before and after the move. On this site, no update is published until every automated test has passed.
 
-## What I like working on
+## The work I enjoy most
 
-I like it best when health data turns into something people use. That can be a [forecast](projects/county-forecasting.qmd) for a county health team, a [tool](projects/mindset.qmd) for a clinic visit or a [page](projects/colorado-at-a-glance.qmd) that sums up a whole state. The [free tools](tools.qmd) on this site are my own try at that.
+The work I enjoy most is turning health data into something that people use, whether that is a [forecast](projects/county-forecasting.qmd) for a county health team, a [tool](projects/mindset.qmd) for a clinic visit or a [page](projects/colorado-at-a-glance.qmd) that summarizes cancer across an entire state. The [free tools](tools.qmd) on this site come from the same interest.
 
 ## Mentoring and service
 
-I have mentored college students through Project GRAD Houston and [co-supervised]{.nb} five undergraduate interns at Baylor. I also review papers for JMIR Public Health and Surveillance.
+I have mentored college students through Project GRAD Houston and [co-supervised]{.nb} five undergraduate interns at Baylor. I also serve as a peer reviewer for JMIR Public Health and Surveillance.
 
 ## Short bio
 
-This one is for programs and introductions.
+This version is written in the third person for event programs and introductions.
 
 Omar Rosales, MPH, MS, is a biomedical informatician and epidemiologist at the University of Colorado Cancer Center, in the Denver area. He builds data pipelines, maps and forecasts for health research, and he has coauthored more than 20 [peer-reviewed]{.nb} papers on kidney care, cancer, extreme heat and neighborhood health. Before he moved to Colorado he spent more than five years at Baylor College of Medicine in Houston. He holds an MPH in epidemiology and an MS in biomedical informatics from UTHealth Houston, and he works in English and Spanish.

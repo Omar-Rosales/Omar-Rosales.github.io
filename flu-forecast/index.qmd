@@ -1,6 +1,6 @@
 ---
 pagetitle: "Flu forecast"
-description: "How many people will be hospitalized with the flu in the next four weeks? A forecast for every state that updates each week and shows how the earlier ones turned out."
+description: "A forecast of flu hospital admissions for the next four weeks in every state, updated each week, with a record of how the earlier forecasts performed."
 image: ../assets/img/flu-forecast-card.png
 image-alt: "Flu forecast for Colorado, with the weekly hospital admissions of this season and the likely range for the next four weeks."
 html-math-method: plain
@@ -15,7 +15,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Flu forecast</h1>
-<p class="lede">How many people will be hospitalized with the flu in the next four weeks? A new forecast for every state appears here each week, when CDC’s new counts come out. The old ones stay, next to what really happened.</p>
+<p class="lede">A forecast of flu hospital admissions for each of the next four weeks. A new forecast for every state appears here each week, when CDC releases new counts, and the earlier forecasts remain beside the counts that were later observed.</p>
 </div>
 <noscript><p class="lede">This is the forecast for Colorado. To choose another state, turn on JavaScript in this browser.</p></noscript>
 
@@ -63,7 +63,7 @@ include-in-header:
 
 ## How good it is
 
-A forecast is only worth something if you can see how it did. So this one was remade for 94 past weeks, each time with only the counts that CDC had in that week, and compared with what happened.
+A forecast is useful only if its track record is visible. This one was therefore regenerated for 94 past weeks, each time using only the counts that CDC had in that week, and compared with the counts that were later observed.
 
 ```{=html}
 <div class="chips onwhite" id="whose" role="group" aria-label="Show the scores of">
@@ -75,47 +75,47 @@ A forecast is only worth something if you can see how it did. So this one was re
 </div>
 ```
 
-The baseline expects every coming week to look like the last one. The combined forecast takes the middle of what the forecasting teams send to CDC. Across the states, this forecast had the smaller error in all three full seasons, by 16% to 20%. In the weeks of 2026–27 before launch the two were even. For the country as a whole it was also ahead in the three full seasons, and the combined forecast was ahead in the weeks before launch.
+The baseline assumes that every coming week will resemble the last one, and the combined forecast is the median of the forecasts that participating teams submit to CDC. Across the states, this forecast had the smaller error in all three full seasons, by 16% to 20%, and in the weeks of 2026–27 before launch the two were even. At the national level it was also ahead in the three full seasons, and the combined forecast was ahead in the weeks before launch.
 
-The likely range should hold the real count 8 times out of 10. Across the states it held 83% of them, and 79% from December to February. When it missed in those months, the count was above the range three times out of four. CDC’s combined forecast held 60% in those months.
+The likely range should contain the observed count 8 times out of 10. Across the states it contained 83% of them, and 79% from December to February. When it missed in those months, the count was above the range three times out of four. The range of CDC’s combined forecast contained 60% in those months.
 
-Read these numbers with care. The combined forecast was made live, week after week. This one was remade afterwards, and the model was designed with these seasons in view. Which records it learns from, for example, was chosen by what worked here. That flatters it. The fair test is the live one, which began in December 2026. Its first forecast was made by an earlier version of the model, without emergency visits and without the older records.
+These numbers should be read with caution. The combined forecast was produced live, week after week, whereas this one was regenerated after the fact, and the model was designed with these seasons in view. The choice of records that it learns from, for example, was guided by what worked here, which favors this model. The fair test is the live forecast, which began in December 2026. Its first forecast was produced by an earlier version of the model, without emergency department visits and without the older records.
 
 ## How it works
 
-1. CDC collects the number of people hospitalized with confirmed flu in every state and shares the new counts on Wednesdays. A job on GitHub checks for them, makes the forecast and updates this page.
-2. The newest count is usually too low, because some hospitals report late. The model raises it by what was missing from earlier ones. When a state has hardly reported at all, it keeps the count of the week before.
-3. Two models learn from every state and every week from September to May since 2022 how admissions move next. One is made of decision trees and the other is a linear model. The best guess is their average.
-4. Hospital counts by state only go back to 2022, which is few winters to learn from. So both models also learn from two older records of the flu in the same places. One is an estimate of the share of doctor visits that were for the flu, by state (visits for flu-like illness, times the share of laboratory tests that found flu). The other is the hospitalization rates of CDC’s FluSurv-NET sites. They cover the winters from 2010–11 to 2019–20 and 2022–23. The two winters of the COVID-19 pandemic, which had almost no flu, are left out. Each record is measured against its own usual peak, so what carries over is the shape of a season, meaning how fast it rises, when it turns and how it falls. Over the 94 test weeks this made the error 13% smaller, and the real gain could be anything from 4% to 21%. It came in 2023–24 and 2024–25, when the model had seen few winters of hospital counts. In 2025–26 the older records made no clear difference.
-5. The models also see how many emergency visits are for the flu, because many people go there before they are admitted. CDC has shared these numbers week by week since November 2025. In the 39 forecast weeks since then, they made the error about 6% smaller. With so few weeks, the real gain could be anything from none to 12%.
-6. The likely range comes from how far both models missed on the hospital counts of seasons that they had not seen in any record. It is wider for small states, for later weeks and around the holidays.
+1. CDC collects the number of people hospitalized with confirmed flu in every state and releases the new counts on Wednesdays. A job on GitHub checks for them, produces the forecast and updates this page.
+2. The most recent count is usually too low because some hospitals report late, so the model adjusts it upward by the amount that was missing from earlier reports. When a state has barely reported at all, the model carries forward the count of the previous week.
+3. Two models learn how admissions change from one week to the next, using every state and every week from September to May since 2022. One is a set of boosted decision trees and the other is a linear model, and the point forecast is their average.
+4. Hospital counts by state go back only to 2022, which provides few winters to learn from, so both models also learn from two older records of the flu in the same places. One is an estimate of the share of outpatient visits that were for the flu, by state (visits for flu-like illness, times the share of laboratory tests that found flu). The other is the hospitalization rate at CDC’s FluSurv-NET sites. They cover the winters from 2010–11 to 2019–20 and 2022–23, and the two winters of the COVID-19 pandemic, which had almost no flu, are excluded. Each record is scaled to its own typical peak, so what carries over is the shape of a season, meaning how quickly it rises, when it peaks and how it declines. Over the 94 test weeks this reduced the error by 13%, with a plausible range of 4% to 21%. The gain came in 2023–24 and 2024–25, when the model had seen few winters of hospital counts. In 2025–26 the older records made no clear difference.
+5. The models also use the share of emergency department visits that are for the flu, because many patients visit an emergency department before they are admitted. CDC has published this series week by week since November 2025. In the 39 forecast weeks since then, it reduced the error by about 6%, although with so few weeks the true gain could be anywhere from none to 12%.
+6. The likely range is derived from the size of both models’ errors on the hospital counts of seasons that they had not seen in any record. It is wider for small states, for later weeks and around the holidays.
 
-The time of year and the holidays are in the model as well. Temperature was tried and left out. On top of the emergency visits it changed the error by about 1%, which could be chance. Other ways to forecast were tried as well, and none did better on the test weeks. [The project page](../projects/flu-forecast.qmd#how-it-was-checked) lists them.
+The model also includes the time of year and the holidays. Temperature was tested and excluded, because in addition to the emergency department visits it changed the error by only about 1%, which is within chance. Other forecasting methods were also tested, and none performed better on the test weeks. [The project page](../projects/flu-forecast.qmd#how-it-was-checked) lists them.
 
-Each forecast is saved before the real counts arrive, and it is never changed afterwards. [The saved files](https://github.com/Omar-Rosales/omar-rosales.github.io/commits/main/flu-forecast/forecasts) have their dates on GitHub.
+Each forecast is saved before the observed counts arrive, and it is never changed afterward. [The saved files](https://github.com/Omar-Rosales/omar-rosales.github.io/commits/main/flu-forecast/forecasts) have their dates on GitHub.
 
 ## What it cannot tell you
 
-- It counts people who were admitted to a hospital with the flu. Most people who catch it never go to one.
-- It has seen hospital counts from only a few winters. The older records add more winters, but they count something else. A new strain, or a season unlike the others, can surprise it.
+- It counts people who were admitted to a hospital with the flu, and most people who are infected are never hospitalized.
+- It has seen hospital counts from only a few winters. The older records add more winters, but they measure something different, so a new strain or an atypical season can still surprise it.
 - It knows nothing about a single hospital, city or county.
-- Counts change for weeks after they first come out, so a past forecast can move in or out of the likely range.
+- Counts are revised for weeks after they are first released, so a past forecast can move into or out of the likely range.
 
 This is an independent project. It is not a CDC product, and it is not medical advice.
 
 ## I can fit this to your data {#adapt}
 
-The model learns from weekly counts, and they do not have to be about the flu. I can fit it to other data:
+The model learns from weekly counts, which do not have to be about the flu, so I can adapt it to other data in the following ways.
 
 - **Other infections.** COVID-19 or RSV, for example.
-- **Smaller places.** Counties, or the admissions of your own hospitals. I have [made forecasts by county](../projects/county-forecasting.qmd) before, from laboratory tests.
+- **Smaller places.** Counties, or the admissions of your own hospitals. I have previously [produced forecasts by county](../projects/county-forecasting.qmd) from laboratory tests.
 - **Other weeks.** More or fewer weeks ahead than four.
 
-[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Flu%20forecast) with a few lines about your study. Please leave patient data out of the message.
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Flu%20forecast) with a brief description of your study. Please leave patient data out of the message.
 
 ## Every forecast in one file
 
-This table has every forecast next to the count that was reported later, for every place and week. It comes as a zip file with a data dictionary, which explains every column, and a read-me.
+This table has every forecast beside the count that was reported later, for every place and week. It is provided as a zip file with a data dictionary, which explains every column, and a read-me.
 
 ```{=html}
 <p class="links"><button type="button" class="more" id="whole">Download the table</button><span class="where" id="wholesay" role="status">Zip file, 0.9 MB</span></p>
@@ -130,7 +130,7 @@ downloadButton($('whole'), $('wholesay'), () => forDownload()); showDictionary($
 
 ## The code
 
-The model is written in Python with pandas and LightGBM. You can make any week’s forecast on your own computer in under a minute. First get [the folder with the model](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/flu-forecast/model) and the part of CDC’s files that it needs.
+The model is written in Python with pandas and LightGBM. Any week’s forecast can be reproduced on your own computer in under a minute. First download [the folder with the model](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/flu-forecast/model) and the part of CDC’s files that it needs.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/cdcepi/FluSight-forecast-hub
@@ -171,15 +171,15 @@ table.xs("08", level="location")
 
 ## Data and credit
 
-The counts come from CDC’s [National Healthcare Safety Network](https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/mpgq-jmmr/about_data), in the version that CDC prepares for [FluSight](https://github.com/cdcepi/FluSight-forecast-hub), its yearly forecasting exercise. The share of emergency visits comes from the same place, and CDC gets it from its National Syndromic Surveillance Program. The baseline and the combined forecast are FluSight’s own, and the error is the weighted interval score that FluSight uses, per 100,000 people.
+The counts come from CDC’s [National Healthcare Safety Network](https://data.cdc.gov/Public-Health-Surveillance/Weekly-Hospital-Respiratory-Data-HRD-Metrics-by-Ju/mpgq-jmmr/about_data), in the version that CDC prepares for [FluSight](https://github.com/cdcepi/FluSight-forecast-hub), its yearly forecasting exercise. The share of emergency visits comes from the same place, and CDC obtains it from its National Syndromic Surveillance Program. The baseline and the combined forecast are FluSight’s own, and the error is the weighted interval score that FluSight uses, per 100,000 people.
 
-The older records are CDC’s as well. Visits for flu-like illness come from ILINet, its network of outpatient clinics. The share of positive tests comes from the laboratories that report to WHO and NREVSS, and the hospitalization rates from FluSurv-NET. I use them as they are kept with [Flusion](https://github.com/reichlab/flusion), the forecasting model of the Reich Lab at the University of Massachusetts Amherst, under its MIT License. Its authors showed how much such records help a model of hospital admissions ([Ray and others, 2025](https://doi.org/10.1016/j.epidem.2024.100810)).
+The older records are CDC’s as well. Visits for flu-like illness come from ILINet, its network of outpatient clinics. The share of positive tests comes from the laboratories that report to WHO and NREVSS, and the hospitalization rates from FluSurv-NET. I use them as they are archived with [Flusion](https://github.com/reichlab/flusion), the forecasting model of the Reich Lab at the University of Massachusetts Amherst, under its MIT License. Its authors showed how much such records help a model of hospital admissions ([Ray and others, 2025](https://doi.org/10.1016/j.epidem.2024.100810)).
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the CDC’s data as well, which you find under [Data and credit](#data-and-credit).
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the CDC’s data, which is listed under [Data and credit](#data-and-credit).
 
-You may use, change and share the forecasts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both ask you to give credit.
+You may use, modify and share the forecasts under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both require attribution.
 
 ```{=html}
 <div class="citing" data-title="Flu forecast" data-path="flu-forecast/" data-year="2026" data-key="rosales-flu-forecast">

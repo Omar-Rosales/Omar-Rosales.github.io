@@ -16,12 +16,12 @@ tools: ""
 
 ## The question
 
-Chagas disease is spread by insects found along the southern border, and it can go unnoticed for years. This project looked at what that could mean for service members and military dogs.
+Chagas disease is transmitted by insects found along the southern border, and it can go undetected for years. This project assessed what that could mean for service members and military dogs.
 
 ## What I built
 
-I built Markov transition models that estimate how the disease progresses in service members and in military dogs. I kept track of every assumption, and scenario and sensitivity runs showed how much the results changed when an assumption did.
+I built Markov transition models that estimate disease progression in service members and in military dogs. I documented every assumption, and scenario and sensitivity analyses showed how much the results changed when an assumption changed.
 
 ## How it was used
 
-The results went into short briefs that support Department of Defense planning, with a focus on stronger surveillance of insects and people at border ports of entry.
+The results were summarized in short briefs that support Department of Defense planning, with a focus on stronger surveillance of insects and people at border ports of entry.

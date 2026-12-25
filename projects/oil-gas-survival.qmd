@@ -16,7 +16,7 @@ tools: "ArcGIS Pro, R, Python"
 
 ## The question
 
-Oil and gas development releases hazardous air pollutants. The team asked whether children with cancer who lived near wells had worse survival.
+Oil and gas development releases hazardous air pollutants, and the team examined whether children with cancer who lived near wells had poorer survival.
 
 ## My part
 
@@ -24,7 +24,7 @@ I linked registry cases to the locations of oil and gas wells, built the buffer,
 
 ## What we found
 
-About 14 percent of the children lived within 1,000 meters of a well. Living that close was associated with a higher risk of death for acute myeloid leukemia and for hepatoblastoma, and the link was generally stronger at shorter distances. The opposite pattern appeared for Ewing sarcoma.
+About 14 percent of the children lived within 1,000 meters of a well. Residence at that distance was associated with a higher risk of death for acute myeloid leukemia and for hepatoblastoma, and the association was generally stronger at shorter distances. The opposite pattern appeared for Ewing sarcoma.
 
 ## Paper
 

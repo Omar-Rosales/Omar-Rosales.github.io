@@ -18,7 +18,7 @@ themes: [Informatics, Registries]
 data: "U.S. Cancer Statistics, NCHS mortality data, American Community Survey, BRFSS"
 methods: "Age-adjusted rates, confidence intervals, small-count suppression, interactive charts"
 kpi: "New cancer cases and deaths per 100,000 people, with screening and risk factors"
-kpi-use: "For the Office of Community Outreach and Engagement, which turns cancer data into priorities for its partners. Rates are age-adjusted, small counts are held back, and the state sits next to the country. A button lists where each number comes from."
+kpi-use: "Prepared for the Office of Community Outreach and Engagement, which translates cancer data into priorities for its partners. Rates are age-adjusted, small counts are suppressed, and the state is shown beside the country. A button lists the source of each number."
 tools: "Python, pandas, SEER*Stat, HTML, CSS, JavaScript"
 ---
 
@@ -31,19 +31,19 @@ tools: "Python, pandas, SEER*Stat, HTML, CSS, JavaScript"
 
 ## Why it was needed
 
-ECCO, short for Exploring Cancer in Colorado, is the cancer center's [public map](https://coe-ecco.org/) of cancer data by county and census tract. The Office of Community Outreach and Engagement also wanted a simple page for the state as a whole, and I designed the template for it.
+ECCO, short for Exploring Cancer in Colorado, is the cancer center's [public map](https://coe-ecco.org/) of cancer data by county and census tract. The Office of Community Outreach and Engagement also wanted a concise page for the state as a whole, and I designed the template for it.
 
-The office turns cancer data into priorities for its partners, so it needed one file that could be emailed or shown in a meeting, instead of a mix of PDF reports, data exports and slides.
+The office translates cancer data into priorities for its partners, so it needed a single file that could be emailed or presented in a meeting in place of a mix of PDF reports, data exports and slides.
 
 ## How it began
 
-The first version was a dashboard about gaps. It compared new cases by race and ethnicity, by where people live and by age at diagnosis, and it ranked the largest gaps for each cancer. It covered 128,867 cases from 2018 to 2022.
+The first version was a dashboard of disparities. It compared new cases by race and ethnicity, by place of residence and by age at diagnosis, and it ranked the largest gaps for each cancer across 128,867 cases from 2018 to 2022.
 
-One Python script reshaped exports from SEER*Stat into a single table. A second one computed the summary figures, ranked the gaps and wrote the finished page. A plain-language edition for the public came from the same code, with a glossary, a county map and a colorblind-safe theme.
+One Python script reshaped exports from SEER*Stat into a single table, and a second computed the summary figures, ranked the gaps and wrote the finished page. The same code produced a plain-language edition for the public, with a glossary, a county map and a colorblind-safe theme.
 
 ## What it became
 
-The page opens with who lives in Colorado. It then pairs new cases with deaths and compares the state with the country. One menu changes six charts at once, for all cancers or any of the ten most common types. They cover ten years of trends, stage at diagnosis, age, race and ethnicity, and urban and rural counties. The page ends with screening and risk factors.
+The page opens with the population of Colorado, then pairs new cases with deaths and compares the state with the country. A single menu updates six charts at once for all cancers or for any of the ten most common types, covering ten years of trends, stage at diagnosis, age, race and ethnicity, and urban and rural counties. The page closes with screening and risk factors.
 
 ```{=html}
 <figure class="shot">
@@ -54,10 +54,10 @@ The page opens with who lives in Colorado. It then pairs new cases with deaths a
 
 ## How it works
 
-It is one HTML file with no outside libraries. Every chart reads from a single block of data, so the numbers can be updated without touching the design.
+The dashboard is a single HTML file with no external libraries. Every chart reads from one block of data, so the numbers can be updated without changing the design.
 
-Rates are age-adjusted, small counts are marked as suppressed, and the trend lines show 95 percent confidence intervals. A button called Show build notes lists where the numbers in each chart come from and how they were prepared.
+Rates are age-adjusted, small counts are marked as suppressed, and the trend lines show 95 percent confidence intervals. A button labeled Show build notes lists the source of the numbers in each chart and how they were prepared.
 
 ## Where it stands
 
-This is a working mockup with real public data. It is not the official ECCO site.
+This is a working prototype built with real public data, and it is not the official ECCO site.

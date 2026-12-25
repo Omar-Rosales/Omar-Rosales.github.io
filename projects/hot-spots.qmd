@@ -2,7 +2,7 @@
 title: "Hot spot tracker"
 pagetitle: "Hot spot tracker, how it was made"
 short: "Hot spot tracker"
-description: "Finds where high rates cluster on the map, and whether each hot spot is new, growing, steady or fading. It works with your own numbers by county or census tract."
+description: "Identifies where high rates cluster on the map and whether each hot spot is new, intensifying, persistent or diminishing. It works with your own data by county or census tract."
 order: 0.6
 tool: true
 still: "../assets/img/hot-spots.webp"
@@ -22,27 +22,27 @@ tools: "JavaScript, Python, NumPy"
 
 ## Why it is useful
 
-A map of one year shows where rates are high. It does not show whether that is new, or whether it has been so for decades. Looking at space and time together answers both, and it is what the Emerging Hot Spot Analysis in ArcGIS Pro does. That needs a license, and a good deal of preparation.
+A map of a single year shows where rates are high, but not whether the pattern is new or has persisted for decades. Analyzing space and time together answers both questions, which is what the Emerging Hot Spot Analysis in ArcGIS Pro does. That tool requires a license and a considerable amount of data preparation.
 
-Here you paste a table of places and years and get the map.
+This tool produces the same kind of map from a table of places and years that you paste.
 
 ## What it does
 
-- Reads a table with one row for each place and year, or with one column for each year, and works out which is which.
-- Finds the hot and the cold spots, and gives every place one of 17 patterns, such as new, intensifying, persistent or diminishing.
-- Takes counts and populations too. It smooths the rates of small places first, so that one or two cases in a small town do not make a hot spot.
-- Shows the history of any place, with the test behind it.
-- Saves the map, the table and a paragraph for the methods section.
-- Keeps the numbers private. All the work happens in the browser, and nothing is uploaded.
+- Reads a table with one row for each place and year, or with one column for each year, and detects which layout it has.
+- Identifies the hot and cold spots and assigns every place one of 17 patterns, such as new, intensifying, persistent or diminishing.
+- Accepts counts and populations as well. It first smooths the rates of small places, so that one or two cases in a small town do not create a hot spot.
+- Shows the history of any place, together with the statistical test behind its pattern.
+- Exports the map, the table and a paragraph for the methods section.
+- Keeps the data private, because all processing happens in the browser and nothing is uploaded.
 
 ## How it was checked
 
 - The hot spot scores match PySAL, the standard library for spatial statistics in Python, to 14 digits. The trend test matches the pymannkendall library.
-- Every pattern has a test with an example made by hand from the rules that Esri published.
-- The page and the Python version are tested against each other each time the site is updated.
+- Every pattern has a test with an example constructed by hand from the rules that Esri published.
+- The web page and the Python version are tested against each other every time the site is updated.
 
-You can read [more about the method and the limits](../hot-spots/index.qmd#how-it-works) on the tool's page.
+The method and its limitations are described [in more detail](../hot-spots/index.qmd#how-it-works) on the tool's page.
 
 ## What it shows
 
-The example on the page is wildfire smoke from 2011 to 2025. Much of the upper Midwest became a hot spot in 2021 and has been one every year since. Before, smoke clustered in the Northwest. Florida and parts of the southern border are cold spots, where smoke is rare in most years.
+The example on the page is wildfire smoke from 2011 to 2025. Much of the upper Midwest became a hot spot in 2021 and has remained one every year since, whereas smoke previously clustered in the Northwest. Florida and parts of the southern border are cold spots, where smoke is rare in most years.

@@ -1,6 +1,6 @@
 ---
 pagetitle: "Smoke day finder"
-description: "How many days of wildfire smoke every U.S. county and census tract had since 2011. Look up a place, or add the smoke of each date to your own list. Free, and your data stays in your browser."
+description: "Days of wildfire smoke for every U.S. county and census tract since 2011. Look up a place or attach the smoke on each date to your own list. The tool is free, and your data stays in your browser."
 image: ../assets/img/smoke-days-card.png
 image-alt: "Map of the United States made of dots. In 2020 the West Coast and the High Plains were bright with smoke days, and the Southeast was dark."
 html-math-method: plain
@@ -20,7 +20,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Smoke day finder</h1>
-<p class="lede">Which days every county and census tract was under wildfire smoke, since 2011. Look up a county, or <a href="#add">add the smoke of each date to your own list</a>.</p>
+<p class="lede">Days of wildfire smoke over every county and census tract since 2011. Look up a county, or <a href="#add">attach the smoke on each date to your own list</a>.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -61,7 +61,7 @@ include-in-header:
 </div>
 <div class="one">
 <h2 id="h-years">Every year</h2>
-<p class="soft">The dotted line is the average American. Choose a bar to see its days.</p>
+<p class="soft">The dotted line is the national average. Select a bar to see its days.</p>
 <div class="plot"><div id="years-chart" role="img" aria-label="Smoke days in every year"></div><div class="tip" id="yeartip" hidden></div></div>
 <p class="save"><button type="button" id="saveyears">Save the picture</button><button type="button" id="savenumbers">Save the numbers</button></p>
 </div>
@@ -69,10 +69,10 @@ include-in-header:
 
 <section class="rules" aria-labelledby="h-rules">
 <h2 id="h-rules">What counts as a smoke day</h2>
-<p>Every day, analysts of the weather agency NOAA draw the smoke that satellites see. A place has a smoke day when at least half of its people live under that smoke.</p>
+<p>Every day, analysts at NOAA outline the smoke that is visible in satellite imagery. A place is assigned a smoke day when at least half of its population lives under that smoke.</p>
 <p id="limit"></p>
-<p>The smoke can be high above the ground. On a day with light smoke overhead, the air that people breathe is often clean.</p>
-<p>For studies of health, pair it with measured air quality where there is a monitor.</p>
+<p>The smoke can be high above the ground, so on a day with light smoke overhead the air at ground level is often clean.</p>
+<p>For health studies, combine it with measured air quality wherever a monitor is available.</p>
 </section>
 </div>
 </div></header>
@@ -80,9 +80,9 @@ include-in-header:
 <section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
 <div class="say">
 <h2 id="h-add">Add it to your own data</h2>
-<p>Do you have hospital visits, births or study sites with a place and a date? Paste the list here. Every row gets the smoke of its day and of the days before.</p>
-<p>The place can be a census tract of 2000, 2010 or 2020, a block group, a county or a ZIP code. The page works out which one it is.</p>
-<p>Your list stays in this browser. The page only asks this website for the smoke of the states and years in it.</p>
+<p>If you have hospital visits, births or study sites with a place and a date, paste the list here. Every row receives the smoke on its day and on the days before it.</p>
+<p>The place can be a census tract of 2000, 2010 or 2020, a block group, a county or a ZIP code. The page detects which one it is.</p>
+<p>Your list stays in this browser, and the page requests only the smoke data for the states and years that it contains.</p>
 </div>
 <div class="work">
 <p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
@@ -126,19 +126,19 @@ Every zip file has the data, a data dictionary that explains every column, and a
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
 ```
 
-The files are renewed at the start of every month. The page itself is renewed every week.
+The files are updated at the start of every month, and the page itself is updated every week.
 
 ## How it works
 
-1. **The smoke** comes from the [Hazard Mapping System](https://www.ospo.noaa.gov/products/land/hms.html) of NOAA. Its analysts look at satellite pictures every day and draw the outline of each plume. They call it light, medium or heavy.
-2. **The people** come from the 2020 census. Each of the 239,780 block groups has a point that marks the middle of where its people live.
-3. **A place is under smoke** on a day when at least half of its people live under a plume. It gets the densest class that still covers half of them.
+1. **The smoke** comes from the [Hazard Mapping System](https://www.ospo.noaa.gov/products/land/hms.html) of NOAA. Its analysts review satellite imagery every day, outline each plume and classify it as light, medium or heavy.
+2. **The population** comes from the 2020 census. Each of the 239,780 block groups is represented by its center of population.
+3. **A place is under smoke** on a day when at least half of its population lives under a plume. It is assigned the densest class that still covers half of the population.
 
-Codes of older censuses are matched to the tract of 2020 where most of their people live now. ZIP codes are matched to the tract where most of their people live. Plumes are much larger than tracts, so this changes very little.
+Codes from older censuses are matched to the 2020 tract where most of their population now lives, and ZIP codes are matched to the tract where most of their population lives. Because plumes are much larger than tracts, this approximation changes very little.
 
 ## How it was checked
 
-**Against the air on the ground.** EPA’s monitors have measured fine particles (PM2.5) in hundreds of counties every year. These are the averages over 2.5 million county days since 2011.
+**Against ground-level air quality.** EPA’s monitors measure fine particulate matter (PM2.5) in hundreds of counties every year. The table shows the averages over 2.5 million county days since 2011.
 
 ```{=html}
 <table class="plain">
@@ -152,37 +152,37 @@ Codes of older censuses are matched to the tract of 2020 where most of their peo
 </table>
 ```
 
-EPA’s limit for one day is 35. In the same county and month, a day with heavy smoke had 16 µg/m³ more than a day without smoke, a day with medium smoke 6 more and a day with light smoke 2 more.
+EPA’s 24-hour standard is 35. Within the same county and month, a day with heavy smoke averaged 16 µg/m³ more than a day without smoke, a day with medium smoke 6 more and a day with light smoke 2 more.
 
-It does not work the other way around. A third of the days over 35 had no smoke overhead, because dirty air has other causes too.
+The reverse does not hold. A third of the days above 35 had no smoke overhead, because poor air quality has other causes as well.
 
-**Against known events.** New York City comes out under heavy smoke on June 6 to 8, 2023, and Portland, Oregon, from September 9 to 18, 2020.
+**Against known events.** New York City appears under heavy smoke on June 6 to 8, 2023, and Portland, Oregon, from September 9 to 18, 2020.
 
-**Against a second version.** The page and the Python version are tested against each other each time the site is updated.
+**Against a second version.** The web page and the Python version are tested against each other every time the site is updated.
 
 ## What it cannot tell you
 
-- **What people breathed.** Satellites see smoke anywhere above the ground, and the air below can be clean. Where there is a monitor, use its measurements too.
-- **Smoke under clouds and at night.** The analysts cannot draw what the satellites do not see.
-- **How much light smoke really grew.** Since 2021 the plumes on NOAA’s maps are much larger, and light smoke covers many more places. That looks more like a change in how they are drawn than in the air. Medium and heavy smoke compare better over the years.
-- **Where the smoke comes from.** Most of it is from wildfires, and some is from fires that farmers and foresters set on purpose.
-- **The years before 2011.** The outlines go back to 2005, but most plumes had no density at first.
+- **What people breathed.** Satellites detect smoke at any altitude, and the air at ground level can be clean. Where a monitor is available, use its measurements as well.
+- **Smoke under clouds and at night.** The analysts cannot outline what the satellites cannot see.
+- **The true growth of light smoke.** Since 2021 the plumes on NOAA’s maps have been much larger, and light smoke covers many more places. This appears to reflect a change in how the plumes are drawn more than a change in the air, so medium and heavy smoke are more comparable over the years.
+- **Where the smoke comes from.** Most of it comes from wildfires, and some comes from prescribed and agricultural burns.
+- **The years before 2011.** The outlines go back to 2005, but most plumes were not assigned a density in the early years.
 
-NOAA has no file for five days since 2011. They count as days without smoke in the yearly numbers, and as unknown in your list. On a few other days, such as June 3, 2017, its map is empty although there was smoke the day before and the day after. They count as days without smoke.
+NOAA has no file for five days since 2011. These count as days without smoke in the annual totals and as unknown in your list. On a few other days, such as June 3, 2017, its map is empty although smoke was present the day before and the day after, and these also count as days without smoke.
 
 ## I can fit this to your data {#adapt}
 
-The page counts days under smoke for counties and census tracts. The steps behind it work with other places and other maps as well, so I can run them for your study:
+The page counts days under smoke for counties and census tracts. The same steps apply to other places and other maps, so I can run them for your study in the following ways.
 
-- **Air on the ground.** A daily grid of fine particles, or the readings of your own monitors, instead of the smoke that satellites see.
-- **Other places.** Addresses, school districts or the area that a clinic serves.
-- **Other rules.** Another window of days, or another limit for a smoke day.
+- **Ground-level air quality.** A daily grid of fine particulate matter, or the readings of your own monitors, in place of the smoke that satellites see.
+- **Other places.** Addresses, school districts or the catchment area of a clinic.
+- **Other rules.** A different window of days, or a different threshold for a smoke day.
 
-[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Smoke%20day%20finder) with a few lines about your study. Please leave patient data out of the message.
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Smoke%20day%20finder) with a brief description of your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 
-Use the Python version for very long lists, or when your data may not be opened in a browser. Save [smoke_days.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/smoke-days/smoke_days.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [smoke_days.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/smoke-days/smoke_days.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
 
 ```python
 import pandas as pd
@@ -209,9 +209,9 @@ This is an independent project. NOAA and the Census Bureau did not make or revie
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please credit NOAA for the smoke as well, as under [Data and credit](#data-and-credit).
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also credit NOAA for the smoke data, as shown under [Data and credit](#data-and-credit).
 
-You may use, change and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both ask you to give credit.
+You may use, modify and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both require attribution.
 
 ```{=html}
 <div class="citing" data-title="Smoke day finder" data-path="smoke-days/" data-year="2026" data-key="rosales-smoke-days">

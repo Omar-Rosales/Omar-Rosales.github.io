@@ -1,6 +1,6 @@
 ---
 pagetitle: "Buscador del índice de marginación"
-description: "El índice de marginación de CONAPO para cada municipio, localidad y AGEB urbana de México. Busca un municipio o agrega el índice a tu propia lista. Es gratis y tus datos no salen de tu navegador."
+description: "El índice de marginación de CONAPO para cada municipio, localidad y AGEB urbana de México. Busca un municipio o agrega el índice a tu propia lista. La herramienta es gratuita y tus datos no salen de tu navegador."
 lang: es-MX
 open-graph:
   locale: es_MX
@@ -55,13 +55,13 @@ include-in-header:
 <section class="paper" aria-label="Gráficas">
 <div class="one">
 <h2 id="h-nine">Indicador por indicador</h2>
-<p class="soft">El índice resume estos nueve porcentajes. Mientras más a la derecha, más gente con esa carencia.</p>
+<p class="soft">El índice resume estos nueve porcentajes. Cuanto más a la derecha está un punto, mayor es la proporción de la población con esa carencia.</p>
 <div class="plot"><div id="nine" role="img" aria-label="Los nueve indicadores"></div></div>
 <p class="save"><button type="button" id="saveyears">Guardar la imagen</button><button type="button" id="savenumbers">Guardar los números</button></p>
 </div>
 <div class="one">
 <h2 id="h-people">Dónde vive la gente del estado</h2>
-<p class="soft">Porcentaje de la gente del estado según el grado de marginación de su municipio. La línea oscura es todo el país.</p>
+<p class="soft">Porcentaje de la población del estado según el grado de marginación de su municipio. La línea oscura representa a todo el país.</p>
 <div class="plot"><div id="people" role="img" aria-label="Gente del estado en cada grado"></div></div>
 <p class="save"><button type="button" id="savesecond">Guardar la imagen</button></p>
 </div>
@@ -69,9 +69,9 @@ include-in-header:
 
 <section class="rules" aria-labelledby="h-rules">
 <h2 id="h-rules">Qué significa el número</h2>
-<p>Un valor alto del índice significa <strong>poca</strong> marginación. Es fácil confundirse, por eso conviene usar el grado, que lo dice con palabras.</p>
-<p>Describe lugares, no personas. En un municipio con grado muy bajo también viven personas con muchas carencias.</p>
-<p>Para comparar años usa el lugar en el país o los indicadores. Los valores del índice solo se pueden comparar entre años de forma <a href="https://doi.org/10.18381/eq.v20i1.7294">aproximada</a>.</p>
+<p>Un valor alto del índice significa <strong>poca</strong> marginación. Como es fácil confundirse, conviene usar el grado, que lo expresa con palabras.</p>
+<p>El índice describe lugares y no personas, y en un municipio con grado muy bajo también viven personas con muchas carencias.</p>
+<p>Para comparar años, usa la posición en el país o los indicadores. Los valores del índice solo se pueden comparar entre años de forma <a href="https://doi.org/10.18381/eq.v20i1.7294">aproximada</a>.</p>
 </section>
 </div>
 </div></header>
@@ -79,9 +79,9 @@ include-in-header:
 <section class="band deep adder" id="agregar" aria-labelledby="h-add"><div class="wrap">
 <div class="say">
 <h2 id="h-add">Agrégalo a tus datos</h2>
-<p>¿Tienes pacientes, casos o lugares con su clave del INEGI? Pega la lista aquí. Cada fila recibe el índice, el grado y el quintil de su lugar.</p>
-<p>Sirven las claves de municipio (5 dígitos), de localidad (9) y de AGEB (13). Si tu archivo tiene el estado y el municipio en dos columnas, como los registros de defunciones del INEGI, la página las junta.</p>
-<p>Tu lista se queda en este navegador. La página solo pide a este sitio los datos de los estados que aparecen en ella.</p>
+<p>Si tienes pacientes, casos o lugares con su clave del INEGI, pega la lista aquí. Cada fila recibe el índice, el grado y el quintil de su lugar.</p>
+<p>Se aceptan las claves de municipio (5 dígitos), de localidad (9) y de AGEB (13). Si tu archivo tiene el estado y el municipio en dos columnas, como los registros de defunciones del INEGI, la página las combina.</p>
+<p>Tu lista permanece en este navegador, y la página solo solicita a este sitio los datos de los estados que aparecen en ella.</p>
 </div>
 <div class="work">
 <p class="top"><label for="list">Tu lista, con los títulos en la primera fila</label><button type="button" id="example">Ver un ejemplo</button></p>
@@ -128,35 +128,35 @@ Cada archivo zip trae los datos, un diccionario que explica cada columna y una h
 
 ## De dónde viene
 
-El índice es del [Consejo Nacional de Población (CONAPO)](https://www.gob.mx/conapo/documentos/indices-de-marginacion-2020-284372), que lo calcula con los censos y la Encuesta Intercensal del INEGI. Esta página no cambia sus valores. Lo que agrega es la búsqueda, el mapa, los quintiles y la forma de unirlo con tus datos.
+El índice es del [Consejo Nacional de Población (CONAPO)](https://www.gob.mx/conapo/documentos/indices-de-marginacion-2020-284372), que lo calcula con los censos y la Encuesta Intercensal del INEGI. Esta página no modifica sus valores. Lo que aporta es la búsqueda, el mapa, los quintiles y la forma de vincularlo con tus datos.
 
-1. **Los municipios** tienen índice de 2010, 2015 y 2020. CONAPO cambió de método en 2020 y calculó otra vez los dos años anteriores como referencia. Esos valores no reemplazan los que publicó antes.
-2. **Las localidades y las AGEB** solo tienen 2020. Una AGEB es un grupo de manzanas, y el índice solo cubre las urbanas.
-3. **El quintil** se calculó para esta página. Divide a la gente del país en cinco partes iguales, de los lugares menos marginados a los más marginados.
+1. **Los municipios** tienen índice de 2010, 2015 y 2020. CONAPO cambió de método en 2020 y recalculó los dos años anteriores como referencia, aunque esos valores no sustituyen a los que publicó antes.
+2. **Las localidades y las AGEB** solo tienen datos de 2020. Una AGEB es un conjunto de manzanas, y el índice cubre únicamente las urbanas.
+3. **El quintil** se calculó para esta página. Divide a la población del país en cinco partes iguales, de los lugares menos marginados a los más marginados.
 4. **El mapa** usa los límites del Marco Geoestadístico del INEGI de diciembre de 2025, simplificados.
 
 ## Lo que hay que saber
 
-- **Los tres índices se calculan aparte.** El valor de una AGEB no se compara con el de un municipio.
-- **Los ingresos en 2020.** El salario mínimo subió mucho entre 2015 y 2020. Por eso más gente gana ahora "menos de 2 salarios mínimos", aunque gane lo mismo o más que antes.
-- **2015 viene de una encuesta.** La Encuesta Intercensal es grande, pero sus porcentajes no son tan exactos como los de un censo.
-- **Localidades muy pequeñas.** Las que tienen una o dos viviendas no tienen índice propio. Están juntas en una sola por municipio, con una clave que termina en 9999.
-- **Municipios nuevos.** Los que se crearon después de 2020 no tienen índice, y en el mapa salen en gris. Los que se crearon entre 2010 y 2020 no tienen el de los años anteriores.
+- **Los tres índices se calculan aparte.** El valor de una AGEB no es comparable con el de un municipio.
+- **Los ingresos en 2020.** El salario mínimo aumentó considerablemente entre 2015 y 2020, por lo que ahora más personas ganan "menos de 2 salarios mínimos" aunque ganen lo mismo o más que antes.
+- **2015 viene de una encuesta.** La Encuesta Intercensal es amplia, pero sus porcentajes no son tan precisos como los de un censo.
+- **Localidades muy pequeñas.** Las que tienen una o dos viviendas no tienen índice propio y se agrupan en una sola por municipio, con una clave que termina en 9999.
+- **Municipios nuevos.** Los que se crearon después de 2020 no tienen índice, y en el mapa aparecen en gris. Los que se crearon entre 2010 y 2020 no tienen el de los años anteriores.
 - **Un grado bajo no es la ausencia de pobreza.** El índice de los municipios cuenta carencias en la educación, la vivienda y los ingresos, y no mide el acceso a los servicios de salud. El de las AGEB sí incluye a la población sin derechohabiencia.
 
 ## Puedo adaptarlo a tus datos {#adaptar}
 
-El buscador trabaja con municipios, localidades y AGEB urbanas. Si tu estudio necesita otra cosa, lo puedo adaptar:
+El buscador trabaja con municipios, localidades y AGEB urbanas. Si tu estudio tiene otras necesidades, puedo adaptarlo de las siguientes maneras.
 
 - **Otras áreas.** Jurisdicciones sanitarias, distritos de salud o las colonias de una ciudad.
 - **Otro índice.** El de rezago social, por ejemplo.
 - **Direcciones en lugar de claves.** Si tus datos tienen calles o coordenadas, se puede encontrar la AGEB de cada una.
 
-[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Buscador%20del%20%C3%ADndice%20de%20marginaci%C3%B3n) con unas líneas sobre tu estudio. Por favor, no pongas datos de pacientes en el mensaje.
+[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Buscador%20del%20%C3%ADndice%20de%20marginaci%C3%B3n) con una breve descripción de tu estudio. Por favor, no pongas datos de pacientes en el mensaje.
 
 ## Lo mismo en Python
 
-Usa la versión de Python para listas muy largas, o cuando tus datos no se puedan abrir en un navegador. Guarda [indice_marginacion.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/indice-de-marginacion/indice_marginacion.py) junto a tu programa. Necesita NumPy y pandas, y da los mismos números que esta página.
+Usa la versión de Python para listas muy largas, o cuando tus datos no se puedan abrir en un navegador. Guarda [indice_marginacion.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/indice-de-marginacion/indice_marginacion.py) junto a tu programa. Requiere NumPy y pandas, y produce los mismos números que esta página.
 
 ```python
 import pandas as pd
@@ -183,9 +183,9 @@ Este es un proyecto independiente. Ni CONAPO ni el INEGI lo hicieron ni lo revis
 
 ## Cita esta herramienta {#cite}
 
-Si te ayudó con un artículo, un cartel o un proyecto, por favor cítala. Así puedo mostrar que el trabajo es útil. Cita también a CONAPO como la fuente del índice, que encuentras en [Datos y créditos](#datos).
+Si la herramienta contribuyó a un artículo, un cartel o un proyecto, por favor cítala, porque las citas me permiten mostrar que el trabajo es útil. Cita también a CONAPO como la fuente del índice, que aparece en [Datos y créditos](#datos).
 
-El índice es de CONAPO, y estas licencias no lo incluyen. Puedes usar, cambiar y compartir los quintiles con la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) y el código con la [licencia MIT](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Las dos piden dar crédito.
+El índice es de CONAPO, y estas licencias no lo incluyen. Puedes usar, modificar y compartir los quintiles con la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) y el código con la [licencia MIT](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Las dos piden dar crédito.
 
 ```{=html}
 <div class="citing" data-title="Buscador del índice de marginación" data-path="indice-de-marginacion/" data-year="2026" data-key="rosales-indice-de-marginacion">

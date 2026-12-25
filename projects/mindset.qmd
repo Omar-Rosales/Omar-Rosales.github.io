@@ -1,7 +1,7 @@
 ---
 title: "MINDSET, a bilingual clinic tool for epilepsy"
 short: "Epilepsy tool"
-description: "Decision support in English and Spanish that helps people with epilepsy manage it between clinic visits."
+description: "Decision support in English and Spanish that helps people with epilepsy manage their condition between clinic visits."
 order: 4
 featured: true
 org: "UTHealth Houston School of Public Health"
@@ -17,7 +17,7 @@ tools: "SAS"
 
 ## What it is
 
-MINDSET is a decision support tool used during neurology visits. It works in English and Spanish and helps patients set goals for managing their epilepsy.
+MINDSET is a decision support tool used during neurology visits. It is available in English and Spanish, and it helps patients set goals for managing their epilepsy.
 
 ## My part
 
@@ -25,9 +25,9 @@ I worked on MINDSET at the UTHealth Houston School of Public Health, where I was
 
 ## What the team found
 
-In a randomized trial of 94 Hispanic adults, people who used MINDSET had higher adherence on 86 percent of the self-management behaviors measured. Five of those differences were statistically significant.
+In a randomized trial of 94 Hispanic adults, participants who used MINDSET showed higher adherence on 86 percent of the self-management behaviors that were measured, and five of those differences were statistically significant.
 
-In interviews, 42 patients described a positive experience overall. Better communication with their care team was one of the main themes.
+In interviews, 42 patients described a positive experience overall, and improved communication with their care team was one of the main themes.
 
 ## Papers
 

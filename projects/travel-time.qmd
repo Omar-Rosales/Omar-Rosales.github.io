@@ -1,7 +1,7 @@
 ---
 title: "Travel time to childhood cancer care"
 short: "Travel time to care"
-description: "Whether living far from a pediatric cancer center is linked to survival for children in Texas."
+description: "Whether distance from a pediatric cancer center is associated with survival among children in Texas."
 order: 13
 org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "texas"
@@ -16,14 +16,14 @@ tools: "ArcGIS Pro, R, Python"
 
 ## The question
 
-Childhood cancer is treated at a small number of specialized centers, and Texas is a big state. The team asked whether a long drive to care is linked to survival.
+Childhood cancer is treated at a small number of specialized centers, which in a state as large as Texas can mean a long drive to care. The team examined whether travel time is associated with survival.
 
 ## My part
 
-I built drive-time zones around pediatric cancer centers for each diagnosis year, then linked registry cases for children and teens up to age 19 to those zones. The groups were under 15 minutes, 15 to 60 minutes, and more than 60 minutes.
+I built drive-time zones around pediatric cancer centers for each year of diagnosis and linked registry cases for children and adolescents up to age 19 to those zones. The categories were under 15 minutes, 15 to 60 minutes, and more than 60 minutes.
 
 ## What we found
 
-After adjustment, living more than 60 minutes away was linked to higher odds of death for blood cancers, brain and nervous system tumors, and solid tumors.
+After adjustment, living more than 60 minutes away was associated with higher odds of death for blood cancers, brain and nervous system tumors, and solid tumors.
 
 The work was presented at the American Society of Pediatric Hematology/Oncology conference and the Children's Oncology Group fall meeting in 2023.

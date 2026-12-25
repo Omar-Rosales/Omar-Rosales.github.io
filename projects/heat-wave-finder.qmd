@@ -2,7 +2,7 @@
 title: "Heat wave finder"
 pagetitle: "Heat wave finder, how it was made"
 short: "Heat wave finder"
-description: "Every heat wave since 1979, for any county in the lower 48 states, with a finer version for census tracts. You can look a place up or add heat to your own list of places and dates."
+description: "Every heat wave since 1979 for any county in the lower 48 states, with a finer version for census tracts. Look up a single place or attach heat exposure to your own list of places and dates."
 order: 0.1
 tool: true
 heat-maps: true
@@ -22,52 +22,52 @@ tools: "Python, netCDF, JavaScript, GitHub Actions"
 
 ## Why it is useful
 
-The National Weather Service counts [more deaths from heat](https://www.weather.gov/hazstat/) than from any other weather. To study them, you need to know what each place went through on each day. That usually means downloading many gigabytes of climate grids and writing code for them.
+The National Weather Service attributes [more deaths to heat](https://www.weather.gov/hazstat/) than to any other weather hazard. Studying those deaths requires knowing the conditions in each place on each day, which usually means downloading many gigabytes of gridded climate data and writing code to process it.
 
-Here you type a county or paste a list, and the answer is there.
+This tool returns that information directly for a county that you enter or a list that you paste.
 
 ## What it does
 
-- Shows every summer since 1979 for any of 3,108 counties, next to a map of the whole country.
-- Has a [second version for 83,238 census tracts](../heat-waves/tracts/index.qmd), on a grid of 1\ kilometer, with the summers from 1980 to [2025]{.tracts-last}.
-- Opens a summer day by day, with its hot days, hot nights and longest heat wave marked.
-- Adds heat to a list of places and dates. Every row gets its hot days, heat waves and highest heat index, and a paragraph for the methods section comes with it.
-- Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
-- Lets you choose what counts as a heat wave: the hottest 5% or 10% of days, two or three in a row.
-- Saves charts as pictures and all numbers as tables.
+- Shows every summer since 1979 for any of 3,108 counties, alongside a national map.
+- Offers a [second version for 83,238 census tracts](../heat-waves/tracts/index.qmd) on a 1\ kilometer grid, covering the summers from 1980 to [2025]{.tracts-last}.
+- Displays any summer day by day, with its hot days, hot nights and longest heat wave marked.
+- Attaches heat exposure to a list of places and dates. Each row receives its hot days, heat waves and highest heat index, together with a paragraph for the methods section.
+- Keeps the list private, because all processing happens in the browser and the rows are never uploaded.
+- Lets you define a heat wave as the hottest 5% or 10% of days, for two or three days in a row.
+- Exports the charts as images and all numbers as tables.
 
 ## What changed since the pilot
 
-The idea comes from my [pilot for the Houston area](houston-heat.qmd). This version was written from scratch with public data.
+The concept comes from my [pilot for the Houston area](houston-heat.qmd), and this version was written from scratch with public data.
 
 | [What]{.visually-hidden} | Houston pilot | Heat wave finder |
 |:---|:---|:---|
 | **Area** | Houston area | Lower 48 states |
-| **Detail** | Every square kilometer | Counties, from squares less than 3 miles wide. Census tracts, from squares of 1\ kilometer |
+| **Resolution** | Grid cells of 1\ kilometer | Counties, from grid cells less than 3 miles wide. Census tracts, from grid cells of 1\ kilometer |
 | **Years** | 1998 to 2018 | 1979 to now for counties, 1980 to [2025]{.tracts-last} for tracts |
 | **Heat index** | Formula of the National Weather Service | The same formula |
-| **Limit for a hot day** | New for each season and year | The same for all years, so that years can be compared. Census tracts have the rule of the pilot as well |
+| **Limit for a hot day** | Recalculated for each season and year | The same for all years, so that years can be compared. The census tract version also offers the rule of the pilot |
 | **Humidity** | Estimated from temperature | From a climate data set, corrected with airport records |
 | **Nights** | Not included | Hot nights as well |
-| **Updates** | None | By itself, every week in summer for counties and once a year for tracts |
+| **Updates** | None | Automatic, every week in summer for counties and once a year for tracts |
 
-For a study that needs something else, I can [fit the method to it](../heat-waves/index.qmd#adapt), such as your own sensors, satellite images or single addresses.
+For a study with different requirements, I can [adapt the method](../heat-waves/index.qmd#adapt) to other inputs, such as your own sensors, satellite imagery or individual addresses.
 
 ## How it was checked
 
-- On 300,000 summer days since 2010 that felt like 80\ °F or more, it was within 3\ °F of the airport 80% of the time. The test used 183 airports.
-- At 39 airports with records since 1979, its count of hot days follows theirs closely from 1999 on. Before that it counts about one less per summer, so the early years are the least certain part.
-- Hot nights rose at those airports too, but less than in the tool, from 6.2 to 8.7 per summer instead of from 5.1 to 10.4.
-- The tests brought out two flaws in the climate data. One source jumps by nearly 3\ °F around 2012, so the tool uses another one for temperature. The humidity drifts in some summers after 2010, so it is corrected with airport records.
-- The census tracts did a little better at the airports, with 82% of days within 3\ °F. Between weather stations, a 1\ kilometer grid is less certain than it looks.
-- The pages and the Python versions are tested against each other each time the site is updated.
+- On 300,000 summer days since 2010 with a heat index of 80\ °F or more, the tool was within 3\ °F of the airport record 80% of the time, in a test that used 183 airports.
+- At 39 airports with records since 1979, its count of hot days tracks theirs closely from 1999 onward. Before that it counts about one fewer per summer, which makes the early years the least certain part of the record.
+- Hot nights also increased at those airports, although by less than in the tool, from 6.2 to 8.7 per summer compared with 5.1 to 10.4.
+- The tests revealed two flaws in the climate data. One source shifts by nearly 3\ °F around 2012, so the tool takes temperature from another, and humidity drifts in some summers after 2010, so it is corrected with airport records.
+- The census tract version performed slightly better at the airports, with 82% of days within 3\ °F. Between weather stations, however, a 1\ kilometer grid is less certain than its resolution suggests.
+- The web pages and the Python versions are tested against each other every time the site is updated.
 
-You can read more about the checks on the pages for [counties](../heat-waves/index.qmd#how-it-was-checked) and [census tracts](../heat-waves/tracts/index.qmd#how-it-was-checked).
+The checks are described in more detail on the pages for [counties](../heat-waves/index.qmd#how-it-was-checked) and [census tracts](../heat-waves/tracts/index.qmd#how-it-was-checked).
 
 ## What it shows
 
-From 1979 to 1998, the average person in the lower 48 states had 5 days in a heat wave per summer. From 2007 to 2026 it was 8. Hot nights went from 4 to 11 per summer.
+From 1979 to 1998, the average person in the lower 48 states experienced 5 days in a heat wave per summer, and from 2007 to 2026 the figure was 8. Hot nights increased from 4 to 11 per summer.
 
-The change is far from the same everywhere. Harris County, where Houston is, went from 2 days to 13, and had 58 in the summer of 2023 alone. Denver went from 3 to 7, and 2026 had the most with 19. In much of the Midwest, days in a heat wave became a little less common. Every county of Iowa had fewer of them.
+The change is far from uniform. Harris County, which includes Houston, went from 2 days to 13 and recorded 58 in the summer of 2023 alone. Denver went from 3 to 7, with a high of 19 in 2026. In much of the Midwest, days in a heat wave became slightly less common, and every county in Iowa had fewer of them.
 
-This is an independent project. It is not a NOAA product.
+This is an independent project and not a NOAA product.

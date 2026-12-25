@@ -1,6 +1,6 @@
 ---
 pagetitle: "Light at night finder"
-description: "How bright the nights are in every U.S. county and census tract, as satellites have seen them since 1992. Look up a place, or add light to your own list. Free, and your data stays in your browser."
+description: "Nighttime brightness in every U.S. county and census tract, as measured by satellite since 1992. Look up a place or attach light exposure to your own list. The tool is free, and your data stays in your browser."
 image: ../assets/img/light-at-night-card.png
 image-alt: "Map of the census tracts of Travis County, Texas. Austin glows in yellow in the middle, and the hills west of it are dark violet."
 html-math-method: plain
@@ -20,7 +20,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Light at night finder</h1>
-<p class="lede">How bright the nights are where people live, as satellites have seen them since 1992. Look up a county, or <a href="#add">add light to your own list</a> of places and years.</p>
+<p class="lede">Nighttime brightness where people live, as measured by satellite since 1992. Look up a county, or <a href="#add">attach light exposure to your own list</a> of places and years.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -59,7 +59,7 @@ include-in-header:
 </div>
 <div class="one">
 <h2 id="h-tenths">How bright its neighborhoods are</h2>
-<p class="soft">The country cut into ten equal groups of people, from the darkest nights to the brightest, and how many people of this county are in each. The dotted line is what every group would have if the county were like the country.</p>
+<p class="soft">The national population divided into ten equal groups, from the darkest nights to the brightest, with the share of this county’s residents in each. The dotted line shows what every group would hold if the county matched the country.</p>
 <div class="plot"><div id="tenths" role="img" aria-label="People of the county by the light of their neighborhood"></div></div>
 <p class="save"><button type="button" id="savesecond">Save the picture</button></p>
 </div>
@@ -67,9 +67,9 @@ include-in-header:
 
 <section class="rules" aria-labelledby="h-rules">
 <h2 id="h-rules">What the number means</h2>
-<p>It is the light that a satellite sees at night where the average person of the place lives. The unit is the nanowatt per square centimeter and steradian, or nanowatt for short.</p>
-<p>To give a sense of the scale, half of all Americans live under less than 17 nanowatts. The Las Vegas Strip has more than 700.</p>
-<p>A rank of 80 means that it is brighter there than where 80% of Americans live.</p>
+<p>The value is the radiance that a satellite measures at night where the average resident of the place lives. The unit is the nanowatt per square centimeter per steradian, abbreviated here as nanowatt.</p>
+<p>For a sense of scale, half of all Americans live under less than 17 nanowatts, while the Las Vegas Strip exceeds 700.</p>
+<p>A rank of 80 means that the place is brighter than the places where 80% of Americans live.</p>
 <p id="limit"></p>
 </section>
 </div>
@@ -78,9 +78,9 @@ include-in-header:
 <section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
 <div class="say">
 <h2 id="h-add">Add it to your own data</h2>
-<p>Do you have patients, participants or study sites with a place and a year? Paste the list here. Every row gets the light of its neighborhood in the years that you choose.</p>
-<p>The place can be a census tract of 2000, 2010 or 2020, a block group, a county or a ZIP code. The page works out which one it is.</p>
-<p>Your list stays in this browser. The page only asks this website for the light of the states in it.</p>
+<p>If you have patients, participants or study sites with a place and a year, paste the list here. Every row receives the light of its neighborhood in the years that you choose.</p>
+<p>The place can be a census tract of 2000, 2010 or 2020, a block group, a county or a ZIP code. The page detects which one it is.</p>
+<p>Your list stays in this browser, and the page requests only the light data for the states that it contains.</p>
 </div>
 <div class="work">
 <p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
@@ -130,12 +130,12 @@ Every zip file has the data, a data dictionary that explains every column, and a
 
 ## How it works
 
-1. **The light** comes from satellites that photograph the Earth at night. Researchers put the clear and moonless nights of a year together into one picture.
-2. **The people** come from the census. Every census block, about the size of a city block, has the light of the pixel over it and counts with the people who live there.
-3. **The value of a place** is the average over its people. Empty land at the edge of a county does not make it darker.
+1. **The light** comes from satellites that image the Earth at night. Researchers combine the clear, moonless nights of a year into a single annual composite.
+2. **The population** comes from the census. Every census block, which is about the size of a city block, takes the light of the pixel above it and is weighted by the number of people who live there.
+3. **The value of a place** is the population-weighted average, so that empty land at the edge of a county does not make it appear darker.
 4. **The rank** compares a place with the census tracts where all Americans live, in the same year.
 
-There are two records, because no satellite has worked the whole time.
+Two records are used, because no single satellite has operated for the whole period.
 
 ```{=html}
 <table class="plain">
@@ -149,35 +149,35 @@ There are two records, because no satellite has worked the whole time.
 </table>
 ```
 
-The long record leaves out 2009. In the picture of that year, almost a third of all neighborhoods have the same highest value.
+The long record excludes 2009, because in the composite for that year almost a third of all neighborhoods share the same maximum value.
 
 ## How it was checked
 
-- The people in the blocks add up to the official count of all three censuses, to the last person.
-- From one year to the next, the ranks of the measured record hardly move. Their correlation is at least 0.99.
-- The two records were compared in the years that both have. They put 57% to 67% of people in the same fifth of the country, and 93% to 98% in the same one or the next. So the long record is fine for coarse groups and too rough for fine ones.
-- The page and the Python version are tested against each other each time the site is updated.
+- The populations of the blocks sum to the official count of each of the three censuses, to the last person.
+- From one year to the next, the ranks of the measured record are highly stable, with a correlation of at least 0.99.
+- The two records were compared in the years that they share. They place 57% to 67% of the population in the same national quintile, and 93% to 98% in the same or an adjacent quintile. The long record is therefore suitable for coarse groups and too imprecise for fine ones.
+- The web page and the Python version are tested against each other every time the site is updated.
 
 ## What it cannot tell you
 
-- **The light in the bedroom.** Satellites do not see lamps, screens or curtains.
-- **Blue light.** The satellites of both records miss most of it. White LED street lights look darker to them than the old yellow ones. Part of the fall in Washington, D.C. and Chicago comes from new street lights, not from darker nights.
-- **Light alone.** Bright places also have more traffic, noise and dirty air. A review of 20 studies found [a 12% higher risk of breast cancer](https://doi.org/10.1016/j.scitotenv.2024.177059) with more light outside. In the Sister Study, with 47,145 women in the U.S., [no link was left](https://doi.org/10.1016/j.envint.2022.107495) once dirty air, noise and green space were taken into account.
-- **The hour.** The measured light is that of about 1:30 in the morning. The older satellites passed in the evening.
+- **Indoor light.** Satellites cannot detect lamps, screens or curtains.
+- **Blue light.** The sensors of both records are largely insensitive to it, so white LED street lights appear darker to them than the older yellow ones. Part of the decline in Washington, D.C. and Chicago reflects new street lights and not darker nights.
+- **The effect of light alone.** Bright places also have more traffic, noise and air pollution. A review of 20 studies found [a 12% higher risk of breast cancer](https://doi.org/10.1016/j.scitotenv.2024.177059) with more light outside. In the Sister Study, with 47,145 women in the U.S., [no association remained](https://doi.org/10.1016/j.envint.2022.107495) after adjustment for air pollution, noise and green space.
+- **The time of night.** The measured record reflects about 1:30 in the morning, whereas the older satellites passed in the evening.
 
 ## I can fit this to finer data {#adapt}
 
-The page gives one value to each census tract, county or ZIP code. The steps behind it also work on a smaller scale, so I can run them for your study:
+The page gives one value to each census tract, county or ZIP code. The same steps also apply at a finer scale, so I can run them for your study in the following ways.
 
 - **Exact places.** The light at an address or a study site, or the average within a distance that you choose.
 - **Other images.** Monthly pictures, or satellites that see smaller details.
 - **Other areas.** School districts, or the neighborhoods of one city.
 
-[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Light%20at%20night%20finder) with a few lines about your study. Please leave patient data out of the message.
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Light%20at%20night%20finder) with a brief description of your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 
-Use the Python version for very long lists, or when your data may not be opened in a browser. Save [light_at_night.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/light-at-night/light_at_night.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [light_at_night.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/light-at-night/light_at_night.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
 
 ```python
 import pandas as pd
@@ -204,9 +204,9 @@ This is an independent project. None of these groups made or reviewed it.
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the source of the light as well, which you find under [Data and credit](#data-and-credit).
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the source of the light, which is listed under [Data and credit](#data-and-credit).
 
-You may use, change and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both ask you to give credit.
+You may use, modify and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both require attribution.
 
 ```{=html}
 <div class="citing" data-title="Light at night finder" data-path="light-at-night/" data-year="2026" data-key="rosales-light-at-night">

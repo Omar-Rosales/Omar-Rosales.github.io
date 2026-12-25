@@ -1,6 +1,6 @@
 ---
 pagetitle: "Generador de gráficas de tendencias joinpoint"
-description: "Regresión joinpoint en tu navegador. Pega tasas anuales y obtén los años en que cambió cada tendencia, el cambio porcentual anual y una gráfica lista para un artículo. Es gratis y tus números no salen de tu navegador."
+description: "Regresión joinpoint en tu navegador. Pega tasas anuales para estimar los años en que cambió cada tendencia, el cambio porcentual anual y una gráfica lista para publicarse. La herramienta es gratuita y tus datos no salen de tu navegador."
 lang: es-MX
 open-graph:
   locale: es_MX
@@ -20,7 +20,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Generador de gráficas de tendencias joinpoint</h1>
-<div><p class="lede">Regresión joinpoint en tu navegador, con gráficas listas para un artículo. Pega tasas anuales y mira cuándo cambió cada tendencia y a qué ritmo. Es independiente del programa Joinpoint del NCI, y también puede volver a dibujar sus resultados.</p>
+<div><p class="lede">Regresión joinpoint en tu navegador, con gráficas listas para publicarse. Pega tasas anuales para ver cuándo cambió cada tendencia y a qué ritmo. La herramienta es independiente del programa Joinpoint del NCI, y también puede volver a dibujar sus resultados.</p>
 <p class="otherlang"><a href="../trend-charts/index.html" hreflang="en" lang="en">In English</a></p></div>
 </div>
 <noscript><p class="lede">El generador necesita JavaScript, que está desactivado en este navegador.</p></noscript>
@@ -36,7 +36,7 @@ include-in-header:
 <div class="paste" id="drawer" hidden>
 <label for="paste">Pega aquí las celdas</label>
 <textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="Sexo&#9;Año&#9;Tasa&#9;EE&#10;Hombres&#9;2005&#9;58.4&#9;0.32&#10;Hombres&#9;2006&#9;56.0&#9;0.31"></textarea>
-<p class="help" id="paste-help">Cada fila necesita un año y una tasa. Agrega el error estándar (EE) si lo tienes, y una columna que separe los grupos.</p>
+<p class="help" id="paste-help">Cada fila necesita un año y una tasa. Agrega el error estándar (EE) si está disponible, y una columna que distinga los grupos.</p>
 </div>
 <p class="help">Para volver a dibujar resultados del programa del NCI, abre juntos los archivos de datos y de APC que exportaste. Nada se sube a internet.</p>
 </section>
@@ -83,7 +83,7 @@ include-in-header:
 <p class="whole jumps"><label for="f-jump">Primer año con otra forma de contar</label><input id="f-jump" inputmode="numeric" autocomplete="off" aria-describedby="jump-help"><span class="hint" id="jump-help">Ahí la tendencia puede dar un salto, como cuando un país cambia de la CIE-9 a la CIE-10 para las causas de muerte.</span></p>
 <p class="jumps"><label for="f-ratio">Razón de comparabilidad</label><input id="f-ratio" inputmode="decimal" autocomplete="off" placeholder="Estimada"></p>
 <p class="jumps"><label for="f-spread">Su error estándar</label><input id="f-spread" inputmode="decimal" autocomplete="off" placeholder="0"></p>
-<p class="whole jumps"><span class="hint">Es el número de casos nuevos por cada caso anterior, de un estudio que contó los mismos casos de las dos formas. Sin ella, el tamaño del salto se calcula con las tasas.</span></p>
+<p class="whole jumps"><span class="hint">Es la razón entre los casos contados con la codificación nueva y con la anterior, tomada de un estudio que codificó los mismos casos de las dos formas. Sin ella, el tamaño del salto se estima a partir de las tasas.</span></p>
 <p class="whole"><label for="f-phi">Autocorrelación de los errores</label><select id="f-phi" aria-describedby="phi-help"><option value="0">Ninguna</option><option value="estimate">Estimada con las tasas</option><option value="0.1">Una correlación de 0.1</option><option value="0.2">Una correlación de 0.2</option><option value="0.3">Una correlación de 0.3</option><option value="0.4">Una correlación de 0.4</option><option value="0.5">Una correlación de 0.5</option></select><span class="hint" id="phi-help">Para tasas en las que a un año alto le suele seguir otro año alto. La estimación casi siempre da 0, aunque los errores sí estén correlacionados, porque los puntos de inflexión la absorben. Para ver cuánto cambiaría el resultado, elige una correlación fija.</span></p>
 <p class="whole"><label for="f-worth">Cambio mínimo para un punto de inflexión</label><input id="f-worth" inputmode="decimal" autocomplete="off" placeholder="Cualquiera" aria-describedby="worth-help"><span class="hint" id="worth-help">En puntos porcentuales por año. Con 0.5, pasar de −2.0% a −2.3% no cuenta.</span></p>
 <p class="whole"><label for="f-finer">Puntos de inflexión posibles</label><select id="f-finer"><option value="0">Solo en un año</option><option value="1">También a la mitad entre dos años</option><option value="3">En cada cuarto de año</option><option value="9">En cada décima de año</option></select></p>
@@ -118,9 +118,9 @@ include-in-header:
 
 ## Qué muestra la gráfica
 
-Cada punto es la tasa de un año. La línea es la tendencia estimada, y solo puede cambiar de dirección en un punto de inflexión, o joinpoint. Las barras debajo de la gráfica muestran a qué ritmo subió o bajó la tasa entre un punto de inflexión y el siguiente, como cambio porcentual anual. Una barra hueca significa que el cambio podría deberse al azar.
+Cada punto es la tasa de un año, y la línea es la tendencia estimada, que solo puede cambiar de pendiente en un punto de inflexión, o joinpoint. Las barras debajo de la gráfica muestran a qué ritmo subió o bajó la tasa entre un punto de inflexión y el siguiente, expresado como cambio porcentual anual. Una barra hueca indica un cambio que no es estadísticamente significativo.
 
-En el ejemplo, el cáncer colorrectal se ha vuelto menos frecuente en Estados Unidos desde 2000. Alrededor de 2012 el descenso se hizo más lento, tanto en hombres como en mujeres.
+En el ejemplo, la incidencia de cáncer colorrectal ha disminuido en Estados Unidos desde 2000, y alrededor de 2012 el descenso se hizo más lento tanto en hombres como en mujeres.
 
 ## Cómo traer tus propias tasas
 
@@ -131,7 +131,7 @@ En el ejemplo, el cáncer colorrectal se ha vuelto menos frecuente en Estados Un
 
 Si tus tasas todavía no están ajustadas por edad, empieza por la [calculadora de tasas](../calculadora-de-tasas/index.qmd).
 
-[SEER](https://seer.cancer.gov/data/covid-impact.html) y los [CDC](https://www.cdc.gov/united-states-cancer-statistics/public-use/cautionary-notes.html) excluyen 2020 de sus tendencias de incidencia de cáncer, porque ese año muchos diagnósticos no se hicieron o se retrasaron. Escribe 2020 en las opciones de la gráfica para hacer lo mismo. El año se sigue viendo como un círculo vacío.
+[SEER](https://seer.cancer.gov/data/covid-impact.html) y los [CDC](https://www.cdc.gov/united-states-cancer-statistics/public-use/cautionary-notes.html) excluyen 2020 de sus tendencias de incidencia de cáncer, porque ese año muchos diagnósticos no se hicieron o se retrasaron. Escribe 2020 en las opciones de la gráfica para hacer lo mismo, y el año seguirá apareciendo como un círculo vacío.
 
 ## Cómo abrir resultados del programa del NCI
 
@@ -145,9 +145,9 @@ Las tendencias quedan exactamente como las calculó el programa.
 
 ## Cómo se ajustan las tendencias
 
-La regresión joinpoint traza líneas rectas sobre el logaritmo de las tasas, así que cada línea es un cambio porcentual anual constante, y las líneas tienen que unirse. La página prueba todos los años en los que podrían unirse y se queda con la mejor combinación para cada número de puntos de inflexión.
+La regresión joinpoint ajusta segmentos rectos conectados al logaritmo de las tasas, de modo que cada segmento representa un cambio porcentual anual constante. La página evalúa todos los años en los que los segmentos podrían unirse y conserva la mejor combinación para cada número de puntos de inflexión.
 
-Después decide cuántos puntos de inflexión valen la pena. Empieza con el BIC ponderado, como lo hace el programa del NCI desde la versión 5. El intervalo de 95% de un punto de inflexión tiene los años en los que también podría estar.
+Después selecciona el número de puntos de inflexión. El criterio predeterminado es el BIC ponderado, como en el programa del NCI desde la versión 5. El intervalo de 95% de un punto de inflexión abarca los años en los que podría ubicarse.
 
 ## Lo que puedes cambiar
 
@@ -164,27 +164,27 @@ Las opciones siguen la [documentación del NCI](https://surveillance.cancer.gov/
 
 ## Cómo se comprobó
 
-- Encuentra los mismos puntos de inflexión y los mismos cambios porcentuales que los [análisis de ejemplo](https://surveillance.cancer.gov/joinpoint/analyses.html) del NCI.
+- Reproduce los puntos de inflexión y los cambios porcentuales de los [análisis de ejemplo](https://surveillance.cancer.gov/joinpoint/analyses.html) del NCI.
 - Se comparó con 303 tendencias que otros investigadores ajustaron con el programa del NCI y compartieron en línea, sobre [muertes por sobredosis en Estados Unidos](https://github.com/mkiang/drug_mortality_2023) y [cáncer en el Reino Unido](https://github.com/UK-Generations-Study/UK-cancer-trends). Con el mismo número de puntos de inflexión, todos caen en los mismos años, y cada cambio porcentual, intervalo y valor p coincide hasta el último dígito impreso.
-- Con el salto, encuentra los puntos de inflexión que muestra el NCI [para las muertes por melanoma](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 cuando el salto se estima y 2010 con la razón publicada. Estima la misma razón, 0.94.
+- Con el modelo de salto, encuentra los puntos de inflexión que muestra el NCI [para las muertes por melanoma](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 cuando el salto se estima y 2010 con la razón publicada. Estima la misma razón, 0.94.
 - El BIC ponderado eligió el mismo número de puntos de inflexión en las 253 tendencias que lo usaron. La prueba de permutación eligió el mismo número en 48 de 50, y las otras dos estaban en el límite de la significancia.
-- La página y la versión en Python dan las mismas respuestas con todas las opciones. Unas pruebas automáticas lo revisan en más de 100 series con cada cambio.
+- La página y la versión en Python producen los mismos resultados con todas las opciones, y pruebas automáticas lo verifican en más de 100 series con cada cambio.
 
 ## Lo que no hace
 
-El programa del NCI también tiene métodos para encuestas con diseño complejo y para agrupar edades que comparten una tendencia. Esta página no los tiene, y no puede leer los resultados del modelo de salto (jump model) del programa. Frente a [18 series de opioides](https://github.com/mkiang/opioid_trends) que otros investigadores ajustaron con el modelo de salto de la versión 4.5, los cambios porcentuales coinciden en 17. Los intervalos solo coinciden en 4, y la prueba de permutaciones de aquí se quedó con menos puntos de inflexión en 6. Todavía no se sabe por qué, así que en un artículo di qué herramienta usaste. Los intervalos por remuestreo difieren un poco de los del NCI, porque los números aleatorios son otros.
+El programa del NCI también ofrece métodos para encuestas con diseño complejo y para agrupar edades que comparten una tendencia. Esta página no los incluye, y no puede leer los resultados del modelo de salto (jump model) del programa. Frente a [18 series de opioides](https://github.com/mkiang/opioid_trends) que otros investigadores ajustaron con el modelo de salto de la versión 4.5, los cambios porcentuales coinciden en 17, pero los intervalos solo coinciden en 4, y la prueba de permutaciones de esta página seleccionó menos puntos de inflexión en 6. La causa aún no se ha identificado, por lo que un artículo debe indicar qué herramienta se usó. Los intervalos por remuestreo difieren un poco de los del NCI, porque los números aleatorios son otros.
 
 Es una herramienta independiente. No es un producto del National Cancer Institute.
 
 ## Puedo adaptarlas a tus datos {#adaptar}
 
-La página está hecha para unos cuantos grupos a la vez. Si tienes más que eso, la puedo adaptar a tu estudio o a tu registro:
+La página está diseñada para unos cuantos grupos a la vez. Si necesitas más, puedo adaptarla a tu estudio o a tu registro de las siguientes maneras.
 
 - **Cientos de tendencias a la vez.** Cada tipo de cáncer en cada estado, por ejemplo, con una sola tabla de resultados.
 - **Tu estilo.** Gráficas con los colores y la letra de tu revista o de tu centro.
 - **Tus archivos.** Tasas directamente de la exportación de un registro o de una base de datos.
 
-[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Gr%C3%A1ficas%20de%20tendencias%20joinpoint) con unas líneas sobre tu estudio. Por favor, no pongas datos de pacientes en el mensaje.
+[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Gr%C3%A1ficas%20de%20tendencias%20joinpoint) con una breve descripción de tu estudio. Por favor, no pongas datos de pacientes en el mensaje.
 
 ## Lo mismo en Python
 
@@ -240,9 +240,9 @@ tendencias = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
 
 ## Cómo citar esta herramienta {#cite}
 
-Si te sirvió para un artículo, un cartel o una propuesta, por favor cítala. Así puedo mostrar que el trabajo es útil. Cita también el método, que está en [Fuentes](#fuentes).
+Si la herramienta contribuyó a un artículo, un cartel o una propuesta, por favor cítala, porque las citas me permiten mostrar que el trabajo es útil. Cita también el método, que está en [Fuentes](#fuentes).
 
-Puedes usar, cambiar y compartir el código con la [licencia MIT](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Solo pide conservar el aviso de derechos de autor.
+Puedes usar, modificar y compartir el código con la [licencia MIT](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), que solo exige conservar el aviso de derechos de autor.
 
 ```{=html}
 <div class="citing" data-title="Generador de gráficas de tendencias joinpoint" data-path="graficas-de-tendencias/" data-year="2026" data-key="rosales-graficas-de-tendencias-joinpoint">

@@ -16,7 +16,7 @@ tools: "SEER*Stat, NCI Joinpoint"
 
 ## The question
 
-Colorectal cancer has been falling nationally, but not for younger adults. The team asked what the trend looks like inside Texas.
+Colorectal cancer incidence has been declining nationally, although not among younger adults. The team examined the trend within Texas.
 
 ## My part
 
@@ -24,4 +24,4 @@ I prepared the registry data and estimated age-adjusted trends by health service
 
 ## Where it stands
 
-An early version was presented at the American College of Gastroenterology meeting in October 2024. The analysis is now being updated with newer data, so the results are not on this page yet.
+A preliminary version was presented at the American College of Gastroenterology meeting in October 2024. The analysis is being updated with more recent data, so the results are not yet reported on this page.

@@ -1,7 +1,7 @@
 ---
-title: "Data on the area a cancer center serves"
+title: "Catchment area data for a cancer center"
 short: "Cancer center data"
-description: "One dataset on cancer, screening and population for the region served by a cancer center in Houston."
+description: "A single dataset on cancer burden, screening and population for the catchment area of a cancer center in Houston."
 order: 15
 org: "Dan L Duncan Comprehensive Cancer Center"
 area: "houston"
@@ -11,19 +11,19 @@ number-label: ""
 themes: [Registries, Maps]
 data: "Registry incidence, BRFSS surveys, American Community Survey"
 methods: "Data harmonization, mapping, dashboard-ready tables"
-kpi: "Cancer burden, screening and population in the area that a cancer center serves"
-kpi-use: "Centers designated by the National Cancer Institute have to describe the people they serve. The sources use different years, areas and definitions, so the work was to bring them into one dataset that a dashboard can read."
+kpi: "Cancer burden, screening and population in a cancer center's catchment area"
+kpi-use: "Centers designated by the National Cancer Institute are required to describe the population they serve. Because the sources use different years, geographic units and definitions, the work consisted of harmonizing them into one dataset that a dashboard can read."
 tools: ""
 ---
 
 ## The need
 
-Cancer centers designated by the National Cancer Institute have to describe the population they serve and the cancer burden in it. The numbers come from sources that use different years, areas and definitions.
+Cancer centers designated by the National Cancer Institute are required to describe the population they serve, known as the catchment area, and its cancer burden. The figures come from sources that use different years, geographic units and definitions.
 
 ## My part
 
-I brought cancer incidence, screening behavior and population data into one dataset ready for dashboards. I also made the maps and charts of cancer burden and disparities that guided research outreach and reporting.
+I harmonized cancer incidence, screening behavior and population data into a single dataset that is ready for dashboards. I also produced the maps and charts of cancer burden and disparities that informed research outreach and reporting.
 
 ## Where it went
 
-The work grew into a comparison with the University of Chicago, with joint presentations at the AACI CADEx conference and the AACR Annual Meeting in 2025.
+The work developed into a comparison with the University of Chicago, with joint presentations at the AACI CADEx conference and the AACR Annual Meeting in 2025.

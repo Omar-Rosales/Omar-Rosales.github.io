@@ -40,9 +40,9 @@ ${today ? `<p class="small">${timing(index, today)}</p>` : ''}`;
 export function home(place, index, today) {
   const ref = day(index.ref), q = place.q[HEADLINE];
   return over(index, today) ? `<h3>Forecast the flu</h3>
-<p>From October to May this page forecasts flu hospital admissions for every state. It makes a new forecast each week and keeps score of its misses. The season is over now, so it is a good time to see how they turned out.</p>`
+<p>From October to May this page forecasts flu hospital admissions for every state. It produces a new forecast each week and reports its own accuracy. The season is over, so the full record of how the forecasts performed is now available.</p>`
     : `<h3>This week’s flu forecast</h3>
-<p>About ${people(q[2])} in ${inPlace(place)} will probably be hospitalized with the flu in the week ending ${longDate(week(ref, HEADLINE))}. The likely range is ${range(q)}. The forecast covers every state, updates itself each week and keeps score of its misses.</p>`;
+<p>About ${people(q[2])} in ${inPlace(place)} will probably be hospitalized with the flu in the week ending ${longDate(week(ref, HEADLINE))}. The likely range is ${range(q)}. The forecast covers every state, updates automatically each week and reports its own accuracy.</p>`;
 }
 
 // Where every state is heading. Changes of a few people say little, so they count as steady.
@@ -78,10 +78,10 @@ export function describe(place, entry, n) {
 // ---- how good the forecasts were ----
 const percent = v => `${Math.round(v * 100)}%`;
 export function held(score) {
-  return `<figure class="held"><figcaption>Did the likely range hold, and how far off was the best guess?</figcaption>
+  return `<figure class="held"><figcaption>How often the likely range held, and the typical error of the best guess</figcaption>
 <div class="cols"><span></span><span>Counts inside the range</span><span>Usual miss</span></div>
 ${['One week ahead', 'Two weeks', 'Three weeks', 'Four weeks'].map((say, k) => `<div><span>${say}</span><i style="--v:${(score.inside[k] * 100).toFixed(1)}%"></i><b>${percent(score.inside[k])}</b><small>${percent(score.off[k])}</small></div>`).join('\n')}
-<p>The line marks 80%, which is what a likely range promises. Half of the best guesses missed by less than the usual miss.</p></figure>`;
+<p>The line marks 80%, the share that a likely range is designed to contain. Half of the best guesses missed by less than the usual miss.</p></figure>`;
 }
 export function errors(score, launch) {
   const MOST = 1.2, spot = v => `${(Math.min(v, MOST) / MOST * 100).toFixed(1)}%`, rows = Object.entries(score.seasons).filter(([, v]) => v).map(([s, v]) => ({ say: +s === seasonOf(launch) ? `${seasonName(+s)} before launch` : seasonName(+s), ...v }));

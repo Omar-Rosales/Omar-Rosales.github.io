@@ -1,6 +1,6 @@
 ---
 pagetitle: "Joinpoint trend chart maker"
-description: "Joinpoint regression in your browser. Paste yearly rates and get the years when each trend changed, the percent change per year and a chart ready for a paper. Free, and your numbers stay with you."
+description: "Joinpoint regression in your browser. Paste annual rates to estimate the years in which each trend changed, the annual percent change and a chart that is ready for publication. The tool is free, and your data stays with you."
 image: ../assets/img/trend-charts-card.png
 image-alt: "Joinpoint trend chart maker, with a chart of colorectal cancer rates for men and women and the percent change per year in each period."
 html-math-method: plain
@@ -16,7 +16,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Joinpoint trend chart maker</h1>
-<div><p class="lede">Joinpoint regression in your browser, with charts that are ready for a paper. Paste yearly rates and see when each trend changed and how fast it moved. It is independent of NCI’s Joinpoint program, and it can redraw that program’s results too.</p>
+<div><p class="lede">Joinpoint regression in your browser, with charts that are ready for publication. Paste annual rates to see when each trend changed and how quickly it moved. The tool is independent of NCI’s Joinpoint program, and it can also redraw that program’s results.</p>
 <p class="otherlang"><a href="../graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p></div>
 </div>
 <noscript><p class="lede">The chart maker needs JavaScript, which is turned off in this browser.</p></noscript>
@@ -24,7 +24,7 @@ include-in-header:
 <div class="maker" id="maker">
 <section class="sheet" aria-labelledby="h-data">
 <h2 id="h-data">Your data</h2>
-<div class="say" id="say" role="status"><p class="hold" aria-hidden="true">This is an example with colorectal cancer in the SEER registries. Bring your own rates to replace it.</p></div>
+<div class="say" id="say" role="status"><p class="hold" aria-hidden="true">This example shows colorectal cancer in the SEER registries. Paste your own rates to replace it.</p></div>
 <div class="ways">
 <button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Paste a table</button>
 <button type="button" id="open">Open files</button><input type="file" id="file" multiple accept=".txt,.csv,.tsv,text/csv,text/plain" hidden aria-label="Files with rates or with results from NCI’s program">
@@ -32,7 +32,7 @@ include-in-header:
 <div class="paste" id="drawer" hidden>
 <label for="paste">Paste the cells here</label>
 <textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="Sex&#9;Year&#9;Rate&#9;SE&#10;Male&#9;2005&#9;58.4&#9;0.32&#10;Male&#9;2006&#9;56.0&#9;0.31"></textarea>
-<p class="help" id="paste-help">It needs a year and a rate in every row. Add the standard error if you have it, and a column for each group.</p>
+<p class="help" id="paste-help">Every row needs a year and a rate. Add the standard error if it is available, and a column for each group.</p>
 </div>
 <p class="help">To redraw results from NCI’s program, open its exported data and APC files together. Nothing is uploaded.</p>
 </section>
@@ -79,7 +79,7 @@ include-in-header:
 <p class="whole jumps"><label for="f-jump">First year with a new way of counting</label><input id="f-jump" inputmode="numeric" autocomplete="off" aria-describedby="jump-help"><span class="hint" id="jump-help">The trend can jump there. Causes of death in the United States changed to ICD-10 in 1999.</span></p>
 <p class="jumps"><label for="f-ratio">Comparability ratio</label><input id="f-ratio" inputmode="decimal" autocomplete="off" placeholder="Estimated"></p>
 <p class="jumps"><label for="f-spread">Its standard error</label><input id="f-spread" inputmode="decimal" autocomplete="off" placeholder="0"></p>
-<p class="whole jumps"><span class="hint">The number of new counts for each old one, from a study that counted the same cases both ways. Without it, the size of the jump comes from the rates.</span></p>
+<p class="whole jumps"><span class="hint">The ratio of counts under the new coding to counts under the old, from a study that coded the same cases both ways. Without it, the size of the jump is estimated from the rates.</span></p>
 <p class="whole"><label for="f-phi">Autocorrelated errors</label><select id="f-phi" aria-describedby="phi-help"><option value="0">None</option><option value="estimate">Estimated from the rates</option><option value="0.1">A correlation of 0.1</option><option value="0.2">A correlation of 0.2</option><option value="0.3">A correlation of 0.3</option><option value="0.4">A correlation of 0.4</option><option value="0.5">A correlation of 0.5</option></select><span class="hint" id="phi-help">For rates where a high year tends to follow a high year. The estimate is nearly always 0, even where the errors are correlated, because the joinpoints take that up. To see how much it would matter, choose a fixed correlation.</span></p>
 <p class="whole"><label for="f-worth">Smallest change worth a joinpoint</label><input id="f-worth" inputmode="decimal" autocomplete="off" placeholder="Any" aria-describedby="worth-help"><span class="hint" id="worth-help">In percentage points per year. With 0.5, a change from −2.0% to −2.3% does not count.</span></p>
 <p class="whole"><label for="f-finer">Joinpoints can be</label><select id="f-finer"><option value="0">Only on a year</option><option value="1">Also halfway between two years</option><option value="3">At every quarter of a year</option><option value="9">At every tenth of a year</option></select></p>
@@ -114,71 +114,71 @@ include-in-header:
 
 ## What the chart shows
 
-Each dot is the rate in one year. The line is the fitted trend, and it can bend only at a joinpoint. The bars under the chart show how fast the rate rose or fell from one joinpoint to the next, as a percent change per year. A hollow bar means that the change could be chance.
+Each dot is the rate in one year, and the line is the fitted trend, which can change slope only at a joinpoint. The bars beneath the chart show how quickly the rate rose or fell between joinpoints, expressed as an annual percent change. A hollow bar marks a change that is not statistically significant.
 
-In the example, colorectal cancer has become less common since 2000. Around 2012 the progress slowed down, for men and for women.
+In the example, colorectal cancer incidence has declined since 2000, and around 2012 the decline slowed for both men and women.
 
 ## Bringing your own rates
 
 - Use one row for each year, with the rate and its standard error. Other columns, such as sex or race, name the groups.
-- One column of rates for each group works too, and so do tables copied from SEER*Stat.
-- If you have no standard errors, every year counts the same.
+- A table with one column of rates for each group also works, as do tables copied from SEER*Stat.
+- Without standard errors, every year receives equal weight.
 - A year with a rate of 0 cannot be fitted, because the method works on the logarithm of the rate. Combine years or areas until every year has cases.
 
-[SEER](https://seer.cancer.gov/data/covid-impact.html) and [CDC](https://www.cdc.gov/united-states-cancer-statistics/public-use/cautionary-notes.html) leave 2020 out of their cancer incidence trends, because many diagnoses were missed or delayed that year. Type 2020 in the chart options to do the same. The year still shows as an open circle.
+[SEER](https://seer.cancer.gov/data/covid-impact.html) and [CDC](https://www.cdc.gov/united-states-cancer-statistics/public-use/cautionary-notes.html) exclude 2020 from their cancer incidence trends, because many diagnoses were missed or delayed that year. Enter 2020 in the chart options to do the same, and the year will still appear as an open circle.
 
 ## Opening results from NCI’s program
 
-The National Cancer Institute works out its published cancer trends with the [Joinpoint program](https://surveillance.cancer.gov/joinpoint/). If you use it too, this page can redraw its results for a paper or a slide.
+The National Cancer Institute calculates its published cancer trends with the [Joinpoint program](https://surveillance.cancer.gov/joinpoint/). If you use it as well, this page can redraw its results for a paper or a slide.
 
 1. In Joinpoint’s output window, choose Export.
-2. Tick the data, the APC and the AAPC, and save them as text files.
-3. Choose Open files on this page and pick those files together.
+2. Select the data, the APC and the AAPC, and save them as text files.
+3. Choose Open files on this page and select those files together.
 
 The trends stay exactly as the program fitted them.
 
 ## How the trends are fitted
 
-Joinpoint regression draws straight lines through the logarithm of the rates, so each line is a steady percent change per year, and the lines have to meet. The page tries every set of years where they could meet and keeps the best one for each number of joinpoints.
+Joinpoint regression fits connected straight lines to the logarithm of the rates, so that each segment represents a constant annual percent change. The page evaluates every set of years at which the segments could join and keeps the best fit for each number of joinpoints.
 
-Then it decides how many joinpoints are worth having. It starts with the weighted BIC, as NCI’s program does since version 5. The 95% interval of a joinpoint holds the years where it could also be.
+It then selects the number of joinpoints. The default criterion is the weighted BIC, as in NCI’s program since version 5. The 95% interval of a joinpoint covers the years in which it could plausibly lie.
 
 ## What you can change
 
 The options follow [NCI’s documentation](https://surveillance.cancer.gov/help/joinpoint) of its own program.
 
 - **The number of joinpoints.** The weighted BIC, BIC, BIC3, the modified BIC, a choice between BIC and BIC3 that depends on the data, a permutation test, or a number that you set.
-- **The intervals.** They come from the usual formula, or from fitting 5,001 resampled series again, where the joinpoints can move too.
+- **The intervals.** They come from the standard parametric formula, or from refitting 5,001 resampled series in which the joinpoints can also move.
 - **The average change** over the last years, or over any years that you choose.
-- **A jump** in a year when the way of counting changed. Its size comes from the rates, or from a comparability ratio that a study has measured.
+- **A jump** in a year when the coding changed. Its size is estimated from the rates or taken from a comparability ratio that a study has measured.
 - **Autocorrelated errors,** for rates where a high year tends to follow a high year.
 - **An amount instead of a percent,** with straight lines through the rates themselves.
-- **Joinpoints between two years,** and the smallest change that is worth one.
-- **Two groups.** One test asks whether both follow the same line, and the other whether the two lines run side by side.
+- **Joinpoints between two years,** and the minimum change that warrants one.
+- **Two groups.** One test asks whether both follow the same line, and the other whether the two lines are parallel.
 
 ## How it was checked
 
-- It finds the same joinpoints and percent changes as NCI’s own [sample analyses](https://surveillance.cancer.gov/joinpoint/analyses.html).
-- It was compared with 303 trends that other researchers fitted with NCI’s program and shared online, for [U.S. drug overdose deaths](https://github.com/mkiang/drug_mortality_2023) and [cancer in the UK](https://github.com/UK-Generations-Study/UK-cancer-trends). With the same number of joinpoints, every joinpoint is the same, and every percent change, interval and p-value agrees to the last printed digit.
-- With the jump, it finds the joinpoints that NCI shows [for melanoma deaths](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 when the jump is estimated and 2010 with the published ratio. It estimates the same ratio, 0.94.
-- The weighted BIC picked the same number of joinpoints in all 253 trends that used it. The permutation test picked the same number in 48 of 50, and the other two were at the edge of significance.
-- The page and the Python version give the same answers with every option. Automated tests on more than 100 series keep it that way.
+- It reproduces the joinpoints and percent changes of NCI’s own [sample analyses](https://surveillance.cancer.gov/joinpoint/analyses.html).
+- It was compared with 303 trends that other researchers fitted with NCI’s program and shared online, for [U.S. drug overdose deaths](https://github.com/mkiang/drug_mortality_2023) and [cancer in the UK](https://github.com/UK-Generations-Study/UK-cancer-trends). Given the same number of joinpoints, every joinpoint is identical, and every percent change, interval and p-value agrees to the last printed digit.
+- With the jump model, it finds the joinpoints that NCI shows [for melanoma deaths](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 when the jump is estimated and 2010 with the published ratio. It estimates the same ratio, 0.94.
+- The weighted BIC selected the same number of joinpoints in all 253 trends that used it. The permutation test selected the same number in 48 of 50, and the other two were at the margin of significance.
+- The web page and the Python version return the same results with every option, and automated tests on more than 100 series enforce that agreement.
 
 ## What it does not do
 
-NCI’s program also has methods for surveys with a complex design and for grouping ages that share a trend. This page does not have those, and it cannot read the results of the program’s jump model. Compared with [18 opioid series](https://github.com/mkiang/opioid_trends) that other researchers fitted with the jump model of version 4.5, the percent changes agree in 17. Their intervals agree in only 4, and the permutation test here stopped at fewer joinpoints in 6. The reason is not known yet, so say in a paper which tool you used. Intervals from resampling differ a little from NCI’s, because the random numbers are different.
+NCI’s program also offers methods for surveys with a complex design and for grouping ages that share a trend. This page does not include them, and it cannot read the results of the program’s jump model. In a comparison with [18 opioid series](https://github.com/mkiang/opioid_trends) that other researchers fitted with the jump model of version 4.5, the percent changes agree in 17, but the intervals agree in only 4, and the permutation test here stopped at fewer joinpoints in 6. The reason has not yet been identified, so a paper should state which tool was used. Intervals from resampling differ slightly from NCI’s because the random numbers differ.
 
-This is an independent tool. It is not a product of the National Cancer Institute.
+This is an independent tool and not a product of the National Cancer Institute.
 
 ## I can fit this to your data {#adapt}
 
-The page is made for a few groups at a time. If you have more than that, I can set it up for your study or your registry:
+The page is designed for a few groups at a time. For larger needs, I can adapt it to your study or your registry in the following ways.
 
 - **Hundreds of trends at once.** Every cancer in every county, for example, with one table of results.
-- **Your style.** Charts in the colors and the type of your journal or your center.
-- **Your files.** Rates straight from the export of a registry or from a database.
+- **Your style.** Charts in the colors and typeface of your journal or your center.
+- **Your files.** Rates read directly from a registry export or from a database.
 
-[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Joinpoint%20trend%20chart%20maker) with a few lines about your study. Please leave patient data out of the message.
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Joinpoint%20trend%20chart%20maker) with a brief description of your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 
@@ -232,9 +232,9 @@ trends = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the method as well, which you find under [Sources](#sources).
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the method, which is listed under [Sources](#sources).
 
-You may use, change and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). It asks you to keep the copyright notice.
+You may use, modify and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), which requires that you keep the copyright notice.
 
 ```{=html}
 <div class="citing" data-title="Joinpoint trend chart maker" data-path="trend-charts/" data-year="2026" data-key="rosales-joinpoint-trend-chart-maker">

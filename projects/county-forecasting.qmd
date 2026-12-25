@@ -13,26 +13,26 @@ themes: [Informatics, Modeling]
 data: "Quest laboratory test records"
 methods: "Empirical Bayes smoothing, clustering, ensemble forecasting, backtesting"
 kpi: "Forecast error on weeks that were held out"
-kpi-use: "The last 8 to 13 weeks in each Census division were held out, and the forecasts were scored against them next to simple baselines such as persistence and seasonal naive. Each division got its own error metrics."
+kpi-use: "The final 8 to 13 weeks in each Census division were held out, and the forecasts were scored against them alongside simple baselines such as persistence and seasonal naive. Error metrics were reported separately for each division."
 tools: "Python, pandas, scikit-learn, AutoTS, GeoPandas, Plotly"
 ---
 
 ## The problem
 
-Public health teams fund clinics, contact tracing and outreach by county, but most disease surveillance is reported by state. County forecasts are hard to make because most counties run few tests, so their weekly rates jump around.
+Public health teams allocate clinics, contact tracing and outreach at the county level, yet most disease surveillance is reported by state. Forecasting for individual counties is difficult because most of them run few tests, which makes their weekly positivity rates unstable.
 
 ## How the pipeline works
 
-1. **Read and aggregate.** Lab records are streamed in chunks and rolled up to weekly positivity for each county.
-2. **Smooth.** An Empirical Bayes step pulls noisy rates from small counties toward the overall rate and leaves large counties mostly alone.
-3. **Group.** Counties with a similar history are clustered inside each Census division. The features come only from weeks before the test window, so nothing leaks in from the future.
-4. **Forecast.** AutoTS searches for the best mix of models for divisions, clusters and single counties, and returns 90 percent prediction intervals.
-5. **Test.** The last 8 to 13 weeks in each division are held out, and the forecasts are scored against them.
+1. **Read and aggregate.** Laboratory records are read in chunks and aggregated to weekly test positivity for each county.
+2. **Smooth.** An empirical Bayes step shrinks unstable rates from small counties toward the overall rate and leaves large counties largely unchanged.
+3. **Group.** Counties with similar histories are clustered within each Census division, using features drawn only from the weeks before the test window so that no information leaks from the future.
+4. **Forecast.** AutoTS searches for the best combination of models for divisions, clusters and individual counties, and returns 90 percent prediction intervals.
+5. **Validate.** The final 8 to 13 weeks in each division are held out, and the forecasts are scored against them.
 
 ## Results
 
-In most divisions the pipeline beat simple baselines such as persistence, seasonal naive and linear trend. The average error differed between divisions, and in the best one it was about 0.07 percentage points.
+In most divisions the pipeline outperformed simple baselines such as persistence, seasonal naive and linear trend. The average error varied between divisions and was about 0.07 percentage points in the best one.
 
-The finished work included the full Python pipeline, error metrics for each division, forecast files for each county, static and animated maps, interactive maps with a week slider, and a presentation for the analytics group.
+The deliverables included the complete Python pipeline, error metrics for each division, forecast files for each county, static and animated maps, interactive maps with a week slider, and a presentation to the analytics group.
 
-This project was also the practicum for my MS in Biomedical Informatics at UTHealth Houston.
+This project also served as the practicum for my MS in Biomedical Informatics at UTHealth Houston.

@@ -2,7 +2,7 @@
 title: "Drive time finder"
 pagetitle: "Drive time finder, how it was made"
 short: "Drive times to cancer centers"
-description: "How long people in every U.S. county and census tract drive to the closest NCI-designated cancer center, counting only the centers that were there in each year since 1985."
+description: "Drive time from every U.S. county and census tract to the nearest NCI-designated cancer center, counting only the centers that held the designation in each year since 1985."
 order: 0.105
 tool: true
 still: "../assets/img/drive-times.webp"
@@ -23,31 +23,31 @@ tools: "C++, Python, JavaScript, GitHub Actions"
 
 ## Why it is useful
 
-It is easy to take today's list of cancer centers and measure the drive to the closest one. For older cases that goes wrong. Somebody in Oklahoma City who was diagnosed in 2017 had no designated center in the state, because it got its designation in 2018.
+Measuring the drive to the nearest cancer center from today's list is simple, but it gives the wrong answer for older cases. A patient in Oklahoma City who was diagnosed in 2017 had no designated center in the state, because the center there received its designation in 2018.
 
-I ran into this when I built drive-time zones for each diagnosis year in a [study of childhood cancer in Texas](travel-time.qmd). This tool does it for the whole country and for every year since 1985.
+I encountered this problem when I built drive-time zones for each year of diagnosis in a [study of childhood cancer in Texas](travel-time.qmd). This tool applies the same approach to the whole country and to every year since 1985.
 
 ## What it does
 
-- Finds the closest center for a list of census tracts, block groups, counties or ZIP codes, and counts only the centers that were designated by the end of the year before the diagnosis. You can also take the same year.
-- Gives the minutes, the miles and the name of the center, and writes a paragraph for the methods section.
-- Shows any county over the years, and which new center made the difference.
-- Plays the map of the whole country year by year.
-- Offers all of the data as files, with a data dictionary, a read-me and the list of centers with their dates.
-- Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
+- Finds the nearest center for a list of census tracts, block groups, counties or ZIP codes, counting only the centers that were designated by the end of the year before the diagnosis, or optionally by the same year.
+- Reports the minutes, the miles and the name of the center, and writes a paragraph for the methods section.
+- Shows any county over time and identifies which new center changed its drive time.
+- Animates the national map year by year.
+- Provides all of the data as downloadable files, with a data dictionary, a read-me and the list of centers with their dates.
+- Keeps the list private, because all processing happens in the browser and the rows are never uploaded.
 
 ## How it was checked
 
-- The drives from all 9,511 census tracts of three states were compared with another router that many people use. Distances agree within a few percent. Drives under an hour agree within a few minutes, and longer ones are faster here, because the other router stays well below the speed limit everywhere.
-- A [published study](https://doi.org/10.1002/cncr.23229) found that 45% of the people of the 2000 census lived within an hour of a designated center. This tool gets 44% for the same people.
+- The drives from all 9,511 census tracts in three states were compared with those of another widely used routing engine. Distances agree within a few percent, and drives under an hour agree within a few minutes. Longer drives are faster in this tool, because the other engine assumes speeds well below the limit everywhere.
+- A [published study](https://doi.org/10.1002/cncr.23229) found that 45% of the population of the 2000 census lived within an hour of a designated center, and this tool obtains 44% for the same population.
 - The number of centers matches the National Cancer Institute's own pages on five dates between 2008 and 2026.
-- Medicare's yearly files on hospitals were tested as a source for all places with radiation therapy. They turned out to be too unreliable, so the tool leaves them out.
-- The page and the Python version are tested against each other each time the site is updated.
+- Medicare's annual hospital files were evaluated as a source for all facilities with radiation therapy, but they proved too unreliable and are not used.
+- The web page and the Python version are tested against each other every time the site is updated.
 
-You can read [more about the checks and the limits](../drive-times/index.qmd#how-it-was-checked) on the tool's page.
+The checks and the limitations are described [in more detail](../drive-times/index.qmd#how-it-was-checked) on the tool's page.
 
 ## What it shows
 
-In 1985, the average person lived 2 hours and 49 minutes by car from the closest designated center. Today it is 1 hour and 21 minutes. The share of the country within an hour went from 32% to 52%. Every year counts people where they lived in 2020, so the change comes from the centers alone.
+In 1985, the average person lived 2 hours and 49 minutes by car from the nearest designated center, and today the figure is 1 hour and 21 minutes. The share of the population within an hour increased from 32% to 52%. Every year uses the population as it was distributed in 2020, so the change reflects the centers alone.
 
-Colorado and Utah gained the most, when Denver got its center in 1988 and Salt Lake City in 1986. It can also go the other way. Florida had no designated center from the end of 1996, when the grant of the center in Miami ended, until Tampa got one in 1998. And 17 million people still live more than four hours away, 3 million of them in Louisiana.
+Colorado and Utah gained the most, when Denver received its center in 1988 and Salt Lake City in 1986. Access can also decline. Florida had no designated center from the end of 1996, when the grant of the center in Miami ended, until Tampa received one in 1998. In addition, 17 million people still live more than four hours away, 3 million of them in Louisiana.

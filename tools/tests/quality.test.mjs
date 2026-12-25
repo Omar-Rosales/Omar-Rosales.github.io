@@ -54,7 +54,7 @@ test('the scorecard says on target only when the target is met', () => {
   const late = scorecard(inputs({ flu: { ...inputs().flu, through: '2026-12-05' }, smoke: { through: '2026-12-10' }, live: { rows: [{ same: false, numbers: 2 }, { same: true, numbers: 3 }] },
     record: { ...inputs().record, scheduledPassed: 6 }, audits: { accessibility: { ...inputs().audits.accessibility, at100: 51 }, links: { ...inputs().audits.links, broken: 2 } }, checked: 10 }));
   assert.deepEqual(late.list.filter(item => item.status === 'off').map(item => item.name.split(' ').slice(0, 3).join(' ')),
-    ['Numbers that match', 'Tools compared with', 'Age of the', 'Age of the', 'Scheduled runs that', 'Error of the', 'Pages with an', 'Broken links inside']);
+    ['Numbers that match', 'Tools validated against', 'Age of the', 'Age of the', 'Scheduled runs that', 'Error of the', 'Pages with an', 'Broken internal links']);
   assert.equal(status(late, 'Numbers that match').now, '3 of 5');
   assert.equal(LIMITS.flu, 14);
 });
@@ -146,7 +146,7 @@ test('the page on inspections says what the tests and the jobs do', () => {
     assert.ok(steps.search(/- name: Check (it|them)\n/) < steps.search(/- name: (Save|Share) (it|them|the downloads)/), `${job} checks before it saves`);
   }
   // Each finding is on the page of its tool or on the page about checks, number for number
-  const findings = page.split('## Findings and what was done')[1].split('\n## ')[0], checks = plain(read('checks.qmd'));
+  const findings = page.split('## Findings and corrective actions')[1].split('\n## ')[0], checks = plain(read('checks.qmd'));
   const rows = [...findings.matchAll(/::: \{\.job\}\n::: \{\.when\}\n\[([^\]]+)\]\(([^)#]+)\)\n:::\n::: \{\.what\}\n### (.+?)\n\n(.+?)\n:::\n:::/gs)];
   assert.equal(rows.length, 6);
   for (const [, name, to, head, body] of rows) {

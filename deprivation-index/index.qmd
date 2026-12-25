@@ -1,6 +1,6 @@
 ---
 pagetitle: "Deprivation index"
-description: "How deprived every U.S. neighborhood is, in each five-year period since 2005. Look up a county, or add the index to your own list of census tracts. Free, and your data stays in your browser."
+description: "A deprivation rank for every U.S. neighborhood in each five-year period since 2005. Look up a county or attach the index to your own list of census tracts. The tool is free, and your data stays in your browser."
 image: ../assets/img/deprivation-index-card.png
 image-alt: "Map of the census tracts of one county, colored by how deprived they are compared with the rest of the country."
 html-math-method: plain
@@ -19,7 +19,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Deprivation index</h1>
-<p class="lede">How deprived every neighborhood in the United States is, in each five-year period since 2005. Look up a county, or <a href="#add">add the index to your own list</a> of census tracts.</p>
+<p class="lede">A deprivation rank for every neighborhood in the United States, in each five-year period since 2005. Look up a county, or <a href="#add">attach the index to your own list</a> of census tracts.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -58,13 +58,13 @@ include-in-header:
 <section class="paper" aria-label="Charts of the county">
 <div class="one">
 <h2 id="h-ranks">The county over time</h2>
-<p class="soft">Its rank among all counties in each five-year period, from 0 (least deprived) to 100 (most deprived). The periods overlap, so compare ones that do not, such as 2010 to 2014 and 2020 to 2024.</p>
+<p class="soft">Its rank among all counties in each five-year period, from 0 (least deprived) to 100 (most deprived). Because the periods overlap, comparisons should use periods that do not, such as 2010 to 2014 and 2020 to 2024.</p>
 <div class="plot"><div id="ranks" role="img" aria-label="The rank in every period"></div><div class="tip" id="ranktip" hidden></div></div>
 <p class="save"><button type="button" id="saveline">Save the picture</button><button type="button" id="savenumbers">Save the numbers</button></p>
 </div>
 <div class="one">
 <h2 id="h-behind">What lies behind it</h2>
-<p class="soft">The index puts these 17 measures together. The further right a dot is, the more deprived the county is on that measure. The small line in the middle is the typical county.</p>
+<p class="soft">The index combines these 17 measures. The further to the right a dot lies, the more deprived the county is on that measure, and the small line in the middle marks the typical county.</p>
 <div class="plot"><div id="behind" role="img" aria-label="The 17 measures"></div></div>
 <p class="save"><button type="button" id="saveprofile">Save the picture</button></p>
 </div>
@@ -73,9 +73,9 @@ include-in-header:
 <section class="rules" aria-labelledby="h-rules">
 <h2 id="h-rules">What the number means</h2>
 <p>A rank of 80 means that a place is more deprived than 80% of the others in the country. Counties are compared with counties, and tracts with tracts.</p>
-<p>The rank describes a place, not the people in it. Many people in a deprived neighborhood are not deprived themselves.</p>
-<p>Each rank belongs to its own five years. A place can move up because others moved down.</p>
-<p>For studies, every place also has a quartile, a quintile and a decile, compared with the whole country and with its own state. In all of them, 1 is the least deprived group. Point at a tract on the map to see its groups.</p>
+<p>The rank describes a place and not the individuals who live in it, and many residents of a deprived neighborhood are not deprived themselves.</p>
+<p>Each rank is relative to its own five-year period, so a place can move up because others moved down.</p>
+<p>For research use, every place also has a quartile, a quintile and a decile, relative to the whole country and to its own state. In each case, 1 is the least deprived group. Hover over a tract on the map to see its groups.</p>
 </section>
 </div>
 </div></header>
@@ -83,9 +83,9 @@ include-in-header:
 <section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
 <div class="say">
 <h2 id="h-add">Add it to your own data</h2>
-<p>Do you have patients, births or study sites with a census tract, block group or county code? Paste the list here. Every row gets its rank, quartile, quintile and decile, in the country and in its state, for the years that fit.</p>
-<p>The page works out which census your codes come from, and it repairs codes that lost their first zero in a spreadsheet.</p>
-<p>Your list stays in this browser. The page only asks this website for the index of the years in it.</p>
+<p>If you have patients, births or study sites with a census tract, block group or county code, paste the list here. Every row receives its rank, quartile, quintile and decile, in the country and in its state, for the period that matches its year.</p>
+<p>The page detects which census your codes come from, and it repairs codes that lost their leading zero in a spreadsheet.</p>
+<p>Your list stays in this browser, and the page requests only the index data for the years that it contains.</p>
 </div>
 <div class="work">
 <p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
@@ -135,30 +135,30 @@ Every county, census tract and block group, with the rank, quartile, quintile an
 
 ## How it works
 
-1. **The numbers** come from the American Community Survey of the Census Bureau. For small places, it only publishes averages of five years.
-2. **Seventeen measures** go in. They cover income, poverty, schooling, jobs, rent, home values, crowding, cars and internet. The chart above shows all of them for your county.
-3. **Gaps are filled.** In some places too few people answered to give a median. Those get the median of the neighbors in the same state.
-4. **A factor analysis** finds what the measures have in common, and how closely each one follows it. That gives every measure its weight.
-5. **The weighted sum is the score,** and the rank is the share of places with a lower score. The state ranks put the same score in order within each state.
+1. **The data** comes from the American Community Survey of the Census Bureau, which publishes only five-year estimates for small areas.
+2. **Seventeen measures** are included. They cover income, poverty, education, employment, rent, home values, crowding, vehicle access and internet access. The chart above shows all of them for your county.
+3. **Missing values are imputed.** In some places too few people responded to yield a median, and those places receive the median of their neighbors in the same state.
+4. **A factor analysis** identifies what the measures have in common and how closely each one follows it, which determines the weight of every measure.
+5. **The weighted sum is the score,** and the rank is the share of places with a lower score. The state ranks order the same score within each state.
 
-Each five-year period is worked out on its own, and so are counties, tracts and block groups.
+Each five-year period is calculated independently, as are counties, tracts and block groups.
 
-Quartiles, quintiles and deciles cut the same order into 4, 5 and 10 equal groups. The cuts are those of the RANK command in SPSS with NTILES, the whole part of 1 + rank × groups / (places + 1).
+Quartiles, quintiles and deciles divide the same ordering into 4, 5 and 10 equal groups. The cut points follow the RANK command in SPSS with NTILES, which takes the integer part of 1 + rank × groups / (places + 1).
 
 This is the method of the [Reproducible Area Deprivation Index](https://doi.org/10.1001/jamanetworkopen.2025.46800), ReADI for short, which Nicole Gladish, Robert Phillips and David Rehkopf published in 2026. Stanford University hosts it.
 
 ## Choices behind the years
 
-The survey changed over time, so a few things had to be settled to cover every period in the same way.
+Because the survey changed over time, several decisions were needed to cover every period consistently.
 
 - **Internet.** The survey has asked about it since 2013, so the first five full years are 2013 to 2017. Before that, the index counts homes without a phone. Stanford does the same for 2011 to 2015.
-- **Single parents.** From 2015 to 2019 on, a parent who lives with a partner no longer counts as a single parent. The older tables do not tell the two apart.
-- **Block groups.** The survey gave no unemployment for them before 2007 to 2011, and no internet in 2013 to 2017. There they have the number of their census tract.
-- **Puerto Rico is left out,** so every rank compares a place with the 50 states and D.C. Stanford’s file for 2018 to 2022 includes it, so a tract can differ from this page by 1 or 2 points there, and a county by up to 7.
+- **Single parents.** From the 2015 to 2019 period onward, a parent who lives with a partner no longer counts as a single parent. The older tables do not distinguish the two.
+- **Block groups.** The survey gave no unemployment for them before 2007 to 2011, and no internet in 2013 to 2017. In those cases they take the value of their census tract.
+- **Puerto Rico is excluded,** so every rank compares a place with the 50 states and D.C. Stanford’s file for 2018 to 2022 includes it, so a tract can differ from this page by 1 or 2 points there, and a county by up to 7.
 
 ## How it was checked
 
-Stanford shares the finished index for two periods. The one here was made from the Census Bureau’s files with new code, so the two can be compared place by place.
+Stanford publishes the finished index for two periods. The version here was built from the Census Bureau’s files with independent code, so the two can be compared place by place.
 
 ```{=html}
 <table class="plain">
@@ -171,32 +171,32 @@ Stanford shares the finished index for two periods. The one here was made from t
 </table>
 ```
 
-Nearly all of the others are one point off. They are places where a missing number was filled in a little differently. For this test, Puerto Rico was ranked as well where Stanford ranks it.
+Nearly all of the remaining places differ by one point, and they are places where a missing value was imputed slightly differently. For this comparison, Puerto Rico was also ranked where Stanford ranks it.
 
-Nobody else shares the other periods, as far as I know, so they cannot be compared. They are made by the same code.
+To my knowledge, no one else publishes the other periods, so they cannot be compared directly. They are produced by the same code.
 
 ## What it cannot tell you
 
-- The numbers are estimates from a survey, and they are shakier for small places. From one period to the next, about 1 in 18 tracts and 1 in 8 block groups move by more than 10 points in the periods that end in 2020 or later. In the earlier ones it was about 1 in 30 tracts and 1 in 10 block groups. The periods share four of their five years, so much of that has to be chance.
+- The values are survey estimates, and they are less stable for small places. From one period to the next, about 1 in 18 tracts and 1 in 8 block groups move by more than 10 points in the periods that end in 2020 or later. In the earlier ones it was about 1 in 30 tracts and 1 in 10 block groups. Because consecutive periods share four of their five years, much of that movement must be sampling variability.
 - It describes places, not people.
-- Rents and home values count, so places with expensive housing, such as New York and Los Angeles, come out less deprived than many people would expect.
-- Census tracts are redrawn every ten years. The same code can mean another area after 2010 or 2020, so do not subtract one census from the next.
-- Connecticut has had planning regions instead of counties since 2022. They start anew in 2018 to 2022.
-- It is not the index of the [Neighborhood Atlas](https://www.neighborhoodatlas.medicine.wisc.edu/), which puts 17 measures together in another way.
+- Rents and home values are among the measures, so places with expensive housing, such as New York and Los Angeles, rank as less deprived than many people would expect.
+- Census tracts are redrawn every ten years. The same code can refer to a different area after 2010 or 2020, so values from different censuses should not be subtracted from one another.
+- Connecticut has had planning regions instead of counties since 2022. They begin with the 2018 to 2022 period.
+- It is not the index of the [Neighborhood Atlas](https://www.neighborhoodatlas.medicine.wisc.edu/), which combines 17 measures in a different way.
 
 ## I can fit this to your study {#adapt}
 
-The page ranks counties, census tracts and block groups against the whole country and against their state. The same method can answer other questions, so I can run it another way:
+The page ranks counties, census tracts and block groups against the whole country and against their state. The same method can address other questions, so I can adapt it in the following ways.
 
 - **Other areas.** ZIP codes or school districts.
-- **Another comparison.** Ranks within one metro area, or within the area that a hospital serves.
-- **Other measures.** The index without home values, for example, or with something else that matters for your question.
+- **Another comparison.** Ranks within one metropolitan area, or within the catchment area of a hospital.
+- **Other measures.** The index without home values, for example, or with another measure that is relevant to your question.
 
-[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Deprivation%20index) with a few lines about your study. Please leave patient data out of the message.
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Deprivation%20index) with a brief description of your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 
-Use the Python version for very long lists, or when your data may not be opened in a browser. Save [deprivation.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/deprivation-index/model/deprivation.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [deprivation.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/deprivation-index/model/deprivation.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
 
 ```python
 import pandas as pd
@@ -211,9 +211,9 @@ births = pd.read_csv("births.csv", dtype={"block_group": str})
 births = add_deprivation(births, place="block_group", release=2022)   # 2018 to 2022
 ```
 
-It downloads the index of the years in your table, and nothing about your table leaves your computer. If that computer has no internet, copy the [data folder](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/deprivation-index/data) to it once and add `source="path/to/data"`.
+It downloads the index of the years in your table, and nothing about your table leaves your computer. If that computer has no internet access, copy the [data folder](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/deprivation-index/data) to it once and add `source="path/to/data"`.
 
-The code that builds the index from the Census files is [in the same place](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/deprivation-index/model). It looks for a new release every week.
+The code that builds the index from the Census files is [in the same place](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/deprivation-index/model). It checks for a new release every week.
 
 ## Data and credit
 
@@ -225,9 +225,9 @@ This is an independent project. Stanford University and the Census Bureau did no
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please cite the method as well, which you find under [Data and credit](#data-and-credit).
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the method, which is listed under [Data and credit](#data-and-credit).
 
-You may use, change and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both ask you to give credit.
+You may use, modify and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both require attribution.
 
 ```{=html}
 <div class="citing" data-title="Deprivation index" data-path="deprivation-index/" data-year="2026" data-key="rosales-deprivation-index">

@@ -20,7 +20,7 @@ const english = {
     title: 'Colorectal cancer has been falling more slowly since 2012',
     unit: 'New cases per 100,000 people, age-adjusted',
     source: 'Source: SEER registries, from the sample data for Joinpoint',
-    say: 'This is an example with colorectal cancer in the SEER registries. Bring your own rates to replace it.',
+    say: 'This example shows colorectal cancer in the SEER registries. Paste your own rates to replace it.',
   },
 
   // the words inside the picture

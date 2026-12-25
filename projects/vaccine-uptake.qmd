@@ -1,7 +1,7 @@
 ---
-title: "Finding low vaccine uptake in Houston"
+title: "Identifying low vaccine uptake in Houston"
 short: "Vaccine uptake"
-description: "Mapping COVID-19 vaccine uptake by neighborhood to decide where outreach should go."
+description: "Mapping COVID-19 vaccine uptake by neighborhood to direct community outreach."
 order: 8
 org: "Baylor College of Medicine"
 area: "harris"
@@ -12,23 +12,23 @@ themes: [Maps]
 data: "Census tract vaccination data from Harris County Public Health"
 methods: "Global Moran’s I, Getis-Ord Gi* hot spots, Poisson regression"
 kpi: "COVID-19 vaccine uptake by census tract, then people reached and vaccinated"
-kpi-use: "Uptake by neighborhood decided where the outreach went. Three events followed. 865 people received vaccine education and 205 got a vaccine or booster."
+kpi-use: "Uptake by neighborhood determined where outreach was directed. At the three events that followed, 865 people received vaccine education and 205 received a vaccine or booster."
 tools: "ArcGIS Pro"
 ---
 
 ## The question
 
-In fall 2021, COVID-19 vaccine uptake was uneven across Houston. The team wanted to find the neighborhoods that most needed outreach.
+In the fall of 2021, COVID-19 vaccine uptake was uneven across Houston, and the team set out to identify the neighborhoods with the greatest need for outreach.
 
 ## My part
 
-I mapped uptake by census tract and tested for clusters with Global Moran's I and Getis-Ord Gi* hot spot analysis. I also handled the data checks, left out tracts with unreliable numbers, and made the maps and short briefs used to plan the outreach.
+I mapped uptake by census tract and tested for clustering with Global Moran's I and Getis-Ord Gi* hot spot analysis. I also carried out the data quality checks, excluded tracts with unreliable estimates, and produced the maps and short briefs that were used to plan the outreach.
 
 ## What happened next
 
-The spatial analysis pointed to three communities with low uptake. After focus groups with local stakeholders, the team held two health fairs and a community festival in early 2022. In all, 865 people received vaccine education and 205 got a vaccine or booster.
+The spatial analysis identified three communities with low uptake. After focus groups with local stakeholders, the team held two health fairs and a community festival in early 2022, where 865 people received vaccine education and 205 received a vaccine or booster.
 
-A second paper compared uptake across 774 census tracts by the kinds of jobs residents held. Tracts with more health care, business and science workers had higher uptake. Tracts with more construction, transportation and food service workers had lower uptake.
+A second paper compared uptake across 774 census tracts by the occupations of their residents. Uptake was higher in tracts with more workers in health care, business and science, and lower in tracts with more workers in construction, transportation and food service.
 
 ## Papers
 

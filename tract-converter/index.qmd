@@ -1,6 +1,6 @@
 ---
 pagetitle: "Census tract converter"
-description: "Moves counts and rates between the census tracts of 2000, 2010 and 2020, and shows what happened to any tract. Free, and your data stays in your browser."
+description: "Converts counts and rates between the census tracts of 2000, 2010 and 2020, and shows how any tract changed. The tool is free, and your data stays in your browser."
 image: ../assets/img/tract-converter-card.png
 image-alt: "Map of the census tracts of Fort Bend County, Texas, colored by whether they stayed the same from 2010 to 2020, were split or were redrawn."
 html-math-method: plain
@@ -20,7 +20,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Census tract converter</h1>
-<p class="lede">Census tracts are redrawn every ten years. This shows what happened to them, and <a href="#add">moves your own numbers</a> between the tracts of 2000, 2010 and 2020.</p>
+<p class="lede">Census tracts are redrawn every ten years. This tool shows how they changed and <a href="#add">converts your own data</a> between the tracts of 2000, 2010 and 2020.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -58,9 +58,9 @@ include-in-header:
 
 <section class="rules" aria-labelledby="h-rules">
 <h2 id="h-rules">Why tracts change</h2>
-<p>A census tract is meant to have about 4,000 people. Before each census, tracts that grew past 8,000 are split, and small ones can be merged with a neighbor.</p>
-<p>So a rate by tract from 2015 and one from 2021 may be about different places, even when the codes look alike.</p>
-<p>The bands show people. A band that starts at one tract and ends at two means that the tract was split.</p>
+<p>A census tract is designed to hold about 4,000 people. Before each census, tracts that have grown past 8,000 are split, and small ones may be merged with a neighbor.</p>
+<p>As a result, a tract-level rate from 2015 and one from 2021 may describe different areas, even when the codes look alike.</p>
+<p>The bands represent population, and a band that starts at one tract and ends at two indicates that the tract was split.</p>
 </section>
 </div>
 </div></header>
@@ -68,10 +68,10 @@ include-in-header:
 <section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
 <div class="say">
 <h2 id="h-add">Move your own numbers</h2>
-<p>Do you have cases, people or rates by census tract, and need them in the tracts of another census? Paste the table here.</p>
-<p>Counts are divided among the new tracts by where people lived, and the total stays the same. Rates become the average of the people who live there.</p>
-<p>A list with one row for each person works too. Every row gets its new tract.</p>
-<p>Your table stays in this browser. The page only asks this website for the tracts of the states in it.</p>
+<p>If you have cases, populations or rates by census tract and need them in the tracts of another census, paste the table here.</p>
+<p>Counts are allocated among the new tracts according to where the population lived, and the total is preserved. Rates become the population-weighted average for each new tract.</p>
+<p>A list with one row for each person also works, and every row is assigned its new tract.</p>
+<p>Your table stays in this browser, and the page requests only the tract data for the states that it contains.</p>
 </div>
 <div class="work">
 <p class="top"><label for="list">Your table, with the titles in the first row</label><span id="examples"><button type="button" value="table">Try a table</button><button type="button" value="list">Try a list</button></span></p>
@@ -107,7 +107,7 @@ include-in-header:
 
 ## Download the data {#download}
 
-All the pieces that two censuses share, for the whole country, with the shares that you need to move numbers yourself. Every zip file has a data dictionary that explains every column, and a read-me.
+Every intersection between the tracts of two censuses, for the whole country, with the weights needed to convert data yourself. Every zip file has a data dictionary that explains every column, and a read-me.
 
 ```{=html}
 <ul class="files" id="files">
@@ -120,37 +120,37 @@ All the pieces that two censuses share, for the whole country, with the shares t
 
 ## How it works
 
-1. **Blocks.** The census counts people by block, which is about the size of a city block. The Census Bureau says which blocks of two censuses share land.
-2. **Pieces.** Every block of the old census goes to its tract of the new one. Where a block was cut in two, its people are divided in proportion to the people of the other census.
-3. **Shares.** Added up, the blocks say how many people of every old tract lived in each new one.
-4. **Counts** are multiplied by these shares. If 43% of the people of a tract lived in its northern half, that half gets 43% of the cases.
-5. **Rates, percentages and medians** become the average over the pieces, with their people as weights. The halves of a split tract get the same rate.
+1. **Blocks.** The census counts the population by block, which is about the size of a city block, and the Census Bureau publishes which blocks of two censuses overlap.
+2. **Intersections.** Every block of the old census is assigned to its tract in the new one. Where a block was divided, its population is allocated in proportion to the population of the other census.
+3. **Weights.** Summed over blocks, these give the share of every old tract’s population that lived in each new tract.
+4. **Counts** are multiplied by these weights. If 43% of a tract’s population lived in its northern half, that half receives 43% of the cases.
+5. **Rates, percentages and medians** become the population-weighted average over the intersections, so the two halves of a split tract receive the same rate.
 
 ## How it was checked
 
-- **Nobody gets lost.** The people in the blocks add up to the official count of all three censuses, and a count that is moved keeps its total.
-- **A test with a known answer.** The 2010 counts of Hispanic and of Black residents by tract were converted to the tracts of 2020, and compared with the true counts from the blocks. Of the Hispanic residents 1.6% ended up in the wrong tract, and of the Black residents 2.1%. Dividing the tracts by their land area instead, as simpler methods do, makes it 5.3% and 4.7%. Most tracts never changed, though. In the 36,762 that did, it was 4.2% and 6.0%. The converted number was off by more than 10% in 36% of those tracts for Hispanic residents, and in 44% for Black residents. So be careful with groups who live apart from others.
-- **A second version.** The page and the Python version are tested against each other each time the site is updated.
+- **Totals are preserved.** The populations of the blocks sum to the official count of each of the three censuses, and a converted count keeps its total.
+- **A test with a known answer.** The 2010 counts of Hispanic and of Black residents by tract were converted to the tracts of 2020 and compared with the true counts from the blocks. Overall, 1.6% of Hispanic residents and 2.1% of Black residents were assigned to the wrong tract. Allocation by land area, as simpler methods do, raises those figures to 5.3% and 4.7%. Most tracts did not change, however, and in the 36,762 that did, the figures were 4.2% and 6.0%. The converted number was off by more than 10% in 36% of those tracts for Hispanic residents and in 44% for Black residents, so results for residentially segregated groups should be interpreted with caution.
+- **A second version.** The web page and the Python version are tested against each other every time the site is updated.
 
 ## What it cannot tell you
 
-- **Where in a tract your cases lived.** It assumes that they lived where everybody lived. If you still have the addresses, geocode them again instead.
-- **More than was known before.** When a tract is split, both parts get the same rate, although the truth may differ between them. The column `estimated_share` says how much of a number was divided like this. The column `people_covered` says how many of the people of the new tract come from tracts with a number in your table.
-- **Medians to the dollar.** The average of two medians is close to the median of both, but not the same.
+- **Where in a tract your cases lived.** The method assumes that they were distributed like the general population. If you still have the addresses, geocoding them again is the better option.
+- **More detail than the original data held.** When a tract is split, both parts receive the same rate, although the true rates may differ. The column `estimated_share` reports how much of a number was allocated in this way. The column `people_covered` reports what share of the new tract’s population comes from tracts with a value in your table.
+- **Exact medians.** The average of two medians approximates the median of the combined group, but the two are not identical.
 - **Tracts before 2000.** They are not included.
 
 ## I can fit this to other areas {#adapt}
 
-The pieces behind this page come from census blocks, which are about the size of a city block. They can be added up to other areas too, so I can make a converter for your study:
+The intersections behind this page are built from census blocks, which are about the size of a city block. They can be aggregated to other areas as well, so I can build a converter for your study in the following ways.
 
 - **Other areas.** ZIP codes, school districts, council districts or an area that you drew yourself.
-- **Other people.** Shares for adults, or for one group such as Hispanic residents, instead of everybody.
+- **Other populations.** Weights for adults, or for one group such as Hispanic residents, in place of the total population.
 
-[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Census%20tract%20converter) with a few lines about your study. Please leave patient data out of the message.
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Census%20tract%20converter) with a brief description of your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 
-Use the Python version for very large tables, or when your data may not be opened in a browser. Save [tract_converter.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/tract-converter/tract_converter.py) next to your script. It needs NumPy and pandas, and it gives the same numbers as this page.
+Use the Python version for very large tables, or when your data may not be opened in a browser. Save [tract_converter.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/tract-converter/tract_converter.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
 
 ```python
 import pandas as pd
@@ -172,15 +172,15 @@ It downloads the tracts of the states in your table, and nothing about your tabl
 - People: redistricting files of the 2000, 2010 and 2020 censuses, U.S. Census Bureau.
 - Blocks: [block relationship files](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html) of 2010 and 2020, U.S. Census Bureau.
 
-[IPUMS NHGIS](https://www.nhgis.org/geographic-crosswalks) has crosswalks for more years and more kinds of areas, also worked out from blocks. Use them if you need block groups, counties or tracts of 1990.
+[IPUMS NHGIS](https://www.nhgis.org/geographic-crosswalks) provides crosswalks for more years and more kinds of areas, also derived from blocks. Use them if you need block groups, counties or the tracts of 1990.
 
 This is an independent project. The Census Bureau did not make or review it.
 
 ## Cite this tool {#cite}
 
-If it helped you with a paper, a poster or a grant, please cite it. That is how I can show that the work is useful. Please credit the Census Bureau for the counts behind it as well, as under [Data and credit](#data-and-credit).
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please credit the Census Bureau for the counts behind it as well, as under [Data and credit](#data-and-credit).
 
-You may use, change and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both ask you to give credit.
+You may use, modify and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both require attribution.
 
 ```{=html}
 <div class="citing" data-title="Census tract converter" data-path="tract-converter/" data-year="2026" data-key="rosales-tract-converter">

@@ -41,7 +41,7 @@ const english = {
   whichGroup: 'Group to show',
   add: 'Add a group', remove: 'Remove this group', removed: name => `Removed ${name || 'the group'}.`,
   open: 'See and edit the numbers', close: 'Hide the numbers', undo: 'Undo',
-  example: 'This is an example with four made-up counties. Type over any number, or bring your own table.',
+  example: 'This example uses four fictional counties. Edit any number, or paste your own table.',
   blank: 'This is a blank table. Put 0 where there were no cases.',
 
   // what stands in the way of a rate

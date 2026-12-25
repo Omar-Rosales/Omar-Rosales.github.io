@@ -1,6 +1,6 @@
 ---
 pagetitle: "Calculadora de tasas ajustadas por edad"
-description: "Pega los casos y la población por edad. Obtienes tasas ajustadas por edad, intervalos de confianza y un aviso cuando un conteo es demasiado pequeño para publicarse. Es gratis y tus números no salen de tu navegador."
+description: "Pega los casos y la población por edad para obtener tasas ajustadas por edad, intervalos de confianza y un aviso cuando un conteo es demasiado pequeño para publicarse. La herramienta es gratuita y tus datos no salen de tu navegador."
 lang: es-MX
 open-graph:
   locale: es_MX
@@ -20,7 +20,7 @@ include-in-header:
 <header class="quarto-title-block band sea calcband"><div class="wrap">
 <div class="calchead">
 <h1>Calculadora de tasas ajustadas por edad</h1>
-<div><p class="lede">Pega los casos y la población por edad. Obtienes tasas ajustadas por edad, intervalos de confianza y un aviso cuando un conteo es demasiado pequeño para publicarse.</p>
+<div><p class="lede">Pega los casos y la población por edad para obtener tasas ajustadas por edad, intervalos de confianza y un aviso cuando un conteo es demasiado pequeño para publicarse.</p>
 <p class="otherlang"><a href="../rate-calculator/index.html" hreflang="en" lang="en">In English</a></p></div>
 </div>
 <noscript><p class="lede">La calculadora necesita JavaScript, que está desactivado en este navegador.</p></noscript>
@@ -43,7 +43,7 @@ include-in-header:
 <div class="paste" id="drawer" hidden>
 <label for="paste">Pega aquí las celdas</label>
 <textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="Municipio&#9;Edad&#9;Casos&#9;Población&#10;Cedro&#9;45-49&#9;12&#9;34,567&#10;Cedro&#9;50-54&#9;19&#9;33,210"></textarea>
-<p class="help" id="paste-help">Cópialas de Excel o de cualquier tabla. Necesita una columna de edad, una de casos y una de población.</p>
+<p class="help" id="paste-help">Cópialas de Excel o de cualquier tabla. La tabla debe tener una columna de edad, una de casos y una de población.</p>
 </div>
 <p class="help">Nada se sube a internet. Tus números se quedan en este navegador.</p>
 
@@ -82,17 +82,17 @@ include-in-header:
 
 ## Por qué ajustar por edad
 
-El cáncer es sobre todo una enfermedad de personas mayores. Un municipio con muchos jubilados tendrá una tasa cruda alta aunque sus habitantes tengan un riesgo normal para su edad. El ajuste por edad responde cuál sería la tasa si todos los lugares tuvieran la misma estructura por edad.
+El cáncer es sobre todo una enfermedad de personas mayores, por lo que un municipio con muchos jubilados tendrá una tasa cruda alta aunque sus habitantes tengan un riesgo normal para su edad. El ajuste por edad estima cuál sería la tasa si todos los lugares tuvieran la misma estructura por edad.
 
-En el ejemplo, Cedro tiene la tasa cruda más alta. Al tomar en cuenta la edad queda con la más baja de los tres municipios más grandes, y Ahuehuete, donde viven muchos estudiantes, pasa al primer lugar.
+En el ejemplo, Cedro tiene la tasa cruda más alta. Después del ajuste por edad tiene la más baja de los tres municipios más grandes, y Ahuehuete, donde viven muchos estudiantes, tiene la más alta.
 
 ## Cómo preparar tu tabla
 
 - Usa una fila para cada grupo de edad, con los casos y la población. También funciona con defunciones. Agrega una columna para el municipio, el sexo o el año si tienes varios grupos.
-- Deja las filas con 0 casos. Esas personas también cuentan en la población.
-- Para juntar varios años, quita la columna del año. Las filas del mismo grupo y la misma edad se suman.
-- Con los estándares de la OMS y de Estados Unidos sirve cualquier grupo de edad, como 45-49, 18 a 64 u 85 y más. Si faltan edades, la tasa cubre solo las que tienes.
-- Si en un lugar no vive nadie de alguna edad, la tasa de esa edad cuenta como 0 y baja el total. La página lo avisa cuando pasa. Para evitarlo, junta esas edades con el grupo anterior.
+- Conserva las filas con 0 casos, porque esas personas también cuentan en la población.
+- Para combinar varios años, omite la columna del año, y las filas del mismo grupo y la misma edad se sumarán.
+- Con los estándares de la OMS y de Estados Unidos sirve cualquier grupo de edad, como 45-49, 18 a 64 u 85 y más. Si faltan edades, la tasa cubre solo las que incluyas.
+- Si en un lugar no hay habitantes de algún grupo de edad, la tasa de ese grupo cuenta como 0 y reduce el total. La página lo indica cuando ocurre. Para evitarlo, combina esas edades con el grupo anterior.
 
 Para México, el INEGI publica los [registros de defunciones](https://www.inegi.org.mx/programas/edr/), y el CONAPO la [población de cada municipio](https://www.datos.gob.mx/dataset/proyecciones-de-poblacion) por sexo y grupos de edad.
 
@@ -102,29 +102,29 @@ La tasa de cada grupo de edad se multiplica por la parte que ese grupo ocupa en 
 
 Esta página empieza con el estándar mundial de la OMS, que permite comparar con otros países. El INEGI [ajusta sus tasas](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/edr/EDR2025-def_RR.pdf) con la estructura de edad de la población mexicana, así que no se pueden comparar directamente con estas.
 
-Los intervalos de confianza usan el método gamma de Fay y Feuer, con el cambio que propusieron Tiwari y colaboradores en 2006. El original está en las opciones. Da intervalos más amplios cuando un grupo de edad muy pequeño pesa mucho.
+Los intervalos de confianza usan el método gamma de Fay y Feuer, con la modificación que propusieron Tiwari y colaboradores en 2006. El método original está disponible en las opciones, y produce intervalos más amplios cuando un grupo de edad muy pequeño tiene un peso grande.
 
 ## Cuándo un conteo es demasiado pequeño
 
-Una tasa basada en unos cuantos casos puede cambiar mucho de un año a otro, y puede revelar quiénes son las personas detrás de ella. [U.S. Cancer Statistics](https://www.cdc.gov/united-states-cancer-statistics/technical-notes/suppression.html) no muestra conteos menores de 16 ni las tasas basadas en ellos, y ese es el límite con el que empieza la página.
+Una tasa basada en pocos casos puede variar mucho de un año a otro y puede permitir la identificación de personas. [U.S. Cancer Statistics](https://www.cdc.gov/united-states-cancer-statistics/technical-notes/suppression.html) suprime los conteos menores de 16 y las tasas basadas en ellos, y ese es el límite predeterminado de la página.
 
-Otras fuentes tienen otros límites. [CDC WONDER](https://wonder.cdc.gov/wonder/help/ucd-expanded.html) oculta de 1 a 9 defunciones, y con [datos de Medicare](https://resdac.org/node/1506) no se puede mostrar un conteo de 1 a 10. Antes de publicar, revisa las reglas de la institución que te dio los datos.
+Otras fuentes aplican límites distintos. [CDC WONDER](https://wonder.cdc.gov/wonder/help/ucd-expanded.html) suprime de 1 a 9 defunciones, y con [datos de Medicare](https://resdac.org/node/1506) no se puede mostrar un conteo de 1 a 10. Antes de publicar, revisa las reglas de la institución que te dio los datos.
 
-Si ocultas un solo grupo y también das el total, los lectores pueden restar y averiguar el número que falta. La calculadora te avisa cuando eso puede pasar.
+Si se suprime un solo grupo y también se presenta el total, los lectores pueden obtener el número faltante con una resta. La calculadora te avisa cuando eso es posible.
 
 ## Puedo adaptarla a tus datos {#adaptar}
 
-La página está hecha para una tabla que pegas. Si tienes más que eso, la puedo adaptar a tu estudio o a tu registro:
+La página está diseñada para una sola tabla. Si necesitas más, puedo adaptarla a tu estudio o a tu registro de las siguientes maneras.
 
 - **Muchas tablas a la vez.** Todos los estados, tipos de cáncer y años en una sola corrida.
 - **Otros estándares.** Otra población estándar, o tus propios grupos de edad.
 - **Tus reglas.** El límite para conteos pequeños que usa tu registro, y gráficas con el estilo de tus informes.
 
-[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Calculadora%20de%20tasas) con unas líneas sobre tu estudio. Por favor, no pongas datos de pacientes en el mensaje.
+[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Calculadora%20de%20tasas) con una breve descripción de tu estudio. Por favor, no pongas datos de pacientes en el mensaje.
 
 ## Lo mismo en Python
 
-La página tiene una versión en Python que trabaja con tablas de pandas y da las mismas respuestas.
+La página tiene una versión en Python que trabaja con tablas de pandas y produce los mismos resultados.
 
 ```python
 import pandas as pd
@@ -147,12 +147,12 @@ adjusted_rates(datos, by="municipio", age="edad", cases="casos",
 
 ## Cómo se comprobó
 
-- Da las dos respuestas del [ejemplo resuelto de SEER](https://seer.cancer.gov/seerstat/tutorials/aarates/step3.html), 130.934 con 19 grupos de edad y 130.998 con 20.
-- Da las cinco tasas y los cinco intervalos de la tabla con la que se presentó el método gamma (Fay y Feuer, 1997).
+- Reproduce los dos resultados del [ejemplo resuelto de SEER](https://seer.cancer.gov/seerstat/tutorials/aarates/step3.html), 130.934 con 19 grupos de edad y 130.998 con 20.
+- Reproduce las cinco tasas y los cinco intervalos de la tabla con la que se presentó el método gamma (Fay y Feuer, 1997).
 - Coincide con el paquete epitools de R en 300 tablas al azar.
 - La página y la versión en Python coinciden en 20,000 tablas al azar.
 
-Es una herramienta independiente. No es un producto del National Cancer Institute, los CDC ni el INEGI.
+Es una herramienta independiente y no un producto del National Cancer Institute, los CDC ni el INEGI.
 
 ## Fuentes
 
@@ -164,9 +164,9 @@ Es una herramienta independiente. No es un producto del National Cancer Institut
 
 ## Cómo citar esta herramienta {#cite}
 
-Si te sirvió para un artículo, un cartel o una propuesta, por favor cítala. Así puedo mostrar que el trabajo es útil. Cita también el método, que está en [Fuentes](#fuentes).
+Si la herramienta contribuyó a un artículo, un cartel o una propuesta, por favor cítala, porque las citas me permiten mostrar que el trabajo es útil. Cita también el método, que aparece en [Fuentes](#fuentes).
 
-Puedes usar, cambiar y compartir el código con la [licencia MIT](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Solo pide conservar el aviso de derechos de autor.
+Puedes usar, modificar y compartir el código con la [licencia MIT](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), que solo exige conservar el aviso de derechos de autor.
 
 ```{=html}
 <div class="citing" data-title="Calculadora de tasas" data-path="calculadora-de-tasas/" data-year="2026" data-key="rosales-calculadora-de-tasas">

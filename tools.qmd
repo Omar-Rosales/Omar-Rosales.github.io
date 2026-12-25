@@ -9,7 +9,7 @@ html-math-method: plain
 ```{=html}
 <header class="quarto-title-block phead shelf"><div class="wrap">
 <div><h1>Tools</h1>
-<p class="lede">Free tools, data and code for health research. The tools open in your browser, with nothing to install and no account to make. If you have finer data or another question, <a href="#h-ask">I can fit a tool to your study</a>.</p></div>
+<p class="lede">Free tools, data and code for health research. The tools run in your browser, with nothing to install and no account to create. If you have finer data or a different question, <a href="#h-ask">I can adapt a tool to your study</a>.</p></div>
 </div>
 <nav class="wrap toolindex" aria-label="All tools">
 <div><h2>Add to your data</h2><ul><li><a href="heat-waves/index.html">Heat wave finder</a></li><li><a href="smoke-days/index.html">Smoke day finder</a></li><li><a href="light-at-night/index.html">Light at night finder</a></li><li><a href="deprivation-index/index.html">Deprivation index</a></li><li><a href="drive-times/index.html">Drive time finder</a></li><li><a href="tract-converter/index.html">Census tract converter</a></li></ul></div>
@@ -18,13 +18,13 @@ html-math-method: plain
 <div><h2>Data and code</h2><ul><li><a href="#data">Data to download</a></li><li><a href="#code">Python code</a></li><li><a href="#reuse">Licenses</a></li><li><a href="checks.html">How the tools are checked</a></li><li><a href="inspections.html#sheet">Inspection sheet for each tool</a></li><li><a href="kpis.html#scorecard">The scorecard of this site</a></li></ul></div>
 </nav></header>
 <div class="band sea tryit shelf" id="toollist">
-<div class="wrap toolset" id="add"><div class="head over"><h2>Add to your data</h2><p>Look up one place, or paste a list of places and dates. Every row of your list gets its own number, and the list never leaves your browser.</p></div>
+<div class="wrap toolset" id="add"><div class="head over"><h2>Add to your data</h2><p>Look up a single place or paste a list of places and dates. Every row of your list receives its own value, and the list never leaves your browser.</p></div>
 <div class="pairs">
 <section aria-labelledby="t-heat">
 <div class="say">
 <h3 id="t-heat">Heat wave finder</h3>
-<p>Every heat wave since 1979, for any county in the lower 48 states. Census tracts have their own version, on a grid of 1&nbsp;kilometer.</p>
-<dl><div><dt>You bring</dt><dd>A county, census tract or ZIP code, or a whole list of places and dates</dd></div><div><dt>You get</dt><dd>Hot days, hot nights and heat waves for each one, with a paragraph for your methods section</dd></div></dl>
+<p>Every heat wave since 1979 for any county in the lower 48 states, with a separate version for census tracts on a 1&nbsp;kilometer grid.</p>
+<dl><div><dt>You provide</dt><dd>A county, census tract or ZIP code, or a whole list of places and dates</dd></div><div><dt>You receive</dt><dd>Hot days, hot nights and heat waves for each one, with a paragraph for your methods section</dd></div></dl>
 </div>
 <div class="picture">
 {{< include templates/heat-maps.html >}}
@@ -35,8 +35,8 @@ html-math-method: plain
 <section aria-labelledby="t-smoke">
 <div class="say">
 <h3 id="t-smoke">Smoke day finder</h3>
-<p>Which days a place was under wildfire smoke, for every county and census tract since 2011.</p>
-<dl><div><dt>You bring</dt><dd>A county or ZIP code, or a list of places and dates</dd></div><div><dt>You get</dt><dd>The smoke of each day, or of the days and weeks before it, with a paragraph for your methods section</dd></div></dl>
+<p>Days of wildfire smoke for every county and census tract since 2011.</p>
+<dl><div><dt>You provide</dt><dd>A county or ZIP code, or a list of places and dates</dd></div><div><dt>You receive</dt><dd>The smoke of each day, or of the days and weeks before it, with a paragraph for your methods section</dd></div></dl>
 </div>
 <div class="picture"><figure class="tractmap"><img src="assets/img/smoke-days.webp" alt="Map of the United States made of dots. The West Coast and the High Plains are bright, and the Southeast is dark." width="920" height="573" loading="lazy"><figcaption>Days of medium or heavy smoke in 2020. The brightest counties had 40 or more.</figcaption></figure></div>
 <div class="go"><p class="actions"><a class="btn-main" href="smoke-days/index.html">Open the smoke day finder</a></p>
@@ -45,8 +45,8 @@ html-math-method: plain
 <section aria-labelledby="t-light">
 <div class="say">
 <h3 id="t-light">Light at night finder</h3>
-<p>How bright the nights are where people live, as satellites have seen them since 1992.</p>
-<dl><div><dt>You bring</dt><dd>A county or ZIP code, or a list of places and years</dd></div><div><dt>You get</dt><dd>The light of each place in that year or in the years before it, with a paragraph for your methods section</dd></div></dl>
+<p>Nighttime brightness where people live, as measured by satellite since 1992.</p>
+<dl><div><dt>You provide</dt><dd>A county or ZIP code, or a list of places and years</dd></div><div><dt>You receive</dt><dd>The light of each place in that year or in the years before it, with a paragraph for your methods section</dd></div></dl>
 </div>
 <div class="picture"><figure class="tractmap"><img src="assets/img/light-at-night.webp" alt="Map of the census tracts of Travis County, Texas. Austin glows in yellow in the middle, and the hills west of it are dark." width="920" height="803" loading="lazy"><figcaption>Austin and the rest of Travis County, Texas, in 2024. Yellow tracts have the brightest nights.</figcaption></figure></div>
 <div class="go"><p class="actions"><a class="btn-main" href="light-at-night/index.html">Open the light at night finder</a></p>
@@ -55,8 +55,8 @@ html-math-method: plain
 <section aria-labelledby="t-deprivation">
 <div class="say">
 <h3 id="t-deprivation">Deprivation index</h3>
-<p>How deprived every neighborhood in the country is, in each five-year period since 2005.</p>
-<dl><div><dt>You bring</dt><dd>A county or ZIP code, or a list of census tracts and years</dd></div><div><dt>You get</dt><dd>The rank of each place in the country and in its state, with a paragraph for your methods section</dd></div></dl>
+<p>A deprivation rank for every neighborhood in the country, in each five-year period since 2005.</p>
+<dl><div><dt>You provide</dt><dd>A county or ZIP code, or a list of census tracts and years</dd></div><div><dt>You receive</dt><dd>The rank of each place in the country and in its state, with a paragraph for your methods section</dd></div></dl>
 </div>
 <div class="picture"><figure class="tractmap"><img src="assets/img/deprivation-map.webp" alt="Map of the census tracts of Harris County, Texas. The least deprived ones form a wedge from the west to the center, and the most deprived ones lie north and east of it." width="1038" height="768" loading="lazy"><figcaption>Harris County, Texas, 2020 to 2024. Yellow tracts are among the most deprived in the country.</figcaption></figure></div>
 <div class="go"><p class="actions"><a class="btn-main" href="deprivation-index/index.html">Open the deprivation index</a></p>
@@ -65,8 +65,8 @@ html-math-method: plain
 <section aria-labelledby="t-drive">
 <div class="say">
 <h3 id="t-drive">Drive time finder</h3>
-<p>How long people drive to the closest NCI-designated cancer center, counting only the centers that were there in each year since 1985.</p>
-<dl><div><dt>You bring</dt><dd>A county or ZIP code, or a list of places and diagnosis years</dd></div><div><dt>You get</dt><dd>Minutes, miles and the name of the closest center of that time, with a paragraph for your methods section</dd></div></dl>
+<p>Drive time to the nearest NCI-designated cancer center, counting only the centers that held the designation in each year since 1985.</p>
+<dl><div><dt>You provide</dt><dd>A county or ZIP code, or a list of places and diagnosis years</dd></div><div><dt>You receive</dt><dd>Minutes, miles and the name of the nearest center at that time, with a paragraph for your methods section</dd></div></dl>
 </div>
 <div class="picture"><figure class="tractmap"><img src="assets/img/drive-times.webp" alt="Map of the United States made of dots. The areas around the cancer centers are bright. The northern Plains, much of the Mountain West and the lower Mississippi valley are dark." width="920" height="576" loading="lazy"><figcaption>The bright areas are close to a designated cancer center, which the orange points mark.</figcaption></figure></div>
 <div class="go"><p class="actions"><a class="btn-main" href="drive-times/index.html">Open the drive time finder</a></p>
@@ -75,21 +75,21 @@ html-math-method: plain
 <section aria-labelledby="t-tracts">
 <div class="say">
 <h3 id="t-tracts">Census tract converter</h3>
-<p>Census tracts are redrawn every ten years. This moves your numbers to the tracts of another census.</p>
-<dl><div><dt>You bring</dt><dd>Counts or rates by tract, or a list of people with tract codes from 2000, 2010 or 2020</dd></div><div><dt>You get</dt><dd>The same numbers in the tracts of the census you choose, and how much of each one is an estimate</dd></div></dl>
+<p>Census tracts are redrawn every ten years, and this tool converts your data to the tracts of another census.</p>
+<dl><div><dt>You provide</dt><dd>Counts or rates by tract, or a list of people with tract codes from 2000, 2010 or 2020</dd></div><div><dt>You receive</dt><dd>The same numbers in the tracts of the census you choose, and how much of each one is an estimate</dd></div></dl>
 </div>
 <div class="picture"><figure class="tractmap"><img src="assets/img/tract-converter.webp" alt="Map of the census tracts of Fort Bend County, Texas. Most of them are green, many are violet and a few are orange." width="920" height="839" loading="lazy"><figcaption>Fort Bend County, Texas, 2010 to 2020. Violet tracts stayed the same, green ones were split and orange ones were redrawn.</figcaption></figure></div>
 <div class="go"><p class="actions"><a class="btn-main" href="tract-converter/index.html">Open the tract converter</a></p>
 <p class="made"><a href="projects/tract-converter.html">How it was made</a></p></div>
 </section>
 </div></div>
-<div class="wrap toolset" id="work"><div class="head over"><h2>Work with your numbers</h2><p>Paste a table, and get the statistics and the picture.</p></div>
+<div class="wrap toolset" id="work"><div class="head over"><h2>Work with your numbers</h2><p>Paste a table to obtain the statistics and a figure.</p></div>
 <div class="pairs">
 <section aria-labelledby="t-rates">
 <div class="say">
 <h3 id="t-rates">Rate calculator</h3>
-<p>Disease rates that you can compare between younger and older places.</p>
-<dl><div><dt>You bring</dt><dd>Counts and populations by age group, from Excel, SEER*Stat or CDC WONDER</dd></div><div><dt>You get</dt><dd>Age-adjusted rates with confidence intervals, a chart, and a warning when a count is too small to publish</dd></div></dl>
+<p>Disease rates that can be compared between populations with different age structures.</p>
+<dl><div><dt>You provide</dt><dd>Counts and populations by age group, from Excel, SEER*Stat or CDC WONDER</dd></div><div><dt>You receive</dt><dd>Age-adjusted rates with confidence intervals, a chart, and a warning when a count is too small to publish</dd></div></dl>
 </div>
 <div class="picture">
 {{< include templates/rate-chart.html >}}
@@ -100,8 +100,8 @@ html-math-method: plain
 <section aria-labelledby="t-trends">
 <div class="say">
 <h3 id="t-trends">Joinpoint trend chart maker</h3>
-<p>Joinpoint regression in your browser. It finds when a rate changed course, and how fast it is moving now.</p>
-<dl><div><dt>You bring</dt><dd>Yearly rates, or your results from NCI’s Joinpoint program</dd></div><div><dt>You get</dt><dd>The percent change per year in each period with confidence intervals, and a chart that is ready for a paper</dd></div></dl>
+<p>Joinpoint regression in your browser, which estimates when a rate changed direction and how quickly it is moving now.</p>
+<dl><div><dt>You provide</dt><dd>Annual rates, or your results from NCI’s Joinpoint program</dd></div><div><dt>You receive</dt><dd>The annual percent change in each period with confidence intervals, and a chart that is ready for publication</dd></div></dl>
 </div>
 <div class="picture">
 {{< include templates/trend-chart.html >}}
@@ -112,21 +112,21 @@ html-math-method: plain
 <section aria-labelledby="t-hot">
 <div class="say">
 <h3 id="t-hot">Hot spot tracker</h3>
-<p>Where high numbers cluster on the map, and whether each cluster is new, growing, steady or fading.</p>
-<dl><div><dt>You bring</dt><dd>Rates or counts by county or census tract and year</dd></div><div><dt>You get</dt><dd>A map of the patterns, the test behind each place, and a paragraph for your methods section</dd></div></dl>
+<p>Where high values cluster on the map, and whether each cluster is new, intensifying, persistent or diminishing.</p>
+<dl><div><dt>You provide</dt><dd>Rates or counts by county or census tract and year</dd></div><div><dt>You receive</dt><dd>A map of the patterns, the statistical test for each place, and a paragraph for your methods section</dd></div></dl>
 </div>
 <div class="picture"><figure class="tractmap"><img src="assets/img/hot-spots.webp" alt="Map of U.S. counties. A hot spot covers the northern Plains and the upper Midwest, and cold spots lie along the southern border and in Florida." width="920" height="539" loading="lazy"><figcaption>Days of medium or heavy wildfire smoke, 2011 to 2025. Warm colors are hot spots and blue ones are cold spots.</figcaption></figure></div>
 <div class="go"><p class="actions"><a class="btn-main" href="hot-spots/index.html">Open the hot spot tracker</a></p>
 <p class="made"><a href="projects/hot-spots.html">How it was made</a></p></div>
 </section>
 </div></div>
-<div class="wrap toolset" id="ahead"><div class="head over"><h2>Look ahead</h2><p>What is coming in the next weeks.</p></div>
+<div class="wrap toolset" id="ahead"><div class="head over"><h2>Look ahead</h2><p>Forecasts for the coming weeks.</p></div>
 <div class="pairs">
 <section aria-labelledby="t-flu">
 <div class="say">
 <h3 id="t-flu">Flu forecast</h3>
-<p>How many people will be hospitalized with the flu in the next four weeks, in every state.</p>
-<dl><div><dt>You bring</dt><dd>Nothing. It updates itself every week, when CDC’s new counts come out</dd></div><div><dt>You get</dt><dd>A likely range for each week, and a record of how the earlier forecasts turned out</dd></div></dl>
+<p>The expected number of flu hospital admissions in each of the next four weeks, for every state.</p>
+<dl><div><dt>You provide</dt><dd>Nothing. It updates automatically every week, when CDC releases new counts</dd></div><div><dt>You receive</dt><dd>A likely range for each week, and a record of how the earlier forecasts performed</dd></div></dl>
 </div>
 <div class="picture">
 {{< include templates/flu-chart.html >}}
@@ -160,18 +160,18 @@ html-math-method: plain
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="tract-heat-dictionary"></dl></details></div></li>
 <li><div><h3>Smoke days</h3></div><div><p>Days under light, medium and heavy wildfire smoke for every county and census tract, in every year since 2011. A third file has the smoke of every county on every day.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/smoke/smoke-days-counties.zip">Counties</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/smoke/smoke-days-tracts.zip">Census tracts</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/smoke/smoke-days-daily.zip">Counties by day</a><span class="where">Zip files, 0.3, 5 and 9 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="smoke-dictionary"></dl></details></div></li>
-<li><div><h3>Light at night</h3></div><div><p>How bright the nights are where people live, for every county, census tract and ZIP code, in every year from 1992 to 2025 except 2009. The tracts come in the borders of 2000, 2010 and 2020.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-counties.zip">Counties</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2020.zip">Tracts of 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2010.zip">Tracts of 2010</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2000.zip">Tracts of 2000</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-zip-codes.zip">ZIP codes</a><span class="where">Zip files, 2 to 28 MB</span></p>
+<li><div><h3>Light at night</h3></div><div><p>Nighttime brightness where people live, for every county, census tract and ZIP code, in every year from 1992 to 2025 except 2009. The tracts are provided in the boundaries of 2000, 2010 and 2020.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-counties.zip">Counties</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2020.zip">Tracts of 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2010.zip">Tracts of 2010</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-tracts-2000.zip">Tracts of 2000</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/light/light-zip-codes.zip">ZIP codes</a><span class="where">Zip files, 2 to 28 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="light-dictionary"></dl></details></div></li>
 <li><div><h3>Deprivation index</h3></div><div><p>The rank, quartile, quintile and decile of every county, census tract and block group, in the country and in its state. It covers 16 five-year periods from 2005 to 2024, has the 17 measures behind the index, and follows the published ReADI method.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-counties.zip">Counties</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-tracts.zip">Census tracts</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/readi/readi-block-groups.zip">Block groups</a><span class="where">Zip files, 3, 75 and 208 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="deprivation-dictionary"></dl></details>
 <p class="where">For one period at a time, or to add it to your own list, use the <a href="deprivation-index/index.html#download">deprivation index</a>.</p></div></li>
 <li><div><h3>Drive times to cancer centers</h3></div><div><p>Minutes and miles to the closest NCI-designated cancer center of each year since 1985, for every county, census tract and ZIP code. The file with the counties also lists the centers, with the dates of their designation.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/drive/drive-times-counties.zip">Counties and centers</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/drive/drive-times-tracts-2020.zip">Tracts of 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/drive/drive-times-tracts-2010.zip">Tracts of 2010</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/drive/drive-times-tracts-2000.zip">Tracts of 2000</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/drive/drive-times-zip-codes.zip">ZIP codes</a><span class="where">Zip files, 0.5 to 40 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="drive-dictionary"></dl></details></div></li>
-<li><div><h3>How census tracts fit together</h3></div><div><p>Every piece that the tracts of two censuses share, with its people and the share that you need to move a count in either direction.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2010-2020.zip">2010 and 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2000-2020.zip">2000 and 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2000-2010.zip">2000 and 2010</a><span class="where">Zip files, 1 to 2 MB</span></p>
+<li><div><h3>Census tract relationship files</h3></div><div><p>Every intersection between the tracts of two censuses, with its population and the weight needed to convert a count in either direction.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2010-2020.zip">2010 and 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2000-2020.zip">2000 and 2020</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/tracts/tracts-2000-2010.zip">2000 and 2010</a><span class="where">Zip files, 1 to 2 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="tracts-dictionary"></dl></details></div></li>
 <li lang="es"><div><h3>Índice de marginación de México</h3></div><div><p>El índice de CONAPO por municipio para 2010, 2015 y 2020, y por localidad y AGEB urbana para 2020, con quintiles de la población.</p><p class="links"><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/marginacion/marginacion-municipios.zip">Municipios</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/marginacion/marginacion-localidades-2020.zip">Localidades</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/marginacion/marginacion-ageb-2020.zip">AGEB</a><span class="where">Archivos zip, 0.3, 2 y 0.8 MB</span></p>
 <details class="dictionary"><summary>Ver el diccionario de datos</summary><dl id="mexico-dictionary"></dl></details></div></li>
-<li><div><h3>Flu forecasts by state</h3></div><div><p>Each forecast as 23 quantiles for each of the next four weeks, next to the count that was reported later. New ones are saved every week before the real counts arrive. The older ones were remade with only what was known at the time.</p><p class="links"><button type="button" class="more" id="flu-table">Download the data</button><span class="where" id="flu-say" role="status">Zip file, 0.9 MB</span></p>
+<li><div><h3>Flu forecasts by state</h3></div><div><p>Each forecast as 23 quantiles for each of the next four weeks, beside the count that was reported later. New forecasts are saved every week before the observed counts arrive, and the older ones were regenerated using only what was known at the time.</p><p class="links"><button type="button" class="more" id="flu-table">Download the data</button><span class="where" id="flu-say" role="status">Zip file, 0.9 MB</span></p>
 <details class="dictionary"><summary>See the data dictionary</summary><dl id="flu-dictionary"></dl></details></div></li>
 </ul>
 </div></section>
@@ -180,35 +180,35 @@ html-math-method: plain
 <div class="head"><h2 id="h-code">Python code</h2></div>
 <ul class="rows tight offers">
 <li><div><h3><code>heat_exposure.py</code></h3></div><div><p>Adds hot days and heat waves to a table of places and dates, such as births or hospital visits.</p><p class="links"><a class="more" href="heat-waves/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/model/heat_exposure.py">Code on GitHub</a></p></div></li>
-<li><div><h3><code>heat_by_tract.py</code></h3></div><div><p>Does the same for census tracts, and gives the heat of every day as a table.</p><p class="links"><a class="more" href="heat-waves/tracts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/tracts/heat_by_tract.py">Code on GitHub</a></p></div></li>
+<li><div><h3><code>heat_by_tract.py</code></h3></div><div><p>Does the same for census tracts, and returns the heat of every day as a table.</p><p class="links"><a class="more" href="heat-waves/tracts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/heat-waves/tracts/heat_by_tract.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>smoke_days.py</code></h3></div><div><p>Adds wildfire smoke to a table of places and dates, for the day itself or for the days and weeks before it.</p><p class="links"><a class="more" href="smoke-days/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/smoke-days/smoke_days.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>light_at_night.py</code></h3></div><div><p>Adds light at night to a table of places and years, for the year itself or for the years before it.</p><p class="links"><a class="more" href="light-at-night/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/light-at-night/light_at_night.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>deprivation.py</code></h3></div><div><p>Adds the deprivation index to a table of census tracts, block groups or counties, for the years that fit each row.</p><p class="links"><a class="more" href="deprivation-index/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/deprivation-index/model/deprivation.py">Code on GitHub</a></p></div></li>
-<li><div><h3><code>drive_times.py</code></h3></div><div><p>Adds the drive to the closest cancer center to a table of places and years, counting only the centers that were there by then.</p><p class="links"><a class="more" href="drive-times/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/drive-times/drive_times.py">Code on GitHub</a></p></div></li>
-<li><div><h3><code>tract_converter.py</code></h3></div><div><p>Moves a table from the census tracts of 2000, 2010 or 2020 to those of another census, or gives each row of a list its new tract.</p><p class="links"><a class="more" href="tract-converter/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/tract-converter/tract_converter.py">Code on GitHub</a></p></div></li>
+<li><div><h3><code>drive_times.py</code></h3></div><div><p>Adds the drive to the closest cancer center to a table of places and years, counting only the centers that were designated by then.</p><p class="links"><a class="more" href="drive-times/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/drive-times/drive_times.py">Code on GitHub</a></p></div></li>
+<li><div><h3><code>tract_converter.py</code></h3></div><div><p>Converts a table from the census tracts of 2000, 2010 or 2020 to those of another census, or assigns the new tract to each row of a list.</p><p class="links"><a class="more" href="tract-converter/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/tract-converter/tract_converter.py">Code on GitHub</a></p></div></li>
 <li><div><h3><code>age_adjusted_rates.py</code></h3></div><div><p>Age-adjusted rates with gamma confidence intervals, for a pandas table of any size.</p><p class="links"><a class="more" href="rate-calculator/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/rate-calculator/age_adjusted_rates.py">Code on GitHub</a></p></div></li>
-<li><div><h3><code>trend_charts.py</code></h3></div><div><p>Joinpoint regression on a pandas table. It finds the years when a trend changed, gives the percent change per year and draws the chart.</p><p class="links"><a class="more" href="trend-charts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/trend-charts/trend_charts.py">Code on GitHub</a></p></div></li>
-<li><div><h3><code>hot_spots.py</code></h3></div><div><p>Finds hot and cold spots in a table of places and years, and gives each place one of 17 patterns.</p><p class="links"><a class="more" href="hot-spots/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/hot-spots/hot_spots.py">Code on GitHub</a></p></div></li>
+<li><div><h3><code>trend_charts.py</code></h3></div><div><p>Joinpoint regression on a pandas table. It estimates the years in which a trend changed, reports the annual percent change and draws the chart.</p><p class="links"><a class="more" href="trend-charts/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/trend-charts/trend_charts.py">Code on GitHub</a></p></div></li>
+<li><div><h3><code>hot_spots.py</code></h3></div><div><p>Identifies hot and cold spots in a table of places and years, and assigns each place one of 17 patterns.</p><p class="links"><a class="more" href="hot-spots/index.html#the-same-thing-in-python">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/hot-spots/hot_spots.py">Code on GitHub</a></p></div></li>
 <li lang="es"><div><h3><code>indice_marginacion.py</code></h3></div><div><p>Agrega el índice de marginación a una tabla con claves de municipio, localidad o AGEB.</p><p class="links"><a class="more" href="indice-de-marginacion/index.html#lo-mismo-en-python">Cómo se usa</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/indice-de-marginacion/indice_marginacion.py">Código en GitHub</a></p></div></li>
-<li><div><h3><code>forecast.py</code></h3></div><div><p>The flu model. It corrects the newest counts for late reports, reads emergency visits and learns from all states at once, and from older flu records.</p><p class="links"><a class="more" href="flu-forecast/index.html#the-code">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/flu-forecast/model/forecast.py">Code on GitHub</a></p></div></li>
+<li><div><h3><code>forecast.py</code></h3></div><div><p>The flu model. It corrects the most recent counts for late reporting, incorporates emergency department visits, and learns from all states at once and from older flu records.</p><p class="links"><a class="more" href="flu-forecast/index.html#the-code">How to use it</a><a class="more" href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/flu-forecast/model/forecast.py">Code on GitHub</a></p></div></li>
 </ul>
 </div></section>
 
 <section class="band" id="reuse" aria-labelledby="h-reuse"><div class="wrap">
-<div class="head over"><h2 id="h-reuse">What you may do with the tools and data</h2><p>Use them, change them and share them, also in commercial work, as long as you give credit. The licenses say it in full.</p></div>
+<div class="head over"><h2 id="h-reuse">What you may do with the tools and data</h2><p>You may use, modify and share them, including in commercial work, as long as you give credit. The licenses state the terms in full.</p></div>
 <ul class="rows tight offers">
 <li><div><h3>Code</h3></div><div><p>The tools and the Python files are under the <a href="https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE">MIT license</a>. Keep the copyright notice in your copy.</p></div></li>
 <li><div><h3>Data</h3></div><div><p>The downloads are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Name the source, and say what you changed.</p></div></li>
-<li><div><h3>Drive times</h3></div><div><p>They are under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, because the streets come from OpenStreetMap. Name both sources. If you publish a database made from them, it has to keep the same license.</p></div></li>
+<li><div><h3>Drive times</h3></div><div><p>They are under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, because the road network comes from OpenStreetMap. Name both sources, and note that a database derived from them must carry the same license.</p></div></li>
 <li><div><h3>What is not included</h3></div><div><p>The texts and pictures about my work, my CV, the papers and the <a href="projects/colorado-at-a-glance.html">Colorado dashboard</a>. Mexico’s marginalization index belongs to CONAPO, and only the quintiles and the code are mine.</p></div></li>
 </ul>
 </div></section>
 
 <section class="band deep" aria-labelledby="h-ask"><div class="wrap split">
 <h2 id="h-ask">Use one in your study</h2>
-<div><p class="lede">The tools show one way to use each method, not the only one. If you have finer data, such as a 1 kilometer climate grid or satellite images, or need another place or another definition, I can fit the method to your study.</p>
-<p>I like to work with other researchers, in English or in Spanish. Write to me with a few lines about what you need, and please leave patient data out of the message.</p>
-<p>If one of them ends up in your paper, poster or grant, please cite it. Every tool has the reference ready to copy at the end of its page, with a file for Zotero or EndNote and a line for your acknowledgments.</p>
+<div><p class="lede">The tools show one application of each method, and the methods are not limited to what is shown here. If you have finer data, such as a 1 kilometer climate grid or satellite imagery, or need a different place or definition, I can adapt the method to your study.</p>
+<p>I welcome collaboration with other researchers, in English or in Spanish. Send me a few lines about what you need, and please leave patient data out of the message.</p>
+<p>If you use one of them in a paper, poster or grant, please cite it. Every tool provides a reference to copy at the end of its page, with a file for Zotero or EndNote and a line for your acknowledgments.</p>
 <p class="links"><a class="more" href="mailto:omar.rosales@cuanschutz.edu">omar.rosales@cuanschutz.edu</a></p></div>
 </div></section>
 

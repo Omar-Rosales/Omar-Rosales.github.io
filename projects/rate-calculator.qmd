@@ -2,7 +2,7 @@
 title: "Age-adjusted rate calculator"
 pagetitle: "Age-adjusted rate calculator, how it was made"
 short: "Rate calculator"
-description: "A free web tool, with a Python twin, for comparing disease rates between younger and older places."
+description: "A free web tool, with a matching Python version, for comparing disease rates between populations with different age structures."
 order: 0
 tool: true
 chart: true
@@ -20,28 +20,28 @@ tools: "Python, pandas, SciPy, JavaScript"
 
 ## Why it is useful
 
-A county with many retirees will almost always have a higher cancer rate than a college town. That says more about age than about risk. Adjusting for age fixes the comparison, but for a table of your own it usually means writing code or trusting a spreadsheet.
+A county with many retirees will almost always have a higher cancer rate than a college town, which says more about age than about risk. Age adjustment corrects the comparison, but applying it to your own table usually means writing code or trusting a spreadsheet.
 
-Here you paste the table and get rates that can be compared, with confidence intervals and a chart.
+With this tool, you paste the table and receive comparable rates with confidence intervals and a chart.
 
 ## What it does
 
-- Reads tables from Excel, SEER*Stat or CDC WONDER, finds the right columns and tells you what it left out.
+- Reads tables from Excel, SEER*Stat or CDC WONDER, identifies the relevant columns and reports anything that it excluded.
 - Works with any age groups, and adjusts to the 2000 U.S. standard population or to two world standards.
-- Flags counts under 16, the limit in U.S. Cancer Statistics. The limits for Medicare data and CDC WONDER are in the settings.
-- Gives the results back as a table for Word or Excel, with the flagged numbers left out and a sentence for your methods section.
-- Works in English and in Spanish. The Spanish version starts with the WHO world standard and reads tables with Spanish titles.
+- Flags counts under 16, the suppression threshold in U.S. Cancer Statistics. The thresholds for Medicare data and CDC WONDER are available in the settings.
+- Returns the results as a table for Word or Excel, with the flagged numbers suppressed and a sentence for your methods section.
+- Works in English and in Spanish. The Spanish version defaults to the WHO world standard and reads tables with Spanish headings.
 
 ## How it works
 
-The page does all the arithmetic in the browser and uses no outside libraries. Health counts are never uploaded, because there is nowhere to upload them to.
+The page performs all calculations in the browser and uses no external libraries. Health data is never uploaded, because the page has no server to send it to.
 
-The Python version has the same functions for pandas tables, and automated tests keep the two in step. You can [read the code](../rate-calculator/index.qmd#the-same-thing-in-python) on the calculator's page.
+The Python version has the same functions for pandas tables, and automated tests keep the two consistent. The [code is available](../rate-calculator/index.qmd#the-same-thing-in-python) on the calculator's page.
 
 ## How it was checked
 
-- It gives both answers in [SEER’s worked example](https://seer.cancer.gov/seerstat/tutorials/aarates/step3.html) of an age-adjusted rate.
-- It gives all five confidence intervals in the [1997 paper](https://wonder.cdc.gov/controller/pdf/FayFeuerConfidenceIntervals.pdf) that introduced the method.
+- It reproduces both results in [SEER’s worked example](https://seer.cancer.gov/seerstat/tutorials/aarates/step3.html) of an age-adjusted rate.
+- It reproduces all five confidence intervals in the [1997 paper](https://wonder.cdc.gov/controller/pdf/FayFeuerConfidenceIntervals.pdf) that introduced the method.
 - It matches the epitools package for R on 300 random tables.
 
-This is an independent project. It is not a product of the National Cancer Institute or the CDC.
+This is an independent project and not a product of the National Cancer Institute or the CDC.

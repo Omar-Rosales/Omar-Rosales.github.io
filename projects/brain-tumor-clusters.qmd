@@ -1,7 +1,7 @@
 ---
 title: "Clusters of childhood brain tumors in Texas"
 short: "Brain tumor clusters"
-description: "Searching the state for neighborhoods with more childhood brain tumors than expected."
+description: "A statewide search for areas with more childhood brain tumors than expected."
 order: 18
 org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "texas"
@@ -16,15 +16,15 @@ tools: "ArcGIS Pro, SaTScan"
 
 ## The question
 
-The causes of childhood brain tumors are mostly unknown. Finding places with more cases than expected can point to things in the environment worth studying.
+The causes of childhood brain tumors are largely unknown. Identifying areas with more cases than expected can point to environmental factors that merit further study.
 
 ## My part
 
-I geocoded cases, ran spatial clustering and hot spot analyses, and made the maps and figures for the paper. I also left the team with documented scripts and written procedures so the work could be repeated.
+I geocoded the cases, ran the spatial clustering and hot spot analyses, and prepared the maps and figures for the paper. I also provided the team with documented scripts and written procedures so that the work can be reproduced.
 
 ## What we found
 
-The scan found 20 clusters, and two were statistically significant. Some overlapped with possible environmental sources such as petroleum production, which gives later studies a place to start.
+The scan identified 20 clusters, two of which were statistically significant. Some overlapped with possible environmental sources such as petroleum production, which gives later studies a starting point.
 
 ## Paper
 

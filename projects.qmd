@@ -30,7 +30,7 @@ listing:
 ::: {.side}
 ```{=html}
 <h2>Where they took place</h2>
-<p>Each dot is a project. Choose a place to see only its projects.</p>
+<p>Each dot marks a project. Select a place to show only the projects carried out there.</p>
 ```
 
 ::: {#places}

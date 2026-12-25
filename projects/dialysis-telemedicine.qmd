@@ -1,7 +1,7 @@
 ---
 title: "Telemedicine in dialysis care"
 short: "Dialysis telehealth"
-description: "How kidney doctors used telemedicine for dialysis visits during the pandemic, measured in national Medicare claims."
+description: "How nephrologists used telemedicine for dialysis visits during the pandemic, measured in national Medicare claims."
 order: 2
 featured: true
 org: "Baylor College of Medicine"
@@ -13,21 +13,21 @@ themes: [Clinical data, Maps]
 data: "Medicare claims and dialysis health records"
 methods: "Cohort building, regression, mapping"
 kpi: "Share of dialysis visits done by telemedicine"
-kpi-use: "Measured in national Medicare claims over time and by place, after the code lists were checked. It was then set next to measures of care, such as patients seen four or more times a month and hospital stays."
+kpi-use: "Measured in national Medicare claims over time and by geography, after the code lists were verified. It was then compared with measures of care, such as patients seen four or more times a month and hospitalizations."
 tools: "SAS, R, SQL, ArcGIS Pro"
 ---
 
 ## The question
 
-In March 2020, kidney doctors could be paid for the first time to see dialysis patients by telemedicine during treatment at a clinic. Our team asked who used it, where they used it, and whether care changed.
+In March 2020, nephrologists could be reimbursed for the first time for seeing dialysis patients by telemedicine during in-center treatment. Our team examined who used it, where it was used and whether care changed.
 
 ## My part
 
-I helped build the patient cohorts and variables from claims, checked the code lists, mapped use over time, and produced the trend tables and regression results that went into the papers.
+I helped build the patient cohorts and variables from claims, verified the code lists, mapped use over time, and produced the trend tables and regression results that appear in the papers.
 
 ## What we found
 
-Telemedicine use was highest at the start of the pandemic and then fell. It was more common in remote and disadvantaged areas.
+Telemedicine use peaked at the start of the pandemic and then declined, and it was more common in remote and disadvantaged areas.
 
 ```{=html}
 <figure class="bars">
@@ -37,9 +37,9 @@ Telemedicine use was highest at the start of the pandemic and then fell. It was 
 </figure>
 ```
 
-Among 1,881 providers who were clearly using it, more telemedicine went with a slightly higher rate of patients being seen four or more times a month. There was no significant link to hospital stays.
+Among 1,881 providers with clear evidence of use, greater use of telemedicine was associated with a slightly higher rate of patients being seen four or more times a month. There was no significant association with hospitalization.
 
-In a linked file of health records and claims, patients whose providers used telemedicine more often had slightly better nutrition markers. Other dialysis outcomes were about the same.
+In a linked file of health records and claims, patients whose providers used telemedicine more often had slightly better nutrition markers, while other dialysis outcomes were similar.
 
 ## Papers
 

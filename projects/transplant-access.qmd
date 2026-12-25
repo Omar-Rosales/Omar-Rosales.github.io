@@ -1,7 +1,7 @@
 ---
 title: "Neighborhoods and kidney transplants in children"
 short: "Kidney transplants"
-description: "Whether where a child lives is linked to getting a transplant from a living donor or before dialysis."
+description: "Whether a child's neighborhood is associated with receiving a transplant from a living donor or before dialysis begins."
 order: 11
 org: "Baylor College of Medicine and Texas Children’s Hospital"
 area: "houston"
@@ -12,17 +12,17 @@ themes: [Clinical data, Maps]
 data: "Transplant registry records, 2000 to 2022"
 methods: "Geocoding, Area Deprivation Index linkage, group comparisons"
 kpi: "Share of kidney transplants done before dialysis"
-kpi-use: "Compared across neighborhoods by how disadvantaged they are. It fell from 34% in the least disadvantaged areas to 10% in the most."
+kpi-use: "Compared across neighborhoods by level of disadvantage. The share fell from 34% in the least disadvantaged areas to 10% in the most disadvantaged."
 tools: "ArcGIS Pro"
 ---
 
 ## The question
 
-Children do better when a kidney comes from a living donor, or when the transplant happens before they need dialysis. The team asked whether the neighborhood a child lives in is linked to either one.
+Children have better outcomes when a kidney comes from a living donor or when the transplant takes place before dialysis is needed. The team examined whether a child's neighborhood is associated with either.
 
 ## My part
 
-I joined the transplant records to neighborhood deprivation measures, ran the quality checks, and made the maps and tables for the paper and for meetings of the National Kidney Foundation and the Pediatric Academic Societies.
+I linked the transplant records to measures of neighborhood deprivation, ran the quality checks, and prepared the maps and tables for the paper and for meetings of the National Kidney Foundation and the Pediatric Academic Societies.
 
 ## What we found
 
@@ -34,7 +34,7 @@ I joined the transplant records to neighborhood deprivation measures, ran the qu
 </figure>
 ```
 
-Transplants from deceased donors made up 59 percent of the total in the least disadvantaged areas and 84 percent in the most disadvantaged. The time from dialysis to transplant did not differ.
+Transplants from deceased donors accounted for 59 percent of the total in the least disadvantaged areas and 84 percent in the most disadvantaged, while the time from dialysis to transplant did not differ.
 
 ## Paper
 

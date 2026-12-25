@@ -12,10 +12,10 @@ const group = check => `<tbody role="rowgroup">
 ${check.rows.map((line, at) => row(check, line, at)).join('\n')}
 </tbody>`;
 export const html = `<div class="live" id="live">
-<p class="livesay" id="livesay" role="status">The answers on the right appear when the checks run in your browser. There are ${numbers} numbers to match.</p>
+<p class="livesay" id="livesay" role="status">The results on the right appear when the checks run in your browser. There are ${numbers} numbers to match.</p>
 <p><button type="button" id="liverun" hidden>Run the checks</button></p>
 <table role="table">
-<caption>Published answers next to the answers that this browser works out</caption>
+<caption>Published results beside the results that this browser calculates</caption>
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Check</th><th scope="col" role="columnheader">Published</th><th scope="col" role="columnheader">This browser</th></tr></thead>
 ${CHECKS.map(group).join('\n')}
 </table>

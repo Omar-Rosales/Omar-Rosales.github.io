@@ -2,7 +2,7 @@
 title: "Light at night finder"
 pagetitle: "Light at night finder, how it was made"
 short: "Light at night"
-description: "How bright the nights are in every U.S. county and census tract, as satellites have seen them since 1992. You can look up a place or add light to your own list."
+description: "Nighttime brightness in every U.S. county and census tract, as measured by satellite since 1992. Look up a place or attach light exposure to your own list."
 order: 0.12
 tool: true
 still: "../assets/img/light-at-night.webp"
@@ -23,27 +23,27 @@ tools: "Python, rasterio, JavaScript, GitHub Actions"
 
 ## Why it is useful
 
-Light in the evening and at night can shift the body clock, and several studies have asked whether that raises the risk of cancer. I was once part of a pilot project that measured light at night from satellite pictures for this reason. Going from such pictures to a number for each address is slow work.
+Light in the evening and at night can disrupt the circadian rhythm, and several studies have examined whether it raises the risk of cancer. I previously worked on a pilot project that measured light at night from satellite imagery for this reason. Converting such imagery into a value for each address is slow work.
 
-This tool does that part for the whole country. Every census tract has its light for every year but one, in the borders of three censuses, so the codes of older records work as well as new ones.
+This tool performs that step for the whole country. Every census tract has a value for every year but one, within the boundaries of three censuses, so the codes in older records work as well as those in new ones.
 
 ## What it does
 
-- Shows how bright the nights are in any county, neighborhood by neighborhood, and how that changed.
-- Adds light to a list of census tracts, block groups, counties or ZIP codes with years. It can take the same year or average the 5 or 10 years before, which is what studies of cancer usually need.
-- Gives a rank from 0 to 100 and a quintile next to the measured value, and writes a paragraph for the methods section.
-- Offers all of the data as files, with a data dictionary and a read-me.
-- Keeps the list private. All the work happens in the browser, and the rows are never uploaded.
+- Shows nighttime brightness in any county, neighborhood by neighborhood, and how it has changed over time.
+- Attaches light exposure to a list of census tracts, block groups, counties or ZIP codes with years. It can use the same year or the average of the preceding 5 or 10 years, which is what studies of cancer usually require.
+- Reports a rank from 0 to 100 and a quintile beside the measured value, and writes a paragraph for the methods section.
+- Provides all of the data as downloadable files, with a data dictionary and a read-me.
+- Keeps the list private, because all processing happens in the browser and the rows are never uploaded.
 
 ## How it was checked
 
-- The people in the census blocks add up to the official count of all three censuses, to the last person.
-- Two satellite records were compared in the years that both have. They put 93% to 98% of people in the same fifth of the country or the next one. The newer record is the finer one, so the tool uses it whenever it can.
-- One year of the older record turned out to be unusable. In 2009, almost a third of all neighborhoods have the same highest value, so the tool leaves that year out.
-- The page and the Python version are tested against each other each time the site is updated.
+- The populations of the census blocks sum to the official count of each of the three censuses, to the last person.
+- The two satellite records were compared in the years that they share. They place 93% to 98% of the population in the same national quintile or an adjacent one. The newer record has the finer resolution, so the tool uses it wherever it is available.
+- One year of the older record proved unusable. In 2009, almost a third of all neighborhoods share the same maximum value, so the tool excludes that year.
+- The web page and the Python version are tested against each other every time the site is updated.
 
-You can read [more about the checks and the limits](../light-at-night/index.qmd#how-it-was-checked) on the tool's page.
+The checks and the limitations are described [in more detail](../light-at-night/index.qmd#how-it-was-checked) on the tool's page.
 
 ## What it shows
 
-On average, the light over people's homes has hardly changed since 2012, from 23 to 24 nanowatts. Under that average, places moved in both directions. The county of Las Vegas went from 51 to 65. Washington, D.C. went from 121 to 72, partly because the satellites do not see the bluish light of new LED street lamps well.
+On average, the light over people's homes has changed very little since 2012, from 23 to 24 nanowatts. Behind that average, individual places moved in both directions. The county that includes Las Vegas went from 51 to 65, while Washington, D.C. went from 121 to 72, partly because the satellites are less sensitive to the bluish light of new LED street lamps.
