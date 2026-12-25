@@ -20,6 +20,7 @@ project:
     - "drive-times/index.qmd"
     - "hot-spots/index.qmd"
     - "tract-converter/index.qmd"
+    - "exposures/index.qmd"
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
     - "indice-de-marginacion/index.qmd"
@@ -47,6 +48,7 @@ project:
     - deprivation-index/*.js
     - deprivation-index/data/**
     - places/*.js
+    - exposures/*.js
     - places/data/**
     - smoke-days/*.js
     - smoke-days/data/**

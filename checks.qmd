@@ -65,6 +65,17 @@ It also reproduces a textbook example of a standardized mortality ratio to six d
 
 ::: {.job}
 ::: {.when}
+[Exposure linker](projects/exposures.qmd#how-it-was-checked)
+:::
+::: {.what}
+### Each measure equals the tool that it comes from
+
+Automated tests compare the linker with the five tools column by column. In its county table, heat equals the heat wave finder for more than 140,000 county summers, and smoke equals the smoke day finder for more than 48,000 county years. The page and the Python version agree on more than 400 rows and 17,000 cells.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Deprivation index](projects/deprivation-index.qmd#how-it-was-checked)
 :::
 ::: {.what}

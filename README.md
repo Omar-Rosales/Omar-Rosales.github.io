@@ -36,6 +36,7 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | The picture on the About page | `data/timeline.yml` for jobs and degrees. Papers are added by themselves |
 | The dashboard that visitors can open | `dashboards/colorado-at-a-glance.html`. Its pictures are in `assets/img/` |
 | The rate calculator | the folder `rate-calculator/`, described below |
+| The exposure linker | the folder `exposures/`. `link.js` calls the code of the five tools, `county.js` puts the county table together, and `link_exposures.py` is the Python version. After changing it, run `python exposures/tests/make_cases.py` and the tests |
 | The SIR calculator | the folder `sir-calculator/`. `sir.js` has the arithmetic, `sir_calculator.py` is the Python version, and `tests/make_cases.py` saves the answers that the tests compare. After changing the example, run `node tools/make_sir_chart.mjs` |
 | The joinpoint trend chart maker | the folder `trend-charts/`, described below |
 | The flu forecast | the folder `flu-forecast/`, described below. It updates itself each week |

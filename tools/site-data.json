@@ -13,6 +13,7 @@
     "key": "026c634dcb2e1abce4065ad0cc6518ab"
   },
   "apps": [
+    "exposures",
     "heat-waves",
     "heat-waves/tracts",
     "smoke-days",

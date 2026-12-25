@@ -1,7 +1,7 @@
 # Written by tools/site_facts.mjs each time the site is built. Do not edit by hand.
-tests: 238
+tests: 260
 model-tests: 12
-tools: 12
+tools: 13
 projects: 19
 datasets: 8
 papers: 23

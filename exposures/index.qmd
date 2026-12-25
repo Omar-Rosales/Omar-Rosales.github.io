@@ -1,0 +1,179 @@
+---
+pagetitle: "Exposure linker"
+description: "Paste one list of census tracts or ZIP codes with dates to add heat, wildfire smoke, light at night, neighborhood deprivation and drive time to cancer care in a single step. The tool is free, and your data stays in your browser."
+image: ../assets/img/exposures-card.png
+image-alt: "Exposure linker, with one row of a list and the five measures that the tool adds to it."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat-waves/heat.css
+  - ../places/places.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="modulepreload" href="../places/list.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="link.js"><link rel="modulepreload" href="words.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband linkband"><div class="wrap">
+<div class="toolhead">
+<h1>Exposure linker</h1>
+<p class="lede">Paste one list of places and dates to add heat, wildfire smoke, light at night, neighborhood deprivation and drive time to cancer care in a single step.</p>
+</div>
+<ul class="five" aria-label="The five measures">
+<li><a href="../heat-waves/tracts/index.html">Heat</a><span>Hot days and heat waves by census tract</span></li>
+<li><a href="../smoke-days/index.html">Wildfire smoke</a><span>Smoke days from NOAA’s daily plumes</span></li>
+<li><a href="../light-at-night/index.html">Light at night</a><span>Brightness where people live</span></li>
+<li><a href="../deprivation-index/index.html">Deprivation</a><span>The ReADI index for every five-year period</span></li>
+<li><a href="../drive-times/index.html">Drive time</a><span>Minutes to the closest cancer center</span></li>
+</ul>
+</div></header>
+
+<section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
+<div class="say">
+<h2 id="h-add">Add them to your own data</h2>
+<p>If you have patients, participants or study sites with a place and a date, paste the list here. Every row receives the measures that you select, each calculated by the tool that it comes from.</p>
+<p>The place can be a census tract of 2000, 2010 or 2020, a block group or a ZIP code. The page detects which one it is. For counties, <a href="#download">download the county file</a>.</p>
+<p>Your list stays in this browser, and the page requests only the data for the states that it contains.</p>
+</div>
+<div class="work">
+<p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
+<textarea id="list" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="id, tract, diagnosis_date&#10;1, 08031001701, 2019-03-14"></textarea>
+<p class="open"><button type="button" class="second" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><span id="opened"></span></p>
+<p id="listsay" role="status"></p>
+<div id="columns" hidden>
+<div class="fields">
+<p><label for="place">Place</label><select id="place"></select></p>
+<p id="kindbox" hidden><label for="kind">The codes are</label><select id="kind"></select></p>
+<p><label for="when">Date</label><select id="when"></select></p>
+</div>
+<fieldset class="parts"><legend>Measures to add</legend>
+<p class="tick"><label><input type="checkbox" id="p-heat" checked> Heat</label></p>
+<p class="tick"><label><input type="checkbox" id="p-smoke" checked> Wildfire smoke</label></p>
+<p class="tick"><label><input type="checkbox" id="p-light" checked> Light at night</label></p>
+<p class="tick"><label><input type="checkbox" id="p-readi" checked> Deprivation index</label></p>
+<p class="tick"><label><input type="checkbox" id="p-drive" checked> Drive to a cancer center</label></p>
+</fieldset>
+<div class="fields">
+<p id="daysbox"><label for="days">Count heat and smoke over</label><select id="days"><option value="30">the 30 days before the date</option><option value="90">the 90 days before the date</option><option value="365" selected>the 365 days before the date</option></select></p>
+<p id="annualbox"><label for="annual">Take the yearly measures from</label><select id="annual"><option value="before">the year before the date</option><option value="same">the year of the date</option></select></p>
+<p id="recordbox"><label for="record">Record of light at night</label><select id="record"><option value="long">Long record, 1992 to 2025, ranks only</option><option value="light">Measured light, 2012 to 2024</option></select></p>
+</div>
+<p><button type="button" class="go" id="go">Add the measures</button></p>
+</div>
+<div id="result" hidden>
+<h3 id="resultsay" role="status"></h3>
+<p id="nearsay" hidden></p>
+<div class="scroll"><table id="preview"><thead></thead><tbody></tbody></table></div>
+<p id="more"></p>
+<p><button type="button" class="go" id="take">Download the file</button></p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p><button type="button" class="second" id="copy">Copy this text</button></p>
+</div>
+</div>
+</div></section>
+<script type="module" src="page.js"></script>
+```
+
+## Download the county file {#download}
+
+For studies at the county level, one table holds every measure for every county and year since 1979. The page assembles it in your browser from the current files of the five tools, so it is always up to date. The zip file has the data, a data dictionary that explains every column, and a read-me.
+
+```{=html}
+<p class="save"><button type="button" id="whole">Download the county table</button><span class="soft" id="wholesay" role="status">Zip file, about 3 MB</span></p>
+<details class="dictionary"><summary>See the columns that the linker adds to a list</summary><dl id="dictionary"></dl></details>
+```
+
+## How the dates are used
+
+Each measure follows the method of its own tool. The linker only decides which days and years to request, so that every measure describes the time before the date of the record.
+
+- **Heat and wildfire smoke** are daily measures. They are summarized over the 30, 90 or 365 days that end on the day before the date. Heat has numbers from May to September only, and the column `heat_summer_days` reports how many days of the period fall in those months.
+- **Light at night, the deprivation index and the cancer centers** are yearly measures. By default they come from the year before the date, so that the exposure precedes the event. The deprivation index covers the five years that end with that year, and the cancer centers are those designated by December 31 of that year.
+- **Hot days and heat waves** use the default definition of the heat wave finder, which is the hottest 5% of days by a limit that stays the same every year, and at least 2 hot days in a row for a heat wave.
+
+For other definitions, such as a different heat limit, a window around the date or an average of several years of light, use the tool of that measure, which offers every option.
+
+## What each measure covers
+
+| Measure | Years | Places | Source |
+|---|---|---|---|
+| [Heat](../heat-waves/tracts/index.qmd) | 1980 to 2025 | Lower 48 states and D.C. | Daymet and gridMET |
+| [Wildfire smoke](../smoke-days/index.qmd) | 2011 to now | 50 states and D.C. | NOAA Hazard Mapping System |
+| [Light at night](../light-at-night/index.qmd) | 1992 to 2025 | 50 states and D.C. | VIIRS and Harmonized Nighttime Lights |
+| [Deprivation index](../deprivation-index/index.qmd) | 2005–2009 to 2020–2024 | 50 states and D.C. | American Community Survey |
+| [Drive to a cancer center](../drive-times/index.qmd) | 1985 to now | 50 states and D.C. | NIH RePORTER and OpenStreetMap |
+
+A row outside the years or the places of a measure keeps the other measures, and the note column of the missing measure gives the reason.
+
+## How it was checked
+
+- For every measure, the linker returns exactly what the tool of that measure returns for the same rows. Automated tests compare them column by column for census tracts of 2010 and 2020 and for ZIP codes, with three settings of the windows.
+- The page and the Python version agree on more than 400 rows and 17,000 cells for tracts, block groups and ZIP codes.
+- In the county table, heat equals the table of the heat wave finder for more than 140,000 county summers, and the smoke counted from the daily files equals the yearly totals of the smoke day finder for more than 48,000 county years.
+- Light at night, the deprivation index and the drive time in the county table equal the files of their tools for the counties and years that the tests sample.
+
+The validation of each measure against independent sources is described on the page of its tool and on the [Quality page](../checks.qmd).
+
+## What it cannot tell you
+
+- **An area-level measure is not a personal exposure.** Every measure describes the census tract or ZIP code of the record, and people in one tract differ in where they spend their days.
+- **The place has to be the residence at the time.** A list with current addresses assigns today’s neighborhood to an earlier date.
+- **Census tract codes limit the deprivation index.** The survey reports codes of the 2020 census from the period 2016–2020 on and codes of the 2010 census through 2015–2019. A record outside those years takes the nearest period, and `readi_note` reports it.
+- **A ZIP code is coarser than a tract.** Heat, smoke and the deprivation index of a ZIP code are those of the census tract where most of its residents live.
+- **The measures are not adjusted for one another.** Heat, smoke and light are correlated with deprivation and with distance to care, which matters when several of them enter the same model.
+
+## I can fit this to your study {#adapt}
+
+The page applies one window to every row. For a study, I can adapt it in the following ways.
+
+- **Windows that follow your design.** Trimesters of a pregnancy, the years between diagnosis and death, or lags that differ by measure.
+- **Residential histories.** Exposure accumulated over several addresses, weighted by the time at each.
+- **Other measures.** Any area-level variable that can be linked by census tract and date, such as air pollution or rurality.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Exposure%20linker) with a brief description of your study. Please leave patient data out of the message.
+
+## The same thing in Python
+
+The Python version calls the Python file of each tool and joins the columns. Save it in one folder with `heat_by_tract.py`, `smoke_days.py`, `light_at_night.py`, `deprivation.py` and `drive_times.py`, which are listed under [Python code](../tools.qmd#code).
+
+```python
+import pandas as pd
+from link_exposures import add_exposures
+
+cases = pd.read_csv("cases.csv", dtype={"tract": str})
+cases = add_exposures(cases, place="tract", date="diagnosis_date", days=365, annual="before")
+```
+
+<details class="code">
+<summary>Show the whole module</summary>
+
+```{.python filename="link_exposures.py"}
+{{< include link_exposures.py >}}
+```
+
+</details>
+
+## Data and credit
+
+The linker adds no data of its own. Each measure keeps the sources and the license of its tool. The measures other than drive time are under CC BY 4.0. Drive times follow the streets of OpenStreetMap and are under the Open Database License, which also applies to the county table because it contains them.
+
+## Cite this tool {#cite}
+
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the sources of the measures that you used. Each tool lists them on its own page, and the licenses are under [Data and credit](#data-and-credit).
+
+You may use, modify and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), which requires that you keep the copyright notice.
+
+```{=html}
+<div class="citing" data-title="Exposure linker" data-path="exposures/" data-year="2026" data-key="rosales-exposure-linker">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Exposure linker. 2026. https://omar-rosales.github.io/exposures/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the exposure linker used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

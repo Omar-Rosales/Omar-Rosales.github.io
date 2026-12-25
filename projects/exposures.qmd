@@ -1,0 +1,51 @@
+---
+title: "Exposure linker"
+pagetitle: "Exposure linker, how it was made"
+short: "Exposure linker"
+description: "Adds heat, wildfire smoke, light at night, neighborhood deprivation and drive time to cancer care to one list of places and dates in a single step, and combines them in one table for every county and year."
+order: 0.09
+tool: true
+still: "../assets/img/exposures.webp"
+still-alt: "One row of a list with a census tract and a date, and the five measures that the tool adds to it: 3 hot days, 8 smoke days, a rank of 3 for light at night, a rank of 42 for deprivation and 145 minutes to a cancer center."
+live: "exposures/index.html"
+live-label: "Open the exposure linker"
+image: ../assets/img/exposures-card.png
+image-alt: "Exposure linker, with one row of a list and the five measures that the tool adds to it."
+area: "us"
+place: "50 states and D.C."
+number: "5"
+number-label: "exposures added to a list in one step"
+themes: [Maps, Informatics]
+data: "The files of the heat, smoke, light at night, deprivation and drive time tools"
+methods: "Record linkage by census tract and date, exposure windows, crosswalks between census vintages"
+tools: "JavaScript, Python, pandas"
+---
+
+## Why it is useful
+
+A study of cancer outcomes rarely needs a single area-level exposure. It needs heat, smoke, deprivation and access to care for the same patients, and each one usually comes from a different source with its own geography, its own years and its own format. Linking them one at a time is slow, and it is easy to give each measure a slightly different window.
+
+With this tool, one list of census tracts and dates receives all five measures in a single step, with one definition of the time before each date.
+
+## What it does
+
+- Reads a list with census tracts of 2000, 2010 or 2020, block groups or ZIP codes, and a date for each row.
+- Adds the measures that you select. Heat and smoke are counted over the 30, 90 or 365 days before the date, and light at night, the deprivation index and the cancer centers come from the year before it.
+- Keeps a row that only some measures can answer, and states in a note column why a measure is missing.
+- Assembles a table of every county and year since 1979 with all five measures, as a zip file with a data dictionary and a read-me.
+- Writes a paragraph for your methods section that names each source and the windows that were used.
+
+## How it works
+
+The linker contains no method of its own. For each measure it calls the code of the tool that the measure belongs to, with settings that make every measure describe the time before the date. The list stays in the browser, and the page requests only the files for the states that the list contains.
+
+The Python version works the same way. It calls the Python file of each tool and joins the columns, and the [code is available](../exposures/index.qmd#the-same-thing-in-python) on the tool’s page.
+
+## How it was checked
+
+- For every measure, automated tests compare the linker with the tool of that measure, column by column, for census tracts of 2010 and 2020 and for ZIP codes.
+- The page and the Python version agree on more than 400 rows and 17,000 cells.
+- In the county table, heat equals the table of the heat wave finder for more than 140,000 county summers.
+- The smoke counted from the daily files equals the yearly totals of the smoke day finder for more than 48,000 county years.
+
+The validation of each measure against independent sources is described on the page of its tool.

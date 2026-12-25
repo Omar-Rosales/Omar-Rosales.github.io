@@ -1,0 +1,10 @@
+/* What the exposure linker adds to the shared styles */
+.linkband .toolhead { margin-bottom: clamp(20px, 2.6vw, 30px); }
+.five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid #ffffff24; }
+.five li { display: grid; gap: 4px; align-content: start; padding: 16px 18px 0 0; }
+.five a { color: #fff; font-family: var(--display); font-weight: 600; font-size: 1.18rem; text-decoration-color: var(--bright); text-decoration-thickness: 2px; text-underline-offset: 4px; } .five a:hover { color: var(--bright); }
+.five span { font-size: .93rem; line-height: 1.4; color: #c3cbd9; }
+.parts { margin: 18px 0 4px; padding: 0; border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; } .parts legend { padding: 0; margin-bottom: 2px; font-weight: 600; font-size: 1rem; }
+.work .parts .tick { margin-top: 0; }
+@media (max-width: 860px) { .five { grid-template-columns: repeat(2, minmax(0, 1fr)); } .five li { padding-bottom: 4px; } }
+@media (max-width: 480px) { .parts { grid-template-columns: minmax(0, 1fr); } }
