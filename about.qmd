@@ -28,15 +28,15 @@ listing:
 
 ## How I got here
 
-I started out giving talks to college freshmen about drinking, safe sex and mental health. I was studying biology at UT Dallas and worked there as a peer health educator. I also spent two years helping high school students apply to college.
+I started in health education as a biology student at the University of Texas at Dallas, where I worked as a peer health educator and gave talks to first-year students on mental health, alcohol and sexual health. For two years I also worked as a college mentor and helped high school students through their college applications.
 
-The summer after I graduated, I came to Colorado for a biostatistics program and worked on a study of babies who were born too early. That was 2018. Then I went back to Texas for an MPH in Houston. I spent a summer as a health advocate at a community clinic there, and I was project director for [MINDSET](projects/mindset.qmd), an app for people with epilepsy. It works in English and Spanish, and so do I.
+The summer after I graduated in 2018, I joined the Colorado Summer Institute in Biostatistics at the University of Colorado Anschutz Medical Campus and worked with clinical researchers and biostatisticians on a study of preterm infants. I then returned to Texas for a Master of Public Health in epidemiology at UTHealth Houston. During the program I worked as a health advocate at a community clinic and served as project director for [MINDSET](projects/mindset.qmd), a decision support tool for people with epilepsy that is offered in English and Spanish, the two languages I work in.
 
-I finished the MPH in 2020, which was quite a year to become an epidemiologist. I volunteered as a [COVID-19]{.nb} contact tracer for the state of Texas, and that December I started at Baylor College of Medicine as a research technician. I stayed for more than five years, working on kidney care, cancer, [extreme heat](projects/houston-heat.qmd) and how much a neighborhood matters for your health.
+I completed the MPH in 2020 and volunteered that year as a [COVID-19]{.nb} contact tracer for the state of Texas. That December I joined Baylor College of Medicine as a research technician, and in more than five years there I advanced to research associate and worked as an analyst on studies of kidney care, cancer, [extreme heat](projects/houston-heat.qmd) and the ways that neighborhoods shape health.
 
-I kept going back to school, too. First it was computer science at Houston City College, then a master's in biomedical informatics, which I finished in December 2026. Somewhere in there I also started an internship at Quest Diagnostics, where I built a [pipeline that forecasts the share of positive tests in each county](projects/county-forecasting.qmd).
+I continued my education while working in research, earning an associate degree in computer science from Houston City College in 2022 and a master's degree in biomedical informatics from UTHealth Houston in 2026. In 2024 I also began a data science internship at Quest Diagnostics, where I built a [pipeline that forecasts the share of positive tests in each county](projects/county-forecasting.qmd).
 
-In March 2026 I moved to Colorado to work at the University of Colorado Cancer Center. It took me almost eight years, but I made it back to the campus where I spent that first summer.
+In March 2026 I moved to Colorado to join the University of Colorado Cancer Center, on the same campus where I had spent that first summer nearly eight years earlier.
 
 ::::: {.band .sea .trail}
 :::: {.wrap}
