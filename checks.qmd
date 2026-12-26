@@ -87,6 +87,28 @@ Each age limit, pack-year limit and quitting limit of the USPSTF, Medicare and t
 
 ::: {.job}
 ::: {.when}
+[Rurality finder](projects/rurality.qmd#how-it-was-checked)
+:::
+::: {.what}
+### USDA's published count of counties in each code, for 2023 and 2013
+
+The number of counties in each Rural-Urban Continuum Code equals the table in USDA's documentation for 3,144 counties in 2023 and 3,143 counties in 2013. The page and the Python version return the same codes for 4,600 counties, census tracts and ZIP codes. The codes of tracts and ZIP codes have no second publisher to compare with.
+:::
+:::
+
+::: {.job}
+::: {.when}
+[Social vulnerability finder](projects/social-vulnerability.qmd#how-it-was-checked)
+:::
+::: {.what}
+### What a percentile rank has to be, in seven editions
+
+In every edition the county ranks run from 0 to 1 and average 0.5 to within 0.001, which confirms that the right columns were read. The page and the Python version return the same ranks for 4,950 counties and census tracts. The ranks are CDC's own, and CDC is the only publisher.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Exposure linker](projects/exposures.qmd#how-it-was-checked)
 :::
 ::: {.what}

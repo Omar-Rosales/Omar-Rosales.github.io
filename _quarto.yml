@@ -25,6 +25,8 @@ project:
     - "hot-spots/index.qmd"
     - "tract-converter/index.qmd"
     - "exposures/index.qmd"
+    - "rurality/index.qmd"
+    - "social-vulnerability/index.qmd"
     - "calculadora-de-tasas/index.qmd"
     - "graficas-de-tendencias/index.qmd"
     - "indice-de-marginacion/index.qmd"
@@ -63,6 +65,12 @@ project:
     - deprivation-index/data/**
     - places/*.js
     - exposures/*.js
+    - rurality/*.js
+    - rurality/rurality.py
+    - rurality/data/**
+    - social-vulnerability/*.js
+    - social-vulnerability/social_vulnerability.py
+    - social-vulnerability/data/**
     - places/data/**
     - smoke-days/*.js
     - smoke-days/data/**

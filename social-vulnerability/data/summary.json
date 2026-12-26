@@ -1,0 +1,223 @@
+{
+ "editions": {
+  "2000": {
+   "tracts": 65081,
+   "tracts_ranked": 65081,
+   "counties": 3141,
+   "counties_ranked": 3141,
+   "mean_rank": 0.4995,
+   "top": 1,
+   "bottom": 66,
+   "denver_county": [
+    6958,
+    4703,
+    1063,
+    9678,
+    8980,
+    554636
+   ],
+   "tract_08031001701": [
+    3840,
+    2870,
+    2710,
+    6490,
+    6200,
+    2259
+   ]
+  },
+  "2010": {
+   "tracts": 72891,
+   "tracts_ranked": 72249,
+   "counties": 3143,
+   "counties_ranked": 3142,
+   "mean_rank": 0.5,
+   "top": 4,
+   "bottom": 4,
+   "denver_county": [
+    6781,
+    4967,
+    321,
+    9532,
+    9131,
+    578087
+   ],
+   "tract_08031001701": [
+    3680,
+    2389,
+    570,
+    5690,
+    7151,
+    3749
+   ]
+  },
+  "2014": {
+   "tracts": 72842,
+   "tracts_ranked": 72382,
+   "counties": 3142,
+   "counties_ranked": 3142,
+   "mean_rank": 0.5,
+   "top": 4,
+   "bottom": 4,
+   "denver_county": [
+    5342,
+    4021,
+    287,
+    9430,
+    8914,
+    633777
+   ],
+   "tract_08031001701": [
+    2666,
+    3771,
+    393,
+    5448,
+    4741,
+    4695
+   ]
+  },
+  "2016": {
+   "tracts": 72836,
+   "tracts_ranked": 72196,
+   "counties": 3142,
+   "counties_ranked": 3142,
+   "mean_rank": 0.5,
+   "top": 4,
+   "bottom": 4,
+   "denver_county": [
+    4798,
+    3241,
+    280,
+    9386,
+    8774,
+    663303
+   ],
+   "tract_08031001701": [
+    2531,
+    3085,
+    410,
+    5617,
+    4761,
+    5264
+   ]
+  },
+  "2018": {
+   "tracts": 72837,
+   "tracts_ranked": 72173,
+   "counties": 3142,
+   "counties_ranked": 3141,
+   "mean_rank": 0.5,
+   "top": 4,
+   "bottom": 4,
+   "denver_county": [
+    4197,
+    2780,
+    175,
+    9382,
+    8717,
+    693417
+   ],
+   "tract_08031001701": [
+    1561,
+    1692,
+    266,
+    5551,
+    4570,
+    6523
+   ]
+  },
+  "2020": {
+   "tracts": 84122,
+   "tracts_ranked": 83331,
+   "counties": 3143,
+   "counties_ranked": 3143,
+   "mean_rank": 0.5,
+   "top": 5,
+   "bottom": 5,
+   "denver_county": [
+    5821,
+    5535,
+    834,
+    8511,
+    8533,
+    715878
+   ],
+   "tract_08031001701": null
+  },
+  "2022": {
+   "tracts": 84120,
+   "tracts_ranked": 83342,
+   "counties": 3144,
+   "counties_ranked": 3144,
+   "mean_rank": 0.5,
+   "top": 5,
+   "bottom": 5,
+   "denver_county": [
+    5603,
+    5460,
+    570,
+    8447,
+    8486,
+    710800
+   ],
+   "tract_08031001701": null
+  }
+ },
+ "sources": {
+  "https://svi.cdc.gov/Documents/Data/2000/csv/states/SVI_2000_US.csv": {
+   "bytes": 30553685,
+   "sha256": "cc3c5b9f10de68d3fd01bceea2e0743084966428c16778bf9f9180c0e16812c3"
+  },
+  "https://svi.cdc.gov/Documents/Data/2000/csv/states_counties/SVI_2000_US_county.csv": {
+   "bytes": 1235758,
+   "sha256": "e3dac3abbbff6d6ff70da44ee430a596dada4293eec31f3c1e6f0e0c18a47574"
+  },
+  "https://svi.cdc.gov/Documents/Data/2010/csv/states/SVI_2010_US.csv": {
+   "bytes": 57646441,
+   "sha256": "929bfee8ab9e4f273e7439b279f46f9d76da2cd494b2c3161607d53a4cf2325c"
+  },
+  "https://svi.cdc.gov/Documents/Data/2010/csv/states_counties/SVI_2010_US_county.csv": {
+   "bytes": 2115601,
+   "sha256": "1e0e1bbdd03c873858c86d8cc9d60560e57f66c2ee49775d8237436777dba2d2"
+  },
+  "https://svi.cdc.gov/Documents/Data/2014/csv/states/SVI_2014_US.csv": {
+   "bytes": 60633540,
+   "sha256": "cf81fbb3a5dec9436112cdd9d301b6fc1df0305f87f1c94b9ffab04b78674b9b"
+  },
+  "https://svi.cdc.gov/Documents/Data/2014/csv/states_counties/SVI_2014_US_county.csv": {
+   "bytes": 2531715,
+   "sha256": "97694baa5e09a5f46f37380ff1e02d43d9bfda8704ecd40d00e0619aec9777e3"
+  },
+  "https://svi.cdc.gov/Documents/Data/2016/csv/states/SVI_2016_US.csv": {
+   "bytes": 43642535,
+   "sha256": "acf92e6b6bdc546574373fb05551397d6bf6ba0c8f7d6f6c65c499de944da05e"
+  },
+  "https://svi.cdc.gov/Documents/Data/2016/csv/states_counties/SVI_2016_US_county.csv": {
+   "bytes": 2258877,
+   "sha256": "3c31e3f4715b483aaff41a68840f937cc29734484c5f3c0d441fca9f9a3fd2e3"
+  },
+  "https://svi.cdc.gov/Documents/Data/2018/csv/states/SVI_2018_US.csv": {
+   "bytes": 44704458,
+   "sha256": "4da393ba28e809a0311100278b8522471966ea73ba44bf428dc17bc82a6e39f4"
+  },
+  "https://svi.cdc.gov/Documents/Data/2018/csv/states_counties/SVI_2018_US_county.csv": {
+   "bytes": 1885419,
+   "sha256": "1b5cfe7db1559b1928f492ef597dbd2b973ffd5b3c44160f156aea75cac26167"
+  },
+  "https://svi.cdc.gov/Documents/Data/2020/csv/states/SVI_2020_US.csv": {
+   "bytes": 60622841,
+   "sha256": "f894692de1338c97b268aa99c0ced561c6635f81cdbc2ba94e52de01c752b59b"
+  },
+  "https://svi.cdc.gov/Documents/Data/2020/csv/states_counties/SVI_2020_US_county.csv": {
+   "bytes": 2284676,
+   "sha256": "96cad6a67f56fbbed8a1d04731027c6692143e9a086f129e3b4dcd9587b59482"
+  },
+  "https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv": {
+   "bytes": 61102059,
+   "sha256": "58df3dca3d4194879ffbd4b5e753eae48676ef691da1fa669f5fc40c3f79bc6a"
+  },
+  "https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/SVI_2022_US_county.csv": {
+   "bytes": 2301480,
+   "sha256": "bc47d244153e359d5c09f621a4bf344a1e593159c16fbd3c28a15461b70a6c0f"
+  }
+ }
+}

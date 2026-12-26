@@ -127,7 +127,8 @@ test('a table without an age or without a smoking history is refused with a reas
 test('the download names every column that it holds', () => {
   const { rows } = check(readPeople(EXAMPLE).people);
   const columns = ['id', 'age', 'smoking', 'pack_years', 'years_since_quit', ...RULES.flatMap(r => [r.key, `${r.key}_why`])];
-  assert.deepEqual(DICTIONARY.map(d => d.name), columns);
+  assert.deepEqual(DICTIONARY.map(d => d.column), columns);
+  for (const d of DICTIONARY) { assert.ok(d.meaning.length > 30 && d.meaning.endsWith('.'), d.column); assert.ok(d.unit, d.column); assert.equal(typeof d.values, 'string'); assert.equal(typeof d.example, 'string'); }
   for (const r of RULES) assert.ok(r.key in rows[0] && `${r.key}_why` in rows[0]);
 });
 

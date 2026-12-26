@@ -45,13 +45,13 @@ export function methods({ within, weighted, has }) {
 }
 
 export const DICTIONARY = [
-  { name: 'id', label: 'Person', type: 'text', about: 'The identifier in your table, or the number of the row when the table has none.' },
-  { name: 'age', label: 'Age', type: 'number', unit: 'years', about: 'As given. The rules use completed years, so 80.9 counts as 80.' },
-  { name: 'smoking', label: 'Smoking status', type: 'text', about: 'current, former or never, as read from your table or worked out from the years since quitting. Empty when not known.' },
-  { name: 'pack_years', label: 'Pack-years', type: 'number', about: 'As given, or packs a day times years smoked, with 20 cigarettes to a pack. 0 for a person who never smoked.' },
-  { name: 'years_since_quit', label: 'Years since quitting', type: 'number', unit: 'years', about: 'For former smokers, as given or as age minus the age at quitting.' },
+  { column: 'id', meaning: 'The person, as in your table, or the number of the row when the table names nobody.', unit: 'text', values: '', example: 'A' },
+  { column: 'age', meaning: 'Age as given. The criteria use completed years, so 80.9 counts as 80.', unit: 'years', values: '', example: '62' },
+  { column: 'smoking', meaning: 'Smoking status as read from your table or worked out from the years since quitting.', unit: 'text', values: 'current, former or never, or empty when not known', example: 'former' },
+  { column: 'pack_years', meaning: 'Pack-years as given, or packs a day times years smoked, with 20 cigarettes to a pack. A person who never smoked has 0.', unit: 'pack-years', values: '0 or more', example: '22' },
+  { column: 'years_since_quit', meaning: 'For people who quit, the years since quitting as given, or the age minus the age at quitting.', unit: 'years', values: '0 or more, empty for others', example: '5' },
   ...RULES.flatMap(rule => [
-    { name: rule.key, label: `Eligible, ${rule.name}`, type: 'text', about: `eligible, not eligible or unknown under the criteria of ${rule.long}: ${ruleText(rule)}.` },
-    { name: `${rule.key}_why`, label: `Reasons, ${rule.name}`, type: 'text', about: 'For not eligible: young, old, never, packyears, quit, separated by spaces. For unknown: what is missing, each with a question mark.' },
+    { column: rule.key, meaning: `The answer under the criteria of ${rule.long}: ${ruleText(rule)}.`, unit: 'text', values: 'eligible, not eligible or unknown', example: 'eligible' },
+    { column: `${rule.key}_why`, meaning: `The reasons for the answer under the criteria of ${rule.name}. For not eligible, the conditions that fail. For unknown, what is missing, each with a question mark.`, unit: 'text', values: 'young, old, never, packyears, quit, or age?, packyears?, quit?, status?, separated by spaces', example: 'young packyears' },
   ]),
 ];

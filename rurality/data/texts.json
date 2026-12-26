@@ -1,0 +1,85 @@
+{
+"rucc2023": {
+"1": "Metro - Counties in metro areas of 1 million population or more",
+"2": "Metro - Counties in metro areas of 250,000 to 1 million population",
+"3": "Metro - Counties in metro areas of fewer than 250,000 population",
+"4": "Nonmetro - Urban population of 20,000 or more, adjacent to a metro area",
+"5": "Nonmetro - Urban population of 20,000 or more, not adjacent to a metro area",
+"6": "Nonmetro - Urban population of 5,000 to 20,000, adjacent to a metro area",
+"7": "Nonmetro - Urban population of 5,000 to 20,000, not adjacent to a metro area",
+"8": "Nonmetro - Urban population of fewer than 5,000, adjacent to a metro area",
+"9": "Nonmetro - Urban population of fewer than 5,000, not adjacent to a metro area"
+},
+"rucc2013": {
+"1": "Metro - Counties in metro areas of 1 million population or more",
+"2": "Metro - Counties in metro areas of 250,000 to 1 million population",
+"3": "Metro - Counties in metro areas of fewer than 250,000 population",
+"4": "Nonmetro - Urban population of 20,000 or more, adjacent to a metro area",
+"5": "Nonmetro - Urban population of 20,000 or more, not adjacent to a metro area",
+"6": "Nonmetro - Urban population of 2,500 to 19,999, adjacent to a metro area",
+"7": "Nonmetro - Urban population of 2,500 to 19,999, not adjacent to a metro area",
+"8": "Nonmetro - Completely rural or less than 2,500 urban population, adjacent to a metro area",
+"9": "Nonmetro - Completely rural or less than 2,500 urban population, not adjacent to a metro area"
+},
+"rucc2003": {
+"1": "County in metro area with 1 million population or more",
+"2": "County in metro area of 250,000 to 1 million population",
+"3": "County in metro area of fewer than 250,000 population",
+"4": "Nonmetro county with urban population of 20,000 or more, adjacent to a metro area",
+"5": "Nonmetro county with urban population of 20,000 or more, not adjacent to a metro area",
+"6": "Nonmetro county with urban population of 2,500-19,999, adjacent to a metro area",
+"7": "Nonmetro county with urban population of 2,500-19,999, not adjacent to a metro area",
+"8": "Nonmetro county completely rural or less than 2,500 urban population, adj. to metro area",
+"9": "Nonmetro county completely rural or less than 2,500 urban population, not adj. to metro area"
+},
+"uic2024": {
+"1": "Large metro (in a metro area with at least 1 million residents)",
+"2": "Micropolitan, adjacent to a large metro area",
+"3": "Noncore, adjacent to a large metro area",
+"4": "Small metro (in a metro area with fewer than 1 million residents)",
+"5": "Micropolitan, adjacent to a small metro area",
+"6": "Noncore, adjacent to a small metro area",
+"7": "Micropolitan, not adjacent to a metro area",
+"8": "Noncore, not adjacent to a metro area and contains a town of at least 5,000 residents",
+"9": "Noncore, not adjacent to a metro area and does not contain a town of at least 5,000 residents"
+},
+"uic2013": {
+"1": "Large-in a metro area with at least 1 million residents or more",
+"2": "Small-in a metro area with fewer than 1 million residents",
+"3": "Micropolitan adjacent to a large metro area",
+"4": "Noncore adjacent to a large metro area",
+"5": "Micropolitan adjacent to a small metro area",
+"6": "Noncore adjacent to a small metro with town of at least 2,500 residents",
+"7": "Noncore adjacent to a small metro and does not contain a town of at least 2,500 residents",
+"8": "Micropolitan not adjacent to a metro area",
+"9": "Noncore adjacent to micro area and contains a town of 2,500-19,999 residents",
+"10": "Noncore adjacent to micro area and does not contain a town of at least 2,500 residents",
+"11": "Noncore not adjacent to a metro/micro area and contains a town of 2,500 or more residents",
+"12": "Noncore not adjacent to a metro/micro area and does not contain a town of at least 2,500 residents"
+},
+"uic2003": {
+"1": "Large-in a metro area with at least 1 million residents or more",
+"2": "Small-in a metro area with fewer than 1 million residents",
+"3": "Micropolitan adjacent to a large metro area",
+"4": "Noncore adjacent to a large metro area",
+"5": "Micropolitan area adjacent to a small metro area",
+"6": "Noncore adjacent to a small metro with town of at least 2,500 residents",
+"7": "Noncore adjacent to a small metro and does not contain a town of at least 2,500 residents",
+"8": "Micropolitan not adjacent to a metro area",
+"9": "Noncore adjacent to micro area and contains a town of at least 2,500 residents",
+"10": "Noncore adjacent to micro area and does not contain a town of at least 2,500 residents",
+"11": "Noncore not adjacent to a metro/micro area and contains a town of 2,500 or more residents",
+"12": "Noncore not adjacent to a metro/micro area and does not contain a town of at least 2,500 residents"
+},
+"uic1993": {
+"1": "Large-in a metro area with at least 1 million residents or more",
+"2": "Small-in a metro area with fewer than 1 million residents",
+"3": "Adjacent to a large metro area and contains a city of at least 10,000 residents",
+"4": "Adjacent to a large metro area and does not have a city of at least 10,000 residents",
+"5": "Adjacent to a small metro area and contains a city of at least 10,000 residents",
+"6": "Adjacent to a small metro area and does not have a city of at least 10,000 residents",
+"7": "Not adjacent to a metro area and contains a city of at least 10,000 residents",
+"8": "Not adjacent to a metro area and contains a town of 2,500- 9,999 residents",
+"9": "Not adjacent to a metro area and does not contain a town of at least 2,500 residents"
+}
+}

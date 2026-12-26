@@ -1,0 +1,50 @@
+---
+title: "Rurality finder"
+pagetitle: "Rurality finder, how it was made"
+short: "Rurality finder"
+description: "A free web tool, with a matching Python version, that adds the rural and urban codes of USDA and NCHS to counties, census tracts and ZIP codes, from the edition for the year of each record."
+order: 0.08
+tool: true
+still: "../assets/img/rurality.webp"
+still-alt: "The rural and urban codes of Denver County, Colorado, in every edition of three classifications from 1974 to 2024."
+live: "rurality/index.html"
+live-label: "Open the rurality finder"
+image: ../assets/img/rurality-card.png
+image-alt: "Rurality finder, with the Rural-Urban Continuum Codes of one county in six editions from 1974 to 2023."
+place: "United States"
+number: "20"
+number-label: "source files from USDA and NCHS in one layout, for counties, census tracts and ZIP codes"
+themes: [Maps, Registries, Informatics]
+data: "Rural-Urban Continuum Codes, Urban Influence Codes, Rural-Urban Commuting Area codes and Frontier and Remote Area codes of USDA, and the NCHS Urban-Rural Classification"
+methods: "Record linkage by county, census tract and ZIP code, assignment of the edition by decade, handling of renamed counties"
+tools: "Python, pandas, JavaScript, GitHub Actions"
+---
+
+## Why it is useful
+
+Almost every study of cancer or access to care reports whether its patients live in rural places. The codes for this come from two federal agencies in five classifications, and each classification has been revised several times since 1974. The files differ in layout from one edition to the next, some are spreadsheets with several sheets, and the scales themselves changed. Most studies therefore attach one recent edition to every patient, including patients who were diagnosed decades earlier.
+
+With this tool, you paste a list of places with years and receive the codes of the edition that was in use for each row.
+
+## What it does
+
+- Reads a list of counties, census tracts, block groups or ZIP codes and detects which kind of code it holds.
+- Adds the Rural-Urban Continuum Code, the Urban Influence Code and the NCHS classification of the county, and for census tracts and ZIP codes the commuting area codes and the frontier level.
+- Gives each row the edition for the decade of its year, with a column that names the edition, or the newest edition for every row.
+- Finds a county that was renamed under either of its codes.
+- Shows one place in every edition, from 1974 to 2024.
+- Offers every county and edition as one table with a data dictionary.
+
+## How it works
+
+A job on GitHub downloads 20 source files from USDA and NCHS, reads each one with the columns of its own layout, and writes the codes as small files without changing any value. It records the size and the checksum of every source file. The page then loads only the files for the states in a list, and the list itself stays in the browser.
+
+The Python version reads the same files and applies the same rule for the edition. Automated tests keep the two consistent. The [code is available](../rurality/index.qmd#the-same-thing-in-python) on the finder’s page.
+
+## How it was checked
+
+- The number of counties in each Continuum Code equals the table in [USDA’s documentation](https://www.ers.usda.gov/data-products/rural-urban-continuum-codes/documentation) for the 50 states and D.C., for 3,144 counties in 2023 and 3,143 counties in 2013.
+- The page and the Python version return the same codes for 4,600 counties, census tracts and ZIP codes with years from 1968 to 2031.
+- The codes of census tracts and ZIP codes were not compared with a second source, because USDA is the only publisher.
+
+This is an independent project and not a product of the U.S. Department of Agriculture or the Centers for Disease Control and Prevention.

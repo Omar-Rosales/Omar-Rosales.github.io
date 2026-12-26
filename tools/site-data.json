@@ -21,6 +21,8 @@
     "deprivation-index",
     "drive-times",
     "tract-converter",
+    "rurality",
+    "social-vulnerability",
     "hot-spots",
     "rate-calculator",
     "sir-calculator",

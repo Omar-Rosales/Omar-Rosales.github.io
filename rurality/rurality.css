@@ -1,0 +1,15 @@
+/* What the rurality finder adds to the shared styles */
+.look { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 6px 0 18px; }
+.look label { display: block; width: 100%; font-weight: 600; margin-bottom: -4px; }
+.look input { width: 13em; max-width: 100%; height: 44px; padding: 0 12px; border: 1px solid #9aa6ba; border-radius: 10px; font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; }
+.look button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--ink, #10131a); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+#found { min-height: 330px; }
+#found h3 { margin: 22px 0 6px; font-size: 1.1rem; }
+.codes { margin: 0; display: grid; gap: 0; max-width: 50rem; }
+.codes > div { display: grid; grid-template-columns: minmax(0, 13.5em) minmax(0, 1fr); gap: 4px 18px; padding: 10px 0; border-top: 1px solid #dfe3ea; }
+.codes dt { font-weight: 600; } .codes dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: end; }
+.codes dd span { display: inline-grid; justify-items: center; min-width: 2.4em; } .codes dd small { color: #565e6c; font-size: .8rem; } .codes dd b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.codes dd em { flex-basis: 100%; font-style: normal; color: #454c59; font-size: .95rem; }
+@media (max-width: 600px) { .codes > div { grid-template-columns: minmax(0, 1fr); } }
+/* A wide table scrolls inside itself on a phone */
+main section.level2 > table.table, main section.level2 > .table-responsive > table.table { display: block; overflow-x: auto; max-width: 100%; }

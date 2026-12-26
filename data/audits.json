@@ -2,12 +2,12 @@
  "accessibility": {
   "date": "2026-12-25",
   "tool": "Lighthouse 12 on a phone",
-  "pages": 66,
-  "at100": 66
+  "pages": 70,
+  "at100": 70
  },
  "links": {
   "date": "2026-12-25",
-  "links": 4918,
+  "links": 5251,
   "broken": 0
  }
 }
