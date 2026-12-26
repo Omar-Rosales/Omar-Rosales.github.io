@@ -34,14 +34,17 @@ jobs:
         run: |
           folders=$(git diff --name-only HEAD~1 HEAD -- fetch 2>/dev/null | cut -d/ -f2 | sort -u || true)
           [ -n "$folders" ] || folders=$(ls fetch)
+          failed=""
           for folder in $folders; do
             [ -f "fetch/$folder/steps.sh" ] || continue
             echo "::group::$folder"
-            (cd "fetch/$folder" && bash -e steps.sh)
+            (cd "fetch/$folder" && bash -e steps.sh) || failed="$failed $folder"
             echo "::endgroup::"
           done
+          [ -z "$failed" ] || { echo "These folders did not finish:$failed"; exit 1; }
 
       - name: Save what they made
+        if: always()
         env:
           TOKEN: ${{ github.token }}
         run: |

@@ -26,25 +26,33 @@ def read(url, year):
         body = answer.read()
     sources[url] = {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()}
     rows = csv.reader(io.StringIO(body.decode("latin-1").lstrip("ï»¿")))
-    head = next(rows)
-    if year == 2000:                                   # the file of 2000 has a second line with the names that later editions use
-        head = next(rows)
-    head = [h.strip().replace("R_PL_", "RPL_") for h in head]
-    return head, rows
+    names = [{h.strip().upper().replace("R_PL_", "RPL_")} for h in next(rows)]
+    if year == 2000:                                   # the files of 2000 have a second line with the names that later editions use
+        for i, h in enumerate(next(rows)[:len(names)]):
+            names[i].add(h.strip().upper())
+    return names, rows
 
 
-def ranks(url, year, key, digits):
-    head, rows = read(url, year)
-    k = head.index(key) if key in head else head.index("STCOFIPS")
-    at = [head.index(t) for t in THEMES]
-    people = head.index("E_TOTPOP") if "E_TOTPOP" in head else head.index("TOTPOP")
+def at(names, *wanted):
+    for w in wanted:
+        for i, n in enumerate(names):
+            if w in n:
+                return i
+    raise KeyError(f"no column {wanted} among {[sorted(n) for n in names][:200]}")
+
+
+def ranks(url, year, digits):
+    names, rows = read(url, year)
+    k = at(names, "FIPS") if digits == 11 else at(names, "FIPS", "STCOFIPS", "STCNTY")
+    places = [at(names, t) for t in THEMES]
+    people = at(names, "E_TOTPOP", "TOTPOP")
     out = {}
     for r in rows:
         code = "".join(ch for ch in r[k] if ch.isdigit()).zfill(digits)
         if len(code) != digits:
             continue
         values = []
-        for i in at:
+        for i in places:
             try:
                 v = float(r[i])
             except ValueError:
@@ -66,8 +74,8 @@ def save(name, data):
 
 counties, tracts = {}, {"2000": {}, "2010": {}, "2020": {}}
 for year, census in EDITIONS.items():
-    t = ranks(f"{BASE}/{year}/csv/states/SVI_{year}_US.csv", year, "FIPS", 11)
-    c = ranks(f"{BASE}/{year}/csv/states_counties/SVI_{year}_US_county.csv", year, "FIPS", 5)
+    t = ranks(f"{BASE}/{year}/csv/states/SVI_{year}_US.csv", year, 11)
+    c = ranks(f"{BASE}/{year}/csv/states_counties/SVI_{year}_US_county.csv", year, 5)
     counties[year], tracts[census][year] = c, t
     ranked = [v[0] for v in t.values() if v[0] is not None]
     summary["editions"][year] = {"tracts": len(t), "tracts_ranked": len(ranked), "counties": len(c), "counties_ranked": sum(1 for v in c.values() if v[0] is not None),
