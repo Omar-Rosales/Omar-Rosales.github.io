@@ -1,0 +1,482 @@
+{
+ "counties": {
+  "rucc2023": {
+   "1": 483,
+   "2": 398,
+   "3": 371,
+   "4": 204,
+   "5": 81,
+   "6": 385,
+   "7": 248,
+   "8": 468,
+   "9": 595
+  },
+  "rucc2013": {
+   "1": 472,
+   "2": 395,
+   "3": 369,
+   "4": 217,
+   "5": 98,
+   "6": 597,
+   "7": 436,
+   "8": 220,
+   "9": 428
+  },
+  "rucc2003": {
+   "1": 414,
+   "2": 325,
+   "3": 351,
+   "4": 218,
+   "5": 105,
+   "6": 609,
+   "7": 450,
+   "8": 235,
+   "9": 435
+  },
+  "rucc1993": {
+   "0": 179,
+   "1": 132,
+   "2": 320,
+   "3": 205,
+   "4": 138,
+   "5": 114,
+   "6": 615,
+   "7": 656,
+   "8": 248,
+   "9": 534
+  },
+  "rucc1983": {
+   "0": 58,
+   "1": 180,
+   "2": 294,
+   "3": 203,
+   "4": 140,
+   "5": 154,
+   "6": 559,
+   "7": 763,
+   "8": 229,
+   "9": 561
+  },
+  "rucc1974": {
+   "0": 49,
+   "1": 137,
+   "2": 269,
+   "3": 192,
+   "4": 173,
+   "5": 155,
+   "6": 565,
+   "7": 736,
+   "8": 241,
+   "9": 624
+  },
+  "uic2024": {
+   "1": 483,
+   "2": 133,
+   "3": 156,
+   "4": 769,
+   "5": 274,
+   "6": 494,
+   "7": 256,
+   "8": 129,
+   "9": 539
+  },
+  "uic2013": {
+   "1": 472,
+   "2": 764,
+   "3": 132,
+   "4": 149,
+   "5": 245,
+   "6": 344,
+   "7": 164,
+   "8": 269,
+   "9": 184,
+   "10": 189,
+   "11": 125,
+   "12": 184
+  },
+  "uic2003": {
+   "1": 414,
+   "2": 676,
+   "3": 92,
+   "4": 123,
+   "5": 301,
+   "6": 358,
+   "7": 185,
+   "8": 282,
+   "9": 201,
+   "10": 198,
+   "11": 138,
+   "12": 174
+  },
+  "uic1993": {
+   "1": 312,
+   "2": 525,
+   "3": 63,
+   "4": 123,
+   "5": 188,
+   "6": 626,
+   "7": 234,
+   "8": 554,
+   "9": 517
+  },
+  "nchs2023": {
+   "1": 68,
+   "2": 370,
+   "3": 400,
+   "4": 356,
+   "5": 659,
+   "6": 1303
+  },
+  "nchs2013": {
+   "1": 68,
+   "2": 368,
+   "3": 373,
+   "4": 358,
+   "5": 641,
+   "6": 1341
+  },
+  "nchs2006": {
+   "1": 63,
+   "2": 354,
+   "3": 332,
+   "4": 341,
+   "5": 694,
+   "6": 1365
+  },
+  "nchs1990": {
+   "1": 63,
+   "2": 250,
+   "3": 321,
+   "4": 204,
+   "5": 483,
+   "6": 1822
+  }
+ },
+ "tracts": {
+  "2000": {
+   "n": 65321,
+   "ruca": {
+    "1": 44883,
+    "2": 5506,
+    "3": 470,
+    "4": 4243,
+    "5": 1905,
+    "6": 388,
+    "7": 2298,
+    "8": 893,
+    "9": 477,
+    "10": 4258
+   },
+   "far": {}
+  },
+  "2010": {
+   "n": 74002,
+   "ruca": {
+    "1": 52751,
+    "2": 6834,
+    "3": 653,
+    "4": 4261,
+    "5": 1972,
+    "6": 411,
+    "7": 2165,
+    "8": 827,
+    "9": 343,
+    "10": 3461,
+    "99": 324
+   },
+   "far": {
+    "0": 69134,
+    "1": 1209,
+    "2": 875,
+    "3": 585,
+    "4": 962
+   }
+  },
+  "2020": {
+   "n": 85528,
+   "ruca": {
+    "1": 58777,
+    "2": 8550,
+    "3": 1151,
+    "4": 4780,
+    "5": 2244,
+    "6": 693,
+    "7": 1508,
+    "8": 612,
+    "9": 337,
+    "10": 6508,
+    "99": 368
+   },
+   "far": {
+    "0": 79750,
+    "1": 1241,
+    "2": 1211,
+    "3": 423,
+    "4": 1480
+   }
+  }
+ },
+ "zips": {
+  "ruca2020": {
+   "n": 41146,
+   "codes": {
+    "1": 15703,
+    "2": 6497,
+    "3": 1181,
+    "4": 1927,
+    "5": 2442,
+    "6": 801,
+    "7": 938,
+    "8": 822,
+    "9": 410,
+    "10": 10425
+   }
+  },
+  "ruca2010": {
+   "n": 41164,
+   "codes": {
+    "1": 16705,
+    "2": 7050,
+    "3": 898,
+    "4": 2205,
+    "5": 2789,
+    "6": 636,
+    "7": 2042,
+    "8": 1378,
+    "9": 538,
+    "10": 6903,
+    "99": 20
+   }
+  },
+  "far2020": {
+   "n": 32158,
+   "codes": {
+    "0": 26068,
+    "1": 1112,
+    "2": 1221,
+    "3": 346,
+    "4": 3411
+   }
+  },
+  "far2010": {
+   "n": 30319,
+   "codes": {
+    "0": 24999,
+    "1": 1167,
+    "2": 967,
+    "3": 587,
+    "4": 2599
+   }
+  },
+  "far2000": {
+   "n": 29675,
+   "codes": {
+    "0": 22237,
+    "1": 1279,
+    "2": 1070,
+    "3": 692,
+    "4": 4397
+   }
+  }
+ },
+ "texts": {
+  "rucc2023": {
+   "2": "Metro - Counties in metro areas of 250,000 to 1 million population",
+   "3": "Metro - Counties in metro areas of fewer than 250,000 population",
+   "6": "Nonmetro - Urban population of 5,000 to 20,000, adjacent to a metro area",
+   "1": "Metro - Counties in metro areas of 1 million population or more",
+   "8": "Nonmetro - Urban population of fewer than 5,000, adjacent to a metro area",
+   "9": "Nonmetro - Urban population of fewer than 5,000, not adjacent to a metro area",
+   "4": "Nonmetro - Urban population of 20,000 or more, adjacent to a metro area",
+   "7": "Nonmetro - Urban population of 5,000 to 20,000, not adjacent to a metro area",
+   "5": "Nonmetro - Urban population of 20,000 or more, not adjacent to a metro area"
+  },
+  "rucc2013": {
+   "2": "Metro - Counties in metro areas of 250,000 to 1 million population",
+   "3": "Metro - Counties in metro areas of fewer than 250,000 population",
+   "6": "Nonmetro - Urban population of 2,500 to 19,999, adjacent to a metro area",
+   "1": "Metro - Counties in metro areas of 1 million population or more",
+   "9": "Nonmetro - Completely rural or less than 2,500 urban population, not adjacent to a metro area",
+   "7": "Nonmetro - Urban population of 2,500 to 19,999, not adjacent to a metro area",
+   "8": "Nonmetro - Completely rural or less than 2,500 urban population, adjacent to a metro area",
+   "4": "Nonmetro - Urban population of 20,000 or more, adjacent to a metro area",
+   "5": "Nonmetro - Urban population of 20,000 or more, not adjacent to a metro area"
+  },
+  "rucc2003": {
+   "2": "County in metro area of 250,000 to 1 million population",
+   "4": "Nonmetro county with urban population of 20,000 or more, adjacent to a metro area",
+   "6": "Nonmetro county with urban population of 2,500-19,999, adjacent to a metro area",
+   "1": "County in metro area with 1 million population or more",
+   "3": "County in metro area of fewer than 250,000 population",
+   "8": "Nonmetro county completely rural or less than 2,500 urban population, adj. to metro area",
+   "9": "Nonmetro county completely rural or less than 2,500 urban population, not adj. to metro area",
+   "7": "Nonmetro county with urban population of 2,500-19,999, not adjacent to a metro area",
+   "5": "Nonmetro county with urban population of 20,000 or more, not adjacent to a metro area"
+  },
+  "uic2024": {
+   "4": "Small metro (in a metro area with fewer than 1 million residents)",
+   "5": "Micropolitan, adjacent to a small metro area",
+   "1": "Large metro (in a metro area with at least 1 million residents)",
+   "6": "Noncore, adjacent to a small metro area",
+   "9": "Noncore, not adjacent to a metro area and does not contain a town of at least 5,000 residents",
+   "3": "Noncore, adjacent to a large metro area",
+   "2": "Micropolitan, adjacent to a large metro area",
+   "8": "Noncore, not adjacent to a metro area and contains a town of at least 5,000 residents",
+   "7": "Micropolitan, not adjacent to a metro area"
+  },
+  "uic2013": {
+   "2": "Small-in a metro area with fewer than 1 million residents",
+   "6": "Noncore adjacent to a small metro with town of at least 2,500 residents",
+   "1": "Large-in a metro area with at least 1 million residents or more",
+   "5": "Micropolitan adjacent to a small metro area",
+   "10": "Noncore adjacent to micro area and does not contain a town of at least 2,500 residents",
+   "11": "Noncore not adjacent to a metro/micro area and contains a town of 2,500  or more residents",
+   "4": "Noncore adjacent to a large metro area",
+   "3": "Micropolitan adjacent to a large metro area",
+   "7": "Noncore adjacent to a small metro and does not contain a town of at least 2,500 residents",
+   "12": "Noncore not adjacent to a metro/micro area and does not contain a town of at least 2,500 residents",
+   "8": "Micropolitan not adjacent to a metro area",
+   "9": "Noncore adjacent to micro area and contains a town of 2,500-19,999 residents"
+  },
+  "uic2003": {
+   "2": "Small-in a metro area with fewer than 1 million residents",
+   "5": "Micropolitan area adjacent to a small metro area",
+   "6": "Noncore adjacent to a small metro with town of at least 2,500 residents",
+   "1": "Large-in a metro area with at least 1 million residents or more",
+   "10": "Noncore adjacent to micro area and does not contain a town of at least 2,500 residents",
+   "11": "Noncore not adjacent to a metro/micro area and contains a town of 2,500  or more residents",
+   "4": "Noncore adjacent to a large metro area",
+   "7": "Noncore adjacent to a small metro and does not contain a town of at least 2,500 residents",
+   "9": "Noncore adjacent to micro area and contains a town of at least 2,500 residents",
+   "3": "Micropolitan adjacent to a large metro area",
+   "12": "Noncore not adjacent to a metro/micro area and does not contain a town of at least 2,500 residents",
+   "8": "Micropolitan not adjacent to a metro area"
+  },
+  "uic1993": {
+   "2": "Small-in a metro area with fewer than 1 million residents",
+   "5": "Adjacent to a small metro area and contains a city of at least 10,000 residents",
+   "6": "Adjacent to a small metro area and does not have a city of at least 10,000 residents",
+   "8": "Not adjacent to a metro area and contains a town of 2,500- 9,999 residents",
+   "9": "Not adjacent to a metro area and does not contain a town of at least 2,500 residents",
+   "4": "Adjacent to a large metro area and does not have a city of at least 10,000 residents",
+   "7": "Not adjacent to a metro area and contains a city of at least 10,000 residents",
+   "1": "Large-in a metro area with at least 1 million residents or more",
+   "3": "Adjacent to a large metro area and contains a city of at least 10,000 residents"
+  }
+ },
+ "odd": {},
+ "sources": {
+  "https://www.ers.usda.gov/media/5768/2023-rural-urban-continuum-codes.csv": {
+   "bytes": 629322,
+   "sha256": "ec455ee2a8bc5fc8e070575ea5bee7dce46fc6037f8c3449cbf56e8b45331fa7"
+  },
+  "https://www.ers.usda.gov/media/5769/2013-rural-urban-continuum-codes.xls": {
+   "bytes": 420352,
+   "sha256": "142dbbcf4a01f7237708ee4738c75ac4f975d49dbce36b6da240b02d5e9cd8ae"
+  },
+  "https://www.ers.usda.gov/media/5770/2003-rural-urban-continuum-codes.xls": {
+   "bytes": 446976,
+   "sha256": "aecb72d93e1eb4e484f7f0d5e260d67704ef5dec2e2265a03a445aa3e0715644"
+  },
+  "https://www.ers.usda.gov/media/5773/1983-and-1993-rural-urban-continuum-codes.xls": {
+   "bytes": 348160,
+   "sha256": "266c8e5124bdae20a84bbf3f44573fc358f0bdaba96f5a5801f72cdc62df6ea2"
+  },
+  "https://www.ers.usda.gov/media/5774/1974-rural-urban-continuum-codes.xls": {
+   "bytes": 373760,
+   "sha256": "001e496e88e6c53b675ff760e6cffb7b6c4df52c79b13fa4f0755b05e3326060"
+  },
+  "https://www.ers.usda.gov/media/6182/2024-urban-influence-codes.csv": {
+   "bytes": 592557,
+   "sha256": "6d3f937652304eecb561c6191cbf516a27dc2e458650df0fc3fa985ba88de44c"
+  },
+  "https://www.ers.usda.gov/media/6183/2013-urban-influence-codes.xls": {
+   "bytes": 417280,
+   "sha256": "0303f1e25b924dfdf39127918ca2b793119ee0c24486b75a28c36b0f56a58130"
+  },
+  "https://www.ers.usda.gov/media/6184/2003-and-1993-urban-influence-codes-for-us-counties.xls": {
+   "bytes": 559616,
+   "sha256": "0d47ef7eba5c051b789d5915d8f71c68a4db1a23c506435366e7d01c9837e504"
+  },
+  "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/OAE/urbanrural/NCHSUR2023_3156.csv": {
+   "bytes": 160645,
+   "sha256": "d5daafc8b6485f1171d1e7855cab294b671632118cd89cc4cf8d488d35a2099f"
+  },
+  "https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/OAE/urbanrural/NCHSURCodes2013-Past-Version.xlsx": {
+   "bytes": 180735,
+   "sha256": "6a6bb9a4ccfcd195b1cb985343b4d1fa513cac5e33cd1b8f0fac20a3de8143f4"
+  },
+  "https://www.ers.usda.gov/media/5443/2020-rural-urban-commuting-area-codes-census-tracts.csv": {
+   "bytes": 25031067,
+   "sha256": "e056ee1bcf387e39c220f20a506801030c1105351fa8a1bb814d0a686013a8a8"
+  },
+  "https://www.ers.usda.gov/media/5438/2010-rural-urban-commuting-area-codes-revised-732019.xlsx": {
+   "bytes": 5287706,
+   "sha256": "d02a2329294db567ebf23eaa3ca5702ee531f020cee25cb5f653df99bd668c70"
+  },
+  "https://www.ers.usda.gov/media/5437/2000-rural-urban-commuting-area-codes.xls": {
+   "bytes": 9883648,
+   "sha256": "1f5c4bd91908f619a72b3d2c8c42f0411b03263eeecefe31ee93bc8353a8faa9"
+  },
+  "https://www.ers.usda.gov/media/7070/2020-far-codes-census-tracts.xlsx": {
+   "bytes": 10837870,
+   "sha256": "60a75bb0ae17f182ccff64ecf508782c2f0b71a7c8cfa1a614750593c8a81d84"
+  },
+  "https://www.ers.usda.gov/media/7084/2010-far-codes-census-tracts.xlsx": {
+   "bytes": 3601749,
+   "sha256": "180f2cea9cf845d10511cb571570eecacd58025f715de2782d826324be9eba30"
+  },
+  "https://www.ers.usda.gov/media/5444/2020-rural-urban-commuting-area-codes-zip-codes.csv": {
+   "bytes": 1775609,
+   "sha256": "b7fce586b30bc89aee4219cd06cf319c35186773250297b0a83efdedfd79b095"
+  },
+  "https://www.ers.usda.gov/media/5440/2010-rural-urban-commuting-area-codes-zip-code-file.csv": {
+   "bytes": 1563837,
+   "sha256": "7beac2abad5070bb9a8bc62ab0798aff7767e51dfc77331263709a1b3ec6bc32"
+  },
+  "https://www.ers.usda.gov/media/7072/2020-far-codes-zip-codes.xlsx": {
+   "bytes": 2922352,
+   "sha256": "4c4e8d438e43fa02192ec85c2c40a3c37fec4aa4833436bfa6344919a6ab7ecc"
+  },
+  "https://www.ers.usda.gov/media/5621/2010-far-codes-zip-codes.xlsx": {
+   "bytes": 4132878,
+   "sha256": "009a485d2d7dfb77d7cffe07ae007cf58f660f7365778f183f9b6ae38964f957"
+  },
+  "https://www.ers.usda.gov/media/5618/2000-far-codes-zip-codes.xls": {
+   "bytes": 6345216,
+   "sha256": "b491ef2e7cc5505ea469a46fcddf6a81b6bf909c17bfd78b2f1c284da04fd37d"
+  }
+ },
+ "examples": {
+  "08031": {
+   "rucc2023": 1,
+   "rucc2013": 1,
+   "rucc2003": 1,
+   "rucc1993": 0,
+   "rucc1983": 0,
+   "rucc1974": 0,
+   "uic2024": 1,
+   "uic2013": 1,
+   "uic2003": 1,
+   "uic1993": 1,
+   "nchs2023": 1,
+   "nchs2013": 1,
+   "nchs2006": 1,
+   "nchs1990": 1
+  },
+  "08031001701": null,
+  "80045": {
+   "ruca2020": [
+    1,
+    10
+   ],
+   "ruca2010": [
+    1,
+    10
+   ],
+   "far2020": 0,
+   "far2010": 0,
+   "far2000": 0
+  }
+ }
+}
