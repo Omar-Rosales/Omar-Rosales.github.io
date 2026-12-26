@@ -29,6 +29,8 @@ listing:
 include-in-header:
   - assets/identity.html
   - text: |
+      <meta name="google-site-verification" content="fU0C0ucnUXnSHi4ZKkWyeXVuak3i7cpKhSI6GHQJV8s">
+  - text: |
       <link rel="alternate" hreflang="en" href="https://omar-rosales.github.io/"><link rel="alternate" hreflang="es" href="https://omar-rosales.github.io/es/"><link rel="alternate" hreflang="x-default" href="https://omar-rosales.github.io/">
 ---
 
