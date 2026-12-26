@@ -65,6 +65,17 @@ It also reproduces a textbook example of a standardized mortality ratio to six d
 
 ::: {.job}
 ::: {.when}
+[County population finder](projects/populations.qmd#how-it-was-checked)
+:::
+::: {.what}
+### The Census Bureau's own file, for 563,400 numbers
+
+Every number by county, year, sex and age group for 2020 to 2024 equals the Census Bureau's file of county estimates, which was downloaded separately. The Hispanic population equals it in 562,723 cells, and the 677 that differ are all in Hawaii, where NCI adjusts the populations by race. The years before 2020 were not compared cell by cell.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Comorbidity calculator](projects/comorbidity.qmd#how-it-was-checked)
 :::
 ::: {.what}

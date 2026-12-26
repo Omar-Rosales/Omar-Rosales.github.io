@@ -79,7 +79,7 @@ In the example, Alder has 650 observed cases against 656 expected, and its inter
 ## Getting your table ready
 
 - Use one row for each stratum of each group. A stratum is usually an age group, and it can also combine age with sex, race or calendar period.
-- Give the observed cases and the population or person-years of the study group in every row. Keep the rows with 0 cases, because their population still contributes expected cases.
+- Give the observed cases and the population or person-years of the study group in every row. The [county population finder](../populations/index.qmd) returns them by age group for any county and period since 1990. Keep the rows with 0 cases, because their population still contributes expected cases.
 - Give the reference in one of three ways. The first is a column of reference rates. The second is two columns with the cases and the population of the reference, from which the page calculates the rates. The third is a column of expected cases that you have already calculated, in which case no population is needed.
 - Add a column for the county, cohort or period if the table holds several groups. The page returns one ratio for each.
 - The reference rates must cover the same strata, the same years and the same case definition as the observed cases.

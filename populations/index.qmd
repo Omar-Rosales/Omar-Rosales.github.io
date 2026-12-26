@@ -1,0 +1,164 @@
+---
+pagetitle: "County population finder, populations by age, sex, race and ethnicity since 1990"
+description: "Choose counties and years to get their population by age group, sex, race and Hispanic origin from the estimates that cancer registries use, ready to paste into a rate or SIR calculation. The tool is free."
+image: ../assets/img/populations-card.png
+image-alt: "County population finder, with the population of one county by age group over five years."
+html-math-method: plain
+css: [../rate-calculator/calculator.css, ../comorbidity/comorbidity.css, pop.css]
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="modulepreload" href="pop.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="../places/store.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea calcband"><div class="wrap">
+<div class="calchead">
+<h1>County population finder</h1>
+<div><p class="lede">Choose counties and years to get their population by age group, sex, race and Hispanic origin, ready to paste into a rate or SIR calculation.</p></div>
+</div>
+<noscript><p class="lede">The finder needs JavaScript, which is turned off in this browser.</p></noscript>
+
+<div class="calc" id="calc">
+<section class="sheet" aria-labelledby="h-data">
+<h2 id="h-data">Place and years</h2>
+<div class="pick">
+<p><label for="state">State</label><select id="state"></select></p>
+<p><label for="counties">Counties</label><select id="counties" multiple aria-describedby="counties-help"></select></p>
+<div class="two"><p><label for="from">From</label><select id="from"></select></p><p><label for="to">To</label><select id="to"></select></p></div>
+<p><label for="sex">Sex</label><select id="sex"><option value="both">Both sexes</option><option value="male">Male</option><option value="female">Female</option></select></p>
+<p><label for="group">Race and ethnicity</label><select id="group"></select></p>
+<p><label for="ages">Age groups</label><select id="ages"><option value="19">19 groups, with 0 and 1 to 4 apart</option><option value="18">18 groups, with 0 to 4 together</option></select></p>
+</div>
+<p class="help" id="counties-help">To choose several counties, hold Ctrl or Command while you click. On a phone, tick each one.</p>
+</section>
+
+<section class="out" id="out" aria-labelledby="h-out">
+<div class="top"><h2 id="h-out">Population</h2></div>
+<p id="sum" role="status"></p>
+<div class="notes" id="notes"></div>
+<h3 class="small">By age group</h3>
+<div class="bars" id="bars"></div>
+
+<div class="take" id="take" hidden>
+<p class="actions"><button type="button" class="btn-main" id="copy">Copy age and population</button><button type="button" class="btn-line" id="save">Download every year</button><span class="where" id="savesay" role="status">Zip file with a data dictionary</span></p>
+<div class="cite"><h3>For your methods section</h3><p id="methods"></p><button type="button" class="plainbtn" id="copymethods">Copy this text</button></div>
+</div>
+</section>
+</div>
+</div></header>
+<script type="module" src="page.js"></script>
+```
+
+## What the numbers are
+
+A cancer rate needs the number of people at risk, by age. Cancer registries in the United States take these populations from the county estimates that the [SEER Program](https://seer.cancer.gov/popdata/) of the National Cancer Institute prepares from the estimates of the Census Bureau. They are the populations inside SEER*Stat. Using the same numbers keeps a rate comparable with published cancer statistics.
+
+The finder holds the estimates for every county from 1990 to 2024, for July 1 of each year, by sex, by 19 age groups and by six groups of race and Hispanic origin. When you choose more than one year, the result is the sum over the years, which is the number of person-years that a rate over several years needs.
+
+Paste the result next to your case counts in the [rate calculator](../rate-calculator/index.qmd) for an age-adjusted rate, or in the [SIR calculator](../sir-calculator/index.qmd) for a standardized incidence ratio.
+
+## Race and Hispanic origin
+
+NCI’s file uses bridged races, which assign people who reported more than one race to one of four groups, so that the years before and after the census of 2000 can be compared. Hispanic origin is recorded apart from race. The finder offers the grouping that cancer statistics use most often.
+
+| Group | Who is counted |
+|---|---|
+| All races and ethnicities | Everyone |
+| White, not Hispanic | White people who are not Hispanic |
+| Black, not Hispanic | Black people who are not Hispanic |
+| American Indian or Alaska Native, not Hispanic | American Indian and Alaska Native people who are not Hispanic |
+| Asian or Pacific Islander, not Hispanic | Asian and Pacific Islander people who are not Hispanic |
+| Hispanic, of any race | Hispanic people of every race |
+
+: {.striped}
+
+The five groups below the first add up to everyone, in every county, year, sex and age group.
+
+## Counties that changed {#counties-that-changed}
+
+NCI keeps some counties together or apart in ways that differ from today’s map, so that their populations match the cancer cases of the same years.
+
+- **Colorado.** Broomfield County was formed in 2001 from parts of Adams, Boulder, Jefferson and Weld Counties. Through 2001 the file has these four counties in their earlier boundaries, and Broomfield has numbers from 2002 on. The finder joins the two periods under the usual county codes.
+- **Hawaii.** The file has the whole state as one area through 1999 and the counties from 2000 on. Choose all of Hawaii for the earlier years.
+- **Alaska.** Several boroughs and census areas are combined in the years before their boundaries changed, and the list of counties names each combination with its years.
+- **Arizona.** La Paz and Yuma Counties are one area from 1990 to 1993.
+- **Connecticut.** The file keeps the eight counties in all years, including the years since the Census Bureau replaced them with planning regions.
+- **Virginia.** The cities of Bedford, Clifton Forge and South Boston are counted with the counties that absorbed them.
+
+When you choose a whole state, the finder adds up every area of the state, so the total is complete in all years.
+
+## What it cannot tell you
+
+- **Estimates are not counts.** Only the census years rest on a count. The other years are estimates, and those of small counties and of small groups within a county can be off by several percent.
+- **The numbers are revised.** NCI replaces the whole series when the Census Bureau issues a new vintage. The finder holds the release of February 2026, and a rate computed with it can differ slightly from one computed with an earlier release.
+- **Hawaii differs by race.** NCI adjusts the populations of Hawaii by race, following a recommendation of the epidemiology program of Hawaii’s cancer research center, so they do not equal those of the Census Bureau. The totals of all races are the same.
+- **The oldest group is open.** People of 85 and over are one group. NCI publishes files with single years of age and with a group for 90 and over, which the finder does not hold.
+- **Years before 1990 are not included.** NCI has populations since 1969 for three race groups without Hispanic origin.
+- **The file also holds a row for people displaced by the hurricanes of 2005.** It belongs to no county and is left out here.
+
+## I can fit this to your data {#adapt}
+
+The page returns one population at a time. For a study, I can adapt it in the following ways.
+
+- **Every county and period in one run.** Populations for a list of counties, catchment areas or regions, joined to your case counts.
+- **Rates and ratios with the populations built in.** Age-adjusted rates, standardized incidence ratios and trends for every county of a state.
+- **Smaller areas.** Populations of census tracts and ZIP code areas from the census and the American Community Survey.
+- **Single years of age**, or other age groups.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=County%20population%20finder) with a brief description of your study. Please leave patient data out of the message.
+
+## The same thing in Python {#python}
+
+The Python version reads the same files as the page and returns the same numbers.
+
+```python
+from county_populations import population
+
+# Person-years by age group for Denver County, 2018 to 2022
+population(["08031"], 2018, 2022)
+
+# Hispanic women in three counties, one row for each county, year and age group
+population(["08001", "08005", "08031"], 2010, 2019, sex="female", group="hisp", by=["county", "year"])
+```
+
+<details class="code">
+<summary>Show the whole module</summary>
+
+```{.python filename="county_populations.py"}
+{{< include county_populations.py >}}
+```
+
+</details>
+
+<details class="dictionary"><summary>See the data dictionary of the download</summary><dl id="dictionary"></dl></details>
+
+## How it was checked
+
+- For 2020 to 2024, every one of 563,400 numbers by county, year, sex and age group equals the Census Bureau’s own file of county estimates by age and sex, which was downloaded separately. The Hispanic population equals it in 562,723 of those cells, and the 677 cells that differ are all in Hawaii, where NCI adjusts the populations by race.
+- The five groups of race and Hispanic origin add up to the total in every county, year, sex and age group.
+- The page and the Python version return the same numbers for 600 random selections of counties, years, sex and group.
+
+The years before 2020 were not compared with a second source cell by cell, because NCI’s intercensal estimates differ by design from those that the Census Bureau published. This is an independent tool and not a product of the National Cancer Institute or the Census Bureau.
+
+## Data and credit {#data-and-credit}
+
+The populations come from the U.S. county population data of the [SEER Program](https://seer.cancer.gov/popdata/) of the National Cancer Institute, 1990 to 2024, with 19 age groups, in the version adjusted for the population shifts after Hurricanes Katrina and Rita, released in February 2026. NCI derives them from the Vintage 2024 estimates of the U.S. Census Bureau. The estimates for 2010 to 2019 are the intercensal estimates that Woods & Poole Economics produced for NCI. Please cite the SEER Program when you use the numbers.
+
+## Cite this tool {#cite}
+
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the source of the populations, which is named under [Data and credit](#data-and-credit).
+
+You may use, modify and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), which requires that you keep the copyright notice.
+
+```{=html}
+<div class="citing" data-title="County population finder" data-path="populations/" data-year="2026" data-key="rosales-county-populations">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. County population finder. 2026. https://omar-rosales.github.io/populations/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the county population finder used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

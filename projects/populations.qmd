@@ -1,0 +1,51 @@
+---
+title: "County population finder"
+pagetitle: "County population finder, how it was made"
+short: "County population finder"
+description: "A free web tool, with a matching Python version, that returns the population of any U.S. counties by age group, sex, race and Hispanic origin since 1990, from the estimates that cancer registries use."
+order: 0.055
+tool: true
+still: "../assets/img/populations.webp"
+still-alt: "The population of Denver County, Colorado, by age group from 2018 to 2022, as the county population finder shows it."
+live: "populations/index.html"
+live-label: "Open the population finder"
+image: ../assets/img/populations-card.png
+image-alt: "County population finder, with the population of one county by age group over five years."
+place: "United States"
+number: "563,400"
+number-label: "numbers by county, year, sex and age that equal the Census Bureau’s own file"
+themes: [Registries, Informatics]
+data: "U.S. county population estimates of NCI’s SEER Program, 1990 to 2024"
+methods: "Person-years by age group, bridged-race populations, handling of counties whose boundaries changed, compact binary files for the browser"
+tools: "Python, NumPy, pandas, JavaScript, GitHub Actions"
+---
+
+## Why it is useful
+
+Every cancer rate has a population in its denominator, and finding the right one takes longer than computing the rate. The populations that cancer registries use come from the SEER Program of the National Cancer Institute as one text file with 22 million lines of fixed width. Most analysts reach them through SEER*Stat or write a program to read the file.
+
+With this tool, you choose the counties and the years and receive the population by age group, ready to paste next to your case counts.
+
+## What it does
+
+- Returns the population of one county, several counties or a whole state, for any years from 1990 to 2024.
+- Adds up several years as person-years, which a rate over a period needs.
+- Separates the sexes and six groups of race and Hispanic origin.
+- Gives 19 age groups, or 18 with the youngest two together.
+- Joins the Colorado counties across the formation of Broomfield County, and explains the other counties that NCI combines.
+- Offers the selection as a file with every year, with a data dictionary and a paragraph for your methods section.
+
+## How it works
+
+A job on GitHub downloads NCI’s file and adds up its lines by county, year, sex, age and group. It writes the result as one small file for each state and group, in which every number is stored as its difference from the year before. The 22 million lines become 16 megabytes, and the page loads only the state that you choose.
+
+The same job downloads the Census Bureau’s county estimates and compares them with the result, number by number. The Python version reads the same files as the page. The [code is available](../populations/index.qmd#python) on the finder’s page.
+
+## How it was checked
+
+- For 2020 to 2024, every one of 563,400 numbers by county, year, sex and age group equals the Census Bureau’s own file of county estimates by age and sex.
+- The Hispanic population equals it in 562,723 of those cells. The 677 cells that differ are all in Hawaii, where NCI adjusts the populations by race.
+- The five groups of race and Hispanic origin add up to the total in every cell that the tests sample.
+- The page and the Python version return the same numbers for 600 random selections.
+
+The years before 2020 were not compared with a second source cell by cell. This is an independent project and not a product of the National Cancer Institute or the Census Bureau.

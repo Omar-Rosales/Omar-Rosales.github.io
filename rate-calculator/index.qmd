@@ -86,6 +86,7 @@ In the example, Chestnut has the highest crude rate. After age adjustment it has
 
 - Use one row for each age group, with the cases and the population. Add a column for the county, sex or year if you have several groups.
 - Keep the rows with 0 cases, because those people still count in the population.
+- If you need the populations, the [county population finder](../populations/index.qmd) returns them by age group for any U.S. county and period since 1990.
 - To combine years, omit the year column, and the rows for the same group and age will be added together.
 - Any age groups work with the U.S. and WHO standards, such as 45-49, 18-64 or 65+. If some ages are omitted, the rate covers only the ages provided.
 - If a place has no residents in an age group, the rate at that age counts as 0 and lowers the total. The page reports this when it happens. To avoid it, combine those ages with the preceding group.

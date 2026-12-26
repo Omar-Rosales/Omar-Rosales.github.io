@@ -10,6 +10,7 @@ project:
     - "projects/*.ipynb"
     - "rate-calculator/index.qmd"
     - "sir-calculator/index.qmd"
+    - "populations/index.qmd"
     - "comorbidity/index.qmd"
     - "lung-screening/index.qmd"
     - "trend-charts/index.qmd"
@@ -42,6 +43,9 @@ project:
     - dashboards/*.html
     - rate-calculator/*.js
     - sir-calculator/*.js
+    - populations/*.js
+    - populations/county_populations.py
+    - populations/data/**
     - comorbidity/*.js
     - comorbidity/comorbidity.py
     - lung-screening/*.js
