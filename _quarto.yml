@@ -11,6 +11,7 @@ project:
     - "rate-calculator/index.qmd"
     - "sir-calculator/index.qmd"
     - "comorbidity/index.qmd"
+    - "lung-screening/index.qmd"
     - "trend-charts/index.qmd"
     - "flu-forecast/index.qmd"
     - "covid-forecast/index.qmd"
@@ -41,6 +42,8 @@ project:
     - sir-calculator/*.js
     - comorbidity/*.js
     - comorbidity/comorbidity.py
+    - lung-screening/*.js
+    - lung-screening/lung_screening.py
     - trend-charts/*.js
     - flu-forecast/*.js
     - flu-forecast/data/*.json

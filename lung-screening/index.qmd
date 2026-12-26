@@ -1,0 +1,192 @@
+---
+pagetitle: "Lung cancer screening eligibility checker, USPSTF, Medicare and ACS criteria"
+description: "Paste ages and smoking histories to see who meets the lung cancer screening criteria of the USPSTF, Medicare and the American Cancer Society, with pack-years calculated for you. The tool is free, and your data stays in your browser."
+image: ../assets/img/lung-screening-card.png
+image-alt: "Lung screening eligibility checker, with the number of eight example people who meet each of six sets of criteria."
+html-math-method: plain
+css: [../rate-calculator/calculator.css, ../comorbidity/comorbidity.css, lung.css]
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+      <link rel="modulepreload" href="rules.js"><link rel="modulepreload" href="table.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="view.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea calcband"><div class="wrap">
+<div class="calchead">
+<h1>Lung screening eligibility checker</h1>
+<div><p class="lede">Paste ages and smoking histories to see who meets the lung cancer screening criteria of the USPSTF, Medicare and the American Cancer Society.</p></div>
+</div>
+<noscript><p class="lede">The checker needs JavaScript, which is turned off in this browser.</p></noscript>
+
+<div class="calc" id="calc">
+<section class="sheet" aria-labelledby="h-data">
+<h2 id="h-data">Your table</h2>
+<div class="say" id="say" role="status"><!--say--><p>This example has 8 fictional people. I read person as the person, age as the age, smoking_status as the smoking status, cigarettes_per_day as the cigarettes a day, years_smoked as the years smoked and years_since_quit as the years since quitting.</p><p>4 smoke, 3 have quit and 1 never smoked.</p><p>Paste your own table to replace it.</p><!--/say--></div>
+
+<div class="ways">
+<button type="button" class="first" id="topaste" aria-expanded="false" aria-controls="drawer">Paste a table</button>
+<button type="button" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden aria-label="CSV file">
+<button type="button" id="example">Show the example</button>
+</div>
+<div class="paste" id="drawer" hidden>
+<label for="paste">Paste the cells here</label>
+<textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="person&#9;age&#9;smoking_status&#9;cigarettes_per_day&#9;years_smoked&#9;years_since_quit&#10;A&#9;62&#9;current&#9;20&#9;40&#9;&#10;B&#9;52&#9;former&#9;20&#9;22&#9;5"></textarea>
+<p class="help" id="paste-help">One row for each person, with a first line that names the columns. The table needs the age and either pack-years or the cigarettes a day with the years smoked. Smoking status and years since quitting are needed for the criteria that limit the time since quitting.</p>
+</div>
+<p class="help">Nothing is uploaded, and this page is not able to send data anywhere. For protected health information, run the <a href="#python">Python version</a> inside your own secure environment.</p>
+</section>
+
+<section class="out" id="out" aria-labelledby="h-out">
+<div class="top"><h2 id="h-out">Results</h2></div>
+<p class="setline" id="setline"><!--setline-->A pack-year is 20 cigarettes a day for one year. Ages count in completed years. A person who quit exactly 15 years ago is still within the limit.<!--/setline--></p>
+<details class="settings" id="settings"><summary>Change the settings</summary>
+<div class="fields">
+<p><label for="o-within">A person who quit exactly 15 years ago</label><select id="o-within"><option value="yes">Is still within the limit</option><option value="no">Is past the limit</option></select></p>
+<p id="weightbox" hidden><label><input type="checkbox" id="o-weights" checked> Weight the percentages with the weight column</label></p>
+</div></details>
+
+<p id="sum" role="status"><!--sum-->Of 8 people, 4 are eligible under the 2021 criteria of the USPSTF, which is 50%. Medicare’s criteria of 2022 cover 3, and those of the American Cancer Society of 2023 cover 5.<!--/sum--></p>
+<div class="notes" id="notes"></div>
+<h3 class="small">People who meet each set of criteria</h3>
+<div class="bars" id="rules"><!--rules--><ul><li><span>USPSTF 2021</span><b><i style="width:50%"></i></b><em>4</em><small>50%</small></li><li><span>Medicare 2022</span><b><i style="width:37.5%"></i></b><em>3</em><small>38%</small></li><li><span>ACS 2023</span><b><i style="width:62.5%"></i></b><em>5</em><small>63%</small></li></ul><p class="earlier">Earlier criteria</p><ul><li><span>USPSTF 2013</span><b><i style="width:25%"></i></b><em>2</em><small>25%</small></li><li><span>Medicare 2015</span><b><i style="width:25%"></i></b><em>2</em><small>25%</small></li><li><span>ACS 2013</span><b><i style="width:25%"></i></b><em>2</em><small>25%</small></li></ul><!--/rules--></div>
+<p id="changes"><!--changes-->The 2021 criteria of the USPSTF add 2 people to its criteria of 2013. The criteria of the American Cancer Society of 2023 add 1 person to those of the USPSTF of 2021, because they have no limit on the years since quitting.<!--/changes--></p>
+<h3 class="small"><label for="o-rule">Why people do not meet the criteria of</label> <select id="o-rule"><option value="uspstf_2021">USPSTF 2021</option><option value="cms_2022">Medicare 2022</option><option value="acs_2023">ACS 2023</option><option value="uspstf_2013">USPSTF 2013</option><option value="cms_2015">Medicare 2015</option><option value="acs_2013">ACS 2013</option></select></h3>
+<div class="bars" id="reasons"><!--reasons--><ul><li><span>Younger than 50</span><b><i style="width:100%"></i></b><em>1</em><small>25%</small></li><li><span>Never smoked</span><b><i style="width:100%"></i></b><em>1</em><small>25%</small></li><li><span>Fewer than 20 pack-years</span><b><i style="width:100%"></i></b><em>1</em><small>25%</small></li><li><span>Quit more than 15 years ago</span><b><i style="width:100%"></i></b><em>1</em><small>25%</small></li></ul><!--/reasons--></div>
+<h3 class="small">Each person under the current criteria</h3>
+<div class="people" id="people"><!--people--><table><thead><tr><th scope="col">Person</th><th scope="col">Age</th><th scope="col">Smoking</th><th scope="col">Pack-years</th><th scope="col">Years since quitting</th><th scope="col" class="on">USPSTF 2021</th><th scope="col" class="on">Medicare 2022</th><th scope="col" class="on">ACS 2023</th></tr></thead><tbody><tr><th scope="row">A</th><td>62</td><td>Smokes</td><td>40</td><td></td><td class="on">Yes</td><td class="on">Yes</td><td class="on">Yes</td></tr><tr><th scope="row">B</th><td>52</td><td>Quit</td><td>22</td><td>5</td><td class="on">Yes</td><td class="on">Yes</td><td class="on">Yes</td></tr><tr><th scope="row">C</th><td>67</td><td>Quit</td><td>45</td><td>20</td><td class="">No</td><td class="">No</td><td class="on">Yes</td></tr><tr><th scope="row">D</th><td>79</td><td>Smokes</td><td>25</td><td></td><td class="on">Yes</td><td class="">No</td><td class="on">Yes</td></tr><tr><th scope="row">E</th><td>58</td><td>Never smoked</td><td>0</td><td></td><td class="">No</td><td class="">No</td><td class="">No</td></tr><tr><th scope="row">F</th><td>48</td><td>Smokes</td><td>60</td><td></td><td class="">No</td><td class="">No</td><td class="">No</td></tr><tr><th scope="row">G</th><td>70</td><td>Quit</td><td>18.75</td><td>10</td><td class="">No</td><td class="">No</td><td class="">No</td></tr><tr><th scope="row">H</th><td>56</td><td>Smokes</td><td>37.5</td><td></td><td class="on">Yes</td><td class="on">Yes</td><td class="on">Yes</td></tr></tbody></table><!--/people--></div>
+
+<div class="take" id="take">
+<p class="actions"><button type="button" class="btn-main" id="save">Download all columns</button><button type="button" class="btn-line" id="copy">Copy the summary</button><span class="where" id="savesay" role="status">Zip file with a data dictionary</span></p>
+<div class="cite"><h3>For your methods section</h3><p id="methods"><!--methods-->Eligibility for lung cancer screening with low-dose computed tomography was determined from age, pack-years and years since quitting. Pack-years of cigarette smoking were calculated as packs smoked per day multiplied by years smoked, with 20 cigarettes to a pack. We applied the criteria of the U.S. Preventive Services Task Force of 2021 (ages 50 to 80, at least 20 pack-years, currently smoking or quit within the past 15 years) and of 2013 (ages 55 to 80, at least 30 pack-years, the same limit on quitting), the Medicare coverage criteria of 2022 (ages 50 to 77, otherwise as the Task Force in 2021) and of 2015 (ages 55 to 77, otherwise as the Task Force in 2013), and the criteria of the American Cancer Society of 2023 (ages 50 to 80, at least 20 pack-years, with no limit on years since quitting) and of 2013 (ages 55 to 74, at least 30 pack-years, quit within 15 years). Ages were counted in completed years, and a person who had quit exactly 15 years earlier was counted as within the limit. People whose eligibility could not be determined were left out of the denominator. The criteria on symptoms, health status and shared decision-making were not assessed. Calculations used the lung screening eligibility checker of Rosales (https://omar-rosales.github.io/lung-screening/).<!--/methods--></p><button type="button" class="plainbtn" id="copymethods">Copy this text</button></div>
+</div>
+<p class="sr" id="live" role="status"></p>
+</section>
+</div>
+</div></header>
+<script type="module" src="page.js"></script>
+```
+
+## What the criteria are
+
+Lung cancer screening with low-dose computed tomography is recommended for people at high risk because of their age and their history of cigarette smoking. Three organizations set the criteria that studies and programs in the United States use most often, and each of them has revised its criteria once. The checker applies all six versions to the same people, so that a study can report how eligibility changes from one version to the next.
+
+| Criteria | Ages | Pack-years | Years since quitting |
+|---|---|---|---|
+| U.S. Preventive Services Task Force, 2021 | 50 to 80 | 20 or more | 15 or fewer |
+| Medicare coverage, since February 10, 2022 | 50 to 77 | 20 or more | 15 or fewer |
+| American Cancer Society, 2023 | 50 to 80 | 20 or more | No limit |
+| U.S. Preventive Services Task Force, 2013 | 55 to 80 | 30 or more | 15 or fewer |
+| Medicare coverage, February 5, 2015 to February 9, 2022 | 55 to 77 | 30 or more | 15 or fewer |
+| American Cancer Society, 2013 | 55 to 74 | 30 or more | 15 or fewer |
+
+: {.striped}
+
+A pack-year is one pack of 20 cigarettes a day for one year. A person who smoked 30 cigarettes a day for 20 years has 30 pack-years, and so does a person who smoked 10 cigarettes a day for 60 years.
+
+In the example, person C smoked 45 pack-years and quit 20 years ago. C meets only the criteria of the American Cancer Society of 2023, which removed the limit on the years since quitting. Person D is 79 years old and meets the criteria of the Task Force but is older than Medicare covers.
+
+The checker is meant for research and program planning, such as estimating how many people in a survey, a registry or a clinic panel meet each set of criteria. It is not medical advice. Whether a person should be screened is a decision for that person and a clinician.
+
+## Getting your table ready
+
+- Use one row for each person, with a first line that names the columns.
+- Give the age in years. The criteria use completed years, so an age of 80.9 counts as 80.
+- Give the smoking history in one of three ways. The first is a column of pack-years. The second is the cigarettes or packs smoked a day together with the years smoked. The third is the cigarettes or packs a day together with the age at starting and, for people who quit, the age at quitting.
+- Give the smoking status as current, former or never. The page also reads the codes 1 to 4 of the national health surveys, where 1 and 2 are people who smoke every day or some days, 3 is former and 4 is never.
+- Give the years since quitting for people who quit, or their age at quitting.
+- Add a weight column for survey data. The percentages are then weighted, and the counts stay as they are.
+
+The page identifies the columns from their names, such as age, smoking_status, pack_years, cigarettes_per_day, years_smoked, age_started, age_quit and years_since_quit. It tells you how it read each column and how many people it placed in each smoking status, so that you can confirm it understood the table. Survey codes for refused or not known, such as 777 or 999, must be made empty before pasting, because the page would read them as numbers.
+
+## How a person is judged
+
+The page first completes what is known about each person. A person who never smoked has 0 pack-years. Without a column of pack-years, the page multiplies the packs smoked a day by the years smoked, and it takes the years smoked from the ages at starting and quitting when the table has no such column. For a person who quit, the years since quitting are the age minus the age at quitting when they are not given.
+
+Each set of criteria then has three conditions, which are the age range, the least number of pack-years and the most years since quitting. A person is eligible when all conditions hold, and not eligible as soon as one fails. When a value is missing, the page still answers if the other values settle the question. A person of 45 is not eligible under any criteria, whatever the smoking history. When the missing value could change the answer, the answer is unknown, and the download names what is missing.
+
+The percentages leave out the people whose answer is unknown. The settings hold one choice that the sources leave open. The Task Force recommends screening for people who quit within the past 15 years and says that screening stops once a person has not smoked for 15 years. For data in whole years the two phrases disagree at exactly 15, so you can count such a person as within the limit, which is the default, or as past it.
+
+## What it cannot tell you
+
+- **It does not assess the other conditions of the criteria.** All three organizations require that the person has no symptoms of lung cancer. The Task Force and the American Cancer Society advise against screening people whose health limits their life expectancy or their ability to have surgery. Medicare also requires an order and a visit for counseling and shared decision-making before the first screening.
+- **It counts cigarettes only.** The criteria are written for cigarette smoking. Cigars, pipes, electronic cigarettes and secondhand smoke are outside them.
+- **Self-reported histories are imprecise.** People round the number of cigarettes and the years, and smoking intensity changes over a lifetime. A person near 20 pack-years can fall on either side.
+- **Pack-year limits do not fit all groups equally.** In the Southern Community Cohort Study, 32% of the African American smokers who developed lung cancer had met the 2013 criteria of the Task Force, compared with 56% of the white smokers, mainly because they had smoked fewer pack-years ([Aldrich and colleagues, 2019](https://doi.org/10.1001/jamaoncol.2019.1402)). The checker applies the criteria as written.
+- **Weighted percentages have no confidence intervals here.** An interval from survey data needs the strata and sampling units of the survey design, which the page does not read. Use survey software for the intervals.
+- **Criteria change.** The table above gives the versions that the page knows. Check the sources for newer ones before you rely on the answers.
+
+## I can fit this to your data {#adapt}
+
+The page is designed for a single pasted table. For larger needs, I can adapt it to your study or your program in the following ways.
+
+- **Survey data with its design.** Weighted estimates with confidence intervals from the Behavioral Risk Factor Surveillance System or the National Health Interview Survey, by state, county group or demographic group.
+- **Electronic health records.** Smoking histories that are recorded as free text or at several visits, with rules for choosing among conflicting entries.
+- **Risk models.** Eligibility by a risk prediction model beside the criteria, for comparison.
+- **Your catchment area.** Estimates of the eligible population of a cancer center’s catchment area, with maps.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Lung%20screening%20eligibility%20checker) with a brief description of your study. Please leave patient data out of the message.
+
+## The same thing in Python {#python}
+
+The page has a matching Python version that works on a pandas table and returns the same answers. Use it for protected health information, inside your own secure environment.
+
+```python
+import pandas as pd
+from lung_screening import eligibility, summary
+
+# The table has the columns age, smoking_status, cigarettes_per_day, years_smoked and years_since_quit
+people = pd.read_csv("people.csv")
+result = eligibility(people, age="age", status="smoking_status", cigarettes_per_day="cigarettes_per_day",
+                     years_smoked="years_smoked", years_since_quit="years_since_quit")
+summary(result)
+```
+
+<details class="code">
+<summary>Show the whole module</summary>
+
+```{.python filename="lung_screening.py"}
+{{< include lung_screening.py >}}
+```
+
+</details>
+
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+
+## How it was checked
+
+- Each of the six sets of criteria was entered from its source, and 28 boundary cases confirm the limits, such as ages 49, 50, 80 and 81, 19.9 and 20 pack-years, and 15 and 15.5 years since quitting.
+- The page and the Python version give the same 18,000 answers for 3,000 made-up people with missing values, under both readings of the 15-year limit.
+- The criteria are the text of the guidelines, so there is no outside data set to compare with. The checks show that the page applies the text consistently. The checker has not been compared with any electronic health record or registry.
+
+This is an independent tool and not a product of the U.S. Preventive Services Task Force, the Centers for Medicare & Medicaid Services or the American Cancer Society.
+
+## Sources
+
+::: {.sources}
+- US Preventive Services Task Force. [Screening for lung cancer: US Preventive Services Task Force recommendation statement](https://doi.org/10.1001/jama.2021.1117). *JAMA.* 2021;325(10):962-970. The [statement on the Task Force’s site](https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening) also describes the criteria of 2013.
+- Moyer VA, U.S. Preventive Services Task Force. [Screening for lung cancer: U.S. Preventive Services Task Force recommendation statement](https://doi.org/10.7326/M13-2771). *Ann Intern Med.* 2014;160(5):330-338.
+- Centers for Medicare & Medicaid Services. [National Coverage Determination 210.14, Lung Cancer Screening with Low Dose Computed Tomography](https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?NCDId=364). Effective February 10, 2022.
+- Centers for Medicare & Medicaid Services. [National coverage determination for screening for lung cancer with low dose computed tomography](https://www.cms.gov/newsroom/press-releases/national-coverage-determination-ncd-screening-lung-cancer-low-dose-computed-tomography-ldct). Press release, February 5, 2015.
+- Wolf AMD, Oeffinger KC, Shih TY, et al. [Screening for lung cancer: 2023 guideline update from the American Cancer Society](https://doi.org/10.3322/caac.21811). *CA Cancer J Clin.* 2024;74(1):50-81.
+- Wender R, Fontham ETH, Barrera E, et al. [American Cancer Society lung cancer screening guidelines](https://doi.org/10.3322/caac.21172). *CA Cancer J Clin.* 2013;63(2):107-117.
+- Aldrich MC, Mercaldo SF, Sandler KL, Blot WJ, Grogan EL, Blume JD. [Evaluation of USPSTF lung cancer screening guidelines among African American adult smokers](https://doi.org/10.1001/jamaoncol.2019.1402). *JAMA Oncol.* 2019;5(9):1318-1324.
+:::
+
+## Cite this tool {#cite}
+
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the criteria that you report, which are listed under [Sources](#sources).
+
+You may use, modify and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), which requires that you keep the copyright notice.
+
+```{=html}
+<div class="citing" data-title="Lung screening eligibility checker" data-path="lung-screening/" data-year="2026" data-key="rosales-lung-screening">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Lung screening eligibility checker. 2026. https://omar-rosales.github.io/lung-screening/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the lung screening eligibility checker used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

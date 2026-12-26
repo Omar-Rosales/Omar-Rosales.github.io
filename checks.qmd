@@ -76,6 +76,17 @@ Both versions agree on the NCI index, the Charlson score and all 16 conditions f
 
 ::: {.job}
 ::: {.when}
+[Lung screening eligibility checker](projects/lung-screening.qmd#how-it-was-checked)
+:::
+::: {.what}
+### The wording of six sets of criteria, at 28 boundary cases
+
+Each age limit, pack-year limit and quitting limit of the USPSTF, Medicare and the American Cancer Society is tested on both sides. The page and the Python version give the same 18,000 answers for 3,000 made-up people with missing values. The criteria are the text of the guidelines, so there is no outside data set to compare with.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Exposure linker](projects/exposures.qmd#how-it-was-checked)
 :::
 ::: {.what}

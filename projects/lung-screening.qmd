@@ -1,0 +1,51 @@
+---
+title: "Lung screening eligibility checker"
+pagetitle: "Lung screening eligibility checker, how it was made"
+short: "Lung screening checker"
+description: "A free web tool, with a matching Python version, that applies the lung cancer screening criteria of the USPSTF, Medicare and the American Cancer Society to ages and smoking histories."
+order: 0.07
+tool: true
+still: "../assets/img/lung-screening.webp"
+still-alt: "The results of the lung screening eligibility checker for eight example people, with the number who meet each set of criteria and the reasons why the others do not."
+live: "lung-screening/index.html"
+live-label: "Open the eligibility checker"
+image: ../assets/img/lung-screening-card.png
+image-alt: "Lung screening eligibility checker, with the number of eight example people who meet each of six sets of criteria."
+place: "Any survey, registry or clinic panel"
+number: "6"
+number-label: "sets of screening criteria applied to the same people, from 2013 to 2023"
+themes: [Informatics, Clinical data]
+data: "Ages and smoking histories that you bring"
+methods: "Eligibility criteria of the USPSTF, Medicare and the American Cancer Society, pack-year calculation, three-valued logic for missing data, survey weights"
+tools: "Python, pandas, JavaScript"
+---
+
+## Why it is useful
+
+Studies of lung cancer screening begin by deciding who is eligible. The criteria have changed twice since 2013, and three organizations publish their own versions, so the same cohort has a different eligible population under each one. Researchers usually code the rules again for every study, and the decisions about missing smoking histories and about the 15-year limit on quitting are rarely written down.
+
+With this tool, you paste one row for each person and receive the answer under all six versions, with the reasons for each person and the number that each revision adds.
+
+## What it does
+
+- Reads a table from Excel or a survey file and identifies the columns from their names.
+- Calculates pack-years from the cigarettes or packs smoked a day and the years smoked, or from the ages at starting and quitting.
+- Applies the criteria of the U.S. Preventive Services Task Force of 2013 and 2021, of Medicare’s coverage determination of 2015 and 2022, and of the American Cancer Society of 2013 and 2023.
+- Gives the reasons why a person is not eligible, such as age, pack-years or the years since quitting, and counts them for the whole table.
+- Answers unknown only when a missing value could change the answer, and names what is missing.
+- Weights the percentages when the table has survey weights.
+- Returns every answer as a file with a data dictionary, and a paragraph for your methods section.
+
+## How it works
+
+The page performs all calculations in the browser and uses no external libraries. Its content security policy forbids every network connection, so the page is not able to send the table anywhere.
+
+The Python version has the same rules for pandas tables and is meant for protected health information inside a secure environment. Automated tests keep the two consistent. The [code is available](../lung-screening/index.qmd#python) on the checker’s page.
+
+## How it was checked
+
+- Each of the six sets of criteria was entered from its source, and 28 boundary cases confirm the limits on age, pack-years and years since quitting.
+- The page and the Python version give the same 18,000 answers for 3,000 made-up people with missing values, under both readings of the 15-year limit.
+- The criteria are the text of the guidelines, so there is no outside data set to compare with. The checker has not been compared with any electronic health record or registry.
+
+This is an independent project and not a product of the U.S. Preventive Services Task Force, the Centers for Medicare & Medicaid Services or the American Cancer Society. It is meant for research and program planning and is not medical advice.
