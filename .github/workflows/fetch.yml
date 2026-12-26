@@ -1,0 +1,53 @@
+# Downloads public data files for tools that are being built, and saves what the scripts make of them to this branch.
+# It runs when a file under fetch/ changes on this branch. This branch holds nothing else, so the job cannot reach
+# the website, its other jobs or their secrets. A tool goes to the main branch only after it has passed its checks.
+name: Fetch data for a new tool
+
+on:
+  push:
+    branches: [new-tools]
+    paths: ["fetch/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # The download steps get no access to the repository: the token is only used by the last step
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the steps of each folder that changed
+        run: |
+          folders=$(git diff --name-only HEAD~1 HEAD -- fetch 2>/dev/null | cut -d/ -f2 | sort -u || true)
+          [ -n "$folders" ] || folders=$(ls fetch)
+          for folder in $folders; do
+            [ -f "fetch/$folder/steps.sh" ] || continue
+            echo "::group::$folder"
+            (cd "fetch/$folder" && bash -e steps.sh)
+            echo "::endgroup::"
+          done
+
+      - name: Save what they made
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A fetch
+          if git diff --cached --quiet; then echo "Nothing new to save."; exit 0; fi
+          git commit --quiet -m "Save the files that the fetch steps made"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push --quiet origin HEAD:new-tools
