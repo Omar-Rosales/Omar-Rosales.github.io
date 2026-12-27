@@ -1,65 +1,81 @@
-# A first look at the data tables that CDC publishes with its U.S. Cancer Statistics Data Visualizations tool:
-# which releases exist, which files each one holds, and which columns and values the files by state and by county have.
-# CDC says that the tables may be reproduced or copied without permission and asks for a citation.
+# The data tables that CDC publishes with its U.S. Cancer Statistics Data Visualizations tool, cut down to what a cancer atlas
+# needs: rates by county for every five-year period that CDC has released (all races), rates by state and year, and the
+# national rates. CDC says that the tables are in the public domain and may be reproduced or copied without permission,
+# for statistical reporting and analysis only, and it asks for a citation.
 python - <<'PY'
-import csv, io, pathlib, re, sys, time, urllib.request, zipfile
+import csv, gzip, io, pathlib, re, time, urllib.request, zipfile
 A = {"User-Agent": "omar-rosales.github.io research tools (https://omar-rosales.github.io)"}
-PAGE = "https://www.cdc.gov/united-states-cancer-statistics/dataviz/data-tables.html"
-look = pathlib.Path("look"); look.mkdir(exist_ok=True)
-def get(url, timeout=600):
+BASE = "https://www.cdc.gov/cancer/uscs/"
+COUNTY = ["USCS_1999_2015_ASCII", "USCS-1999-2016-ASCII", "USCS-1999-2017-ASCII", "USCS-1999-2018-ASCII", "USCS-1999-2019-ASCII", "USCS-1999-2020-ASCII",
+          "USCS-1999-2021-ASCII", "USCS-1999-2022-ASCII", "USCS-1999-2023-ASCII"]
+NEWEST = COUNTY[-1]
+look, data = pathlib.Path("look"), pathlib.Path("data")
+look.mkdir(exist_ok=True); data.mkdir(exist_ok=True)
+def get(url, timeout=900):
     time.sleep(1)
     with urllib.request.urlopen(urllib.request.Request(url, headers=A), timeout=timeout) as a:
         return a.read()
-problems = []
-try:
-    page = get(PAGE).decode("utf-8", "replace")
-    links = sorted(set(re.findall(r'href="([^"]+\.zip)"', page)))
-except Exception as e:
-    links, page = [], ""
-    problems.append(f"the page of data tables: {e!r}")
-(look / "links.txt").write_text("\n".join(links) + "\n")
-# the words of the page around its terms of use
-words = re.sub(r"\s+", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>|<[^>]+>", " ", page))
-(look / "page-words.txt").write_text(words[:20000] + "\n")
-wanted = [l if l.startswith("http") else "https://www.cdc.gov" + l for l in links if re.search(r"ASCII", l, re.I)]
-for extra in ["https://www.cdc.gov/cancer/uscs/USCS-1999-2023-ASCII.zip", "https://www.cdc.gov/cancer/uscs/USCS-1999-2022-ASCII.zip"]:
-    if extra not in wanted: wanted.append(extra)
-report = []
-for url in wanted:
-    name = url.rsplit("/", 1)[-1]
-    try:
-        raw = get(url)
-    except Exception as e:
-        problems.append(f"{url}: {e!r}"); continue
-    try:
-        z = zipfile.ZipFile(io.BytesIO(raw))
-    except Exception as e:
-        problems.append(f"{url}: not a zip file ({e!r}), {len(raw)} bytes"); continue
-    lines = [f"{name}: {len(raw):,} bytes"]
+def member(z, pattern):
+    return next(i for i in z.infolist() if re.fullmatch(pattern, i.filename.rsplit("/", 1)[-1], re.I))
+def rows(z, info):
+    with z.open(info) as f:
+        text = io.TextIOWrapper(f, encoding="latin-1", newline="")
+        names = text.readline().rstrip("\r\n").split("|")
+        for row in csv.reader(text, delimiter="|"):
+            yield dict(zip(names, row))
+def sheets(raw):
+    """The words of a workbook, sheet by sheet, read from its XML without a spreadsheet library."""
+    x = zipfile.ZipFile(io.BytesIO(raw))
+    clean = lambda s: re.sub(r"&amp;", "&", re.sub(r"&lt;", "<", re.sub(r"&gt;", ">", re.sub(r"&quot;", '"', s))))
+    shared = [clean("".join(re.findall(r"<t[^>]*>([^<]*)</t>", si))) for si in re.findall(r"(?s)<si>(.*?)</si>", x.read("xl/sharedStrings.xml").decode("utf-8"))] if "xl/sharedStrings.xml" in x.namelist() else []
+    out = []
+    for name in sorted(n for n in x.namelist() if re.match(r"xl/worksheets/sheet\d+\.xml", n)):
+        out.append(f"--- {name}")
+        for row in re.findall(r"(?s)<row[^>]*>(.*?)</row>", x.read(name).decode("utf-8")):
+            cells = []
+            for kind, body in re.findall(r'(?s)<c [^>]*?(?:t="(\w+)")?[^>]*?>(.*?)</c>', row):
+                v = re.search(r"<v>([^<]*)</v>", body); t = re.findall(r"<t[^>]*>([^<]*)</t>", body)
+                cells.append(shared[int(v.group(1))] if kind == "s" and v else clean("".join(t)) if t else v.group(1) if v else "")
+            if any(cells): out.append(" | ".join(cells))
+    return "\n".join(out)
+SEX = {"Female": "F", "Male": "M", "Male and Female": "B"}
+log = []
+for name in COUNTY:
+    z = zipfile.ZipFile(io.BytesIO(get(BASE + name + ".zip")))
+    release = re.search(r"1999.(\d{4})", name).group(1)
     for info in z.infolist():
-        lines.append(f"  {info.filename}: {info.file_size:,} bytes")
-        if info.is_dir() or not re.search(r"\.(txt|csv)$", info.filename, re.I): continue
-        with z.open(info) as f:
-            text = io.TextIOWrapper(f, encoding="latin-1", newline="")
-            head = text.readline().rstrip("\r\n")
-            mark = "|" if head.count("|") >= head.count(",") and "|" in head else ","
-            names = head.split(mark)
-            lines.append(f"    columns ({len(names)}, separated by {mark!r}): {names}")
-            if not re.search(r"BYAREA", info.filename, re.I):
-                for _ in range(2): lines.append("    " + text.readline().rstrip("\r\n")[:300])
-                continue
-            seen, rows, first = {n: set() for n in names}, 0, []
-            for row in csv.reader(text, delimiter=mark):
-                rows += 1
-                if rows <= 3: first.append(mark.join(row)[:300])
-                for n, v in zip(names, row):
-                    if len(seen[n]) <= 80: seen[n].add(v)
-            lines.append(f"    rows: {rows:,}"); lines += ["    " + r for r in first]
-            for n in names:
-                values = sorted(seen[n])
-                lines.append(f"    {n}: " + (f"{len(values)} values: {values}" if len(values) <= 80 else f"more than 80 values, such as {values[:6]}"))
-    report.append("\n".join(lines)); print("\n".join(lines[:3]), flush=True)
-(look / "releases.txt").write_text("\n\n".join(report) + "\n")
-(look / "problems.txt").write_text("\n".join(problems) + "\n")
-print(len(report), "releases read;", len(problems), "problems")
+        if re.search(r"dictionary.*\.xlsx$", info.filename, re.I):
+            try: (look / f"dictionary-{release}.txt").write_text(sheets(z.read(info)) + "\n")
+            except Exception as e: log.append(f"{name}: dictionary not read ({e!r})")
+    areas, kept, marks = {}, 0, {}
+    with gzip.open(data / f"county-{release}.csv.gz", "wt", newline="") as f:
+        w = csv.writer(f); w.writerow(["window", "event", "site", "sex", "fips", "rate", "low", "high", "count", "population"])
+        for r in rows(z, member(z, r"BYAREA_COUNTY\.TXT")):
+            areas.setdefault(r["AREA"], r["STATE"])
+            if r["RACE"] != "All Races": continue
+            code = re.search(r"\((\d{5})\)", r["AREA"])
+            for v in (r["AGE_ADJUSTED_RATE"], r["COUNT"]):
+                if not re.fullmatch(r"[\d.]*\d", v): marks[v] = marks.get(v, 0) + 1
+            w.writerow([r["YEAR"], r["EVENT_TYPE"][0], r["SITE"], SEX[r["SEX"]], code.group(1) if code else r["AREA"], r["AGE_ADJUSTED_RATE"], r["AGE_ADJUSTED_CI_LOWER"], r["AGE_ADJUSTED_CI_UPPER"], r["COUNT"], r["POPULATION"]])
+            kept += 1
+    (look / f"areas-{release}.txt").write_text("\n".join(f"{state}\t{area}" for area, state in sorted(areas.items())) + "\n")
+    log.append(f"{name}: {kept:,} rows for all races by county, {len(areas):,} areas, marks in place of numbers {marks}")
+    print(log[-1], flush=True)
+    if name == NEWEST:
+        kept = 0
+        with gzip.open(data / "state.csv.gz", "wt", newline="") as f:
+            w = csv.writer(f); w.writerow(["year", "event", "site", "sex", "race", "state", "rate", "low", "high", "count", "population"])
+            for r in rows(z, member(z, r"BYAREA\.TXT")):
+                w.writerow([r["YEAR"], r["EVENT_TYPE"][0], r["SITE"], SEX[r["SEX"]], r["RACE"], r["AREA"], r["AGE_ADJUSTED_RATE"], r["AGE_ADJUSTED_CI_LOWER"], r["AGE_ADJUSTED_CI_UPPER"], r["COUNT"], r["POPULATION"]]); kept += 1
+        log.append(f"{name}: {kept:,} rows by state")
+        kept = 0
+        with gzip.open(data / "nation.csv.gz", "wt", newline="") as f:
+            w = csv.writer(f); w.writerow(["year", "event", "site", "sex", "race", "rate", "low", "high", "count", "population"])
+            for r in rows(z, member(z, r"BYSITE\.TXT")):
+                w.writerow([r["YEAR"], r["EVENT_TYPE"][0], r["SITE"], SEX[r["SEX"]], r["RACE"], r["AGE_ADJUSTED_RATE"], r["AGE_ADJUSTED_CI_LOWER"], r["AGE_ADJUSTED_CI_UPPER"], r["COUNT"], r["POPULATION"]]); kept += 1
+        log.append(f"{name}: {kept:,} rows for the nation")
+        for info in z.infolist():
+            if info.filename.lower().endswith(".sas"): (look / "input-program.sas.txt").write_bytes(z.read(info))
+(look / "extract-log.txt").write_text("\n".join(log) + "\n")
+print("\n".join(log[-3:]))
 PY
