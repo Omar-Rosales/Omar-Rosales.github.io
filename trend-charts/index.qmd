@@ -32,8 +32,15 @@ include-in-header:
 <div class="paste" id="drawer" hidden>
 <label for="paste">Paste the cells here</label>
 <textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="Sex&#9;Year&#9;Rate&#9;SE&#10;Male&#9;2005&#9;58.4&#9;0.32&#10;Male&#9;2006&#9;56.0&#9;0.31"></textarea>
-<p class="help" id="paste-help">Every row needs a year and a rate. Add the standard error if it is available, and a column for each group.</p>
+<p class="help" id="paste-help">Every row needs a year and a rate. Add the standard error if it is available, and a column for each group. Counts with populations work too, with or without age groups.</p>
 </div>
+<details class="settings" id="databox"><summary>How to read the table</summary>
+<div class="fields">
+<p class="whole"><label for="d-kind">What the numbers are</label><select id="d-kind" aria-describedby="kind-help"><option value="">Automatic</option><option value="rate">Rates from counts and populations</option><option value="proportion">Proportions from counts and totals</option><option value="percent">Percents from counts and totals</option><option value="count">Counts</option></select><span class="hint" id="kind-help">Automatic reads rates where the table has them. From counts and populations it works out crude rates, and it analyzes counts that come alone.</span></p>
+<p class="whole"><label for="d-per">Rates per</label><select id="d-per" aria-describedby="per-help"><option value="100">100</option><option value="1000">1,000</option><option value="10000">10,000</option><option value="100000" selected>100,000</option><option value="1000000">1,000,000</option></select><span class="hint" id="per-help">For rates that the page works out from counts.</span></p>
+<p class="whole"><label for="d-standard">Age groups</label><select id="d-standard" aria-describedby="standard-help"><option value="">Automatic</option><option value="none">Each age group by itself</option><option value="us2000">Adjusted to the 2000 U.S. standard</option><option value="who">Adjusted to the WHO world standard</option><option value="segi">Adjusted to the Segi world standard</option></select><span class="hint" id="standard-help">Counts and populations by age group give one age-adjusted rate for each year. Automatic adjusts when the table has a column with the standard population. A column with delay factors multiplies the counts.</span></p>
+</div>
+</details>
 <p class="help">To redraw results from NCI’s program, open its exported data and APC files together. Nothing is uploaded.</p>
 </section>
 
@@ -145,7 +152,9 @@ In the example, colorectal cancer incidence has declined since 2000, and around 
 - Use one row for each year, with the rate and its standard error. Other columns, such as sex or race, name the groups.
 - A table with one column of rates for each group also works, as do tables copied from SEER*Stat.
 - Without standard errors, every year receives equal weight.
-- A year with a rate of 0 cannot be fitted, because the method works on the logarithm of the rate. Combine years or areas until every year has cases.
+- Counts work as well. From counts and populations the page calculates crude rates. With a column of age groups and a standard population it calculates age-adjusted rates, and a column of delay factors gives delay-adjusted rates. The standard errors are the ones that NCI’s program calculates.
+- Counts and sample sizes can also become proportions or percents, and counts can be analyzed by themselves. These choices are under “How to read the table”.
+- A year with a rate of 0 cannot be fitted, because the method works on the logarithm of the rate. Combine years or areas until every year has cases. When the page calculates crude rates or analyzes counts, it takes a count of 0 as 0.5, as NCI’s program does.
 
 [SEER](https://seer.cancer.gov/data/covid-impact.html) and [CDC](https://www.cdc.gov/united-states-cancer-statistics/public-use/cautionary-notes.html) exclude 2020 from their cancer incidence trends, because many diagnoses were missed or delayed that year. Enter 2020 in the chart options to do the same, and the year will still appear as an open circle.
 
@@ -169,6 +178,7 @@ It then selects the number of joinpoints. The default criterion is the weighted 
 
 The options follow [NCI’s documentation](https://surveillance.cancer.gov/help/joinpoint) of its own program.
 
+- **What the numbers are.** Rates that the table brings, or crude, age-adjusted and delay-adjusted rates, proportions, percents and counts that the page works out from counts. Rates can be per 100 to 1,000,000 people, and a table without a standard population can use the 2000 U.S. standard or a world standard.
 - **The number of joinpoints.** The weighted BIC, BIC, BIC3, the modified BIC, a choice between BIC and BIC3 that depends on the data, a permutation test, or a number that you set. The most and the fewest joinpoints allowed can also be set, up to 7 as in NCI’s program.
 - **Where a joinpoint can lie.** The fewest observations from a joinpoint to either end of the series and between two joinpoints, joinpoints between two years, and the minimum change that warrants one.
 - **The weights.** Standard errors serve as weights when the table has them, or they can be left out so that every year counts the same.
@@ -194,7 +204,9 @@ Three further aids are not part of NCI’s program.
 
 - It reproduces the joinpoints and percent changes of NCI’s own [sample analyses](https://surveillance.cancer.gov/joinpoint/analyses.html).
 - It was compared with 303 trends that other researchers fitted with NCI’s program and shared online, for [U.S. drug overdose deaths](https://github.com/mkiang/drug_mortality_2023) and [cancer in the UK](https://github.com/UK-Generations-Study/UK-cancer-trends). Given the same number of joinpoints, every joinpoint is identical, and every percent change, interval and p-value agrees to the last printed digit.
-- Its tables were compared with the Model Estimates and Model Selection tables that NCI’s program exported for 330 trends from the same two sources. All 609 segments agree to the last printed digit in the intercept, the slope and the change of slope, and in the standard error, test statistic and p-value of each. In the 1,147 rows of the selection tables for the UK trends, the sum of squared errors, BIC and BIC3 agree to six decimal places, and the weight and the weighted BIC agree to five.
+- Its tables were compared with the Model Estimates and Model Selection tables that NCI’s program exported for 330 trends from the same two sources. All 609 segments agree to the last printed digit in the intercept, the slope and the change of slope, and in the standard error, test statistic and p-value of each. In the 1,147 rows of the selection tables for the UK trends, the sum of squared errors, BIC and BIC3 agree to six decimal places, and the weight and the weighted BIC agree within 0.00002.
+- From the counts in the two sample files that come with NCI’s program, it calculates the same 69 age-adjusted rates, 69 standard errors and 66 crude rates as the program, to nine decimal places. All 30 models with 0 to 4 joinpoints then give the same fitted rates as the program, to eight decimal places. A standard population that the page brings gives the same rates as the one in NCI’s file.
+- Delay-adjusted rates, proportions and percents follow the formulas that NCI publishes. No sample output of NCI’s program includes them, so they were checked against a second calculation in Python.
 - With the jump model, it finds the joinpoints that NCI shows [for melanoma deaths](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 when the jump is estimated and 2010 with the published ratio. It estimates the same ratio, 0.94.
 - The weighted BIC selected the same number of joinpoints in all 253 trends that used it. The permutation test selected the same number in 48 of 50, and the other two were at the margin of significance. Across the 147 steps of those tests, no p-value differs from that of NCI’s program by more than 0.02, which is within the random variation of the permutations.
 - The two tests that compare groups were tried on simulated pairs of series with a known truth, 2,000 pairs for each setting, because no shared output of NCI’s program includes them. With the number of joinpoints set in advance, they rejected a true assumption in 3.6% to 5.0% of pairs at the 5% level. With the number chosen from the same rates, which is NCI’s rule, they rejected it in 6.8% to 8.1% of pairs. A number set in advance is therefore the safer choice for a formal test.
@@ -203,7 +215,7 @@ Three further aids are not part of NCI’s program.
 
 ## What it does not do
 
-NCI’s program also calculates age-adjusted and delay-adjusted rates from counts and populations, fits proportions and percents, and accepts series by month or by quarter. It offers methods for surveys with a complex design and for clustering groups that share a trend. This page does not include them yet. It takes rates by year, or counts and populations for crude rates, and it cannot read the results of the program’s jump model. NCI’s program also lets the joinpoints, the percent changes, the averages and the jump each have a significance level of their own, where this page uses one level for all of them.
+NCI’s program also accepts series by month or by quarter, and it offers methods for surveys with a complex design and for clustering groups that share a trend. This page does not include them yet. It works with one value for each year, and it cannot read the results of the program’s jump model. NCI’s program also lets the joinpoints, the percent changes, the averages and the jump each have a significance level of their own, where this page uses one level for all of them.
 
 In a comparison with [18 opioid series](https://github.com/mkiang/opioid_trends) that other researchers fitted with the jump model of version 4.5, the percent changes agree in 17, but the intervals agree in only 4, and the permutation test here stopped at fewer joinpoints in 6. The reason has not yet been identified, so a paper should state which tool was used. Intervals from resampling differ slightly from NCI’s because the random numbers differ.
 
@@ -225,8 +237,8 @@ The Python version works on a pandas table, reads the files that NCI’s program
 
 ```python
 import pandas as pd
-from trend_charts import (compare_averages, compare_groups, compare_trends,
-                          fit_trends, plot_trends, read_joinpoint)
+from trend_charts import (compare_averages, compare_groups, compare_trends, fit_trends,
+                          plot_trends, rates_from_counts, read_joinpoint)
 
 # The table has the columns sex, year, rate and se
 rates = pd.read_csv("rates.csv")
@@ -249,6 +261,10 @@ compare_trends(rates, "sex", "Male", "Female", joinpoints=2)
 # Every pair of groups, and the difference between their average changes
 compare_groups(rates, "sex")
 compare_averages(trends)
+
+# Rates from counts: crude, or age-adjusted with the columns age and standard
+counts = pd.read_csv("counts.csv")
+rates = rates_from_counts(counts, by="sex", age="age", standard="standard")
 
 # Or draw what NCI's program has already fitted
 trends = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")

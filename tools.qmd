@@ -173,7 +173,7 @@ html-math-method: plain
 <div class="say">
 <h3 id="t-trends">Joinpoint trend chart maker</h3>
 <p>Joinpoint regression in your browser, which estimates when a rate changed direction and how quickly it is moving now.</p>
-<dl><div><dt>You provide</dt><dd>Annual rates, or your results from NCI’s Joinpoint program</dd></div><div><dt>You receive</dt><dd>The annual percent change in each period with confidence intervals, the model tables of NCI’s program, tests that compare groups, and a chart that is ready for publication</dd></div></dl>
+<dl><div><dt>You provide</dt><dd>Annual rates or counts, or your results from NCI’s Joinpoint program</dd></div><div><dt>You receive</dt><dd>The annual percent change in each period with confidence intervals, the model tables of NCI’s program, tests that compare groups, and a chart that is ready for publication</dd></div></dl>
 </div>
 <div class="picture">
 {{< include templates/trend-chart.html >}}

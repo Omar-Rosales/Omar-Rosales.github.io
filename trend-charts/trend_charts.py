@@ -640,6 +640,88 @@ def _named(data, by):
     return data[by].astype(str).agg(", ".join, axis=1) if by else pd.Series("All", data.index)
 
 
+def rates_from_counts(data, by=None, year="year", count="count", population="population", age=None, standard=None,
+                      delay=None, kind="rate", per=100000):
+    """Works out rates, proportions, percents or counts from counts, with the standard errors that NCI's Joinpoint
+    program gives them when it calculates the dependent variable. Returns one row for each group and year with the
+    columns of by, the year, rate and se, ready for fit_trends.
+
+    kind        "rate" for a crude rate, or for an age-adjusted rate when age and standard are given.
+                "proportion" and "percent" take count as the numerator and population as the size of the sample.
+                "count" analyzes the counts themselves and needs no population
+    age         the column with the age groups. Every group and year needs the same ones
+    standard    the column with the standard population of each age group
+    delay       the column with the delay factors, from 1 to 20, which multiply the counts of the age groups
+    per         crude and age-adjusted rates are per this many people
+
+    The standard errors take the counts as Poisson counts: the root of the count over the population for a crude
+    rate, and the root of the sum of (weight squared x count / population squared) over the age groups for an
+    age-adjusted rate, where the weight of an age group is its share of the standard population. With delay factors
+    the count is multiplied by the factor in the rate and by its square in the standard error. A proportion p of a
+    sample of n has the standard error root(p (1 - p) / n). A count of 0 is taken as 0.5 for counts and crude rates,
+    as Joinpoint does, because 0 has no logarithm and no standard error.
+    """
+    if kind not in ("rate", "proportion", "percent", "count"):
+        raise ValueError('kind is "rate", "proportion", "percent" or "count".')
+    by = [by] if isinstance(by, str) else list(by or [])
+    needed = [year, count] + ([] if kind == "count" else [population]) + [c for c in (age, standard, delay) if c]
+    table = data.dropna(subset=needed)
+    if (age is None) != (standard is None):
+        raise ValueError("An age-adjusted rate needs both age and standard.")
+    if age is not None and kind != "rate":
+        raise ValueError('Age groups are only put together for kind="rate".')
+    if delay is not None and age is None:
+        raise ValueError("Delay factors go with age and standard, as in Joinpoint.")
+    if (table[count] < 0).any() or (kind != "count" and (table[population] < 0).any()):
+        raise ValueError("A count or a population is below 0.")
+    keys = by + [year]
+    if age is None:
+        if table.duplicated(keys).any():
+            raise ValueError("Some groups have two rows for the same year. Name the column that tells them apart in by, or in age.")
+        n, zero = table[count].astype(float), table[count] == 0
+        if kind in ("rate", "count") and zero.any():
+            warnings.warn(f"{int(zero.sum())} counts of 0 were taken as 0.5, as Joinpoint does.", stacklevel=2)
+            n = n.where(~zero, 0.5)
+        if kind == "count":
+            value, error = n, np.sqrt(n)
+        else:
+            people = table[population].astype(float)
+            if (people <= 0).any():
+                raise ValueError("A population or a sample size is 0.")
+            if kind == "rate":
+                value, error = n / people * per, np.sqrt(n) / people * per
+            else:
+                if (n > people).any():
+                    raise ValueError("A count is larger than the size of its sample.")
+                share, times = n / people, 100 if kind == "percent" else 1
+                value, error = share * times, np.sqrt(share * (1 - share) / people) * times
+        return table[keys].assign(rate=value.to_numpy(), se=error.to_numpy()).reset_index(drop=True)
+    if table.duplicated(keys + [age]).any():
+        raise ValueError("Some groups have two rows for the same year and age group.")
+    ages, rows = None, []
+    for key, part in table.groupby(keys, sort=False):
+        mine = sorted(part[age].astype(str))
+        if ages is None:
+            ages = mine
+        if mine != ages or len(mine) < 2:
+            raise ValueError(f"Every group and year needs the same age groups, and more than one. See {key}.")
+        n, people, weight = part[count].to_numpy(float), part[population].to_numpy(float), part[standard].to_numpy(float)
+        factor = np.ones(len(part)) if delay is None else part[delay].to_numpy(float)
+        if (weight <= 0).any():
+            raise ValueError(f"Every age group needs a standard population above 0. See {key}.")
+        if ((factor < 1) | (factor > 20)).any():
+            raise ValueError(f"Delay factors run from 1 to 20. See {key}.")
+        if delay is not None and ((people == 0) & (n > 0)).any():
+            raise ValueError(f"An age group has cases and no population, so the delay-adjusted rate cannot be worked out. See {key}.")
+        people = np.where(people == 0, n, people)   # cases without people count against as many people, as in Joinpoint
+        with np.errstate(invalid="ignore", divide="ignore"):
+            each = np.where(people > 0, n * factor / people, 0.0)
+            spread = np.where(people > 0, n * factor ** 2 / people ** 2, 0.0)
+        weight = weight / weight.sum()
+        rows.append([*(key if isinstance(key, tuple) else (key,)), (weight * each).sum() * per, np.sqrt((weight ** 2 * spread).sum()) * per])
+    return pd.DataFrame(rows, columns=keys + ["rate", "se"])
+
+
 def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), choose="wbic", most=None, least=2,
                recent=None, periods=(), alpha=0.05, seed=7160, scale="log", intervals="parametric", phi=0.0,
                jump=None, ratio=None, ratio_se=0.0, finer=0, worth=0.0, draws=None, ends=None, between=None,

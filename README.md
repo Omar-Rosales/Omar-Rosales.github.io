@@ -115,7 +115,8 @@ Everything is in `trend-charts/`.
 | `trend_charts.py` | the Python version, shown in full on the page. It also draws the figure with matplotlib |
 | `trends.js` | the same math for the page |
 | `figure.js` | draws the chart as one SVG, in any size |
-| `read.js` | reads tables of rates and the files that Joinpoint exports |
+| `read.js` | reads tables of rates or counts and the files that Joinpoint exports |
+| `counts.js` | rates, proportions and percents from counts, with the standard errors of NCI's program |
 | `save.js` | turns the drawing into PNG and SVG files |
 | `page.js` | everything people see and press |
 | `more.js` | the tables of models and estimates, the table of pairs of groups, and the settings written as Python code |

@@ -1,12 +1,18 @@
 // Reads tables of yearly rates, with their titles in English or in Spanish, and the files that NCI's Joinpoint exports.
 // It finds the columns and says in plain words what it did.
-import { listed, t } from './words.js';
+import { LANGUAGES, listed, t } from './words.js';
+import { adjusted, counted, crude, share as portion } from './counts.js';
+import { ageName, ageProblem, parseAge, standardPopulation, STANDARDS } from '../rate-calculator/rates.js';
+import { speak as speakOfAges, t as ageWords } from '../rate-calculator/words.js';
 
 // These look at titles without capitals, accents and punctuation
 const YEAR = /\b(years?|yr|year of (diagnosis|death)|dx ?year|time|period|date|anos?|periodo|fecha)\b/, RATE = [/\bage ?(adjusted|standardi[sz]ed)\b|\b(ajustad|estandarizad)[ao]s?( por| x)? (la )?edad\b/, /\b(a[ai]r|asr|as[im]r)\b/, /\b(adj(usted)?|std|standardi[sz]ed) rates?\b|\btasas? (ajustada|estandarizada)s?\b/, /\b(rates?|tasas?)\b/, /\b(incidence|mortality|prevalence|observed|percent(age)?|proportion|value|incidencia|mortalidad|prevalencia|observad[ao]|porcentaje|proporcion|valor)\b|^%$/];
 const ERROR = /\b(se|std ?err(or)?|standard errors?|stderr|ee|error(es)? estandar|error(es)? est)\b/, LOW = /\b(lower|low|lcl|lci|lb|inferior|inf|minimo)\b/, HIGH = /\b(upper|high|ucl|uci|ub|superior|sup|maximo)\b/;
 const COUNT = /\b(counts?|cases?|deaths?|events?|n|casos?|conteos?|defuncion(es)?|muertes?|eventos?)\b/, PEOPLE = /\b(pop(ulation)?s?|person years?|denominator|pob(lacion)?(es)?|habitantes|anos persona|denominador)\b/, OTHER = /\b(codes?|rank|p ?values?|trend|modeled|flag|ratio|codigos?|claves?|cve|valor(es)? p|tendencia|razon)\b/;
 const NOTHING = /^(na|n\/a|nan|null|\.|-+|~|\^|\*|suppressed|missing|nd|n\.d\.|s\/d|suprimid[ao]|)$/i;
+// Counts by age group, with the standard population and the delay factor that NCI's program takes for rates that it calculates
+const AGE = /\b(ages?|age ?groups?|age recode|edad(es)?|grupos? de edad|grupos? etarios?)\b/, STANDARD = /\b(std|standard|estandar|referencia)\b.*\b(pop(ulation)?s?|pob(lacion)?(es)?|million)\b|\b(pop(ulation)?s?|pob(lacion)?(es)?)\b.*\b(std|standard|estandar|referencia)\b|\bstd ?pop\b/, DELAY = /\b(delay|retraso|demora)\b/;
+const SAMPLE = /\b(numerators?|numerador(es)?|yes|si|positives?|positiv[ao]s?)\b/, TOTAL = /\b(denominators?|denominador(es)?|sample( size)?|respondents?|total|muestra|encuestad[ao]s?|tamano)\b/;
 
 export const toNumber = value => {
   const text = String(value).trim().replace(/[\u2212\u2013]/g, '-').replace(/[\^*†‡#]+$/, '').replace(/(\d),(?=\d{3}(\D|$))/g, '$1').replace(/%$/, '').trim();
@@ -68,7 +74,7 @@ function fillDown(rows, names, id) {
   return true;
 }
 
-function readRates(text) {
+function readRates(text, options = {}) {
   let rows = table(text), filled = false;
   if (rows.filter(r => r.filter(isNumber).length > 1).length < 3) throw new Error(t.notATable);
   // Years across the top instead of down the side
@@ -90,42 +96,67 @@ function readRates(text) {
     const codes = numeric.find(i => YEAR.test(head(i)));
     throw new Error(codes === undefined ? t.noYears : t.yearCodes(titles[codes], column(codes)[0]));
   }
-  const free = () => numeric.filter(i => ![year, rate, se, low, high, cases, people].includes(i));
-  let rate, se, low, high, cases, people;
+  const free = () => numeric.filter(i => ![year, rate, se, low, high, cases, people, standard, delay, adjusting ? age : undefined].includes(i));
+  let rate, se, low, high, cases, people, adjusting = false;
+  // Counts by age group come with a column of age groups, and maybe with a standard population and a delay factor
+  const age = columns.find(i => i !== year && AGE.test(head(i)) && !/rate|tasa|adjusted|ajustad/.test(head(i))), standard = numeric.find(i => i !== year && STANDARD.test(head(i))), delay = numeric.find(i => i !== year && DELAY.test(head(i)));
   const kinds = cols => new Set(data.map(r => cols.map(i => r[i] ?? '').join('\u0001'))).size;
   const rateLike = i => !OTHER.test(head(i)) && !ERROR.test(head(i)) && !LOW.test(head(i)) && !HIGH.test(head(i));
   for (const p of RATE) if ((rate = free().find(i => rateLike(i) && p.test(head(i)) && !PEOPLE.test(head(i)))) !== undefined) break;
   se = free().find(i => ERROR.test(head(i))); low = free().find(i => LOW.test(head(i))); high = free().find(i => HIGH.test(head(i)));
-  cases = free().find(i => COUNT.test(head(i)) && !/rate|tasa/.test(head(i))); people = free().find(i => PEOPLE.test(head(i)));
+  cases = free().find(i => (COUNT.test(head(i)) || SAMPLE.test(head(i))) && !/rate|tasa/.test(head(i))); people = free().find(i => PEOPLE.test(head(i)) || TOTAL.test(head(i)));
   const words = columns.filter(i => !numeric.includes(i) && i !== year);
-  let wide = [], crude = false;
+  let wide = [];
   // One column of rates for each group, with or without a column of standard errors beside each
-  const errors = numeric.filter(i => i !== year && ERROR.test(head(i))), several = numeric.filter(i => i !== year && rateLike(i) && !COUNT.test(head(i)) && !PEOPLE.test(head(i)));
+  const errors = numeric.filter(i => i !== year && ERROR.test(head(i))), several = numeric.filter(i => i !== year && rateLike(i) && !COUNT.test(head(i)) && !PEOPLE.test(head(i)) && ![age, standard, delay].includes(i));
   const ratio = several.length > 1 ? median(data.map(r => toNumber(r[several[1]] ?? '') / toNumber(r[several[0]] ?? '')).filter(Number.isFinite)) : 1;
+  // What the numbers are. Without a choice, counts with a population are crude rates, and counts alone are counts.
+  const wanted = options.kind || '', per = options.per > 0 ? options.per : 100000, source = options.standard ?? '';
+  const fromCounts = cases !== undefined && (wanted === 'count' || rate === undefined || (wanted && people !== undefined));
+  if (wanted && wanted !== 'count' && fromCounts && people === undefined) throw new Error(t.needPeople);
+  let kind = '';
   if (!top && several.length === 2 && ratio < .25) [rate, se] = several;
-  else if (several.length > 1 && kinds([year]) === data.length && (errors.length === several.length || (!errors.length && low === undefined))) wide = several.map((i, k) => ({ rate: i, se: errors[k], name: top ? short(titles[i]) : t.newGroup(k + 1) }));
+  else if (several.length > 1 && kinds([year]) === data.length && (errors.length === several.length || (!errors.length && low === undefined)) && !fromCounts) wide = several.map((i, k) => ({ rate: i, se: errors[k], name: top ? short(titles[i]) : t.newGroup(k + 1) }));
+  else if (fromCounts && (people !== undefined || wanted === 'count' || several.length !== 1)) { kind = wanted || (people === undefined ? 'count' : 'rate'); rate = undefined; }
   else if (rate === undefined) {
-    if (cases !== undefined && people !== undefined) crude = true;
-    else if (several.length === 1) rate = several[0];
+    if (several.length === 1) rate = several[0];
     else throw new Error(t.whichRate);
   }
+  // Age groups are put together into one age-adjusted rate when the table has a standard population, or when one was chosen
+  const adjust = kind === 'rate' && age !== undefined && source !== 'none' && (source in STANDARDS || standard !== undefined);
+  adjusting = adjust;
 
   // Whatever else tells the rows apart names the groups
   let names = [];
-  if (!wide.length) for (const i of [...words, ...free().filter(i => !OTHER.test(head(i)) && kinds([i]) < data.length / 2 && column(i).every(c => /^\d{0,4}$/.test(c)))]) if (kinds([...names, i]) > (names.length ? kinds(names) : 1) && kinds([year, i]) > kinds([year])) names.push(i);
+  const naming_ = i => !(adjust && i === age) && i !== standard && i !== delay;
+  if (!wide.length) for (const i of [...words, ...free().filter(i => !OTHER.test(head(i)) && kinds([i]) < data.length / 2 && column(i).every(c => /^\d{0,4}$/.test(c)))].filter(naming_)) if (kinds([...names, i]) > (names.length ? kinds(names) : 1) && kinds([year, i]) > kinds([year])) names.push(i);
   names.sort((a, b) => a - b);
   filled = fillDown(data.filter(r => isYear(r[year] ?? '')), names, r => r[year]) || filled;
 
-  const groups = new Map(), notes = [];
-  let blank = 0, ranges = 0, noError = 0;
+  const groups = new Map(), notes = [], byAge = new Map();
+  let blank = 0, ranges = 0, noError = 0, halves = 0;
   for (const r of data) {
     if (!isYear(r[year] ?? '')) { if (r.filter(isNumber).length > 1) ranges++; continue; }
-    const when = toNumber(r[year]), cell = i => i === undefined ? NaN : toNumber(r[i] ?? '');
-    const cells = wide.length ? wide.map(w => [w.name, cell(w.rate), cell(w.se)]) : [[names.map(i => tidy(r[i] ?? '')).filter(Boolean).join(', '), crude ? cell(cases) / cell(people) * 1e5 : cell(rate), cell(se)]];
+    const when = toNumber(r[year]), cell = i => i === undefined ? NaN : toNumber(r[i] ?? ''), name = names.map(i => tidy(r[i] ?? '')).filter(Boolean).join(', ');
+    if (adjust) {
+      // One row for each age group: they are put together after the last row
+      const key = name + '\u0001' + when; if (!byAge.has(key)) byAge.set(key, { name, when, rows: [] });
+      byAge.get(key).rows.push({ age: tidy(r[age] ?? ''), count: cell(cases), people: cell(people), standard: cell(standard), ...delay === undefined ? {} : { delay: cell(delay) } });
+      continue;
+    }
+    let made;
+    if (kind) {
+      // A count of 0 has no logarithm and no standard error. NCI's program takes it as half a case, for counts and for crude rates.
+      let n = cell(cases); const all = cell(people);
+      if (n === 0 && (kind === 'count' || kind === 'rate')) { n = .5; halves++; }
+      if (n < 0 || (kind !== 'count' && !(all > 0)) || (kind !== 'count' && kind !== 'rate' && n > all)) throw new Error(kind === 'count' || kind === 'rate' ? t.badCount(name, when) : t.badShare(name, when));
+      made = kind === 'count' ? counted(n) : kind === 'rate' ? crude(n, all, per) : portion(n, all, kind === 'percent');
+    }
+    const cells = wide.length ? wide.map(w => [w.name, cell(w.rate), cell(w.se)]) : [[name, kind ? made.value : cell(rate), kind ? made.se : cell(se)]];
     for (const [name, value, given] of cells) {
       if (!Number.isFinite(value)) { blank++; continue; }
       let error = given;
-      if (wide.length || se !== undefined) { /* given in the table */ }
+      if (wide.length || kind || se !== undefined) { /* given in the table, or worked out with the value */ }
       else if (low !== undefined && high !== undefined) error = (cell(high) - cell(low)) / 2 / 1.959964;
       else if (cell(cases) > 0) error = value / Math.sqrt(cell(cases));
       if (!groups.has(name)) groups.set(name, []);
@@ -133,22 +164,54 @@ function readRates(text) {
       groups.get(name).push({ year: when, rate: value, se: error > 0 ? error : NaN });
     }
   }
+  let ages = [];
+  if (adjust) {
+    // Every group and year needs the same age groups, as in NCI's program. A standard population that the page brings is split to fit them.
+    const first = [...byAge.values()][0], labels = first.rows.map(r => r.age), same = list => list.length === labels.length && list.every((a, i) => a === labels[i]);
+    let shares = null;
+    if (source in STANDARDS) {
+      speakOfAges(t === LANGUAGES.spanish ? 'es' : 'en');
+      const parsed = labels.map(parseAge), order = parsed.map((a, i) => i).sort((a, b) => parsed[a]?.[0] - parsed[b]?.[0]);
+      if (parsed.some(a => !a)) throw new Error(t.notAnAge(labels[parsed.findIndex(a => !a)]));
+      const sorted = order.map(i => parsed[i]), problem = ageProblem(sorted); if (problem) throw new Error(problem);
+      const people = standardPopulation(sorted, source), missing = people.findIndex(n => n === null);
+      if (missing >= 0) throw new Error(t.cannotSplit(ageWords.standards[source][0], ageName(sorted[missing])));
+      shares = labels.map((_, i) => people[order.indexOf(i)]);
+    }
+    for (const { name, when, rows } of byAge.values()) {
+      const mine = rows.map(r => r.age); if (new Set(mine).size !== mine.length) throw new Error(t.twice(name, when));
+      if (!same(mine)) { const sorted = [...mine].sort(), wanted = [...labels].sort(); if (sorted.length !== wanted.length || sorted.some((a, i) => a !== wanted[i])) throw new Error(t.otherAges(name, when)); }
+      const lined = same(mine) ? rows : labels.map(a => rows.find(r => r.age === a));
+      const made = adjusted(lined.map((r, i) => ({ ...r, standard: shares ? shares[i] : r.standard })), per);
+      if (made.problem) throw new Error(t.cannotAdjust[made.problem](name, when));
+      if (!groups.has(name)) groups.set(name, []);
+      groups.get(name).push({ year: when, rate: made.value, se: made.se > 0 ? made.se : NaN });
+    }
+    ages = labels;
+  }
   const list = [...groups].map(([name, points]) => ({ name, points: points.sort((a, b) => a.year - b.year) }));
   if (!list.length) throw new Error(t.noRows);
   if (list.length === 1 && !list[0].name) list[0].name = words.filter(i => kinds([i]) === 1).map(i => tidy(column(i)[0])).join(', ') || (rate !== undefined && titles[rate]) || t.everyone;
   // A group is weighted only when every rate has its standard error
   for (const g of list) if (g.points.some(p => p.rate > 0 && !(p.se > 0))) { if (g.points.some(p => p.se > 0)) noError++; for (const p of g.points) p.se = NaN; }
   const weighted = list.some(g => g.points.some(p => p.se > 0)), all = list.flatMap(g => g.points.map(p => p.year));
+  const perText = per.toLocaleString('en-US'), delayed = adjust && delay !== undefined;
   notes.push(t.didRead(list.length, Math.min(...all), Math.max(...all)));
-  if (crude) notes.push(t.didCrude);
-  if (weighted && se === undefined && !wide.length) notes.push(low !== undefined && high !== undefined ? t.errorsFromLimits : t.errorsFromCases);
+  if (adjust) notes.push(t.didAdjust(source in STANDARDS ? ageWords.standards[source][0] : t.ownStandard, ages.length, perText, delayed));
+  else if (kind === 'rate') notes.push(t.didCrude(perText));
+  else if (kind) notes.push(t.didKind[kind]);
+  if (kind === 'rate' && !adjust && age !== undefined && names.includes(age)) notes.push(t.agesApart);
+  if (halves) notes.push(t.halfCount(halves));
+  if (weighted && !kind && se === undefined && !wide.length) notes.push(low !== undefined && high !== undefined ? t.errorsFromLimits : t.errorsFromCases);
   if (!weighted) notes.push(t.noErrors);
   else if (noError) notes.push(t.errorGaps(noError));
   if (filled) notes.push(t.didFillDown);
   if (blank) notes.push(t.noRate(blank));
   if (ranges) notes.push(t.noYear(ranges));
   const called = rate === undefined || !top ? '' : String(titles[rate]).trim();
-  return { from: 'rates', unit: crude ? t.crudeRate : naming(called), groups: list, notes };
+  const unit = adjust ? t.unitOf[delayed ? 'delay' : 'adjusted'](perText) : kind === 'rate' ? t.unitOf.crude(perText) : kind ? t.unitOf[kind] : naming(called);
+  const method = adjust ? t.methodOf.adjusted(source in STANDARDS ? ageWords.standards[source][0] : t.ownStandard, perText, delayed) : kind === 'rate' ? t.methodOf.rate(perText) : kind ? t.methodOf[kind] : '';
+  return { from: 'rates', unit, kind: adjust ? (delayed ? 'delay' : 'adjusted') : kind || 'given', per, method, groups: list, notes };
 }
 
 // ---- files from Joinpoint ----
@@ -280,7 +343,7 @@ function readJoinpoint(parts) {
 
 // files: [{ name, text }]. Pasted text counts as one file.
 // Joinpoint's files can also come one after another, so "earlier" holds the ones that are already open.
-export function readFiles(files, earlier) {
+export function readFiles(files, earlier, options) {
   const parts = {}, rates = [];
   for (const f of files) {
     if (/\.jp[os]$/i.test(f.name)) throw new Error(t.binary);
@@ -294,5 +357,5 @@ export function readFiles(files, earlier) {
     return { ...readJoinpoint(all), parts: all };
   }
   if (rates.length > 1) throw new Error(t.oneTable);
-  return readRates(rates[0].text);
+  return readRates(rates[0].text, options);
 }

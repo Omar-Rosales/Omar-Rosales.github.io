@@ -233,7 +233,7 @@ function more() {
   $('#morebox').hidden = $('#codebox').hidden = !good.length; if (!good.length) return;
   showMore($('#more'), longTable ? good : good.slice(0, MANY), shuffles());
   $('#code').textContent = pythonCode({ ...extra, out: [...leftOut()].sort((a, b) => a - b), choose: method in t.rules ? method : +method, most: value('f-most') === '' ? undefined : +value('f-most'), ends: +value('f-least'), between: +value('f-between'),
-    recent: lastYears(), periods: value('f-recent') === 'own' ? span(-Infinity, Infinity) : [], alpha: +value('f-alpha'), draws: +value('f-draws'), resamples: +value('f-resamples'), equal: value('f-weights') === 'equal', pairAlpha: pairLevel(), pairDraws: pairDraws() }, good.length);
+    recent: lastYears(), periods: value('f-recent') === 'own' ? span(-Infinity, Infinity) : [], alpha: +value('f-alpha'), draws: +value('f-draws'), resamples: +value('f-resamples'), equal: value('f-weights') === 'equal', pairAlpha: pairLevel(), pairDraws: pairDraws(), fromCounts: data.kind && data.kind !== 'given' }, good.length);
 }
 for (const id of ['c-alpha', 'c-draws']) $('#' + id).addEventListener('input', more);  // the code names the level and the permutations of the comparison
 
@@ -249,7 +249,7 @@ function words() {
   if (!good.length) return;
   const rings = good.some(r => r.points.some(p => p.out));
   $('#caption').textContent = t.caption(value('l-unit').trim() || t.rate, from, to, $('#l-timeline').checked, star, hollow, rings, good.length > 1, linear, jumped[0]?.jump.first, +(1 - (joinpoint ? .95 : +value('f-level'))).toFixed(3));
-  $('#methods').textContent = joinpoint ? t.methodsJoinpoint(data.version) : t.methods(weighted, !open ? '' : method === 'shuffle' ? t.shuffled(shuffles().toLocaleString('en-US'), value('f-alpha')) : t.rules[method][1], most, good[0].k, +value('f-least'), good[0].averages.map(spell), gone, extra);
+  $('#methods').textContent = joinpoint ? t.methodsJoinpoint(data.version) : (data.method ? data.method + ' ' : '') + t.methods(weighted, !open ? '' : method === 'shuffle' ? t.shuffled(shuffles().toLocaleString('en-US'), value('f-alpha')) : t.rules[method][1], most, good[0].k, +value('f-least'), good[0].averages.map(spell), gone, { ...extra, kind: data.kind });
 }
 
 // ---- taking it away ----
@@ -308,11 +308,11 @@ $('#allnone').addEventListener('click', e => { const b = e.target.closest('butto
 
 // ---- putting numbers in ----
 
-const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'f-intervals', 'f-level', 'f-resamples', 'f-reseed', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-phi', 'f-finer', 'f-worth', 's-size'];
-const snapshot = () => JSON.stringify({ data, controls: Object.fromEntries(CONTROLS.map(id => [id, value(id)])), timeline: $('#l-timeline').checked });
+const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'f-intervals', 'f-level', 'f-resamples', 'f-reseed', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-phi', 'f-finer', 'f-worth', 's-size', 'd-kind', 'd-per', 'd-standard'];
+const snapshot = () => JSON.stringify({ data, files: lastFiles, controls: Object.fromEntries(CONTROLS.map(id => [id, value(id)])), timeline: $('#l-timeline').checked });
 function restore(text) {
   const s = JSON.parse(text, (k, v) => v === null ? NaN : v); // JSON writes a missing number as null
-  data = s.data; nextId = 1 + Math.max(0, ...data.groups.map(g => g.id));
+  data = s.data; nextId = 1 + Math.max(0, ...data.groups.map(g => g.id)); lastFiles = Array.isArray(s.files) ? s.files : null;
   $('#l-focus').replaceChildren(make('option', { value: s.controls['l-focus'] }));
   for (const id of CONTROLS) if (s.controls[id] !== undefined) $('#' + id).value = s.controls[id];
   $('#l-timeline').checked = s.timeline;
@@ -334,18 +334,25 @@ function tell(lines, undo, bad) {
 }
 function start(table, controls) {
   longTable = false;
-  data = { from: table.from, version: table.version || '', parts: table.parts, groups: table.groups.map((g, i) => ({ ...g, id: nextId++, on: i < MANY })) };
+  data = { from: table.from, version: table.version || '', parts: table.parts, kind: table.kind || 'given', method: table.method || '', groups: table.groups.map((g, i) => ({ ...g, id: nextId++, on: i < MANY })) };
   for (const [id, v] of Object.entries({ 'l-title': '', 'l-source': '', 'l-unit': table.unit || t.rate, 'l-layout': 'auto', 'l-focus': '', 'l-axis': 'auto', 'f-out': (table.leftOut || []).join(', '), 'f-most': '', 'f-span': '', 'f-jump': '', 'f-ratio': '', 'f-spread': '', 'f-worth': '', ...controls })) $('#' + id).value = v;
   setUp(); return update();
 }
-function take(files) {
+// How to read a table of counts: what to work out from them, per how many people, and what to do with age groups
+const reading = () => ({ kind: value('d-kind'), per: +value('d-per'), standard: value('d-standard') });
+let lastFiles = null;   // the table as it came, so that a new choice can read it again
+function take(files, again) {
   try {
-    const table = readFiles(files, data.from === 'joinpoint' ? data.parts : null), more = table.groups.length - MANY;
-    keep(); start(table);
-    tell([...table.notes, ...more > 0 ? [t.firstOnes(MANY, table.groups.length)] : []], true);
+    const table = readFiles(files, data.from === 'joinpoint' ? data.parts : null, reading()), more = table.groups.length - MANY;
+    if (!again) keep();
+    lastFiles = table.from === 'rates' ? files : null;
+    // Reading the same table another way keeps what was typed for the chart and the trend
+    start(table, again ? Object.fromEntries(['l-title', 'l-source', 'l-layout', 'l-axis', 'f-out', 'f-most', 'f-span', 'f-jump', 'f-ratio', 'f-spread', 'f-worth'].map(id => [id, value(id)])) : undefined);
+    tell([...table.notes, ...more > 0 ? [t.firstOnes(MANY, table.groups.length)] : []], !again);
     return true;
   } catch (e) { tell([e.message], false, true); return false; }
 }
+for (const id of ['d-kind', 'd-per', 'd-standard']) $('#' + id).addEventListener('input', () => { if (lastFiles) take(lastFiles, true); });
 
 const box = $('#paste'), drawer = $('#drawer'), opener = $('#topaste');
 const slide = open => { drawer.hidden = !open; opener.setAttribute('aria-expanded', open); if (open) box.focus(); };

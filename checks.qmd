@@ -37,7 +37,7 @@ The table below is computed live. Your browser runs the code of two tools, using
 ::: {.what}
 ### The same as NCI's Joinpoint program on 303 published trends
 
-Given the same number of joinpoints, every percent change, interval and p-value agrees to the last printed digit. When left to select the number itself, the tool chose the same one in 301 of them. Its tables of model estimates agree with those that NCI's program exported, to the last printed digit, in all 609 segments of 330 trends from the same sources.
+Given the same number of joinpoints, every percent change, interval and p-value agrees to the last printed digit. When left to select the number itself, the tool chose the same one in 301 of them. Its tables of model estimates agree with those that NCI's program exported, to the last printed digit, in all 609 segments of 330 trends from the same sources. From the counts in NCI's two sample files, it calculates the same 69 age-adjusted rates and 66 crude rates as NCI's program, to nine decimal places.
 :::
 :::
 

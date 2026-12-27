@@ -92,6 +92,7 @@ export function pythonCode(o, many) {
     'import pandas as pd',
     `from trend_charts import ${many > 1 ? 'compare_averages, compare_groups, ' : ''}fit_trends`,
     '',
+    ...o.fromCounts ? [`# ${t.codeCounts}`] : [],
     `rates = pd.read_csv("rates.csv")    # ${t.codeTable}`,
     call('trends = fit_trends(', ['rates', ...many > 1 ? ['by="group"'] : [], ...shared, ...only]),
     'print(trends.segments)',

@@ -31,6 +31,11 @@
 .paste textarea { display: block; width: 100%; height: 108px; margin-top: 6px; padding: 10px 14px; border: 1.5px dashed #9aa6ba; border-radius: 12px; background: var(--pale); line-height: 1.55; white-space: pre; tab-size: 9; resize: vertical; }
 .paste textarea::placeholder { color: #636c7c; opacity: 1; }
 .sheet .help { margin-top: 12px; font-size: .9rem; line-height: 1.45; color: var(--soft); }
+/* the box of reading choices stands on the white sheet, so it takes the sheet's inks */
+.maker .sheet .settings { margin-top: 10px; } .sheet .settings summary { text-decoration-color: var(--accent); } .sheet .settings summary:hover { color: var(--accent-text); }
+.sheet .settings > .fields { grid-template-columns: minmax(0, 1fr); margin: 4px 0 0; padding: 14px 16px 16px; background: var(--pale); }
+.sheet .fields label, .sheet .hint { color: var(--soft); } .sheet .fields label { font-weight: 600; color: var(--ink); }
+.sheet .fields select { border-color: #9aa6ba; background: #fff; color: var(--ink); }
 
 /* ---- the chart, shown as it will be saved ---- */
 .paper { position: relative; min-height: 120px; padding: 8px; border-radius: 16px; background: #fff; color: var(--ink); }

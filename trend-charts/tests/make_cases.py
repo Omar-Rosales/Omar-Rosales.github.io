@@ -8,6 +8,7 @@ The three nci_ files are the sample data that the National Cancer Institute give
 
 import json
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +16,7 @@ import pandas as pd
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from trend_charts import Series, average, choose_by_shuffling, compare_averages, compare_groups, compare_trends, describe, estimates, fit_trends, room_for, score, search, usual_most  # noqa: E402
+from trend_charts import Series, average, choose_by_shuffling, compare_averages, compare_groups, compare_trends, describe, estimates, fit_trends, rates_from_counts, room_for, score, search, usual_most  # noqa: E402
 
 # The numbers of the model estimates, in the order in which the page is checked against them
 ESTIMATES = [f"{a}{b}" for a in ("intercept", "slope", "change") for b in ("", "_se", "_t", "_p")] + ["covariance"]
@@ -133,12 +134,76 @@ def groups():
     return made
 
 
+def counts():
+    """Rates, proportions, percents and counts worked out from counts: the table as text, the choices, and the answer."""
+    sys.path.insert(0, str(HERE.parent.parent / "rate-calculator"))
+    from age_adjusted_rates import parse_age, standard_population
+    nci, made = json.loads((HERE / "nci_calculated.json").read_text()), []
+
+    def add(table, options, **how):
+        answer = rates_from_counts(table, **how)
+        names = answer[how["by"]].astype(str) if how.get("by") else pd.Series("", answer.index)
+        year = how.get("year", "year")
+        made.append({"text": table.to_csv(sep="\t", index=False), "options": options,
+                     "answer": [{"name": name, "points": [[int(r[year]), float(r.rate), float(r.se) if r.se > 0 else None] for _, r in part.sort_values(year).iterrows()]}
+                                for name, part in answer.groupby(names.to_numpy(), sort=False)]})
+        return answer
+
+    # NCI's two samples: the Python function has to give what NCI's program gave
+    age = pd.read_csv(HERE / "nci_age_counts.txt", sep="\t")
+    age.columns = ["Sex", "Year", "Age recode", "Count", "Population", "Std Pop"]
+    found = rates_from_counts(age, by="Sex", year="Year", count="Count", population="Population", age="Age recode", standard="Std Pop")
+    for g in nci["age"]:
+        mine = found[found.Sex == int(g["name"])]
+        assert np.allclose(mine.rate, g["rates"], rtol=1e-9, atol=0) and np.allclose(mine.se, g["errors"], rtol=1e-9, atol=0), "age-adjusted rates are not those of NCI's program"
+    crude = pd.read_csv(HERE / "nci_crude_counts.txt", sep="\t")
+    crude.columns = ["Sex", "Year", "Count", "Population"]
+    found = rates_from_counts(crude, by="Sex", year="Year", count="Count", population="Population")
+    for g in nci["crude"]:
+        assert np.allclose(found[found.Sex == int(g["name"])].rate, g["rates"], rtol=1e-9, atol=0), "crude rates are not those of NCI's program"
+
+    # Made-up tables for the other kinds
+    rng, years = np.random.default_rng(11), np.arange(2004, 2016)
+    plain = pd.DataFrame({"Area": np.repeat(["North", "South"], len(years)), "Year": np.tile(years, 2), "Cases": rng.poisson(40, 2 * len(years)), "Population": rng.integers(90_000, 140_000, 2 * len(years))})
+    plain.loc[3, "Cases"] = 0
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        add(plain, {}, by="Area", year="Year", count="Cases", population="Population")
+        add(plain, {"per": 1000}, by="Area", year="Year", count="Cases", population="Population", per=1000)
+        add(plain[["Area", "Year", "Cases"]], {}, by="Area", year="Year", count="Cases", kind="count")
+        add(plain, {"kind": "count"}, by="Area", year="Year", count="Cases", kind="count")
+    survey = pd.DataFrame({"Year": years, "Yes": rng.integers(200, 900, len(years)), "Respondents": rng.integers(1500, 2500, len(years))})
+    add(survey, {"kind": "proportion"}, year="Year", count="Yes", population="Respondents", kind="proportion")
+    add(survey, {"kind": "percent"}, year="Year", count="Yes", population="Respondents", kind="percent")
+    # Counts by age group, with the table's own standard population, with delay factors, and with a standard that the page brings
+    labels = ["0-14", "15-44", "45-64", "65-74", "75-84", "85+"]
+    groups = [parse_age(a) for a in labels]
+    rows = [{"Sex": sex, "Year": int(y), "Age group": a, "Cases": int(rng.poisson(m * (1 + .3 * k))), "Population": int(rng.integers(20_000, 90_000)), "Standard population": w,
+             "Delay factor": round(1 + max(0, y - 2012) * .03 * (1 + i / 10), 4)}
+            for k, sex in enumerate(["Women", "Men"]) for y in years for i, (a, m, w) in enumerate(zip(labels, [1, 6, 30, 45, 50, 25], [22, 40, 24, 8, 4, 2]))]
+    by_age = pd.DataFrame(rows)
+    by_age.loc[5, ["Cases", "Population"]] = [0, 0]
+    how = dict(by="Sex", year="Year", count="Cases", population="Population", age="Age group")
+    add(by_age.drop(columns="Delay factor"), {}, standard="Standard population", **how)
+    add(by_age.drop(columns="Delay factor"), {"per": 10000}, standard="Standard population", per=10000, **how)
+    add(by_age, {}, standard="Standard population", delay="Delay factor", **how)
+    for key in ("us2000", "who", "segi"):
+        people = dict(zip(labels, standard_population(groups, key)))
+        answer = rates_from_counts(by_age.assign(own=by_age["Age group"].map(people)), standard="own", **how)
+        table = by_age.drop(columns=["Delay factor", "Standard population"])
+        made.append({"text": table.to_csv(sep="\t", index=False), "options": {"standard": key},
+                     "answer": [{"name": name, "points": [[int(r.Year), float(r.rate), float(r.se)] for _, r in part.iterrows()]} for name, part in answer.groupby("Sex", sort=False)]})
+    return made
+
+
 def tidy(x):
     """Plain numbers with ten digits, so that the saved file stays small."""
     if isinstance(x, dict):
         return {k: tidy(v) for k, v in x.items()}
     if isinstance(x, (list, tuple)):
         return [tidy(v) for v in x]
+    if x is None or isinstance(x, str):
+        return x
     return None if x != x else float(f"{x:.10g}")
 
 
@@ -146,12 +211,12 @@ def flat(x):
     """Every number in an answer, in one list."""
     if isinstance(x, (dict, list)):
         return [v for part in (x.values() if isinstance(x, dict) else x) for v in flat(part)]
-    return [float("nan") if x is None else x]
+    return [] if isinstance(x, str) else [float("nan") if x is None else x]
 
 
 if __name__ == "__main__":
     good = True
-    for name, make in (("cases", cases), ("options", options), ("pairs", pairs), ("groups", groups)):
+    for name, make in (("cases", cases), ("options", options), ("pairs", pairs), ("groups", groups), ("counts", counts)):
         file = HERE / f"{name}.json"
         new = json.loads(json.dumps([{**c, "answer": tidy(c["answer"])} for c in make()]))
         if "--check" not in sys.argv:
