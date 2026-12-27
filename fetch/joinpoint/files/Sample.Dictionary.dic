@@ -1,0 +1,66 @@
+[System]
+Output filename=C:\Users\Public\Documents\IMS\Joinpoint\Sample.Data.txt
+Matrix filename=C:\Users\Public\Documents\IMS\Joinpoint\Sample.Matrix.sim
+Database name=Incidence - SEER Research Limited-Field Data, 22 Registries, Nov 2023 Sub (2000-2021) - Linked To County Attributes - Time Dependent (1990-2022) Income/Rurality, 1969-2022 Counties
+Title1=Malignant Colorectal Cancer by Sex
+Title2=2000-2021, SEER 22 Registries
+
+[Session Options]
+Type=Rate
+RatesAsCasesPer=100000
+
+[Export Options]
+GZipped=false
+Variable format=numeric
+File format=UNIX
+Field delimiter=semi-colon
+Missing character=space
+Fields with delimiter in quotes=false
+Remove thousands separators=true
+Flags included=false
+Variable names included=false
+Column Variables as Stats=false
+
+[Variables]
+Var1Name=Sex
+Var1Base=Sex
+Var1Dimension=Row
+Var2Name=Year of diagnosis - 2000-2021
+Var2Base=Year of diagnosis
+Var2Dimension=Row
+Var3Name=Age-Adjusted Rate
+Var4Name=Standard Error
+Var5Name=Lower Confidence Interval
+Var6Name=Upper Confidence Interval
+Var7Name=Count
+Var8Name=Population
+
+[Format=Sex]
+0=Male and female
+1=Male
+2=Female
+
+[Format=Year of diagnosis - 2000-2021]
+0=2000
+1=2001
+2=2002
+3=2003
+4=2004
+5=2005
+6=2006
+7=2007
+8=2008
+9=2009
+10=2010
+11=2011
+12=2012
+13=2013
+14=2014
+15=2015
+16=2016
+17=2017
+18=2018
+19=2019
+20=2020
+21=2021
+

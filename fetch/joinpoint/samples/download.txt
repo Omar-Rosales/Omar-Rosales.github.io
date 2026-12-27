@@ -1,0 +1,36 @@
+Download Joinpoint Desktop Software
+Skip to Main Content
+Download Joinpoint Desktop Software
+Section Menu
+Before downloading Joinpoint version 6.1.0 , you must read and sign the Terms of Use Agreement below and complete the registration form. After completing the form you will receive an e-mail with a link to the software download. The download link will expire after 24 hours. If your link has expired, request a new one using the Already Registered? form .
+Terms of Use Agreement for Joinpoint Statistical Software
+Please review the following terms carefully.
+"Provider": the National Cancer Institute
+"Recipient": the party who receives software materials from the Provider under this agreement
+"Software": an interactive GUI-based version of Joinpoint, a statistical software program developed by IMS, Inc. under contract for the NCI
+The Provider and Recipient agree as follows:
+The Recipient agrees to not attempt to reverse engineer the Software. Recipient agrees to comply with all Federal regulations applicable to research projects and handling of research materials. Software will not be used by Recipient as an agent, device, or instrument of treatment or intervention in research with human subjects where such use would require the approval of an Institutional Review Board. The Recipient agrees to not use the Software for diagnostic purposes in human subjects.
+If Recipient desires to sell its own commercial software that incorporates the Software or use Software for commercial purposes or applications (including consulting), Recipient will contact the NCI Technology Transfer Center (attention: Technology Transfer Manager for the NCI Division of Cancer Control and Population Sciences) at ncitechtransfer@mail.nih.gov .
+Title in the Software shall remain with the Provider. It is understood that nothing herein shall be deemed to constitute, by implication or otherwise, the grant to either Party by the other of any license or other rights under any patent, patent application or other intellectual property right or interest. Provider reserves the right to distribute Software to others and to use it for Provider's own purposes.
+Recipient agrees that any of its publications or presentations utilizing this Software will include appropriate acknowledgement of Provider's contribution of the Software and will include the citation found at: https://surveillance.cancer.gov/help/joinpoint/tech-help/citation .
+The Provider and Recipient each shall retain, subject to applicable laws, title to any patent, copyright, trademark, or other intellectual property of their respective employees developed or created using the Software. Neither Provider nor Recipient promise rights in advance for inventions developed under this Agreement. If the Recipient creates an invention containing the Software ("Recipient Invention") and wishes to patent the Recipient Invention, Recipient agrees to notify the Provider of the Recipient Invention prior to seeking patent protection and to work in good faith with the Provider to determine the inventive contributions of the Recipient and Provider. In the event the Recipient wishes to distribute a Recipient Invention to third parties, the Recipient will ensure that the third party is advised of the presence of the Software and of the Provider's rights therein.
+Software is supplied AS IS, without any accompanying services or improvements from Provider. SOFTWARE IS SUPPLIED TO RECIPIENT WITH NO WARRANTIES, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTY OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. Provider makes no representations that the use of Software will not infringe any patent or proprietary rights of third parties. Provider does not endorse the results of any analyses derived from the software's use, and the Recipient agrees not to claim endorsement of such results and analyses by the Provider or the United States Government. Recipient agrees not to describe statistical calculations conducted in the absence of Joinpoint as if they had been calculated by Joinpoint.
+Recipient represents and warrants that the Official accepting this Agreement is authorized to do so.
+Register for Software
+The information below is needed to record acceptance of the Terms of Use agreement, to evaluate the types of software users in order to be responsive to user needs, and to notify users of updates. If you would like to be notified of updates, please indicate so below. All fields are required.
+I agree to the Terms of Use Agreement
+Email
+Name
+Organization
+Type of Organization
+--- select ---
+Academic: Epidemiology/Public Health Academic: Statistics/Biostatistics Academic: Medical or Basic Biomedical Academic: Student Academic: Other Government/Contractor: Local Government/Contractor: State/Regional Government/Contractor: Federal/National Industry/Business: Actuarial Industry/Business: Pharmaceutical Industry/Business: Medical or Hospital Administration Industry/Business: Other Nonprofit Media/Press No organizational affiliation/Personal use
+if other, please specify (required if "other" is selected above)
+Country
+State/Province
+Can we e-mail you about software updates?
+Yes
+No
+Already Registered for Joinpoint?
+If you have already registered but need another link to download the software, enter your e-mail address below.
+Email

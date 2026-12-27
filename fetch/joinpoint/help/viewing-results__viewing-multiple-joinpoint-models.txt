@@ -1,0 +1,6 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/viewing-multiple-joinpoint-models
+Navigation
+For most analysis types produced by Joinpoint, the Cohort Tree will provide this option (inside the filter cohorts option accessed at the top of the tree control). The View Multiple Joinpoint Models enables a different display mode in the Output Window. This mode allows you to select as many models as you want to display on the graph and associated output tabs. When this option is selected, the following rules apply:
+When viewing multiple joinpoint models from the same cohort, all line segments from the same model will have the same color. Each model will be assigned a unique color.
+If you select model results from multiple cohorts, then all model segment lines from the same cohort will get the same color.
+You cannot Export or Print when viewing multiple joinpoint models.

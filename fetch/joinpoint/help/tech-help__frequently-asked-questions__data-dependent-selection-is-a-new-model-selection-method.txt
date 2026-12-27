@@ -1,0 +1,8 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/data-dependent-selection-is-a-new-model-selection-method
+Navigation
+Answer:
+In version 4.6.0.0, a new Model Selection Method has been added called “Data Dependent Selection”. This method will compute both BIC and BIC3 for each model, and then choose the best for the final result.
+See Data Dependent Selection for a complete description.
+Related Items
+Data Dependent Selection (DDS)
+Model Selection Method

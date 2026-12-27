@@ -1,0 +1,10 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/exporting-high-resolution-graphs
+Navigation
+Answer:
+There are two ways to export high resolution graphs from Joinpoint:
+Option 1: If you want to export one graph at a time, you can right-click on the graph and select "Export High Resolution Graph...".
+Option 2: If you want to export multiple graphs, use the Export option ( [picture: ] ) on the task bar of the Output window. On the Export Window, select the "*.Export.Graph.bmp" checkbox at the top of the window. Next, select the "Use High Resolution Graph" option and set the pixel size of the graph image. See Exporting Results in the help for more information.
+Related Items
+Graph Tab
+Exporting Results
+How do I export Joinpoint results to a text file?

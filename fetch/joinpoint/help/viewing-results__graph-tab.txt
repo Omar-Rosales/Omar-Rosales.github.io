@@ -1,0 +1,17 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/graph-tab
+Navigation
+This tab displays a graph of the output data. It is a scatter plot graph with dots for each data point, and lines between join points.
+Possible options from this tab are:
+Change select graph settings using the Graph Tab Options shown in the upper left of the tab
+View Multiple Models Simultaneously
+Control the Y and X axis minimum, maximum, and step.
+Change graph settings (Titles, Legend, X-Axis, Y-Axis, Colors, Symbols) - See Display Options .
+Export the graph to a file - See Exporting Results to Text .
+Print the graph - See Print Options .
+Related Items
+Data Tab
+Model Estimates Tab
+Trends Tab
+Specify AAPC Ranges
+Model Selection Tab
+Comparison Tab

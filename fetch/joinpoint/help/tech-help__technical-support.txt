@@ -1,0 +1,5 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/technical-support
+Navigation
+For a list of common questions, please check the Frequently Asked Questions (FAQs) list.
+For technical support beyond the help system or Web site, please use the On-line Technical Support Request Form.
+Note: if you contact Joinpoint technical support for help with a specific analysis, it helps if you can attach a copy of your data file and Joinpoint session (.jps) or output (.jpo) file.

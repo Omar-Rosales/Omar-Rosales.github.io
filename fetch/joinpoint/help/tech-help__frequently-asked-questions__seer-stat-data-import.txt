@@ -1,0 +1,6 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/seer-stat-data-import
+Navigation
+Answer:
+Results from SEER*Stat rate, frequency, and trend sessions can be imported into Joinpoint. You can learn more about how to use SEER*Stat from this webpage .
+Related Items
+Input File Tab

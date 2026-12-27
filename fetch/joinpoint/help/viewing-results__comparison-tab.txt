@@ -1,0 +1,19 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/comparison-tab
+Navigation
+The Comparison Tab of the Joinpoint Output Window displays the results from the Pairwise Comparison Test.
+Please note that the Test for Parallelism or Coincidence is only applicable for the model with the maximum number of joinpoints. The values on this tab will remain the same for the entire cohort, regardless of the specific joinpoint model you have chosen.
+Possible options from this tab are:
+Change the number of decimal places displayed - See Display Options .
+Export the data to a text file - See Exporting Results to Text .
+Export the data to an Excel file - See Exporting Results to Excel .
+Print the data - See Print Options .
+Related Items
+Model Estimates Tab
+Trends Tab
+Specify AAPC Ranges
+Model Selection Tab
+Pairwise Comparison
+Graph Tab
+Data Tab
+Parallel Pairwise Comparison and Number of Joinpoints
+For a statistical test of parallelism between two groups, how is the assumed number of joinpoints (which is displayed on the comparison tab) determined?

@@ -1,0 +1,15 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/model-estimates-tab
+Navigation
+This tab displays the specifications for each of the models run in the analysis. The final, selected model is first displayed.
+Possible options from this tab are:
+Change which statistics are displayed, or to change the number of decimal places - See Display Options .
+Export the data to a text file - See Exporting Results to Text .
+Export the data to an Excel file - See Exporting Results to Excel .
+Print the data - See Print Options .
+Related Items
+Graph Tab
+Data Tab
+Trends Tab
+Specify AAPC Ranges
+Model Selection Tab
+Comparison Tab

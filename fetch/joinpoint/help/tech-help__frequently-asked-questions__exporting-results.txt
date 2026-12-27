@@ -1,0 +1,12 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/exporting-results
+Navigation
+Answer:
+Joinpoint results can be saved to a text file in order to be used as input into other software. To export the Joinpoint results, please follow these steps:
+To export to text files:
+Make sure the output window containing the results you want to export has focus.
+Select the Export option ( [picture: ] ) from the task bar of the Output window.
+A window will appear providing you with various export options.
+Click the check boxes associated with the information that you wish to export, specify the file name associated with each selected item, and define the various other output options.
+Click the Ok button.
+Related Items
+Exporting Results to Text

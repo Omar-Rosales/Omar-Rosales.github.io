@@ -1,0 +1,16 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/data-tab
+Navigation
+This tab displays the actual data that is graphed on the graph tab. All X and Y values are listed including the modeled Y value and the Joinpoint locations. Depending on the Log Transformation settings, the slope or Annual Percent Change values will also be displayed.
+If the Heteroscedastic/Correlated Errors Option is set to "Variance-Covariance Matrix (Provided)", the supplied variance-covariance matrix will also be displayed in this tab.
+Possible options from this tab are:
+Change decimal point settings or whether APCs are shown - See Display Options .
+Export the data to a text file - See Exporting Results to Text .
+Export the data to an Excel file - See Exporting Results to Excel .
+Print the data - See Print Options .
+Related Items
+Graph Tab
+Model Estimates Tab
+Trends Tab
+Specify AAPC Ranges
+Model Selection Tab
+Comparison Tab

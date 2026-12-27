@@ -1,0 +1,37 @@
+https://surveillance.cancer.gov/help/joinpoint/++webresource++7ff7985c-7c62-5c57-ae60-1d53e115b607/++resource++ims.checkflow/checkflow.css
+/* hide iterate actions */
+#plone-contentmenu-actions #plone-contentmenu-actions-iterate_checkout,
+#plone-contentmenu-actions #plone-contentmenu-actions-iterate_checkout_cancel,
+#plone-contentmenu-actions #plone-contentmenu-actions-iterate_checkin {
+display: none !important;
+}
+body.template-content-creators div.formControls {
+display: none;
+}
+#checkflow-content-form table {
+border-style: none;
+}
+#checkflow-content-form table td {
+border-style: none;
+padding-right: 1em;
+}
+#checkflow-content-form table .pat-select2 {
+width: 100%;
+}
+body#visual-portal-wrapper #contentview-anon_links a {
+color: #ffa500;
+}
+body#visual-portal-wrapper #contentview-anon_links a span {
+color: #ffa500;
+}
+body#visual-portal-wrapper #contentview-anon_links a span + span {
+font-size: 11px;
+}
+body#visual-portal-wrapper #contentview-anon_links a:hover span {
+color: #fff;
+}
+body#visual-portal-wrapper li#contentview-anon_links.active a span,
+body#visual-portal-wrapper li#contentview-anon_links.active a:hover span {
+color: #fff;
+}
+/*# sourceMappingURL=checkflow.css.map */

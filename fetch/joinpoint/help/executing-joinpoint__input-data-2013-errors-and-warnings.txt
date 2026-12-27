@@ -1,0 +1,6 @@
+https://surveillance.cancer.gov/help/joinpoint/executing-joinpoint/input-data-2013-errors-and-warnings
+Navigation
+When a session is executed, Joinpoint will first conduct a series of edits on the data. Some edit failures will cause the job to stop, while others will produce warnings.
+Related Items
+Data Errors That Stop An Analysis
+Data Warnings Displayed by Joinpoint

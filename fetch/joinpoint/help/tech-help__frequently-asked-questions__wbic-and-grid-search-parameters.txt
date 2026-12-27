@@ -1,0 +1,6 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/wbic-and-grid-search-parameters
+Navigation
+The following "Grid Search" setting combination (i.e. 1, 0, 0) cannot be used with the WBIC model selection method because this setting is incompatible with the statistical methods described by Kim et al. (2022):
+Setting of 1 for "Min. number of observations from a joinpoint to either end of the data (excluding first or last joinpoint if it falls on an observation)"
+Setting of 0 for "Min. number of observations between two joinpoints (excluding any joinpoint if it falls on an observation)"
+Setting of 0 for "Number of points to place between adjacent observed x values in the grid search"

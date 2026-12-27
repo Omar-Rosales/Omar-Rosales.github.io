@@ -1,0 +1,25 @@
+https://surveillance.cancer.gov/help/joinpoint/setting-parameters/method-and-parameters-tab
+Navigation
+The purpose of the Method and Parameters tab is to specify the:
+Modeling method (Grid Search or Hudson's).
+MADWD - Minimum APC Difference Worth Detecting.
+Constraints on the location(s) of the joinpoints.
+Number of joinpoints.
+Model selection method.
+Weighted BIC
+Data Dependent Selection
+Bayesian Information Criterion
+BIC3
+Modified BIC
+Permutation Test
+APC/AAPC/Tau Confidence Intervals.
+AAPC Segment Ranges.
+Related Items
+Number of Joinpoints
+Method – Grid Search or Hudson's
+MADWD
+Minimum APC Difference Worth Detecting in Joinpoint Fitting
+Minimum Number of Observations Required
+Model Selection Method
+APC/AAPC/Tau Confidence Intervals
+AAPC Segment Ranges

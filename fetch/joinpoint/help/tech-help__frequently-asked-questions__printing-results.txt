@@ -1,0 +1,20 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/printing-results
+Navigation
+Answer:
+Joinpoint can print both session parameters and output results. In order to print either, please follow these steps:
+Make sure the output or session window you want to print is the active window.
+Click the print icon ( [picture: ] ) shown in the main Joinpoint toolbar or select the File > Print... menu item
+If you are printing a session:
+A Report Viewer window will appear showing you the ‘Print Preview’ of the session parameters.
+Select the print icon ( [picture: ] ) shown in the upper toolbar to print the report.
+If you are printing output results:
+A window will appear providing you with Print Options.
+Select the Cohort, Model, and Output information you wish to print.
+Click the Print button.
+A report viewer window will appear containing your selected output.
+The number of pages to be printed will appear in the upper left-hand corner of the Report Viewer window. Please review this number to verify that your specified Print Options do not print an unexpectedly large number of pages.
+Select the print icon ( [picture: ] ) shown in the upper toolbar to print the report.
+Related Items
+Print Options
+Saving Results to PDF or Word
+How do I save Joinpoint results to PDF or Word?

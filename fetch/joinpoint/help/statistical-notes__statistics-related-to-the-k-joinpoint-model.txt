@@ -1,0 +1,10 @@
+https://surveillance.cancer.gov/help/joinpoint/statistical-notes/statistics-related-to-the-k-joinpoint-model
+Navigation
+Several statistics related to the k-joinpoint model are described here. All statistics come directly from Lerman (1980).
+Related Items
+Notation
+Parameterizations
+SSE and MSE
+Estimated Joinpoints
+Estimated Regression Coefficients (Beta)
+AAPC Comparison

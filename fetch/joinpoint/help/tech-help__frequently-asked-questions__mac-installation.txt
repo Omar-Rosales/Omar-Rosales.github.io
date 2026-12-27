@@ -1,0 +1,6 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/mac-installation
+Navigation
+Answer:
+Joinpoint was designed to run under a Microsoft Windows operating system. Some users have reported successfully running Joinpoint on a Macintosh using a windows emulator, but we do not support that operating system.
+Related Items
+System Requirements

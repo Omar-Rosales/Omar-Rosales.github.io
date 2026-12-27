@@ -1,0 +1,8 @@
+https://surveillance.cancer.gov/help/joinpoint/statistical-notes/clustering-of-contiguous-age-groups
+Navigation
+Examining trends in age-adjusted rates for all ages combined may mask important differences in trends for specific age groups. One way of selecting age groupings for age-specific analyses is to use knowledge of how specific cancers progress or differ by age, e.g. separating trends for female gynecologic cancers and female breast cancers into pre- and post-menopausal groups. Absent a strong substantive reason to form specific age groupings, an alternative method is to use a statistical data-dependent algorithm to partition the age groups into clusters of contiguous age groupings for which cancer (or other disease) incidence or mortality rates follow the same trend, while at the same time separating clusters where the trends differ. An algorithm for determining optimized clusters and summarizing cluster characteristics using joinpoint regression models has been added to the Joinpoint software using the methodology described in Kim et al., Stat Med, 2014. The multi-group clustering option was released with Joinpoint 6.0.
+Kim HJ, Luo J, Kim J, Chen HS, Feuer EJ. Clustering of trend data using joinpoint regression models. Stat Med 2014; 33: 4087-103
+For more information, please review the following Joinpoint help sections:
+Overview of the Clustering Process This section defines the Multi-Group Clustering process and its associated parameters.
+Multi-Group Clustering Results Describes the results produced by the clustering process.
+Multi-Group Clustering Steps The steps involved with the clustering process.

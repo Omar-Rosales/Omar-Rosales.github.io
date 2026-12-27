@@ -1,0 +1,14 @@
+https://surveillance.cancer.gov/help/joinpoint/statistical-notes
+Navigation
+Let K min and K max be the minimum and maximum for the number of joinpoints, respectively. First the program goes through each of the k-joinpoint models, K min ≤ k ≤ K max . For each of the models, the program estimates the regression parameters with the smallest sum of squared error (SSE, or smallest weighted SSE). Statistics related to each of the k-joinpoint models are discussed in the selections under Related Content . The sequential permutation test procedure to choose the best joinpoint model is discussed in detail in Kim et al. (2000), and only briefly described here.
+Statistical Information Pages |
+Notation |
+Parameterizations |
+SSE and MSE |
+Degrees of Freedom |
+Estimated Joinpoints |
+Estimated Regression Coefficients (Beta) |
+Annual Percent Change (APC) and Confidence Interval |
+AAPC Comparison |
+Significance Level of each Individual Test in a Sequential Testing Procedure |
+MADWD - Minimum APC Difference Worth Detecting |

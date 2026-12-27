@@ -1,0 +1,19 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/model-selection-tab
+Navigation
+Results for the specified Model Selection Method will be displayed on this tab. The information presented here provides details on how the best, selected model was chosen.
+If selected, results for the Minimum APC Difference Worth Detecting (MADWD) will also displayed on this tab.
+Please note that when you are on this tab, the model (# Joinpoints) controls are disabled. This is because the information about all the models are displayed side-by-side on this tab.
+Possible options from this tab are:
+Change the number of decimal places displayed - See Display Options .
+Export the data to a text file - See Exporting Results to Text .
+Export the data to an Excel file - See Exporting Results to Excel .
+Print the data - See Print Options .
+Related Items
+Graph Tab
+Data Tab
+Model Estimates Tab
+Trends Tab
+Specify AAPC Ranges
+Comparison Tab
+MADWD
+Minimum APC Difference Worth Detecting in Joinpoint Fitting

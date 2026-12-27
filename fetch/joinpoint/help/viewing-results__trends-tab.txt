@@ -1,0 +1,18 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/trends-tab
+Navigation
+This tab displays the estimated joinpoints, APCs, and AAPCs for each of the models run in the analysis.
+Note: this window is only displayed if the Log Transformation is Yes { ln(y) = xb }.
+Possible options from this tab are:
+Change which statistics are displayed, or to change the number of decimal places - See Display Options .
+Change which AAPCs are displayed - See Specify AAPC Ranges .
+Export the data to a text file - See Exporting Results to Text .
+Export the data to an Excel file - See Exporting Results to Excel .
+Print the data - See Print Options .
+Related Items
+Graph Tab
+Data Tab
+Model Estimates Tab
+Specify AAPC Ranges
+Model Selection Tab
+Comparison Tab
+Average Annual Percent Change (AAPC) and Confidence Interval

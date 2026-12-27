@@ -1,0 +1,10 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/system-requirements
+Navigation
+The system requirements to run Joinpoint are a personal computer with at least:
+Pentium-based PC
+64 MB application RAM
+Approximately 10 MBs hard disk space
+A 32-bit or 64-bit Microsoft Windows 11 Operating System
+Screen resolution set to 1920 by 1080 pixels or greater
+.NET Framework 4.6 or higher (this will be installed with Joinpoint if necessary)
+The use of Excel features (Excel as an input data file, exporting to Excel) requires Office 2013 or later to be installed

@@ -1,0 +1,9 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/pairwise-differences-with-coincident-option
+Navigation
+Answer:
+If the weights for the two cohorts are fairly different, the combined coincident model will be heavily influenced by the cohort with the larger weights (smaller standard errors), and the results may not be as expected since the combined fit will closely mimic the level and the number and location of joinpoints for that individual cohort. In this case the statistical algorithm is appropriately weighting the series that is more reliable. These same considerations are also relevant when fitting a parallel model. In this case, level is not an issue (since each cohort has its own level), but the fit of the number and location of joinpoints will be heavily influenced by the larger cohort. Despite these considerations, running an unweighted model may not be appropriate if the weights for the two groups are not approximately equal because the properties of the statistical test for being coincident or parallel depends on the exchangability of the residuals between the two series, and improper weighting will invalidate this assumption. In deciding whether to fit a pairwise difference model when the two groups have input data with very different standard errors, one should consider that the resulting statistical test may fail to reject the null hypothesis of coincident or parallel trends, but may have very limited statistical power to reject Ho.
+For more details, see Pairwise Comparison in the Joinpoint help system.
+Related Items
+Pairwise Comparison
+Parallel Pairwise Comparison and Number of Joinpoints
+For a statistical test of parallelism between two groups, how is the assumed number of joinpoints (which is displayed on the comparison tab) determined?

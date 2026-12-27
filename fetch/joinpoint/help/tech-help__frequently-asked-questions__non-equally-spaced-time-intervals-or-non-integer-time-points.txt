@@ -1,0 +1,7 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/non-equally-spaced-time-intervals-or-non-integer-time-points
+Navigation
+Answer:
+Yes. The Joinpoint software since Version 3.0 allows unequally spaced time intervals and non-integer time points.
+Related Items
+Method and Parameters Tab
+Grid Search Method - Details

@@ -1,0 +1,11 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/the-best-fit-number-of-joinpoints-can-decrease
+Navigation
+Answer:
+Users of joinpoint need to specify the minimum (denoted MIN) and maximum (denoted MAX) number of joinpoints to be considered. To find the number of joinpoints for the best fit, a sequence of tests is performed, first testing H 0 : K 0 = MIN vs. H a : K 1 =MAX number of joinpoints. If we reject the null hypothesis, we next test H 0 : K 0 =MIN+1 vs. H a :K 1 = MAX. If we fail to reject the null, we test H 0 : K 0 =MIN vs H a :K 1 = MAX-1. Testing continues in this manner until we determine the number of joinpoints by continuing to step the lower limit up by one if we reject the null hypothesis or by stepping the upper limit down by one if we fail to reject the null hypothesis. To maintain an overall significance level α for this sequence of tests, each test is performed at the α/(MAX – K 0 ) level. Therefore, even when the overall significance level is kept constant, a change in the MAX or MIN number of joinpoints, which would change the significance levels of the individual tests, may result in a change to the number of joinpoints in the best fitting model.
+Related Items
+Number of Joinpoints
+Selecting the Final Model
+Why doesn't the joinpoint program give me the best possible fit? I can see other models with more joinpoints that would fit better. Exactly how does the program decide which tests to perform and which joinpoint model is the final model?
+Permutation Test Details
+Describe the permutation test used here.
+Permutation Test Details

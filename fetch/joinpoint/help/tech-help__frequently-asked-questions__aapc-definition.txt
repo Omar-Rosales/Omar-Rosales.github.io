@@ -1,0 +1,6 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/aapc-definition
+Navigation
+Answer:
+Average Annual Percent Change (AAPC) is a summary measure of the trend over a pre-specified fixed interval. It allows us to use a single number to describe the average APCs over a period of multiple years. It is valid even if the joinpoint model indicates that there were changes in trends during those years. It is computed as a weighted average of the APCs from the joinpoint model, with the weights equal to the length of the APC interval.
+Related Items
+Average Annual Percent Change (AAPC) and Confidence Interval

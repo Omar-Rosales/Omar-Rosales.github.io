@@ -1,0 +1,8 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/consecutive-non-significant-segments
+Navigation
+Answer:
+First, the test of APC is based on asymptotic t -test and the number of joinpoints is determined by permutation test, which is more reliable. When a segment is divided into two segments by a joinpoint, there are less data points in each segment, which usually decreases the power of each test. An omnibus test, which combines both segments, is a more powerful test to detect the overall trend for both segments.
+Related Items
+Joinpoint p-values
+Annual Percent Change (APC) and Confidence Interval
+A description of APC and Confidence Interval.

@@ -1,0 +1,410 @@
+https://surveillance.cancer.gov/help/joinpoint/setting-parameters/input-file-tab/how-to-compute-delay-age-adjusted-cancer-incidence-rates-in-joinpoint
+Navigation
+Overview
+A delay age-adjusted rate is computed in a similar way to an age-adjusted rate . The only difference is that the count is adjusted for reporting delays. That adjustment is typically based on fields such as cancer site, registry, race, age, and diagnosis year. For more information on delay adjustment please go here .
+If Joinpoint is supplied with the appropriate information, it can compute delay adjusted rates and their associated standard error. To have Joinpoint compute delay-adjusted rates, you must supply the following:
+All cohort-defining variables
+Independent Variable
+Adjustment Variable (this is typically an age variable)
+Count
+Delay Factor
+This can be a primary delay factor or a composite delay factor.
+The count is multiplied by the delay factor to adjust for the reporting delay. This factor is also used to compute the standard error.
+The delay factor will be over 1.0 for the more recent years of diagnosis (those years affected by the reporting delay) and is 1.0 for older years of diagnosis (when there is no delay in reporting).
+Population
+Standard Population
+What is a Primary Delay Factor and a Composite Delay Factor
+A primary delay factor is a factor that is produced from a statistical modeling process to account for reporting delay. Primary factors are generally produced from the combination of several variables (e.g., race, age, diagnosis year, cancer site, registry, etc.). If Joinpoint is provided with primary delay factors, then it will compute the delay rate and standard error identical to SEER*Stat.
+A composite delay factor is a factor for any combination of variables (e.g., race, age, diagnosis year, cancer site, registry, etc.) produced as a weighted average of primary factors. If Joinpoint is provided with composite delay factors, then it will compute delay rates, and standard errors close to SEER*Stat. These usually match SEER*Stat within a few decimal places.
+Requirements When Having Joinpoint Compute Delay Age-Adjusted Rates
+The following requirements will be applied to each cohort when delay age-adjusted rates are computed by Joinpoint:
+The data must be sorted using the following variable order:
+All cohort defining variables
+Independent variable
+Adjustment variable
+Count values must be greater than or equal to zero.
+Delay factors must be greater than or equal to 1.0 and less than or equal to 20.0.
+Population values must be greater than or equal to zero
+The count must not be greater than the associated population.
+Standard Populations values must be greater than zero.
+The Adjustment Variable must have the same categories (in the same order) for each By Variable/Independent Variable combination.
+Below is an example of an input data file correctly structured for Joinpoint to compute delay age-adjusted rates. The data file contains one by variable (sex:1 = Male, 2 = Female) and the independent variable is Year (values are 1992 thru 2022 inclusive). For each Sex/Year combination, there is a complete set of adjustment variable values (00 years to 90+ years). Please note that the standard population appears on every data record and the value corresponds to the associated age group.
+By Variable (Sex) |
+Independent Variable (Year) |
+Adjustment Variable (Age) |
+Count |
+Delay Factor |
+Population |
+US 2000 Standard Populations |
+1 |
+1992 |
+00 years |
+44 |
+1 |
+214,474 |
+3,794,901 |
+1 |
+1992 |
+01-04 years |
+179 |
+1 |
+802,678 |
+15,191,619 |
+1 |
+1992 |
+05-09 years |
+116 |
+1 |
+900,920 |
+19,919,840 |
+1 |
+1992 |
+10-14 years |
+106 |
+1 |
+878,702 |
+20,056,779 |
+1 |
+1992 |
+15-19 years |
+201 |
+1 |
+829,927 |
+19,819,518 |
+1 |
+1992 |
+20-24 years |
+336 |
+1 |
+979,319 |
+18,257,225 |
+1 |
+1992 |
+25-29 years |
+693 |
+1 |
+1,127,350 |
+17,722,067 |
+1 |
+1992 |
+30-34 years |
+1,157 |
+1 |
+1,203,183 |
+19,511,370 |
+1 |
+1992 |
+35-39 years |
+1,457 |
+1 |
+1,097,890 |
+22,179,956 |
+1 |
+1992 |
+40-44 years |
+1,614 |
+1 |
+948,299 |
+22,479,229 |
+1 |
+1992 |
+45-49 years |
+2,100 |
+1 |
+777,872 |
+19,805,793 |
+1 |
+1992 |
+50-54 years |
+2,810 |
+1 |
+580,843 |
+17,224,359 |
+1 |
+1992 |
+55-59 years |
+4,285 |
+1 |
+482,469 |
+13,307,234 |
+1 |
+1992 |
+60-64 years |
+7,190 |
+1 |
+454,613 |
+10,654,272 |
+1 |
+1992 |
+65-69 years |
+10,541 |
+1 |
+404,956 |
+9,409,940 |
+1 |
+1992 |
+70-74 years |
+11,523 |
+1 |
+336,106 |
+8,725,574 |
+1 |
+1992 |
+75-79 years |
+9,472 |
+1 |
+235,821 |
+7,414,559 |
+1 |
+1992 |
+80-84 years |
+5,895 |
+1 |
+136,480 |
+4,900,234 |
+1 |
+1992 |
+85-89 years |
+2,640 |
+1 |
+62,884 |
+2,678,567 |
+1 |
+1992 |
+90+ years |
+946 |
+1 |
+25,392 |
+1,580,606 |
+1 |
+1993 |
+00 years |
+65 |
+1 |
+209,056 |
+3,794,901 |
+... |
+... |
+... |
+... |
+|
+... |
+... |
+1 |
+2022 |
+45-49 years |
+2,133 |
+1.046386 |
+869,107 |
+19,805,793 |
+1 |
+2022 |
+50-54 years |
+3,832 |
+1.047264 |
+919,770 |
+17,224,359 |
+1 |
+2022 |
+55-59 years |
+6,495 |
+1.047173 |
+899,384 |
+13,307,234 |
+1 |
+2022 |
+60-64 years |
+10,382 |
+1.046554 |
+881,348 |
+10,654,272 |
+1 |
+2022 |
+65-69 years |
+13,708 |
+1.054061 |
+754,705 |
+9,409,940 |
+1 |
+2022 |
+70-74 years |
+13,020 |
+1.053753 |
+593,708 |
+8,725,574 |
+1 |
+2022 |
+75-79 years |
+11,039 |
+1.05416 |
+416,341 |
+7,414,559 |
+1 |
+2022 |
+80-84 years |
+6,936 |
+1.054192 |
+236,275 |
+4,900,234 |
+... |
+... |
+... |
+... |
+... |
+... |
+... |
+Below is an example of how a delay age-adjusted rate is computed. The delay age-adjusted rate is 489.4 and is the sum of the interim values over all age groups. The interim value in each row is equal to (Delay Crude Rate * Age Distribution of Std Pop). The Delay Crude Rate is the Delay Count / Population.
+Age |
+Delay Count |
+Population |
+Delay Crude Rate |
+US Standard Population |
+Age Distribution of Std Pop |
+Interim Value |
+00 years |
+37.819 |
+149,233 |
+25.34225 |
+3,794,901 |
+0.013818 |
+0.4 |
+01-04 years |
+135.003 |
+600,369 |
+22.48667 |
+15,191,619 |
+0.055316 |
+1.2 |
+05-09 years |
+108.516 |
+836,664 |
+12.97008 |
+19,919,840 |
+0.072532 |
+0.9 |
+10-14 years |
+133.487 |
+900,235 |
+14.82802 |
+20,056,779 |
+0.073031 |
+1.1 |
+15-19 years |
+263.832 |
+938,367 |
+28.11608 |
+19,819,518 |
+0.072167 |
+2.0 |
+20-24 years |
+390.835 |
+941,498 |
+41.51204 |
+18,257,225 |
+0.066478 |
+2.8 |
+25-29 years |
+596.596 |
+987,707 |
+60.40212 |
+17,722,067 |
+0.064530 |
+3.9 |
+30-34 years |
+762.731 |
+1,044,670 |
+73.01167 |
+19,511,370 |
+0.071045 |
+5.2 |
+35-39 years |
+1,088.51 |
+1,012,130 |
+107.5462 |
+22,179,956 |
+0.080762 |
+8.7 |
+40-44 years |
+1,495.30 |
+966,417 |
+154.7265 |
+22,479,229 |
+0.081852 |
+12.7 |
+45-49 years |
+2,231.94 |
+869,107 |
+256.8087 |
+19,805,793 |
+0.072117 |
+18.5 |
+50-54 years |
+4,013.12 |
+919,770 |
+436.3172 |
+17,224,359 |
+0.062718 |
+27.4 |
+55-59 years |
+6,801.39 |
+899,384 |
+756.2275 |
+13,307,234 |
+0.048454 |
+36.6 |
+60-64 years |
+10,865.32 |
+881,348 |
+1232.807 |
+10,654,272 |
+0.038794 |
+47.8 |
+65-69 years |
+14,449.06 |
+754,705 |
+1914.531 |
+9,409,940 |
+0.034264 |
+65.6 |
+70-74 years |
+13,719.87 |
+593,708 |
+2310.878 |
+8,725,574 |
+0.031772 |
+73.4 |
+75-79 years |
+11,636.87 |
+416,341 |
+2795.034 |
+7,414,559 |
+0.026998 |
+75.5 |
+80-84 years |
+7,311.87 |
+236,275 |
+3094.645 |
+4,900,234 |
+0.017843 |
+55.2 |
+85-89 years |
+4,249.40 |
+125,961 |
+3373.583 |
+2,678,567 |
+0.009753 |
+32.9 |
+90+ years |
+2,126.18 |
+69,493 |
+3059.553 |
+1,580,606 |
+0.005755 |
+17.6 |
+All Ages |
+|
+|
+|
+274,633,642 |
+1.000000 |
+489.4 |

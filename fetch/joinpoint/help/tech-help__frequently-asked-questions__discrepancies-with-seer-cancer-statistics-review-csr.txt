@@ -1,0 +1,6 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/discrepancies-with-seer-cancer-statistics-review-csr
+Navigation
+Answer:
+The SEER Cancer Statistics Review (CSR) uses the same Joinpoint Regression Program. Their analysis uses the "Input Standard Error of Response" setting for the Heteroscedastic Errors Option using the standard error of the rate as calculated by SEER*Stat. Using these options and the current default number of permutations (4499), if the Joinpoint Regression Program chooses the model with 0 joinpoints, the annual percentage rate change will agree with the calculation of this value given in the CSR.
+Related Items
+Heteroscedastic/Correlated Errors Options

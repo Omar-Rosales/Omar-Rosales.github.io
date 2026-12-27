@@ -1,0 +1,8 @@
+https://surveillance.cancer.gov/help/joinpoint/statistical-notes/statistics-related-to-the-k-joinpoint-model/notation
+Navigation
+n is the total number of data points.
+k is the number of joinpoints in the model.
+p is the total number of parameters in the model, including the joinpoint parameters. For our models p=2k+2.
+Q k is the sum of squared errors (SSE) from the model that minimizes SSE with k joinpoints. If a weighted analysis is done (anything but heteroscedastic errors option= constant variance) then Q k represents the minimum weighted SSE.
+Q x,j,k is the (weighted) SSE from the model that minimizes (weighted) SSE with k joinpoints and with the jth joinpoint occurring at x.
+F -1 a,b (p) is the pth quantile of the F distribution with a and b degrees of freedom.

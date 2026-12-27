@@ -1,0 +1,3 @@
+https://surveillance.cancer.gov/help/joinpoint/statistical-notes/statistics-related-to-the-k-joinpoint-model/aapc-comparison
+Navigation
+When the test for pairwise comparison is selected, and the two groups are not parallel or coincident, the AAPCs for the two groups are tested to determine if they are statistically different. For details, see Average Annual Percent Change (AAPC) .

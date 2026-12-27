@@ -1,0 +1,6 @@
+https://surveillance.cancer.gov/help/joinpoint/setting-parameters/input-file-tab/log-transformation
+Navigation
+Select a linear or log-linear model, based on whether or not you would like the dependent variable to be log-transformed.
+No - Linear Model: y = x'beta + e
+Yes - Log-linear Model: ln(y) = x'beta + e
+For a recommendation on which model to select for your analysis, please reference this FAQ .

@@ -1,0 +1,8 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/joinpoint-apcs-not-matching-seer-stat-apcs
+Navigation
+Answer:
+The Joinpoint model assumes that the trend is continuous at the joinpoint, whereas the APC for the corresponding segment calculated by SEER*Stat does not impose the continuity constraint with the consecutive segment. Hence, when there are one or more joinpoints, the APCs from Joinpoint and from SEER*Stat are different, but they should be close to each other. When there are zero joinpoints, the APCs from Joinpoint and SEER*Stat will be the same, except for differences due to the precision level of the data.
+Related Items
+Annual Percent Change (APC) and Confidence Interval
+A description of APC and Confidence Interval.
+APC/AAPC/Tau Confidence Intervals

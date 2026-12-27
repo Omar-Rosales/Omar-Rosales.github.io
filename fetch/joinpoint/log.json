@@ -1,0 +1,230 @@
+{
+ "samples": {
+  "age": [
+   "https://surveillance.cancer.gov/joinpoint/age/Sample.Age.Adjusted.Rate.Calculation.Data.txt",
+   "https://surveillance.cancer.gov/joinpoint/age/sample.age.adjusted.rate.calculation.output.jpo"
+  ],
+  "analyses": [],
+  "contact": [],
+  "crude": [
+   "https://surveillance.cancer.gov/joinpoint/crude/Sample.Crude.Rate.Calculation.Data.txt",
+   "https://surveillance.cancer.gov/joinpoint/crude/Sample.Crude.Rate.Calculation.Output.jpo"
+  ],
+  "download": [],
+  "example": [
+   "https://surveillance.cancer.gov/joinpoint/Sample.Data.txt",
+   "https://surveillance.cancer.gov/joinpoint/Sample.Dictionary.dic",
+   "https://surveillance.cancer.gov/joinpoint/Sample.Session.jpo"
+  ],
+  "jump": [],
+  "methods": [],
+  "sample-jump": [
+   "https://surveillance.cancer.gov/joinpoint/jump/Sample.Jump.CR.Standard.Data.txt",
+   "https://surveillance.cancer.gov/joinpoint/jump/Sample.Jump.CR.Standard.Dictionary.dic",
+   "https://surveillance.cancer.gov/joinpoint/jump/Sample.Jump.CR.Standard.Output.jpo"
+  ],
+  "software": [],
+  "survey": [],
+  "tutorials": [],
+  "userdatafile": [
+   "https://surveillance.cancer.gov/joinpoint/text/Sample.From.Text.File.txt",
+   "https://surveillance.cancer.gov/joinpoint/text/sample.from.text.file.output.jpo"
+  ]
+ },
+ "files": {
+  "Sample.Data.txt": [
+   4678,
+   "303b303b35352e37"
+  ],
+  "Sample.Dictionary.dic": [
+   1377,
+   "5b53797374656d5d"
+  ],
+  "Sample.Session.jpo": [
+   36276,
+   "110000004a6f696e"
+  ],
+  "age__Sample.Age.Adjusted.Rate.Calculation.Data.txt": [
+   41088,
+   "5365780959656172"
+  ],
+  "age__sample.age.adjusted.rate.calculation.output.jpo": [
+   36419,
+   "110000004a6f696e"
+  ],
+  "crude__Sample.Crude.Rate.Calculation.Data.txt": [
+   1592,
+   "5365780959656172"
+  ],
+  "crude__Sample.Crude.Rate.Calculation.Output.jpo": [
+   38254,
+   "110000004a6f696e"
+  ],
+  "jump__Sample.Jump.CR.Standard.Data.txt": [
+   2178,
+   "2259656172206f66"
+  ],
+  "jump__Sample.Jump.CR.Standard.Dictionary.dic": [
+   1305,
+   "5b53797374656d5d"
+  ],
+  "jump__Sample.Jump.CR.Standard.Output.jpo": [
+   53079,
+   "110000004a6f696e"
+  ],
+  "text__Sample.From.Text.File.txt": [
+   3727,
+   "5261636509536578"
+  ],
+  "text__sample.from.text.file.output.jpo": [
+   47101,
+   "110000004a6f696e"
+  ]
+ },
+ "help": {
+  "index": 1221,
+  "++webresource++06a44206-a907-5225-9853-f3bb63952b6f__++resource++ims.tinymceplugins__style.css": 4853,
+  "++webresource++166e6d08-ace4-5a17-9fdc-db0873fe5923__++plone++ims__styles.min.css": 4391,
+  "++webresource++2205a903-b662-59e8-b4f4-92930f6b4954__++resource++ims.users__main.css": 2527,
+  "++webresource++29833951-3f9c-598f-8f8b-f211b077c746__++resource++ims.tinymceplugins__prism.css": 2214,
+  "++webresource++54226041-bee2-56cb-90fd-fe9053e43b9d__++resource++ims.contacts__contacts.css": 3158,
+  "++webresource++5e91d631-0480-56a2-ab99-d5f76b27493f__++resource++ims.sso__main.css": 1602,
+  "++webresource++6f19f40f-40a0-5f76-9050-944465f94729__++resource++ims.events__main.css": 3583,
+  "++webresource++7ff7985c-7c62-5c57-ae60-1d53e115b607__++resource++ims.checkflow__checkflow.css": 1053,
+  "++webresource++ac83a459-aa2c-5a45-80a9-9d3e95ae0847__++plone++static__plone-fullscreen__fullscreen.css": 548,
+  "++webresource++debdbe28-7f93-56f5-ac7d-ed42eed9cf22__++resource++ims.widgets__widgets.css": 506,
+  "++webresource++ebad0b83-5753-503a-9772-e09e7a9328de__++theme++plonetheme.srp__styles.min.css": 254626,
+  "RSS": 68,
+  "atom.xml": 257,
+  "executing-joinpoint": 1252,
+  "executing-joinpoint__input-data-2013-errors-and-warnings": 266,
+  "executing-joinpoint__input-data-2013-errors-and-warnings__data-errors-that-stop-an-analysis": 2652,
+  "executing-joinpoint__input-data-2013-errors-and-warnings__data-warnings-displayed-by-joinpoint": 4433,
+  "executing-joinpoint__processing-multiple-cohorts-simultaneously-threading": 571,
+  "favicon.ico": 558,
+  "joinpoint-5-0-default-settings-changes": 3542,
+  "login": 1776,
+  "references": 10538,
+  "setting-parameters__advanced-analysis-tools-tab": 318,
+  "setting-parameters__advanced-analysis-tools-tab__clustering": 577,
+  "setting-parameters__advanced-analysis-tools-tab__jump-model-comparability-ratio": 13673,
+  "setting-parameters__advanced-analysis-tools-tab__pairwise-comparison": 4224,
+  "setting-parameters__input-file-tab__by-variables": 643,
+  "setting-parameters__input-file-tab__data-files-containing-cohorts-with-an-unequal-number-of-observations": 2695,
+  "setting-parameters__input-file-tab__data-grid": 1101,
+  "setting-parameters__input-file-tab__delay-adjusted-statistics": 868,
+  "setting-parameters__input-file-tab__dependent-variable": 11144,
+  "setting-parameters__input-file-tab__heteroscedastic-errors-option": 7129,
+  "setting-parameters__input-file-tab__how-to-compute-delay-age-adjusted-cancer-incidence-rates-in-joinpoint": 7160,
+  "setting-parameters__input-file-tab__independent-variable": 1291,
+  "setting-parameters__input-file-tab__independent-variable-1": 1291,
+  "setting-parameters__input-file-tab__input-data-file": 2042,
+  "setting-parameters__input-file-tab__log-transformation": 302,
+  "setting-parameters__method-and-parameters-tab": 672,
+  "setting-parameters__method-and-parameters-tab__average-annual-percent-change-aapc": 12619,
+  "setting-parameters__method-and-parameters-tab__include-exclude-select-cohorts": 2674,
+  "setting-parameters__method-and-parameters-tab__jump-model-comparability-ratio": 13673,
+  "setting-parameters__method-and-parameters-tab__method": 443,
+  "setting-parameters__method-and-parameters-tab__minimum-number-of-observations-required": 874,
+  "setting-parameters__method-and-parameters-tab__model-selection-method": 5141,
+  "setting-parameters__method-and-parameters-tab__number-of-joinpoints": 1745,
+  "setting-parameters__method-and-parameters-tab__specify-aapc-ranges": 1364,
+  "setting-parameters__preferences": 4157,
+  "statistical-notes": 956,
+  "statistical-notes__clustering-of-contiguous-age-groups": 1536,
+  "statistical-notes__significance-level-of-each-individual-test-in-a-sequential-testing-procedure": 2182,
+  "statistical-notes__statistics-related-to-the-k-joinpoint-model": 262,
+  "statistical-notes__statistics-related-to-the-k-joinpoint-model__aapc-comparison": 258,
+  "statistical-notes__statistics-related-to-the-k-joinpoint-model__degrees-of-freedom": 825,
+  "statistical-notes__statistics-related-to-the-k-joinpoint-model__estimated-joinpoints": 92,
+  "statistical-notes__statistics-related-to-the-k-joinpoint-model__estimated-regression-coefficients-beta": 1964,
+  "statistical-notes__statistics-related-to-the-k-joinpoint-model__notation": 658,
+  "tech-help": 263,
+  "tech-help__alpha-and-beta-versions": 1297,
+  "tech-help__citation": 818,
+  "tech-help__frequently-asked-questions": 4602,
+  "tech-help__frequently-asked-questions__aapc-definition": 536,
+  "tech-help__frequently-asked-questions__apc-definition": 565,
+  "tech-help__frequently-asked-questions__bayesian-information-criterion-bic-details": 1072,
+  "tech-help__frequently-asked-questions__citations": 99,
+  "tech-help__frequently-asked-questions__consecutive-non-significant-segments": 561,
+  "tech-help__frequently-asked-questions__continuous-data": 1585,
+  "tech-help__frequently-asked-questions__correlation-in-two-series": 1425,
+  "tech-help__frequently-asked-questions__data-dependent-selection-is-a-new-model-selection-method": 348,
+  "tech-help__frequently-asked-questions__data-impacted-by-covid-19": 779,
+  "tech-help__frequently-asked-questions__discrepancies-with-seer-cancer-statistics-review-csr": 574,
+  "tech-help__frequently-asked-questions__empirical-quantile-ci-for-apc-and-aapc": 1567,
+  "tech-help__frequently-asked-questions__exporting-high-resolution-graphs": 675,
+  "tech-help__frequently-asked-questions__exporting-results": 668,
+  "tech-help__frequently-asked-questions__how-do-i-view-multiple-joinpoint-models-on-the-same-graph": 499,
+  "tech-help__frequently-asked-questions__hudsons-method-disabled": 1383,
+  "tech-help__frequently-asked-questions__importing-graphs-into-graphics-software": 2980,
+  "tech-help__frequently-asked-questions__joinpoint-apcs-not-matching-seer-stat-apcs": 676,
+  "tech-help__frequently-asked-questions__joinpoint-revision-history": 101,
+  "tech-help__frequently-asked-questions__linear-or-log-linear-model": 1776,
+  "tech-help__frequently-asked-questions__mac-installation": 268,
+  "tech-help__frequently-asked-questions__modeling-proportions-percents": 1909,
+  "tech-help__frequently-asked-questions__new-default-settings-for-grid-search": 1487,
+  "tech-help__frequently-asked-questions__new-significance-levels": 1703,
+  "tech-help__frequently-asked-questions__non-equally-spaced-time-intervals-or-non-integer-time-points": 201,
+  "tech-help__frequently-asked-questions__numbere-of-permuted-data-sets": 2610,
+  "tech-help__frequently-asked-questions__p-values": 1101,
+  "tech-help__frequently-asked-questions__pairwise-comparison-and-number-of-joinpoints": 2349,
+  "tech-help__frequently-asked-questions__pairwise-differences-with-coincident-option": 1688,
+  "tech-help__frequently-asked-questions__permutation-test-details": 2650,
+  "tech-help__frequently-asked-questions__permutation-test-vs.-bayesian-information-criterion": 675,
+  "tech-help__frequently-asked-questions__printing-results": 1208,
+  "tech-help__frequently-asked-questions__project-or-extrapolate-into-the-future": 1729,
+  "tech-help__frequently-asked-questions__references": 53,
+  "tech-help__frequently-asked-questions__replicating-previous-results": 373,
+  "tech-help__frequently-asked-questions__saving-results-to-pdf-or-word": 1342,
+  "tech-help__frequently-asked-questions__seer-stat-data-import": 204,
+  "tech-help__frequently-asked-questions__selecting-the-final-model": 1521,
+  "tech-help__frequently-asked-questions__the-best-fit-number-of-joinpoints-can-decrease": 1480,
+  "tech-help__frequently-asked-questions__using-excel-as-a-data-source": 859,
+  "tech-help__frequently-asked-questions__wbic-and-grid-search-parameters": 604,
+  "tech-help__frequently-asked-questions__zeros-in-the-dependent-variable": 1332,
+  "tech-help__joinpoint-revision-history": 39297,
+  "tech-help__system-requirements": 483,
+  "tech-help__technical-support": 400,
+  "viewing-results__clustering-calculations": 469,
+  "viewing-results__cohort-tree": 2722,
+  "viewing-results__comparison-tab": 979,
+  "viewing-results__data-tab": 850,
+  "viewing-results__exporting-results-from-joinpoint-output-item": 4869,
+  "viewing-results__exporting-results-to-excel-item": 3128,
+  "viewing-results__final-clusters": 488,
+  "viewing-results__graph-tab": 666,
+  "viewing-results__graph-tab-options": 333,
+  "viewing-results__model-estimates-tab": 547,
+  "viewing-results__model-selection-tab": 916,
+  "viewing-results__output-options": 2102,
+  "viewing-results__output-properties-item": 508,
+  "viewing-results__printing-session-parameters-or-results": 1501,
+  "viewing-results__redefine-by-variable-formats": 1075,
+  "viewing-results__retrieving-a-session": 410,
+  "viewing-results__specify-aapc-ranges": 999,
+  "viewing-results__trends-tab": 740,
+  "viewing-results__viewing-multiple-joinpoint-models": 793,
+  "viewing-results__viewing-output-from-the-different-analysis-types": 3256
+ },
+ "problems": [
+  "https://surveillance.cancer.gov/help/joinpoint/  https://surveillance.cancer.gov/: InvalidURL URL can't contain control characters. '/help/joinpoint/  https://surveillance.cancer.gov/' (found at",
+  "https://surveillance.cancer.gov/help/joinpoint/ https://surveillance.cancer.gov/joinpoint/: InvalidURL URL can't contain control characters. '/help/joinpoint/ https://surveillance.cancer.gov/joinpoint/' ",
+  "https://surveillance.cancer.gov/help/joinpoint/ https://surveillance.cancer.gov/tools/: InvalidURL URL can't contain control characters. '/help/joinpoint/ https://surveillance.cancer.gov/tools/' (fou",
+  "https://surveillance.cancer.gov/help/joinpoint/mailto:NCIInfo@nih.gov: HTTPError HTTP Error 404: Not Found",
+  "https://surveillance.cancer.gov/help/joinpoint/rss.xml: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/setting-parameters: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/setting-parameters/input-file-tab: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/setting-parameters/input-file-tab/how-to-compute-age-adjusted-rates-in-joinpoint: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/setting-parameters/method-and-parameters-tab/apc-aapc-tau-confidence-intervals: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/statistical-notes/statistics-related-to-the-k-joinpoint-model/parameterizations: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/statistical-notes/statistics-related-to-the-k-joinpoint-model/sse-and-mse: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/clustering-controls-are-no-longer-available: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/estimating-the-autocorrelation-parameter: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/non-significant-change-in-slopes: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/tau-definition: URLError <urlopen error [Errno 101] Network is unreachable>",
+  "https://surveillance.cancer.gov/help/joinpoint/tel:1-800-422-6237: HTTPError HTTP Error 404: Not Found",
+  "https://surveillance.cancer.gov/help/joinpoint/viewing-results: URLError <urlopen error [Errno 101] Network is unreachable>"
+ ]
+}

@@ -1,0 +1,3 @@
+https://surveillance.cancer.gov/help/joinpoint/statistical-notes/statistics-related-to-the-k-joinpoint-model/estimated-joinpoints
+Navigation
+For information see Estimated Joinpoint (Estimated Tau) and Confidence Interval .

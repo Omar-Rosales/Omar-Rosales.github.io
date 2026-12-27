@@ -1,0 +1,4 @@
+https://surveillance.cancer.gov/help/joinpoint/tech-help/frequently-asked-questions/replicating-previous-results
+Navigation
+Answer:
+Because of changes in statistical methodology, computational issues, and the random number generator from one version to the next, the same version of the program should be used again to exactly replicate results. If you would like prior versions of Joinpoint to replicate previous results, please request them by contacting Joinpoint Technical Support .

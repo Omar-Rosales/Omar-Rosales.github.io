@@ -1,0 +1,34 @@
+Contact Technical Support
+Skip to Main Content
+Contact Technical Support
+Section Menu
+Fields marked with an asterisk * are required.
+* Type of Support Request
+Select type of support request
+Error executing Joinpoint Session
+Error viewing/loading Joinpoint Output
+Other
+* Your name:
+Please leave this field blank:
+* Your e-mail address:
+* Confirm e-mail address:
+* Subject (brief summary of the problem):
+* Description of problem:
+Attach files:
+It helps if you can attach a copy of your data file and Joinpoint session (.jps) or output (.jpo) file. Only up to 3 files (2 MB maximum per file) can be uploaded. Please be advised not to upload any files that contain any personal identifiable or sensitive information.
+Joinpoint session file (.jps):
+Remove
+Please upload a .jps file.
+Data file (.txt, .csv, .xls, .xlsx. Required, if a session file is attached):
+Remove
+Please upload your data file (allowed file types: .txt, .csv, .xls, .xlsx).
+Joinpoint output file (.jpo):
+Remove
+Please upload a .jpo file.
+Please complete all required form fields.
+Submit your inquiry
+Processing your request....
+[picture: ]
+-->
+Processing your request....
+-->

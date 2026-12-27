@@ -1,0 +1,14 @@
+Sample Joinpoint Analyses
+Skip to Main Content
+Sample Joinpoint Analyses
+Section Menu
+Sample Regression Analysis Using SEER*Stat Data
+This example is an analysis of trends in colorectal cancer incidence rates from 2000-2021 in the SEER cancer registries. It will show you how to use pre-calculated age-adjusted rates in Joinpoint.
+Sample Regression Analysis With a User Supplied Data File
+This example will show how to create a Joinpoint Session from a text file. The sample text file contains colorectal cancer incidence rates by race and sex from 2000-2021 in the SEER cancer registries.
+Sample Crude Rate Calculation and Regression Analysis
+This example is an analysis of trends in colorectal cancer incidence rates from 2000-2021 in the SEER cancer registries. It will show you what information is needed to have Joinpoint compute Crude rates and how to provide that information to the Joinpoint program.
+Sample Age-Adjusted Rate Calculation and Regression Analysis
+This example is an analysis of trends in colorectal cancer incidence rates from 2000-2021 in the SEER cancer registries. It will show you what information is needed to have Joinpoint compute Age-Adjusted rates and how to provide that information to the Joinpoint program.
+Sample Jump Model, Comparability Ratio Model, and Standard Regression Model Analysis
+This example is an analysis of trends in Melanoma of the Skin cancer mortality rates from 1992-2022 from the U.S. Mortality database. It will show how to use the Jump Model, Comparability Ratio Model and Standard Model in Joinpoint.

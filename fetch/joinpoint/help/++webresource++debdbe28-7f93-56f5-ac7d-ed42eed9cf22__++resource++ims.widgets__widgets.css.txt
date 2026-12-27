@@ -1,0 +1,26 @@
+https://surveillance.cancer.gov/help/joinpoint/++webresource++debdbe28-7f93-56f5-ac7d-ed42eed9cf22/++resource++ims.widgets/widgets.css
+.custom-iao-btn[name="from2toButton"],
+.custom-iao-btn[name="upButton"] {
+margin-bottom: 5px;
+}
+.custom-iao-btn[name="from2toButton"],
+.custom-iao-btn[name="to2fromButton"],
+.custom-iao-btn[name="upButton"],
+.custom-iao-btn[name="downButton"] {
+padding: 3px;
+font-size: 80%;
+}
+input.phone-widget {
+width: 99%;
+display: inline !important;
+}
+.phone-number-mask {
+color: #777;
+display: none;
+z-index: 1;
+}
+select.yearmonth-widget {
+width: auto;
+display: inline-block;
+}
+/*# sourceMappingURL=widgets.css.map */

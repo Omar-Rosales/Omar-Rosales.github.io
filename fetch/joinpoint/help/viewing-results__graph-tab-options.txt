@@ -1,0 +1,7 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/graph-tab-options
+Navigation
+The Graph Tab Options, located in the upper left-hand corner of the Output window, provides a convenient way to perform the following:
+Select to View Multiple Models Simultaneously
+Change the scale and steps of the Y axis
+Change Line Colors
+To view the options, click on the down arrow next to the Graph Tab Options label.

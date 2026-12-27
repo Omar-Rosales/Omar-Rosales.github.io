@@ -1,0 +1,37 @@
+Joinpoint Video Tutorials
+Skip to Main Content
+Joinpoint Video Tutorials
+Section Menu
+The links to the presentations are temporarily unavailable. Please check back soon.
+Joinpoint Webinar Series
+Part I: Introduction to Joinpoint [picture: External Website Policy]
+Presenter : Eric J. (Rocky) Feuer, National Cancer Institute
+Part II: Basics of the Joinpoint Model [picture: External Website Policy]
+Presenter : Huann-Sheng Chen, National Cancer Institute
+Part III: Basics of the Joinpoint Model - Technical Supplement [picture: External Website Policy]
+Presenter : Huann-Sheng Chen, National Cancer Institute
+Part IV: Basics of the Joinpoint Model - Model Fitting 1 [picture: External Website Policy]
+Presenter : H. Hyune-Ju Kim, Syracuse University
+Part V: Basics of the Joinpoint Model - Model Fitting 2 [picture: External Website Policy]
+Presenter : H. Hyune-Ju Kim, Syracuse University
+Part VI: Basics of the Joinpoint Model - Inferences on Model Parameters [picture: External Website Policy]
+Presenter : H. Hyune-Ju Kim, Syracuse University
+Part VII: Joinpoint Regression Basics I - Model Selection 1 [picture: External Website Policy]
+Presenter : H. Hyune-Ju Kim, Syracuse University
+Part VII: Joinpoint Regression Basics I - Model Selection 2 [picture: External Website Policy]
+Presenter : H. Hyune-Ju Kim, Syracuse University
+Joinpoint Trend Analysis Software and Delay Model Overview
+Eric J. (Rocky) Feuer
+National Cancer Institute
+Moderator
+Huann-Sheng Chen
+National Cancer Institute
+Presenter
+Don Green, IMS Inc.
+Presenter
+Jeff Byrne, IMS Inc.
+Presenter
+The Joinpoint model is often used to examine changes in trends. This presentation provides an overview of the Joinpoint model. In particular, the video gives conceptual basics of the model, including why one would use this model, model specifications, permutation test, fitting parameters, and interpretation of trends. Hands-on operation of the Joinpoint software is also briefly described.
+The presentation also covers delay adjustment for incidence rates used to correct for biases due to under-reporting for the most recent years of diagnosis reported. It demonstrates how delay-adjusted rates can be exported from SEER*Stat and modeled using Joinpoint.
+The presentation is part of the SEER*Stat Tools Webinars presented by the National Cancer Institute.
+See the Delay and Joinpoint Presentation and Materials

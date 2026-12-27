@@ -1,0 +1,12 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/printing-session-parameters-or-results
+Navigation
+While viewing the Output Results from a joinpoint run, you may want to print out this information. From the task bar on the Output Window, select the Print option ( [picture: ] ) to display the Print Options window. From this window, you can configure what information you want to display in your report.
+Please note that this option will not be available if the " View Multiple Joinpoint Models " option is selected.
+Options to choose from are:
+Cohort Selection - Whether to print the currently displayed cohort, or all of the result cohorts.
+Model Selection - Whether to print the currently displayed model, the final selected model, or all models. All models is not available for Comparison analyses. Only the final selected model is available when all cohorts are selected.
+Sections to Print
+Most options are related to which output tab information you want to display from the results.
+Session Parameters - Includes all of the session parameters used to generate the output results. The parameters will be printed at the beginning of the report.
+Graphs - If you select the "Graph" option from the "Sections to Print", you can choose to output high resolution graphs.
+Clicking the Print button on this window will display a report viewer window. This window will allow you to view your report before you actually print it. Options from this window are to scroll through the pages, send the report to a printer, setup the print page, or to save the report to an Excel, PDF, or Word file.

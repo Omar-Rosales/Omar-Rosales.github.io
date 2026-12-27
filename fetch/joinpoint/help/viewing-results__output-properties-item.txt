@@ -1,0 +1,6 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/output-properties-item
+Navigation
+Select the About option ( [picture: ] ) on the Output Window task bar to see the Output Properties window. This displays information on the settings used to create the active output file. Information such as the Joinpoint version, the Input Data Filename, By Groups, Creation Time, Date Submitted, Output Filename, and more is displayed.
+If you want to re-run the models with different settings, a convenient way is to retrieve the session from the output file .
+Related Items
+Retrieving a Session

@@ -1,0 +1,9 @@
+https://surveillance.cancer.gov/help/joinpoint/setting-parameters/method-and-parameters-tab/method
+Navigation
+Joinpoint allows two different methods for model fitting - Grid Search or Hudson's . The Grid Search has a finite number of discrete locations that are tested to find the best model fit, while Hudson's allows for continuous fitting.
+As of Joinpoint version 4.5.0.0, Hudson's method is unavailable.
+Related Items
+Grid Search Method - Details
+Hudson's Method – Details
+MADWD
+Minimum APC Difference Worth Detecting in Joinpoint Fitting
