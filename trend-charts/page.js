@@ -1,12 +1,13 @@
 // The trend chart maker's page, in English and in Spanish. The math is in trends.js, the drawing in figure.js,
 // reading tables and Joinpoint files in read.js, saving pictures in save.js, and every sentence in words.js.
 // The language is the one that the page itself is written in.
-import { compare, prepare, rateAt, roomFor, trend, usualMost } from './trends.js';
+import { compareAverages, comparePair, prepare, rateAt, roomFor, trend, usualMost } from './trends.js';
 import { digitsOf, draw, FONT, signed, sure } from './figure.js';
 import { readFiles } from './read.js';
 import { detail, fileName, handOver, toCsv, toPng, toSvg } from './save.js';
 import { EXAMPLE } from './example.js';
 import { listed, t } from './words.js';
+import { estimateRows, modelRows, pairRows, pythonCode, showMore, showPairs } from './more.js';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
@@ -26,13 +27,21 @@ function leftOut() {
 const number = id => { const v = parseFloat(value(id).replace(',', '.')); return v > 0 ? v : undefined; };
 function special() {
   const scale = value('f-scale'), jump = scale === 'log' ? /^\s*(\d{4})\s*$/.exec(value('f-jump'))?.[1] : undefined, ratio = jump && number('f-ratio'), phi = value('f-phi');
-  return { scale, finer: +value('f-finer'), intervals: value('f-intervals'), ...number('f-worth') ? { worth: number('f-worth') } : {}, ...phi !== '0' ? { phi: phi === 'estimate' ? phi : +phi } : {}, ...jump ? { jump: +jump } : {}, ...ratio ? { ratio, spread: number('f-spread') ?? 0 } : {} };
+  return { scale, finer: +value('f-finer'), intervals: value('f-intervals'), ...number('f-worth') ? { worth: number('f-worth') } : {}, ...phi !== '0' ? { phi: phi === 'estimate' ? phi : +phi } : {}, ...jump ? { jump: +jump } : {}, ...ratio ? { ratio, spread: number('f-spread') ?? 0 } : {}, ...rulesNow() };
 }
-// The extra stretch of years for the average change
+// The settings that NCI's program keeps on its Method and Parameters tab and in its preferences. They only count where they apply.
+const fixedNow = () => !(value('f-choose') in t.rules);
+const whole = id => /^\s*\d{1,9}\s*$/.test(value(id)) && +value(id) > 0 ? +value(id) : undefined;  // a seed that someone typed
+const rulesNow = () => ({ level: +value('f-level'), ...+value('f-fewest') && !fixedNow() ? { fewest: +value('f-fewest') } : {}, ...value('f-choose') === 'shuffle' ? { alpha: +value('f-alpha'), draws: +value('f-draws'), ...value('f-early') ? { early: true } : {}, ...whole('f-seed') ? { seed: whole('f-seed') } : {} } : {}, ...value('f-intervals') === 'resampled' ? { resamples: +value('f-resamples'), ...whole('f-reseed') ? { reseed: whole('f-reseed') } : {} } : {} });
+const shuffles = () => +value('f-draws') || SHUFFLES, pairDraws = () => +value('c-draws') || SHUFFLES, pairLevel = () => +value('c-alpha') || .05, pct = () => +(100 * +value('f-level')).toFixed(1), edge = () => 1 - +value('f-level') + 1e-12;
+// The sentences speak of 95%, which is the usual level. With another level they say that one.
+const leveled = text => pct() === 95 ? text : text.replaceAll('95%', pct() + '%');
+// The extra stretches of years for the average change: the last years, or up to seven stretches that the person writes
+const lastYears = () => { const pick = value('f-recent'); return pick && pick !== 'own' ? pick.split('+').map(Number) : []; };
 function span(first, last) {
-  const pick = value('f-recent'), own = /(\d{4})\D+(\d{4})/.exec(value('f-span')), since = last - (+pick - 1);
-  if (pick === 'own') return own && +own[1] >= first && +own[1] < +own[2] && +own[2] <= last ? [[+own[1], +own[2]]] : [];
-  return pick && since > first ? [[since, last]] : [];
+  const out = lastYears().map(n => [last - (n - 1), last]).filter(([since]) => since > first);
+  if (value('f-recent') === 'own') for (const [, a, b] of value('f-span').matchAll(/(\d{4})\D+(\d{4})/g)) if (+a >= first && +a < +b && +b <= last && out.length < 7) out.push([+a, +b]);
+  return out;
 }
 const fitted = new Map(); // results that are already known, so that only new questions take time
 async function work(g, pause) {
@@ -44,13 +53,15 @@ async function work(g, pause) {
   if (zero.length && extra.scale === 'log') return Object.assign(r, { problem: zero.length > 4 ? t.zero(zero.slice(0, 3), true) : t.zero(zero) });
   if (extra.jump && (before < 2 || n - before < 2)) return Object.assign(r, { problem: t.jumpEdge(extra.jump) });
 
-  const weighted = use.every(p => p.se > 0), least = +value('f-least'), method = value('f-choose'), room = Math.max(0, Math.min(roomFor(n, least, least), Math.floor((n - (extra.jump && !extra.ratio ? 4 : 3)) / 3)));
+  const weighted = value('f-weights') !== 'equal' && use.every(p => p.se > 0), least = +value('f-least'), between = +value('f-between'), method = value('f-choose'), room = Math.max(0, Math.min(roomFor(n, least, between), Math.floor((n - (extra.jump && !extra.ratio ? 4 : 3)) / 3)));
   const choose = method in t.rules ? method : Math.min(+method, room), most = Math.min(room, value('f-most') === '' ? usualMost(n) : +value('f-most'));
   const ranges = span(use[0].year, use.at(-1).year), series = { years: use.map(p => p.year), rates: use.map(p => p.rate), errors: weighted ? use.map(p => p.se) : null };
-  const key = JSON.stringify([series, choose, most, least, extra, ranges]);
-  if (!fitted.has(key)) fitted.set(key, await trend(series, { choose, most, ends: least, between: least, ...extra, ranges, pause }));
+  const key = JSON.stringify([series, choose, most, least, between, extra, ranges]);
+  if (!fitted.has(key)) fitted.set(key, await trend(series, { choose, most, ends: least, between, ...extra, ranges, pause }));
   const f = fitted.get(key);
-  Object.assign(r, { series, weighted, k: f.k, most: f.most, segments: f.segments, averages: [f.overall, ...f.ranges ?? []], places: f.places, jump: f.jump, phi: f.phi });
+  // What counts as significant follows the level of the intervals
+  if (f.level !== .95) for (const q of f.segments) q.sure = q.p < 1 - f.level + 1e-12;
+  Object.assign(r, { series, weighted, k: f.k, most: f.most, segments: f.segments, averages: [f.overall, ...f.ranges ?? []], places: f.places, jump: f.jump, phi: f.phi, fits: f.fits, tests: f.tests, estimates: f.estimates, choices: f.choices, check: f.check, parameters: extra.jump && !extra.ratio ? 3 : 2 });
   if (method in t.rules && f.fits.length > 1) r.close = closeCall(f, method, n);
   else if (!(method in t.rules) && +method > room) r.short = room;
   return r;
@@ -137,7 +148,7 @@ function point(e) {
   const b = svg.getBoundingClientRect(), k = b.width / figure.width, x = (e.clientX - b.left) / k - figure.pad, y = (e.clientY - b.top) / k - figure.pad, reach = 22 / k;
   let best = null, near = reach;
   for (const h of figure.hits) { const d = Math.hypot(h.x - x, h.y - y); if (d < near) { near = d; best = { x: h.x, y: h.y, lines: [`${h.group}, ${h.year}`, t.tipObserved(round(h.rate)), t[h.beyond ? 'tipBeyond' : 'tipTrend'](round(h.trend)), ...h.out ? [t.tipOut] : []] }; } }
-  if (!best) for (const h of figure.bars) if (x >= h.x0 - 2 && x <= h.x1 + 2 && y >= h.y0 && y <= h.y1) { const own = results.find(r => !r.problem && r.name === h.group).segments, q = own[h.i], d = digitsOf(own), i = range(q.low, q.high, d), p = chance(q); best = { x: (h.x0 + h.x1) / 2, y: h.y0, lines: [`${h.group}, ${spell(q)}`, (q.linear ? t.tipSlope : t.tipChange)(signed(q.apc, d)), ...i ? [t.tipRange(i)] : [], ...p ? [/^\D+$/.test(p) ? t.notSure : `p ${p.startsWith('<') ? '< ' + p.slice(1) : '= ' + p}`] : []] }; }
+  if (!best) for (const h of figure.bars) if (x >= h.x0 - 2 && x <= h.x1 + 2 && y >= h.y0 && y <= h.y1) { const own = results.find(r => !r.problem && r.name === h.group).segments, q = own[h.i], d = digitsOf(own), i = range(q.low, q.high, d), p = chance(q); best = { x: (h.x0 + h.x1) / 2, y: h.y0, lines: [`${h.group}, ${spell(q)}`, (q.linear ? t.tipSlope : t.tipChange)(signed(q.apc, d)), ...i ? [t.tipRange(i)].map(leveled) : [], ...p ? [/^\D+$/.test(p) ? t.notSure : `p ${p.startsWith('<') ? '< ' + p.slice(1) : '= ' + p}`] : []] }; }
   tip.hidden = !best; if (!best) return;
   tip.replaceChildren(...best.lines.map((l, i) => make(i ? 'span' : 'b', {}, l)));
   const p = paper.getBoundingClientRect(), left = b.left - p.left + (best.x + figure.pad) * k, top = b.top - p.top + (best.y + figure.pad) * k, w = tip.offsetWidth, h = tip.offsetHeight;
@@ -152,13 +163,13 @@ paper.addEventListener('click', point);
 const spell = q => t.to(q.from, q.to);
 function numbers() {
   const box = $('#table'), body = r => {
-    const turns = (r.segments || []).slice(1).map(q => q.from), head = make('th', { colSpan: 4, scope: 'rowgroup' }, make('b', {}, r.name), make('span', {}, r.problem || (!turns.length ? t.steady : r.places ? t.changedWithin(r.places.map(p => [year(p.at), year(p.low), year(p.high)])) : t.changed(turns))));
+    const turns = (r.segments || []).slice(1).map(q => q.from), head = make('th', { colSpan: 4, scope: 'rowgroup' }, make('b', {}, r.name), make('span', {}, r.problem || (!turns.length ? t.steady : r.places ? leveled(t.changedWithin(r.places.map(p => [year(p.at), year(p.low), year(p.high)]))) : t.changed(turns))));
     const d = digitsOf(r.segments || []), mark = r.segments?.[0].linear ? '' : '%';
     const row = (q, change, label, mean) => { const th = make('th', { scope: 'row' }, label); return make('tr', { className: mean ? 'mean' : '' }, th, make('td', {}, `${signed(change, d)}${mark}`), make('td', {}, range(q.low, q.high, d)), make('td', {}, chance(q))); };
     const part = v => v === undefined ? NaN : 100 * (v - 1), leap = r.jump && { low: part(r.jump.low), high: part(r.jump.high), p: r.jump.p ?? NaN };
     return make('tbody', {}, make('tr', { className: 'who' + (r.problem ? ' none' : '') }, head), ...r.problem ? [] : [...r.segments.map(q => row(q, q.apc, spell(q))), ...leap ? [row(leap, part(r.jump.ratio), t.jumpOnce(r.jump.first), true)] : [], ...r.averages.filter((a, i) => r.segments.length > 1 || i).map(a => row(a, a.aapc, t.mean(spell(a)), true))]);
   };
-  const th = label => make('th', { scope: 'col' }, label);
+  const th = label => make('th', { scope: 'col' }, leveled(label));
   const table = make('table', { className: 'trends' }, make('thead', {}, make('tr', {}, ...t.columns.map(th))), ...(longTable ? results : results.slice(0, MANY)).map(body)); table.setAttribute('aria-labelledby', 'h-out');
   const rest = make('button', { type: 'button', className: 'textbtn', onclick: () => { longTable = true; numbers(); } }, t.allGroups(results.length));
   box.replaceChildren(...results.length ? [table] : [], ...results.length > MANY && !longTable ? [rest] : []);
@@ -170,29 +181,61 @@ function numbers() {
   if (close.length) notes.push(close.length > 3 ? t.closeMany(close.length, close[0].name) : t.close(close.map(r => [r.name, ...r.close])));
   if (short.length) notes.push(t.short(short.slice(0, 3).map(r => r.name), short.length > 1, [...new Set(short.map(r => r.short))]));
   $('#notes').replaceChildren(...notes.map(n => make('p', {}, n)));
-  toCompare();
+  toCompare(); more();
 }
 const year = v => Number.isInteger(v) ? String(v) : String(+v.toFixed(1));
 
 // ---- do two groups have the same trend? ----
 
 const fits = () => results.filter(r => r.series);
+let pairsFound = [];
 function toCompare() {
-  const list = fits(), was = [value('c-one'), value('c-two')]; $('#comparebox').hidden = list.length < 2; $('#verdict').replaceChildren();
+  const list = fits(), was = [value('c-one'), value('c-two')]; $('#comparebox').hidden = list.length < 2; $('#verdict').replaceChildren(); $('#pairs').replaceChildren(); pairsFound = [];
+  $('#compareall').hidden = list.length < 3; $('#pairscsv').hidden = true;
   ['#c-one', '#c-two'].forEach((s, i) => { $(s).replaceChildren(...list.map(r => make('option', { value: r.id }, r.name))); $(s).value = list.some(r => String(r.id) === was[i]) ? was[i] : String((list[i] ?? list[0])?.id ?? ''); });
   if (value('c-one') === value('c-two') && list.length > 1) $('#c-two').value = String(list.find(r => String(r.id) !== value('c-one')).id);
 }
-$('#compare').onclick = async e => {
-  const box = $('#verdict'), [a, b] = ['c-one', 'c-two'].map(id => fits().find(r => String(r.id) === value(id))), mine = turn, extra = special(), least = +value('f-least'); if (!a || a === b) return box.replaceChildren(make('p', {}, t.twoGroups));
-  const years = a.series.years.filter(y => b.series.years.includes(y)), weighted = a.weighted && b.weighted;
+// Both tests for two groups on the years that both have, and how far apart their average changes are. As in NCI's program, the
+// number of joinpoints in a test is the largest of three: what each group gets alone and what both get together.
+async function testPair(a, b, pause) {
+  const years = a.series.years.filter(y => b.series.years.includes(y)), weighted = a.weighted && b.weighted, extra = special(), method = value('f-choose');
   const ready = r => { const keep = r.series.years.map((y, i) => i).filter(i => years.includes(r.series.years[i])), pick = v => keep.map(i => v[i]); return prepare(pick(r.series.years), pick(r.series.rates), weighted ? pick(r.series.errors) : null, { ...extra, phi: extra.phi === 'estimate' ? Math.max(a.phi, b.phi) : extra.phi }); };
-  const k = Math.min(Math.max(a.k, b.k), roomFor(years.length, least, least)), out = []; let last = performance.now(); e.target.disabled = true;
+  const tests = await comparePair(ready(a), ready(b), { choose: method in t.rules ? method : +method, ...value('f-most') === '' ? {} : { most: +value('f-most') }, ends: +value('f-least'), between: +value('f-between'), fewest: extra.fewest ?? 0, alpha: pairLevel(), draws: pairDraws(), selectAlpha: +value('f-alpha'), selectDraws: shuffles(), ...extra.seed ? { seed: extra.seed } : {}, pause });
+  const apart = a.averages.map((m, i) => { const o = b.averages[i]; return o && m.slope !== undefined && o.from === m.from && o.to === m.to ? compareAverages(m, o, +value('f-level'), extra.scale === 'linear') : null; }).filter(Boolean);
+  return { a, b, tests, apart };
+}
+const waiting = (box, mine, say) => { let last = performance.now(); return async part => { if (performance.now() - last < 60) return; box.replaceChildren(make('p', {}, say(part))); await new Promise(go => setTimeout(go)); last = performance.now(); if (mine !== turn) throw STALE; }; };
+$('#compare').onclick = async e => {
+  const box = $('#verdict'), [a, b] = ['c-one', 'c-two'].map(id => fits().find(r => String(r.id) === value(id))), mine = turn; if (!a || a === b) return box.replaceChildren(make('p', {}, t.twoGroups));
+  e.target.disabled = true;
   try {
-    for (const [i, test] of ['parallel', 'same'].entries()) out.push(await compare(ready(a), ready(b), { test, k, ends: least, between: least, draws: SHUFFLES, pause: async part => { if (performance.now() - last < 60) return; box.replaceChildren(make('p', {}, t.comparing(Math.round(50 * (i + part))))); await new Promise(go => setTimeout(go)); last = performance.now(); if (mine !== turn) throw STALE; } }));
-    const [side, same] = out, p = v => v.p < .001 ? '< 0.001' : '= ' + pText(v.p);
-    box.replaceChildren(...t.verdict(a.name, b.name, same.p < .05, side.p < .05, p(same), p(side), k).map(text => make('p', {}, text)));
+    const { tests: [same, side], apart: [d] } = await testPair(a, b, waiting(box, mine, part => t.comparing(Math.round(100 * (part ?? 0))))), p = v => v.p < .001 ? '< 0.001' : '= ' + pText(v.p);
+    // The answers come first, and how the tests were run follows in smaller print
+    const [slopes, line, how] = t.verdict(a.name, b.name, same.p < pairLevel(), side.p < pairLevel(), p(same), p(side), [same.k, side.k], pairDraws().toLocaleString('en-US'));
+    const answers = [slopes, line, ...d ? [t.apartLine(signed(d.difference, 2), signed(d.low, 2), signed(d.high, 2), p(d), pct(), special().scale === 'linear')] : []], notes = [how, ...value('f-choose') in t.rules ? [t.fromData] : []];
+    box.replaceChildren(...answers.map(text => make('p', {}, text)), ...notes.map(text => make('p', { className: 'note' }, text)));
   } catch (error) { if (error !== STALE) throw error; } finally { e.target.disabled = false; }
 };
+$('#compareall').onclick = async e => {
+  const list = fits(), box = $('#pairs'), mine = turn, all = list.flatMap((a, i) => list.slice(i + 1).map(b => [a, b])), found = []; if (!all.length) return;
+  e.target.disabled = true;
+  try {
+    for (const [a, b] of all) { box.replaceChildren(make('p', {}, t.comparingAll(found.length + 1, all.length))); await new Promise(go => setTimeout(go)); found.push(await testPair(a, b, waiting(box, mine, () => t.comparingAll(found.length + 1, all.length)))); if (mine !== turn) throw STALE; }
+    pairsFound = found; showPairs(box, found, { pct: pct(), draws: pairDraws().toLocaleString('en-US'), linear: special().scale === 'linear', edge: pairLevel(), chosen: value('f-choose') in t.rules }); $('#pairscsv').hidden = false;
+  } catch (error) { if (error !== STALE) throw error; } finally { e.target.disabled = false; }
+};
+$('#pairscsv').onclick = e => give(e.target, named(t.pairsFile), toCsv(pairRows(pairsFound)));
+
+// ---- the tables behind the trends, and the same settings for Python ----
+
+function more() {
+  const good = results.filter(r => r.fits), method = value('f-choose'), extra = good.length ? special() : {};
+  $('#morebox').hidden = $('#codebox').hidden = !good.length; if (!good.length) return;
+  showMore($('#more'), longTable ? good : good.slice(0, MANY), shuffles());
+  $('#code').textContent = pythonCode({ ...extra, out: [...leftOut()].sort((a, b) => a - b), choose: method in t.rules ? method : +method, most: value('f-most') === '' ? undefined : +value('f-most'), ends: +value('f-least'), between: +value('f-between'),
+    recent: lastYears(), periods: value('f-recent') === 'own' ? span(-Infinity, Infinity) : [], alpha: +value('f-alpha'), draws: +value('f-draws'), resamples: +value('f-resamples'), equal: value('f-weights') === 'equal', pairAlpha: pairLevel(), pairDraws: pairDraws() }, good.length);
+}
+for (const id of ['c-alpha', 'c-draws']) $('#' + id).addEventListener('input', more);  // the code names the level and the permutations of the comparison
 
 // ---- the words that go with the figure ----
 
@@ -200,13 +243,13 @@ function words() {
   const good = results.filter(r => !r.problem), joinpoint = data.from === 'joinpoint', out = [...leftOut()].filter(y => good.some(r => r.points.some(p => p.year === y))), gone = out.length ? t.gone(out.length > 6 ? null : out, good.length > 1) : '';
   const years = good.flatMap(r => r.points.map(p => p.year)), from = Math.min(...years), to = Math.max(...years), star = good.some(r => r.segments.some(sure)), hollow = good.some(r => r.segments.some(q => !sure(q)));
   $('#fitbox').hidden = $('#specialbox').hidden = joinpoint;
-  const extra = joinpoint ? {} : special(), linear = extra.scale === 'linear', jumped = good.filter(r => r.jump); if (jumped.length === 1) extra.found = jumped[0].jump; if (extra.phi === 'estimate') extra.phiFound = good.map(r => r.phi); extra.draws = RESAMPLES;
+  const extra = joinpoint ? {} : special(), linear = extra.scale === 'linear', jumped = good.filter(r => r.jump); if (jumped.length === 1) extra.found = jumped[0].jump; if (extra.phi === 'estimate') extra.phiFound = good.map(r => r.phi); extra.draws = extra.resamples ?? RESAMPLES; extra.between = +value('f-between');
   const most = [...new Set(good.map(r => r.most))], method = value('f-choose'), open = method in t.rules, equal = good.filter(r => !r.weighted).map(r => r.name), weighted = !equal.length || equal.length < good.length && equal;
   $('#setline').textContent = !good.length ? '' : joinpoint ? t.byJoinpoint(data.version) : [open ? t.chosen(t.rules[method][0], Math.max(...most)) : t.fixed(+method), gone, extra.phiFound && t.carried(extra.phiFound)].filter(Boolean).join(' ');
   if (!good.length) return;
   const rings = good.some(r => r.points.some(p => p.out));
-  $('#caption').textContent = t.caption(value('l-unit').trim() || t.rate, from, to, $('#l-timeline').checked, star, hollow, rings, good.length > 1, linear, jumped[0]?.jump.first);
-  $('#methods').textContent = joinpoint ? t.methodsJoinpoint(data.version) : t.methods(weighted, open ? t.rules[method][1] : '', most, good[0].k, +value('f-least'), good[0].averages.map(spell), gone, extra);
+  $('#caption').textContent = t.caption(value('l-unit').trim() || t.rate, from, to, $('#l-timeline').checked, star, hollow, rings, good.length > 1, linear, jumped[0]?.jump.first, +(1 - (joinpoint ? .95 : +value('f-level'))).toFixed(3));
+  $('#methods').textContent = joinpoint ? t.methodsJoinpoint(data.version) : t.methods(weighted, !open ? '' : method === 'shuffle' ? t.shuffled(shuffles().toLocaleString('en-US'), value('f-alpha')) : t.rules[method][1], most, good[0].k, +value('f-least'), good[0].averages.map(spell), gone, extra);
 }
 
 // ---- taking it away ----
@@ -233,7 +276,7 @@ function rows(pretty) {
   const line = (r, kind, q, change, d = digitsOf(r.segments)) => [r.name, pretty ? spell(q) : q.from, ...pretty ? [] : [q.to], kind, n(change, d), ...pretty ? [range(q.low, q.high, d)] : [n(q.low), n(q.high)], pretty ? chance(q) : Number.isNaN(q.p) || q.p === undefined ? '' : q.p === 0 ? '<0.001' : String(+q.p.toPrecision(5))];
   // A joinpoint has years in the columns of its interval, and a jump has the ratio of the new counts to the old ones
   const more = r => [...(r.places ?? []).map(p => [r.name, year(p.at), ...pretty ? [] : [year(p.at)], t.joinpoint, '', ...pretty ? [t.to(year(p.low), year(p.high))] : [year(p.low), year(p.high)], '']), ...r.jump ? [line(r, t.jumpRatio, { from: r.jump.first, to: r.jump.first, low: r.jump.low ?? NaN, high: r.jump.high ?? NaN, p: r.jump.p ?? NaN }, r.jump.ratio, 3)] : []];
-  const [group, years, from, to, measure, percent, interval, low, high, p] = t.heads, linear = results.some(r => r.segments?.[0].linear), [own, mean] = linear ? t.slopes : ['APC', 'AAPC'], change = linear ? t.slopePerYear : percent;
+  const [group, years, from, to, measure, percent, interval, low, high, p] = t.heads.map(leveled), linear = results.some(r => r.segments?.[0].linear), [own, mean] = linear ? t.slopes : ['APC', 'AAPC'], change = linear ? t.slopePerYear : percent;
   return [[group, ...pretty ? [years] : [from, to], measure, change, ...pretty ? [interval] : [low, high], p],
     ...results.filter(r => !r.problem).flatMap(r => [...r.segments.map(q => line(r, own, q, q.apc)), ...r.averages.map(q => line(r, mean, q, q.aapc)), ...more(r)])];
 }
@@ -243,6 +286,9 @@ $('#copy').onclick = e => {
 };
 $('#csv').onclick = e => give(e.target, named(t.trendsFile), toCsv(rows(false)));
 $('#yearly').onclick = e => give(e.target, named(t.yearlyFile), toCsv([t.yearly, ...results.filter(r => !r.problem).flatMap(r => r.points.map(p => [r.name, p.year, p.rate, p.se > 0 ? p.se : '', +rateAt(r.segments, p.year, r.jump).toPrecision(8), p.out ? t.yes : '']))]));
+$('#modelscsv').onclick = e => give(e.target, named(t.modelsFile), toCsv(modelRows(results)));
+$('#estimatescsv').onclick = e => give(e.target, named(t.estimatesFile), toCsv(estimateRows(results)));
+$('#copycode').onclick = e => copy(e.target, $('#code').textContent);
 $('#copycaption').onclick = e => copy(e.target, $('#caption').textContent);
 $('#copymethods').onclick = e => copy(e.target, $('#methods').textContent);
 
@@ -262,7 +308,7 @@ $('#allnone').addEventListener('click', e => { const b = e.target.closest('butto
 
 // ---- putting numbers in ----
 
-const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-least', 'f-intervals', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-phi', 'f-finer', 'f-worth', 's-size'];
+const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'f-intervals', 'f-level', 'f-resamples', 'f-reseed', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-phi', 'f-finer', 'f-worth', 's-size'];
 const snapshot = () => JSON.stringify({ data, controls: Object.fromEntries(CONTROLS.map(id => [id, value(id)])), timeline: $('#l-timeline').checked });
 function restore(text) {
   const s = JSON.parse(text, (k, v) => v === null ? NaN : v); // JSON writes a missing number as null
@@ -272,7 +318,7 @@ function restore(text) {
   $('#l-timeline').checked = s.timeline;
   setUp(); return update();
 }
-const choosing = () => { $('#mostbox').hidden = !(value('f-choose') in t.rules); $('#choose-help').hidden = value('f-choose') !== 'shuffle'; $('#spanbox').hidden = value('f-recent') !== 'own'; for (const p of $$('.jumps')) p.hidden = value('f-scale') !== 'log'; };
+const choosing = () => { $('#mostbox').hidden = $('#fewestbox').hidden = !(value('f-choose') in t.rules); $('#choose-help').hidden = value('f-choose') !== 'shuffle'; for (const q of $$('.perms')) q.hidden = value('f-choose') !== 'shuffle'; $('#resamplebox').hidden = $('#reseedbox').hidden = value('f-intervals') !== 'resampled'; $('#spanbox').hidden = value('f-recent') !== 'own'; for (const p of $$('.jumps')) p.hidden = value('f-scale') !== 'log'; };
 // Joinpoint has already fitted the trends, so there a year can only be marked as left out
 function setUp() {
   const ready = data.from === 'joinpoint';

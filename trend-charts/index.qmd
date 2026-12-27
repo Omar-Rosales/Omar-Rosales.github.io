@@ -66,12 +66,22 @@ include-in-header:
 </details>
 <details class="settings" id="fitbox"><summary>Change how the trends are fitted</summary>
 <div class="fields">
-<p class="whole"><label for="f-choose">Number of joinpoints</label><select id="f-choose"><option value="wbic">Chosen by weighted BIC</option><option value="shuffle">Chosen by permutation test</option><option value="bic">Chosen by BIC</option><option value="bic3">Chosen by BIC3</option><option value="mbic">Chosen by modified BIC</option><option value="data">Chosen by the data, BIC or BIC3</option><option value="0">Always 0</option><option value="1">Always 1</option><option value="2">Always 2</option><option value="3">Always 3</option><option value="4">Always 4</option></select><span class="hint" id="choose-help" hidden>This shuffles the rates 4,499 times. With more than 40 years it can take a minute.</span></p>
+<p class="whole"><label for="f-choose">Number of joinpoints</label><select id="f-choose"><option value="wbic">Chosen by weighted BIC</option><option value="shuffle">Chosen by permutation test</option><option value="bic">Chosen by BIC</option><option value="bic3">Chosen by BIC3</option><option value="mbic">Chosen by modified BIC</option><option value="data">Chosen by the data, BIC or BIC3</option><option value="0">Always 0</option><option value="1">Always 1</option><option value="2">Always 2</option><option value="3">Always 3</option><option value="4">Always 4</option><option value="5">Always 5</option><option value="6">Always 6</option><option value="7">Always 7</option></select><span class="hint" id="choose-help" hidden>This shuffles the rates 4,499 times. With more than 40 years it can take a minute.</span></p>
 <p class="whole" id="mostbox"><label for="f-most">Most joinpoints allowed</label><select id="f-most"><option value="">As NCI suggests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></p>
-<p class="whole"><label for="f-least">Fewest years before, between and after them</label><select id="f-least"><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
-<p class="whole"><label for="f-intervals">95% intervals</label><select id="f-intervals"><option value="parametric">From the usual formula</option><option value="resampled">From fitting 5,001 resampled series</option></select><span class="hint">NCI’s program calls these parametric and empirical quantile.</span></p>
-<p class="whole"><label for="f-recent">Average change over</label><select id="f-recent"><option value="">The whole period</option><option value="5">The whole period and the last 5 years</option><option value="10">The whole period and the last 10 years</option><option value="own">The whole period and years that I choose</option></select></p>
-<p class="whole" id="spanbox" hidden><label for="f-span">Which years</label><input id="f-span" autocomplete="off" placeholder="2010 to 2019"></p>
+<p class="whole" id="fewestbox"><label for="f-fewest">Fewest joinpoints allowed</label><select id="f-fewest"><option>0</option><option>1</option><option>2</option><option>3</option></select></p>
+<p class="whole"><label for="f-least">Fewest years from a joinpoint to either end</label><select id="f-least"><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+<p class="whole"><label for="f-between">Fewest years between two joinpoints</label><select id="f-between" aria-describedby="between-help"><option>2</option><option>3</option><option>4</option><option>5</option></select><span class="hint" id="between-help">A year that lies on a joinpoint is not counted, as in NCI’s program.</span></p>
+<p class="whole"><label for="f-weights">Standard errors</label><select id="f-weights" aria-describedby="weights-help"><option value="">Used as weights</option><option value="equal">Not used</option></select><span class="hint" id="weights-help">They are used when the table has them. Without them every year counts the same, which NCI’s program calls constant variance. Standard errors that the page works out from counts correspond to its Poisson variance.</span></p>
+<p class="whole perms" hidden><label for="f-alpha">Overall significance level of the permutation test</label><select id="f-alpha"><option value="0.01">0.01</option><option value="0.05" selected>0.05</option><option value="0.1">0.10</option></select></p>
+<p class="whole perms" hidden><label for="f-draws">Permutations</label><select id="f-draws"><option value="1000">1,000</option><option value="4499" selected>4,499</option><option value="10000">10,000</option></select></p>
+<p class="whole perms" hidden><label for="f-early">Length of each permutation test</label><select id="f-early" aria-describedby="early-help"><option value="">Every permutation is run</option><option value="1">Stopped early</option></select><span class="hint" id="early-help">A test can stop as soon as it can no longer be significant. That saves time and leaves the number of joinpoints unchanged, but a p that is not significant then rests on fewer permutations.</span></p>
+<p class="whole perms" hidden><label for="f-seed">Seed of the permutations</label><input id="f-seed" inputmode="numeric" autocomplete="off" placeholder="7160" aria-describedby="seed-help"><span class="hint" id="seed-help">The random numbers start from this whole number. NCI’s program starts from 7160.</span></p>
+<p class="whole"><label for="f-intervals">Intervals</label><select id="f-intervals"><option value="parametric">From the usual formula</option><option value="resampled">From fitting resampled series</option></select><span class="hint">NCI’s program calls these parametric and empirical quantile.</span></p>
+<p class="whole" id="resamplebox" hidden><label for="f-resamples">Resampled series</label><select id="f-resamples"><option value="1001">1,001</option><option value="5001" selected>5,001</option><option value="10001">10,001</option></select></p>
+<p class="whole" id="reseedbox" hidden><label for="f-reseed">Seed of the resampled series</label><input id="f-reseed" inputmode="numeric" autocomplete="off" placeholder="10000" aria-describedby="reseed-help"><span class="hint" id="reseed-help">NCI’s program starts from 10000.</span></p>
+<p class="whole"><label for="f-level">Level of the intervals</label><select id="f-level" aria-describedby="level-help"><option value="0.9">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select><span class="hint" id="level-help">A change counts as significant when its p is below 1 minus this level.</span></p>
+<p class="whole"><label for="f-recent">Average change over</label><select id="f-recent"><option value="">The whole period</option><option value="5">The whole period and the last 5 years</option><option value="10">The whole period and the last 10 years</option><option value="5+10">The whole period and the last 5 and 10 years</option><option value="own">The whole period and years that I choose</option></select></p>
+<p class="whole" id="spanbox" hidden><label for="f-span">Which years</label><input id="f-span" autocomplete="off" placeholder="2010 to 2019, 2000 to 2009" aria-describedby="span-help"><span class="hint" id="span-help">Up to seven stretches of years, separated by commas.</span></p>
 </div></details>
 <details class="settings" id="specialbox"><summary>Options for special cases</summary>
 <div class="fields">
@@ -80,7 +90,7 @@ include-in-header:
 <p class="jumps"><label for="f-ratio">Comparability ratio</label><input id="f-ratio" inputmode="decimal" autocomplete="off" placeholder="Estimated"></p>
 <p class="jumps"><label for="f-spread">Its standard error</label><input id="f-spread" inputmode="decimal" autocomplete="off" placeholder="0"></p>
 <p class="whole jumps"><span class="hint">The ratio of counts under the new coding to counts under the old, from a study that coded the same cases both ways. Without it, the size of the jump is estimated from the rates.</span></p>
-<p class="whole"><label for="f-phi">Autocorrelated errors</label><select id="f-phi" aria-describedby="phi-help"><option value="0">None</option><option value="estimate">Estimated from the rates</option><option value="0.1">A correlation of 0.1</option><option value="0.2">A correlation of 0.2</option><option value="0.3">A correlation of 0.3</option><option value="0.4">A correlation of 0.4</option><option value="0.5">A correlation of 0.5</option></select><span class="hint" id="phi-help">For rates where a high year tends to follow a high year. The estimate is nearly always 0, even where the errors are correlated, because the joinpoints take that up. To see how much it would matter, choose a fixed correlation.</span></p>
+<p class="whole"><label for="f-phi">Autocorrelated errors</label><select id="f-phi" aria-describedby="phi-help"><option value="0">None</option><option value="estimate">Estimated from the rates</option><option value="0.1">A correlation of 0.1</option><option value="0.2">A correlation of 0.2</option><option value="0.3">A correlation of 0.3</option><option value="0.4">A correlation of 0.4</option><option value="0.5">A correlation of 0.5</option><option value="0.6">A correlation of 0.6</option><option value="0.7">A correlation of 0.7</option><option value="0.8">A correlation of 0.8</option><option value="0.9">A correlation of 0.9</option></select><span class="hint" id="phi-help">For rates where a high year tends to follow a high year. The estimate is nearly always 0, even where the errors are correlated, because the joinpoints take that up. To see how much it would matter, choose a fixed correlation.</span></p>
 <p class="whole"><label for="f-worth">Smallest change worth a joinpoint</label><input id="f-worth" inputmode="decimal" autocomplete="off" placeholder="Any" aria-describedby="worth-help"><span class="hint" id="worth-help">In percentage points per year. With 0.5, a change from −2.0% to −2.3% does not count.</span></p>
 <p class="whole"><label for="f-finer">Joinpoints can be</label><select id="f-finer"><option value="0">Only on a year</option><option value="1">Also halfway between two years</option><option value="3">At every quarter of a year</option><option value="9">At every tenth of a year</option></select></p>
 </div></details>
@@ -95,9 +105,21 @@ include-in-header:
 <div class="fields">
 <p><label for="c-one">This group</label><select id="c-one"></select></p>
 <p><label for="c-two">And this one</label><select id="c-two"></select></p>
+<p><label for="c-alpha">Significance level</label><select id="c-alpha"><option value="0.01">0.01</option><option value="0.05" selected>0.05</option><option value="0.1">0.10</option></select></p>
+<p><label for="c-draws">Permutations</label><select id="c-draws"><option value="1000">1,000</option><option value="4499" selected>4,499</option><option value="10000">10,000</option></select></p>
 </div>
-<p class="actions"><button type="button" class="btn-line" id="compare">Compare their trends</button></p>
+<p class="actions"><button type="button" class="btn-line" id="compare">Compare their trends</button><button type="button" class="btn-line" id="compareall">Compare every pair</button></p>
 <div id="verdict" role="status"></div>
+<div class="behind" id="pairs" role="status"></div>
+<p class="actions"><button type="button" class="btn-line" id="pairscsv" hidden>Pairs CSV</button></p>
+</details>
+<details class="settings" id="morebox"><summary>How the number of joinpoints was chosen, and the model estimates</summary>
+<div class="behind" id="more"></div>
+<p class="actions"><button type="button" class="btn-line" id="modelscsv">Models CSV</button><button type="button" class="btn-line" id="estimatescsv">Estimates CSV</button></p>
+</details>
+<details class="settings" id="codebox"><summary>These settings as Python code</summary>
+<pre id="code" tabindex="0"></pre>
+<p class="actions"><button type="button" class="btn-line" id="copycode">Copy the code</button></p>
 </details>
 <p class="actions" id="actions"><button type="button" class="btn-main" id="copy">Copy the table</button><button type="button" class="btn-line" id="csv">Trends CSV</button><button type="button" class="btn-line" id="yearly">Yearly CSV</button></p>
 </section>
@@ -147,26 +169,43 @@ It then selects the number of joinpoints. The default criterion is the weighted 
 
 The options follow [NCI’s documentation](https://surveillance.cancer.gov/help/joinpoint) of its own program.
 
-- **The number of joinpoints.** The weighted BIC, BIC, BIC3, the modified BIC, a choice between BIC and BIC3 that depends on the data, a permutation test, or a number that you set.
-- **The intervals.** They come from the standard parametric formula, or from refitting 5,001 resampled series in which the joinpoints can also move.
-- **The average change** over the last years, or over any years that you choose.
+- **The number of joinpoints.** The weighted BIC, BIC, BIC3, the modified BIC, a choice between BIC and BIC3 that depends on the data, a permutation test, or a number that you set. The most and the fewest joinpoints allowed can also be set, up to 7 as in NCI’s program.
+- **Where a joinpoint can lie.** The fewest observations from a joinpoint to either end of the series and between two joinpoints, joinpoints between two years, and the minimum change that warrants one.
+- **The weights.** Standard errors serve as weights when the table has them, or they can be left out so that every year counts the same.
+- **The permutation test.** Its overall significance level, its number of permutations and the seed of its random numbers. Each test can also stop as soon as it can no longer be significant, which saves time.
+- **The intervals.** They come from the standard parametric formula, or from refitting resampled series in which the joinpoints can also move. Their level can be 90%, 95% or 99%, and the number of resampled series and their seed can be set as well.
+- **The average change** over the last 5 years, the last 10 years or both, or over as many as seven ranges of years that you choose.
 - **A jump** in a year when the coding changed. Its size is estimated from the rates or taken from a comparability ratio that a study has measured.
 - **Autocorrelated errors,** for rates where a high year tends to follow a high year.
 - **An amount instead of a percent,** with straight lines through the rates themselves.
-- **Joinpoints between two years,** and the minimum change that warrants one.
-- **Two groups.** One test asks whether both follow the same line, and the other whether the two lines are parallel.
+- **Groups.** One test asks whether two groups follow the same line, and the other whether their lines are parallel. The page runs both for one pair or for every pair of groups, with a significance level and a number of permutations of their own, and it gives the difference between their average changes with its interval.
+
+## The tables behind the chart
+
+Under the table of trends, the page lists every number of joinpoints that it tried, with the sum of squared errors and the value of each criterion. It also lists the estimates of the chosen model, which are the intercept, the slope and the change of slope of each segment with their standard errors, test statistics and p-values. These correspond to the Model Selection and Model Estimates tables of NCI’s program, and each one downloads as a CSV file.
+
+Three further aids are not part of NCI’s program.
+
+- **Every rule side by side.** The page shows the number of joinpoints that each selection rule would choose, so that a reader can see whether the result depends on the rule.
+- **A check of the errors.** The page measures whether the errors of the chosen model carry over from one year to the next, and it says when the option for autocorrelated errors deserves a try.
+- **The settings as code.** The page writes the current settings as Python code, which repeats the analysis with the file below.
 
 ## How it was checked
 
 - It reproduces the joinpoints and percent changes of NCI’s own [sample analyses](https://surveillance.cancer.gov/joinpoint/analyses.html).
 - It was compared with 303 trends that other researchers fitted with NCI’s program and shared online, for [U.S. drug overdose deaths](https://github.com/mkiang/drug_mortality_2023) and [cancer in the UK](https://github.com/UK-Generations-Study/UK-cancer-trends). Given the same number of joinpoints, every joinpoint is identical, and every percent change, interval and p-value agrees to the last printed digit.
+- Its tables were compared with the Model Estimates and Model Selection tables that NCI’s program exported for 330 trends from the same two sources. All 609 segments agree to the last printed digit in the intercept, the slope and the change of slope, and in the standard error, test statistic and p-value of each. In the 1,147 rows of the selection tables for the UK trends, the sum of squared errors, BIC and BIC3 agree to six decimal places, and the weight and the weighted BIC agree to five.
 - With the jump model, it finds the joinpoints that NCI shows [for melanoma deaths](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 when the jump is estimated and 2010 with the published ratio. It estimates the same ratio, 0.94.
-- The weighted BIC selected the same number of joinpoints in all 253 trends that used it. The permutation test selected the same number in 48 of 50, and the other two were at the margin of significance.
+- The weighted BIC selected the same number of joinpoints in all 253 trends that used it. The permutation test selected the same number in 48 of 50, and the other two were at the margin of significance. Across the 147 steps of those tests, no p-value differs from that of NCI’s program by more than 0.02, which is within the random variation of the permutations.
+- The two tests that compare groups were tried on simulated pairs of series with a known truth, 2,000 pairs for each setting, because no shared output of NCI’s program includes them. With the number of joinpoints set in advance, they rejected a true assumption in 3.6% to 5.0% of pairs at the 5% level. With the number chosen from the same rates, which is NCI’s rule, they rejected it in 6.8% to 8.1% of pairs. A number set in advance is therefore the safer choice for a formal test.
+- The 95% interval of the difference between two average changes was tried on the same kind of pairs. It held the true difference in 95% of pairs when the trends were straight lines. When each trend had a joinpoint it held the true difference in more than 99% of pairs, because NCI’s formula then gives a wider interval than necessary.
 - The web page and the Python version return the same results with every option, and automated tests on more than 100 series enforce that agreement.
 
 ## What it does not do
 
-NCI’s program also offers methods for surveys with a complex design and for grouping ages that share a trend. This page does not include them, and it cannot read the results of the program’s jump model. In a comparison with [18 opioid series](https://github.com/mkiang/opioid_trends) that other researchers fitted with the jump model of version 4.5, the percent changes agree in 17, but the intervals agree in only 4, and the permutation test here stopped at fewer joinpoints in 6. The reason has not yet been identified, so a paper should state which tool was used. Intervals from resampling differ slightly from NCI’s because the random numbers differ.
+NCI’s program also calculates age-adjusted and delay-adjusted rates from counts and populations, fits proportions and percents, and accepts series by month or by quarter. It offers methods for surveys with a complex design and for clustering groups that share a trend. This page does not include them yet. It takes rates by year, or counts and populations for crude rates, and it cannot read the results of the program’s jump model. NCI’s program also lets the joinpoints, the percent changes, the averages and the jump each have a significance level of their own, where this page uses one level for all of them.
+
+In a comparison with [18 opioid series](https://github.com/mkiang/opioid_trends) that other researchers fitted with the jump model of version 4.5, the percent changes agree in 17, but the intervals agree in only 4, and the permutation test here stopped at fewer joinpoints in 6. The reason has not yet been identified, so a paper should state which tool was used. Intervals from resampling differ slightly from NCI’s because the random numbers differ.
 
 This is an independent tool and not a product of the National Cancer Institute.
 
@@ -186,12 +225,15 @@ The Python version works on a pandas table, reads the files that NCI’s program
 
 ```python
 import pandas as pd
-from trend_charts import compare_trends, fit_trends, plot_trends, read_joinpoint
+from trend_charts import (compare_averages, compare_groups, compare_trends,
+                          fit_trends, plot_trends, read_joinpoint)
 
 # The table has the columns sex, year, rate and se
 rates = pd.read_csv("rates.csv")
 trends = fit_trends(rates, by="sex", leave_out=[2020])
-trends.segments  # joinpoints, percent changes, intervals and p-values
+trends.segments   # joinpoints, percent changes, intervals and p-values
+trends.models     # every number of joinpoints that was tried, with each criterion
+trends.estimates  # intercept, slope and change of slope of each segment
 
 figure = plot_trends(trends, title="Colorectal cancer",
                      unit="New cases per 100,000 people")
@@ -203,6 +245,10 @@ deaths = fit_trends(rates, by="sex", jump=1999, intervals="resampled",
 
 # Do two groups have the same trend?
 compare_trends(rates, "sex", "Male", "Female", joinpoints=2)
+
+# Every pair of groups, and the difference between their average changes
+compare_groups(rates, "sex")
+compare_averages(trends)
 
 # Or draw what NCI's program has already fitted
 trends = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")

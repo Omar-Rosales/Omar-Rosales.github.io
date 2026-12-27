@@ -1,0 +1,102 @@
+// The tables behind the trends: how the number of joinpoints was chosen, the estimates of the chosen model, every pair of
+// groups, and the settings as Python code. page.js shows them. The math is in trends.js and every sentence in words.js.
+import { signed } from './figure.js';
+import { listed, t } from './words.js';
+
+const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
+const none = v => v === undefined || v === null || !Number.isFinite(v);
+// Numbers for a file keep ten digits, and numbers for the page are short
+const exact = v => none(v) ? '' : String(+v.toPrecision(10));
+const short = (v, digits = 4) => none(v) ? '' : (v && (Math.abs(v) >= 1e5 || Math.abs(v) < 10 ** -digits) ? v.toExponential(2) : v.toFixed(digits)).replace(/-/g, '−');  // a true minus sign, as in the rest of the page
+const chance = p => none(p) ? '' : p < .001 ? '<0.001' : p.toFixed(p < .0995 ? 3 : 2);
+const year = v => Number.isInteger(v) ? String(v) : String(+v.toFixed(1));
+const sizeOf = r => r.series.years.length;
+
+// ---- for files ----
+
+// One row for every number of joinpoints that was tried, as on the Model Selection tab of Joinpoint
+export const modelRows = results => [t.modelHeads, ...results.filter(r => r.fits).flatMap(r => r.fits.map(f => {
+  const n = sizeOf(r), parameters = 2 * f.k + r.parameters, df = n - parameters;
+  return [r.name, f.k, n, parameters, df, exact(f.sse), exact(f.sse / df), exact(f.bic), exact(f.bic3), exact(f.weight), exact(f.wbic), exact(f.mbic), f.k === r.k ? t.yes : ''];
+}))];
+// One row for every segment of the chosen model, as on the Model Estimates tab of Joinpoint
+export const estimateRows = results => [t.estimateHeads, ...results.filter(r => r.estimates).flatMap(r => r.estimates.map(e =>
+  [r.name, e.segment, year(e.from), year(e.to), e.df, ...[e.intercept, e.slope, e.change ?? {}].flatMap(v => [exact(v.value), exact(v.se), exact(v.t), exact(v.p)]), exact(e.covariance)]))];
+// Two rows for every pair of groups, one for each test
+export const pairRows = found => [t.pairHeads, ...found.flatMap(({ a, b, tests, apart: [d] }) => tests.map(x =>
+  [a.name, b.name, t.testNames[x.test], x.alone[0], x.alone[1], x.together, x.k, exact(x.f), exact(x.p), ...d ? [exact(d.difference), exact(d.low), exact(d.high), exact(d.p)] : ['', '', '', '']]))];
+
+// ---- for the page ----
+
+function table(heads, rows, label) {
+  const out = make('table', { className: 'trends' }, make('thead', {}, make('tr', {}, ...heads.map(h => make('th', { scope: 'col' }, h)))),
+    make('tbody', {}, ...rows.map(r => make('tr', { className: r.on ? 'on' : '' }, ...r.cells.map((c, i) => make(i ? 'td' : 'th', i ? {} : { scope: 'row' }, String(c)))))));
+  // On a narrow screen the table scrolls sideways inside its box, so the box can take the keyboard's focus and carries the table's name
+  const box = make('div', { className: 'wide', tabIndex: 0 }, out); for (const part of [out, box]) part.setAttribute('aria-label', label); box.setAttribute('role', 'region');
+  return box;
+}
+const withError = v => none(v.value) ? '' : t.withError(short(v.value, 5), short(v.se, 5), chance(v.p));
+
+// What each rule would have chosen, the steps of the permutation test, and both tables for every group
+export function showMore(box, list, draws) {
+  const parts = list.map(r => {
+    const picks = Object.entries(r.choices ?? {}), same = picks.every(([, k]) => k === picks[0][1]);
+    return make('section', {}, make('h3', {}, r.name),
+      table(t.modelColumns, r.fits.map(f => ({ on: f.k === r.k, cells: [f.k, short(f.sse, 5), short(f.bic), short(f.bic3), short(f.weight, 3), short(f.wbic), short(f.mbic)] })), t.modelsOf(r.name)),
+      ...picks.length ? [make('p', {}, same ? t.rulesAgree(picks[0][1]) : t.everyRule(listed(picks.map(([rule, k]) => `${t.ruleNames[rule]} ${k}`))))] : [],
+      ...r.tests?.length ? [make('p', {}, t.steps(r.tests.map(s => t.step(s.few, s.many, s.p < .001 ? '< 0.001' : '= ' + chance(s.p), +s.level.toPrecision(3), s.draws < draws ? s.draws.toLocaleString('en-US') : ''))))] : [],
+      table(t.estimateColumns, r.estimates.map(e => ({ cells: [t.to(year(e.from), year(e.to)), withError(e.intercept), withError(e.slope), e.change ? withError(e.change) : ''] })), t.estimatesOf(r.name)));
+  });
+  const flagged = list.filter(r => r.check?.flagged);
+  const notes = flagged.length ? flagged.map(r => t.carries(r.name, r.check.lag1.toFixed(2), r.k, r.check.other)) : list.some(r => r.check) ? [t.noCarry] : [];
+  box.replaceChildren(...parts, ...notes.map(n => make('p', { className: 'check' }, n)));
+}
+
+// Every pair of groups: both tests, and how far apart the average changes are
+export function showPairs(box, found, { pct, draws, linear, edge, chosen }) {
+  const plain = x => `p ${x.p < .001 ? '< 0.001' : '= ' + chance(x.p)}`, test = x => plain(x) + (x.p < edge ? ' *' : '');
+  const rows = found.map(({ a, b, tests: [same, side], apart: [d] }) => ({ cells: [t.pairOf(a.name, b.name), test(same), test(side), d ? `${signed(d.difference, 2)} (${t.to(signed(d.low, 2), signed(d.high, 2))}), ${plain(d)}` : ''] }));
+  box.replaceChildren(table(t.pairColumns, rows, t.pairColumns[0]), make('p', { className: 'note' }, t.pairsNote(draws, pct, linear, edge)), ...chosen ? [make('p', { className: 'note' }, t.fromData)] : []);
+}
+
+// ---- the same settings for the Python version ----
+
+export function pythonCode(o, many) {
+  // shared goes to both functions, only to fit_trends and pairs to compare_groups, whose alpha and draws belong to its two tests
+  const list = v => `[${v.join(', ')}]`, text = v => `"${v}"`, fixed = typeof o.choose === 'number', shared = [], only = [], pairs = [];
+  const add = (to, name, v) => to.push(`${name}=${v}`);
+  if (o.equal) add(shared, 'se', 'None');
+  if (o.out.length) add(shared, 'leave_out', list(o.out));
+  if (o.choose !== 'wbic') add(shared, 'choose', fixed ? o.choose : text(o.choose));
+  if (o.most !== undefined && !fixed) add(shared, 'most', o.most);
+  if (o.fewest && !fixed) add(shared, 'fewest', o.fewest);
+  if (o.ends !== o.between) { add(shared, 'ends', o.ends); add(shared, 'between', o.between); } else if (o.ends !== 2) add(shared, 'least', o.ends);
+  if (o.scale === 'linear') add(shared, 'scale', text('linear'));
+  if (o.choose === 'shuffle') {
+    if (o.alpha !== .05) add(only, 'alpha', o.alpha); if (o.draws !== 4499) add(only, 'draws', o.draws); if (o.early) add(only, 'stop_early', 'True');
+    if (o.seed && o.seed !== 7160) add(shared, 'seed', o.seed);
+    if (o.alpha !== o.pairAlpha) add(pairs, 'select_alpha', o.alpha); if (o.draws !== o.pairDraws) add(pairs, 'select_draws', o.draws);
+  }
+  if (o.pairAlpha !== .05) add(pairs, 'alpha', o.pairAlpha); if (o.pairDraws !== 4499) add(pairs, 'draws', o.pairDraws);
+  if (o.recent.length) add(only, 'recent', o.recent.length > 1 ? list(o.recent) : o.recent[0]);
+  if (o.periods.length) add(only, 'periods', list(o.periods.map(([a, b]) => `(${a}, ${b})`)));
+  if (o.intervals === 'resampled') { add(only, 'intervals', text('resampled')); if (o.resamples !== 5001 || o.choose === 'shuffle' && o.draws !== 4499) add(only, 'resamples', o.resamples); if (o.reseed && o.reseed !== 10000) add(only, 'resample_seed', o.reseed); }
+  if (o.level !== .95) add(only, 'level', o.level);
+  if (o.phi !== undefined) add(only, 'phi', o.phi === 'estimate' ? text('estimate') : o.phi);
+  if (o.jump) { add(only, 'jump', o.jump); if (o.ratio) { add(only, 'ratio', o.ratio); if (o.spread) add(only, 'ratio_se', o.spread); } }
+  if (o.finer) add(only, 'finer', o.finer);
+  if (o.worth) add(only, 'worth', o.worth);
+  // A call with its arguments on as many lines as they need
+  const call = (start, args) => { const lines = [start]; for (const a of args) { const next = lines.at(-1) + (lines.at(-1).endsWith('(') ? '' : ', ') + a; if (next.length > 96 && !lines.at(-1).endsWith('(')) { lines[lines.length - 1] += ','; lines.push(' '.repeat(start.length) + a); } else lines[lines.length - 1] = next; } return lines.join('\n') + ')'; };
+  return [
+    'import pandas as pd',
+    `from trend_charts import ${many > 1 ? 'compare_averages, compare_groups, ' : ''}fit_trends`,
+    '',
+    `rates = pd.read_csv("rates.csv")    # ${t.codeTable}`,
+    call('trends = fit_trends(', ['rates', ...many > 1 ? ['by="group"'] : [], ...shared, ...only]),
+    'print(trends.segments)',
+    `print(trends.models)       # ${t.codeModels}`,
+    `print(trends.estimates)    # ${t.codeEstimates}`,
+    ...many > 1 ? ['', `# ${t.codePairs}`, call('print(compare_groups(', ['rates', '"group"', ...shared, ...pairs]) + ')', `# ${t.codeAverages}`, 'print(compare_averages(trends))'] : [],
+  ].join('\n');
+}

@@ -1,5 +1,5 @@
 # Written by tools/site_facts.mjs each time the site is built. Do not edit by hand.
-tests: 313
+tests: 315
 model-tests: 15
 tools: 20
 projects: 19

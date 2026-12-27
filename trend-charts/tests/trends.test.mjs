@@ -3,13 +3,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { average, chooseByShuffling, compare, describe, prepare, rateAt, roomFor, score, search, trend, usualMost } from '../trends.js';
+import { average, chooseByShuffling, compare, compareAverages, comparePair, describe, estimates, prepare, rateAt, roomFor, score, search, trend, usualMost } from '../trends.js';
 import { readFiles } from '../read.js';
 import { EXAMPLE } from '../example.js';
 
 const open = name => readFiles([{ name, text: fs.readFileSync(new URL(name, import.meta.url), 'utf8') }]).groups;
 const fit = (points, options) => trend({ years: points.map(p => p.year), rates: points.map(p => p.rate), errors: points.every(p => p.se > 0) ? points.map(p => p.se) : null }, options);
-const near = (a, b, text) => assert.ok(Math.abs(a - b) <= 1e-6 * Math.max(1e-3, Math.abs(b)), `${text} ${a} is not ${b}`);
+const near = (a, b, text) => b === null ? assert.ok(a === null || a === undefined || Number.isNaN(a), `${text} ${a} should be no number`) : assert.ok(Math.abs(a - b) <= 1e-6 * Math.max(1e-3, Math.abs(b)), `${text} ${a} is not ${b}`);
+// The model estimates of a segment in the order of the saved answers
+const listed = e => [e.intercept, e.slope, e.change ?? {}].flatMap(v => [v.value, v.se, v.t, v.p]).concat(e.covariance);
 
 test('the same answers as the Python version', async () => {
   const saved = JSON.parse(fs.readFileSync(new URL('cases.json', import.meta.url)));
@@ -24,6 +26,7 @@ test('the same answers as the Python version', async () => {
       assert.equal(segments.length, want.segments.length);
       segments.forEach((q, j) => [q.from, q.to, q.apc, q.low, q.high, q.p].forEach((v, m) => near(v, want.segments[j][m], `series ${i}, ${k} joinpoints, segment ${j}, number ${m}:`)));
       [average(segments, df), average(segments, df, last - 4, last)].forEach((a, j) => [a.from, a.to, a.aapc, a.low, a.high, a.p].forEach((v, m) => near(v, want.averages[j][m], `series ${i}, average ${j}, number ${m}:`)));
+      estimates(s, f).forEach((e, j) => listed(e).forEach((v, m) => near(v, want.estimates[j][m], `series ${i}, ${k} joinpoints, estimates of segment ${j}, number ${m}:`)));
     });
     if (c.answer.shuffle) {
       const { k, tests } = await chooseByShuffling(s, fits, { ends: c.least, between: c.least, draws: 999 });
@@ -34,7 +37,7 @@ test('the same answers as the Python version', async () => {
 });
 
 test('every option gives the same answers as the Python version', async () => {
-  const saved = JSON.parse(fs.readFileSync(new URL('options.json', import.meta.url))); assert.ok(saved.length >= 25);
+  const saved = JSON.parse(fs.readFileSync(new URL('options.json', import.meta.url))); assert.ok(saved.length >= 30); let flagged = 0, others = 0, early = 0;
   for (const [i, c] of saved.entries()) {
     const r = await trend(c, c.options), name = `series ${i} with ${JSON.stringify(c.options)},`, same = (list, want, what) => { assert.equal(list.length, want.length, `${name} ${what}`); list.forEach((row, j) => row.forEach((v, m) => near(v, want[j][m], `${name} ${what} ${j}, number ${m}:`))); };
     same(r.segments.map(g => [g.from, g.to, g.apc, g.low, g.high, g.p]), c.answer.segments, 'segment');
@@ -42,7 +45,12 @@ test('every option gives the same answers as the Python version', async () => {
     same((r.places ?? []).map(p => [p.at, p.low, p.high]), c.answer.places, 'joinpoint');
     same([c.years.map(y => rateAt(r.segments, y, r.jump))], [c.answer.trend], 'trend');
     if (c.answer.jump) same([[r.jump.at, r.jump.ratio, r.jump.low, r.jump.high, r.jump.p]], [c.answer.jump], 'jump');
+    same(r.estimates.map(listed), c.answer.estimates, 'estimates of segment'); assert.equal(r.k, c.answer.chosen, `${name} joinpoints`);
+    same([[r.check.lag1, r.check.limit, +r.check.flagged, r.check.other ?? NaN]], [c.answer.check], 'check'); assert.deepEqual(Object.values(r.choices ?? {}), c.answer.choices, `${name} choices`);
+    same((r.tests ?? []).map(s => [s.few, s.many, s.p, s.level, s.draws]), c.answer.tests, 'step of the permutation test');
+    flagged += r.check.flagged; others += r.check.other !== undefined; early += (r.tests ?? []).some(s => s.draws < (c.options.draws ?? 4499)); if (!c.options.early) assert.ok((r.tests ?? []).every(s => s.draws === (c.options.draws ?? 4499)), `${name} every permutation was used`);
   }
+  assert.ok(flagged >= 2 && others >= 2, 'the check for errors that carry over was not tried'); assert.ok(early >= 1, 'no test stopped early');
 });
 
 test('comparing two groups gives the same answers as the Python version', async () => {
@@ -50,6 +58,21 @@ test('comparing two groups gives the same answers as the Python version', async 
   for (const c of JSON.parse(fs.readFileSync(new URL('pairs.json', import.meta.url)))) {
     const [a, b] = c.names.map(name => { const p = file.find(g => g.name === name).points; return prepare(p.map(q => q.year), p.map(q => q.rate), p.map(q => q.se), { phi: c.phi }); });
     for (const [i, test] of ['same', 'parallel'].entries()) { const r = await compare(a, b, { test, k: c.joinpoints, draws: 499 }); assert.deepEqual(r.joins, c.answer.joins[i]); near(r.f, c.answer.f[i], 'F'); near(r.p, c.answer.p[i], 'p'); }
+  }
+});
+
+test('every pair of groups gives the same answers as the Python version', async () => {
+  const file = open('nci_sex_1975_2009.csv'), saved = JSON.parse(fs.readFileSync(new URL('groups.json', import.meta.url))); assert.ok(saved.length >= 6 && saved.some(c => c.options.selectDraws));
+  const ready = g => prepare(g.points.map(q => q.year), g.points.map(q => q.rate), g.points.map(q => q.se)), pairs = file.flatMap((a, i) => file.slice(i + 1).map(b => [a, b]));
+  for (const c of saved) {
+    const { least = 2, ...o } = c.options, rules = { ...o, ends: least, between: least, draws: 299 }, tests = [], apart = [];
+    const fitted = new Map(); for (const g of file) fitted.set(g.name, await fit(g.points, { ...rules, ...o.selectAlpha ? { alpha: o.selectAlpha } : {}, ...o.selectDraws ? { draws: o.selectDraws } : {}, level: .9, ranges: [[2000, 2009]] }));
+    for (const [a, b] of pairs) {
+      for (const r of await comparePair(ready(a), ready(b), rules)) tests.push([...r.alone, r.together, r.k, ...r.joins, r.f, r.p, +r.different]);
+      const [one, two] = [a, b].map(g => fitted.get(g.name)); [[one.overall, two.overall], [one.ranges[0], two.ranges[0]]].forEach(([x, y]) => { const d = compareAverages(x, y, .9); apart.push([d.from, d.to, d.first, d.second, d.difference, d.low, d.high, d.z, d.p]); });
+    }
+    assert.equal(tests.length, c.answer.tests.length); tests.forEach((row, i) => { assert.equal(row.length, c.answer.tests[i].length, `pair ${i} with ${JSON.stringify(c.options)}`); row.forEach((v, m) => near(v, c.answer.tests[i][m], `pair ${i} with ${JSON.stringify(c.options)}, number ${m}:`)); });
+    assert.equal(apart.length, c.answer.averages.length); apart.forEach((row, i) => row.forEach((v, m) => near(v, c.answer.averages[i][m], `averages ${i} with ${JSON.stringify(c.options)}, number ${m}:`)));
   }
 });
 
@@ -63,6 +86,27 @@ test('NCI’s sample analyses', async () => {
 test('the intervals of the joinpoints are those of Joinpoint', async () => {
   const { series } = JSON.parse(fs.readFileSync(new URL('official.json', import.meta.url))); assert.ok(series.length > 3);
   for (const s of series) { const r = await trend(s, { choose: s.places.length }); assert.deepEqual(r.places.map(p => [p.at, p.low, p.high]), s.places, s.name); }
+});
+
+test('the model estimates and the permutation tests are those of Joinpoint', async () => {
+  // Joinpoint prints six decimals, so the last digit may differ by half a unit. A p from 4,499 random permutations differs from another
+  // such p by chance, by about the root of 2 p (1 - p) / 4,500, so four of those are allowed.
+  const { states } = JSON.parse(fs.readFileSync(new URL('nci_estimates.json', import.meta.url))); assert.ok(states.length >= 8);
+  let rows = 0, steps = 0;
+  for (const s of states) {
+    const input = { years: s.years, rates: s.rates, errors: s.errors }, r = await trend(input, { choose: s.joinpoints }), chosen = r.fits.find(f => f.k === s.joinpoints);
+    assert.equal(r.estimates.length, s.estimates.length, s.name); assert.equal(s.years.length - 2 - 2 * s.joinpoints, s.df, `${s.name} degrees of freedom of the model`);
+    assert.ok(Math.abs(chosen.sse - s.sse) <= 6e-7, `${s.name} SSE ${chosen.sse} is not ${s.sse}`); assert.ok(Math.abs(chosen.sse / s.df - s.mse) <= 6e-7, `${s.name} MSE`);
+    r.estimates.forEach((e, j) => listed(e).slice(0, 12).forEach((v, m) => { const want = s.estimates[j][m]; rows++;
+      if (want === null) assert.ok(v === undefined || v === null || Number.isNaN(v), `${s.name} segment ${j} number ${m} should be empty`);
+      else assert.ok(Math.abs(v - want) <= 6e-7, `${s.name} segment ${j} number ${m}: ${v} is not ${want}`); }));
+    const tested = await trend(input, { choose: 'shuffle', most: Math.max(...s.tests.map(t => t[1])) });
+    assert.deepEqual(tested.tests.map(t => [t.few, t.many]), s.tests.map(t => [t[0], t[1]]), `${s.name} steps`); assert.equal(tested.k, s.permutation, `${s.name} joinpoints by permutation`);
+    tested.tests.forEach((t, i) => { const [, , p, level] = s.tests[i], mid = (t.p + p) / 2, chance = Math.sqrt(2 * mid * (1 - mid) / 4500); steps++;
+      assert.equal(t.draws, 4499, `${s.name} step ${i} uses every permutation`); assert.ok(Math.abs(t.level - level) <= 1e-6, `${s.name} step ${i} level`);
+      assert.ok(Math.abs(t.p - p) <= 4 * chance + 1e-9, `${s.name} step ${i}: p ${t.p} is not within chance of ${p}`); });
+  }
+  assert.ok(rows >= 200 && steps >= 20, `${rows} numbers and ${steps} steps were compared`);
 });
 
 test('rates that lie exactly on a line', async () => {

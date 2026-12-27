@@ -15,7 +15,10 @@ import pandas as pd
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from trend_charts import Series, average, choose_by_shuffling, compare_trends, describe, fit_trends, room_for, score, search, usual_most  # noqa: E402
+from trend_charts import Series, average, choose_by_shuffling, compare_averages, compare_groups, compare_trends, describe, estimates, fit_trends, room_for, score, search, usual_most  # noqa: E402
+
+# The numbers of the model estimates, in the order in which the page is checked against them
+ESTIMATES = [f"{a}{b}" for a in ("intercept", "slope", "change") for b in ("", "_se", "_t", "_p")] + ["covariance"]
 
 
 def series():
@@ -49,7 +52,8 @@ def cases():
         for m in models:
             t = describe(s, m)[0]
             means = [average(t), average(t, years[-1] - 4)]
-            answer["models"].append({"segments": t[["from", "to", "apc", "low", "high", "p"]].to_numpy().tolist(), "averages": [list(a.values()) for a in means]})
+            answer["models"].append({"segments": t[["from", "to", "apc", "low", "high", "p"]].to_numpy().tolist(), "averages": [[a[c] for c in ("from", "to", "aapc", "low", "high", "p")] for a in means],
+                                     "estimates": estimates(s, m)[ESTIMATES].to_numpy().tolist()})
         if i % 5 == 1 and most:
             k, tests = choose_by_shuffling(s, models, ends=least, between=least, draws=999)
             answer["shuffle"] = {"k": k, "tests": [[t["few"], t["many"], t["p"], t["draws"]] for t in tests]}
@@ -62,13 +66,18 @@ OPTIONS = [
     {"scale": "linear"}, {"phi": 0.2}, {"phi": "estimate"}, {"jump": 0.5}, {"jump": 0.6, "ratio": 0.97, "spread": 0.004}, {"finer": 1}, {"finer": 3, "phi": 0.1},
     {"choose": "mbic"}, {"choose": "data"}, {"choose": "bic3", "jump": 0.4, "phi": 0.15}, {"intervals": "resampled", "draws": 501}, {"intervals": "resampled", "draws": 301, "jump": 0.5},
     {"scale": "linear", "intervals": "resampled", "draws": 301, "choose": 2}, {"choose": "shuffle", "jump": 0.5, "draws": 499}, {"finer": 1, "jump": 0.5, "choose": 1}, {"choose": "bic", "worth": 3.0},
+    {"level": 0.9}, {"level": 0.99, "intervals": "resampled", "resamples": 301}, {"fewest": 1}, {"fewest": 1, "choose": "shuffle", "draws": 499}, {"ends": 3, "between": 2}, {"ends": 2, "between": 4, "choose": "bic"},
+    {"choose": "shuffle", "alpha": 0.2, "seed": 99, "draws": 499}, {"level": 0.8, "jump": 0.5}, {"fewest": 2, "choose": "data"}, {"level": 0.9, "scale": "linear", "phi": 0.2},
+    {"intervals": "resampled", "resamples": 301, "reseed": 4321}, {"intervals": "resampled", "resamples": 201, "reseed": 77, "choose": 1, "level": 0.9},
+    {"choose": "shuffle", "draws": 999, "early": True}, {"choose": "shuffle", "draws": 499, "early": True, "fewest": 1, "alpha": 0.1},
 ]
 
 
 def options():
     made, all_series = [], [q for q in series() if len(q[0]) >= 12]
-    for i, (years, rates, errors) in enumerate(all_series[j] for j in range(0, len(all_series), 2)):
-        o, n = dict(OPTIONS[i % len(OPTIONS)]), len(years)
+
+    def add(years, rates, errors, o):
+        n = len(years)
         if "jump" in o:  # a share of the way through the years
             o["jump"] = int(years[int(o["jump"] * n)])
         if errors is None:
@@ -76,13 +85,26 @@ def options():
         o["most"] = min(3, max(0, min(room_for(n, 2, 2), (n - 4) // 3)))
         o["ranges"] = [[int(years[2]), int(years[-2])]]
         t = fit_trends(pd.DataFrame({"year": years, "rate": rates, **({} if errors is None else {"se": errors})}), periods=o["ranges"], ratio_se=o.get("spread", 0.0),
-                       **{k: v for k, v in o.items() if k not in ("ranges", "spread")})
+                       resample_seed=o.get("reseed", 10000), stop_early=o.get("early", False), **{k: v for k, v in o.items() if k not in ("ranges", "spread", "reseed", "early")})
         columns = ["from", "to", "apc", "low", "high", "p"]
         answer = {"segments": t.segments[columns].to_numpy().tolist(), "averages": t.averages[["from", "to", "aapc", "low", "high", "p"]].to_numpy().tolist(),
-                  "places": t.joinpoints[["year", "low", "high"]].to_numpy().tolist(), "trend": t.yearly.trend.tolist()}
+                  "places": t.joinpoints[["year", "low", "high"]].to_numpy().tolist(), "trend": t.yearly.trend.tolist(),
+                  "estimates": t.estimates[ESTIMATES].to_numpy().tolist(), "check": t.checks[["lag1", "limit", "flagged", "joinpoints_if_correlated"]].iloc[0].astype(float).tolist(),
+                  "choices": [] if t.choices.empty else t.choices.joinpoints.tolist(), "chosen": int(t.models.joinpoints[t.models.chosen].iloc[0]),
+                  "tests": [] if t.tests is None or t.tests.empty else t.tests[["few", "many", "p", "level", "draws"]].to_numpy(float).tolist()}
         if o.get("jump") and not o.get("ratio"):
             answer["jump"] = t.jumps[["at", "ratio", "low", "high", "p"]].iloc[0].tolist()
         made.append({"years": years.tolist(), "rates": rates.tolist(), "errors": None if errors is None else errors.tolist(), "options": o, "answer": answer})
+
+    for i, (years, rates, errors) in enumerate(all_series[j] for j in range(0, len(all_series), 2)):
+        add(years, rates, errors, dict(OPTIONS[i % len(OPTIONS)]))
+    # Rates whose chance errors carry over from one year to the next, which the check has to notice
+    rng, years = np.random.default_rng(7), np.arange(1985, 2020)
+    for o in ({}, {"choose": "bic3"}, {"choose": "data", "fewest": 1}):
+        error = np.zeros(len(years))
+        for i in range(1, len(error)):
+            error[i] = 0.85 * error[i - 1] + rng.normal(0, 0.03)
+        add(years, np.exp(3 - 0.01 * (years - 1985) + error).round(6), None, dict(o))
     return made
 
 
@@ -96,30 +118,46 @@ def pairs():
     return made
 
 
+def groups():
+    """Every pair of the groups in the sample data from NCI: the tests with their numbers of joinpoints, and whether the average changes differ."""
+    data, made = pd.read_csv(HERE / "nci_sex_1975_2009.csv"), []
+    for o in ({"choose": "wbic"}, {"choose": "bic3", "most": 3, "least": 3}, {"choose": "shuffle", "most": 2, "alpha": 0.1}, {"choose": 1}, {"choose": "data", "fewest": 1, "most": 4},
+              {"choose": "shuffle", "most": 2, "alpha": 0.01, "selectAlpha": 0.2, "selectDraws": 199}):
+        # selectAlpha and selectDraws belong to the permutation tests that choose the joinpoints, alpha and draws to the comparison
+        mine = {k: v for k, v in o.items() if not k.startswith("select")}
+        t = compare_groups(data, "sex", draws=299, select_alpha=o.get("selectAlpha"), select_draws=o.get("selectDraws"), **mine)
+        fitted = fit_trends(data, by="sex", recent=10, level=0.9, **{**mine, "draws": o.get("selectDraws", 299), **({"alpha": o["selectAlpha"]} if "selectAlpha" in o else {})})
+        apart = compare_averages(fitted)
+        made.append({"options": o, "answer": {"tests": [[r.alone_first, r.alone_second, r.together, r.k, *r.joinpoints, r.f, r.p, float(r.different)] for r in t.itertuples()],
+                                               "averages": apart[["from", "to", "first_change", "second_change", "difference", "low", "high", "z", "p"]].to_numpy().tolist()}})
+    return made
+
+
 def tidy(x):
     """Plain numbers with ten digits, so that the saved file stays small."""
     if isinstance(x, dict):
         return {k: tidy(v) for k, v in x.items()}
     if isinstance(x, (list, tuple)):
         return [tidy(v) for v in x]
-    return float(f"{x:.10g}")
+    return None if x != x else float(f"{x:.10g}")
 
 
 def flat(x):
     """Every number in an answer, in one list."""
     if isinstance(x, (dict, list)):
         return [v for part in (x.values() if isinstance(x, dict) else x) for v in flat(part)]
-    return [x]
+    return [float("nan") if x is None else x]
 
 
 if __name__ == "__main__":
     good = True
-    for name, make in (("cases", cases), ("options", options), ("pairs", pairs)):
+    for name, make in (("cases", cases), ("options", options), ("pairs", pairs), ("groups", groups)):
         file = HERE / f"{name}.json"
         new = json.loads(json.dumps([{**c, "answer": tidy(c["answer"])} for c in make()]))
         if "--check" not in sys.argv:
             file.write_text("[\n" + ",\n".join(json.dumps(c) for c in new) + "\n]\n")
         else:
-            old = json.loads(file.read_text())
-            good &= len(old) == len(new) and all({**a, "answer": 0} == {**b, "answer": 0} and np.allclose(flat(a["answer"]), flat(b["answer"]), rtol=1e-7, atol=1e-12) for a, b in zip(old, new))
+            old = json.loads(file.read_text()) if file.exists() else []
+            good &= len(old) == len(new) and all({**a, "answer": 0} == {**b, "answer": 0} and len(flat(a["answer"])) == len(flat(b["answer"]))
+                                                 and np.allclose(flat(a["answer"]), flat(b["answer"]), rtol=1e-7, atol=1e-12, equal_nan=True) for a, b in zip(old, new))
     sys.exit(0 if good else "The saved answers no longer match trend_charts.py. Run make_cases.py and then fix trends.js.")

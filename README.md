@@ -118,10 +118,11 @@ Everything is in `trend-charts/`.
 | `read.js` | reads tables of rates and the files that Joinpoint exports |
 | `save.js` | turns the drawing into PNG and SVG files |
 | `page.js` | everything people see and press |
+| `more.js` | the tables of models and estimates, the table of pairs of groups, and the settings written as Python code |
 | `words.js` | every sentence that the page makes itself, in English and in Spanish |
 | `example.js` | the rates that the page starts with, from NCI's sample data |
 | `charts.css` | how the page looks |
-| `tests/` | NCI's published answers, answers from the Python version, tables in many layouts, and figures in every size |
+| `tests/` | NCI's published answers and exported tables, answers from the Python version, tables in many layouts, and figures in every size |
 
 These tests also run each time the site is published. To run them on your computer, use `node --test trend-charts/tests/*.test.mjs`.
 
