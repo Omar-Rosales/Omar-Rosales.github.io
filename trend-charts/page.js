@@ -7,7 +7,7 @@ import { readFiles } from './read.js';
 import { detail, fileName, handOver, toCsv, toPng, toSvg } from './save.js';
 import { EXAMPLE } from './example.js';
 import { listed, stepName, t } from './words.js';
-import { estimateRows, modelRows, pairRows, pythonCode, showMore, showPairs } from './more.js';
+import { estimateRows, jumpRows, modelRows, pairRows, pythonCode, showMore, showPairs } from './more.js';
 import { name, time, useTime } from './time.js';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -28,7 +28,7 @@ function leftOut() {
 const number = id => { const v = parseFloat(value(id).replace(',', '.')); return v > 0 ? v : undefined; };
 function special() {
   const scale = value('f-scale'), typed = scale === 'log' ? time().periods(value('f-jump')) : [], jump = typed.length === 1 ? typed[0][0] : undefined, ratio = jump !== undefined && number('f-ratio'), phi = value('f-phi');
-  return { scale, ...time().size !== 1 ? { spacing: time().size } : {}, finer: +value('f-finer'), intervals: value('f-intervals'), ...number('f-worth') ? { worth: number('f-worth') } : {}, ...phi !== '0' ? { phi: phi === 'estimate' ? phi : +phi } : {}, ...jump !== undefined ? { jump } : {}, ...ratio ? { ratio, spread: number('f-spread') ?? 0 } : {}, ...rulesNow() };
+  return { scale, ...time().size !== 1 ? { spacing: time().size } : {}, finer: +value('f-finer'), intervals: value('f-intervals'), ...number('f-worth') ? { worth: number('f-worth') } : {}, ...phi !== '0' ? { phi: phi === 'estimate' ? phi : +phi } : {}, ...jump !== undefined ? { jump } : {}, ...ratio ? { ratio, spread: number('f-spread') ?? 0 } : {}, ...jump !== undefined && !ratio && value('f-jump-as') === 'program' ? { jumpAs: 'program' } : {}, ...rulesNow() };
 }
 // The settings that NCI's program keeps on its Method and Parameters tab and in its preferences. They only count where they apply.
 const fixedNow = () => !(value('f-choose') in t.rules);
@@ -70,7 +70,7 @@ async function work(g, pause) {
   const f = fitted.get(key);
   // What counts as significant follows the level of the intervals
   if (f.level !== .95) for (const q of f.segments) q.sure = q.p < 1 - f.level + 1e-12;
-  Object.assign(r, { series, weighted, k: f.k, most: f.most, segments: f.segments, averages: [f.overall, ...f.ranges ?? []], places: f.places, jump: f.jump, phi: f.phi, fits: f.fits, tests: f.tests, estimates: f.estimates, choices: f.choices, check: f.check, parameters: extra.jump !== undefined && !extra.ratio ? 3 : 2 });
+  Object.assign(r, { series, weighted, k: f.k, most: f.most, segments: f.segments, averages: [f.overall, ...f.ranges ?? []], places: f.places, jump: f.jump, phi: f.phi, fits: f.fits, tests: f.tests, estimates: f.estimates, choices: f.choices, check: f.check, parameters: extra.jump !== undefined && !extra.ratio && !extra.jumpAs ? 3 : 2 });
   if (f.most < (method in t.rules ? most : choose)) r.capped = f.most;
   if (method in t.rules && f.fits.length > 1) r.close = closeCall(f, method, n);
   else if (!(method in t.rules) && +method > room) r.short = room;
@@ -244,7 +244,7 @@ $('#pairscsv').onclick = e => give(e.target, named(t.pairsFile), toCsv(pairRows(
 function more() {
   const good = results.filter(r => r.fits), method = value('f-choose'), extra = good.length ? special() : {};
   $('#morebox').hidden = $('#codebox').hidden = !good.length; if (!good.length) return;
-  showMore($('#more'), longTable ? good : good.slice(0, MANY), shuffles());
+  showMore($('#more'), longTable ? good : good.slice(0, MANY), shuffles()); $('#jumpcsv').hidden = !good.some(r => r.jump && !r.jump.known);
   // The comparison of groups in the Python code would take hours for long series, so the code leaves it out then
   const longPairs = good.length > 1 && !extra.finer && pairWork(Math.max(...good.map(r => r.series.years.length)), Math.max(...good.map(r => r.k)), +value('f-least'), +value('f-between'), pairDraws()) > PAIR_LIMIT;
   $('#code').textContent = pythonCode({ ...extra, longPairs, time: time(), first: good[0].points[0].year, out: [...leftOut()].sort((a, b) => a - b), choose: method in t.rules ? method : +method, most: value('f-most') === '' ? undefined : +value('f-most'), ends: +value('f-least'), between: +value('f-between'),
@@ -307,6 +307,7 @@ const worded = () => time().dated || time().span;
 $('#yearly').onclick = e => { const both = worded(), [group, when, ...rest] = t.yearly; give(e.target, named(t.yearlyFile), toCsv([[group, when, ...both ? [t.timeHead] : [], ...rest], ...results.filter(r => !r.problem).flatMap(r => r.points.map(p => [r.name, ...both ? [name(p.year)] : [], p.year, p.rate, p.se > 0 ? p.se : '', +rateAt(r.segments, p.year, r.jump).toPrecision(8), p.out ? t.yes : '']))])); };
 $('#modelscsv').onclick = e => give(e.target, named(t.modelsFile), toCsv(modelRows(results)));
 $('#estimatescsv').onclick = e => give(e.target, named(t.estimatesFile), toCsv(estimateRows(results)));
+$('#jumpcsv').onclick = e => give(e.target, named(t.jumpFile), toCsv(jumpRows(results)));
 $('#copycode').onclick = e => copy(e.target, $('#code').textContent);
 $('#copycaption').onclick = e => copy(e.target, $('#caption').textContent);
 $('#copymethods').onclick = e => copy(e.target, $('#methods').textContent);
@@ -327,7 +328,7 @@ $('#allnone').addEventListener('click', e => { const b = e.target.closest('butto
 
 // ---- putting numbers in ----
 
-const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'd-step-name', 'f-intervals', 'f-level', 'f-level-places', 'f-level-means', 'f-level-jump', 'f-resamples', 'f-reseed', 'f-reseed-each', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-phi', 'f-finer', 'f-worth', 's-size', 'd-kind', 'd-per', 'd-standard', 'd-step', 'd-pace', 'd-shift'];
+const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'd-step-name', 'f-intervals', 'f-level', 'f-level-places', 'f-level-means', 'f-level-jump', 'f-resamples', 'f-reseed', 'f-reseed-each', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-jump-as', 'f-phi', 'f-finer', 'f-worth', 's-size', 'd-kind', 'd-per', 'd-standard', 'd-step', 'd-pace', 'd-shift'];
 const snapshot = () => JSON.stringify({ data, files: lastFiles, controls: Object.fromEntries(CONTROLS.map(id => [id, value(id)])), timeline: $('#l-timeline').checked });
 function restore(text) {
   const s = JSON.parse(text, (k, v) => v === null ? NaN : v); // JSON writes a missing number as null

@@ -69,16 +69,20 @@ class Series:
     jump    the first year that was counted in a new way. The size of the jump is estimated
     ratio   how many the new way counts for each one that the old way did, if that is known. spread is its standard error
     finer   how many places between two years a joinpoint can have. With 0 it is always on a year
+    jump_as "program" to compute everything around an estimated jump as NCI's program does. It fits the jump with the trend,
+            but leaves it out of the standard errors of the trend, of the weighted BIC, of the count of parameters and of the
+            residuals that the permutation test shuffles. Without it, the jump counts everywhere, as its paper describes
     """
 
-    def __init__(self, years, rates, errors=None, scale="log", phi=0.0, jump=None, ratio=None, spread=0.0, finer=0, spacing=1.0):
+    def __init__(self, years, rates, errors=None, scale="log", phi=0.0, jump=None, ratio=None, spread=0.0, finer=0, spacing=1.0, jump_as=None):
         self.x, rates = np.asarray(years, float), np.asarray(rates, float)
         self.n, self.mid, self.linear = len(self.x), self.x.mean(), scale == "linear"
         self.phi, self.jump, self.ratio, self.finer = phi, jump, ratio, finer
         errors = None if errors is None else np.asarray(errors, float)
         if ratio is not None:
             old = self.x < jump
-            errors = None if errors is None else np.where(old, np.hypot(errors * ratio, rates * spread), errors)
+            # The error of a rate times a ratio that has an error of its own. The last part is tiny, and NCI's program has it too.
+            errors = None if errors is None else np.where(old, np.sqrt((errors * ratio) ** 2 + (rates * spread) ** 2 + (errors * spread) ** 2), errors)
             rates = np.where(old, rates * ratio, rates)
         self.root = np.ones(self.n) if errors is None else 1 / errors if self.linear else rates / errors
         # Errors that carry over from year to year are taken apart first, so that the rest can treat them as independent
@@ -89,6 +93,10 @@ class Series:
             columns.append((self.x >= jump).astype(float))
         self.fixed = self.weigh(np.column_stack(columns))
         self.parameters = len(columns)
+        # What the numbers around the fit count as the model: everything, or only the line where the jump is left out of them
+        self.program = jump_as == "program" and len(columns) > 2
+        self.aux = self.fixed[:, :2] if self.program else self.fixed
+        self.counted = self.aux.shape[1]
         self.basis = np.linalg.qr(self.fixed)[0]
         # Rates that lie exactly on a line leave only rounding errors. Whatever is smaller than this counts as nothing left.
         self.floor = 1e-20 * float(((self.root * rates if self.linear else self.root) ** 2).sum())
@@ -503,7 +511,7 @@ def _near(s, joins, i):
     """The two segments around a joinpoint on their own, and what a straight line through both explains."""
     edges = (-1, *joins, s.n - 1)
     part = s.rows(slice(floor(edges[i]) + 1, floor(edges[i + 2]) + 1))
-    return part, _span(s.fixed[part])
+    return part, _span(getattr(s, "aux", s.fixed)[part])
 
 
 def bend(s, joins):
@@ -520,7 +528,7 @@ def bend(s, joins):
 
 def score(s, models):
     """BIC, the stricter BIC3, the weighted BIC between them and the modified BIC. The lowest score wins."""
-    n, p, rows = len(s.z), s.parameters, []
+    n, p, rows = len(s.z), getattr(s, "counted", s.parameters), []
     cost = log(n) / n
     for m in models:
         base, weight = log(m.sse / n), bend(s, m.joins) if m.k else 0.0
@@ -537,7 +545,7 @@ def choose_by_data(s, models):
     """BIC finds small changes and BIC3 avoids false ones. Where they disagree, the data decide which of the two to trust."""
     scores, largest = score(s, models), models[-1]
     a, b = models[int(scores.bic.idxmin())], models[int(scores.bic3.idxmin())]
-    scatter = largest.sse / (len(s.z) - s.parameters - 2 * largest.k)
+    scatter = largest.sse / (len(s.z) - getattr(s, "counted", s.parameters) - 2 * largest.k)
 
     def plainness(m):
         """How plainly the weakest joinpoint shows, measured against the scatter around the largest model."""
@@ -618,7 +626,9 @@ def shuffle_test(s, small, big, ends=2, between=2, draws=4499, seed=7160, level=
     With a level above 0 it stops as soon as the test can no longer be significant, which is faster and leaves the
     decision unchanged, but the p then rests on fewer draws. With rule="bvalue" it stops by the B-value rule instead.
     Without either, the choice of joinpoints uses every draw."""
-    y = s.strip((s.z - small.rest)[:, None] + small.rest[shuffles(len(s.z), draws, seed)])
+    # NCI's program shuffles what is left after the trend alone, so the jump is still in it
+    rest = small.rest + small.jump * s.fixed[:, 2] if getattr(s, "program", False) and small.jump is not None else small.rest
+    y = s.strip((s.z - rest)[:, None] + rest[shuffles(len(s.z), draws, seed)])
     g, most = Grid(s, big.k, ends, between), {small.k: np.zeros(draws), big.k: np.zeros(draws)}
 
     def take(path, start, now):
@@ -670,21 +680,36 @@ def percent(slope):
 
 
 def _apart(s, model):
-    """Standard errors of the slopes as in Joinpoint, from separate lines for each segment, without the points
-    that sit on the joinpoints."""
-    edges, sse, df, spread = (-1, *model.joins, s.n), 0.0, 0, []
+    """Standard errors of the slopes as in Joinpoint, from separate lines for each segment, without the points that sit
+    on the joinpoints. With a jump whose size is estimated, the segment that holds the jump has it in its line, as the
+    paper of the jump model says (Chen and others 2020), and the error of the jump comes from that line too. NCI's program
+    takes the errors of the slopes from lines without the jump instead, and with jump_as="program" so does this.
+    Returns the errors, their degrees of freedom, and the error of the jump with its degrees of freedom (or None)."""
+    edges, leap, room = (-1, *model.joins, s.n), s.parameters > 2, 0.0
+    plain, full = {"sse": 0.0, "df": 0, "spread": []}, {"sse": 0.0, "df": 0, "spread": []}
     for a, b in zip(edges, edges[1:]):
         part = slice(floor(a) + 1, ceil(b))
-        y, line, q = s.z[part], s.fixed[part, 1], _span(np.delete(s.fixed[part], 1, axis=1))
-        r = line - q @ (q.T @ line)
-        size = r @ r if len(y) > 1 and r @ r > 1e-12 * (line @ line) else 0.0
-        used = q.shape[1] + 1
-        if size:
-            q = np.column_stack([q, r / np.sqrt(size)])
-        sse, df = sse + ((y - q @ (q.T @ y)) ** 2).sum(), df + len(y) - min(used, len(y))
-        spread.append(size)
+        y, line = s.z[part], s.fixed[part, 1]
+        for into, columns in ((plain, s.fixed[part, :1]), (full, np.delete(s.fixed[part], 1, axis=1))) if leap else ((plain, s.fixed[part, :1]),):
+            q = _span(columns)
+            r = line - q @ (q.T @ line)
+            size = r @ r if len(y) > 1 and r @ r > 1e-12 * (line @ line) else 0.0
+            used = q.shape[1] + 1
+            if size:
+                q = np.column_stack([q, r / np.sqrt(size)])
+            into["sse"], into["df"] = into["sse"] + ((y - q @ (q.T @ y)) ** 2).sum(), into["df"] + len(y) - min(used, len(y))
+            into["spread"].append(size)
+        if leap:
+            # What this segment knows about the jump beyond its own line. Only the segment that the jump falls into knows anything.
+            q, v = _span(s.fixed[part, :2]) if len(y) > 1 else _span(s.fixed[part, :1]), s.fixed[part, 2]
+            left = v - q @ (q.T @ v)
+            if left @ left > 1e-12 * (v @ v):
+                room = left @ left
+    use, last = full if leap and not s.program else plain, full if leap else plain
     with np.errstate(divide="ignore", invalid="ignore"):
-        return np.sqrt(max(s.floor, sse) / df / np.array(spread)) if df else np.full(len(spread), np.nan), df
+        errors = np.sqrt(max(s.floor, use["sse"]) / use["df"] / np.array(use["spread"])) if use["df"] else np.full(len(use["spread"]), np.nan)
+    jump = (np.sqrt(max(s.floor, last["sse"]) / last["df"] / room), last["df"]) if room and last["df"] > 0 else None
+    return errors, use["df"], jump
 
 
 def _at_once(s, model):
@@ -698,19 +723,29 @@ def _at_once(s, model):
 
 def _errors(s, model):
     """The standard errors of the slopes, their degrees of freedom, how they go together (None if they do not), and
-    the numbers of the whole model at once where those were needed."""
-    on_years = all(j % 1 == 0 for j in model.joins)
+    the standard error of the jump with its degrees of freedom (None without an estimated jump)."""
+    on_years, leap = all(j % 1 == 0 for j in model.joins), s.parameters > 2
     one = _apart(s, model) if not s.phi or on_years else None
-    whole = _at_once(s, model) if one is None or s.parameters > 2 else None
-    if one is not None and (s.parameters == 2 or (one[1] > 0 and np.isfinite(one[0]).all())):
-        return one[0], one[1], None, whole
-    return whole[0], whole[1], whole[2], whole
+    whole = _at_once(s, model) if one is None or leap else None
+    jump = None
+    if leap:
+        # From the lines where one of them holds the jump. Where a joinpoint sits right beside the jump, no line does, and the error
+        # comes from the whole model at once. NCI's program then divides by the degrees of freedom that it counts without the jump.
+        if one is not None and one[2] is not None:
+            jump = one[2]
+        elif s.program:
+            jump = (whole[3] * np.sqrt(whole[1] / (s.n - 2 - 2 * model.k)), one[1] if one is not None and one[1] > 0 else whole[1])
+        else:
+            jump = (whole[3], whole[1])
+    if one is not None and (not leap or s.program or (one[1] > 0 and np.isfinite(one[0]).all())):
+        return one[0], one[1], None, jump
+    return whole[0], whole[1], whole[2], jump
 
 
 def describe(s, model, level=0.95, jump_level=None):
     """Change per year in each segment, with its interval. Returns the table of the segments, how the errors of their
     slopes go together (None if they do not), and what is known about the jump."""
-    se, df, links, whole = _errors(s, model)
+    se, df, links, leap = _errors(s, model)
     slopes, per = np.cumsum(model.b[1:]), (lambda v: v) if s.linear else percent
     turns, limit = np.r_[s.x[0], s.at(list(model.joins)), s.x[-1]], stats.t.ppf((1 + level) / 2, df)
     # With a known ratio the model is in the new way of counting, and the heights go back to the old one
@@ -723,8 +758,13 @@ def describe(s, model, level=0.95, jump_level=None):
         i = int(np.argmax(s.x >= s.jump))
         jump = {"at": (s.x[i - 1] + s.x[i]) / 2, "first": s.x[i], "ratio": s.ratio, "low": np.nan, "high": np.nan, "p": np.nan}
         if s.ratio is None:
-            far, size, wide = stats.t.ppf((1 + (jump_level or level)) / 2, whole[1]), model.jump, whole[3]
-            jump |= {"ratio": np.exp(size), "low": np.exp(size - far * wide), "high": np.exp(size + far * wide), "p": 2 * stats.t.sf(abs(size / wide), whole[1])}
+            # The interval of the ratio comes from the interval of its logarithm, so it agrees with the test. NCI's program also
+            # shows an interval that is the same distance to both sides of the ratio, which is ratio_low and ratio_high here.
+            size, (wide, free) = model.jump, leap
+            far, ratio = stats.t.ppf((1 + (jump_level or level)) / 2, free), np.exp(size)
+            jump |= {"ratio": ratio, "low": np.exp(size - far * wide), "high": np.exp(size + far * wide), "p": 2 * stats.t.sf(abs(size / wide), free),
+                     "value": size, "value_se": wide, "df": free, "ratio_se": ratio * wide, "ratio_low": ratio - far * ratio * wide,
+                     "ratio_high": ratio + far * ratio * wide, "ratio_p": 2 * stats.t.sf(abs((ratio - 1) / (ratio * wide)), free)}
     return table, links, jump
 
 
@@ -735,20 +775,27 @@ def estimates(s, model):
     lines for each segment, so do those of the intercepts, and the error of a change is the root of the summed squares
     of the errors of its two slopes, as in Joinpoint. covariance is that of a segment's intercept with its slope."""
     k, joins = model.k, s.at(list(model.joins))
-    se, df, links, whole = _errors(s, model)
+    se, df, links, _ = _errors(s, model)
     slopes, changes = np.cumsum(model.b[1:]), np.r_[np.nan, model.b[2:]]
     heights = model.b[0] - model.b[1] * s.mid - np.r_[0.0, np.cumsum(model.b[2:] * joins)]
     wide, change_se, together = np.full(k + 1, np.nan), np.full(k + 1, np.nan), np.full(k + 1, np.nan)
-    if links is None and s.parameters == 2:
-        edges = (-1, *model.joins, s.n)
+    if links is None:
+        # The same lines as for the slopes: one for each segment, with the jump in the segment that holds it unless it is left out
+        edges, width = (-1, *model.joins, s.n), 2 if s.program else s.parameters
         for i, (a, b) in enumerate(zip(edges, edges[1:])):
-            d = s.fixed[slice(floor(a) + 1, ceil(b)), :2]
-            g = d.T @ d
-            if len(d) > 1 and np.linalg.det(g) > 1e-12 * g[0, 0] * g[1, 1]:
-                size = g[1, 1] - g[0, 1] ** 2 / g[0, 0]                # what the years of the segment say beyond its level
-                v = np.linalg.inv(g) * se[i] ** 2 * size               # se squared times size is the scatter of all segments
-                wide[i] = np.sqrt(v[0, 0] - 2 * s.mid * v[0, 1] + s.mid ** 2 * v[1, 1])
-                together[i] = v[0, 1] - s.mid * v[1, 1]
+            d = s.fixed[slice(floor(a) + 1, ceil(b)), :width]
+            if len(d) < 2:
+                continue
+            keep = [0, 1] + [j for j in range(2, width) if (lambda v, q: (v - q @ (q.T @ v)) @ (v - q @ (q.T @ v)) > 1e-12 * (v @ v))(d[:, j], _span(d[:, :1]))]
+            d = d[:, keep]
+            others = _span(np.delete(d, 1, axis=1))
+            slope = d[:, 1] - others @ (others.T @ d[:, 1])
+            size = slope @ slope                                       # what the years of the segment say beyond its level and the jump
+            if not size > 1e-12 * (d[:, 1] @ d[:, 1]):
+                continue
+            v = np.linalg.inv(d.T @ d) * se[i] ** 2 * size             # se squared times size is the scatter of all segments
+            wide[i] = np.sqrt(v[0, 0] - 2 * s.mid * v[0, 1] + s.mid ** 2 * v[1, 1])
+            together[i] = v[0, 1] - s.mid * v[1, 1]
         change_se[1:] = np.hypot(se[1:], se[:-1])
     else:
         r = np.linalg.inv(np.linalg.qr(np.column_stack([s.fixed[:, :2], s.hinges(model.joins), s.fixed[:, 2:]]))[1])
@@ -937,7 +984,7 @@ class Trends:
     averages: pd.DataFrame    # group, from, to, aapc, low, high, p
     yearly: pd.DataFrame      # group, year, rate, se, trend, left_out
     joinpoints: pd.DataFrame = None   # group, year, low, high
-    jumps: pd.DataFrame = None        # group, at, first, ratio, low, high, p, if the counting changed
+    jumps: pd.DataFrame = None        # group, at, first, ratio, low, high, p, if the counting changed. With an estimated jump also value (its logarithm), value_se, df, and the ratio's error and interval by the delta method, as NCI's program shows them
     scale: str = "log"                # with "linear", the changes are in the rate itself
     correlations: dict = None         # with phi="estimate", the correlation that was found for each group. It is nearly always 0
     models: pd.DataFrame = None       # group, joinpoints, observations, parameters, df, sse, mse, bic, bic3, weight, wbic, mbic, chosen
@@ -1331,7 +1378,7 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
                recent=None, periods=(), alpha=0.05, seed=7160, scale="log", intervals="parametric", phi=0.0,
                jump=None, ratio=None, ratio_se=0.0, finer=0, worth=0.0, draws=None, ends=None, between=None,
                fewest=0, level=0.95, resamples=None, resample_seed=10000, stop_early=False, spacing=1.0,
-               joinpoint_level=None, average_level=None, jump_level=None, resample_seed_varies=False):
+               joinpoint_level=None, average_level=None, jump_level=None, resample_seed_varies=False, jump_as=None):
     """Fits the trends of every group in a table and returns them as Trends.
 
     by         the column, or columns, that name the groups
@@ -1358,6 +1405,10 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
     jump       the first year that was counted in a new way, such as 1999 for causes of death under ICD-10
     ratio      how many the new way counts for each one that the old way did, with its standard error in ratio_se.
                Without it, the size of the jump is estimated
+    jump_as    "program" computes everything around an estimated jump as NCI's program does: the jump is fitted with the
+               trend, but left out of the standard errors of the trend, of the weighted BIC, of the count of parameters and
+               of the residuals that the permutation test shuffles. Without it the jump counts everywhere, as the paper of
+               the jump model describes (Chen and others 2020), so intervals and the permutation test can differ from the program's
     finer      how many places between two years a joinpoint can have. With 0 it is always on a year
     A series that is too long for trying every set of joinpoints, such as ten years of months, is built from one
     joinpoint to the next instead, which finds the same joinpoints. The permutation test, resampled intervals, a jump
@@ -1409,7 +1460,7 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
             raise ValueError(f"{name} needs at least 2 years before {jump} and 2 from then on.")
 
         weighted = se in use and (use[se] > 0).all()
-        model = lambda phi: Series(use[year], use[rate], use[se] if weighted else None, scale, phi, jump, ratio, ratio_se, finer, spacing)
+        model = lambda phi: Series(use[year], use[rate], use[se] if weighted else None, scale, phi, jump, ratio, ratio_se, finer, spacing, jump_as)
         s = model(0.0 if phi == "estimate" else phi)
         room = max(0, min(room_for(n, **rule), (n - s.parameters - 1) // 3))
         limit = min(room, choose if fixed else usual_most(n) if most is None else most)
@@ -1445,12 +1496,12 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
             "year": rows[year], "rate": rows[rate], "se": rows[se] if se in rows else np.nan,
             "trend": trend_at(segments, rows[year], gap, linear), "left_out": rows[year].isin(leave_out),
         })
-        parts.append((name, segments, averages, yearly, places, pd.DataFrame([gap] if gap else [], columns=["at", "first", "ratio", "low", "high", "p"])))
+        parts.append((name, segments, averages, yearly, places, pd.DataFrame([gap] if gap else [], columns=["at", "first", "ratio", "low", "high", "p", "value", "value_se", "df", "ratio_se", "ratio_low", "ratio_high", "ratio_p"])))
 
         # The tables of Joinpoint's other tabs, and two that it does not have
         scores, size = score(s, models), len(s.z)
         scores.insert(1, "observations", size)
-        scores.insert(2, "parameters", 2 * scores.joinpoints + s.parameters)
+        scores.insert(2, "parameters", 2 * scores.joinpoints + s.counted)
         scores.insert(3, "df", size - scores.parameters)
         scores.insert(5, "mse", scores.sse / scores.df)
         more["models"].append(scores.assign(chosen=scores.joinpoints == k, group=name))

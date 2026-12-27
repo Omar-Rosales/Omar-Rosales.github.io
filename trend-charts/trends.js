@@ -72,13 +72,17 @@ const hinge = (x, at) => x.map(v => Math.max(0, v - at));
 // phi     how much of one year's chance error is still there a year later, from 0 to 1
 // jump    the first year that was counted in a new way. The size of the jump is estimated
 // ratio   how many the new way counts for each one that the old way did, when it is known, and spread, its standard error
+// jumpAs  "program" to compute everything around an estimated jump as NCI's program does. It fits the jump with the trend, but
+//         leaves it out of the standard errors of the trend, of the weighted BIC, of the count of parameters and of the
+//         residuals that the permutation test shuffles. Without it, the jump counts everywhere, as its paper describes.
 // finer   how many places between two years a joinpoint can have. With 0 it is always on a year
 // spacing how far apart two neighboring points in time are. 1 for years, and 1 / 12 for months that are counted in years.
 //         phi is the share that is still there one such step later
-export function prepare(years, rates, errors, { scale = 'log', phi = 0, jump, ratio, spread = 0, finer = 0, spacing = 1 } = {}) {
+export function prepare(years, rates, errors, { scale = 'log', phi = 0, jump, ratio, spread = 0, finer = 0, spacing = 1, jumpAs } = {}) {
   const x = Float64Array.from(years), mid = x.reduce((a, b) => a + b, 0) / x.length, n = x.length, linear = scale === 'linear';
   const old = i => ratio !== undefined && x[i] < jump, rate = i => old(i) ? rates[i] * ratio : rates[i];
-  const error = i => old(i) ? Math.hypot(errors[i] * ratio, rates[i] * spread) : errors[i];
+  // The error of a rate times a ratio that has an error of its own. The last part is tiny, and NCI's program has it too.
+  const error = i => old(i) ? Math.hypot(errors[i] * ratio, rates[i] * spread, errors[i] * spread) : errors[i];
   const root = Float64Array.from(rates, (r, i) => !errors ? 1 : linear ? 1 / error(i) : rate(i) / error(i)), y = Float64Array.from(rates, (r, i) => linear ? rate(i) : Math.log(rate(i)));
   // Errors that carry over from year to year are taken apart first, so that everything below can treat them as independent
   const keep = Float64Array.from(x, (v, i) => i && phi ? phi ** ((v - x[i - 1]) / spacing) : 0);
@@ -86,11 +90,13 @@ export function prepare(years, rates, errors, { scale = 'log', phi = 0, jump, ra
   const ones = weigh(x.map(() => 1)), line = weigh(x.map(v => v - mid)), z = weigh(y), fixed = [ones, line];
   if (jump !== undefined && ratio === undefined) fixed.push(weigh(x.map(v => v >= jump ? 1 : 0)));
   const basis = []; for (const c of fixed) basis.push(unit(strip(c, basis)));
+  // What the numbers around the fit count as the model: everything, or only the line where the jump is left out of them
+  const program = jumpAs === 'program' && fixed.length > 2, aux = program ? fixed.slice(0, 2) : fixed;
   // Rates that lie exactly on a line leave only rounding errors. Whatever is smaller than this counts as nothing left.
   const floor = 1e-20 * root.reduce((t, v, i) => t + (v * (linear ? rate(i) : 1)) ** 2, 0);
   // A place between two years has a number between theirs, such as 5.5
   const at = j => { const i = Math.floor(j); return j === i ? x[i] : x[i] + (j - i) * (x[i + 1] - x[i]); };
-  return { n, x, y, z, mid, root, weigh, ones, line, fixed, basis, at, finer, linear, phi, jump, ratio, floor, hinge: j => weigh(hinge(x, at(j))), parameters: fixed.length };
+  return { n, x, y, z, mid, root, weigh, ones, line, fixed, basis, aux, program, counted: aux.length, at, finer, linear, phi, jump, ratio, floor, hinge: j => weigh(hinge(x, at(j))), parameters: fixed.length };
 }
 // The years strictly before and after a place
 const before = j => Math.ceil(j), after = j => Math.floor(j) + 1;
@@ -316,7 +322,7 @@ function bend(s, joins) {
 }
 // The two segments around a joinpoint on their own, and what a straight line through both explains
 function near(s, edges, i) {
-  const from = after(edges[i]), to = after(edges[i + 2]), take = s.half ? v => { const w = new Float64Array(2 * (to - from)); w.set(v.slice(from, to)); w.set(v.slice(s.half + from, s.half + to), to - from); return w; } : v => v.slice(from, to), basis = []; for (const c of s.fixed) { const v = strip(take(c), basis); if (dot(v, v) > 1e-12 * dot(take(c), take(c))) basis.push(unit(v)); }
+  const from = after(edges[i]), to = after(edges[i + 2]), take = s.half ? v => { const w = new Float64Array(2 * (to - from)); w.set(v.slice(from, to)); w.set(v.slice(s.half + from, s.half + to), to - from); return w; } : v => v.slice(from, to), basis = []; for (const c of s.aux ?? s.fixed) { const v = strip(take(c), basis); if (dot(v, v) > 1e-12 * dot(take(c), take(c))) basis.push(unit(v)); }
   return { take, basis };
 }
 // How plainly the weakest joinpoint of a model shows, measured against the scatter around the largest model
@@ -326,7 +332,7 @@ function plainness(s, fit, scatter) {
 }
 // BIC, the stricter BIC3, the weighted BIC that sits between them, and the modified BIC. The lowest score wins.
 export function score(s, fits) {
-  const n = s.z.length, cost = Math.log(n) / n, p = s.parameters;
+  const n = s.z.length, cost = Math.log(n) / n, p = s.counted ?? s.parameters;
   return fits.map(f => {
     const base = Math.log(f.sse / n), weight = f.k ? bend(s, f.joins) : 0, bic = base + (2 * f.k + p) * cost, basis = []; let size = 0;
     for (const c of [...s.fixed, ...f.joins.map(j => s.hinge(j))]) { const v = strip(c, basis); size += Math.log(dot(v, v)); basis.push(unit(v)); }
@@ -338,7 +344,7 @@ const least = (fits, by) => fits.reduce((a, b) => b[by] < a[by] - 1e-12 ? b : a)
 // BIC finds small changes and BIC3 avoids false ones. Where they disagree, the data decide which of the two to trust.
 export function chooseByData(s, fits) {
   const a = least(fits, 'bic'), b = least(fits, 'bic3'); if (a.k === b.k) return a.k;
-  const largest = fits.at(-1), scatter = largest.sse / (s.z.length - s.parameters - 2 * largest.k), one = plainness(s, a, scatter), two = plainness(s, b, scatter);
+  const largest = fits.at(-1), scatter = largest.sse / (s.z.length - (s.counted ?? s.parameters) - 2 * largest.k), one = plainness(s, a, scatter), two = plainness(s, b, scatter);
   return Math.max(one, two) <= 10 || Math.abs(one - two) > 200 ? a.k : b.k;
 }
 
@@ -379,7 +385,9 @@ export function bvalue(draws, level, c = B_LIMIT) {
 // rule above. Without either, every draw is used, so that each p rests on all of them.
 export async function shuffleTest(s, small, big, { ends = 2, between = 2, draws = 4499, seed = 7160, level = 0, rule, pause } = {}) {
   const g = grid(s, big.k, ends, between), { m, cross, next } = g, want = small.sse / big.sse * (1 - 1e-12), design = rule === 'bvalue' && level ? bvalue(draws, level) : null;
-  const fit = Float64Array.from(s.z, (v, i) => v - small.rest[i]), roll = dice(seed), all = s.z.length, order = Array(all);
+  // NCI's program shuffles what is left after the trend alone, so the jump is still in it
+  const rest = s.program && small.jump !== undefined ? Float64Array.from(small.rest, (v, i) => v + small.jump * s.fixed[2][i]) : small.rest;
+  const fit = Float64Array.from(s.z, (v, i) => v - rest[i]), roll = dice(seed), all = s.z.length, order = Array(all);
   let sets = 0; (function count(d, from) { if (d === big.k) { sets++; return; } for (let i = from; i < m; i++) count(d + 1, next[i]); })(0, 0);
   const block = Math.max(8, Math.min(draws, design ? 128 : 1024, Math.round(4e7 / (sets || 1))));
   // Room for the sums at every depth, made once because making it again and again takes most of the time
@@ -392,7 +400,7 @@ export async function shuffleTest(s, small, big, { ends = 2, between = 2, draws 
     for (let c = 0; c < p; c++) {
       for (let i = 0; i < all; i++) order[i] = i;
       for (let i = all - 1; i > 0; i--) { const j = Math.floor(roll() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-      const y = strip(fit.map((v, i) => v + small.rest[order[i]]), s.basis);
+      const y = strip(fit.map((v, i) => v + rest[order[i]]), s.basis);
       total[c] = dot(y, y); for (let i = 0; i < m; i++) t0[i][c] = dot(g.h[i], y);
     }
     const best = (into, gain, t, u, r, size) => { for (let q = 0; q < p; q++) { const v = t[q] - r * u[q], now = gain[q] + v * v / size; if (now > into[q]) into[q] = now; } };
@@ -448,16 +456,25 @@ export async function pick(s, fits, rule, options = {}) {
 // ---- what a model says ----
 
 // Change per year in each segment, with its interval. As in Joinpoint, the standard errors come from separate
-// lines for each segment, without the points that sit on the joinpoints.
+// lines for each segment, without the points that sit on the joinpoints. With a jump whose size is estimated, the segment
+// that holds the jump has it in its line, as the paper of the jump model says (Chen and others 2020), and the error of the jump
+// comes from that line too. NCI's program takes the errors of the slopes from lines without the jump instead. With jumpAs
+// "program" this does the same, which gives the numbers of the program.
 function apart(s, fit) {
-  const edges = [-1, ...fit.joins, s.n], spread = []; let sse = 0, df = 0;
+  const edges = [-1, ...fit.joins, s.n], leap = s.fixed.slice(2), plain = { sse: 0, df: 0, spread: [] }, full = { sse: 0, df: 0, spread: [] }; let room = 0;
   for (let i = 0; i <= fit.k; i++) {
-    const take = v => v.slice(after(edges[i]), before(edges[i + 1])), y = take(s.z), basis = [unit(take(s.ones))], line = take(s.line);
-    for (const c of s.fixed.slice(2)) { const v = take(c), r = strip(v, basis); if (dot(r, r) > 1e-12 * dot(v, v)) basis.push(unit(r)); }
-    const r = y.length > 1 ? strip(line, basis) : new Float64Array(1), size = dot(r, r), any = size > 1e-12 * dot(line, line);
-    sse += dot(strip(y, any ? [...basis, unit(r)] : basis), y); df += y.length - Math.min(basis.length + 1, y.length); spread.push(any ? size : 0);
+    const take = v => v.slice(after(edges[i]), before(edges[i + 1])), y = take(s.z), ones = unit(take(s.ones)), line = take(s.line);
+    for (const [into, extra] of leap.length ? [[plain, []], [full, leap]] : [[plain, []]]) {
+      const basis = [ones];
+      for (const c of extra) { const v = take(c), r = strip(v, basis); if (dot(r, r) > 1e-12 * dot(v, v)) basis.push(unit(r)); }
+      const r = y.length > 1 ? strip(line, basis) : new Float64Array(1), size = dot(r, r), any = size > 1e-12 * dot(line, line);
+      into.sse += dot(strip(y, any ? [...basis, unit(r)] : basis), y); into.df += y.length - Math.min(basis.length + 1, y.length); into.spread.push(any ? size : 0);
+    }
+    // What this segment knows about the jump beyond its own line. Only the segment that the jump falls into knows anything.
+    if (leap.length) { const v = take(leap[0]), slope = y.length > 1 ? strip(line, [ones]) : new Float64Array(1), q = strip(v, dot(slope, slope) > 1e-12 * dot(line, line) ? [ones, unit(slope)] : [ones]); if (dot(q, q) > 1e-12 * dot(v, v)) room = dot(q, q); }
   }
-  return { errors: spread.map(size => Math.sqrt(Math.max(s.floor, sse) / df / size)), df };
+  const use = leap.length && !s.program ? full : plain, last = leap.length ? full : plain;
+  return { errors: use.spread.map(size => Math.sqrt(Math.max(s.floor, use.sse) / use.df / size)), df: use.df, jump: room && last.df > 0 ? { se: Math.sqrt(Math.max(s.floor, last.sse) / last.df / room), df: last.df } : null };
 }
 // Where a segment is too short for a line of its own next to a jump, the errors come from the whole model at once. Then
 // the segments share information, and links says how the errors of their slopes go together.
@@ -469,12 +486,16 @@ function allAtOnce(s, fit) {
 // The standard errors of the slopes, their degrees of freedom, how they go together (if they do), and the numbers of the whole
 // model at once where those were needed
 function errorsOf(s, fit) {
-  const onYears = fit.joins.every(Number.isInteger), one = !s.phi || onYears ? apart(s, fit) : null, whole = !one || s.fixed.length > 2 ? allAtOnce(s, fit) : null, use = one && (s.fixed.length === 2 || one.df > 0 && one.errors.every(Number.isFinite)) ? one : whole;
-  return { errors: use.errors, df: use.df, links: use.links, whole };
+  const onYears = fit.joins.every(Number.isInteger), leap = s.fixed.length > 2, one = !s.phi || onYears ? apart(s, fit) : null, whole = !one || leap ? allAtOnce(s, fit) : null;
+  const use = one && (!leap || s.program || one.df > 0 && one.errors.every(Number.isFinite)) ? one : whole;
+  // The jump: from the lines where one of them holds it. Where a joinpoint sits right beside the jump, no line does, and the
+  // error comes from the whole model at once. NCI's program then divides by the degrees of freedom that it counts without the jump.
+  const jump = !leap ? undefined : one?.jump ?? (s.program ? { se: whole.jump * Math.sqrt(whole.df / (s.n - 2 - 2 * fit.k)), df: one && one.df > 0 ? one.df : whole.df } : { se: whole.jump, df: whole.df });
+  return { errors: use.errors, df: use.df, links: use.links, whole, jump };
 }
 export function describe(s, fit, level = .95, jumpLevel = level) {
   const slopes = []; let slope = 0; for (let i = 0; i <= fit.k; i++) { slope += fit.b[i + 1]; slopes.push(slope); }
-  const { errors, df, links, whole } = errorsOf(s, fit);
+  const { errors, df, links, jump } = errorsOf(s, fit);
   const limit = tLimit(df, level), turn = [0, ...fit.joins, s.n - 1], per = s.linear ? v => v : v => 100 * Math.expm1(v);
   const segments = slopes.map((b, i) => ({ from: s.at(turn[i]), to: s.at(turn[i + 1]), slope: b, se: errors[i], apc: per(b), low: per(b - limit * errors[i]), high: per(b + limit * errors[i]), p: tTail(b / errors[i], df), ...(s.linear ? { linear: true } : {}) }));
   // The height of each segment, so that rate = exp(start + slope * (year - from)), or without exp on the linear scale.
@@ -483,8 +504,14 @@ export function describe(s, fit, level = .95, jumpLevel = level) {
   for (const g of segments) { g.start = height; height += g.slope * (g.to - g.from); }
   const out = { segments, df }; if (links) out.links = links;
   if (s.jump !== undefined) {
-    const i = s.x.findIndex(v => v >= s.jump), at = (s.x[i - 1] + s.x[i]) / 2, known = s.ratio !== undefined, se = known ? undefined : whole.jump, far = tLimit(whole?.df ?? df, jumpLevel);
-    out.jump = known ? { at, first: s.x[i], ratio: s.ratio, known } : { at, first: s.x[i], ratio: Math.exp(fit.jump), se: Math.exp(fit.jump) * se, low: Math.exp(fit.jump - far * se), high: Math.exp(fit.jump + far * se), p: tTail(fit.jump / se, whole.df) };
+    const i = s.x.findIndex(v => v >= s.jump), at = (s.x[i - 1] + s.x[i]) / 2, known = s.ratio !== undefined;
+    if (known) out.jump = { at, first: s.x[i], ratio: s.ratio, known };
+    else {
+      // The interval of the ratio comes from the interval of its logarithm, so it agrees with the test. NCI's program also shows
+      // an interval that is the same distance to both sides of the ratio, which is ratioLow and ratioHigh here.
+      const { se, df: free } = jump, far = tLimit(free, jumpLevel), size = Math.exp(fit.jump);
+      out.jump = { at, first: s.x[i], ratio: size, se: size * se, low: Math.exp(fit.jump - far * se), high: Math.exp(fit.jump + far * se), p: tTail(fit.jump / se, free), value: fit.jump, valueSe: se, df: free, ratioLow: size - far * size * se, ratioHigh: size + far * size * se, ratioP: tTail((size - 1) / (size * se), free) };
+    }
   }
   return out;
 }
@@ -497,13 +524,17 @@ export function estimates(s, fit) {
   let slope = 0, height = fit.b[0] - fit.b[1] * s.mid;
   for (let i = 0; i <= k; i++) { slope += fit.b[i + 1]; if (i) height -= fit.b[i + 1] * joins[i - 1]; slopes.push(slope); heights.push(height); }
   const wide = Array(k + 1).fill(NaN), together = Array(k + 1).fill(NaN), changes = Array(k + 1).fill(NaN);
-  if (!links && s.fixed.length === 2) {
-    const edges = [-1, ...fit.joins, s.n];
+  if (!links) {
+    // The same lines as for the slopes: one for each segment, with the jump in the segment that holds it unless it is left out
+    const edges = [-1, ...fit.joins, s.n], leap = s.program ? [] : s.fixed.slice(2);
     for (let i = 0; i <= k; i++) {
-      const o = s.ones.slice(after(edges[i]), before(edges[i + 1])), l = s.line.slice(after(edges[i]), before(edges[i + 1])), a = dot(o, o), b = dot(o, l), c = dot(l, l), det = a * c - b * b;
-      if (!(o.length > 1 && det > 1e-12 * a * c)) continue;
-      const scatter = errors[i] ** 2 * (c - b * b / a), v00 = c / det * scatter, v01 = -b / det * scatter, v11 = a / det * scatter;
-      wide[i] = Math.sqrt(v00 - 2 * s.mid * v01 + s.mid ** 2 * v11); together[i] = v01 - s.mid * v11;
+      const take = v => v.slice(after(edges[i]), before(edges[i + 1])), o = take(s.ones), l = take(s.line), a = dot(o, o), c = dot(l, l);
+      if (!(o.length > 1)) continue;
+      const columns = [o, l]; for (const j of leap) { const v = take(j), r = strip(v, [unit(o)]); if (dot(r, r) > 1e-12 * dot(v, v)) columns.push(v); }
+      const slope = strip(l, columns.filter(q => q !== l).reduce((basis, q) => { const r = strip(q, basis); basis.push(unit(r)); return basis; }, [])), size = dot(slope, slope);
+      if (!(size > 1e-12 * c) || !(a > 0)) continue;
+      const v = covariance(columns), scatter = errors[i] ** 2 * size;       // the error of the slope squared times its size is the scatter of all segments
+      wide[i] = Math.sqrt(scatter * (v[0][0] - 2 * s.mid * v[0][1] + s.mid ** 2 * v[1][1])); together[i] = scatter * (v[0][1] - s.mid * v[1][1]);
     }
     for (let i = 1; i <= k; i++) changes[i] = Math.hypot(errors[i], errors[i - 1]);
   } else {
@@ -690,8 +721,8 @@ export function carryOver(s, fit) { if (fit.sse <= s.floor) return 0; let a = 0,
 // how often the intervals from resampling are drawn. Besides the trend, the answer has what Joinpoint shows on its other tabs:
 // fits for every number of joinpoints, estimates for the chosen model, tests for the steps of the permutation test, and two things
 // that Joinpoint does not have: choices, what each rule would have chosen, and check, whether the errors carry over between years.
-export async function trend({ years, rates, errors }, { choose = 'wbic', most, ends = 2, between = 2, scale, phi = 0, jump, ratio, spread, finer, spacing, ranges = [], intervals = 'parametric', worth = 0, draws, seed, fewest = 0, level = .95, levels = {}, resamples, reseed, ...options } = {}) {
-  const ready = phi => prepare(years, rates, errors, { scale, phi, jump, ratio, spread, finer, spacing }); let s = ready(phi === 'estimate' ? 0 : phi); const room = roomFor(s.n, ends, between), fixed = typeof choose === 'number';
+export async function trend({ years, rates, errors }, { choose = 'wbic', most, ends = 2, between = 2, scale, phi = 0, jump, ratio, spread, finer, spacing, jumpAs, ranges = [], intervals = 'parametric', worth = 0, draws, seed, fewest = 0, level = .95, levels = {}, resamples, reseed, ...options } = {}) {
+  const ready = phi => prepare(years, rates, errors, { scale, phi, jump, ratio, spread, finer, spacing, jumpAs }); let s = ready(phi === 'estimate' ? 0 : phi); const room = roomFor(s.n, ends, between), fixed = typeof choose === 'number';
   const limit = fixed ? Math.min(choose, room) : Math.min(most ?? usualMost(s.n), room);
   // A series too long for trying every set is built knot by knot, unless the permutation test or resampling has to fit it thousands of times
   const quick = choose !== 'shuffle' && intervals !== 'resampled', look = model => searchSlowly(model, limit, ends, between, quick, options.pause);

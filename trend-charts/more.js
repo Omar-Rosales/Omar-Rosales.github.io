@@ -22,6 +22,10 @@ export const modelRows = results => [t.modelHeads, ...results.filter(r => r.fits
 // One row for every segment of the chosen model, as on the Model Estimates tab of Joinpoint
 export const estimateRows = results => [t.estimateHeads, ...results.filter(r => r.estimates).flatMap(r => r.estimates.map(e =>
   [r.name, e.segment, year(e.from), year(e.to), e.df, ...[e.intercept, e.slope, e.change ?? {}].flatMap(v => [exact(v.value), exact(v.se), exact(v.t), exact(v.p)]), exact(e.covariance)]))];
+// One row for every group with a jump whose size was estimated, as on the Jump Model tab of Joinpoint: the jump itself, which is the
+// logarithm of the ratio, and the ratio with its error and interval by the delta method
+export const jumpRows = results => [t.jumpHeads, ...results.filter(r => r.jump && !r.jump.known).map(({ name, jump: j }) =>
+  [name, exact(j.at), j.df, exact(j.value), exact(j.valueSe), exact(Math.log(j.low)), exact(Math.log(j.high)), exact(j.value / j.valueSe), exact(j.p), exact(j.ratio), exact(j.se), exact(j.ratioLow), exact(j.ratioHigh), exact((j.ratio - 1) / j.se), exact(j.ratioP)])];
 // Two rows for every pair of groups, one for each test
 export const pairRows = found => [t.pairHeads, ...found.flatMap(({ a, b, tests, apart: [d] }) => tests.map(x =>
   [a.name, b.name, t.testNames[x.test], x.alone[0], x.alone[1], x.together, x.k, exact(x.f), exact(x.p), ...d ? [exact(d.difference), exact(d.low), exact(d.high), exact(d.p)] : ['', '', '', '']]))];
@@ -45,7 +49,8 @@ export function showMore(box, list, draws) {
       table(t.modelColumns, r.fits.map(f => ({ on: f.k === r.k, cells: [f.k, short(f.sse, 5), short(f.bic), short(f.bic3), short(f.weight, 3), short(f.wbic), short(f.mbic)] })), t.modelsOf(r.name)),
       ...picks.length ? [make('p', {}, same ? t.rulesAgree(picks[0][1]) : t.everyRule(listed(picks.map(([rule, k]) => `${t.ruleNames[rule]} ${k}`))))] : [],
       ...r.tests?.length ? [make('p', {}, t.steps(r.tests.map(s => t.step(s.few, s.many, s.p < .001 ? '< 0.001' : '= ' + chance(s.p), +s.level.toPrecision(3), s.draws < draws ? s.draws.toLocaleString('en-US') : ''))))] : [],
-      table(t.estimateColumns, r.estimates.map(e => ({ cells: [t.to(year(e.from), year(e.to)), withError(e.intercept), withError(e.slope), e.change ? withError(e.change) : ''] })), t.estimatesOf(r.name)));
+      table(t.estimateColumns, r.estimates.map(e => ({ cells: [t.to(year(e.from), year(e.to)), withError(e.intercept), withError(e.slope), e.change ? withError(e.change) : ''] })), t.estimatesOf(r.name)),
+      ...r.jump && !r.jump.known ? [make('p', {}, t.jumpSaid(short(r.jump.value, 5), short(r.jump.valueSe, 5), chance(r.jump.p), short(r.jump.ratio), short(r.jump.se), short(r.jump.ratioLow), short(r.jump.ratioHigh), r.jump.df))] : []);
   });
   const flagged = list.filter(r => r.check?.flagged);
   const notes = flagged.length ? flagged.map(r => t.carries(r.name, r.check.lag1.toFixed(2), r.k, r.check.other)) : list.some(r => r.check) ? [t.noCarry] : [];
@@ -91,7 +96,7 @@ export function pythonCode(o, many) {
   for (const [kind, word] of [['places', 'joinpoint_level'], ['means', 'average_level'], ['jump', 'jump_level']]) if (o.levels?.[kind] !== undefined) add(only, word, o.levels[kind]);
   if (o.phi !== undefined) add(only, 'phi', o.phi === 'estimate' ? text('estimate') : o.phi);
   if (c && c.size !== 1 && (o.recent.length || o.phi !== undefined)) add(only, 'spacing', String(c.size));
-  if (o.jump !== undefined) { add(only, 'jump', worded ? `${when([o.jump])}[0]` : String(o.jump)); if (o.ratio) { add(only, 'ratio', o.ratio); if (o.spread) add(only, 'ratio_se', o.spread); } }
+  if (o.jump !== undefined) { add(only, 'jump', worded ? `${when([o.jump])}[0]` : String(o.jump)); if (o.ratio) { add(only, 'ratio', o.ratio); if (o.spread) add(only, 'ratio_se', o.spread); } else if (o.jumpAs) add(only, 'jump_as', text(o.jumpAs)); }
   if (o.finer) add(only, 'finer', o.finer);
   if (o.worth) add(only, 'worth', o.worth);
   // A call with its arguments on as many lines as they need

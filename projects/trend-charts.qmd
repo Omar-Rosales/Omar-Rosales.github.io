@@ -52,7 +52,8 @@ The Python version works with pandas tables and draws the same figure with matpl
 - From the counts in NCI's two sample files, it calculates the same 69 age-adjusted rates and 66 crude rates as NCI's program, to nine decimal places.
 - For long series it finds the same joinpoints as trying every set, which was confirmed on 1,600 simulated series with 8,793 best sets.
 - For rates by quarter, month, week and day, the Python code that the page writes returned the estimates of the page to eight decimal places in 10 tables.
-- On NCI's example of a change in coding, it finds the same joinpoints and the same size of jump.
+- On NCI's example of a change in coding, it finds the same joinpoints and the same size of jump. With the setting that follows NCI's program, it returns all 999 numbers that the program saved for the 18 models of that example, to six significant digits. On 18 series that other researchers fitted with the jump model, it agrees with the program in every joinpoint, percent change and interval of 17, and the permutation test chooses the same number of joinpoints in all 18.
+- That comparison also showed that NCI's program leaves an estimated jump out of its standard errors and out of the residuals that its permutation test shuffles. The page keeps the jump in both unless that setting is chosen, and its documentation explains the difference.
 - The tests that compare two groups have no shared output of NCI's program to be checked against. In 2,000 simulated pairs for each setting, they rejected a true assumption in 3.6% to 5.0% of pairs at the 5% level when the number of joinpoints was set in advance, and in 6.8% to 8.1% when it was chosen from the same rates.
 - The web page and the Python version are tested against each other on more than 100 series, with every option, each time the site is updated.
 

@@ -57,7 +57,7 @@ english('trends through quarters, months, weeks and days are the ones of the Pyt
     same([r.overall, ...r.ranges ?? []].map(a => [a.from, a.to, a.aapc, a.low, a.high, a.p]), c.answer.averages, 'average');
     same((r.places ?? []).map(p => [p.at, p.low, p.high]), c.answer.places, 'joinpoint');
     same([years.map(v => rateAt(r.segments, v, r.jump))], [c.answer.trend], 'trend');
-    if (c.answer.jump) same([[r.jump.at, r.jump.ratio, r.jump.low, r.jump.high, r.jump.p]], [c.answer.jump], 'jump');
+    if (c.answer.jump) same([[r.jump.at, r.jump.ratio, r.jump.low, r.jump.high, r.jump.p, r.jump.valueSe, r.jump.se, r.jump.ratioLow, r.jump.ratioHigh, r.jump.ratioP]], [c.answer.jump], 'jump');
   }
 });
 

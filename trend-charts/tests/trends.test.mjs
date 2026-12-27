@@ -44,7 +44,7 @@ test('every option gives the same answers as the Python version', async () => {
     same([r.overall, ...r.ranges].map(a => [a.from, a.to, a.aapc, a.low, a.high, a.p]), c.answer.averages, 'average');
     same((r.places ?? []).map(p => [p.at, p.low, p.high]), c.answer.places, 'joinpoint');
     same([c.years.map(y => rateAt(r.segments, y, r.jump))], [c.answer.trend], 'trend');
-    if (c.answer.jump) same([[r.jump.at, r.jump.ratio, r.jump.low, r.jump.high, r.jump.p]], [c.answer.jump], 'jump');
+    if (c.answer.jump) same([[r.jump.at, r.jump.ratio, r.jump.low, r.jump.high, r.jump.p, r.jump.valueSe, r.jump.se, r.jump.ratioLow, r.jump.ratioHigh, r.jump.ratioP]], [c.answer.jump], 'jump');
     same(r.estimates.map(listed), c.answer.estimates, 'estimates of segment'); assert.equal(r.k, c.answer.chosen, `${name} joinpoints`);
     same([[r.check.lag1, r.check.limit, +r.check.flagged, r.check.other ?? NaN]], [c.answer.check], 'check'); assert.deepEqual(Object.values(r.choices ?? {}), c.answer.choices, `${name} choices`);
     same((r.tests ?? []).map(s => [s.few, s.many, s.p, s.level, s.draws]), c.answer.tests, 'step of the permutation test');
@@ -107,6 +107,41 @@ test('the model estimates and the permutation tests are those of Joinpoint', asy
       assert.ok(Math.abs(t.p - p) <= 4 * chance + 1e-9, `${s.name} step ${i}: p ${t.p} is not within chance of ${p}`); });
   }
   assert.ok(rows >= 200 && steps >= 20, `${rows} numbers and ${steps} steps were compared`);
+});
+
+// NCI's program saved these numbers for its own sample of the jump model, the comparability ratio model and the standard model,
+// each with 0 to 5 joinpoints. With jumpAs "program" the jump is left out of the standard errors of the trend, the weighted BIC
+// and the count of parameters, which is how the program computes them.
+test('the saved numbers of NCI’s program for its jump model sample', () => {
+  const saved = JSON.parse(fs.readFileSync(new URL('nci_jump_sample.json', import.meta.url))), n = saved.years.length; assert.equal(saved.models.length, 18);
+  const how = { jump: { jump: saved.jump, jumpAs: 'program' }, ratio: { jump: saved.jump, ratio: saved.ratio, spread: saved.spread }, standard: {} };
+  for (const kind of Object.keys(how)) {
+    const s = prepare(saved.years, saved.rates, saved.errors, how[kind]), fits = score(s, search(s, 5));
+    for (const m of saved.models.filter(m => m.kind === kind)) {
+      const f = fits[m.k], name = `${kind} model with ${m.k} joinpoints,`, d = describe(s, f), e = estimates(s, f);
+      [[f.sse, m.sse], [f.sse / (n - 2 - 2 * m.k), m.mse], [f.bic, m.bic], [f.bic3, m.bic3], [f.wbic, m.wbic], [f.weight, m.weight]].forEach(([mine, theirs], i) => near(mine, theirs, `${name} score ${i}:`));
+      assert.equal(d.segments.length, m.segments.length, name);
+      m.segments.forEach((g, i) => {
+        const q = d.segments[i], v = e[i];
+        [[q.from, g.from], [q.to, g.to], [q.apc, g.apc], [q.low, g.apcLow], [q.high, g.apcHigh], [v.intercept.value, g.intercept], [v.intercept.se, g.interceptSe], [v.intercept.t, g.interceptT], [v.intercept.p, g.interceptP],
+          [v.slope.value, g.slope], [v.slope.se, g.slopeSe], [v.slope.t, g.slopeT], [v.slope.p, g.slopeP]].forEach(([mine, theirs], j) => near(mine, theirs, `${name} segment ${i}, number ${j}:`));
+      });
+      if (m.leap) {
+        const j = d.jump, w = m.leap;
+        [[j.value, w.value], [j.valueSe, w.se], [j.value / j.valueSe, w.t], [j.p, w.p], [Math.log(j.low), w.low], [Math.log(j.high), w.high], [j.ratio, w.ratio], [j.se, w.ratioSe], [(j.ratio - 1) / j.se, w.ratioT], [j.ratioP, w.ratioP], [j.ratioLow, w.ratioLow], [j.ratioHigh, w.ratioHigh]]
+          .forEach(([mine, theirs], i) => near(mine, theirs, `${name} jump, number ${i}:`));
+      }
+    }
+  }
+  // Without jumpAs the jump counts everywhere, as the paper of the jump model says. The fit and the error of the jump are the same.
+  const s = prepare(saved.years, saved.rates, saved.errors, { jump: saved.jump }), fits = score(s, search(s, 5));
+  for (const m of saved.models.filter(m => m.kind === 'jump')) {
+    const d = describe(s, fits[m.k]); near(fits[m.k].sse, m.sse, 'sse'); near(d.jump.valueSe, m.leap.se, 'the error of the jump'); d.segments.forEach((q, i) => near(q.apc, m.segments[i].apc, 'apc'));
+    near(fits[m.k].bic, m.bic + Math.log(n) / n, 'a BIC that counts the jump');
+  }
+  // The segment that holds the jump is less sure of its slope once the jump is in its line
+  const one = describe(s, fits[1]).segments[0], theirs = saved.models.find(m => m.kind === 'jump' && m.k === 1).segments[0];
+  assert.ok(one.se > 1.5 * theirs.slopeSe && one.low < 0 && theirs.apcLow > 0, 'the interval with the jump in the line is wider');
 });
 
 test('rates that lie exactly on a line', async () => {

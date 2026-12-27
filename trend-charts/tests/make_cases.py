@@ -19,6 +19,7 @@ sys.path.insert(0, str(HERE.parent))
 from trend_charts import Series, average, choose_by_shuffling, compare_averages, compare_groups, compare_trends, describe, estimates, fit_trends, place_intervals, rates_from_counts, room_for, score, search, time_name, to_time, usual_most  # noqa: E402
 
 # The numbers of the model estimates, in the order in which the page is checked against them
+JUMP = ["at", "ratio", "low", "high", "p", "value_se", "ratio_se", "ratio_low", "ratio_high", "ratio_p"]
 ESTIMATES = [f"{a}{b}" for a in ("intercept", "slope", "change") for b in ("", "_se", "_t", "_p")] + ["covariance"]
 
 
@@ -87,7 +88,7 @@ def options():
         o["ranges"] = [[int(years[2]), int(years[-2])]]
         t = fit_trends(pd.DataFrame({"year": years, "rate": rates, **({} if errors is None else {"se": errors})}), periods=o["ranges"], ratio_se=o.get("spread", 0.0),
                        resample_seed=o.get("reseed", 10000), stop_early=o.get("early", False), joinpoint_level=o.get("levels", {}).get("places"), average_level=o.get("levels", {}).get("means"),
-                       jump_level=o.get("levels", {}).get("jump"), **{k: v for k, v in o.items() if k not in ("ranges", "spread", "reseed", "early", "levels")})
+                       jump_level=o.get("levels", {}).get("jump"), jump_as=o.get("jumpAs"), **{k: v for k, v in o.items() if k not in ("ranges", "spread", "reseed", "early", "levels", "jumpAs")})
         columns = ["from", "to", "apc", "low", "high", "p"]
         answer = {"segments": t.segments[columns].to_numpy().tolist(), "averages": t.averages[["from", "to", "aapc", "low", "high", "p"]].to_numpy().tolist(),
                   "places": t.joinpoints[["year", "low", "high"]].to_numpy().tolist(), "trend": t.yearly.trend.tolist(),
@@ -95,7 +96,7 @@ def options():
                   "choices": [] if t.choices.empty else t.choices.joinpoints.tolist(), "chosen": int(t.models.joinpoints[t.models.chosen].iloc[0]),
                   "tests": [] if t.tests is None or t.tests.empty else t.tests[["few", "many", "p", "level", "draws"]].to_numpy(float).tolist()}
         if o.get("jump") and not o.get("ratio"):
-            answer["jump"] = t.jumps[["at", "ratio", "low", "high", "p"]].iloc[0].tolist()
+            answer["jump"] = t.jumps[JUMP].iloc[0].tolist()
         made.append({"years": years.tolist(), "rates": rates.tolist(), "errors": None if errors is None else errors.tolist(), "options": o, "answer": answer})
 
     for i, (years, rates, errors) in enumerate(all_series[j] for j in range(0, len(all_series), 2)):
@@ -111,6 +112,13 @@ def options():
     for o, j in (({"level": 0.9, "levels": {"places": 0.99, "means": 0.95}}, 1), ({"intervals": "resampled", "resamples": 301, "levels": {"places": 0.8, "means": 0.99}}, 3),
                  ({"jump": 0.5, "levels": {"jump": 0.9, "means": 0.99}}, 5), ({"choose": "shuffle", "draws": 999, "early": "bvalue"}, 7), ({"choose": "shuffle", "early": "bvalue", "alpha": 0.1}, 9)):
         add(*all_series[j], dict(o))
+    # A jump with everything around it computed as NCI's program does, by every rule and with a joinpoint right beside the jump
+    for o, j in (({"jump": 0.5, "jumpAs": "program"}, 1), ({"jump": 0.5, "jumpAs": "program", "choose": "shuffle", "draws": 499}, 3), ({"jump": 0.4, "jumpAs": "program", "choose": "data"}, 5),
+                 ({"jump": 0.6, "jumpAs": "program", "choose": "mbic", "level": 0.9}, 7), ({"jump": 0.5, "jumpAs": "program", "intervals": "resampled", "resamples": 301}, 9), ({"jump": 0.5, "jumpAs": "program", "phi": 0.2, "choose": "bic"}, 11)):
+        add(*all_series[j], dict(o))
+    bent = np.exp(1 + 0.02 * (years - 1985) - 0.05 * np.clip(years - 2001, 0, None) - 0.2 * (years >= 2002) + rng.normal(0, 0.01, len(years))).round(6)
+    for o in ({"jump": 2002, "jumpAs": "program", "choose": 1}, {"jump": 2002, "choose": 1}, {"jump": 2002, "jumpAs": "program", "choose": 2}):
+        add(years, bent, None, dict(o, jump=(2002 - 1985) / len(years) + 1e-9))
     # A straight line with noise, where the B-value rule stops each test early as not significant
     add(years, np.exp(3 + 0.01 * (years - 1985) + rng.normal(0, 0.02, len(years))).round(6), None, {"choose": "shuffle", "early": "bvalue"})
     return made
@@ -241,7 +249,7 @@ def times():
             case["answer"] = {"segments": t.segments[["from", "to", "apc", "low", "high", "p"]].to_numpy().tolist(), "averages": t.averages[["from", "to", "aapc", "low", "high", "p"]].to_numpy().tolist(),
                               "places": t.joinpoints[["year", "low", "high"]].to_numpy().tolist(), "trend": t.yearly.trend.tolist(), "chosen": int(t.models.joinpoints[t.models.chosen].iloc[0])}
             if "jump" in how:
-                case["answer"]["jump"] = t.jumps[["at", "ratio", "low", "high", "p"]].iloc[0].tolist()
+                case["answer"]["jump"] = t.jumps[JUMP].iloc[0].tolist()
         made.append(case)
 
     months = [f"{2012 + i // 12}-{i % 12 + 1:02d}" for i in range(42)]
