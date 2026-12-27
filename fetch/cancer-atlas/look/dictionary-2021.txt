@@ -1,151 +1,208 @@
---- xl/worksheets/sheet1.xml
-48
-22
-24
-25 | 26
-27 | 28
-29 | 30
-36
---- xl/worksheets/sheet10.xml
-44 | 0 | 19
-1 | 6
-3 | 6
-4 | 6
-7 | 6
-8 | 6
-9 | 2
-14 | 6
-10 | 6
-11 | 6
-12 | 6
-13 | 6
-34
-33
---- xl/worksheets/sheet11.xml
-44 | 0 | 19
-14 | 6
-1 | 6
-3 | 6
-4 | 6
-7 | 6
-8 | 6
-9 | 2
-12 | 6
-13 | 6
-34
-33
---- xl/worksheets/sheet2.xml
-49
-24
-31 | 32
-37 | 38
-39 | 40
-41 | 42
-27 | 28
-29 | 30
---- xl/worksheets/sheet3.xml
-44 | 0 | 19
-1 | 6
-3 | 6
-4 | 6
-7 | 6
-8 | 6
-9 | 2
-10 | 6
-11 | 6
-12 | 6
-13 | 6
-34
-33
---- xl/worksheets/sheet4.xml
-44 | 0 | 19
-1 | 6
-3 | 6
-4 | 6
-5 | 6
-7 | 6
-8 | 6
-9 | 2
-10 | 6
-11 | 6
-12 | 6
-13 | 6
-34
-33
---- xl/worksheets/sheet5.xml
-44 | 0 | 19
-1 | 6
-3 | 6
-4 | 6
-23 | 6
-5 | 6 | 21
-7 | 6
-8 | 6
-9 | 2
-10 | 6
-11 | 6
-12 | 6
-46 | 6
-34
-33
-45
-47
---- xl/worksheets/sheet6.xml
-44 | 0 | 19
-14 | 6
-15 | 6
-16 | 6
-7 | 6
-8 | 6
-9 | 2
-10 | 6
-20 | 6
-11 | 6
-12 | 6
-13 | 6
-34
-33
---- xl/worksheets/sheet7.xml
-44 | 0 | 19
-14 | 6
-1 | 6
-3 | 6
-4 | 6
-18 | 6
-7 | 6
-9 | 2
-11 | 6
-12 | 6
-13 | 6
-34
-33
---- xl/worksheets/sheet8.xml
-43 | 0 | 19
-1 | 6
-3 | 6
-4 | 6
-7 | 6
-17 | 6
-9 | 2
-14 | 6
-10 | 6
-11 | 6
-13 | 6
-34
-33
-35
-50
---- xl/worksheets/sheet9.xml
-44 | 0 | 19
-14 | 6
-1 | 6
-3 | 6
-4 | 6
-7 | 6
-17 | 6
-9 | 2
-13 | 6
-34
-33
-35
-50
+--- sheet 1: Summary
+The package contains eleven ASCII files and a SAS input program.
+
+Eleven ASCII files have been created from U.S. Cancer Statistics data, shown as below. All datasets are used "|" as a delimiter and blank is used to stand for missing. Additionally, these files have complementary cell suppression and the suppression at states' request applied.  
+
+1. Cancer Types Grouped by Race and Ethnicity (BySite),
+2. Cancer Types Grouped by State and Region (ByArea),
+3. Cancer Types Grouped by Age, Race, and Ethnicity (ByAge),
+4. Brain Cancers by Tumor Type (BrainBySite),
+5. Childhood Cancer Detailed by ICCC group (ICCCBySite),
+6. Childhood Cancer Detailed by ICCC Group and Age (0-14, 0-19) (ICCCByAge_adj),
+7. Childhood Cancer Detailed by Primary Cancer Site Groups (ChildBySite),
+8. Childhood Cancer Detailed by Primary Cancer Site Groups and Age (0-14, 0-19) (ChildByAge_Adj),
+9. Cancer Types Grouped by County (ByArea_County).
+
+The following suppression rules are implemented in the ASCII files. 
+--Rates and Counts are suppressed if fewer than 16 cases were reported in a specific category ('~' assigned to count, rate, LCI, and UCI); 
+--Rate and Counts are suppressed if state requested suppressions for race and ethnicity ('-' assigned to count, rate, LCI, and UCI);
+--Within each Race, CancerSite, Area, RateType and DataType, "Male" or "Female" counts are suppressed (supplementarily) if the counterpart sex ("Female" or "Male") is suppressed. Leave "Male and Female" count unchanged ('+' assigned to count due to supplementary suppression). 
+
+The ASCII files contain both Bridged Race and Single Race, as shown below.                                                                                     		
+Incidence: Bridged Race 											
+              Non-Hispanic White 										
+              Non-Hispanic Black										
+              Non-Hispanic American Indian/Alaska Native							
+              Non-Hispanic Asian/Pacific Islander								
+              Hispanic of any race                                        					
+Mortality: 1999-2017 Bridged Race     										
+              Non-Hispanic White 										
+              Non-Hispanic Black										
+              Non-Hispanic American Indian/Alaska Native							
+              Non-Hispanic Asian/Pacific Islander								
+              Hispanic of any race                                        					
+            2018-2022 Single Race:										
+              White, Non-Hispanic 										
+              Black, Non-Hispanic 										
+	              American Indian/Alaska Native, Non-Hispanic					
+	              Asian, Non Hispanic 								
+	              Native Hawaiinn or other Pacific Islander, Non- Hispanic			
+	              Hispanic
+,
+Abbreviations:
+adj | adjusted
+LCI | lower 95% confidence interval
+UCI | upper 95% confidence interval
+https://www.cdc.gov/uscs
+--- sheet 2: Suppressed states and counties
+State requested suppressions for race and ethnicity ('-' assigned to count, rate, LCI, and UCI):
+
+   -Kansas opted not to present state- and county-specific Non-Hispanic Asian/Pacific Islander case counts and incidence rates (for year 1999 only).
+   -Connecticut's county level mortality data are not presented because population estimates for the former 8 legacy counties are not available for 2022. Connecticut population estimates for 2022 are reported for 9 planning regions as county equivalent areas, instead of the former 8 legacy counties in the Vintage 2022 postcensal series released by the Census Bureau on June 22, 2023.
+   -Illinois, Kansas, New Jersey, and New York opted not to present state- and county-specific Non-Hispanic American Indian/Alaska Native case counts and incidence rates. 
+  Suppress mortality and incidence for the following counties due to county change (Null assigned to count, rate, LCI, and UCI). 
+
+             AK: Aleutian Islands Census Area (02010) - 1990-1993
+             AK: Dillingham/Lake and Peninsula (02910) - 1990-1993
+             AK: Skagway-Yakutat-Angoon Census Ar (02231) - 1990-1993
+             AZ: La Paz/Yuma (04910) - 1969-1993
+             CO: Adams before Broomfield (08911) - 1969-2001
+             CO: Boulder before Broomfield (08912) - 1969-2001
+             CO: Jefferson before Broomfield (08913) - 1969-2001
+             CO: Weld before Broomfield (08914) - 1969-2001
+             HI: Hawaii County (15911) - Cases Only - 1969-1999
+             HI: Honolulu County (15912) - Cases Only - 1969-1999
+             HI: Kalawao County (15913) - Cases Only - 1969-1999
+             HI: Kauai County (15914) - Cases Only - 1969-1999
+             HI: Maui County (15915) - Cases Only - 1969-1999
+Abbreviations:
+AK | Alaska
+AZ | Arizona
+CO | Colorado
+HI | Hawaii
+LCI | lower 95% confidence interval
+UCI | upper 95% confidence interval
+--- sheet 3: BySite
+VARIABLE IN ASCII FILE | TYPE | NOTE
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Count | Char
+Event_Type | Char
+Population | Num
+Race | Char
+Sex | Char
+Site | Char
+Year | Char
+Abbreviation:
+CI - 95% confidence interval
+--- sheet 4: ByArea
+VARIABLE IN ASCII FILE | TYPE | NOTE
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Area | Char
+Count | Char
+Event_Type | Char
+Population | Num
+Race | Char
+Sex | Char
+Site | Char
+Year | Char
+Abbreviation:
+CI - 95% confidence interval
+--- sheet 5: ByCounty
+VARIABLE IN ASCII FILE | TYPE | NOTE
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+State | Char
+Area | Char | Counties
+Count | Char
+Event_Type | Char
+Population | Num
+Race | Char
+Sex | Char
+Site | Char
+Year* | Char
+Abbreviation:
+CI - 95% confidence interval
+Note:
+* 2017-2021 for incidence data; 2018-2022 for mortality data.
+--- sheet 6: ByAge
+VARIABLE IN ASCII FILE | TYPE | NOTE
+Age | Char
+CI_Lower | Char
+CI_Upper | Char
+Count | Char
+Event_Type | Char
+Population | Num
+Race | Char
+Rate | Char
+Sex | Char
+Site | Char
+Year | Char
+Abbreviation:
+CI - 95% confidence interval
+--- sheet 7: BrainBySite
+VARIABLE IN ASCII FILE | TYPE | NOTE
+Age | Char
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Behavior | Char
+Count | Char
+Population | Num
+Sex | Char
+Site | Char
+Year | Char
+Abbreviation:
+CI - 95% confidence interval
+--- sheet 8: ICCCBySite
+VARIABLE IN 1999-2019 ASCII FILE | TYPE | NOTE
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Count | Char
+ICCC_Group | Char
+Population | Num
+Age | Char
+Race | Char
+Sex | Char
+Year | Char
+Abbreviation:
+CI - 95% confidence interval
+ICCC I International Classification of Childhood Cancer
+ICCC codes, third edition based on ICDO-3/IARC 2017
+--- sheet 9: ICCCByAge_adj
+VARIABLE IN ASCII FILE | TYPE | NOTE
+Age | Char
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Count | Char
+ICCC_Group | Char
+Population | Num
+Year | Char
+Abbreviation:
+CI - 95% confidence interval
+ICCC I International Classification of Childhood Cancer
+ICCC codes, third edition based on ICDO-3/IARC 2017
+--- sheet 10: ChildBySite
+VARIABLE IN ASCII FILE | TYPE | NOTE
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Count | Char
+Event_Type | Char
+Population | Num
+Age | Char
+Race | Char
+Sex | Char
+Site | Char
+Year | Char
+Abbreviation:
+CI - 95% confidence interval
+--- sheet 11: ChildByAge_adj
+VARIABLE IN ASCII FILE | TYPE | NOTE
+Age | Char
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Count | Char
+Event_Type | Char
+Population | Num
+Site | Char
+Year | Char
+Abbreviation:
+CI - 95% confidence interval

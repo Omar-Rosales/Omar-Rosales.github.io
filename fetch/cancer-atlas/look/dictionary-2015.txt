@@ -1,154 +1,193 @@
---- xl/worksheets/sheet1.xml
-31
-30
---- xl/worksheets/sheet10.xml
-27 | 0 | 25
-17 | 6
-21 | 6
-22 | 6
-23 | 6
-7 | 6
-20 | 6
-12 | 2
-16 | 6
---- xl/worksheets/sheet11.xml
-27 | 0 | 25
-1 | 6
-3 | 6
-4 | 6
-7 | 6
-8 | 6
-9 | 6
-10 | 6
-11 | 6
-12 | 2
-17 | 6
-13 | 6
-14 | 6
-15 | 6
-16 | 6
---- xl/worksheets/sheet12.xml
-27 | 0 | 25
-17 | 6
-1 | 6
-3 | 6
-4 | 6
-7 | 6
-11 | 6
-12 | 2
-15 | 6
-16 | 6
---- xl/worksheets/sheet13.xml
-27 | 0 | 25
-17 | 6
-21 | 6
-22 | 6
-23 | 6
-7 | 6
-11 | 6
-12 | 2
-15 | 6
-16 | 6
---- xl/worksheets/sheet2.xml
-34
---- xl/worksheets/sheet3.xml
-27 | 0 | 25
-1 | 6
-3 | 6
-4 | 6
-7 | 6
-8 | 6
-9 | 6
-10 | 6
-11 | 6
-12 | 2
-13 | 6
-14 | 6
-15 | 6
-16 | 6
---- xl/worksheets/sheet4.xml
-27 | 0 | 25
-1 | 6
-3 | 6
-4 | 6
-5 | 6
-7 | 6
-8 | 6
-9 | 6
-10 | 6
-11 | 6
-12 | 2
-13 | 6
-14 | 6
-15 | 6
-16 | 6
---- xl/worksheets/sheet5.xml
-27 | 0 | 25
-1 | 6
-3 | 6
-4 | 6
-33 | 6
-5 | 6 | 28
-7 | 6
-8 | 6
-9 | 6
-10 | 6
-11 | 6
-12 | 2
-13 | 6
-14 | 6
-15 | 6
-16 | 6 | 29
---- xl/worksheets/sheet6.xml
-27 | 0 | 25
-17 | 6
-18 | 6
-19 | 6
-7 | 6
-11 | 6
-12 | 2
-13 | 6
-26 | 6
-14 | 6
-15 | 6
-16 | 6
---- xl/worksheets/sheet7.xml
-32 | 0 | 25
-17 | 6
-1 | 6
-3 | 6
-4 | 6
-24 | 6
-7 | 6
-8 | 6
-9 | 6
-10 | 6
-12 | 2
-14 | 6
-15 | 6
-16 | 6
---- xl/worksheets/sheet8.xml
-27 | 0 | 25
-1 | 6
-3 | 6
-4 | 6
-7 | 6
-8 | 6
-9 | 6
-10 | 6
-20 | 6
-12 | 2
-17 | 6
-13 | 6
-14 | 6
-16 | 6
---- xl/worksheets/sheet9.xml
-27 | 0 | 25
-17 | 6
-1 | 6
-3 | 6
-4 | 6
-7 | 6
-20 | 6
-12 | 2
-16 | 6
+--- sheet 1: Summary
+Eleven ASCII files have been created from 1999-2015 USCS data, shown as below. All datasets are used "|" as a delimiter and blank is used to stand for missing. Additionally, these files should have the complementary cell suppression and the suppression at states' request applied.  
+
+1. Cancer Types Grouped by Race and Ethnicity (BySite),
+2. Cancer Types Grouped by State and Region (ByArea),
+3. Cancer Types Grouped by Age, Race, and Ethnicity (ByAge),
+4. Brain Cancers by Tumor Type (BrainBySite),
+5. Childhood Cancer Detailed by ICCC group (ICCCBySite),
+6. Childhood Cancer Detailed by ICCC Group and Age (0-14, 0-19) (ICCCByAge_adj),
+7. Childhood Cancer Detailed by ICCC Group and Age (<1, 1-4, 5-9, 10-14, 15-19) (ICCCByAge_cr),
+8. Childhood Cancer Detailed by Primary Cancer Site Groups (ChildBySite),
+9. Childhood Cancer Detailed by Primary Cancer Site Groups and Age (0-14, 0-19) (ChildByAge_Adj),
+10. Childhood Cancer Detailed by Primary Cancer Site Groups and Age (<1, 1-4, 5-9, 10-14, 15-19) (ChildByAge_cr),
+11. Cancer Types Grouped by County (ByCounty).
+
+The following suppression rules are implemented in the ASCII files. 
+--Rates and Counts are suppressed if fewer than 16 cases were reported in a specific category ('~'assigned to count, rate, LCI, and UCI); 
+--Rate and Counts are suppressed if state requested suppressions for race and ethnicity ('-' assigned to count, rate, LCI, and UCI);
+--Within each Race, CancerSite, Area, RateType and DataType, count of "Male" or "Female" are suppressed (supplementarily) if the counterpart of Gender ("Female" or   "Male") is suppressed. Leave "Male and Female" count unchanged ('+' assigned to count due to supplementary suppression). 
+
+The package contains eleven ASCII files,  and SAS input program.
+,
+--- sheet 2: Suppressed states and counties
+State requested suppressions for race and ethnicity ('-' assigned to count, rate, LCI, and UCI). 
+
+   -Delaware, Kansas, and Kentucky opted not to present state- and county-specific Asian/Pacific Islander case counts and incidence rates. 
+   -Delaware, Illinois, Kansas, Kentucky, New Jersey, and New York opted not to present state- and county-specific American Indian/Alaska Native case counts and incidence 
+    rates. 
+   -Pennsylvania, Virginia, Delaware, Kentucky, Massachusetts, Pennsylvania,  and Virginia opted not to present state- and county-specific Hispanic case counts and incidence
+    rates
+
+Suppress mortality and incidence for the following counties due to county change (Null assigned to count, rate, LCI, and UCI). 
+
+         AK: Petersburg Census Area (02195) - 2011+
+         AK: Prince of Wales-Hyder Census Area (02198) - 2011+
+         AK: Wrangell Borough (02275) - 2011+
+         AK: Skagway Municipality (02230) - 2011+
+         AK: Ketchikan Gateway Borough (02130) - 1990+
+         AK: Hoonah-Angoon Census Area (02105) - 2011+
+         AK: Hoonah-Angoon Census Area (02105) - 2015+
+         AK: Petersburg Census Area (02195) - 2015+
+         AK: Prince of Wales-Hyder Census Area (02198) - 2015+
+         AK: Skagway Municipality (02230) - 2015+
+         AK: Wrangell Borough (02275) - 2015+
+--- sheet 3: BySite
+VARIABLE IN 1999-2015 ASCII FILE | TYPE | NOTE
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Count | Char
+Crude_CI_Lower | Char
+Crude_CI_Upper | Char
+Crude_Rate | Char
+Event_Type | Char
+Population | Num
+Race | Char
+Sex | Char
+Site | Char
+Year | Char
+--- sheet 4: ByArea
+VARIABLE IN 1999-2015 ASCII FILE | TYPE | NOTE
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Area | Char
+Count | Char
+Crude_CI_Lower | Char
+Crude_CI_Upper | Char
+Crude_Rate | Char
+Event_Type | Char
+Population | Num
+Race | Char
+Sex | Char
+Site | Char
+Year | Char
+--- sheet 5: ByCounty
+VARIABLE IN 1999-2015 ASCII FILE | TYPE | NOTE
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+State | Char
+Area | Char | Counties
+Count | Char
+Crude_CI_Lower | Char
+Crude_CI_Upper | Char
+Crude_Rate | Char
+Event_Type | Char
+Population | Num
+Race | Char
+Sex | Char
+Site | Char
+Year | Char | 2011-2015 combined only
+--- sheet 6: ByAge
+VARIABLE IN 1999-2015 ASCII FILE | TYPE | NOTE
+Age | Char
+CI_Lower | Char
+CI_Upper | Char
+Count | Char
+Event_Type | Char
+Population | Num
+Race | Char
+Rate | Char
+Sex | Char
+Site | Char
+Year | Char
+--- sheet 7: BrainBySite
+VARIABLE IN 2004-2015 ASCII FILE | TYPE | NOTE
+Age | Char
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Behavior | Char
+Count | Char
+Crude_CI_Lower | Char
+Crude_CI_Upper | Char
+Crude_Rate | Char
+Population | Num
+Sex | Char
+Site | Char
+Year | Char
+--- sheet 8: ICCCBySite
+VARIABLE IN 1999-2015 ASCII FILE | TYPE | NOTE
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Count | Char
+Crude_CI_Lower | Char
+Crude_CI_Upper | Char
+Crude_Rate | Char
+ICCC_Group | Char
+Population | Num
+Age | Char
+Race | Char
+Sex | Char
+Year | Char
+--- sheet 9: ICCCByAge_adj
+VARIABLE IN 1999-2015 ASCII FILE | TYPE | NOTE
+Age | Char
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Count | Char
+ICCC_Group | Char
+Population | Num
+Year | Char
+--- sheet 10: ICCCByAge_cr
+VARIABLE IN 1999-2015 ASCII FILE | TYPE | NOTE
+Age | Char
+Age_Specific_CI_Lower | Char
+Age_Specific_CI_Upper | Char
+Age_Specific_Rate | Char
+Count | Char
+ICCC_Group | Char
+Population | Num
+Year | Char
+--- sheet 11: ChildBySite
+VARIABLE IN 1999-2015 ASCII FILE | TYPE | NOTE
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Count | Char
+Crude_CI_Lower | Char
+Crude_CI_Upper | Char
+Crude_Rate | Char
+Event_Type | Char
+Population | Num
+Age | Char
+Race | Char
+Sex | Char
+Site | Char
+Year | Char
+--- sheet 12: ChildByAge_adj
+VARIABLE IN 1999-2015 ASCII FILE | TYPE | NOTE
+Age | Char
+Age_Adjusted_CI_Lower | Char
+Age_Adjusted_CI_Upper | Char
+Age_Adjusted_Rate | Char
+Count | Char
+Event_Type | Char
+Population | Num
+Site | Char
+Year | Char
+--- sheet 13: ChildByAge_cr
+VARIABLE IN 1999-2015 ASCII FILE | TYPE | NOTE
+Age | Char
+Age_Specific_CI_Lower | Char
+Age_Specific_CI_Upper | Char
+Age_Specific_Rate | Char
+Count | Char
+Event_Type | Char
+Population | Num
+Site | Char
+Year | Char
