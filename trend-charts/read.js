@@ -200,7 +200,7 @@ function readRates(text, options = {}) {
       groups.get(name).push({ year: when, rate: value, se: error > 0 ? error : NaN });
     }
   }
-  let ages = [];
+  let ages = [], strata = null;
   if (adjust) {
     // Every group and year needs the same age groups, as in NCI's program. A standard population that the page brings is split to fit them.
     const first = [...byAge.values()][0], labels = first.rows.map(r => r.age), same = list => list.length === labels.length && list.every((a, i) => a === labels[i]);
@@ -214,16 +214,24 @@ function readRates(text, options = {}) {
       if (missing >= 0) throw new Error(t.cannotSplit(ageWords.standards[source][0], ageName(sorted[missing])));
       shares = labels.map((_, i) => people[order.indexOf(i)]);
     }
+    // The cases of every age group stay at hand, so that the age groups can be clustered by their trends
+    const kept = new Map();
     for (const { name, when, rows } of byAge.values()) {
       const mine = rows.map(r => r.age); if (new Set(mine).size !== mine.length) throw new Error(t.twice(name, said.get(when)));
       if (!same(mine)) { const sorted = [...mine].sort(), wanted = [...labels].sort(); if (sorted.length !== wanted.length || sorted.some((a, i) => a !== wanted[i])) throw new Error(t.otherAges(name, said.get(when))); }
-      const lined = same(mine) ? rows : labels.map(a => rows.find(r => r.age === a));
-      const made = adjusted(lined.map((r, i) => ({ ...r, standard: shares ? shares[i] : r.standard })), per);
+      const lined = (same(mine) ? rows : labels.map(a => rows.find(r => r.age === a))).map((r, i) => ({ ...r, standard: shares ? shares[i] : r.standard }));
+      const made = adjusted(lined, per);
       if (made.problem) throw new Error(t.cannotAdjust[made.problem](name, said.get(when)));
       if (!groups.has(name)) groups.set(name, []);
       groups.get(name).push({ year: when, rate: made.value, se: made.se > 0 ? made.se : NaN });
+      if (!kept.has(name)) kept.set(name, []); kept.get(name).push({ when, lined });
     }
     ages = labels;
+    // From youngest to oldest where the names of the age groups say so, and otherwise in the order of the table
+    speakOfAges(t === LANGUAGES.spanish ? 'es' : 'en');
+    const starts = labels.map(a => parseAge(a)?.[0]), order = labels.map((_, i) => i); if (starts.every(Number.isFinite)) order.sort((a, b) => starts[a] - starts[b]);
+    strata = { ages: order.map(i => labels[i]), cohorts: [...kept].map(([name, list]) => { list.sort((a, b) => a.when - b.when); const cell = pick => order.map(i => list.map(q => pick(q.lined[i])));
+      return { name, whens: list.map(q => q.when), count: cell(r => r.count), people: cell(r => r.people), standard: order.map(i => list[0].lined[i].standard), ...delay === undefined ? {} : { delay: cell(r => r.delay) } }; }) };
   }
   const list = [...groups].map(([name, points]) => ({ name, points: points.sort((a, b) => a.year - b.year) }));
   if (!list.length) throw new Error(t.noRows);
@@ -258,7 +266,9 @@ function readRates(text, options = {}) {
   const called = rate === undefined || !top ? '' : String(titles[rate]).trim();
   const unit = adjust ? t.unitOf[delayed ? 'delay' : 'adjusted'](perText) : kind === 'rate' ? t.unitOf.crude(perText) : kind ? t.unitOf[kind] : naming(called);
   const method = adjust ? t.methodOf.adjusted(source in STANDARDS ? ageWords.standards[source][0] : t.ownStandard, perText, delayed) : kind === 'rate' ? t.methodOf.rate(perText) : kind ? t.methodOf[kind] : '';
-  return { from: 'rates', unit, kind: adjust ? (delayed ? 'delay' : 'adjusted') : kind || 'given', per, method, time: c.spec, groups: list, notes };
+  // The age groups keep their points in time as the same numbers that the groups have
+  if (strata) for (const q of strata.cohorts) { q.years = q.whens.map(c.x); delete q.whens; }
+  return { from: 'rates', unit, kind: adjust ? (delayed ? 'delay' : 'adjusted') : kind || 'given', per, method, time: c.spec, groups: list, notes, ...strata ? { strata } : {} };
 }
 
 // ---- files from Joinpoint ----

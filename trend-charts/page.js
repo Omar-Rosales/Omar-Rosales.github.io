@@ -7,8 +7,9 @@ import { readFiles } from './read.js';
 import { detail, fileName, handOver, toCsv, toPng, toSvg } from './save.js';
 import { EXAMPLE } from './example.js';
 import { listed, stepName, t } from './words.js';
-import { estimateRows, jumpRows, modelRows, pairRows, pythonCode, showMore, showPairs } from './more.js';
+import { ageRows, clusterRows, estimateRows, jumpRows, modelRows, pairRows, pythonCode, showClusters, showMore, showPairs } from './more.js';
 import { assign, partOf, readMatrices } from './matrix.js';
+import { clusterAges, SEER_AGES, seerCoded } from './ages.js';
 import { name, time, useTime } from './time.js';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -69,6 +70,7 @@ const fitted = new Map(); // results that are already known, so that only new qu
 async function work(g, pause) {
   const out = leftOut(), points = g.points.map(p => ({ ...p, out: !!p.out || out.has(p.year) })), r = { id: g.id, name: g.name.trim() || t.noName, points };
   if (data.from === 'joinpoint') return Object.assign(r, { segments: g.segments, averages: g.averages });
+  if (g.problem) return Object.assign(r, { problem: g.problem });
   const use = points.filter(p => !p.out), zero = use.filter(p => !(p.rate > 0)).map(p => p.year), n = use.length;
   if (n < 4) return Object.assign(r, { problem: t.tooShort(n) });
   const extra = special(), before = use.filter(p => p.year < extra.jump).length, said = list => list.map(v => name(v, true));
@@ -103,17 +105,50 @@ function closeCall({ k, fits, tests }, method, n) {
   return n * (next[method] - best[method]) < 1 ? [k, next.k].sort((a, b) => a - b) : null;
 }
 
+// ---- age groups clustered by their trends ----
+
+// From counts by age group, the page can put neighboring age groups with the same trend into clusters, as the Multi-Group
+// Clustering of NCI's program does. Each cluster then is a group like any other, with an age-adjusted rate of its own.
+const clustering = () => !!data.strata && data.from === 'rates' && value('g-ages') === 'cluster';
+let clustered = { key: '', tables: [], setting: null };
+const clusterSetting = () => {
+  const rule = value('g-rule'), least = /^\s*\d{1,9}\s*$/.test(value('g-least')) ? +value('g-least') : 0;
+  return { per: data.per, least, backward: value('g-way') === 'back', out: [...leftOut()].sort((a, b) => a - b), weighted: value('f-weights') !== 'equal', scale: value('f-scale'), choose: rule, ...value('f-most') === '' ? {} : { most: +value('f-most') }, fewest: +value('f-fewest') || 0, ends: +value('f-least'), between: +value('f-between'),
+    ...value('g-most') ? { clusters: +value('g-most') } : {}, worth: number('g-worth') ?? 0, ...value('g-weights') === 'own' ? { own: true } : {}, ...rule === 'shuffle' ? { alpha: +value('f-alpha'), draws: shuffles(), ...value('f-early') ? { early: value('f-early') === 'bvalue' ? 'bvalue' : true } : {}, ...whole('f-seed') ? { seed: whole('f-seed') } : {} } : {} };
+};
+// Clusters the age groups of every group of the table, unless that is already known for these settings. The clusters take the place of the groups.
+async function clusterNow(pause, say) {
+  const s = data.strata, setting = clusterSetting(), key = JSON.stringify([setting, data.stamp]); if (key === clustered.key) return;
+  const codes = seerCoded(s.ages), ages = codes ? SEER_AGES : s.ages, groups = [], tables = [];
+  for (const [i, q] of s.cohorts.entries()) {
+    say(part => t.clusteringNow(i + 1, s.cohorts.length, Math.round(100 * (part || 0))));
+    const r = await clusterAges({ ...q, ages }, { ...setting, to: t.to('', '').trim(), pause }), all = data.plain.find(g => g.name === q.name) ?? data.plain[i];
+    if (r.problem) { groups.push({ name: all.name, points: all.points, problem: r.problem === 'few' ? t.clusterFew(setting.least) : t.clusterPeople }); continue; }
+    for (const c of r.clusters) groups.push({ name: q.name && s.cohorts.length > 1 ? `${q.name}, ${t.agesNamed(c.name, true)}` : t.agesNamed(c.name), points: c.points.map(p => ({ year: p.year, rate: p.rate, se: p.se > 0 ? p.se : NaN })) });
+    tables.push({ name: all.name, ...r, joined: r.before.length < ages.length });
+  }
+  // A cluster that was there before keeps its place in the chart, its name if someone changed it, and whether it is shown
+  const before = new Map(data.groups.filter(g => g.was).map(g => [g.was, g])), kept = g => before.get(g.name);
+  data.groups = groups.map(g => ({ ...g, was: g.name, id: kept(g)?.id ?? nextId++, on: kept(g)?.on ?? true, name: kept(g)?.name ?? g.name })); clustered = { key, tables, setting, codes }; listGroups();
+}
+
 const STALE = Symbol('a newer change came in');
 async function update() {
-  const mine = ++turn, list = data.groups.filter(g => g.on), got = [], busy = $('#busy');
-  let last = performance.now(), at = 0;
+  const mine = ++turn, got = [], busy = $('#busy');
+  let last = performance.now(), at = 0, list = [], saying = part => t.fitting(at + 1, list.length, part ? Math.round(part * 100) : 0);
   const pause = async part => {
     if (performance.now() - last < 60) return;
-    busy.textContent = t.fitting(at + 1, list.length, part ? Math.round(part * 100) : 0); busy.hidden = false;
+    busy.textContent = saying(part); busy.hidden = false;
     await new Promise(go => setTimeout(go)); last = performance.now();
     if (mine !== turn) throw STALE;
   };
-  try { for (const g of list) { got.push(await work(g, pause)); at++; await pause(); } } catch (e) { if (e === STALE) return; busy.hidden = true; throw e; }
+  try {
+    if (clustering()) { const fitting = saying; await clusterNow(pause, text => { saying = text; }); saying = fitting; }
+    else if (data.plain && data.groups !== data.plain) { data.groups = data.plain; clustered = { key: '', tables: [], setting: null }; listGroups(); }
+    if (mine !== turn) return;
+    list = data.groups.filter(g => g.on);
+    for (const g of list) { got.push(await work(g, pause)); at++; await pause(); }
+  } catch (e) { if (e === STALE) return; busy.hidden = true; throw e; }
   if (mine !== turn) return;
   results = got; busy.hidden = true;
   show(); numbers(); words();
@@ -263,12 +298,14 @@ $('#pairscsv').onclick = e => give(e.target, named(t.pairsFile), toCsv(pairRows(
 
 function more() {
   const good = results.filter(r => r.fits), method = value('f-choose'), extra = good.length ? special() : {};
+  const groupsNow = clustering() ? clustered : null; $('#clusterbox').hidden = !groupsNow?.tables.length;
+  if (groupsNow?.tables.length) showClusters($('#clusters'), groupsNow, { rule: t.ruleNames[groupsNow.setting.choose], linear: groupsNow.setting.scale === 'linear', own: !!groupsNow.setting.own });
   $('#morebox').hidden = $('#codebox').hidden = !good.length; if (!good.length) return;
   showMore($('#more'), longTable ? good : good.slice(0, MANY), shuffles()); $('#jumpcsv').hidden = !good.some(r => r.jump && !r.jump.known);
   // The comparison of groups in the Python code would take hours for long series, so the code leaves it out then
   const longPairs = good.length > 1 && !extra.finer && pairWork(Math.max(...good.map(r => r.series.years.length)), Math.max(...good.map(r => r.k)), +value('f-least'), +value('f-between'), pairDraws()) > PAIR_LIMIT;
   $('#code').textContent = pythonCode({ ...extra, longPairs, time: time(), first: good[0].points[0].year, out: [...leftOut()].sort((a, b) => a - b), choose: method in t.rules ? method : +method, most: value('f-most') === '' ? undefined : +value('f-most'), ends: +value('f-least'), between: +value('f-between'),
-    recent: lastYears(), periods: value('f-recent') === 'own' ? span(good[0].series.years, good[0].points.map(p => p.year), true) : [], alpha: +value('f-alpha'), draws: +value('f-draws'), resamples: +value('f-resamples'), equal: value('f-weights') === 'equal', pairAlpha: pairLevel(), pairDraws: pairDraws(), fromCounts: data.kind && data.kind !== 'given', matrices: good.filter(r => r.cov).map(r => [r.name, r.cov]) }, good.length);
+    recent: lastYears(), periods: value('f-recent') === 'own' ? span(good[0].series.years, good[0].points.map(p => p.year), true) : [], alpha: +value('f-alpha'), draws: +value('f-draws'), resamples: +value('f-resamples'), equal: value('f-weights') === 'equal', pairAlpha: pairLevel(), pairDraws: pairDraws(), fromCounts: data.kind && data.kind !== 'given', matrices: good.filter(r => r.cov).map(r => [r.name, r.cov]), ...clustering() && clustered.setting ? { cluster: { ...clustered.setting, codes: clustered.codes, several: data.strata.cohorts.length > 1, delayed: data.kind === 'delay' } } : {} }, good.length);
 }
 for (const id of ['c-alpha', 'c-draws']) $('#' + id).addEventListener('input', more);  // the code names the level and the permutations of the comparison
 
@@ -284,7 +321,8 @@ function words() {
   if (!good.length) return;
   const rings = good.some(r => r.points.some(p => p.out));
   $('#caption').textContent = t.caption(value('l-unit').trim() || t.rate, name(from, true), name(to, true), $('#l-timeline').checked, star, hollow, rings, good.length > 1, linear, jumped[0] && name(jumped[0].jump.first, true), +(1 - (joinpoint ? .95 : +value('f-level'))).toFixed(3));
-  $('#methods').textContent = joinpoint ? t.methodsJoinpoint(data.version) : (data.method ? data.method + ' ' : '') + t.methods(weighted, !open ? '' : method === 'shuffle' ? t.shuffled(shuffles().toLocaleString('en-US'), value('f-alpha')) : t.rules[method][1], most, good[0].k, +value('f-least'), good[0].averages.map(q => t.to(name(q.from, true), name(q.to, true))), gone, { ...extra, ...extra.jump !== undefined ? { jump: name(extra.jump, true) } : {}, yearly: time().yearly, shift: time().shift, kind: data.kind });
+  const c = clustering() && clustered.setting, grouped = c ? t.methodCluster({ least: c.least, back: c.backward, joined: clustered.tables.some(q => q.joined), rule: c.choose === 'shuffle' ? t.shuffled(shuffles().toLocaleString('en-US'), value('f-alpha')) : t.rules[c.choose][1], most: c.clusters, worth: c.worth, own: c.own, linear }) + ' ' : '';
+  $('#methods').textContent = joinpoint ? t.methodsJoinpoint(data.version) : grouped + (data.method ? data.method + ' ' : '') + t.methods(weighted, !open ? '' : method === 'shuffle' ? t.shuffled(shuffles().toLocaleString('en-US'), value('f-alpha')) : t.rules[method][1], most, good[0].k, +value('f-least'), good[0].averages.map(q => t.to(name(q.from, true), name(q.to, true))), gone, { ...extra, ...extra.jump !== undefined ? { jump: name(extra.jump, true) } : {}, yearly: time().yearly, shift: time().shift, kind: data.kind });
 }
 
 // ---- taking it away ----
@@ -328,6 +366,8 @@ $('#yearly').onclick = e => { const both = worded(), [group, when, ...rest] = t.
 $('#modelscsv').onclick = e => give(e.target, named(t.modelsFile), toCsv(modelRows(results)));
 $('#estimatescsv').onclick = e => give(e.target, named(t.estimatesFile), toCsv(estimateRows(results)));
 $('#jumpcsv').onclick = e => give(e.target, named(t.jumpFile), toCsv(jumpRows(results)));
+$('#clustercsv').onclick = e => give(e.target, named(t.clusterFile), toCsv(clusterRows(clustered.tables)));
+$('#agescsv').onclick = e => give(e.target, named(t.agesFile), toCsv(ageRows(clustered.tables)));
 $('#copycode').onclick = e => copy(e.target, $('#code').textContent);
 $('#copycaption').onclick = e => copy(e.target, $('#caption').textContent);
 $('#copymethods').onclick = e => copy(e.target, $('#methods').textContent);
@@ -348,7 +388,7 @@ $('#allnone').addEventListener('click', e => { const b = e.target.closest('butto
 
 // ---- putting numbers in ----
 
-const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'd-step-name', 'f-intervals', 'f-level', 'f-level-places', 'f-level-means', 'f-level-jump', 'f-resamples', 'f-reseed', 'f-reseed-each', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-jump-as', 'f-phi', 'f-matrix', 'f-errors-as', 'f-design-df', 'f-finer', 'f-worth', 's-size', 'd-kind', 'd-per', 'd-standard', 'd-step', 'd-pace', 'd-shift'];
+const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'd-step-name', 'f-intervals', 'f-level', 'f-level-places', 'f-level-means', 'f-level-jump', 'f-resamples', 'f-reseed', 'f-reseed-each', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-jump-as', 'f-phi', 'f-matrix', 'f-errors-as', 'f-design-df', 'f-finer', 'f-worth', 'g-ages', 'g-least', 'g-way', 'g-rule', 'g-weights', 'g-most', 'g-worth', 's-size', 'd-kind', 'd-per', 'd-standard', 'd-step', 'd-pace', 'd-shift'];
 const snapshot = () => JSON.stringify({ data, files: lastFiles, controls: Object.fromEntries(CONTROLS.map(id => [id, value(id)])), timeline: $('#l-timeline').checked });
 function restore(text) {
   const s = JSON.parse(text, (k, v) => v === null ? NaN : v); // JSON writes a missing number as null
@@ -358,7 +398,7 @@ function restore(text) {
   $('#l-timeline').checked = s.timeline;
   setUp(); return update();
 }
-const choosing = () => { $('#mostbox').hidden = $('#fewestbox').hidden = !(value('f-choose') in t.rules); $('#choose-help').hidden = value('f-choose') !== 'shuffle'; for (const q of $$('.perms')) q.hidden = value('f-choose') !== 'shuffle'; $('#resamplebox').hidden = $('#reseedbox').hidden = $('#reseedeachbox').hidden = value('f-intervals') !== 'resampled'; $('#spanbox').hidden = value('f-recent') !== 'own'; for (const p of $$('.jumps')) p.hidden = value('f-scale') !== 'log'; for (const p of $$('.surveys')) p.hidden = !value('f-matrix').trim(); $('#designbox').hidden = !value('f-matrix').trim() || value('f-errors-as') !== 'matrix'; };
+const choosing = () => { $('#mostbox').hidden = $('#fewestbox').hidden = !(value('f-choose') in t.rules); $('#choose-help').hidden = value('f-choose') !== 'shuffle'; for (const q of $$('.perms')) q.hidden = value('f-choose') !== 'shuffle' && !(data && clustering() && value('g-rule') === 'shuffle'); $('#resamplebox').hidden = $('#reseedbox').hidden = $('#reseedeachbox').hidden = value('f-intervals') !== 'resampled'; $('#spanbox').hidden = value('f-recent') !== 'own'; for (const p of $$('.jumps')) p.hidden = value('f-scale') !== 'log'; for (const p of $$('.surveys')) p.hidden = !value('f-matrix').trim(); $('#designbox').hidden = !value('f-matrix').trim() || value('f-errors-as') !== 'matrix'; $('#clusterpick').hidden = !data?.strata || data.from !== 'rates'; for (const p of $$('.clusters')) p.hidden = !data || !clustering(); };
 // Joinpoint has already fitted the trends, so there a year can only be marked as left out
 function setUp() {
   // Plain numbers can have a name of the person's own for one step, which has to be known before any sentence is made
@@ -370,7 +410,7 @@ function setUp() {
   const say = (s, text) => { $(s).textContent = text; }, options = (id, texts) => $$(`#${id} option`).forEach((o, i) => { o.textContent = texts[i]; });
   say('label[for="f-least"]', L.least); say('label[for="f-between"]', L.between); say('#between-help', L.betweenHelp); say('#weights-help', L.weightsHelp); options('f-recent', L.recent);
   say('label[for="f-span"]', L.span); say('#span-help', L.spanHelp); say('label[for="f-scale"]', L.scale); say('label[for="f-jump"]', L.jump); say('#jump-help', L.jumpHelp);
-  say('#phi-help', L.phiHelp); say('#worth-help', L.worthHelp); options('f-finer', L.finer); say('#choose-help', L.chooseHelp); say('#yearly', L.csv);
+  say('#phi-help', L.phiHelp); say('#worth-help', L.worthHelp); say('#g-worth-help', L.clusterWorthHelp); say('#g-least-help', L.clusterLeastHelp); options('f-finer', L.finer); say('#choose-help', L.chooseHelp); say('#yearly', L.csv);
   $('#f-span').placeholder = plainYears ? $('#f-span').dataset.years ??= $('#f-span').placeholder : spanExample(); $('#f-jump').inputMode = c.dated || c.span ? 'text' : 'numeric';
   // Changes can be per year only where the table says its quarters, months, weeks or days as dates
   $('#pacebox').hidden = !(c.dated && data.from === 'rates');
@@ -384,15 +424,16 @@ function tell(lines, undo, bad) {
 }
 function start(table, controls) {
   longTable = false;
-  data = { from: table.from, version: table.version || '', parts: table.parts, kind: table.kind || 'given', method: table.method || '', time: table.time || {}, groups: table.groups.map((g, i) => ({ ...g, id: nextId++, on: i < MANY })) };
+  data = { from: table.from, version: table.version || '', parts: table.parts, kind: table.kind || 'given', method: table.method || '', time: table.time || {}, groups: table.groups.map((g, i) => ({ ...g, id: nextId++, on: i < MANY })), per: table.per, stamp: ++stamps, ...table.strata ? { strata: table.strata } : {} };
+  data.plain = data.groups;   // the groups as the table has them, which clusters of age groups can take the place of
   useTime(data.time);
-  for (const [id, v] of Object.entries({ 'l-title': '', 'l-source': '', 'l-unit': table.unit || t.rate, 'l-layout': 'auto', 'l-focus': '', 'l-axis': 'auto', 'f-out': (table.leftOut || []).join(', '), 'f-most': '', 'f-span': '', 'f-jump': '', 'f-ratio': '', 'f-spread': '', 'f-worth': '', 'f-matrix': '', ...controls })) $('#' + id).value = v;
+  for (const [id, v] of Object.entries({ 'l-title': '', 'l-source': '', 'l-unit': table.unit || t.rate, 'l-layout': 'auto', 'l-focus': '', 'l-axis': 'auto', 'f-out': (table.leftOut || []).join(', '), 'f-most': '', 'f-span': '', 'f-jump': '', 'f-ratio': '', 'f-spread': '', 'f-worth': '', 'f-matrix': '', 'g-ages': '', ...controls })) $('#' + id).value = v;
   setUp(); return update();
 }
 // How to read a table: what to work out from counts, per how many people, what to do with age groups, what one step of time is,
 // whether changes are per step or per year, and how far to move the points
 const reading = () => ({ kind: value('d-kind'), per: +value('d-per'), standard: value('d-standard'), step: value('d-step'), pace: value('d-pace'), shift: parseFloat(value('d-shift').replace(',', '.')) || 0 });
-let lastFiles = null;   // the table as it came, so that a new choice can read it again
+let lastFiles = null, stamps = 0;   // the table as it came, so that a new choice can read it again, and a number for each table that was read
 function take(files, again) {
   try {
     const table = readFiles(files, data.from === 'joinpoint' ? data.parts : null, reading()), more = table.groups.length - MANY;
@@ -401,7 +442,7 @@ function take(files, again) {
     // Reading the same table another way keeps what was typed for the chart and the trend
     // What was typed as points in time stays only while it still means the same
     const same = again && table.time.unit === data.time.unit && !!table.time.calendar === !!data.time.calendar;
-    start(table, again ? Object.fromEntries(['l-title', 'l-source', 'l-layout', 'l-axis', 'f-most', 'f-ratio', 'f-spread', 'f-worth', 'f-matrix', ...same ? ['f-out', 'f-span', 'f-jump'] : []].map(id => [id, value(id)])) : undefined);
+    start(table, again ? Object.fromEntries(['l-title', 'l-source', 'l-layout', 'l-axis', 'f-most', 'f-ratio', 'f-spread', 'f-worth', 'f-matrix', 'g-ages', ...same ? ['f-out', 'f-span', 'f-jump'] : []].map(id => [id, value(id)])) : undefined);
     tell([...table.notes, ...more > 0 ? [t.firstOnes(MANY, table.groups.length)] : []], !again);
     return true;
   } catch (e) { tell([e.message], false, true); return false; }
@@ -444,6 +485,7 @@ $('#l-layout').addEventListener('input', () => { if (value('l-layout') === 'many
 // A matrix is typed or pasted as many lines, so the trends wait until the typing pauses
 let typing = 0;
 for (const id of CONTROLS.filter(id => id.startsWith('f-'))) $('#' + id).addEventListener('input', id === 'f-matrix' ? () => { clearTimeout(typing); typing = setTimeout(() => { choosing(); update(); }, 400); } : () => { choosing(); update(); });
+for (const id of ['g-ages', 'g-least', 'g-way', 'g-rule', 'g-weights', 'g-most', 'g-worth']) $('#' + id).addEventListener(id === 'g-least' || id === 'g-worth' ? 'change' : 'input', () => { choosing(); update(); });
 $('#matrixopen').onclick = () => $('#matrixfile').click();
 $('#matrixfile').onchange = async e => { const [file] = e.target.files; e.target.value = ''; if (!file) return; if (/\.(xlsx?|xlsm|numbers|ods)$/i.test(file.name)) return tell([t.spreadsheet], false, true); $('#f-matrix').value = await textOf(file); choosing(); update(); };
 

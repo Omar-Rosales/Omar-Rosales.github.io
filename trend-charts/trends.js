@@ -753,13 +753,16 @@ export async function resample(s, fit, { ends = 2, between = 2, draws = 5001, se
 
 // ---- comparing two groups ----
 
-// Two groups as one model: the same line for both, or lines that run side by side
-function together(a, b, parallel) {
-  const join = (u, v) => { const w = new Float64Array(u.length + v.length); w.set(u); w.set(v, u.length); return w; }, none = new Float64Array(a.n), fixed = a.fixed.map((c, i) => join(c, b.fixed[i])); if (parallel) fixed.push(join(none, b.ones));
+// Several groups as one model: the same line for all, or lines that run side by side, each at a height of its own. by gives each
+// group a factor for its rows, which is how a group whose rates scatter more counts for less.
+function stacked(list, parallel, by) {
+  const n = list[0].n, join = parts => { const w = new Float64Array(n * list.length); parts.forEach((v, g) => { w.set(v, g * n); const c = by?.[g] ?? 1; if (c !== 1) for (let i = g * n; i < (g + 1) * n; i++) w[i] *= c; }); return w; }, none = new Float64Array(n);
+  const fixed = list[0].fixed.map((_, i) => join(list.map(s => s.fixed[i]))); if (parallel) for (let g = 1; g < list.length; g++) fixed.push(join(list.map((s, i) => i === g ? s.ones : none)));
   const basis = []; for (const c of fixed) basis.push(unit(strip(c, basis)));
-  const window = (from, to) => { const p = a.window(from, to), q = b.window(from, to); return v => join(p(v.subarray(0, a.n)), q(v.subarray(a.n))); };
-  return { n: a.n, half: a.n, x: a.x, z: join(a.z, b.z), floor: a.floor + b.floor, at: a.at, finer: a.finer, dense: a.dense || b.dense, window, basis, fixed, ones: fixed[0], line: fixed[1], hinge: j => join(a.hinge(j), b.hinge(j)), parameters: fixed.length };
+  const window = (from, to) => { const each = list.map(s => s.window(from, to)); return v => { const parts = each.map((take, g) => take(v.subarray(g * n, (g + 1) * n))), w = new Float64Array(parts.reduce((sum, q) => sum + q.length, 0)); let at = 0; for (const q of parts) { w.set(q, at); at += q.length; } return w; }; };
+  return { n, half: n, x: list[0].x, z: join(list.map(s => s.z)), floor: list.reduce((sum, s, g) => sum + s.floor * (by?.[g] ?? 1) ** 2, 0), at: list[0].at, finer: list[0].finer, linear: list[0].linear, dense: list.some(s => s.dense), window, basis, fixed, ones: fixed[0], line: fixed[1], hinge: j => join(list.map(s => s.hinge(j))), parameters: fixed.length };
 }
+const together = (a, b, parallel) => stacked([a, b], parallel);
 // Do two groups have the same trend? test is "same" for one line for both and "parallel" for lines with the same slopes.
 // k is the number of joinpoints in all models. The chance comes from shuffling what the shared model leaves.
 // A comparison fits thousands of shuffled series, and for each one it has to try every set of joinpoints. PAIR_LIMIT is how many
@@ -798,6 +801,75 @@ export async function comparePair(a, b, { choose = 'wbic', most, ends = 2, betwe
     out.push({ ...r, alone, together: both, different: r.p < alpha });
   }
   return out;
+}
+
+// ---- groups that share a trend ----
+
+// How far apart two trends are, as the distance between two clusters of Kim and others (2014): at every point in time that is
+// not a joinpoint of either model, the difference between their changes per year without its sign, and then the average of those.
+// NCI's help says that its weights allow for unequal spacing without giving them. Here each point counts for the time around it,
+// which is the paper's plain average when the points are equally spaced.
+export function apartness(s, a, b) {
+  const slopes = f => { let v = 0; return Array.from(f.b.slice(1, f.k + 2), d => v += d); }, per = s.linear ? v => v : v => 100 * Math.expm1(v), n = s.n, x = s.x;
+  // The change in the segment that holds point i, and whether a joinpoint of either model lies on that point
+  const of = (f, i) => per(slopes(f)[f.joins.filter(j => j < i).length]), turn = i => [...a.joins, ...b.joins].some(j => Math.abs(j - i) < 1e-9);
+  let sum = 0, all = 0;
+  for (let i = 0; i < n; i++) {
+    if (turn(i)) continue;
+    const w = n < 2 ? 1 : !i ? x[1] - x[0] : i === n - 1 ? x[i] - x[i - 1] : (x[i + 1] - x[i - 1]) / 2;
+    sum += w * Math.abs(of(a, i) - of(b, i)); all += w;
+  }
+  return all ? sum / all : 0;
+}
+// Groups in a fixed order, such as age groups, are put into clusters of neighbors whose trends run side by side. This is the
+// Multi-Group Clustering of NCI's program, after Kim, Luo, Kim, Chen and Feuer (2014). list holds the prepared groups in their order.
+// 1. Every stretch of neighboring groups gets one model with lines side by side, for each number of joinpoints, and choose says
+//    how many it has. The number that counts is the largest of that one and of what each of its groups gets alone.
+// 2. For each number of clusters, the best way to cut the groups into that many stretches leaves the least unexplained in all.
+// 3. BIC chooses the number of clusters. It counts a parameter for every cut, two for every joinpoint, one slope for every cluster
+//    and one height for every group.
+// 4. With worth, clusters whose trends are less than that far apart are not worth telling apart, so the number goes down
+//    until all neighbors are at least that far apart. worth is in percentage points per year, or in the unit of the rates on the linear scale.
+// own gives every group an error variance of its own, as the paper does: what the group's own model leaves, for each degree of
+// freedom. Its rows are divided by that, so that a group whose rates scatter more than their standard errors allow counts for less.
+// The answer has a row for each number of clusters with its stretches, their joinpoints and fits, what is left (q), the parameters
+// and BIC. best is the number that BIC chooses, final the one after worth, and steps what worth found on the way.
+export async function cluster(list, { choose = 'wbic', most, fewest = 0, ends = 2, between = 2, clusters, worth = 0, own = false, pause, ...options } = {}) {
+  const size = list.length, first = list[0], n = first.n;
+  if (list.some(s => s.n !== n || s.x.some((v, i) => v !== first.x[i]))) throw new Error('Every group needs the same years');
+  if (list.some(s => s.parameters !== 2)) throw new Error('Groups are clustered with the standard model, without a jump');
+  const room = Math.max(0, Math.min(roomFor(n, ends, between), Math.floor((n - 3) / 3))), limit = Math.min(room, typeof choose === 'number' ? choose : most ?? usualMost(n)), found = list.map(() => []), all = size * (size + 1) / 2; let done = 0;
+  const fitted = async (c, by = 1) => {
+    const fits = score(c, search(c, limit, ends, between)), { k } = await pick(c, fits, choose, { ends, between, fewest: Math.min(fewest, fits.at(-1).k), ...options, ...pause ? { pause: () => pause(done / all) } : {} });
+    if (pause) await pause(++done / all);
+    return { k, fits: fits.map(f => ({ k: f.k, joins: f.joins, b: f.b, sse: f.sse * by })) };
+  };
+  // Each group alone comes first, because its own scatter is what the weights of the paper are made of
+  for (let g = 0; g < size; g++) found[g][g] = await fitted(list[g]);
+  // scatter is what the model of each group leaves for each degree of freedom. With standard errors as weights it is 1 where the
+  // rates scatter as much as those errors say, and more where they scatter more.
+  const scatter = list.map((s, g) => { const f = found[g][g].fits[found[g][g].k], df = n - s.parameters - 2 * f.k; return df > 0 ? f.sse / df : NaN; }), weight = scatter.map(v => own && v > 0 ? 1 / v : 1);
+  if (own) for (let g = 0; g < size; g++) for (const f of found[g][g].fits) f.sse *= weight[g];
+  for (let i = 0; i < size; i++) for (let j = i + 1; j < size; j++) found[i][j] = await fitted(stacked(list.slice(i, j + 1), true, own ? weight.slice(i, j + 1).map(Math.sqrt) : undefined));
+  const best = (i, j) => { const { fits, k } = found[i][j]; let top = k; for (let g = i; g <= j; g++) top = Math.max(top, found[g][g].k); return fits[Math.min(top, fits.length - 1)]; };
+  // least[m][j] is the least that the first j + 1 groups leave in m + 1 clusters, and from[m][j] is where the last of those starts
+  const top = Math.max(1, Math.min(clusters ?? size, size)), least = [], from = [];
+  for (let m = 0; m < top; m++) {
+    least[m] = new Array(size).fill(Infinity); from[m] = new Array(size).fill(-1);
+    for (let j = m; j < size; j++) for (let i = m ? m : 0; i <= (m ? j : 0); i++) { const q = (m ? least[m - 1][i - 1] : 0) + best(i, j).sse; if (q < least[m][j] - 1e-12 * q) { least[m][j] = q; from[m][j] = i; } }
+  }
+  const total = size * n, rows = [];
+  for (let m = 0; m < top; m++) {
+    const parts = []; for (let j = size - 1, l = m; l >= 0; l--) { const i = from[l][j]; parts.unshift([i, j]); j = i - 1; }
+    const fits = parts.map(([i, j]) => best(i, j)), q = fits.reduce((sum, f) => sum + f.sse, 0), joinpoints = fits.map(f => f.k), parameters = m + 2 * joinpoints.reduce((a, b) => a + b, 0) + (m + 1) + size;
+    rows.push({ clusters: m + 1, parts, joinpoints, fits, q, parameters, bic: Math.log(q / total) + parameters * Math.log(total) / total });
+  }
+  const chosen = rows.reduce((a, b) => b.bic < a.bic - 1e-12 ? b : a).clusters, steps = []; let final = chosen;
+  if (worth > 0) for (;;) {
+    const row = rows[final - 1], gaps = row.fits.slice(1).map((f, i) => apartness(first, row.fits[i], f)), passed = gaps.every(d => d >= worth);
+    steps.push({ clusters: final, gaps, passed }); if (passed || final === 1) break; final--;
+  }
+  return { groups: size, points: n, alone: list.map((_, g) => found[g][g].k), scatter, rows, best: chosen, final, steps };
 }
 
 // How much of one year's error is still there in the next year, from what the largest model leaves

@@ -93,6 +93,7 @@
 .behind section { margin: 4px 0 18px; } .behind h3 { margin: 14px 0 6px; font-size: 1.08rem; font-weight: 600; color: #fff; }
 .behind .wide { overflow-x: auto; margin: 0 0 8px; } .behind .wide:focus-visible, .settings pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .numbers .behind table.trends { width: 100%; margin: 0; border: 0; background: none; color: #fff; border-collapse: collapse; font-variant-numeric: tabular-nums; --bs-table-bg: transparent; --bs-table-color: #fff; }
 .behind .trends th, .behind .trends td { padding: 5px 0 5px 14px; font-size: .95rem; white-space: nowrap; } .behind .trends td:nth-child(2) { font-weight: 400; }
+.behind .trends.lists th:nth-child(2), .behind .trends.lists td:nth-child(2) { min-width: min(30ch, 58vw); text-align: left; white-space: normal; } .behind .trends.lists td:nth-child(3) { min-width: 9ch; white-space: normal; } .behind .trends.lists td span { white-space: nowrap; }
 .behind .trends tbody tr:last-child > * { padding-bottom: 8px; } .behind .trends .on > * { font-weight: 700; color: var(--bright); }
 .behind p { max-width: 66ch; margin: 6px 0 10px; font-size: .97rem; line-height: 1.5; color: #fff; } .behind p.note, #verdict p.note { font-size: .93rem; color: var(--haze); }
 .settings pre { max-width: 100%; margin: 6px 0 10px; padding: 14px 16px; border-radius: 12px; background: #ffffff12; color: #fff; font-size: .88rem; line-height: 1.5; overflow-x: auto; white-space: pre; }

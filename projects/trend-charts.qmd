@@ -14,7 +14,7 @@ image-alt: "Joinpoint trend chart maker, with a chart of colorectal cancer rates
 place: "Any place with yearly rates"
 themes: [Informatics, Registries]
 data: "Rates or counts by year, quarter, month, week or day that you bring, or results from NCI's Joinpoint program"
-methods: "Joinpoint regression, model selection with BIC and permutation tests, resampled intervals, jump models, survey estimates with a variance-covariance matrix, pairwise tests for parallel and coincident trends"
+methods: "Joinpoint regression, model selection with BIC and permutation tests, resampled intervals, jump models, survey estimates with a variance-covariance matrix, clustering of age groups by their trends, pairwise tests for parallel and coincident trends"
 tools: "Python, pandas, matplotlib, JavaScript"
 ---
 
@@ -30,6 +30,7 @@ This tool produces both the analysis and the figure from a table of annual rates
 - Handles the difficult cases as well, such as a jump caused by a change in coding, autocorrelated errors, and tests of whether two groups share the same trend.
 - Takes the variance-covariance matrix of survey estimates, for surveys that return to the same sampled areas, so that errors shared between years are allowed for.
 - Calculates crude, age-adjusted and delay-adjusted rates, proportions and percents from counts, with the standard errors of NCI's program.
+- Finds the clusters of neighboring age groups whose trends run side by side, from counts by age group, and gives each cluster a rate and a trend of its own.
 - Reads rates by year, quarter, month, week or day, periods of several years and plain numbers, and reports changes per step or per year.
 - Fits long series, such as ten years of months or a year of days, with up to seven joinpoints in a second or two, where trying every set of joinpoints would take hours.
 - Reports the tables that NCI's program reports, namely every model that was tried and the estimates of the chosen one, and compares every pair of groups.
@@ -56,6 +57,7 @@ The Python version works with pandas tables and draws the same figure with matpl
 - On NCI's example of a change in coding, it finds the same joinpoints and the same size of jump. With the setting that follows NCI's program, it returns all 999 numbers that the program saved for the 18 models of that example, to six significant digits. On 18 series that other researchers fitted with the jump model, it agrees with the program in every joinpoint, percent change and interval of 17, and the permutation test chooses the same number of joinpoints in all 18.
 - That comparison also showed that NCI's program leaves an estimated jump out of its standard errors and out of the residuals that its permutation test shuffles. The page keeps the jump in both unless that setting is chosen, and its documentation explains the difference.
 - With a variance-covariance matrix, a second calculation in Python that inverts the matrices directly agrees on 166 models to seven digits. In simulated surveys whose neighboring years shared part of their error, the 95% intervals held the true change in 96% to 98% of series with the matrix and in 80% to 89% with standard errors alone.
+- The clustering of age groups has no shared output of NCI's program either. A second calculation in Python that tries every set of joinpoints and every division of the groups gives the same clusters, and the worked examples in NCI's help are reproduced. In 300 simulated tables with three known clusters, the page returned exactly those clusters in 96%, and where all ages shared one trend it returned a single cluster in 99%.
 - The tests that compare two groups have no shared output of NCI's program to be checked against. In 2,000 simulated pairs for each setting, they rejected a true assumption in 3.6% to 5.0% of pairs at the 5% level when the number of joinpoints was set in advance, and in 6.8% to 8.1% when it was chosen from the same rates.
 - The web page and the Python version are tested against each other on more than 100 series, with every option, each time the site is updated.
 

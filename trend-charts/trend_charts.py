@@ -28,7 +28,7 @@ import functools
 import re
 import unicodedata
 import warnings
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from math import ceil, floor, inf, log, log10, nan, sqrt
 from pathlib import Path
@@ -1050,24 +1050,36 @@ def carry_over(s, model):
 
 # ---- comparing two groups ----
 
-class _Pair:
-    """Two groups as one model: the same line for both, or lines that run side by side."""
+class _Stack:
+    """Several groups as one model: the same line for all, or lines that run side by side, each at a height of its own."""
 
-    def __init__(self, a, b, parallel):
-        self.pair, self.n, self.x, self.finer, self.at, self.dense = (a, b), a.n, a.x, a.finer, a.at, a.dense or b.dense
-        self.z, self.fixed = np.r_[a.z, b.z], np.vstack([a.fixed, b.fixed])
+    def __init__(self, groups, parallel, by=None):
+        """by gives each group a factor for its rows, which is how a group whose rates scatter more counts for less."""
+        first = groups[0]
+        self.pair, self.n, self.x, self.finer, self.at, self.linear = tuple(groups), first.n, first.x, first.finer, first.at, first.linear
+        self.by = [1.0] * len(groups) if by is None else list(by)
+        self.dense = any(s.dense for s in groups)
+        self.z, self.fixed = np.concatenate([s.z * c for s, c in zip(groups, self.by)]), np.vstack([s.fixed * c for s, c in zip(groups, self.by)])
         if parallel:
-            self.fixed = np.column_stack([self.fixed, np.r_[np.zeros(a.n), b.fixed[:, 0]]])
-        self.parameters, self.basis, self.floor = self.fixed.shape[1], np.linalg.qr(self.fixed)[0], a.floor + b.floor
+            own = [np.concatenate([s.fixed[:, 0] * c if i == g else np.zeros(s.n) for i, (s, c) in enumerate(zip(groups, self.by))]) for g in range(1, len(groups))]
+            self.fixed = np.column_stack([self.fixed, *own])
+        self.parameters, self.basis, self.floor = self.fixed.shape[1], np.linalg.qr(self.fixed)[0], sum(s.floor * c * c for s, c in zip(groups, self.by))
 
     strip = Series.strip
 
     def hinges(self, places):
-        return np.vstack([s.hinges(places) for s in self.pair])
+        return np.vstack([s.hinges(places) * c for s, c in zip(self.pair, self.by)])
 
     def window(self, start, stop):
-        first, second = (s.window(start, stop) for s in self.pair)
-        return lambda values: np.concatenate([first(values[:self.n]), second(values[self.n:])])
+        each = [s.window(start, stop) for s in self.pair]
+        return lambda values: np.concatenate([take(values[g * self.n:(g + 1) * self.n]) for g, take in enumerate(each)])
+
+
+class _Pair(_Stack):
+    """Two groups as one model: the same line for both, or lines that run side by side."""
+
+    def __init__(self, a, b, parallel):
+        super().__init__([a, b], parallel)
 
 
 PAIR_LIMIT = 5e9  # how many sets of joinpoints times shuffles a comparison of two groups may take, which is a few minutes
@@ -1103,6 +1115,114 @@ def compare(a, b, test="parallel", k=0, ends=2, between=2, draws=4499, seed=7160
     seen = f(c.z[:, None])[0]
     drawn = f((c.z - model.rest)[:, None] + model.rest[shuffles(2 * n, draws, seed)])
     return {"test": test, "k": k, "joinpoints": a.at(list(model.joins)).tolist(), "f": seen, "p": (1 + (drawn >= seen * (1 - 1e-9)).sum()) / (draws + 1)}
+
+
+# ---- groups that share a trend ----
+
+def apartness(s, a, b):
+    """How far apart two trends are, as the distance between two clusters of Kim and others (2014): at every point in time
+    that is not a joinpoint of either model, the difference between their changes per year without its sign, and then the
+    average of those. NCI's help says that its weights allow for unequal spacing without giving them. Here each point
+    counts for the time around it, which is the paper's plain average when the points are equally spaced. a and b are
+    models of the same years."""
+    per = (lambda v: v) if s.linear else percent
+    n = len(s.x)
+    spots, joins = np.arange(n, dtype=float), np.r_[np.array(a.joins, float), np.array(b.joins, float)]
+    keep = np.array([not np.any(np.abs(joins - i) < 1e-9) for i in spots])
+    of = lambda m: per(np.cumsum(m.b[1:m.k + 2]))[np.searchsorted(np.array(m.joins, float), spots)]
+    gaps = np.diff(s.x)
+    weight = np.ones(n) if n < 2 else np.r_[gaps[0], (gaps[1:] + gaps[:-1]) / 2, gaps[-1]]
+    return float((weight * abs(of(a) - of(b)))[keep].sum() / weight[keep].sum()) if keep.any() else 0.0
+
+
+def cluster(groups, choose="wbic", most=None, fewest=0, ends=2, between=2, clusters=None, worth=0.0, alpha=0.05, seed=7160, draws=4499, early=False, own_scatter=False):
+    """Groups in a fixed order, such as age groups, are put into clusters of neighbors whose trends run side by side. This is
+    the Multi-Group Clustering of NCI's program, after Kim, Luo, Kim, Chen and Feuer (2014). groups holds the Series in order.
+
+    1. Every stretch of neighboring groups gets one model with lines side by side, for each number of joinpoints, and choose
+       says how many it has. The number that counts is the largest of that one and of what each of its groups gets alone.
+    2. For each number of clusters, the best way to cut the groups into that many stretches leaves the least unexplained.
+    3. BIC chooses the number of clusters. It counts a parameter for every cut, two for every joinpoint, one slope for every
+       cluster and one height for every group.
+    4. With worth, clusters whose trends are less than that far apart are not worth telling apart, so the number goes down
+       until all neighbors are at least that far apart.
+
+    own_scatter gives every group an error variance of its own, as the paper does: what the group's own model leaves, for
+    each degree of freedom. Its rows are divided by that, so that a group whose rates scatter more than their standard
+    errors allow counts for less. NCI's help does not say which weights its program uses.
+
+    Returns a dict. rows has one entry for each number of clusters with its parts (first and last group of each stretch),
+    their joinpoints and models, what is left (q), the parameters and bic. best is the number that BIC chooses, final the
+    one after worth, steps what worth found on the way, alone the joinpoints of each group by itself, and scatter what the
+    model of each group leaves for each degree of freedom, which is 1 where the rates scatter as their standard errors say."""
+    size, first = len(groups), groups[0]
+    n = first.n
+    if any(s.n != n or (s.x != first.x).any() for s in groups):
+        raise ValueError("Every group needs the same years.")
+    if any(s.parameters != 2 for s in groups):
+        raise ValueError("Groups are clustered with the standard model, without a jump.")
+    room = max(0, min(room_for(n, ends, between), (n - 3) // 3))
+    limit = min(room, choose if isinstance(choose, (int, np.integer)) else usual_most(n) if most is None else most)
+    found = {}
+
+    def fitted(c):
+        models = search(c, limit, ends, between)
+        return pick(c, models, choose, alpha, seed, draws, min(fewest, models[-1].k), ends, between, early)[0], models
+
+    # Each group alone comes first, because its own scatter is what the weights of the paper are made of
+    # scatter is what the model of each group leaves for each degree of freedom. With standard errors as weights it is 1
+    # where the rates scatter as much as those errors say, and more where they scatter more.
+    weight, scatter = [1.0] * size, [nan] * size
+    for g in range(size):
+        k, models = found[g, g] = fitted(groups[g])
+        df = n - groups[g].parameters - 2 * k
+        if df > 0:
+            scatter[g] = models[k].sse / df
+        if own_scatter and scatter[g] > 0:
+            weight[g] = 1 / scatter[g]
+            found[g, g] = (k, [replace(m, sse=m.sse * weight[g]) for m in models])
+    for i in range(size):
+        for j in range(i + 1, size):
+            found[i, j] = fitted(_Stack(groups[i:j + 1], True, [sqrt(w) for w in weight[i:j + 1]] if own_scatter else None))
+
+    def best(i, j):
+        k, models = found[i, j]
+        return models[min(max(k, *(found[g, g][0] for g in range(i, j + 1))), len(models) - 1)]
+
+    top = max(1, min(size if clusters is None else clusters, size))
+    least, start = np.full((top, size), np.inf), np.full((top, size), -1)
+    for m in range(top):
+        for j in range(m, size):
+            for i in ([0] if m == 0 else range(m, j + 1)):
+                q = (least[m - 1, i - 1] if m else 0.0) + best(i, j).sse
+                if q < least[m, j] - 1e-12 * q:
+                    least[m, j], start[m, j] = q, i
+    total, rows = size * n, []
+    for m in range(top):
+        parts, j = [], size - 1
+        for level in range(m, -1, -1):
+            i = int(start[level, j])
+            parts.insert(0, (i, j))
+            j = i - 1
+        models = [best(i, j) for i, j in parts]
+        q, joinpoints = sum(f.sse for f in models), [f.k for f in models]
+        parameters = m + 2 * sum(joinpoints) + (m + 1) + size
+        rows.append({"clusters": m + 1, "parts": parts, "joinpoints": joinpoints, "models": models, "q": q, "parameters": parameters,
+                     "bic": log(q / total) + parameters * log(total) / total})
+    chosen = rows[0]
+    for row in rows[1:]:
+        if row["bic"] < chosen["bic"] - 1e-12:
+            chosen = row
+    final, steps = chosen["clusters"], []
+    while worth > 0:
+        row = rows[final - 1]
+        gaps = [apartness(first, a, b) for a, b in zip(row["models"], row["models"][1:])]
+        passed = all(d >= worth for d in gaps)
+        steps.append({"clusters": final, "gaps": gaps, "passed": passed})
+        if passed or final == 1:
+            break
+        final -= 1
+    return {"groups": size, "points": n, "alone": [found[g, g][0] for g in range(size)], "scatter": scatter, "rows": rows, "best": chosen["clusters"], "final": final, "steps": steps}
 
 
 # ---- tables in, tables out ----
@@ -1502,6 +1622,169 @@ def rates_from_counts(data, by=None, year="year", count="count", population="pop
         weight = weight / weight.sum()
         rows.append([*(key if isinstance(key, tuple) else (key,)), (weight * each).sum() * per, np.sqrt((weight ** 2 * spread).sum()) * per])
     return pd.DataFrame(rows, columns=keys + ["rate", "se"])
+
+
+def _compress(counts, least=0, backward=False):
+    """Before age groups are clustered, neighbors are put together until every count is above the least one allowed, in
+    every year. counts has a row for each age group and a column for each year. Going forward, an age group with too few
+    cases joins the group before it, and going backward the group after it, as in the count compression of NCI's program.
+    Returns the first and the last age group of each new group, or None when even all age groups together have too few."""
+    order = list(range(len(counts)))[::-1 if backward else 1]
+    small = lambda rows: bool((counts[rows].sum(axis=0) <= least).any())
+    parts, now = [], [order[0]]
+    for a in order[1:]:
+        if small(now) or small([a]):
+            now.append(a)
+        else:
+            parts.append(now)
+            now = [a]
+    parts.append(now)
+    return None if small(parts[-1]) else sorted((min(part), max(part)) for part in parts)
+
+
+def _age_span(first, last):
+    """What to call age groups that were put together, in the way the table writes its ages: 5-9 with 80-84 is 5-84,
+    10-14 with 85+ is 10+, and "05-09 years" with "80-84 years" is "05-84 years", as in NCI's program."""
+    first, last = str(first), str(last)
+    if first == last:
+        return first
+    under, start, numbers = re.match(r"\s*(<|under|less than|menos de|menores de)", first, re.I), re.search(r"\d+", first), list(re.finditer(r"\d+", last))
+    if start is None or not numbers:
+        return f"{first} to {last}"
+    lead, begin, end = ("" if under else first[:start.start()]), ("0" if under else start[0]), numbers[-1]
+    tail = last[end.end():]
+    if re.match(r"\s*(≥|>=|>)", last):
+        return f"{lead}{begin}+"
+    if re.match(r"\s*\+", tail):
+        return f"{lead}{begin}+" + re.sub(r"^\s*\+", "", tail)
+    worded = re.search(r"\b(and|or) (over|older|more)\b|\b[yo] m[aá]s\b|\bplus\b", tail, re.I)
+    return f"{lead}{begin}{tail}" if worded else f"{lead}{begin}-{end[0]}{tail}"
+
+
+def _pooled(cases, spread, people, standard=None, per=100000):
+    """The rate of one or several age groups in each year. cases, spread and people have a row for each age group and a
+    column for each year: the count (times its delay factor), the count times the factor squared, and the population.
+    One row gives a crude rate. Several rows are weighted by their standard populations, which gives an age-adjusted rate.
+    Without standard populations the rows are added up."""
+    if len(cases) == 1 or standard is None:
+        return cases.sum(axis=0) / people.sum(axis=0) * per, np.sqrt(spread.sum(axis=0)) / people.sum(axis=0) * per
+    w = (np.asarray(standard, float) / np.sum(standard))[:, None]
+    return (w * cases / people).sum(axis=0) * per, np.sqrt((w ** 2 * spread / people ** 2).sum(axis=0)) * per
+
+
+@dataclass
+class Clusters:
+    """What cluster_ages gives back. Each part is a table."""
+    rates: pd.DataFrame       # the columns of by, cluster, year, rate, se: the age-adjusted rate of each cluster, ready for fit_trends
+    ages: pd.DataFrame        # the age groups after those with few cases were put together: ages, the least, mean and most cases in a year, and scatter: what its own model leaves for each degree of freedom, which is 1 where the rates scatter as their standard errors say
+    selection: pd.DataFrame   # one row for each number of clusters: the clusters, their joinpoints, q, parameters, bic, and whether it is best or final
+    steps: pd.DataFrame       # with worth: each number of clusters that was looked at, the smallest gap between neighbors, and whether it passed
+    summary: pd.DataFrame     # one row for each group: age groups, years, the most clusters allowed, the best number by BIC, the final number and its q
+
+
+SEER_AGES = ["0", "1-4"] + [f"{a}-{a + 4}" for a in range(5, 85, 5)] + ["85+"]   # the 19 age groups that SEER*Stat numbers 0 to 18
+
+
+def cluster_ages(data, by=None, year="year", count="count", population="population", age="age", standard=None, delay=None,
+                 per=100000, order=None, names=None, min_count=0, backward=False, leave_out=(), weighted=True, scale="log", choose="wbic",
+                 most=None, fewest=0, least=2, ends=None, between=None, max_clusters=None, worth=0.0, alpha=0.05, seed=7160,
+                 draws=4499, stop_early=False, own_scatter=False):
+    """Clusters age groups whose trends run side by side, as the Multi-Group Clustering of NCI's Joinpoint program does,
+    and returns the rate of each cluster as Clusters. fit_trends(clusters.rates, by="cluster") then fits their trends.
+
+    data has one row for each group of by, year and age group, with the cases in count and the people in population.
+    standard     the column with the standard population of each age group. With it, each cluster gets an age-adjusted
+                 rate. Without it the rate of a cluster is its cases over its people
+    delay        the column with delay factors, which multiply the counts
+    order        the age groups from youngest to oldest. Without it they are sorted by the first number in their names
+    names        what to call the age groups: a list in their order, such as SEER_AGES for the age groups that SEER*Stat
+                 numbers 0 to 18, or a dict from the names in the table to the names to show
+    min_count    age groups are put together with their neighbors until every count is above this number in every year,
+                 from the youngest on, or with backward=True from the oldest. NCI's program calls this count compression
+    leave_out    years that stay out of the clustering. The rates that come back still have them
+    weighted     False gives every year the same weight. Otherwise the rates are weighted by their standard errors,
+                 which take the counts as Poisson counts
+    choose       how many joinpoints a stretch of neighboring age groups gets while clustering: "wbic", "bic", "bic3",
+                 "mbic", "data", "shuffle" for the permutation test, or a number. most, fewest, least, ends and between
+                 are those of fit_trends
+    max_clusters the most clusters allowed. Without it, as many as there are age groups
+    worth        clusters whose changes per year differ by less than this on average are not worth telling apart, so the
+                 number of clusters goes down until all neighbors differ by at least that much. NCI's program calls this
+                 the clustering MADWD. It is in percentage points per year, or in the unit of the rates on the linear scale
+    own_scatter  True gives every age group an error variance of its own, from the scatter around its own trend, as the
+                 paper of the method does. Age groups whose rates scatter more than their standard errors allow, which
+                 are often those with the most cases, then count for less
+
+    The steps are those that NCI documents. Every stretch of neighboring age groups gets one model with lines side by
+    side, and its number of joinpoints is the largest of what the stretch and each of its age groups get. For each
+    number of clusters, the best cut into stretches leaves the least unexplained (q). BIC then chooses the number of
+    clusters, counting a parameter for every cut, two for every joinpoint, one slope for every cluster and one height
+    for every age group (Kim, Luo, Kim, Chen and Feuer 2014).
+    """
+    by = [by] if isinstance(by, str) else list(by or [])
+    needed = [year, age, count, population] + [c for c in (standard, delay) if c]
+    table, keys = data.dropna(subset=needed), _named(data.dropna(subset=needed), by)
+    if table.duplicated(by + [year, age]).any():
+        raise ValueError("Some groups have two rows for the same year and age group.")
+    labels = list(order) if order is not None else sorted(table[age].astype(str).unique(), key=lambda a: (0 if re.match(r"\s*(<|under|less than|menos de|menores de)", a, re.I) else 1, int((re.search(r"\d+", a) or ["0"])[0]), a))
+    if isinstance(names, dict):
+        called = {str(a): str(b) for a, b in names.items()}
+        names = [called.get(a, a) for a in labels]
+    shown = labels if names is None else [str(a) for a in names]
+    if len(shown) != len(labels):
+        raise ValueError(f"names has {len(shown)} names, and the table has {len(labels)} age groups.")
+    rule = dict(ends=ends or least, between=between or least)
+    rates, before, selection, steps, summary = [], [], [], [], []
+    for name, rows in table.groupby(keys, sort=False):
+        key = {c: rows[c].iloc[0] for c in by}
+        wide = lambda column: rows.assign(**{age: rows[age].astype(str)}).pivot(index=age, columns=year, values=column).reindex(labels)
+        n, people = wide(count), wide(population)
+        if n.isna().any().any() or people.isna().any().any():
+            raise ValueError(f"{name} needs every age group in every year. An age group or a year is missing.")
+        years, factor = np.array(n.columns, float), np.ones(n.shape) if delay is None else wide(delay).to_numpy(float)
+        n, people = n.to_numpy(float), people.to_numpy(float)
+        shares = None if standard is None else wide(standard).iloc[:, 0].to_numpy(float)
+        used = ~np.isin(years, list(leave_out))
+        parts = _compress(n[:, used], min_count, backward)
+        if parts is None:
+            raise ValueError(f"{name} has too few cases. Even all age groups together do not have more than {min_count} in every year.")
+        span = lambda part: slice(part[0], part[1] + 1)
+        label = lambda a, b: _age_span(shown[parts[a][0]], shown[parts[b][1]])
+        cases, spread, crowd = (np.array([m[span(part)].sum(axis=0) for part in parts]) for m in (n * factor, n * factor ** 2, people))
+        weights = None if shares is None else np.array([shares[span(part)].sum() for part in parts])
+        if (crowd[:, used] <= 0).any():
+            raise ValueError(f"{name} has an age group without population in some year.")
+        first = len(before)
+        for i, part in enumerate(parts):
+            counts = n[span(part)].sum(axis=0)[used]
+            before.append({**key, "ages": label(i, i), "least": counts.min(), "mean": counts.mean(), "most": counts.max()})
+        series = []
+        for i in range(len(parts)):
+            value, error = _pooled(cases[i:i + 1, used], spread[i:i + 1, used], crowd[i:i + 1, used], None, per)
+            series.append(Series(years[used], value, error if weighted else None, scale))
+        found = cluster(series, choose, most, fewest, rule["ends"], rule["between"], max_clusters, worth, alpha, seed, draws, stop_early, own_scatter)
+        for i, value in enumerate(found["scatter"]):
+            before[first + i]["scatter"] = value
+        for row in found["rows"]:
+            selection.append({**key, "clusters": row["clusters"], "ages": " | ".join(label(i, j) for i, j in row["parts"]), "joinpoints": ", ".join(map(str, row["joinpoints"])),
+                              "q": row["q"], "parameters": row["parameters"], "bic": row["bic"], "best": row["clusters"] == found["best"], "final": row["clusters"] == found["final"]})
+        for step in found["steps"]:
+            steps.append({**key, "clusters": step["clusters"], "smallest_gap": min(step["gaps"], default=np.nan), "gaps": ", ".join(f"{d:.4g}" for d in step["gaps"]), "passed": step["passed"]})
+        final = found["rows"][found["final"] - 1]
+        summary.append({**key, "age_groups": len(parts), "years": int(used.sum()), "most_clusters": len(found["rows"]), "best": found["best"], "final": found["final"], "q": final["q"]})
+        for i, j in final["parts"]:
+            with np.errstate(divide="ignore", invalid="ignore"):
+                value, error = _pooled(cases[i:j + 1], spread[i:j + 1], crowd[i:j + 1], None if weights is None else weights[i:j + 1], per)
+            rates.append(pd.DataFrame({**key, "cluster": label(i, j), year: n_years(years), "rate": value, "se": error}))
+    table = lambda rows, columns: pd.DataFrame(rows, columns=by + columns)
+    return Clusters(pd.concat(rates, ignore_index=True), table(before, ["ages", "least", "mean", "most", "scatter"]),
+                    table(selection, ["clusters", "ages", "joinpoints", "q", "parameters", "bic", "best", "final"]),
+                    table(steps, ["clusters", "smallest_gap", "gaps", "passed"]), table(summary, ["age_groups", "years", "most_clusters", "best", "final", "q"]))
+
+
+def n_years(years):
+    """Years as whole numbers where they are whole, so that a table of rates reads 2005 and not 2005.0."""
+    return years.astype(int) if (years % 1 == 0).all() else years
 
 
 def _matrix_of(covariance, name, position, groups):

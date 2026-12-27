@@ -37,3 +37,43 @@ export function adjusted(rows, per = 100000) {
   }
   return { value: value * per, se: Math.sqrt(variance) * per };
 }
+
+// ---- age groups before and after clustering ----
+
+// Before age groups are clustered, neighbors are put together until every count is above the least one allowed, in every year.
+// counts[a][t] is the count of age group a in year t. Going forward, an age group with too few cases joins the group before
+// it, and going backward the group after it, as in the count compression of NCI's program. Gives the first and the last
+// age group of each new group, or a problem when even all age groups together have too few cases.
+export function compress(counts, least = 0, backward = false) {
+  const order = counts.map((_, a) => a); if (backward) order.reverse();
+  const small = list => counts[0].some((_, t) => !(list.reduce((sum, a) => sum + counts[a][t], 0) > least)), parts = []; let now = [order[0]];
+  for (const a of order.slice(1)) { if (small(now) || small([a])) now.push(a); else { parts.push(now); now = [a]; } }
+  parts.push(now);
+  if (small(parts.at(-1))) return { problem: 'few' };
+  return { parts: parts.map(p => [Math.min(...p), Math.max(...p)]).sort((a, b) => a[0] - b[0]) };
+}
+
+// What to call age groups that were put together, in the way the table writes its ages: 5-9 with 80-84 is 5-84, 10-14 with 85+
+// is 10+, and "05-09 years" with "80-84 years" is "05-84 years", as in NCI's program. Names without numbers are joined with a
+// word such as "to".
+export function ageSpan(first, last, to = 'to') {
+  if (first === last) return first;
+  const under = /^\s*(<|under|less than|menos de|menores de)/i.test(first), start = /\d+/.exec(first), numbers = [...last.matchAll(/\d+/g)];
+  if (!start || !numbers.length) return `${first} ${to} ${last}`;
+  // The first age as the table writes it, with what stands before it, and what follows the last age of the oldest group
+  const lead = under ? '' : first.slice(0, start.index), from = under ? '0' : start[0], end = numbers.at(-1), tail = last.slice(end.index + end[0].length);
+  if (/^\s*(≥|>=|>)/.test(last)) return `${lead}${from}+`;
+  if (/^\s*\+/.test(tail)) return `${lead}${from}+${tail.replace(/^\s*\+/, '')}`;
+  return /\b(and|or) (over|older|more)\b|\b[yo] m[aá]s\b|\bplus\b/i.test(tail) ? `${lead}${from}${tail}` : `${lead}${from}-${end[0]}${tail}`;
+}
+
+// The rate of one or several age groups in one year. rows: [{ cases, spread, people, standard }], where cases is the count
+// (times its delay factor) and spread the count times the factor squared. One row gives a crude rate. Several rows are weighted
+// by their standard populations, which gives an age-adjusted rate. Without standard populations the rows are added up.
+export function pooled(rows, per = 100000) {
+  const all = rows.reduce((sum, r) => sum + (r.standard ?? 0), 0);
+  if (rows.length === 1 || !(all > 0)) { const cases = rows.reduce((s, r) => s + r.cases, 0), spread = rows.reduce((s, r) => s + r.spread, 0), people = rows.reduce((s, r) => s + r.people, 0); return { value: cases / people * per, se: Math.sqrt(spread) / people * per }; }
+  let value = 0, variance = 0;
+  for (const r of rows) { const w = r.standard / all; value += w * r.cases / r.people; variance += w * w * r.spread / (r.people * r.people); }
+  return { value: value * per, se: Math.sqrt(variance) * per };
+}

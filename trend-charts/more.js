@@ -32,11 +32,19 @@ export const jumpRows = results => [t.jumpHeads, ...results.filter(r => r.jump &
 export const pairRows = found => [t.pairHeads, ...found.flatMap(({ a, b, tests, apart: [d] }) => tests.map(x =>
   [a.name, b.name, t.testNames[x.test], x.alone[0], x.alone[1], x.together, x.k, exact(x.f), exact(x.p), ...d ? [exact(d.difference), exact(d.low), exact(d.high), exact(d.p)] : ['', '', '', '']]))];
 
+// One row for each age group that went into the clustering, and one for each number of clusters, as on the Clustering Calculations
+// tab of Joinpoint. With a smallest difference worth keeping, the rows that were looked at say how close the closest neighbors are.
+export const ageRows = tables => [t.agesHeads, ...tables.flatMap(q => q.before.map(b => [q.name, b.name, b.least, exact(b.mean), b.most, exact(b.scatter)]))];
+export const clusterRows = tables => [t.clusterHeads, ...tables.flatMap(q => q.found.rows.map(row => {
+  const step = q.found.steps.find(s => s.clusters === row.clusters);
+  return [q.name, row.clusters, q.names(row).join(' | '), row.joinpoints.join(', '), exact(row.q), row.parameters, exact(row.bic), row.clusters === q.found.best ? t.yes : '', row.clusters === q.found.final ? t.yes : '', step?.gaps.length ? exact(Math.min(...step.gaps)) : '', step?.passed ? t.yes : ''];
+}))];
+
 // ---- for the page ----
 
-function table(heads, rows, label) {
-  const out = make('table', { className: 'trends' }, make('thead', {}, make('tr', {}, ...heads.map(h => make('th', { scope: 'col' }, h)))),
-    make('tbody', {}, ...rows.map(r => make('tr', { className: r.on ? 'on' : '' }, ...r.cells.map((c, i) => make(i ? 'td' : 'th', i ? {} : { scope: 'row' }, String(c)))))));
+function table(heads, rows, label, kind = '') {
+  const out = make('table', { className: 'trends' + kind }, make('thead', {}, make('tr', {}, ...heads.map(h => make('th', { scope: 'col' }, h)))),
+    make('tbody', {}, ...rows.map(r => make('tr', { className: r.on ? 'on' : '' }, ...r.cells.map((c, i) => make(i ? 'td' : 'th', i ? {} : { scope: 'row' }, ...Array.isArray(c) ? c : [String(c)]))))));
   // On a narrow screen the table scrolls sideways inside its box, so the box can take the keyboard's focus and carries the table's name
   const box = make('div', { className: 'wide', tabIndex: 0 }, out); for (const part of [out, box]) part.setAttribute('aria-label', label); box.setAttribute('role', 'region');
   return box;
@@ -59,6 +67,21 @@ export function showMore(box, list, draws) {
   const notes = [...survey.map(r => t.scatterSaid(r.name, short(r.matrix.scatter, 2), pSaid(r.matrix.p), r.matrix.p < .05 ? 1 : r.matrix.p > .95 ? -1 : 0, r.matrix.given)),
     ...flagged.length ? flagged.map(r => t.carries(r.name, r.check.lag1.toFixed(2), r.k, r.check.other)) : list.some(r => r.check && !r.matrix) ? [t.noCarry] : []];
   box.replaceChildren(...parts, ...notes.map(n => make('p', { className: 'check' }, n)));
+}
+
+// How the age groups were clustered: the age groups that went in, every number of clusters with what it leaves and its BIC, and
+// what the smallest difference worth keeping did to the number
+export function showClusters(box, { tables, setting, codes }, { rule, linear, own }) {
+  // The list of clusters can be long, so it breaks between clusters and never inside the name of one
+  const whole = v => v.toLocaleString('en-US'), tenth = v => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }), listed = names => names.flatMap((name, i) => [...i ? [' | '] : [], make('span', {}, name)]);
+  const parts = tables.map(q => make('section', {}, make('h3', {}, q.name),
+    make('p', {}, t.clusterBefore(q.before.length, setting.least, setting.backward, q.joined)),
+    table([...t.clusterBeforeColumns, ...setting.weighted ? [t.clusterScatterHead] : []], q.before.map(b => ({ cells: [b.name, whole(b.least), tenth(b.mean), whole(b.most), ...setting.weighted ? [none(b.scatter) ? '' : tenth(b.scatter)] : []] })), t.clusterBeforeOf(q.name)),
+    ...setting.weighted && q.before.some(b => b.scatter > 0) ? [make('p', {}, t.clusterScatter(tenth(Math.min(...q.before.map(b => b.scatter).filter(v => v > 0))), tenth(Math.max(...q.before.map(b => b.scatter).filter(v => v > 0))), own, Math.max(...q.before.map(b => b.scatter).filter(v => v > 0)) >= 2))] : [],
+    table(t.clusterColumns, q.found.rows.map(row => ({ on: row.clusters === q.found.final, cells: [row.clusters, listed(q.names(row)), row.joinpoints.join(', '), short(row.q, 3), short(row.bic)] })), t.clustersOf(q.name), ' lists'),
+    make('p', {}, t.clusterSaid(q.found.best, q.found.rows.length, rule, short(q.found.rows[q.found.best - 1].q, 3), own)),
+    ...q.found.steps.map(s => make('p', {}, s.gaps.length ? t.clusterStep(s.clusters, short(Math.min(...s.gaps), 2), setting.worth, s.passed, linear) : t.clusterOne))));
+  box.replaceChildren(...codes ? [make('p', { className: 'check' }, t.clusterCodes)] : [], ...parts);
 }
 
 // Every pair of groups: both tests, and how far apart the average changes are
@@ -106,22 +129,29 @@ export function pythonCode(o, many) {
   if (o.jump !== undefined) { add(only, 'jump', worded ? `${when([o.jump])}[0]` : String(o.jump)); if (o.ratio) { add(only, 'ratio', o.ratio); if (o.spread) add(only, 'ratio_se', o.spread); } else if (o.jumpAs) add(only, 'jump_as', text(o.jumpAs)); }
   if (o.finer) add(only, 'finer', o.finer);
   if (o.worth) add(only, 'worth', o.worth);
+  // Clusters of age groups come from the counts, and the trends are then fitted to the rates of the clusters
+  const g = o.cluster, timeColumn = worded ? 'period' : other ? 'time' : 'year', groups = !g ? [] : ['counts', ...g.several ? ['by="group"'] : [], ...worded || other ? ['year="time"'] : [], 'standard="standard"', ...g.delayed ? ['delay="delay"'] : [], ...g.codes ? ['names=SEER_AGES'] : [],
+    ...g.per !== 100000 ? [`per=${g.per}`] : [], ...g.least ? [`min_count=${g.least}`] : [], ...g.backward ? ['backward=True'] : [], ...o.out.length ? [`leave_out=${when(o.out)}`] : [], ...g.weighted ? [] : ['weighted=False'], ...o.scale === 'linear' ? ['scale="linear"'] : [],
+    ...g.choose !== 'wbic' ? [`choose=${text(g.choose)}`] : [], ...g.most !== undefined ? [`most=${g.most}`] : [], ...g.fewest ? [`fewest=${g.fewest}`] : [], ...g.ends !== g.between ? [`ends=${g.ends}`, `between=${g.between}`] : g.ends !== 2 ? [`least=${g.ends}`] : [],
+    ...g.clusters ? [`max_clusters=${g.clusters}`] : [], ...g.worth ? [`worth=${g.worth}`] : [], ...g.own ? ['own_scatter=True'] : [], ...g.choose === 'shuffle' ? [...g.alpha !== .05 ? [`alpha=${g.alpha}`] : [], ...g.draws !== 4499 ? [`draws=${g.draws}`] : [], ...g.seed && g.seed !== 7160 ? [`seed=${g.seed}`] : [], ...g.early ? [`stop_early=${g.early === 'bvalue' ? text('bvalue') : 'True'}`] : []] : []];
+  const source = g ? 'clusters.rates' : 'rates', by = g ? (g.several ? '["group", "cluster"]' : '"cluster"') : '"group"';
   // A call with its arguments on as many lines as they need
   const call = (start, args) => { const lines = [start]; for (const a of args) { const next = lines.at(-1) + (lines.at(-1).endsWith('(') ? '' : ', ') + a; if (next.length > 96 && !lines.at(-1).endsWith('(')) { lines[lines.length - 1] += ','; lines.push(' '.repeat(start.length) + a); } else lines[lines.length - 1] = next; } return lines.join('\n') + ')'; };
   return [
     ...survey ? ['import numpy as np'] : [],
     'import pandas as pd',
-    `from trend_charts import ${many > 1 ? 'compare_averages, compare_groups, ' : ''}fit_trends${worded ? ', to_time' : ''}`,
+    `from trend_charts import ${g?.codes ? 'SEER_AGES, ' : ''}${g ? 'cluster_ages, ' : ''}${many > 1 ? 'compare_averages, compare_groups, ' : ''}fit_trends${worded ? ', to_time' : ''}`,
     '',
-    ...o.fromCounts ? [`# ${t.codeCounts}`] : [],
-    `rates = pd.read_csv("rates.csv")    # ${t.codeTable(worded ? 'period' : other ? 'time' : 'year')}`,
-    ...!worded && c?.shift ? [`rates["${other ? 'time' : 'year'}"] = rates["${other ? 'time' : 'year'}"] + ${c.shift}    # ${t.codeShift}`] : [],
-    ...worded ? [`when = lambda *names: list(to_time(names${steps.map(s => ', ' + s).join('')}))    # ${t.codeTime(year(o.first), num(o.first))}`, 'rates["time"] = when(*rates["period"])'] : [],
+    ...o.fromCounts && !g ? [`# ${t.codeCounts}`] : [],
+    g ? `counts = pd.read_csv("counts.csv")    # ${t.codeClusterTable(timeColumn, g.several, g.delayed)}` : `rates = pd.read_csv("rates.csv")    # ${t.codeTable(timeColumn)}`,
+    ...!worded && c?.shift ? [`${g ? 'counts' : 'rates'}["${other ? 'time' : 'year'}"] = ${g ? 'counts' : 'rates'}["${other ? 'time' : 'year'}"] + ${c.shift}    # ${t.codeShift}`] : [],
+    ...worded ? [`when = lambda *names: list(to_time(names${steps.map(s => ', ' + s).join('')}))    # ${t.codeTime(year(o.first), num(o.first))}`, `${g ? 'counts' : 'rates'}["time"] = when(*${g ? 'counts' : 'rates'}["period"])`] : [],
+    ...g ? [...g.codes ? [`# ${t.codeClusterNames}`] : [], call('clusters = cluster_ages(', groups), `print(clusters.ages)         # ${t.codeClusterAges}`, `print(clusters.selection)    # ${t.codeClusterPick}`] : [],
     ...!survey ? [] : many > 1 ? [`# ${t.codeMatrix}`, 'matrices = {', ...survey.flatMap(([name, m]) => [`    ${JSON.stringify(name)}: np.array([`, ...rowsOf(m, '        '), '    ]),']), '}'] : [`# ${t.codeMatrix}`, 'matrix = np.array([', ...rowsOf(survey[0][1], '    '), '])'],
-    call('trends = fit_trends(', ['rates', ...many > 1 ? ['by="group"'] : [], ...shared, ...only]),
+    call('trends = fit_trends(', [source, ...many > 1 || g ? [`by=${by}`] : [], ...shared, ...only]),
     'print(trends.segments)',
     `print(trends.models)       # ${t.codeModels}`,
     `print(trends.estimates)    # ${t.codeEstimates}`,
-    ...many > 1 ? ['', ...o.longPairs ? [`# ${t.codeLong}`, ...(call('print(compare_groups(', ['rates', '"group"', ...shared, ...pairs]) + ')').split('\n').map(line => '# ' + line)] : [`# ${t.codePairs}`, call('print(compare_groups(', ['rates', '"group"', ...shared, ...pairs]) + ')'], `# ${t.codeAverages}`, 'print(compare_averages(trends))'] : [],
+    ...many > 1 ? ['', ...o.longPairs ? [`# ${t.codeLong}`, ...(call('print(compare_groups(', [source, by, ...shared, ...pairs]) + ')').split('\n').map(line => '# ' + line)] : [`# ${t.codePairs}`, call('print(compare_groups(', [source, by, ...shared, ...pairs]) + ')'], `# ${t.codeAverages}`, 'print(compare_averages(trends))'] : [],
   ].join('\n');
 }

@@ -16,7 +16,7 @@ import pandas as pd
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from trend_charts import Series, average, choose_by_shuffling, compare_averages, compare_groups, compare_trends, describe, estimates, fit_trends, place_intervals, rates_from_counts, room_for, score, search, time_name, to_time, usual_most  # noqa: E402
+from trend_charts import SEER_AGES, Series, average, choose_by_shuffling, cluster, cluster_ages, compare_averages, compare_groups, compare_trends, describe, estimates, fit_trends, place_intervals, rates_from_counts, room_for, score, search, time_name, to_time, usual_most  # noqa: E402
 
 # The numbers of the model estimates, in the order in which the page is checked against them
 JUMP = ["at", "ratio", "low", "high", "p", "value_se", "ratio_se", "ratio_low", "ratio_high", "ratio_p"]
@@ -363,6 +363,58 @@ def longs():
     return made
 
 
+def clusters():
+    """Age groups clustered by their trends: groups of rates, a simulated table of cases by age group, and NCI's sample of counts
+    by age. The options carry the names of the page, and the answers the tables that the page shows."""
+    rng, made = np.random.default_rng(31), []
+    shapes = [lambda i: 0.03 * np.minimum(i, 12) - 0.04 * np.clip(i - 12, 0, None), lambda i: -0.01 * i, lambda i: 0.02 * i,
+              lambda i: 0.05 * np.minimum(i, 6) - 0.02 * np.clip(i - 6, 0, None) - 0.03 * np.clip(i - 15, 0, None)]
+    # Groups of rates in a fixed order, each with one of the shapes above. Neighbors with the same shape belong together.
+    for n, which, o, weighted in ((25, [0, 0, 0, 1, 1, 2, 2, 2], {}, True), (22, [1, 1, 3, 3, 3], {"choose": "bic"}, True), (30, [0, 0, 1, 1, 1, 1, 2], {"worth": 2.5}, True),
+                                  (24, [2, 2, 2, 2], {"choose": "bic3", "clusters": 3}, False), (28, [0, 3, 3, 1, 1, 2], {"choose": "data", "ends": 3, "between": 3, "most": 3}, True),
+                                  (20, [1, 1, 1, 0, 0], {"choose": "shuffle", "draws": 199, "most": 2}, True), (26, [0, 0, 2, 2, 1, 1], {"scale": "linear", "worth": 0.5}, True),
+                                  (25, [3, 3, 0, 0, 0], {"choose": 1}, False), (23, [0, 1, 2], {"fewest": 1, "worth": 1.0}, True), (21, [1, 1, 0, 0, 0], {"choose": "shuffle", "draws": 299, "early": True, "alpha": 0.1, "seed": 11}, True),
+                                  (24, [0, 0, 1, 1, 2, 2], {"own": True}, True), (22, [3, 3, 3, 1, 1], {"own": True, "choose": "bic", "worth": 1.0}, False)):
+        i, size = np.arange(n), 3 + 0.5 * np.arange(len(which)) + 0.3 * rng.random(len(which))
+        counts = [np.maximum(1, rng.poisson(np.exp(size[g] + shapes[c](i)))).astype(float) for g, c in enumerate(which)]
+        found = cluster([Series(1995.0 + i, c, np.sqrt(c) if weighted else None, o.get("scale", "log")) for c in counts], o.get("choose", "wbic"), o.get("most"), o.get("fewest", 0), o.get("ends", 2),
+                        o.get("between", 2), o.get("clusters"), o.get("worth", 0.0), o.get("alpha", 0.05), o.get("seed", 7160), o.get("draws", 4499), o.get("early", False), o.get("own", False))
+        made.append({"kind": "rates", "years": (1995 + i).tolist(), "rates": [c.tolist() for c in counts], "weighted": weighted, "options": o,
+                     "answer": {"alone": found["alone"], "scatter": found["scatter"], "best": found["best"], "final": found["final"], "rows": [[r["clusters"], r["parameters"], r["q"], r["bic"]] for r in found["rows"]],
+                                "parts": [[list(part) for part in r["parts"]] for r in found["rows"]], "joinpoints": [list(r["joinpoints"]) for r in found["rows"]],
+                                "steps": [[s["clusters"], float(s["passed"]), *s["gaps"]] for s in found["steps"]]}})
+
+    def shown(c):
+        """The tables of a clustering as numbers and names, group after group"""
+        return {"before": c.ages[["least", "mean", "most", "scatter"]].to_numpy(float).tolist(), "beforeNames": c.ages.ages.tolist(), "rows": c.selection[["clusters", "parameters", "q", "bic"]].to_numpy(float).tolist(),
+                "names": c.selection.ages.tolist(), "joinpoints": c.selection.joinpoints.astype(str).tolist(), "best": c.summary.best.tolist(), "final": c.summary.final.tolist(),
+                "steps": c.steps[["clusters", "smallest_gap", "passed"]].to_numpy(float).tolist(), "clusters": c.rates.cluster.tolist(), "rates": c.rates[["year", "rate", "se"]].to_numpy(float).tolist()}
+    # The names of the page's settings, and what the Python version calls them
+    python = lambda o: {{"least": "min_count", "out": "leave_out", "clusters": "max_clusters", "early": "stop_early", "own": "own_scatter"}.get(k, k): v for k, v in o.items()}
+
+    # Cases by age group and year. Ages under 35 rise slowly, ages 35 to 64 rise and then fall, and ages 65 and over fall.
+    ages = ["00 years", "01-04 years"] + [f"{a:02d}-{a + 4:02d} years" for a in range(5, 85, 5)] + ["85+ years"]
+    standard = [13818, 55317, 72533, 73032, 72169, 66478, 64529, 71044, 80762, 81851, 72118, 62716, 48454, 38793, 34264, 31773, 26999, 17842, 15508]
+    years = np.arange(1995, 2020); i = np.arange(len(years))
+    shape = lambda a: 0.01 * i if a < 8 else 0.03 * np.minimum(i, 12) - 0.04 * np.clip(i - 12, 0, None) if a < 14 else -0.02 * i
+    base = np.array([0.02, 0.01, 0.01, 0.02, 0.2, 0.6, 1.5, 4, 9, 20, 45, 90, 160, 260, 380, 520, 680, 820, 900])
+    people = np.round(np.array([s * 2700 * (1 + 0.01 * i) for s in standard]))
+    count = rng.poisson(np.array([base[a] * np.exp(shape(a)) for a in range(19)]) * people / 1e5)
+    delay = np.round(1 + 0.002 * i[None, :] + 0.001 * (np.arange(19)[:, None] % 4), 4)
+    table = pd.DataFrame([{"year": int(y), "age": ages[a], "count": int(count[a, t]), "population": float(people[a, t]), "standard": standard[a], "delay": float(delay[a, t])} for a in range(19) for t, y in enumerate(years)])
+    for o, late in (({}, False), ({"least": 5, "backward": True}, False), ({"least": 20, "choose": "bic", "worth": 1.0}, False), ({"least": 10, "clusters": 3, "out": [2010], "weighted": False}, False),
+                    ({"least": 15, "scale": "linear", "most": 2, "worth": 0.05}, False), ({"least": 8, "per": 1000}, True), ({"least": 6000, "choose": "shuffle", "draws": 199, "clusters": 4, "ends": 3, "between": 3}, True), ({"least": 10, "own": True}, False)):
+        c = cluster_ages(table, standard="standard", delay="delay" if late else None, **python(o))
+        made.append({"kind": "ages", "ages": ages, "years": years.tolist(), "count": count.tolist(), "people": people.tolist(), "standard": standard, "delay": delay.tolist() if late else None, "options": o, "answer": shown(c)})
+
+    # NCI's sample of counts by age: three groups, with the 19 age groups of SEER*Stat numbered 0 to 18
+    nci = pd.read_csv(HERE / "nci_age_counts.txt", sep="\t")
+    nci.columns = ["group", "year", "age", "count", "population", "standard"]
+    for o in ({}, {"least": 100, "worth": 1.0}, {"least": 100, "backward": True, "clusters": 4, "choose": "bic"}, {"least": 100, "out": [2020]}, {"least": 100, "own": True, "worth": 1.0}):
+        made.append({"kind": "file", "file": "nci_age_counts.txt", "options": o, "answer": shown(cluster_ages(nci, by="group", standard="standard", names=SEER_AGES, **python(o)))})
+    return made
+
+
 def flat(x):
     """Every number in an answer, in one list."""
     if isinstance(x, (dict, list)):
@@ -370,15 +422,22 @@ def flat(x):
     return [] if isinstance(x, str) else [float("nan") if x is None else x]
 
 
+def words(x):
+    """Every name in an answer, in one list."""
+    if isinstance(x, (dict, list)):
+        return [v for part in (x.values() if isinstance(x, dict) else x) for v in words(part)]
+    return [x] if isinstance(x, str) else []
+
+
 if __name__ == "__main__":
     good = True
-    for name, make in (("cases", cases), ("options", options), ("pairs", pairs), ("groups", groups), ("counts", counts), ("times", times), ("long", longs)):
+    for name, make in (("cases", cases), ("options", options), ("pairs", pairs), ("groups", groups), ("counts", counts), ("times", times), ("long", longs), ("clusters", clusters)):
         file = HERE / f"{name}.json"
         new = json.loads(json.dumps([{**c, "answer": tidy(c["answer"])} for c in make()]))
         if "--check" not in sys.argv:
             file.write_text("[\n" + ",\n".join(json.dumps(c) for c in new) + "\n]\n")
         else:
             old = json.loads(file.read_text()) if file.exists() else []
-            good &= len(old) == len(new) and all({**a, "answer": 0} == {**b, "answer": 0} and len(flat(a["answer"])) == len(flat(b["answer"]))
+            good &= len(old) == len(new) and all({**a, "answer": 0} == {**b, "answer": 0} and len(flat(a["answer"])) == len(flat(b["answer"])) and words(a["answer"]) == words(b["answer"])
                                                  and np.allclose(flat(a["answer"]), flat(b["answer"]), rtol=1e-7, atol=1e-12, equal_nan=True) for a, b in zip(old, new))
     sys.exit(0 if good else "The saved answers no longer match trend_charts.py. Run make_cases.py and then fix trends.js.")
