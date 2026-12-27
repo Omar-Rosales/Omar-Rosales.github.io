@@ -1,0 +1,11 @@
+USCS_1999_2015_ASCII: 455,021 rows for all races by county, 3,200 areas, marks in place of numbers {'~': 577638, '.': 20875, '+': 11741}
+USCS-1999-2016-ASCII: 455,171 rows for all races by county, 3,202 areas, marks in place of numbers {'~': 575676, '.': 20825, '+': 11868}
+USCS-1999-2017-ASCII: 454,360 rows for all races by county, 3,198 areas, marks in place of numbers {'~': 573540, '.': 19064, '+': 11881}
+USCS-1999-2018-ASCII: 453,010 rows for all races by county, 3,197 areas, marks in place of numbers {'~': 570522, '.': 19055, '+': 12017}
+USCS-1999-2019-ASCII: 454,360 rows for all races by county, 3,198 areas, marks in place of numbers {'~': 557186, '.': 41832, '+': 11631}
+USCS-1999-2020-ASCII: 454,210 rows for all races by county, 3,196 areas, marks in place of numbers {'~': 549622, '.': 35695, '+': 11339, '-': 20100}
+USCS-1999-2021-ASCII: 460,660 rows for all races by county, 3,194 areas, marks in place of numbers {'~': 549498, '.': 52198, '+': 11938}
+USCS-1999-2022-ASCII: 460,810 rows for all races by county, 3,196 areas, marks in place of numbers {'~': 554336, '.': 38784, '+': 12255}
+USCS-1999-2023-ASCII: 468,539 rows for all races by county, 3,195 areas, marks in place of numbers {'~': 562996, '.': 39400, '+': 12468}
+USCS-1999-2023-ASCII: 1,185,198 rows by state
+USCS-1999-2023-ASCII: 71,806 rows for the nation
