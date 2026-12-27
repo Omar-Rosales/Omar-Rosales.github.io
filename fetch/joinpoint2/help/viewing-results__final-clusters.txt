@@ -1,0 +1,8 @@
+https://surveillance.cancer.gov/help/joinpoint/viewing-results/final-clusters
+Navigation
+The Final Clusters Tab of the Joinpoint Output Window displays the final selected model for Best Clusters from the Multi-Group Clustering analysis. For more information about this tab, please go here .
+Possible options from this tab are:
+Change the number of decimal places displayed - See Display Options .
+Export the data to a text file - See Exporting Results to Text .
+Export the data to an Excel file - See Exporting Results to Excel .
+Print the data - See Print Options .

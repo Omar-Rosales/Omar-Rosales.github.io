@@ -1,0 +1,18 @@
+{
+ "pages": {
+  "setting-parameters__advanced-analysis-tools-tab__clustering__overview.txt": 82177,
+  "setting-parameters__advanced-analysis-tools-tab__clustering__multi-group-clustering-steps.txt": 49644,
+  "setting-parameters__advanced-analysis-tools-tab__clustering__multi-group-clustering-results.txt": 45060,
+  "setting-parameters__input-file-tab__heteroscedastic-errors-option__variance-covariance-matrix.txt": 55445,
+  "setting-parameters__input-file-tab__independent-variable.txt": 56533,
+  "setting-parameters__advanced-analysis-tools-tab__pairwise-comparison.txt": 42992,
+  "setting-parameters__advanced-analysis-tools-tab__jump-model-comparability-ratio.txt": 53163,
+  "viewing-results__clustering-calculations.txt": 48926,
+  "viewing-results__final-clusters.txt": 48838,
+  "setting-parameters__advanced-analysis-tools-tab__clustering.txt": 43808,
+  "setting-parameters__input-file-tab__heteroscedastic-errors-option__constant-variance-homoscedasticity.txt": 53293,
+  "setting-parameters__input-file-tab__heteroscedastic-errors-option__poisson-variance.txt": 54128,
+  "setting-parameters__input-file-tab__heteroscedastic-errors-option__standard-error.txt": 52966
+ },
+ "problems": []
+}

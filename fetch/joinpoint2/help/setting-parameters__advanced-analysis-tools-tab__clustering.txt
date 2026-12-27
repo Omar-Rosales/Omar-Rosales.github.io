@@ -1,0 +1,14 @@
+https://surveillance.cancer.gov/help/joinpoint/setting-parameters/advanced-analysis-tools-tab/clustering
+Navigation
+The Multi-Group Clustering process is new as of Joinpoint Version 6.0.0 (March 2026).
+This section contains the following
+An overview of the multi-group clustering process
+The steps involved with multi-group clustering
+The results output for multi-group clustering
+Related Items
+Overview of the Clustering Process
+This section defines the Multi-Group Clustering process and its associated parameters.
+Multi-Group Clustering Steps
+The steps involved with the clustering process.
+Multi-Group Clustering Results
+Describes the results produced by the clustering process.

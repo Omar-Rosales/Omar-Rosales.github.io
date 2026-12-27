@@ -1,0 +1,11 @@
+https://surveillance.cancer.gov/help/joinpoint/setting-parameters/input-file-tab/heteroscedastic-errors-option/standard-error
+Navigation
+This is the default selection. It assumes that the random errors are heteroscedastic (have non-constant variance) and estimates the regression coefficients by weighted least squares, where weights at each point are:
+For model y = xb
+w = 1/v, where v is the square of the std dev that has been input for that point.
+For model ln (y) = xb
+w = (y 2 )/v, where y 2 is the square of the response for that point and v is the square of the std dev that has been input for that point. (Motivated by delta method.)
+Related Items
+Constant Variance (Homoscedasticity)
+Poisson Variance
+Variance-Covariance Matrix
