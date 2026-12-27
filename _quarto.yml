@@ -24,6 +24,7 @@ project:
     - "light-at-night/index.qmd"
     - "drive-times/index.qmd"
     - "hot-spots/index.qmd"
+    - "cancer-patterns/index.qmd"
     - "tract-converter/index.qmd"
     - "exposures/index.qmd"
     - "rurality/index.qmd"
@@ -86,6 +87,8 @@ project:
     - indice-de-marginacion/data/**
     - hot-spots/*.js
     - hot-spots/data/**
+    - cancer-patterns/*.js
+    - cancer-patterns/data/**
     - tract-converter/*.js
     - tract-converter/data/**
     - robots.txt

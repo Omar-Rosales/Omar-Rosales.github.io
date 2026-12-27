@@ -1,0 +1,54 @@
+---
+title: "Cancer pattern explorer"
+pagetitle: "Cancer pattern explorer, how it was made"
+short: "Cancer pattern explorer"
+description: "An interactive map of cancer in every U.S. county. It finds the hot and cold spots of 24 kinds of cancer in CDC's records, shows how each one behaved from 2011 to 2024, and fits the trend of every state."
+order: 0.03
+tool: true
+still: "../assets/img/cancer-patterns.webp"
+still-alt: "Map of U.S. counties. Hot spots of lung cancer deaths cover Appalachia, the lower Mississippi valley and eastern Oklahoma, and cold spots cover much of the West."
+live: "cancer-patterns/index.html"
+live-label: "Open the cancer pattern explorer"
+image: ../assets/img/cancer-patterns-card.png
+image-alt: "Map of U.S. counties with hot spots of lung cancer deaths in red across Appalachia and the lower Mississippi, and cold spots in blue across the West."
+place: "Every county and state of the United States"
+number: "3,143"
+number-label: "counties, in nine periods and for 24 kinds of cancer"
+themes: [Maps, Registries, Modeling]
+data: "Cancer rates by county, state and year from the U.S. Cancer Statistics of CDC and NCI"
+methods: "Getis-Ord Gi*, false discovery rate, emerging hot spot patterns, a test of change built from published confidence limits, joinpoint regression"
+tools: "JavaScript, Python, NumPy, pandas"
+---
+
+## Why it is useful
+
+CDC publishes the cancer rate of every county, but one five-year period at a time and one release each year. To follow a county through time, somebody has to collect the releases, reconcile the counties whose codes changed, and keep track of what each state withheld in each year. A map of rates alone also cannot say which differences between neighbors are real and which are chance.
+
+This tool does that work once, for 24 kinds of cancer, for new cases and deaths, and for women and men. It then shows what a cancer center needs to know about its region and its neighbors, namely where a cancer clusters, whether the cluster has always been there, and whether it is catching up with the country or falling behind.
+
+## What it does
+
+- Combines nine releases of CDC's data tables into nine five-year periods for 3,143 counties, and keeps a record of every rate that CDC withholds and why.
+- Finds the hot and cold spots of each period, and assigns every county one of 17 patterns, such as new, persistent or intensifying.
+- Shows the same analysis as a space-time cube, in which every period is a layer and a lasting hot spot is a column.
+- Tests how much each county changed between the first and the last period, and whether each lasting spot moved toward the country or away from it.
+- Fits a joinpoint trend to the yearly rates of every state since 1999, and shows all states at once on a grid.
+- Describes any county in words, with its rate, its limits, its pattern and its change.
+- Exports the tables, the pictures and a paragraph for the methods section.
+
+## How it was checked
+
+- The files hold CDC's numbers. Twelve rows of every file, 1,236 in all, were cut from CDC's tables and are compared with the files every time the site is updated.
+- The hot spot scores come from the code of the [hot spot tracker](hot-spots.qmd), which matches PySAL to 14 digits.
+- The web page, the Python version and a third calculation written from the definitions agree on every score, test and pattern.
+- The usual trend test is not valid for five-year periods that overlap. In a simulation in which nothing changed, it reported a trend in 35% of counties. The test of change that this tool uses in its place reported one in 1.2% to 4.2%, at a level of 5%.
+- The simulation used the real counties, populations and neighbors, with CDC's rounding and its rule of 16 cases, and a shorter version of it runs with the automated tests.
+- The trends by state use the joinpoint code of the [trend chart maker](trend-charts.qmd), which reproduces NCI's program.
+
+The method and its limitations are described [in more detail](../cancer-patterns/index.qmd#how-it-works) on the tool's page.
+
+## What it shows
+
+The page opens with deaths from lung cancer. From 2011 to 2015 through 2020 to 2024 the rate of the country fell 30%, from 43.4 to 30.2 deaths per 100,000 people, and no county rose by more than chance explains. The map of hot spots hardly moved in that time. In 2020 to 2024, 242 counties were part of a hot spot, most of them in Appalachia, the lower Mississippi valley and eastern Oklahoma, and about 7.5 million people live in the counties that ended in one.
+
+Of the hot spots that lasted through nearly every period, 55 counties moved further above the country. Their rates fell too, but more slowly than the rate of the country, so the gap widened.

@@ -133,6 +133,11 @@ include-in-header:
 <p class="links"><a class="more" href="tract-converter/index.html">Open the tract converter</a></p>
 </div>
 <div>
+<h3>See where cancer clusters, county by county</h3>
+<p>The hot and cold spots of 24 kinds of cancer in CDC's records, how each one behaved since 2011, and the trend of every state.</p>
+<p class="links"><a class="more" href="cancer-patterns/index.html">Open the cancer pattern explorer</a></p>
+</div>
+<div>
 <h3>Detect hot spots and follow them over time</h3>
 <p>Where high rates cluster on the map, and whether each cluster is new, growing or fading.</p>
 <p class="links"><a class="more" href="hot-spots/index.html">Open the hot spot tracker</a></p>

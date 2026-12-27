@@ -1,0 +1,22 @@
+# Makes sure that the cancer pattern explorer's page and its Python version still give the same answers.
+name: Check the cancer patterns
+
+on:
+  push:
+    paths: ["cancer-patterns/**", "hot-spots/spots.js"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet numpy pandas
+      - run: python cancer-patterns/tests/make_cases.py --check
+      - run: node --test cancer-patterns/tests/*.test.mjs

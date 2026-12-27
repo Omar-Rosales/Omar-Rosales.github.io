@@ -52,6 +52,7 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | The light at night finder | the folder `light-at-night/`, described below |
 | The drive time finder | the folder `drive-times/`, described below |
 | The hot spot tracker | the folder `hot-spots/`, described below |
+| The cancer pattern explorer | the folder `cancer-patterns/`, described below |
 | The census tract converter | the folder `tract-converter/`, described below |
 | What these and other tools about places share | the folder `places/`, described below |
 | The tools in Spanish | `calculadora-de-tasas/index.qmd`, `graficas-de-tendencias/index.qmd` and the folder `indice-de-marginacion/`, described below |
@@ -277,6 +278,20 @@ Everything is in `hot-spots/`.
 | `hot_spots.py` | the Python version |
 | `data/`, `model/build.mjs` | the outlines of the counties and which ones are neighbors |
 | `tests/` | the page against the Python version, and every pattern |
+
+## The cancer pattern explorer
+
+Everything is in `cancer-patterns/`. It uses the Gi* statistic and the patterns of `hot-spots/spots.js`, the outlines and neighbors in `hot-spots/data/`, and the joinpoint code of `trend-charts/trends.js`.
+
+| File | What it does |
+|---|---|
+| `index.qmd`, `index.css` | the words on the page and how it looks |
+| `patterns.js` | the statistics: hot and cold spots of every period, the test of change between the first and the last period, and the pattern of every county |
+| `data.js`, `stage.js`, `charts.js`, `page.js` | reading the files, the map and the space-time cube, the two charts, and what people press |
+| `cancer_patterns.py` | the Python version |
+| `make_data.py` | builds `data/` from the data tables of CDC's U.S. Cancer Statistics. `extract()` cuts the rows for all races out of CDC's zip files, which the job on the branch `new-tools` did for nine releases, and `build()` writes one file for each cancer, sex and measure |
+| `data/` | CDC's rates by county and period, by state and year, and for the country. `index.json` lists the files. The rates are in the public domain, and CDC provides them for statistical reporting and analysis only |
+| `tests/` | the files against rows of CDC's tables (`cdc_sample.csv`), the page against the Python version (`make_cases.py` writes `cases.json`), the rules of the patterns, and a simulation of the test of change |
 
 ## The census tract converter
 

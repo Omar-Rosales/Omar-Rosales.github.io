@@ -1,0 +1,202 @@
+---
+pagetitle: "Cancer pattern explorer"
+description: "An interactive map of cancer in every U.S. county from 2011 to 2024. It shows hot and cold spots, how each one behaved over nine periods, a space-time cube you can turn, and joinpoint trends for every state. All numbers are CDC's."
+image: ../assets/img/cancer-patterns-card.png
+image-alt: "Map of U.S. counties with hot spots of lung cancer deaths in red across Appalachia and the lower Mississippi, and cold spots in blue across the West."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat-waves/heat.css
+  - ../places/places.css
+  - ../hot-spots/index.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <script>var early = new Map(['../hot-spots/data/counties.gz', '../hot-spots/data/neighbors.gz', '../places/data/counties.gz', 'data/index.json'].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
+      <link rel="modulepreload" href="page.js"><link rel="modulepreload" href="patterns.js"><link rel="modulepreload" href="data.js"><link rel="modulepreload" href="stage.js"><link rel="modulepreload" href="charts.js"><link rel="modulepreload" href="../hot-spots/spots.js"><link rel="modulepreload" href="../hot-spots/map.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="../trend-charts/trends.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Cancer pattern explorer</h1>
+<p class="lede">This map shows where cancer clusters in the United States, how each cluster behaved from 2011 to 2024, and where every state is heading. Every rate is the one that CDC publishes.</p>
+</div>
+<noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
+
+<div class="heat atlas" id="heat">
+<section class="picks" aria-label="What to look at">
+<div class="chips" id="event" role="group" aria-label="Measure"><button type="button" value="I" aria-pressed="false">New cases</button><button type="button" value="M" aria-pressed="true">Deaths</button></div>
+<p class="drop"><label for="cancer">Cancer</label><select id="cancer"></select></p>
+<p class="drop"><label for="sex">Among</label><select id="sex"></select></p>
+</section>
+
+<section class="country" aria-labelledby="title">
+<div class="maphead">
+<h2 id="title">Loading the map</h2>
+</div>
+<div class="bar">
+<div class="chips" id="lens" role="group" aria-label="What the colors show"><button type="button" value="rate" aria-pressed="false">Rates</button><button type="button" value="hot" aria-pressed="true">Hot and cold spots</button><button type="button" value="patterns" aria-pressed="false">Patterns</button><button type="button" value="change" aria-pressed="false">Change</button></div>
+<div class="chips" id="view" role="group" aria-label="How it is drawn"><button type="button" value="map" aria-pressed="true">Map</button><button type="button" value="cube" aria-pressed="false">Space-time cube</button></div>
+</div>
+<p id="now" role="status">Loading CDC's rates</p>
+<div class="mapbox"><canvas id="map" tabindex="0" role="img" aria-label="Map of the counties of the United States. The text below the map says what it shows, and the search box gives the numbers of one county in words."></canvas><div class="tip" id="maptip" hidden></div>
+<div class="zoom" role="group" aria-label="The view"><button type="button" id="zoomin" aria-label="Zoom in">+</button><button type="button" id="zoomout" aria-label="Zoom out" disabled>&minus;</button><button type="button" id="whole" hidden>Whole country</button><button type="button" id="spin" aria-pressed="false" hidden>Turn</button></div></div>
+<p id="hint" class="soft"></p>
+<div id="legend"></div>
+<p id="mapsay" role="status"></p>
+<div class="years" id="timebox"><button type="button" class="btn-line" id="play" aria-label="Play all periods">Play</button>
+<div class="strip"><svg id="strip" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="year" min="0" max="8" value="8" step="1" aria-label="Period"><p aria-hidden="true"><span id="firstyear"></span><span id="lastyear"></span></p></div></div>
+</section>
+
+<section class="sheet" aria-labelledby="h-place">
+<h2 id="h-place"><label for="county">One county</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Name or code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
+<p id="placesay" role="status">Select a county on the map, or type its name.</p>
+<div class="plot"><div id="place-chart" role="img" aria-label="The rates of one county in every period"></div><div class="tip" id="placetip" hidden></div></div>
+<p class="soft" id="placenote">The band shows CDC's confidence limits. A red dot marks a period in which the county was part of a hot spot, and a blue dot a cold spot.</p>
+</section>
+
+<section class="states" aria-labelledby="h-states">
+<div class="grid-side">
+<h2 id="h-states">Every state since 1999</h2>
+<p id="gridsay" role="status"></p>
+<div class="plot"><div id="grid" role="group" aria-label="The trend of every state. Select a state to see it larger and to zoom the map."></div><div class="tip" id="gridtip" hidden></div></div>
+<p class="keys" id="gridkey"></p>
+</div>
+<div class="sheet state" aria-labelledby="h-state">
+<h2 id="h-state">One state</h2>
+<p id="statesay" role="status"></p>
+<div class="plot"><div id="state-chart" role="img" aria-label="The rate of one state and of the country in every year, with their trends"></div><div class="tip" id="statetip" hidden></div></div>
+<p class="soft" id="statenote"></p>
+</div>
+</section>
+
+<section class="paper" aria-label="Save and settings">
+<div class="one">
+<h2>Save your results</h2>
+<p class="save"><button type="button" id="take">Download the results</button><button type="button" id="savemap">Save the map</button><button type="button" id="saveplace">Save the county chart</button><button type="button" id="savestate">Save the state chart</button></p>
+<p class="soft" id="takesay">The download holds one row for each county and period, one row for each county with its pattern and change, the rates of the states, a data dictionary and a read-me.</p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p class="save"><button type="button" id="copy">Copy this text</button></p>
+</div>
+<div class="one">
+<h2>Settings</h2>
+<div class="fields">
+<p><label for="alpha">Level of the tests</label><select id="alpha"><option>0.1</option><option selected>0.05</option><option>0.01</option></select></p>
+</div>
+<p class="tick"><label><input type="checkbox" id="correct" checked> Correct for doing many tests</label></p>
+<p class="tick"><label><input type="checkbox" id="sure"> In the Change view, color only what is beyond chance</label></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">What the patterns mean</h2>
+<p>A county is hot in a period when it and its neighbors together have higher rates than chance would explain. The patterns of hot spots are listed below, and those of cold spots are defined in the same way.</p>
+<dl>
+<div><dt>New</dt><dd>Hot in the last period, and never before.</dd></div>
+<div><dt>Consecutive</dt><dd>Hot in at least the last two periods in a row, and never before that.</dd></div>
+<div><dt>Intensifying</dt><dd>Hot in at least 90% of the periods, including the last, and further above the country at the end than at the start.</dd></div>
+<div><dt>Persistent</dt><dd>Hot in at least 90% of the periods, without a clear change against the country.</dd></div>
+<div><dt>Diminishing</dt><dd>Hot in at least 90% of the periods, including the last, and closer to the country at the end than at the start.</dd></div>
+<div><dt>Sporadic</dt><dd>Hot in the last period, and on and off before.</dd></div>
+<div><dt>Oscillating</dt><dd>Hot in the last period, but cold in at least one earlier period.</dd></div>
+<div><dt>Historical</dt><dd>Hot in at least 90% of the periods, but not in the last one.</dd></div>
+</dl>
+</section>
+</div>
+</div></header>
+<script type="module" src="page.js"></script>
+```
+
+## How it works
+
+1. **The rates.** CDC and NCI publish the U.S. Cancer Statistics, the official federal statistics on cancer. Their [data tables](https://www.cdc.gov/united-states-cancer-statistics/dataviz/data-tables.html) give the age-adjusted rate of every county for five years of records at a time. Each yearly release holds one five-year period, and this page combines nine releases. It covers 2011 to 2015 through 2019 to 2023 for new cases, and through 2020 to 2024 for deaths. CDC withholds a rate when a county had fewer than 16 cases, and such a county stays empty on the map.
+2. **Hot and cold spots.** For every county and period, the Getis-Ord Gi* statistic tests whether the county and the counties that touch it have higher or lower rates together than chance would produce. Each period is compared within itself, so a rise or fall of the whole country does not create spots.
+3. **Multiple testing.** With thousands of counties and nine periods, some appear hot by chance. The significance threshold is tightened so that at most 5% of the spots identified are expected to be false.
+4. **Patterns.** Every county is assigned one of 17 patterns, following the rules that Esri published for the [Emerging Hot Spot Analysis](https://pro.arcgis.com/en/pro-app/latest/tool-reference/space-time-pattern-mining/learnmoreemerging.htm) of ArcGIS Pro. A county needs a rate in the last period and in at least five periods.
+5. **A test of change in place of a trend test.** The standard analysis uses the Mann-Kendall test to decide whether a spot that lasted is intensifying or diminishing. That test assumes that the periods are independent, and two neighboring five-year periods share four of their five years. This page compares the first period with the last, which share no year. For each county and its neighbors it averages the rates, each divided by the rate of the country in the same period, and it tests the difference with the standard errors that follow from CDC's confidence limits. A spot that lasted is called intensifying or diminishing only when the difference is larger than chance explains.
+6. **The change of each county.** The Change view shows how much the rate of each county rose or fell between the first and the last period. The ratio of the two rates is tested on the log scale with the same standard errors.
+7. **Trends by state.** For the states and the country, CDC publishes a rate for every year since 1999. The page fits joinpoint trends to them with the code of the [trend chart maker](../trend-charts/index.qmd), and it colors each state by its average annual percent change over the last ten years. For new cases the year 2020 is shown but left out of the fit, as [CDC and NCI do](https://www.cdc.gov/united-states-cancer-statistics/public-use/cautionary-notes.html), because the pandemic delayed diagnoses.
+
+The space-time cube stacks the periods on top of the map, with the oldest at the bottom. A column that is red from bottom to top is a hot spot that lasted, and a column that begins halfway up is a spot that appeared later.
+
+The page requests only CDC's published rates and the map outlines from this website, and it sends nothing anywhere.
+
+## How it was checked
+
+- **The numbers are CDC's.** Twelve rows of every file, 1,236 in all, were cut from CDC's tables, and the files are compared with them every time the site is updated. This includes the rows in which CDC withholds a number.
+- **Hot and cold spots.** The Gi* scores come from the code of the [hot spot tracker](../hot-spots/index.qmd), which gives the same scores as PySAL to 14 digits. Given the same table, the hot spot tracker finds the same spots as this page.
+- **Three calculations.** The web page, the Python version and a third calculation written from the definitions agree on every score, test and pattern, for tables that nobody measured and for four of CDC's tables.
+- **The test of change.** Counts were drawn at random for the real counties with their real populations and neighbors, with CDC's rounding and its rule of 16 cases, and with nothing changing against the country. At the 5% level the test reported a change in 1.2% to 4.2% of counties across five settings, so it errs on the side of caution. The Mann-Kendall test, applied to the same counts in nine overlapping periods, reported a trend in 35% of counties.
+- **What the test can find.** When every county of one state rose 20% against the country in the simulation, the test found 31% of the counties in Colorado and 59% in Kentucky before the correction for many tests. A rise of 10% was found in 15% and 22%.
+- **Trends by state.** The joinpoint code is that of the trend chart maker, which reproduces NCI's Joinpoint program on NCI's own examples.
+
+## What it cannot tell you
+
+- **Causes.** A hot spot shows where a cancer clusters, but it does not explain why. Smoking, screening, age at diagnosis, access to care and the quality of the records all leave their mark.
+- **Counties with few cases.** CDC withholds every rate based on fewer than 16 cases. For the less common cancers, most rural counties are empty, and hot spots are looked for only when at least half of the counties have a rate in the last period.
+- **How certain each rate is.** Gi* treats every rate as equally certain, so a county with 20 cases counts as much as one with 2,000. The test of change does use CDC's confidence limits.
+- **Places and years that CDC does not publish.** Kansas has new cases by county only for 2019 to 2023, and Minnesota from 2017 to 2021 onward. New cases by county are missing for Nevada in three periods, and for Virginia and Indiana in two periods each. Connecticut has no deaths by county for the three newest periods. For deaths there is no period 2017 to 2021, because the deaths moved forward by two years from one release to the next.
+- **The year 2020.** Fewer cancers were diagnosed in 2020, so every period that includes it has somewhat lower rates of new cases.
+- **Small changes.** A period of five years in one county holds few cases, and a change of 10% usually cannot be told from chance.
+- **Race and ethnicity.** This version shows all groups together.
+- **The same answer as ArcGIS.** The rules of the patterns are Esri's, but the test behind intensifying and diminishing is a different one, for the reason given above.
+
+## I can fit this to your data {#adapt}
+
+The page shows what CDC publishes for every county. With the records of a registry or a health system, the same analysis can go further in the following ways.
+
+- **Finer places.** Census tracts or ZIP codes within a catchment area.
+- **Single years.** With single years, the trend of each place can be tested directly.
+- **Groups.** Race and ethnicity, age groups or stage at diagnosis.
+- **Other outcomes.** Screening, late-stage diagnosis or survival.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Cancer%20pattern%20explorer) with a brief description of your study. Please leave patient data out of the message.
+
+## The same thing in Python
+
+Save [cancer_patterns.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/cancer-patterns/cancer_patterns.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
+
+```python
+from cancer_patterns import load, analyze, cancers
+
+table = load("deaths", "lung", "everyone")       # or "new cases", and "women" or "men"
+result = analyze(table, alpha=0.05, correct=True)
+
+result.counties       # one row for each county: pattern, change, and the tests behind them
+result.periods        # one row for each county and period: rate, limits, Gi* z score, hot or cold
+table.by_year         # the states and the country, year by year since 1999
+
+[c["key"] for c in cancers()["cancers"]]         # the cancers that the site holds
+```
+
+## Data and credit
+
+- Rates: U.S. Cancer Statistics Working Group. U.S. Cancer Statistics Data Visualizations Tool. U.S. Department of Health and Human Services, Centers for Disease Control and Prevention and National Cancer Institute, released in June 2026. The [data tables](https://www.cdc.gov/united-states-cancer-statistics/dataviz/data-tables.html) are in the public domain. CDC provides them for statistical reporting and analysis only, and its policy prohibits linking them with other data to identify a person.
+- Hot spots and patterns: [Getis and Ord, 1992](https://doi.org/10.1111/j.1538-4632.1992.tb00261.x), [Ord and Getis, 1995](https://doi.org/10.1111/j.1538-4632.1995.tb00912.x) and [Benjamini and Hochberg, 1995](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x).
+- Confidence limits of age-adjusted rates: [Fay and Feuer, 1997](https://doi.org/10.1002/%28SICI%291097-0258%2819970415%2916:7%3C791::AID-SIM500%3E3.0.CO;2-%23).
+- Joinpoint trends: [Kim and others, 2000](https://doi.org/10.1002/%28SICI%291097-0258%2820000215%2919:3%3C335::AID-SIM336%3E3.0.CO;2-Z).
+- Outlines: U.S. Census Bureau. The counties come from [us-atlas](https://github.com/topojson/us-atlas) by Mike Bostock.
+
+This is an independent project. CDC, NCI and Esri did not make or review it. ArcGIS is a trademark of Esri.
+
+## Cite this tool {#cite}
+
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please cite the U.S. Cancer Statistics as well, as given under [Data and credit](#data-and-credit).
+
+You may use, modify and share the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE), which requires that you keep the copyright notice.
+
+```{=html}
+<div class="citing" data-title="Cancer pattern explorer" data-path="cancer-patterns/" data-year="2026" data-key="rosales-cancer-patterns">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Cancer pattern explorer. 2026. https://omar-rosales.github.io/cancer-patterns/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the cancer pattern explorer used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

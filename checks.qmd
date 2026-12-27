@@ -197,6 +197,17 @@ Across 9,511 census tracts in three states, the distances also agree within a fe
 
 ::: {.job}
 ::: {.when}
+[Cancer pattern explorer](projects/cancer-patterns.qmd#how-it-was-checked)
+:::
+::: {.what}
+### At most 4% false alarms, where the usual trend test gives 35%
+
+CDC publishes county rates for five-year periods that overlap, and the usual trend test treats them as independent. In a simulation with the real counties and no change, it reported a trend in 35% of them. The test of change that the tool uses in its place reported one in 1.2% to 4.2%. The files themselves are compared with 1,236 rows of CDC's tables every time the site is updated.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Hot spot tracker](projects/hot-spots.qmd#how-it-was-checked)
 :::
 ::: {.what}
