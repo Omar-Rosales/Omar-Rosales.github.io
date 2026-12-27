@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { average, chooseByShuffling, compare, compareAverages, comparePair, describe, estimates, prepare, rateAt, roomFor, score, search, trend, usualMost } from '../trends.js';
+import { average, bvalue, chooseByShuffling, compare, compareAverages, comparePair, describe, estimates, prepare, rateAt, roomFor, score, search, trend, usualMost } from '../trends.js';
 import { readFiles } from '../read.js';
 import { EXAMPLE } from '../example.js';
 
@@ -137,4 +137,28 @@ test('a perfect bend is found exactly', async () => {
 test('the usual limits', () => {
   assert.deepEqual([6, 7, 11, 12, 16, 17, 21, 22, 27, 32, 36, 37, 60].map(usualMost), [0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 6, 7, 7]);
   assert.equal(roomFor(5), 1); assert.equal(roomFor(4), 0); assert.equal(roomFor(8), 2);
+});
+
+test('the B-value rule stops a permutation test only at points with a valid p', () => {
+  for (const [draws, level] of [[199, .1], [999, .025], [4499, .05 / 3]]) {
+    const d = bvalue(draws, level), stops = new Map(); let open = [0];
+    for (let n = 1; n <= draws && open.length; n++) { const next = new Set(); for (const w of open) for (const v of [w, w + 1]) { if (d.verdict(v, n)) stops.set(v + ',' + n, [v, n, d.p(v, n)]); else next.add(v); } open = [...next]; }
+    const list = [...stops.values()].sort((a, b) => a[0] * b[1] - b[0] * a[1]);
+    assert.equal(open.length, 0, 'every test has stopped by the last draw'); assert.equal(list.length, draws + 1);
+    // The p of a point is the chance of stopping at a share that is no larger, so it grows with the share and ends at 1
+    list.forEach((s, i) => { assert.ok(s[2] > 0 && s[2] <= 1); if (i) assert.ok(s[2] >= list[i - 1][2]); });
+    near(list.at(-1)[2], 1, 'the chances of all stopping points add up to');
+    // With no draw as extreme as the data, the test stops well before the end with a p below its level
+    const none = list.find(s => s[0] === 0); assert.ok(none[1] < .6 * draws && none[2] < level, `stopped after ${none[1]} of ${draws} with p ${none[2]}`);
+    // With every draw as extreme as the data, it stops within a few dozen draws as not significant
+    const all = list.find(s => s[0] === s[1]); assert.ok(all[1] < 60 && Math.abs(all[2] - 1) < 1e-9 && d.verdict(all[0], all[1]) === 1, `stopped after ${all[1]} with p ${all[2]}`);
+  }
+});
+
+test('the joinpoints, the averages and the jump can have a level of their own', async () => {
+  const saved = JSON.parse(fs.readFileSync(new URL('options.json', import.meta.url))), c = saved.find(q => !q.options.levels && !q.options.jump && q.answer.places.length && q.options.intervals !== 'resampled' && q.options.choose !== 'shuffle');
+  const { levels, ...plain } = { ...c.options, levels: { places: .99, means: .8 } }, usual = await trend(c, plain), own = await trend(c, { ...plain, levels });
+  assert.deepEqual(own.segments, usual.segments, 'the percent changes keep the main level'); assert.deepEqual(own.levels, { places: .99, means: .8, jump: plain.level ?? .95 });
+  assert.ok(own.overall.high - own.overall.low < usual.overall.high - usual.overall.low, 'an 80% interval of the average is narrower'); near(own.overall.aapc, usual.overall.aapc, 'the average itself');
+  own.places.forEach((p, i) => { assert.ok(p.low <= usual.places[i].low && p.high >= usual.places[i].high, 'a 99% interval of a joinpoint is at least as wide'); assert.equal(p.at, usual.places[i].at); });
 });

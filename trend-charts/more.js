@@ -79,15 +79,16 @@ export function pythonCode(o, many) {
   if (o.ends !== o.between) { add(shared, 'ends', o.ends); add(shared, 'between', o.between); } else if (o.ends !== 2) add(shared, 'least', o.ends);
   if (o.scale === 'linear') add(shared, 'scale', text('linear'));
   if (o.choose === 'shuffle') {
-    if (o.alpha !== .05) add(only, 'alpha', o.alpha); if (o.draws !== 4499) add(only, 'draws', o.draws); if (o.early) add(only, 'stop_early', 'True');
+    if (o.alpha !== .05) add(only, 'alpha', o.alpha); if (o.draws !== 4499) add(only, 'draws', o.draws); if (o.early) add(only, 'stop_early', o.early === 'bvalue' ? text('bvalue') : 'True');
     if (o.seed && o.seed !== 7160) add(shared, 'seed', o.seed);
     if (o.alpha !== o.pairAlpha) add(pairs, 'select_alpha', o.alpha); if (o.draws !== o.pairDraws) add(pairs, 'select_draws', o.draws);
   }
   if (o.pairAlpha !== .05) add(pairs, 'alpha', o.pairAlpha); if (o.pairDraws !== 4499) add(pairs, 'draws', o.pairDraws);
   if (o.recent.length) add(only, 'recent', o.recent.length > 1 ? list(o.recent) : o.recent[0]);
   if (o.periods.length) add(only, 'periods', list(o.periods.map(p => worded ? when(p) : `(${p.join(', ')})`)));
-  if (o.intervals === 'resampled') { add(only, 'intervals', text('resampled')); if (o.resamples !== 5001 || o.choose === 'shuffle' && o.draws !== 4499) add(only, 'resamples', o.resamples); if (o.reseed && o.reseed !== 10000) add(only, 'resample_seed', o.reseed); }
+  if (o.intervals === 'resampled') { add(only, 'intervals', text('resampled')); if (o.resamples !== 5001 || o.choose === 'shuffle' && o.draws !== 4499) add(only, 'resamples', o.resamples); if (o.reseed && o.reseed !== 10000) add(only, 'resample_seed', o.reseed); if (o.reseedEach) add(only, 'resample_seed_varies', 'True'); }
   if (o.level !== .95) add(only, 'level', o.level);
+  for (const [kind, word] of [['places', 'joinpoint_level'], ['means', 'average_level'], ['jump', 'jump_level']]) if (o.levels?.[kind] !== undefined) add(only, word, o.levels[kind]);
   if (o.phi !== undefined) add(only, 'phi', o.phi === 'estimate' ? text('estimate') : o.phi);
   if (c && c.size !== 1 && (o.recent.length || o.phi !== undefined)) add(only, 'spacing', String(c.size));
   if (o.jump !== undefined) { add(only, 'jump', worded ? `${when([o.jump])}[0]` : String(o.jump)); if (o.ratio) { add(only, 'ratio', o.ratio); if (o.spread) add(only, 'ratio_se', o.spread); } }

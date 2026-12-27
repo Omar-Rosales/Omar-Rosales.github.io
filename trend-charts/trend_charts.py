@@ -24,12 +24,13 @@ Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/om
 from __future__ import annotations
 
 import csv
+import functools
 import re
 import unicodedata
 import warnings
 from dataclasses import dataclass
 from datetime import date, datetime
-from math import ceil, floor, log, log10, nan
+from math import ceil, floor, log, log10, nan, sqrt
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -297,11 +298,54 @@ def shuffles(n, draws, seed):
     return order.T
 
 
-def shuffle_test(s, small, big, ends=2, between=2, draws=4499, seed=7160, level=0.0):
+B_LIMIT = 2.5758293035489004  # how far the B-value may go before a permutation test stops: the normal point that leaves 0.005 beyond
+
+
+@functools.lru_cache(maxsize=64)
+def bvalue(draws, level, c=B_LIMIT):
+    """The B-value rule that stops a permutation test early (Fay, Kim and Hachey 2007, Kim 2010).
+
+    After n draws, w of them at least as extreme as the data, the B-value is (w - n level) / sqrt(draws level (1 - level)).
+    The test stops once it leaves -c..c, or once the draws that are left can no longer change the answer. Returns
+    verdict(w, n), which is 1 once the test stops as not significant, -1 once it stops as significant and 0 while it
+    goes on, and the valid p of every point (w, n) where it can stop: the chance, with every true p equally likely, that
+    a test stops at a point whose share w / n is at most the share of this point."""
+    wide, edge = c * sqrt(draws * level * (1 - level)), level * (draws + 1)
+
+    def verdict(w, n):
+        up, down = (1 + w >= edge) | (w - n * level >= wide), (1 + w + draws - n < edge) | (w - n * level <= -wide)
+        return np.where(up, 1, np.where(down, -1, 0))
+
+    start, chance, stops = 0, np.ones(1), []
+    for n in range(1, draws + 1):
+        if not len(chance):
+            break
+        w, after = start + np.arange(len(chance)), np.zeros(len(chance) + 1)
+        after[:-1] += chance * (n - w) / (n + 1)
+        after[1:] += chance * (w + 1) / (n + 1)
+        still = np.flatnonzero(verdict(start + np.arange(len(after)), n) == 0)
+        a, b = (int(still[0]), int(still[-1]) + 1) if len(still) else (len(after), len(after))
+        stops += [(start + i, n, float(after[i])) for i in range(a)] + [(start + i, n, float(after[i])) for i in range(len(after) - 1, b - 1, -1)]
+        start, chance = start + a, after[a:b]
+    stops.sort(key=functools.cmp_to_key(lambda x, y: x[0] * y[1] - y[0] * x[1]))
+    p, total, i = {}, 0.0, 0
+    while i < len(stops):
+        j = i
+        while j < len(stops) and stops[j][0] * stops[i][1] == stops[i][0] * stops[j][1]:
+            total += stops[j][2]
+            j += 1
+        for w, n, _ in stops[i:j]:
+            p[w, n] = min(1.0, total)
+        i = j
+    return verdict, p
+
+
+def shuffle_test(s, small, big, ends=2, between=2, draws=4499, seed=7160, level=0.0, rule=None):
     """Is the bigger model better than shuffled residuals would make it look? Returns p and the draws used.
 
     With a level above 0 it stops as soon as the test can no longer be significant, which is faster and leaves the
-    decision unchanged, but the p then rests on fewer draws. The choice of joinpoints uses every draw, as NCI does."""
+    decision unchanged, but the p then rests on fewer draws. With rule="bvalue" it stops by the B-value rule instead.
+    Without either, the choice of joinpoints uses every draw."""
     y = s.strip((s.z - small.rest)[:, None] + small.rest[shuffles(len(s.z), draws, seed)])
     g, most = Grid(s, big.k, ends, between), {small.k: np.zeros(draws), big.k: np.zeros(draws)}
 
@@ -312,6 +356,10 @@ def shuffle_test(s, small, big, ends=2, between=2, draws=4499, seed=7160, level=
     g.walk(big.k, g.h.T @ y, take)
     total = (y ** 2).sum(0)
     over = (total - most[small.k] >= small.sse / big.sse * (1 - 1e-12) * (total - most[big.k])).cumsum()
+    if rule == "bvalue" and level:
+        verdict, valid = bvalue(draws, level)
+        used = int(np.flatnonzero(verdict(over, np.arange(1, draws + 1)))[0]) + 1
+        return valid[int(over[used - 1]), used], used
     if level and (stop := np.flatnonzero(1 + over >= level * (draws + 1))).size:
         draws = int(stop[0]) + 1  # it can no longer be significant
     return (1 + over[draws - 1]) / (draws + 1), draws
@@ -319,12 +367,13 @@ def shuffle_test(s, small, big, ends=2, between=2, draws=4499, seed=7160, level=
 
 def choose_by_shuffling(s, models, alpha=0.05, seed=7160, fewest=0, early=False, **rules):
     """Starts with the fewest against the most allowed. Each test rules out the smallest or the largest number left.
-    With early, a test stops as soon as it can no longer be significant, which Joinpoint calls curtailed."""
+    With early, a test stops as soon as it can no longer be significant, which Joinpoint calls curtailed. With
+    early="bvalue" it stops by the B-value rule. Joinpoint's command-line version has the same three choices."""
     few, many, tests = min(fewest, models[-1].k), models[-1].k, []
     most = many
     while few < many:
         level = alpha / (most - few)
-        p, draws = shuffle_test(s, models[few], models[many], seed=seed + len(tests), level=level if early else 0.0, **rules)
+        p, draws = shuffle_test(s, models[few], models[many], seed=seed + len(tests), level=level if early else 0.0, rule="bvalue" if early == "bvalue" else None, **rules)
         tests.append(dict(few=few, many=many, p=p, level=level, draws=draws))
         few, many = (few + 1, many) if p < level else (few, many - 1)
     return few, tests
@@ -386,7 +435,7 @@ def _errors(s, model):
     return whole[0], whole[1], whole[2], whole
 
 
-def describe(s, model, level=0.95):
+def describe(s, model, level=0.95, jump_level=None):
     """Change per year in each segment, with its interval. Returns the table of the segments, how the errors of their
     slopes go together (None if they do not), and what is known about the jump."""
     se, df, links, whole = _errors(s, model)
@@ -402,7 +451,7 @@ def describe(s, model, level=0.95):
         i = int(np.argmax(s.x >= s.jump))
         jump = {"at": (s.x[i - 1] + s.x[i]) / 2, "first": s.x[i], "ratio": s.ratio, "low": np.nan, "high": np.nan, "p": np.nan}
         if s.ratio is None:
-            far, size, wide = stats.t.ppf((1 + level) / 2, whole[1]), model.jump, whole[3]
+            far, size, wide = stats.t.ppf((1 + (jump_level or level)) / 2, whole[1]), model.jump, whole[3]
             jump |= {"ratio": np.exp(size), "low": np.exp(size - far * wide), "high": np.exp(size + far * wide), "p": 2 * stats.t.sf(abs(size / wide), whole[1])}
     return table, links, jump
 
@@ -506,7 +555,7 @@ def _best_of_many(s, k, y, ends, between):
     return total - best, g.spots[won] if k else np.zeros((0, y.shape[1]))
 
 
-def resample(s, model, ranges=(), ends=2, between=2, draws=5001, seed=10000, level=0.95):
+def resample(s, model, ranges=(), ends=2, between=2, draws=5001, seed=10000, level=0.95, levels=None):
     """Intervals from resampling. Draws new residuals from the ones that the model left, fits the model again with its
     joinpoints wherever they fall now, and takes the middle 95% of the answers, or another share. Joinpoint calls this the empirical
     quantile method. Returns low, high and p for the slopes, the places, the averages over the ranges and the jump."""
@@ -524,12 +573,15 @@ def resample(s, model, ranges=(), ends=2, between=2, draws=5001, seed=10000, lev
     slopes = b[1:k + 2].cumsum(0)
     turns = np.vstack([np.full(draws, s.x[0]), s.at(places) if k else np.zeros((0, draws)), np.full(draws, s.x[-1])])
 
-    def say(values):
+    own = {"joinpoints": level, "averages": level, "jump": level, **(levels or {})}
+
+    def say(values, level=level):
         under = (values < 0).sum()
         return {"low": np.quantile(values, (1 - level) / 2), "high": np.quantile(values, (1 + level) / 2), "p": min(1.0, 2 * min(under, draws - under) / draws)}
 
     means = [(slopes * (np.minimum(b, turns[1:]) - np.maximum(a, turns[:-1])).clip(0)).sum(0) / (b - a) for a, b in ranges]
-    return [say(v) for v in slopes], [say(v) for v in turns[1:-1]], [say(v) for v in means], say(b[-1]) if s.parameters > 2 else None
+    return ([say(v) for v in slopes], [say(v, own["joinpoints"]) for v in turns[1:-1]], [say(v, own["averages"]) for v in means],
+            say(b[-1], own["jump"]) if s.parameters > 2 else None)
 
 
 def carry_over(s, model):
@@ -598,6 +650,7 @@ class Trends:
     choices: pd.DataFrame = None      # group, rule, joinpoints: what each rule would have chosen
     checks: pd.DataFrame = None       # group, lag1, limit, flagged, joinpoints_if_correlated: do the errors carry over from year to year?
     level: float = 0.95               # the level of the intervals
+    levels: dict = None               # the levels of the joinpoints, the averages and the jump, which can differ from level
 
     @property
     def groups(self):
@@ -981,7 +1034,8 @@ def rates_from_counts(data, by=None, year="year", count="count", population="pop
 def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), choose="wbic", most=None, least=2,
                recent=None, periods=(), alpha=0.05, seed=7160, scale="log", intervals="parametric", phi=0.0,
                jump=None, ratio=None, ratio_se=0.0, finer=0, worth=0.0, draws=None, ends=None, between=None,
-               fewest=0, level=0.95, resamples=None, resample_seed=10000, stop_early=False, spacing=1.0):
+               fewest=0, level=0.95, resamples=None, resample_seed=10000, stop_early=False, spacing=1.0,
+               joinpoint_level=None, average_level=None, jump_level=None, resample_seed_varies=False):
     """Fits the trends of every group in a table and returns them as Trends.
 
     by         the column, or columns, that name the groups
@@ -1000,7 +1054,9 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
     periods    also average the change over these years, such as [(2010, 2019)]
     scale      "log" for percent changes, or "linear" for changes in the rate itself
     intervals  "parametric", or "resampled" for the empirical quantile method
-    level      the level of all intervals, 0.95 unless you change it. A change counts as significant below 1 - level
+    level      the level of all intervals, 0.95 unless you change it. A change counts as significant below 1 - level.
+               joinpoint_level, average_level and jump_level give the joinpoints, the averages and the jump a level
+               of their own, as Joinpoint can
     alpha      the overall significance level of the permutation test
     phi        how much of one year's chance error is still there a year later, or "estimate"
     jump       the first year that was counted in a new way, such as 1999 for causes of death under ICD-10
@@ -1011,9 +1067,12 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
     draws      how often to shuffle or to resample. The usual numbers are 4,499 and 5,001, as in Joinpoint.
                resamples sets the second number on its own
     seed       where the random numbers of the permutation test start. resample_seed does the same for the resampled
-               intervals. The usual numbers are 7160 and 10000, as in Joinpoint
+               intervals. The usual numbers are 7160 and 10000, as in Joinpoint. With resample_seed_varies the
+               first group starts from resample_seed, the second from resample_seed + 1 and so on
     stop_early True lets each permutation test stop as soon as it can no longer be significant. The choice of
-               joinpoints stays the same and takes less time, but a p that is not significant then rests on fewer draws
+               joinpoints stays the same and takes less time, but a p that is not significant then rests on fewer draws.
+               "bvalue" stops by the B-value rule of Fay, Kim and Hachey (2007), also once a test is clearly
+               significant. Its p is the valid p of that rule, and the choice can differ from the full test in rare cases
 
     Besides the segments, the result has the tables that Joinpoint shows on its other tabs: models for every number
     of joinpoints, estimates for the chosen model, tests for the steps of the permutation test, choices for what each
@@ -1028,11 +1087,14 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
         raise ValueError("The jump is a ratio, so it needs the log scale.")
     if not 0 < level < 1 or not 0 < alpha < 1:
         raise ValueError("level and alpha are between 0 and 1, such as 0.95 and 0.05.")
+    own = {"joinpoints": joinpoint_level or level, "averages": average_level or level, "jump": jump_level or level}
+    if not all(0 < v < 1 for v in own.values()):
+        raise ValueError("Every level is between 0 and 1, such as 0.95.")
     leave_out, parts, names, carried = list(leave_out), [], _named(data, by), {}
     rule, fixed = dict(ends=ends or least, between=between or least), isinstance(choose, (int, np.integer))
     recent = [recent] if isinstance(recent, (int, np.integer)) else list(recent or [])
     more = {"models": [], "estimates": [], "tests": [], "choices": [], "checks": []}
-    for name, rows in data[data[rate].notna()].groupby(names, sort=False):
+    for index, (name, rows) in enumerate(data[data[rate].notna()].groupby(names, sort=False)):
         rows = rows.sort_values(year)
         use = rows[~rows[year].isin(leave_out)]
         n, zero, twice = len(use), use.loc[use[rate] <= 0, year] if scale == "log" else (), use.loc[use[year].duplicated(), year]
@@ -1060,16 +1122,16 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
         while worth and not fixed and k > low and (describe(s, models[k])[0].apc.diff().abs() < worth).any():
             k -= 1
 
-        (segments, links, gap), linear = describe(s, models[k], level), scale == "linear"
+        (segments, links, gap), linear = describe(s, models[k], level, own["jump"]), scale == "linear"
         stretches = [(s.x[0], s.x[-1])] + [(s.x[-1] - (last - 1) * spacing, s.x[-1]) for last in recent if s.x[-1] - (last - 1) * spacing > s.x[0] + 1e-6 * spacing]
         for start, end in periods:
             if not s.x[0] <= start < end <= s.x[-1]:
                 raise ValueError(f"{name} has no trend from {start} to {end}.")
             stretches.append((start, end))
-        averages = pd.DataFrame([average(segments, *years, links, linear, level) for years in stretches])
-        places = pd.DataFrame(place_intervals(s, models[k], **rule, level=level), columns=["year", "low", "high"])
+        averages = pd.DataFrame([average(segments, *years, links, linear, own["averages"]) for years in stretches])
+        places = pd.DataFrame(place_intervals(s, models[k], **rule, level=own["joinpoints"]), columns=["year", "low", "high"])
         if intervals == "resampled" and models[k].sse > s.floor:
-            per, parts_of = (lambda v: v) if linear else percent, resample(s, models[k], stretches, draws=resamples or draws or 5001, seed=resample_seed, level=level, **rule)
+            per, parts_of = (lambda v: v) if linear else percent, resample(s, models[k], stretches, draws=resamples or draws or 5001, seed=resample_seed + (index if resample_seed_varies else 0), level=level, levels=own, **rule)
             for table, column, found in ((segments, per, parts_of[0]), (places, None, parts_of[1]), (averages, per, parts_of[2])):
                 for side in ("low", "high"):
                     table[side] = [column(v[side]) if column else v[side] for v in found]
@@ -1104,7 +1166,7 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
             check["joinpoints_if_correlated"] = pick(again, search(again, limit, **rule), choose, fewest=low)[0]
         more["checks"].append(pd.DataFrame([check]).assign(group=name))
     found = _gather(parts, scale)
-    found.correlations, found.level = carried or None, level
+    found.correlations, found.level, found.levels = carried or None, level, own
     for name, tables in more.items():
         table = pd.concat(tables, ignore_index=True) if tables else pd.DataFrame()
         if len(table.columns):
@@ -1124,7 +1186,7 @@ def compare_averages(trends, first=None, second=None, level=None):
     a and b are the average slopes. z and p are the test that goes with that interval."""
     if "slope" not in trends.averages:
         raise ValueError("These trends were read from Joinpoint's files, which do not have the standard errors that this needs.")
-    level, groups, linear = trends.level if level is None else level, trends.groups, trends.scale == "linear"
+    level, groups, linear = (trends.levels or {}).get("averages", trends.level) if level is None else level, trends.groups, trends.scale == "linear"
     far = stats.norm.ppf((1 + level) / 2)
     pairs = [(first, second)] if first is not None and second is not None else [(a, b) for i, a in enumerate(groups) for b in groups[i + 1:]]
     rows = []
@@ -1518,11 +1580,21 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
     language   "en" or "es", for the words that you do not write yourself
     step       "quarter", "month", "week" or "day" when the years of the trends are numbers from to_time, so that the
                axis and the words say what they stand for. per, shift and weeks are the ones that went into to_time.
-               "other" is for any other numbers that are not years
+               "other" is for any other numbers that are not years, and a word of your own, such as "decade", names
+               one step of such numbers
     """
     if language not in WORDS:
         raise ValueError('The language is "en" or "es".')
     kinds = WORDS[language]["steps"]
+    if step not in kinds:  # a word of your own for one step of plain numbers, such as decade, with its plural after a comma if needed
+        one, _, many = (part.strip().lower() for part in str(step).partition(","))
+        if language == "es":
+            many = many or (one + "s" if one[-1:] in "aeiouáéó" else one[:-1] + "ces" if one.endswith("z") else one[:-3] + "iones" if one.endswith("ión") else one + "es")
+            kinds = {**kinds, "other": (many, f"por {one}", "Algunas" if re.search(r"(a|ción|sión|dad|tud)$", one) else "Algunos", f"por {one}")}
+        else:
+            many = many or (one + "es" if re.search(r"(s|x|z|ch|sh)$", one) else one[:-1] + "ies" if re.search(r"[^aeiou]y$", one) else one + "s")
+            kinds = {**kinds, "other": (many, f"per {one}", "Some")}
+        step = "other"
     points, pace = kinds.get(step, kinds["other"]), kinds["year" if per == "year" and step in _PER_YEAR else step if step in kinds else "other"]
     say = {key: words.format(many=points[0], some=points[2], per=pace[1], each=pace[-1]) if isinstance(words, str) else words for key, words in WORDS[language].items()}
     name = lambda v: time_name(float(v), step, per, shift, weeks, language)

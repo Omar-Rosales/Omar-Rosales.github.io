@@ -100,7 +100,7 @@ function readRates(text, options = {}) {
   // ---- the column of time ----
   // Written quarters, months, weeks and days come first, then years, then periods of several years, then plain numbers under a
   // title that says time. stamp holds the number of each row, counted in steps of its own kind, or NaN where the row has none.
-  const step = options.step || '', spanishDates = t === LANGUAGES.spanish, read = columns.map(i => share(i, isYear) > .5 ? null : readColumn(column(i), { dayFirst: spanishDates, number: toNumber }));
+  let guessed; const step = options.step || '', spanishDates = t === LANGUAGES.spanish, read = columns.map(i => share(i, isYear) > .5 ? null : readColumn(column(i), { dayFirst: spanishDates, number: toNumber }));
   const whole = i => read[i] && read[i].n.filter(Number.isFinite).length > .8 * data.length && (!read[i].bare || timed(head(i)));
   let year = columns.find(i => whole(i) && !read[i].span), partner, stamp, time;
   if (year !== undefined) { const { n, unit, calendar, weeks, dayFirst } = read[year]; stamp = n; time = { unit, calendar, ...weeks ? { weeks } : {}, ...dayFirst !== undefined ? { dayFirst } : {} }; }
@@ -118,6 +118,11 @@ function readRates(text, options = {}) {
     // Numbers that are not years: months counted from 1, weeks of a study, or any other number that the rates follow
     const rises = i => column(i).map(toNumber).every((v, k, l) => !k || v > l[k - 1]);
     year = numeric.find(i => timed(head(i))) ?? (!top && numeric.length > 1 && rises(numeric[0]) ? numeric[0] : undefined);
+    // Waves of a survey, decades or visits: a first column of numbers that rises within each group, under a title that does not
+    // say rates, counts or anything else the page knows, is taken as the time, and the page says so
+    const known = h => RATE.some(p => p.test(h)) || [ERROR, LOW, HIGH, COUNT, PEOPLE, OTHER, AGE].some(p => p.test(h));
+    const inRuns = i => { const v = column(i).map(toNumber); let size = 1; for (let k = 1; k < v.length; k++) { if (v[k] > v[k - 1]) size++; else if (size < 4) return false; else size = 1; } return size >= 4 && v.every(Number.isFinite); };
+    if (year === undefined && numeric.length > 1 && !known(head(numeric[0])) && inRuns(numeric[0])) { year = numeric[0]; guessed = titles[year] || ''; }
     if (year === undefined) throw new Error(t.noYears);
     stamp = column(year).map(toNumber); time = { unit: Object.keys(STEPS).find(u => STEPS[u].test(head(year))) || 'other', calendar: false };
     // Under a title that says years, other numbers are most likely codes from SEER*Stat, unless the person has said what they are
@@ -235,6 +240,7 @@ function readRates(text, options = {}) {
   notes.push(t.didRead(list.length, c.name(Math.min(...all)), c.name(Math.max(...all))));
   if (c.unit !== 'year') notes.push(c.yearly ? t.didTimeYearly() : t.didTime());
   if (wrongStep) notes.push(t.otherStep());
+  if (guessed) notes.push(t.tookTime(guessed));
   if (example) notes.push(t.didSpan(example[1], +example[0].toFixed(2)));
   if (time.dayFirst !== undefined && read[year]?.guessed) notes.push(t.dayOrder(read[year].guessed, time.dayFirst));
   if (shift) notes.push(t.didShift(shift));

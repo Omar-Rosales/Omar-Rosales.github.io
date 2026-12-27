@@ -86,7 +86,8 @@ def options():
         o["most"] = min(3, max(0, min(room_for(n, 2, 2), (n - 4) // 3)))
         o["ranges"] = [[int(years[2]), int(years[-2])]]
         t = fit_trends(pd.DataFrame({"year": years, "rate": rates, **({} if errors is None else {"se": errors})}), periods=o["ranges"], ratio_se=o.get("spread", 0.0),
-                       resample_seed=o.get("reseed", 10000), stop_early=o.get("early", False), **{k: v for k, v in o.items() if k not in ("ranges", "spread", "reseed", "early")})
+                       resample_seed=o.get("reseed", 10000), stop_early=o.get("early", False), joinpoint_level=o.get("levels", {}).get("places"), average_level=o.get("levels", {}).get("means"),
+                       jump_level=o.get("levels", {}).get("jump"), **{k: v for k, v in o.items() if k not in ("ranges", "spread", "reseed", "early", "levels")})
         columns = ["from", "to", "apc", "low", "high", "p"]
         answer = {"segments": t.segments[columns].to_numpy().tolist(), "averages": t.averages[["from", "to", "aapc", "low", "high", "p"]].to_numpy().tolist(),
                   "places": t.joinpoints[["year", "low", "high"]].to_numpy().tolist(), "trend": t.yearly.trend.tolist(),
@@ -106,6 +107,12 @@ def options():
         for i in range(1, len(error)):
             error[i] = 0.85 * error[i - 1] + rng.normal(0, 0.03)
         add(years, np.exp(3 - 0.01 * (years - 1985) + error).round(6), None, dict(o))
+    # A level of its own for the joinpoints, the averages and the jump, and permutation tests that stop by the B-value rule
+    for o, j in (({"level": 0.9, "levels": {"places": 0.99, "means": 0.95}}, 1), ({"intervals": "resampled", "resamples": 301, "levels": {"places": 0.8, "means": 0.99}}, 3),
+                 ({"jump": 0.5, "levels": {"jump": 0.9, "means": 0.99}}, 5), ({"choose": "shuffle", "draws": 999, "early": "bvalue"}, 7), ({"choose": "shuffle", "early": "bvalue", "alpha": 0.1}, 9)):
+        add(*all_series[j], dict(o))
+    # A straight line with noise, where the B-value rule stops each test early as not significant
+    add(years, np.exp(3 + 0.01 * (years - 1985) + rng.normal(0, 0.02, len(years))).round(6), None, {"choose": "shuffle", "early": "bvalue"})
     return made
 
 

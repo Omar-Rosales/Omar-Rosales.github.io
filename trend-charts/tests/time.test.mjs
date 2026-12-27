@@ -8,7 +8,7 @@ import { readFiles, toNumber } from '../read.js';
 import { rateAt, trend } from '../trends.js';
 import { draw } from '../figure.js';
 import { pythonCode } from '../more.js';
-import { LANGUAGES, speak, t } from '../words.js';
+import { LANGUAGES, speak, stepName, t } from '../words.js';
 
 const saved = JSON.parse(fs.readFileSync(new URL('times.json', import.meta.url)));
 const near = (a, b, what, loose = 1e-7) => assert.ok(Number.isNaN(a) && (b === null || Number.isNaN(b)) || Math.abs(a - b) <= loose * Math.max(1, Math.abs(b)) + 1e-10, `${what}: ${a} is not ${b}`);
@@ -237,4 +237,33 @@ english('the chart and the Python code speak of months', async () => {
   // Plain years keep the code that they always had
   useTime(); const plain = pythonCode({ ...all, time: time(), first: 2000, out: [2020], jump: 1999, periods: [[2010, 2019]] }, 1);
   assert.match(plain, /rates = pd\.read_csv\("rates\.csv"\) {4}# one row for each group and year, with the columns group, year, rate and se\ntrends = fit_trends\(rates, leave_out=\[2020\], periods=\[\(2010, 2019\)\], jump=1999\)/);
+});
+
+english('plain numbers can carry a name of your own for one step', () => {
+  useTime({ unit: 'other' });
+  try {
+    assert.equal(stepName(' Decade '), 'decade'); assert.deepEqual(t.pace.short, ['DPC', 'ADPC']); assert.equal(t.pace.name, 'percent change per decade'); assert.equal(t.unit.many, 'decades');
+    assert.equal(t.columns[0], 'Decades'); assert.match(t.columns[1], /per decade/); assert.match(t.caption('Rate', '1', '9', true, true, false, false, false, false), /percent change per decade/);
+    stepName('wave of the survey, waves of the survey'); assert.equal(t.unit.many, 'waves of the survey'); assert.deepEqual(t.pace.short, ['WPC', 'AWPC']);
+    stepName('century'); assert.equal(t.unit.many, 'centuries'); stepName('epoch'); assert.equal(t.unit.many, 'epoches'); stepName('epoch, epochs'); assert.equal(t.unit.many, 'epochs');
+    assert.equal(stepName('<b>era</b>'), 'bera', 'nothing but letters, digits, spaces and hyphens stays');
+    speak('es'); stepName('década'); assert.equal(t.unit.many, 'décadas'); assert.equal(t.unit.the, 'las décadas'); assert.equal(t.pace.name, 'cambio porcentual por década'); assert.deepEqual(t.pace.short, ['DPC', 'ADPC']);
+    stepName('generación'); assert.equal(t.unit.many, 'generaciones'); assert.equal(t.unit.a, 'una generación'); stepName('lustro'); assert.equal(t.unit.the, 'los lustros'); stepName('vez'); assert.equal(t.unit.many, 'veces');
+    // Without a word, a step is an observation again, and no other unit is touched
+    assert.equal(stepName(''), ''); assert.equal(t.unit.many, 'observaciones'); speak('en'); assert.equal(t.unit.many, 'observations'); assert.deepEqual(t.pace.short, ['PC', 'Average PC']);
+    stepName('decade'); useTime(); assert.deepEqual(t.pace.short, ['APC', 'AAPC']); assert.equal(t.unit.many, 'years');
+  } finally { stepName(''); }
+});
+
+english('a rising column under an unknown title is taken as the time, and the page says so', () => {
+  const rows = g => Array.from({ length: 8 }, (_, i) => `${g}\t${i + 1}\t${(20 + i * (g === 'A' ? 1 : 2)).toFixed(1)}`).join('\n'), body = rows('A') + '\n' + rows('B');
+  for (const title of ['wave', 'decade', 'visit', '']) {
+    const r = read((title ? `group\t${title}\trate\n` : '') + body); assert.equal(r.time.unit, 'other'); assert.deepEqual(r.groups.map(g => g.points.length), [8, 8]); assert.deepEqual(r.groups[1].points.slice(0, 3).map(p => [p.year, p.rate]), [[1, 20], [2, 22], [3, 24]]);
+    assert.equal(r.notes.includes(t.tookTime(title)), !!title, `the note for the title ${title}`);
+  }
+  // Counts, populations, ages and columns that do not rise within each group are not time
+  for (const title of ['cases', 'population', 'age']) assert.throws(() => read(`group\t${title}\trate\n` + body), /no column with years/);
+  assert.throws(() => read('group\twave\trate\n' + body.split('\n').reverse().join('\n')), /no column with years/);
+  // A step that the person chose names such numbers
+  assert.equal(read('group\twave\trate\n' + body, { step: 'month' }).time.unit, 'month');
 });

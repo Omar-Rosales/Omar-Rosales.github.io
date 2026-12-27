@@ -6,7 +6,7 @@ import { digitsOf, draw, FONT, signed, sure } from './figure.js';
 import { readFiles } from './read.js';
 import { detail, fileName, handOver, toCsv, toPng, toSvg } from './save.js';
 import { EXAMPLE } from './example.js';
-import { listed, t } from './words.js';
+import { listed, stepName, t } from './words.js';
 import { estimateRows, modelRows, pairRows, pythonCode, showMore, showPairs } from './more.js';
 import { name, time, useTime } from './time.js';
 
@@ -33,10 +33,15 @@ function special() {
 // The settings that NCI's program keeps on its Method and Parameters tab and in its preferences. They only count where they apply.
 const fixedNow = () => !(value('f-choose') in t.rules);
 const whole = id => /^\s*\d{1,9}\s*$/.test(value(id)) && +value(id) > 0 ? +value(id) : undefined;  // a seed that someone typed
-const rulesNow = () => ({ level: +value('f-level'), ...+value('f-fewest') && !fixedNow() ? { fewest: +value('f-fewest') } : {}, ...value('f-choose') === 'shuffle' ? { alpha: +value('f-alpha'), draws: +value('f-draws'), ...value('f-early') ? { early: true } : {}, ...whole('f-seed') ? { seed: whole('f-seed') } : {} } : {}, ...value('f-intervals') === 'resampled' ? { resamples: +value('f-resamples'), ...whole('f-reseed') ? { reseed: whole('f-reseed') } : {} } : {} });
+// The joinpoints, the averages and the jump can have a level of their own. Only those that differ from the main level count.
+const LEVELS = [['places', 'f-level-places'], ['means', 'f-level-means'], ['jump', 'f-level-jump']];
+const ownLevels = () => { const own = Object.fromEntries(LEVELS.filter(([k, id]) => value(id) && +value(id) !== +value('f-level') && (k !== 'jump' || value('f-jump').trim() && value('f-scale') === 'log')).map(([k, id]) => [k, +value(id)])); return Object.keys(own).length ? { levels: own } : {}; };
+const rulesNow = () => ({ level: +value('f-level'), ...ownLevels(), ...+value('f-fewest') && !fixedNow() ? { fewest: +value('f-fewest') } : {}, ...value('f-choose') === 'shuffle' ? { alpha: +value('f-alpha'), draws: +value('f-draws'), ...value('f-early') ? { early: value('f-early') === 'bvalue' ? 'bvalue' : true } : {}, ...whole('f-seed') ? { seed: whole('f-seed') } : {} } : {}, ...value('f-intervals') === 'resampled' ? { resamples: +value('f-resamples'), ...whole('f-reseed') ? { reseed: whole('f-reseed') } : {}, ...value('f-reseed-each') ? { reseedEach: true } : {} } : {} });
 const shuffles = () => +value('f-draws') || SHUFFLES, pairDraws = () => +value('c-draws') || SHUFFLES, pairLevel = () => +value('c-alpha') || .05, pct = () => +(100 * +value('f-level')).toFixed(1), edge = () => 1 - +value('f-level') + 1e-12;
 // The sentences speak of 95%, which is the usual level. With another level they say that one.
-const leveled = text => pct() === 95 ? text : text.replaceAll('95%', pct() + '%');
+const leveled = (text, level = pct()) => level === 95 ? text : text.replaceAll('95%', level + '%');
+// The level of one kind of interval in percent, and a label that names it where it is not the main level
+const pctOf = kind => +(100 * (ownLevels().levels?.[kind] ?? +value('f-level'))).toFixed(1), withLevel = (label, kind) => pctOf(kind) === pct() ? label : t.ownLevel(label, pctOf(kind));
 // The extra stretches of years for the average change: the last years, or up to seven stretches that the person writes
 const lastYears = () => { const pick = value('f-recent'); return pick && pick !== 'own' ? pick.split('+').map(Number) : []; };
 // points are the ones that the trend is fitted through, and every holds the ones that were left out too
@@ -59,7 +64,9 @@ async function work(g, pause) {
   const choose = method in t.rules ? method : Math.min(+method, room), most = Math.min(room, value('f-most') === '' ? usualMost(n) : +value('f-most'));
   const ranges = span(use.map(p => p.year), points.map(p => p.year)), series = { years: use.map(p => p.year), rates: use.map(p => p.rate), errors: weighted ? use.map(p => p.se) : null };
   const key = JSON.stringify([series, choose, most, least, between, extra, ranges]);
-  if (!fitted.has(key)) fitted.set(key, await trend(series, { choose, most, ends: least, between, ...extra, ranges, pause }));
+  // With a seed for each group, the first group starts from the seed, the second from the seed plus 1 and so on
+  const each = extra.reseedEach ? { reseed: (extra.reseed ?? 10000) + Math.max(0, data.groups.indexOf(g)) } : {};
+  if (!fitted.has(key)) fitted.set(key, await trend(series, { choose, most, ends: least, between, ...extra, ...each, ranges, pause }));
   const f = fitted.get(key);
   // What counts as significant follows the level of the intervals
   if (f.level !== .95) for (const q of f.segments) q.sure = q.p < 1 - f.level + 1e-12;
@@ -166,11 +173,11 @@ paper.addEventListener('click', point);
 const spell = q => t.to(name(q.from), name(q.to));
 function numbers() {
   const box = $('#table'), body = r => {
-    const turns = (r.segments || []).slice(1).map(q => q.from), head = make('th', { colSpan: 4, scope: 'rowgroup' }, make('b', {}, r.name), make('span', {}, r.problem || (!turns.length ? t.steady : r.places ? leveled(t.changedWithin(r.places.map(p => [name(p.at, true), name(p.low, true), name(p.high, true)]))) : t.changed(turns.map(v => name(v, true))))));
+    const turns = (r.segments || []).slice(1).map(q => q.from), head = make('th', { colSpan: 4, scope: 'rowgroup' }, make('b', {}, r.name), make('span', {}, r.problem || (!turns.length ? t.steady : r.places ? leveled(t.changedWithin(r.places.map(p => [name(p.at, true), name(p.low, true), name(p.high, true)])), pctOf('places')) : t.changed(turns.map(v => name(v, true))))));
     const d = digitsOf(r.segments || []), mark = r.segments?.[0].linear ? '' : '%';
     const row = (q, change, label, mean) => { const th = make('th', { scope: 'row' }, label); return make('tr', { className: mean ? 'mean' : '' }, th, make('td', {}, `${signed(change, d)}${mark}`), make('td', {}, range(q.low, q.high, d)), make('td', {}, chance(q))); };
     const part = v => v === undefined ? NaN : 100 * (v - 1), leap = r.jump && { low: part(r.jump.low), high: part(r.jump.high), p: r.jump.p ?? NaN };
-    return make('tbody', {}, make('tr', { className: 'who' + (r.problem ? ' none' : '') }, head), ...r.problem ? [] : [...r.segments.map(q => row(q, q.apc, spell(q))), ...leap ? [row(leap, part(r.jump.ratio), t.jumpOnce(name(r.jump.first, true)), true)] : [], ...r.averages.filter((a, i) => r.segments.length > 1 || i).map(a => row(a, a.aapc, t.mean(spell(a)), true))]);
+    return make('tbody', {}, make('tr', { className: 'who' + (r.problem ? ' none' : '') }, head), ...r.problem ? [] : [...r.segments.map(q => row(q, q.apc, spell(q))), ...leap ? [row(leap, part(r.jump.ratio), r.jump.known ? t.jumpOnce(name(r.jump.first, true)) : withLevel(t.jumpOnce(name(r.jump.first, true)), 'jump'), true)] : [], ...r.averages.filter((a, i) => r.segments.length > 1 || i).map(a => row(a, a.aapc, withLevel(t.mean(spell(a)), 'means'), true))]);
   };
   const th = label => make('th', { scope: 'col' }, leveled(label));
   const table = make('table', { className: 'trends' }, make('thead', {}, make('tr', {}, ...t.columns.map(th))), ...(longTable ? results : results.slice(0, MANY)).map(body)); table.setAttribute('aria-labelledby', 'h-out');
@@ -207,7 +214,7 @@ async function testPair(a, b, pause) {
   const years = a.series.years.filter(y => b.series.years.includes(y)), weighted = a.weighted && b.weighted, extra = special(), method = value('f-choose');
   const ready = r => { const keep = r.series.years.map((y, i) => i).filter(i => years.includes(r.series.years[i])), pick = v => keep.map(i => v[i]); return prepare(pick(r.series.years), pick(r.series.rates), weighted ? pick(r.series.errors) : null, { ...extra, phi: extra.phi === 'estimate' ? Math.max(a.phi, b.phi) : extra.phi }); };
   const tests = await comparePair(ready(a), ready(b), { choose: method in t.rules ? method : +method, ...value('f-most') === '' ? {} : { most: +value('f-most') }, ends: +value('f-least'), between: +value('f-between'), fewest: extra.fewest ?? 0, alpha: pairLevel(), draws: pairDraws(), selectAlpha: +value('f-alpha'), selectDraws: shuffles(), ...extra.seed ? { seed: extra.seed } : {}, pause });
-  const apart = a.averages.map((m, i) => { const o = b.averages[i]; return o && m.slope !== undefined && o.from === m.from && o.to === m.to ? compareAverages(m, o, +value('f-level'), extra.scale === 'linear') : null; }).filter(Boolean);
+  const apart = a.averages.map((m, i) => { const o = b.averages[i]; return o && m.slope !== undefined && o.from === m.from && o.to === m.to ? compareAverages(m, o, pctOf('means') / 100, extra.scale === 'linear') : null; }).filter(Boolean);
   return { a, b, tests, apart };
 }
 const waiting = (box, mine, say) => { let last = performance.now(); return async part => { if (performance.now() - last < 60) return; box.replaceChildren(make('p', {}, say(part))); await new Promise(go => setTimeout(go)); last = performance.now(); if (mine !== turn) throw STALE; }; };
@@ -218,7 +225,7 @@ $('#compare').onclick = async e => {
     const { tests: [same, side], apart: [d] } = await testPair(a, b, waiting(box, mine, part => t.comparing(Math.round(100 * (part ?? 0))))), p = v => v.p < .001 ? '< 0.001' : '= ' + pText(v.p);
     // The answers come first, and how the tests were run follows in smaller print
     const [slopes, line, how] = t.verdict(a.name, b.name, same.p < pairLevel(), side.p < pairLevel(), p(same), p(side), [same.k, side.k], pairDraws().toLocaleString('en-US'));
-    const answers = [slopes, line, ...d ? [t.apartLine(signed(d.difference, 2), signed(d.low, 2), signed(d.high, 2), p(d), pct(), special().scale === 'linear')] : []], notes = [how, ...value('f-choose') in t.rules ? [t.fromData] : []];
+    const answers = [slopes, line, ...d ? [t.apartLine(signed(d.difference, 2), signed(d.low, 2), signed(d.high, 2), p(d), pctOf('means'), special().scale === 'linear')] : []], notes = [how, ...value('f-choose') in t.rules ? [t.fromData] : []];
     box.replaceChildren(...answers.map(text => make('p', {}, text)), ...notes.map(text => make('p', { className: 'note' }, text)));
   } catch (error) { if (error !== STALE) throw error; } finally { e.target.disabled = false; }
 };
@@ -227,7 +234,7 @@ $('#compareall').onclick = async e => {
   e.target.disabled = true;
   try {
     for (const [a, b] of all) { box.replaceChildren(make('p', {}, t.comparingAll(found.length + 1, all.length))); await new Promise(go => setTimeout(go)); found.push(await testPair(a, b, waiting(box, mine, () => t.comparingAll(found.length + 1, all.length)))); if (mine !== turn) throw STALE; }
-    pairsFound = found; showPairs(box, found, { pct: pct(), draws: pairDraws().toLocaleString('en-US'), linear: special().scale === 'linear', edge: pairLevel(), chosen: value('f-choose') in t.rules }); $('#pairscsv').hidden = false;
+    pairsFound = found; showPairs(box, found, { pct: pctOf('means'), draws: pairDraws().toLocaleString('en-US'), linear: special().scale === 'linear', edge: pairLevel(), chosen: value('f-choose') in t.rules }); $('#pairscsv').hidden = false;
   } catch (error) { if (error !== STALE) throw error; } finally { e.target.disabled = false; }
 };
 $('#pairscsv').onclick = e => give(e.target, named(t.pairsFile), toCsv(pairRows(pairsFound)));
@@ -281,10 +288,12 @@ function rows(pretty) {
   const n = (v, d) => Number.isNaN(v) || v === undefined ? '' : pretty ? signed(v, d) : String(+v.toFixed(5));
   const line = (r, kind, q, change, d = digitsOf(r.segments)) => [r.name, pretty ? spell(q) : name(q.from), ...pretty ? [] : [name(q.to)], kind, n(change, d), ...pretty ? [range(q.low, q.high, d)] : [n(q.low), n(q.high)], pretty ? chance(q) : Number.isNaN(q.p) || q.p === undefined ? '' : q.p === 0 ? '<0.001' : String(+q.p.toPrecision(5))];
   // A joinpoint has years in the columns of its interval, and a jump has the ratio of the new counts to the old ones
-  const more = r => [...(r.places ?? []).map(p => [r.name, year(p.at), ...pretty ? [] : [year(p.at)], t.joinpoint, '', ...pretty ? [t.to(year(p.low), year(p.high))] : [year(p.low), year(p.high)], '']), ...r.jump ? [line(r, t.jumpRatio, { from: r.jump.first, to: r.jump.first, low: r.jump.low ?? NaN, high: r.jump.high ?? NaN, p: r.jump.p ?? NaN }, r.jump.ratio, 3)] : []];
-  const [group, years, from, to, measure, percent, interval, low, high, p] = t.heads.map(leveled), linear = results.some(r => r.segments?.[0].linear), [own, mean] = linear ? t.slopes : t.pace.short, change = linear ? t.slopePerYear : percent;
-  return [[group, ...pretty ? [years] : [from, to], measure, change, ...pretty ? [interval] : [low, high], p],
-    ...results.filter(r => !r.problem).flatMap(r => [...r.segments.map(q => line(r, own, q, q.apc)), ...r.averages.map(q => line(r, mean, q, q.aapc)), ...more(r)])];
+  // With levels of their own, the file gets a column with the level of each row, and the table for Word names it beside the measure
+  const mixed = ['places', 'means', 'jump'].some(k => pctOf(k) !== pct()), lv = kind => mixed && !pretty ? [String(pctOf(kind) / 100)] : [], tag = (label, kind) => mixed && pretty && pctOf(kind) !== pct() ? `${label} (${pctOf(kind)}%)` : label;
+  const more = r => [...(r.places ?? []).map(p => [r.name, year(p.at), ...pretty ? [] : [year(p.at)], tag(t.joinpoint, 'places'), '', ...pretty ? [t.to(year(p.low), year(p.high))] : [year(p.low), year(p.high)], '', ...lv('places')]), ...r.jump ? [[...line(r, tag(t.jumpRatio, 'jump'), { from: r.jump.first, to: r.jump.first, low: r.jump.low ?? NaN, high: r.jump.high ?? NaN, p: r.jump.p ?? NaN }, r.jump.ratio, 3), ...lv('jump')]] : []];
+  const [group, years, from, to, measure, percent, interval, low, high, p] = t.heads.map(h => mixed && !pretty ? h.replace(/\s*95%\s*/, ' ').trim() : leveled(h)), linear = results.some(r => r.segments?.[0].linear), [own, mean] = linear ? t.slopes : t.pace.short, change = linear ? t.slopePerYear : percent;
+  return [[group, ...pretty ? [years] : [from, to], measure, change, ...pretty ? [interval] : [low, high], p, ...mixed && !pretty ? [t.levelHead] : []],
+    ...results.filter(r => !r.problem).flatMap(r => [...r.segments.map(q => [...line(r, own, q, q.apc), ...lv('apc')]), ...r.averages.map(q => [...line(r, tag(mean, 'means'), q, q.aapc), ...lv('means')]), ...more(r)])];
 }
 $('#copy').onclick = e => {
   const list = rows(true), safe = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -316,7 +325,7 @@ $('#allnone').addEventListener('click', e => { const b = e.target.closest('butto
 
 // ---- putting numbers in ----
 
-const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'f-intervals', 'f-level', 'f-resamples', 'f-reseed', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-phi', 'f-finer', 'f-worth', 's-size', 'd-kind', 'd-per', 'd-standard', 'd-step', 'd-pace', 'd-shift'];
+const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'd-step-name', 'f-intervals', 'f-level', 'f-level-places', 'f-level-means', 'f-level-jump', 'f-resamples', 'f-reseed', 'f-reseed-each', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-phi', 'f-finer', 'f-worth', 's-size', 'd-kind', 'd-per', 'd-standard', 'd-step', 'd-pace', 'd-shift'];
 const snapshot = () => JSON.stringify({ data, files: lastFiles, controls: Object.fromEntries(CONTROLS.map(id => [id, value(id)])), timeline: $('#l-timeline').checked });
 function restore(text) {
   const s = JSON.parse(text, (k, v) => v === null ? NaN : v); // JSON writes a missing number as null
@@ -326,10 +335,12 @@ function restore(text) {
   $('#l-timeline').checked = s.timeline;
   setUp(); return update();
 }
-const choosing = () => { $('#mostbox').hidden = $('#fewestbox').hidden = !(value('f-choose') in t.rules); $('#choose-help').hidden = value('f-choose') !== 'shuffle'; for (const q of $$('.perms')) q.hidden = value('f-choose') !== 'shuffle'; $('#resamplebox').hidden = $('#reseedbox').hidden = value('f-intervals') !== 'resampled'; $('#spanbox').hidden = value('f-recent') !== 'own'; for (const p of $$('.jumps')) p.hidden = value('f-scale') !== 'log'; };
+const choosing = () => { $('#mostbox').hidden = $('#fewestbox').hidden = !(value('f-choose') in t.rules); $('#choose-help').hidden = value('f-choose') !== 'shuffle'; for (const q of $$('.perms')) q.hidden = value('f-choose') !== 'shuffle'; $('#resamplebox').hidden = $('#reseedbox').hidden = $('#reseedeachbox').hidden = value('f-intervals') !== 'resampled'; $('#spanbox').hidden = value('f-recent') !== 'own'; for (const p of $$('.jumps')) p.hidden = value('f-scale') !== 'log'; };
 // Joinpoint has already fitted the trends, so there a year can only be marked as left out
 function setUp() {
-  const ready = data.from === 'joinpoint', c = time(), all = data.groups.flatMap(g => g.points.map(p => p.year)), last = Math.max(...all), L = t.labels(), plainYears = c.unit === 'year' && !c.span;
+  // Plain numbers can have a name of the person's own for one step, which has to be known before any sentence is made
+  const ready = data.from === 'joinpoint', c = time(); $('#stepnamebox').hidden = c.unit !== 'other' || ready; stepName($('#stepnamebox').hidden ? '' : value('d-step-name'));
+  const all = data.groups.flatMap(g => g.points.map(p => p.year)), last = Math.max(...all), L = t.labels(), plainYears = c.unit === 'year' && !c.span;
   $('#out-label').textContent = ready ? t.outTitleJoinpoint : t.outTitle;
   $('#out-help').textContent = ready ? t.outHelpJoinpoint : t.outHelp(name(last));
   // The settings speak of years, quarters, months, weeks, days or observations, whichever the table has
@@ -372,6 +383,7 @@ function take(files, again) {
     return true;
   } catch (e) { tell([e.message], false, true); return false; }
 }
+$('#d-step-name').addEventListener('change', () => { setUp(); update(); });
 for (const id of ['d-kind', 'd-per', 'd-standard', 'd-step', 'd-pace', 'd-shift']) $('#' + id).addEventListener(id === 'd-shift' ? 'change' : 'input', () => { if (lastFiles) take(lastFiles, true); });
 
 const box = $('#paste'), drawer = $('#drawer'), opener = $('#topaste');
