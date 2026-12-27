@@ -30,7 +30,7 @@ import unicodedata
 import warnings
 from dataclasses import dataclass
 from datetime import date, datetime
-from math import ceil, floor, log, log10, nan, sqrt
+from math import ceil, floor, inf, log, log10, nan, sqrt
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -146,14 +146,15 @@ LIMIT = 3e7  # how many sets of joinpoints to try at most
 class Grid:
     """The places where joinpoints can be, and the sums for trying them together."""
 
-    def __init__(self, s, most, ends, between):
+    def __init__(self, s, most, ends, between, light=False):
         j = np.add.outer(np.arange(s.n - 1), np.arange(s.finer + 1) / (s.finer + 1)).ravel()
         self.spots = j[(np.ceil(j) >= ends) & (s.n - np.floor(j) - 1 >= ends)]
         # The first place after each one that leaves enough years in between
         self.next = np.searchsorted(np.ceil(self.spots), np.floor(self.spots) + 1 + between)
         self.most = min(most, room_for(s.n, ends, between))
-        self.h = s.strip(s.hinges(self.spots))
-        self.cross = self.h.T @ self.h
+        if not light:  # the sums for trying every set, which a long series does without
+            self.h = s.strip(s.hinges(self.spots))
+            self.cross = self.h.T @ self.h
 
     def affordable(self):
         """A long series, such as ten years of months, or places between years can give billions of sets, so that fewer joinpoints have to do."""
@@ -197,9 +198,15 @@ class Grid:
             add((), 0, self.cross, pull, 0.0)
 
 
-def search(s, most, ends=2, between=2):
-    """Tries every allowed set of joinpoints and returns the best model of each size."""
-    g, rest = Grid(s, most, ends, between), s.strip(s.z)
+def search(s, most, ends=2, between=2, quick=False):
+    """Tries every allowed set of joinpoints and returns the best model of each size. With quick, a series that is too long
+    for that is built knot by knot instead, which finds the same sets."""
+    light, rest = Grid(s, most, ends, between, light=True), s.strip(s.z)
+    if quick and _can_build(s, ends, between) and (quick == "always" or light.affordable() < light.most):
+        models = [fit_at(s, light.places(path)) for path in _build_best(s, light, rest @ rest, rest) if path is not None]
+        enough = next((i for i, m in enumerate(models) if m.sse <= s.floor), len(models))
+        return models[:enough + 1]
+    g = Grid(s, most, ends, between)
     g.most = g.affordable()
     best, where, total = np.full(g.most + 1, -1.0), [()] + [None] * g.most, rest @ rest
 
@@ -212,6 +219,271 @@ def search(s, most, ends=2, between=2):
     models = [fit_at(s, g.places(path)) for path in where if path is not None]
     enough = next((i for i, m in enumerate(models) if m.sse <= s.floor), len(models))
     return models[:enough + 1]          # nothing is left for more joinpoints to explain
+
+
+# ---- long series ----
+
+# Trying every set is out of reach for a long series: 7 joinpoints among 120 months are billions of sets. The same answer comes
+# from building the line knot by knot. With the joinpoints so far fixed, the smallest error up to the last of them depends only
+# on the height of the line there, and it is a parabola in that height. Of all the ways to arrive at a place, only those whose
+# parabola is the lowest one for some height can still be part of the best set, and these are few. Fearnhead, Maidstone and
+# Letchford (2019) describe this idea for changes of slope. The result is the set that trying every set would find.
+# It works for joinpoints on the observations, with at least 2 observations before the first and after the last joinpoint and
+# at least 1 between two, and without a jump whose size is estimated.
+
+def _can_build(s, ends, between):
+    return type(s) is Series and s.parameters == 2 and not s.finer and ends >= 2 and between >= 1
+
+
+def _forwards(s, rest):
+    """The series as the builder reads it."""
+    return {"n": s.n, "x": s.x, "mid": s.mid, "o": s.fixed[:, 0], "l": s.fixed[:, 1], "z": rest}
+
+
+def _backwards(q):
+    """The same series from the end to the start."""
+    return {"n": q["n"], "x": (q["mid"] - q["x"])[::-1], "mid": 0.0, "o": q["o"][::-1], "l": -q["l"][::-1], "z": q["z"][::-1]}
+
+
+def _free_lines(q, most):
+    """The smallest error that the observations from i on can have with at most r + 1 separate straight lines, for r up to
+    most - 1. No set of r joinpoints after i can do better there, because its line is straight between them and has to be
+    continuous too."""
+    n, o, l, z = q["n"], q["o"], q["l"], q["z"]
+    least = np.zeros((max(1, most), n + 1))
+    for i in range(n - 1, -1, -1):
+        part = l[i:] - (q["x"][i] - q["mid"]) * o[i:]
+        s11, s1l, sll, s1z, slz, szz = (np.cumsum(v) for v in (o[i:] * o[i:], o[i:] * part, part * part, o[i:] * z[i:], part * z[i:], z[i:] * z[i:]))
+        det = s11 * sll - s1l * s1l
+        fine = det > 1e-12 * s11 * sll
+        cost = np.where(fine, np.maximum(0, szz - (s1z * s1z * sll - 2 * s1z * slz * s1l + slz * slz * s11) / np.where(fine, det, 1)), 0.0)
+        least[0, i] = cost[-1]                     # cost[j - i] is the error of one line through the observations i to j
+        for r in range(1, len(least)):
+            least[r, i] = min(least[r - 1, i], (cost[:-1] + least[r - 1, i + 1:n]).min()) if n - i > 1 else least[r - 1, i]
+    return least
+
+
+def _lower(parts, q, tol):
+    """The lowest of several parabolas a v² + b v + c: stretches of v, each with the parabola that is lowest there. The new one
+    joins where it is lower than the others by more than tol. Returns the same list if that is nowhere."""
+    out, won = [], False
+
+    def put(lo, hi, p):
+        nonlocal won
+        if hi > lo:
+            if out and out[-1][2] is p:
+                out[-1][1] = hi
+            else:
+                out.append([lo, hi, p])
+            won = won or p is q
+
+    for lo, hi, p in parts:
+        da, db, dc = q[0] - p[0], q[1] - p[1], q[2] - p[2] + tol   # the new one is lower where da v² + db v + dc < 0
+        start, end, outside = None, None, False                    # that is between start and end, or outside of them
+        if da == 0:
+            if db == 0:
+                if dc < 0:
+                    start, end = -inf, inf
+            elif db > 0:
+                start, end = -inf, -dc / db
+            else:
+                start, end = -dc / db, inf
+        else:
+            disc = db * db - 4 * da * dc
+            if disc > 0:
+                h = -0.5 * (db + (-sqrt(disc) if db < 0 else sqrt(disc)))
+                start, end = sorted((h / da, dc / h))
+                outside = da < 0
+            elif da < 0:
+                start, end = -inf, inf
+        if start is None:
+            put(lo, hi, p)
+        elif outside:
+            a, b = min(hi, start), max(lo, end)
+            put(lo, a, q)
+            put(max(lo, a), min(hi, b), p)
+            put(b, hi, q)
+        else:
+            a, b = max(lo, start), min(hi, end)
+            if b > a:
+                put(lo, a, p)
+                put(a, b, q)
+                put(b, hi, p)
+            else:
+                put(lo, hi, p)
+    return out if won else parts
+
+
+def _lowest(qa, qb, qc, limit, tol):
+    """Which of these parabolas are the lowest one somewhere below the limit: their numbers, in no particular order."""
+    top, parts, left = (0.0, 0.0, limit), None, np.arange(len(qa))
+    parts = [[-inf, inf, top]]
+    while len(left):
+        a, b, c = qa[left], qb[left], qc[left]
+        worst, where = np.full(len(left), inf), []
+        for lo, hi, p in parts:
+            da, db, dc = a - p[0], b - p[1], c - p[2] + tol
+            low = (da * lo + db) * lo + dc if lo > -inf else np.where((da < 0) | ((da == 0) & (db > 0)), -inf, inf)
+            high = (da * hi + db) * hi + dc if hi < inf else np.where((da < 0) | ((da == 0) & (db < 0)), -inf, inf)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                v = np.where(da > 0, -db / (2 * da), nan)
+                dip = np.where((v > lo) & (v < hi), dc - db * db / (4 * da), np.where((da == 0) & (db == 0), dc, inf))
+            here = np.minimum(np.minimum(low, high), dip)
+            where.append(int(here.argmin()))
+            worst = np.minimum(worst, here)
+        lower = worst < 0
+        if not lower.any():
+            break
+        # The one that is lower by the most in each stretch goes in first, and what is left is looked at again
+        for i in dict.fromkeys(where):
+            if lower[i]:
+                parts = _lower(parts, (float(a[i]), float(b[i]), float(c[i]), int(left[i])), tol)
+        left = left[lower]
+        inside = {p[3] for _, _, p in parts if p is not top}
+        left = left[~np.isin(left, list(inside))] if inside else left
+    return sorted({p[3] for _, _, p in parts if p is not top})
+
+
+class _Builder:
+    """For every place b, the parabolas that are left when the last of d joinpoints is at b: the error of everything up to b as
+    a function of the height v of the line at b. first and last are the parabolas of a straight line from the start to b and
+    from b to the end. Nothing whose error is above the limit of its place is kept, because it cannot be part of an answer.
+    own says whether the observation at a joinpoint counts with the part before it (1) or with the part after it (0)."""
+
+    def __init__(self, q, spots, reach, tol, own=1):
+        self.q, self.spots, self.reach, self.tol, self.m = q, np.asarray(spots, int), np.asarray(reach, int), tol, len(spots)
+        self.cut, self.tau, self.levels = self.spots + own, q["x"][self.spots] - q["mid"], []
+        self.first, self.last = (np.array([self._free(*rows(b), self.tau[b]) for b in range(self.m)]).reshape(-1, 3)
+                                 for rows in (lambda b: (0, self.cut[b]), lambda b: (self.cut[b], q["n"])))
+
+    def _free(self, start, end, t):
+        o, z = self.q["o"][start:end], self.q["z"][start:end]
+        part = self.q["l"][start:end] - t * o
+        s11, s1l, sll, s1z, slz, szz = o @ o, o @ part, part @ part, o @ z, part @ z, z @ z
+        return s11 - s1l * s1l / sll, -2 * (s1z - s1l * slz / sll), szz - slz * slz / sll
+
+    def grow(self, limit):
+        """The next level, from the one before it. limit[b] is the largest error up to b that still matters. A level holds
+        the parabolas a, b and c, where each one comes from (the place and the parabola before it), and where each place starts."""
+        d, m, q = len(self.levels), self.m, self.q
+        if not d:
+            keep = np.flatnonzero(self.first[:, 2] - self.first[:, 1] ** 2 / (4 * self.first[:, 0]) < limit) if m else np.zeros(0, int)
+            self.levels.append({"abc": self.first[keep], "place": keep, "from": np.full(len(keep), -1), "start": np.searchsorted(keep, np.arange(m + 1))})
+            return
+        was, parts, places, parents = self.levels[-1], [], [], []
+        o, l, z, xs = q["o"], q["l"], q["z"], q["x"][self.spots]
+        for b in range(m):
+            count = was["start"][self.reach[b] + 1] if self.reach[b] >= 0 else 0    # the parabolas of all places that b can follow
+            if not count or not limit[b] > 0:
+                continue
+            a = was["place"][:count]
+            first = int(self.cut[a[0]])
+            # The observations between a and b, with time counted from b, summed from b downwards
+            rows = slice(first, int(self.cut[b]))
+            part = l[rows] - self.tau[b] * o[rows]
+            sums = [np.cumsum(v[::-1]) for v in (o[rows] * o[rows], o[rows] * part, part * part, o[rows] * z[rows], part * z[rows], z[rows] * z[rows])]
+            s11, s1l, sll, s1z, slz, szz = (v[self.cut[b] - self.cut[a] - 1] for v in sums)
+            # The line between the two joinpoints is set by its heights u at a and v at b, and its error is
+            # AA u² + BB v² + 2 AB u v - 2 Az u - 2 Bz v + szz
+            gap = xs[b] - xs[a]
+            AA = sll / (gap * gap)
+            BB, AB, Az, Bz = s11 + 2 * s1l / gap + AA, -s1l / gap - AA, -slz / gap, s1z + slz / gap
+            pa, pb, pc = was["abc"][:count].T
+            A, e = pa + AA, pb - 2 * Az
+            qa, qb, qc = BB - AB * AB / A, -2 * Bz - AB * e / A, pc + szz - e * e / (4 * A)
+            fine = np.flatnonzero(qc - qb * qb / (4 * qa) < limit[b])
+            if len(fine):
+                kept = fine[_lowest(qa[fine], qb[fine], qc[fine], limit[b], self.tol)]
+                parts.append(np.column_stack([qa[kept], qb[kept], qc[kept]]))
+                places.append(np.full(len(kept), b))
+                parents.append(kept)
+        place = np.concatenate(places) if places else np.zeros(0, int)
+        self.levels.append({"abc": np.concatenate(parts) if parts else np.zeros((0, 3)), "place": place,
+                            "from": np.concatenate(parents) if parents else np.zeros(0, int), "start": np.searchsorted(place, np.arange(m + 1))})
+
+    def whole(self, d):
+        """The error of the whole series for each parabola of a level, with a straight line after its last joinpoint."""
+        level = self.levels[d]
+        (a, b, c), (la, lb, lc) = level["abc"].T, self.last[level["place"]].T
+        return c + lc - (b + lb) ** 2 / (4 * (a + la))
+
+    def walk(self, d, i):
+        """The places of the joinpoints that lead to parabola i of a level."""
+        path = []
+        for level in self.levels[d::-1]:
+            path.insert(0, int(level["place"][i]))
+            i = level["from"][i]
+        return tuple(path)
+
+
+def _build_best(s, g, total, rest):
+    """The best set of each size, as trying every set finds it. Sets that are equally good within rounding count as the same,
+    and then the earliest one is taken, as there. What makes this quick is that most of what could be built is never needed:
+    a start of d joinpoints up to a place matters only if its error, plus the least that the rest of the series can add, stays
+    within the error of a set that is already known. Such sets come from adding the best single joinpoint to the best smaller
+    set."""
+    q, m, slack = _forwards(s, rest), len(g.spots), TIE * total
+    reach = np.searchsorted(g.next, np.arange(m), side="right") - 1   # the last place before b that leaves enough observations in between
+    builder, after, at = _Builder(q, g.spots, reach, 1e-13 * total), _free_lines(q, g.most), [()]
+    allowed = lambda path: all(g.next[a] <= b for a, b in zip(path, path[1:]))
+
+    def more(path):
+        """The best place for one more joinpoint in a set. What it explains is its share of what the set leaves over, once
+        the set is taken out of it as well."""
+        can = [v for v in range(m) if v not in path and allowed(tuple(sorted(path + (v,))))]
+        if not can:
+            return inf, None
+        have = np.linalg.qr(np.column_stack([s.fixed, s.hinges(g.spots[list(path)])]))[0]
+        strip = lambda v: v - have @ (have.T @ (v - have @ (have.T @ v))) - have @ (have.T @ v)
+        h, left = strip(s.hinges(g.spots[can])), strip(rest)
+        size = (h * h).sum(0)
+        gain = np.where(size > 1e-12, (h.T @ left) ** 2 / np.where(size > 1e-12, size, 1), -1)
+        best = tuple(sorted(path + (can[int(gain.argmax())],)))
+        return fit_at(s, g.places(best)).sse, best
+
+    # known[k] is the error of some set of k joinpoints, so the best set of that size is no worse
+    known, path = np.full(g.most + 1, total), ()
+    for k in range(1, g.most + 1):
+        sse, path = more(path)
+        if path is None:
+            break
+        known[k] = min(total, sse)
+    for d in range(g.most):
+        if d and at[d] is not None:
+            known[d + 1] = min(known[d + 1], more(at[d])[0])
+        # A start of d + 1 joinpoints that ends at b can become a set of k, with k - d - 1 joinpoints after b
+        builder.grow(np.max([known[k] - after[k - d - 1][builder.cut] for k in range(d + 1, g.most + 1)], axis=0) + slack)
+        ends = builder.whole(d)
+        if not len(ends):
+            at.append(None)
+            continue
+        close = sorted(builder.walk(d, i) for i in np.flatnonzero(ends <= ends.min() + slack))
+        at.append(close[0])
+        known[d + 1] = min(known[d + 1], float(ends.min()))
+    return at
+
+
+def _build_ranges(s, g, k, total, rest, limit):
+    """For each joinpoint of a model, the first and the last place that it has in any set whose error is at most the limit.
+    The series is built from the start and from the end, and the two meet at each place."""
+    q, m, tol, slack = _forwards(s, rest), len(g.spots), 1e-13 * total, TIE * total
+    back = _backwards(q)
+    ahead = _Builder(q, g.spots, np.searchsorted(g.next, np.arange(m), side="right") - 1, tol, 1)
+    behind = _Builder(back, (s.n - 1 - g.spots.astype(int))[::-1], m - 1 - g.next[::-1], tol, 0)
+    after, before = _free_lines(q, k), _free_lines(back, k)
+    for d in range(k):
+        ahead.grow(limit - after[k - d - 1][ahead.cut] + slack)
+        behind.grow(limit - before[k - d - 1][behind.cut] + slack)
+    low, high = [inf] * k, [-inf] * k
+    for i in range(k):
+        front, rear = ahead.levels[i], behind.levels[k - i - 1]
+        for b in range(m):
+            f, e = front["abc"][front["start"][b]:front["start"][b + 1]], rear["abc"][rear["start"][m - 1 - b]:rear["start"][m - b]]
+            if len(f) and len(e):
+                a, v, c = (f[:, None, j] + e[None, :, j] for j in range(3))
+                if (c - v * v / (4 * a)).min() <= limit:
+                    low[i], high[i] = min(low[i], b), max(high[i], b)
+    return low, high
 
 
 # ---- how many joinpoints ----
@@ -511,12 +783,15 @@ def average(segments, start=None, end=None, links=None, linear=False, level=0.95
     return {"from": start, "to": end, "aapc": per(b), "low": per(b - z * se), "high": per(b + z * se), "p": 2 * stats.norm.sf(abs(b / se)), "slope": b, "se": se}
 
 
-def place_intervals(s, model, ends=2, between=2, level=0.95):
+def place_intervals(s, model, ends=2, between=2, level=0.95, quick=False):
     """From the first to the last place that each joinpoint has in the sets that fit about as well as the best one, and one place
-    further on both sides, as in Joinpoint. It never goes beyond the places that the joinpoint may have at all."""
+    further on both sides, as in Joinpoint. It never goes beyond the places that the joinpoint may have at all. With quick, a
+    long series gets the same intervals without going through every set."""
     if not model.k:
         return []
-    g, rest = Grid(s, model.k, ends, between), s.strip(s.z)
+    light = Grid(s, model.k, ends, between, light=True)
+    build = quick and _can_build(s, ends, between) and (quick == "always" or light.affordable() < model.k)
+    g, rest = light if build else Grid(s, model.k, ends, between), s.strip(s.z)
     df, total = s.n - s.parameters - 2 * model.k, rest @ rest
     low = np.searchsorted(g.spots, model.joins).tolist()
     high, first, last = list(low), [0], [len(g.spots) - 1]
@@ -524,6 +799,11 @@ def place_intervals(s, model, ends=2, between=2, level=0.95):
         first.append(int(g.next[first[-1]]))
         last.insert(0, int(np.flatnonzero(g.next <= last[0])[-1]))
     least = total - model.sse * (1 + model.k / df * stats.f.ppf(level, model.k, df)) - 1e-12 * total
+    if build:
+        found = _build_ranges(s, g, model.k, total, rest, total - least)
+        low, high = np.minimum(low, found[0]).astype(int), np.maximum(high, found[1]).astype(int)
+        low, high = g.spots[np.maximum(first, low - 1)], g.spots[np.minimum(last, high + 1)]
+        return [{"year": a, "low": b, "high": c} for a, b, c in zip(s.at(list(model.joins)), s.at(low), s.at(high))]
 
     def take(path, start, now):
         good = np.flatnonzero(now[:, 0] >= least) if len(path) + 1 == model.k else []
@@ -613,11 +893,27 @@ class _Pair:
         return np.r_[here, here + self.n]
 
 
+PAIR_LIMIT = 5e9  # how many sets of joinpoints times shuffles a comparison of two groups may take, which is a few minutes
+
+
+def pair_work(n, k, ends=2, between=2, draws=4499):
+    """How many sets of k joinpoints times shuffles a comparison of two series of n points has to go through."""
+    j = np.arange(n - 1.0)
+    spots = j[(j >= ends) & (n - j - 1 >= ends)]
+    after, ways = np.searchsorted(spots, spots + 1 + between), np.ones(len(spots))
+    for _ in range(1, k):
+        ways = np.r_[ways[::-1].cumsum()[::-1], 0][after]
+    return (ways.sum() if k else 1) * draws
+
+
 def compare(a, b, test="parallel", k=0, ends=2, between=2, draws=4499, seed=7160):
     """Do two series have the same trend? test is "same" for one line for both and "parallel" for lines with the same
     slopes. All models have k joinpoints. Returns the joinpoints that they share, F and p."""
     if a.n != b.n or (a.x != b.x).any():
         raise ValueError("Both groups need the same years.")
+    if not a.finer and pair_work(a.n, k, ends, between, draws) > PAIR_LIMIT:
+        raise ValueError(f"Series of {a.n} points are too long to compare with {k} joinpoints: each test fits thousands of shuffled series and has to "
+                         "try every set of joinpoints for each. Fewer joinpoints, or fewer draws, bring it within reach.")
     c, n, rules = _Pair(a, b, test == "parallel"), a.n, dict(ends=ends, between=between)
     more, df = 2 * (2 * k + a.parameters) - (2 * k + c.parameters), 2 * n - 2 * (2 * k + a.parameters)
     model = fit_at(c, _best_of_many(c, k, c.z[:, None], **rules)[1][:, 0])
@@ -1063,6 +1359,9 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
     ratio      how many the new way counts for each one that the old way did, with its standard error in ratio_se.
                Without it, the size of the jump is estimated
     finer      how many places between two years a joinpoint can have. With 0 it is always on a year
+    A series that is too long for trying every set of joinpoints, such as ten years of months, is built from one
+    joinpoint to the next instead, which finds the same joinpoints. The permutation test, resampled intervals, a jump
+    of unknown size and finer places still try every set, so a long series gets fewer joinpoints with them.
     worth      the smallest change of the trend that is worth a joinpoint, such as 0.5 for half a percentage point a year
     draws      how often to shuffle or to resample. The usual numbers are 4,499 and 5,001, as in Joinpoint.
                resamples sets the second number on its own
@@ -1092,6 +1391,8 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
         raise ValueError("Every level is between 0 and 1, such as 0.95.")
     leave_out, parts, names, carried = list(leave_out), [], _named(data, by), {}
     rule, fixed = dict(ends=ends or least, between=between or least), isinstance(choose, (int, np.integer))
+    # A series too long for trying every set is built knot by knot, unless the permutation test or resampling has to fit it thousands of times
+    quick = choose != "shuffle" and intervals != "resampled"
     recent = [recent] if isinstance(recent, (int, np.integer)) else list(recent or [])
     more = {"models": [], "estimates": [], "tests": [], "choices": [], "checks": []}
     for index, (name, rows) in enumerate(data[data[rate].notna()].groupby(names, sort=False)):
@@ -1113,9 +1414,9 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
         room = max(0, min(room_for(n, **rule), (n - s.parameters - 1) // 3))
         limit = min(room, choose if fixed else usual_most(n) if most is None else most)
         if phi == "estimate":
-            s = model(carry_over(s, search(s, min(room, usual_most(n) if most is None else most), **rule)[-1]))
+            s = model(carry_over(s, search(s, min(room, usual_most(n) if most is None else most), **rule, quick=quick)[-1]))
             carried[name] = s.phi
-        models = search(s, limit, **rule)
+        models = search(s, limit, **rule, quick=quick)
         low = min(fewest, models[-1].k)
         k, tests = pick(s, models, choose, alpha, seed, draws or 4499, low, early=stop_early, **rule)
         first = k
@@ -1129,7 +1430,7 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
                 raise ValueError(f"{name} has no trend from {start} to {end}.")
             stretches.append((start, end))
         averages = pd.DataFrame([average(segments, *years, links, linear, own["averages"]) for years in stretches])
-        places = pd.DataFrame(place_intervals(s, models[k], **rule, level=own["joinpoints"]), columns=["year", "low", "high"])
+        places = pd.DataFrame(place_intervals(s, models[k], **rule, level=own["joinpoints"], quick=quick), columns=["year", "low", "high"])
         if intervals == "resampled" and models[k].sse > s.floor:
             per, parts_of = (lambda v: v) if linear else percent, resample(s, models[k], stretches, draws=resamples or draws or 5001, seed=resample_seed + (index if resample_seed_varies else 0), level=level, levels=own, **rule)
             for table, column, found in ((segments, per, parts_of[0]), (places, None, parts_of[1]), (averages, per, parts_of[2])):
@@ -1163,7 +1464,7 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
         check = {"lag1": lag1, "limit": 2 / np.sqrt(size), "flagged": bool(lag1 > 2 / np.sqrt(size) and not s.phi), "joinpoints_if_correlated": np.nan}
         if check["flagged"] and not fixed and choose != "shuffle":
             again = model(carry_over(s, models[-1]))
-            check["joinpoints_if_correlated"] = pick(again, search(again, limit, **rule), choose, fewest=low)[0]
+            check["joinpoints_if_correlated"] = pick(again, search(again, limit, **rule, quick=quick), choose, fewest=low)[0]
         more["checks"].append(pd.DataFrame([check]).assign(group=name))
     found = _gather(parts, scale)
     found.correlations, found.level, found.levels = carried or None, level, own

@@ -116,8 +116,15 @@ function affordable(g) {
   for (; k < g.most; k++) { if (k) { const sum = new Array(g.m + 1).fill(0); for (let i = g.m - 1; i >= 0; i--) sum[i] = sum[i + 1] + ways[i]; ways = g.next.map(j => sum[j]); } if (ways.reduce((a, b) => a + b, 0) > LIMIT) break; }
   return k;
 }
-export function search(s, most, ends = 2, between = 2) {
-  const g = grid(s, most, ends, between); g.most = affordable(g); const { m, cross, next, spots } = g, rest = strip(s.z, s.basis), total = dot(rest, rest);
+// With quick, a series that is too long for that is built knot by knot instead, which finds the same sets. The work is written as
+// steps, so that a page can stay awake between them: search runs them all at once, and searchSlowly pauses in between.
+function* searching(s, most, ends, between, quick) {
+  const light = places(s, most, ends, between), rest = strip(s.z, s.basis), total = dot(rest, rest);
+  if (quick && canBuild(s, ends, between) && (quick === 'always' || affordable(light) < light.most)) {
+    const sets = yield* buildBest(s, light, total, rest), fits = sets.map((set, k) => set && fitAt(s, set.map(i => light.spots[i]), k ? undefined : total)).filter(Boolean), enough = fits.findIndex(f => f.sse <= s.floor);
+    return enough < 0 ? fits : fits.slice(0, enough + 1);
+  }
+  const g = grid(s, most, ends, between); g.most = affordable(g); const { m, cross, next, spots } = g;
   const t = h => dot(h, rest), t0 = Float64Array.from(g.h, t), best = Array(g.most + 1).fill(-1), at = Array(g.most + 1).fill(null), rows = Array.from({ length: g.most }, () => new Float64Array(m)), u = [], path = [];
   best[0] = 0; at[0] = [];
   if (g.most) (function add(d, from, gain) {
@@ -137,6 +144,160 @@ export function search(s, most, ends = 2, between = 2) {
   const fits = at.map((set, k) => set && fitAt(s, set.map(i => spots[i]), k ? undefined : total)).filter(Boolean), enough = fits.findIndex(f => f.sse <= s.floor);
   return enough < 0 ? fits : fits.slice(0, enough + 1);      // nothing is left for more joinpoints to explain
 }
+const finish = steps => { let r = steps.next(); while (!r.done) r = steps.next(); return r.value; };
+const slowly = async (steps, pause) => { let r = steps.next(); while (!r.done) { if (pause) await pause(r.value); r = steps.next(); } return r.value; };
+export const search = (s, most, ends = 2, between = 2, quick = false) => finish(searching(s, most, ends, between, quick));
+export const searchSlowly = (s, most, ends = 2, between = 2, quick = false, pause) => slowly(searching(s, most, ends, between, quick), pause);
+// ---- long series ----
+
+// Trying every set is out of reach for a long series: 7 joinpoints among 120 months are billions of sets. The same answer comes
+// from building the line knot by knot. With the joinpoints so far fixed, the smallest error up to the last of them depends only on
+// the height of the line there, and it is a parabola in that height. Of all the ways to arrive at a place, only those whose
+// parabola is the lowest one for some height can still be part of the best set, and these are few. Fearnhead, Maidstone and
+// Letchford (2019) describe this idea for changes of slope. The result is the set that trying every set would find.
+// It works for joinpoints on the observations, with at least 2 observations before the first and after the last joinpoint and at
+// least 1 between two, and without a jump whose size is estimated.
+const canBuild = (s, ends, between) => s.parameters === 2 && !s.finer && ends >= 2 && between >= 1;
+// The places where a joinpoint can be, without the sums that trying every set needs
+function places(s, most, ends, between) {
+  const spots = []; for (let i = 0; i < s.n - 1; i++) for (let f = 0; f <= s.finer; f++) { const j = i + f / (s.finer + 1); if (before(j) >= ends && s.n - after(j) >= ends) spots.push(j); }
+  const m = spots.length, next = spots.map(j => { let k = 0; while (k < m && before(spots[k]) - after(j) < between) k++; return k; });
+  return { spots, m, next, most: Math.min(most, roomFor(s.n, ends, between)) };
+}
+// The lowest of several parabolas a v² + b v + c: stretches of v, each with the parabola that is lowest there. The new one joins
+// where it is lower than the others by more than tol. Returns the same list if that is nowhere.
+function lower(list, q, tol) {
+  const out = []; let won = false;
+  const put = (lo, hi, p) => { if (!(hi > lo)) return; const last = out.at(-1); if (last && last.p === p) last.hi = hi; else out.push({ lo, hi, p }); if (p === q) won = true; };
+  for (const { lo, hi, p } of list) {
+    const da = q.a - p.a, db = q.b - p.b, dc = q.c - p.c + tol; // the new one is lower where da v² + db v + dc < 0
+    let from = NaN, to = NaN, outside = false;                 // that is between from and to, or outside of them
+    if (da === 0) { if (db === 0) { if (dc < 0) { from = -Infinity; to = Infinity; } } else if (db > 0) { from = -Infinity; to = -dc / db; } else { from = -dc / db; to = Infinity; } }
+    else {
+      const disc = db * db - 4 * da * dc;
+      if (disc > 0) { const r = Math.sqrt(disc), h = -.5 * (db + (db < 0 ? -r : r)), r1 = h / da, r2 = dc / h; from = Math.min(r1, r2); to = Math.max(r1, r2); outside = da < 0; }
+      else if (da < 0) { from = -Infinity; to = Infinity; }
+    }
+    if (Number.isNaN(from)) put(lo, hi, p);
+    else if (outside) { const a = Math.min(hi, from), b = Math.max(lo, to); put(lo, a, q); put(Math.max(lo, a), Math.min(hi, b), p); put(b, hi, q); }
+    else { const a = Math.max(lo, from), b = Math.min(hi, to); if (b > a) { put(lo, a, p); put(a, b, q); put(b, hi, p); } else put(lo, hi, p); }
+  }
+  return won ? out : list;
+}
+// The series as the builder reads it, from the start to the end or the other way round
+const forwards = (s, rest) => ({ n: s.n, x: s.x, mid: s.mid, o: s.ones, l: s.line, z: rest });
+const backwards = q => { const turn = (v, sign = 1) => Float64Array.from(v, (_, i) => sign * v[q.n - 1 - i]); return { n: q.n, x: Float64Array.from(q.x, (_, i) => q.mid - q.x[q.n - 1 - i]), mid: 0, o: turn(q.o), l: turn(q.l, -1), z: turn(q.z) }; };
+// The last place before b that leaves enough observations in between, in both directions
+const reaches = g => { const reach = new Int32Array(g.m).fill(-1); for (let b = 0, a = -1; b < g.m; b++) { while (a + 1 < g.m && g.next[a + 1] <= b) a++; reach[b] = a; } return reach; };
+const turned = (g, n) => ({ m: g.m, spots: g.spots.map(j => n - 1 - j).reverse(), reach: Int32Array.from(g.spots, (_, b) => g.m - 1 - g.next[g.m - 1 - b]) });
+// The smallest error that the observations from i on can have with at most r + 1 separate straight lines, for r up to most - 1.
+// No set of r joinpoints after i can do better there, because its line is straight between them and has to be continuous too.
+function freeLines(q, most) {
+  const { n, x, mid, o, l, z } = q, D = Array.from({ length: Math.max(1, most) }, () => new Float64Array(n + 1)), cost = new Float64Array(n + 1);
+  for (let i = n - 1; i >= 0; i--) {
+    let s11 = 0, s1l = 0, sll = 0, s1z = 0, slz = 0, szz = 0; const t = x[i] - mid;
+    for (let j = i; j < n; j++) {     // cost[j + 1] is the error of one line through the observations i to j
+      const L = l[j] - t * o[j]; s11 += o[j] * o[j]; s1l += o[j] * L; sll += L * L; s1z += o[j] * z[j]; slz += L * z[j]; szz += z[j] * z[j];
+      const det = s11 * sll - s1l * s1l; cost[j + 1] = det > 1e-12 * s11 * sll ? Math.max(0, szz - (s1z * s1z * sll - 2 * s1z * slz * s1l + slz * slz * s11) / det) : 0;
+    }
+    D[0][i] = cost[n];
+    for (let r = 1; r < D.length; r++) { let least = D[r - 1][i]; for (let j = i + 1; j < n; j++) { const v = cost[j] + D[r - 1][j]; if (v < least) least = v; } D[r][i] = least; }
+  }
+  return D;
+}
+// Is the parabola a v² + b v + c lower than the lowest ones of the list somewhere by more than tol? Most are not, and this
+// finds that out without building anything.
+function wins(list, a, b, c, tol) {
+  for (let i = 0; i < list.length; i++) {
+    const { lo, hi, p } = list[i], da = a - p.a, db = b - p.b, dc = c - p.c + tol;
+    if (lo > -Infinity ? (da * lo + db) * lo + dc < 0 : da < 0 || da === 0 && db > 0) return true;
+    if (hi < Infinity ? (da * hi + db) * hi + dc < 0 : da < 0 || da === 0 && db < 0) return true;
+    if (da > 0) { const v = -db / (2 * da); if (v > lo && v < hi && dc - db * db / (4 * da) < 0) return true; } else if (da === 0 && db === 0 && dc < 0) return true;
+  }
+  return false;
+}
+// For every place b, the parabolas that are left when the last of d joinpoints is at b: the error of everything up to b as a
+// function of the height v of the line at b. first and last are the parabolas of a straight line from the start to b and from b
+// to the end. Nothing whose error is above the limit of its place is kept, because it cannot be part of an answer.
+// own says whether the observation at a joinpoint counts with the part before it (1) or with the part after it (0).
+function builder(q, g, tol, own = 1) {
+  const { n, x, mid, o, l, z } = q, { spots, m, reach } = g, tau = spots.map(j => x[j] - mid), cut = spots.map(j => j + own);
+  const free = (from, to, t) => { let s11 = 0, s1l = 0, sll = 0, s1z = 0, slz = 0, szz = 0; for (let i = from; i < to; i++) { const L = l[i] - t * o[i]; s11 += o[i] * o[i]; s1l += o[i] * L; sll += L * L; s1z += o[i] * z[i]; slz += L * z[i]; szz += z[i] * z[i]; } return { a: s11 - s1l * s1l / sll, b: -2 * (s1z - s1l * slz / sll), c: szz - slz * slz / sll }; };
+  const first = spots.map((j, b) => free(0, cut[b], tau[b])), last = spots.map((j, b) => free(cut[b], n, tau[b])), least = p => p.c - p.b * p.b / (4 * p.a);
+  const levels = [];
+  // The next level, from the one before it. limit(b) is the largest error up to b that still matters
+  function* grow(limit) {
+    const d = levels.length;
+    if (!d) { levels.push(first.map((p, b) => least(p) < limit(b) ? [{ ...p, from: -1, piece: -1 }] : [])); return; }
+    const was = levels[d - 1], now = [];
+    for (let b = 0; b < m; b++) {
+      const most = limit(b), top = { a: 0, b: 0, c: most }, t = tau[b]; let list = null, i = cut[b] - 1, s11 = 0, s1l = 0, sll = 0, s1z = 0, slz = 0, szz = 0;
+      if (most > 0) for (let a = reach[b]; a >= 0; a--) {
+        // The observations between a and b, with time counted from b
+        for (; i >= cut[a]; i--) { const L = l[i] - t * o[i]; s11 += o[i] * o[i]; s1l += o[i] * L; sll += L * L; s1z += o[i] * z[i]; slz += L * z[i]; szz += z[i] * z[i]; }
+        const from = was[a]; if (!from.length) continue;
+        // The line between the two joinpoints is set by its heights u at a and v at b, and its error is
+        // AA u² + BB v² + 2 AB u v - 2 Az u - 2 Bz v + szz
+        const D = x[spots[b]] - x[spots[a]], AA = sll / (D * D), BB = s11 + 2 * s1l / D + AA, AB = -s1l / D - AA, Az = -slz / D, Bz = s1z + slz / D;
+        for (let k = 0; k < from.length; k++) {
+          const p = from[k], A = p.a + AA, e = p.b - 2 * Az, qa = BB - AB * AB / A, qb = -2 * Bz - AB * e / A, qc = p.c + szz - e * e / (4 * A);
+          if (qc - qb * qb / (4 * qa) < most && wins(list ??= [{ lo: -Infinity, hi: Infinity, p: top }], qa, qb, qc, tol)) list = lower(list, { a: qa, b: qb, c: qc, from: a, piece: k }, tol);
+        }
+      }
+      now.push(list ? [...new Set(list.map(v => v.p))].filter(p => p !== top) : []);
+      yield (b + 1) / m;
+    }
+    levels.push(now);
+  }
+  // The error of the whole series for each parabola of a level, with a straight line after its last joinpoint
+  const whole = d => levels[d].flatMap((pieces, b) => pieces.map((p, k) => { const A = p.a + last[b].a, B = p.b + last[b].b; return [p.c + last[b].c - B * B / (4 * A), b, k]; }));
+  const walk = (d, b, k) => { const set = []; for (; d >= 0; d--) { set.unshift(b); const p = levels[d][b][k]; b = p.from; k = p.piece; } return set; };
+  return { levels, grow, whole, walk, last, cut };
+}
+// The best set of each size, as trying every set finds it. Sets that are equally good within rounding count as the same, and
+// then the earliest one is taken, as there. What makes this quick is that most of what could be built is never needed: a start
+// of d joinpoints up to a place matters only if its error, plus the least that the rest of the series can add, stays within the
+// error of a set that is already known. Such sets come from adding the best single joinpoint to the best smaller set.
+function* buildBest(s, g, total, rest) {
+  const q = forwards(s, rest), { grow, whole, walk, cut } = builder(q, { ...g, reach: reaches(g) }, 1e-13 * total), slack = TIE * total, at = [[]], fits = set => fitAt(s, set.map(i => g.spots[i])).sse, after = freeLines(q, g.most);
+  const allowed = set => set.every((v, i) => !i || g.next[set[i - 1]] <= v), plus = (set, v) => [...set, v].sort((u, w) => u - w);
+  // The best place for one more joinpoint in a set. What it explains is its share of what the set leaves over, once the set is
+  // taken out of it as well
+  const more = set => {
+    const have = [...s.basis]; for (const v of set) have.push(unit(strip(s.hinge(g.spots[v]), have)));
+    const left = strip(rest, have); let gain = -1, which = null;
+    for (let v = 0; v < g.m; v++) { if (set.includes(v) || !allowed(plus(set, v))) continue; const h = strip(s.hinge(g.spots[v]), have), size = dot(h, h), part = dot(h, left); if (size > 1e-12 && part * part / size > gain) { gain = part * part / size; which = v; } }
+    return which === null ? [Infinity, null] : [fits(plus(set, which)), plus(set, which)];
+  };
+  // known[k] is the error of some set of k joinpoints, so the best set of that size is no worse
+  const known = new Array(g.most + 1).fill(total); for (let k = 1, set = []; k <= g.most && set; k++) { const [sse, all] = more(set); set = all; if (all) known[k] = Math.min(total, sse); }
+  for (let d = 0; d < g.most; d++) {
+    if (d && at[d]) { const [sse] = more(at[d]); known[d + 1] = Math.min(known[d + 1], sse); }
+    // A start of d + 1 joinpoints that ends at b can become a set of k, with k - d - 1 joinpoints after b
+    for (const part of grow(b => { let limit = -Infinity; for (let k = d + 1; k <= g.most; k++) limit = Math.max(limit, known[k] - after[k - d - 1][cut[b]]); return limit + slack; })) yield (d + part) / g.most;
+    const ends = whole(d), least = Math.min(Infinity, ...ends.map(e => e[0]));
+    const close = ends.filter(e => e[0] <= least + slack).map(e => walk(d, e[1], e[2])).sort((u, v) => { for (let i = 0; i < u.length; i++) if (u[i] !== v[i]) return u[i] - v[i]; return 0; });
+    at.push(close[0] ?? null); if (close[0]) known[d + 1] = Math.min(known[d + 1], least);
+  }
+  return at;
+}
+// For each joinpoint of a model, the first and the last place that it has in any set whose error is at most the limit. The
+// series is built from the start and from the end, and the two meet at each place.
+function* buildRanges(s, g, k, total, rest, limit) {
+  const q = forwards(s, rest), back = backwards(q), tol = 1e-13 * total, slack = TIE * total, F = builder(q, { ...g, reach: reaches(g) }, tol, 1), B = builder(back, turned(g, s.n), tol, 0), after = freeLines(q, k), before = freeLines(back, k);
+  for (let d = 0; d < k; d++) {
+    for (const part of F.grow(b => limit - after[k - d - 1][F.cut[b]] + slack)) yield (d + part) / (2 * k);
+    for (const part of B.grow(b => limit - before[k - d - 1][B.cut[b]] + slack)) yield (k + d + part) / (2 * k);
+  }
+  const low = new Array(k).fill(Infinity), high = new Array(k).fill(-Infinity);
+  for (let i = 0; i < k; i++) for (let b = 0; b < g.m; b++) {
+    const ahead = F.levels[i][b], behind = B.levels[k - i - 1][g.m - 1 - b]; let least = Infinity;
+    for (const f of ahead) for (const e of behind) { const A = f.a + e.a, v = f.b + e.b, cost = f.c + e.c - v * v / (4 * A); if (cost < least) least = cost; }
+    if (least <= limit) { low[i] = Math.min(low[i], b); high[i] = Math.max(high[i], b); }
+  }
+  return { low, high };
+}
+
 // The model with joinpoints at these places. b is the level, the first slope, the change of the slope at each joinpoint, and the jump
 export function fitAt(s, joins, total) {
   const k = joins.length, f = solve([s.ones, s.line, ...joins.map(j => s.hinge(j)), ...s.fixed.slice(2)], s.z);
@@ -391,8 +552,16 @@ export function rateAt(segments, year, jump) {
 // Every set of joinpoints that fits about as well as the best one, by the F distribution. The interval of a joinpoint goes from
 // the first to the last place that it has in any of these sets, and one place further on both sides, as in Joinpoint. It never
 // goes beyond the places that the joinpoint may have at all.
-export function placeIntervals(s, fit, { ends = 2, between = 2, level = .95 } = {}) {
+function* placing(s, fit, { ends = 2, between = 2, level = .95, quick = false } = {}) {
   if (!fit.k) return [];
+  const light = places(s, fit.k, ends, between);
+  if (quick && canBuild(s, ends, between) && (quick === 'always' || affordable(light) < fit.k)) {
+    // A long series: the same intervals without going through every set
+    const { m, next, spots } = light, rest = strip(s.z, s.basis), total = dot(rest, rest), df = s.n - s.parameters - 2 * fit.k, first = [0], last = [m - 1], mine = fit.joins.map(j => spots.indexOf(j));
+    for (let l = 1; l < fit.k; l++) { first.push(next[first[l - 1]]); let i = last[0]; while (next[i] > last[0]) i--; last.unshift(i); }
+    const { low, high } = yield* buildRanges(s, light, fit.k, total, rest, fit.sse * (1 + fit.k / df * fLimit(fit.k, df, level)) + 1e-12 * total);
+    return fit.joins.map((j, i) => ({ at: s.at(j), low: s.at(spots[Math.max(first[i], Math.min(low[i], mine[i]) - 1)]), high: s.at(spots[Math.min(last[i], Math.max(high[i], mine[i]) + 1)]) }));
+  }
   const g = grid(s, fit.k, ends, between), { m, cross, next, spots } = g, rest = strip(s.z, s.basis), total = dot(rest, rest), df = s.n - s.parameters - 2 * fit.k;
   const least = total - fit.sse * (1 + fit.k / df * fLimit(fit.k, df, level)) - 1e-12 * total, t0 = g.h.map(h => dot(h, rest)), rows = Array.from({ length: fit.k }, () => new Float64Array(m)), u = [], path = [], low = fit.joins.map(j => spots.indexOf(j)), high = low.slice(), first = [0], last = [m - 1];
   for (let l = 1; l < fit.k; l++) { first.push(next[first[l - 1]]); let i = last[0]; while (next[i] > last[0]) i--; last.unshift(i); }
@@ -407,6 +576,8 @@ export function placeIntervals(s, fit, { ends = 2, between = 2, level = .95 } = 
   })(0, 0, 0);
   return fit.joins.map((j, i) => ({ at: s.at(j), low: s.at(spots[Math.max(first[i], low[i] - 1)]), high: s.at(spots[Math.min(last[i], high[i] + 1)]) }));
 }
+export const placeIntervals = (s, fit, options) => finish(placing(s, fit, options));
+export const placeIntervalsSlowly = (s, fit, options, pause) => slowly(placing(s, fit, options), pause);
 
 // ---- many series at once ----
 
@@ -470,8 +641,17 @@ function together(a, b, parallel) {
 }
 // Do two groups have the same trend? test is "same" for one line for both and "parallel" for lines with the same slopes.
 // k is the number of joinpoints in all models. The chance comes from shuffling what the shared model leaves.
+// A comparison fits thousands of shuffled series, and for each one it has to try every set of joinpoints. PAIR_LIMIT is how many
+// sets times shuffles are still within reach, which is a few minutes. pairWork says how many a comparison would take.
+export const PAIR_LIMIT = 5e9;
+export function pairWork(n, k, ends = 2, between = 2, draws = 4499) {
+  const g = places({ n, finer: 0 }, k, ends, between); let ways = new Array(g.m).fill(1);
+  for (let d = 1; d < k; d++) { const sum = new Array(g.m + 1).fill(0); for (let i = g.m - 1; i >= 0; i--) sum[i] = sum[i + 1] + ways[i]; ways = g.next.map(j => sum[j]); }
+  return (k ? ways.reduce((u, v) => u + v, 0) : 1) * draws;
+}
 export async function compare(a, b, { test = 'parallel', k, ends = 2, between = 2, draws = 4499, seed = 7160, pause } = {}) {
   if (a.n !== b.n || a.x.some((v, i) => v !== b.x[i])) throw new Error('Both groups need the same years');
+  if (!a.finer && pairWork(a.n, k, ends, between, draws) > PAIR_LIMIT) throw Object.assign(new Error(`Series of ${a.n} points are too long to compare with ${k} joinpoints`), { tooLong: k });
   const c = together(a, b, test === 'parallel'), gc = grid(c, k, ends, between), ga = grid(a, k, ends, between), gb = grid(b, k, ends, between), n = a.n, all = 2 * n, more = 2 * (2 * k + a.parameters) - (2 * k + c.parameters), df = all - 2 * (2 * k + a.parameters);
   const one = z => Array.from(z, v => Float64Array.of(v)), f = (shared, apart) => { const left = Math.max(c.floor, apart); return (Math.max(left, shared) - left) / more / (left / df); }, shared = bestOfMany(c, gc, k, one(c.z), 1), joins = shared.joins(0), model = fitAt(c, joins);
   const apart = bestOfMany(a, ga, k, one(a.z), 1).sse[0] + bestOfMany(b, gb, k, one(b.z), 1).sse[0], seen = f(model.sse, apart), fitted = Float64Array.from(c.z, (v, i) => v - model.rest[i]), roll = dice(seed), order = Array(all), block = perRound(gc, k, draws);
@@ -513,15 +693,17 @@ export function carryOver(s, fit) { if (fit.sse <= s.floor) return 0; let a = 0,
 export async function trend({ years, rates, errors }, { choose = 'wbic', most, ends = 2, between = 2, scale, phi = 0, jump, ratio, spread, finer, spacing, ranges = [], intervals = 'parametric', worth = 0, draws, seed, fewest = 0, level = .95, levels = {}, resamples, reseed, ...options } = {}) {
   const ready = phi => prepare(years, rates, errors, { scale, phi, jump, ratio, spread, finer, spacing }); let s = ready(phi === 'estimate' ? 0 : phi); const room = roomFor(s.n, ends, between), fixed = typeof choose === 'number';
   const limit = fixed ? Math.min(choose, room) : Math.min(most ?? usualMost(s.n), room);
-  if (phi === 'estimate') { const largest = search(s, Math.min(most ?? usualMost(s.n), room), ends, between).at(-1); s = ready(carryOver(s, largest)); }
-  const fits = score(s, search(s, limit, ends, between)), low = Math.min(fewest, fits.at(-1).k);
+  // A series too long for trying every set is built knot by knot, unless the permutation test or resampling has to fit it thousands of times
+  const quick = choose !== 'shuffle' && intervals !== 'resampled', look = model => searchSlowly(model, limit, ends, between, quick, options.pause);
+  if (phi === 'estimate') { const largest = (await searchSlowly(s, Math.min(most ?? usualMost(s.n), room), ends, between, quick, options.pause)).at(-1); s = ready(carryOver(s, largest)); }
+  const fits = score(s, await look(s)), low = Math.min(fewest, fits.at(-1).k);
   let { k, tests } = await pick(s, fits, choose, { ends, between, fewest: low, ...(draws ? { draws } : {}), ...(seed ? { seed } : {}), ...options });
   const first = k;
   if (worth && !fixed) while (k > low && describe(s, fits[k]).segments.some((g, i, list) => i && Math.abs(g.apc - list[i - 1].apc) < worth)) k--;
   // The joinpoints, the averages and the jump can each have a level of their own, as in NCI's program
   const own = { places: levels.places ?? level, means: levels.means ?? level, jump: levels.jump ?? level };
   const fit = fits.find(f => f.k === k), said = describe(s, fit, level, own.jump), { segments, df, links } = said, whole = [s.x[0], s.x[s.n - 1]], all = [whole, ...ranges], means = all.map(([from, to]) => average(segments, df, from, to, links, own.means));
-  const places = placeIntervals(s, fit, { ends, between, level: own.places });
+  const places = await placeIntervalsSlowly(s, fit, { ends, between, level: own.places, quick }, options.pause);
   if (intervals === 'resampled' && fit.sse > s.floor) {
     const r = await resample(s, fit, { ends, between, ranges: all, pause: options.pause, level, levels: own, ...(resamples ?? draws ? { draws: resamples ?? draws } : {}), ...(reseed ? { seed: reseed } : {}) }), per = s.linear ? v => v : v => 100 * Math.expm1(v);
     segments.forEach((g, i) => Object.assign(g, { low: per(r.slopes[i].low), high: per(r.slopes[i].high), p: r.slopes[i].p })); means.forEach((m, i) => Object.assign(m, { low: per(r.means[i].low), high: per(r.means[i].high), p: r.means[i].p }));
@@ -534,6 +716,6 @@ export async function trend({ years, rates, errors }, { choose = 'wbic', most, e
   let near = 0, size = 0; for (let i = 0; i < s.n; i++) { size += fit.rest[i] ** 2; if (i) near += fit.rest[i] * fit.rest[i - 1]; }
   const lag1 = fit.sse > s.floor ? near / size : 0, edge = 2 / Math.sqrt(s.n);
   out.check = { lag1, limit: edge, flagged: lag1 > edge && !s.phi };
-  if (out.check.flagged && !fixed && choose !== 'shuffle') { const again = ready(carryOver(s, fits.at(-1))); out.check.other = (await pick(again, score(again, search(again, limit, ends, between)), choose, { fewest: low })).k; }
+  if (out.check.flagged && !fixed && choose !== 'shuffle') { const again = ready(carryOver(s, fits.at(-1))); out.check.other = (await pick(again, score(again, await look(again)), choose, { fewest: low })).k; }
   return out;
 }

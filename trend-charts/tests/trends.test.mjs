@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { average, bvalue, chooseByShuffling, compare, compareAverages, comparePair, describe, estimates, prepare, rateAt, roomFor, score, search, trend, usualMost } from '../trends.js';
+import { average, bvalue, chooseByShuffling, compare, compareAverages, comparePair, describe, estimates, placeIntervals, prepare, rateAt, roomFor, score, search, trend, usualMost } from '../trends.js';
 import { readFiles } from '../read.js';
 import { EXAMPLE } from '../example.js';
 
@@ -161,4 +161,36 @@ test('the joinpoints, the averages and the jump can have a level of their own', 
   assert.deepEqual(own.segments, usual.segments, 'the percent changes keep the main level'); assert.deepEqual(own.levels, { places: .99, means: .8, jump: plain.level ?? .95 });
   assert.ok(own.overall.high - own.overall.low < usual.overall.high - usual.overall.low, 'an 80% interval of the average is narrower'); near(own.overall.aapc, usual.overall.aapc, 'the average itself');
   own.places.forEach((p, i) => { assert.ok(p.low <= usual.places[i].low && p.high >= usual.places[i].high, 'a 99% interval of a joinpoint is at least as wide'); assert.equal(p.at, usual.places[i].at); });
+});
+
+// ---- long series ----
+
+test('building a series knot by knot finds the sets and the intervals that trying every set finds', () => {
+  let seed = 2024; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }, normal = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+  let sets = 0, models = 0;
+  for (let run = 0; run < 240; run++) {
+    // Pure noise, clear bends, exact lines, steps and rounded rates, with and without standard errors and errors that carry over
+    const kind = ['noise', 'bends', 'perfect', 'steps', 'rounded'][run % 5], n = 12 + Math.floor(rnd() * 24), years = Array.from({ length: n }, (_, i) => 2000 + (run % 7 === 6 ? i * .25 + (i > n / 2 ? 2 : 0) : i));
+    const cuts = [.25, .5, .75].map(f => Math.floor(f * n + 3 * (rnd() - .5))), slopes = [normal(), normal(), normal(), normal()].map(v => v * .06);
+    let level = 2 + rnd(); const rates = years.map((y, i) => { level += kind === 'noise' ? 0 : slopes[cuts.filter(c => i > c).length]; const v = Math.exp(level + (kind === 'perfect' ? 0 : kind === 'steps' ? .2 * (i % 7 === 0) : .02 * normal()) * (kind === 'noise' ? 5 : 1)); return kind === 'rounded' ? Math.round(v * 10) / 10 : v; });
+    const errors = run % 4 === 1 ? rates.map(r => r * (.01 + .05 * rnd())) : null, ends = 2 + run % 3, between = 1 + run % 4, s = prepare(years, rates, errors, { phi: run % 6 === 2 && run % 7 !== 6 ? .4 : 0, scale: run % 8 === 3 ? 'linear' : 'log' });
+    const every = search(s, 6, ends, between), built = search(s, 6, ends, between, 'always'), what = `series ${run} (${kind}, ${n} points, at least ${ends} and ${between} observations)`;
+    assert.deepEqual(built.map(f => f.joins), every.map(f => f.joins), what); sets += every.length;
+    for (const fit of every.slice(1, 5)) if (fit.sse > s.floor) { models++; assert.deepEqual(placeIntervals(s, fit, { ends, between, level: [.95, .9, .99][run % 3], quick: 'always' }), placeIntervals(s, fit, { ends, between, level: [.95, .9, .99][run % 3] }), `${what}, intervals with ${fit.k} joinpoints`); }
+  }
+  assert.ok(sets > 1200 && models > 700, `${sets} sets and ${models} models were compared`);
+});
+
+test('a long series can have as many joinpoints as a short one, and agrees with the Python version', async () => {
+  const saved = JSON.parse(fs.readFileSync(new URL('long.json', import.meta.url))); assert.ok(saved.length >= 6);
+  for (const [i, c] of saved.entries()) {
+    const r = await trend(c, c.options), name = `long series ${i} with ${c.years.length} points and ${JSON.stringify(c.options)},`, same = (list, want, what) => { assert.equal(list.length, want.length, `${name} ${what}`); list.forEach((row, j) => row.forEach((v, m) => near(v, want[j][m], `${name} ${what} ${j}, number ${m}:`))); };
+    same(r.fits.map(f => [f.k, f.sse]), c.answer.models, 'model'); assert.equal(r.k, c.answer.chosen, `${name} joinpoints`);
+    same(r.segments.map(g => [g.from, g.to, g.apc, g.low, g.high, g.p]), c.answer.segments, 'segment'); same([r.overall].map(a => [a.from, a.to, a.aapc, a.low, a.high, a.p]), c.answer.averages, 'average');
+    same((r.places ?? []).map(p => [p.at, p.low, p.high]), c.answer.places, 'joinpoint'); same(r.estimates.map(listed), c.answer.estimates, 'estimates of segment');
+    if (typeof c.options.choose !== 'number') assert.equal(r.most, c.options.most ?? usualMost(c.years.length), `${name} the limit is not lowered`);
+  }
+  // Trying every set stops at 6 joinpoints for 60 points. The permutation test and resampling still need that, so they keep the lower limit
+  const c = saved[0], s = prepare(c.years, c.rates, c.errors, {}); assert.equal(search(s, 7).length - 1, 6); assert.equal(search(s, 7, 2, 2, true).length - 1, 7);
+  assert.deepEqual(search(s, 7, 2, 2, true).slice(0, 7).map(f => f.joins), search(s, 7).map(f => f.joins), 'the first six sets are those of trying every set');
 });

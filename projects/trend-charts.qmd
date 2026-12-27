@@ -30,6 +30,7 @@ This tool produces both the analysis and the figure from a table of annual rates
 - Handles the difficult cases as well, such as a jump caused by a change in coding, autocorrelated errors, and tests of whether two groups share the same trend.
 - Calculates crude, age-adjusted and delay-adjusted rates, proportions and percents from counts, with the standard errors of NCI's program.
 - Reads rates by year, quarter, month, week or day, periods of several years and plain numbers, and reports changes per step or per year.
+- Fits long series, such as ten years of months or a year of days, with up to seven joinpoints in a second or two, where trying every set of joinpoints would take hours.
 - Reports the tables that NCI's program reports, namely every model that was tried and the estimates of the chosen one, and compares every pair of groups.
 - Shows what each selection rule would choose, checks the errors for autocorrelation, and writes the settings as Python code.
 - Places those estimates on a timeline beneath the chart, so that readers do not have to match line colors to a table.
@@ -49,6 +50,7 @@ The Python version works with pandas tables and draws the same figure with matpl
 - Given the same number of joinpoints, it matches Joinpoint on 303 trends published by other researchers, to the last printed digit of every percent change, interval and p-value. When left to select the number itself, it chose the same one in 301 of them.
 - Its tables of model estimates agree with those that NCI's program exported, to the last printed digit, in all 609 segments of 330 trends from the same sources.
 - From the counts in NCI's two sample files, it calculates the same 69 age-adjusted rates and 66 crude rates as NCI's program, to nine decimal places.
+- For long series it finds the same joinpoints as trying every set, which was confirmed on 1,600 simulated series with 8,793 best sets.
 - For rates by quarter, month, week and day, the Python code that the page writes returned the estimates of the page to eight decimal places in 10 tables.
 - On NCI's example of a change in coding, it finds the same joinpoints and the same size of jump.
 - The tests that compare two groups have no shared output of NCI's program to be checked against. In 2,000 simulated pairs for each setting, they rejected a true assumption in 3.6% to 5.0% of pairs at the 5% level when the number of joinpoints was set in advance, and in 6.8% to 8.1% when it was chosen from the same rates.

@@ -1,7 +1,7 @@
 // The trend chart maker's page, in English and in Spanish. The math is in trends.js, the drawing in figure.js,
 // reading tables and Joinpoint files in read.js, saving pictures in save.js, and every sentence in words.js.
 // The language is the one that the page itself is written in.
-import { compareAverages, comparePair, prepare, rateAt, roomFor, trend, usualMost } from './trends.js';
+import { compareAverages, comparePair, PAIR_LIMIT, pairWork, prepare, rateAt, roomFor, trend, usualMost } from './trends.js';
 import { digitsOf, draw, FONT, signed, sure } from './figure.js';
 import { readFiles } from './read.js';
 import { detail, fileName, handOver, toCsv, toPng, toSvg } from './save.js';
@@ -227,7 +227,7 @@ $('#compare').onclick = async e => {
     const [slopes, line, how] = t.verdict(a.name, b.name, same.p < pairLevel(), side.p < pairLevel(), p(same), p(side), [same.k, side.k], pairDraws().toLocaleString('en-US'));
     const answers = [slopes, line, ...d ? [t.apartLine(signed(d.difference, 2), signed(d.low, 2), signed(d.high, 2), p(d), pctOf('means'), special().scale === 'linear')] : []], notes = [how, ...value('f-choose') in t.rules ? [t.fromData] : []];
     box.replaceChildren(...answers.map(text => make('p', {}, text)), ...notes.map(text => make('p', { className: 'note' }, text)));
-  } catch (error) { if (error !== STALE) throw error; } finally { e.target.disabled = false; }
+  } catch (error) { if (error?.tooLong) box.replaceChildren(make('p', {}, t.pairsTooLong(error.tooLong))); else if (error !== STALE) throw error; } finally { e.target.disabled = false; }
 };
 $('#compareall').onclick = async e => {
   const list = fits(), box = $('#pairs'), mine = turn, all = list.flatMap((a, i) => list.slice(i + 1).map(b => [a, b])), found = []; if (!all.length) return;
@@ -235,7 +235,7 @@ $('#compareall').onclick = async e => {
   try {
     for (const [a, b] of all) { box.replaceChildren(make('p', {}, t.comparingAll(found.length + 1, all.length))); await new Promise(go => setTimeout(go)); found.push(await testPair(a, b, waiting(box, mine, () => t.comparingAll(found.length + 1, all.length)))); if (mine !== turn) throw STALE; }
     pairsFound = found; showPairs(box, found, { pct: pctOf('means'), draws: pairDraws().toLocaleString('en-US'), linear: special().scale === 'linear', edge: pairLevel(), chosen: value('f-choose') in t.rules }); $('#pairscsv').hidden = false;
-  } catch (error) { if (error !== STALE) throw error; } finally { e.target.disabled = false; }
+  } catch (error) { if (error?.tooLong) box.replaceChildren(make('p', {}, t.pairsTooLong(error.tooLong))); else if (error !== STALE) throw error; } finally { e.target.disabled = false; }
 };
 $('#pairscsv').onclick = e => give(e.target, named(t.pairsFile), toCsv(pairRows(pairsFound)));
 
@@ -245,7 +245,9 @@ function more() {
   const good = results.filter(r => r.fits), method = value('f-choose'), extra = good.length ? special() : {};
   $('#morebox').hidden = $('#codebox').hidden = !good.length; if (!good.length) return;
   showMore($('#more'), longTable ? good : good.slice(0, MANY), shuffles());
-  $('#code').textContent = pythonCode({ ...extra, time: time(), first: good[0].points[0].year, out: [...leftOut()].sort((a, b) => a - b), choose: method in t.rules ? method : +method, most: value('f-most') === '' ? undefined : +value('f-most'), ends: +value('f-least'), between: +value('f-between'),
+  // The comparison of groups in the Python code would take hours for long series, so the code leaves it out then
+  const longPairs = good.length > 1 && !extra.finer && pairWork(Math.max(...good.map(r => r.series.years.length)), Math.max(...good.map(r => r.k)), +value('f-least'), +value('f-between'), pairDraws()) > PAIR_LIMIT;
+  $('#code').textContent = pythonCode({ ...extra, longPairs, time: time(), first: good[0].points[0].year, out: [...leftOut()].sort((a, b) => a - b), choose: method in t.rules ? method : +method, most: value('f-most') === '' ? undefined : +value('f-most'), ends: +value('f-least'), between: +value('f-between'),
     recent: lastYears(), periods: value('f-recent') === 'own' ? span(good[0].series.years, good[0].points.map(p => p.year), true) : [], alpha: +value('f-alpha'), draws: +value('f-draws'), resamples: +value('f-resamples'), equal: value('f-weights') === 'equal', pairAlpha: pairLevel(), pairDraws: pairDraws(), fromCounts: data.kind && data.kind !== 'given' }, good.length);
 }
 for (const id of ['c-alpha', 'c-draws']) $('#' + id).addEventListener('input', more);  // the code names the level and the permutations of the comparison

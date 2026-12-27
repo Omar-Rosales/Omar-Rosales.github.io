@@ -16,7 +16,7 @@ import pandas as pd
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from trend_charts import Series, average, choose_by_shuffling, compare_averages, compare_groups, compare_trends, describe, estimates, fit_trends, rates_from_counts, room_for, score, search, time_name, to_time, usual_most  # noqa: E402
+from trend_charts import Series, average, choose_by_shuffling, compare_averages, compare_groups, compare_trends, describe, estimates, fit_trends, place_intervals, rates_from_counts, room_for, score, search, time_name, to_time, usual_most  # noqa: E402
 
 # The numbers of the model estimates, in the order in which the page is checked against them
 ESTIMATES = [f"{a}{b}" for a in ("intercept", "slope", "change") for b in ("", "_se", "_t", "_p")] + ["covariance"]
@@ -305,6 +305,29 @@ def tidy(x):
     return None if x != x else float(f"{x:.10g}")
 
 
+def longs():
+    """Series that are too long for trying every set of joinpoints. They are built knot by knot, which finds the same sets."""
+    rng, made = np.random.default_rng(5), []
+    for n, o in ((60, {}), (96, {"most": 7, "level": 0.9}), (150, {"choose": "bic", "phi": 0.3}), (120, {"choose": "bic3", "ends": 3, "between": 3}), (200, {"choose": 6}), (130, {"choose": "data"})):
+        years, cuts, slopes = 2000 + np.arange(n), [int(f * n) for f in (0.15, 0.3, 0.5, 0.7, 0.85)], rng.normal(0, 2.4 / n, 6)
+        rates = np.exp(3 + np.cumsum([slopes[sum(i > c for c in cuts)] for i in range(n)]) + rng.normal(0, 0.012, n)).round(6)
+        errors = None if n % 20 else (rates * rng.uniform(0.01, 0.03, n)).round(6)
+        t = fit_trends(pd.DataFrame({"year": years, "rate": rates, **({} if errors is None else {"se": errors})}), **o)
+        answer = {"segments": t.segments[["from", "to", "apc", "low", "high", "p"]].to_numpy().tolist(), "averages": t.averages[["from", "to", "aapc", "low", "high", "p"]].to_numpy().tolist(),
+                  "places": t.joinpoints[["year", "low", "high"]].to_numpy().tolist(), "models": t.models[["joinpoints", "sse"]].to_numpy(float).tolist(),
+                  "chosen": int(t.models.joinpoints[t.models.chosen].iloc[0]), "estimates": t.estimates[ESTIMATES].to_numpy().tolist()}
+        made.append({"years": years.tolist(), "rates": rates.tolist(), "errors": None if errors is None else errors.tolist(), "options": o, "answer": answer})
+    # The builder against trying every set, on series short enough for both
+    for run in range(40):
+        n = int(rng.integers(14, 36))
+        s = Series(2000.0 + np.arange(n), np.exp(3 + np.cumsum(rng.normal(0, 0.04, n))), None, "log", 0.3 if run % 4 == 0 else 0.0)
+        every, built = search(s, 5, 2 + run % 2, 1 + run % 3), search(s, 5, 2 + run % 2, 1 + run % 3, quick="always")
+        assert [m.joins for m in every] == [m.joins for m in built], "building a long series knot by knot does not find the sets that trying every set finds"
+        for m in every[1:]:
+            assert place_intervals(s, m, 2 + run % 2, 1 + run % 3) == place_intervals(s, m, 2 + run % 2, 1 + run % 3, quick="always"), "the intervals of the joinpoints of a long series are not those of trying every set"
+    return made
+
+
 def flat(x):
     """Every number in an answer, in one list."""
     if isinstance(x, (dict, list)):
@@ -314,7 +337,7 @@ def flat(x):
 
 if __name__ == "__main__":
     good = True
-    for name, make in (("cases", cases), ("options", options), ("pairs", pairs), ("groups", groups), ("counts", counts), ("times", times)):
+    for name, make in (("cases", cases), ("options", options), ("pairs", pairs), ("groups", groups), ("counts", counts), ("times", times), ("long", longs)):
         file = HERE / f"{name}.json"
         new = json.loads(json.dumps([{**c, "answer": tidy(c["answer"])} for c in make()]))
         if "--check" not in sys.argv:

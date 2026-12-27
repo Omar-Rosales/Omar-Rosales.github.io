@@ -180,6 +180,8 @@ const english = {
   tangled: names => `In ${listed(names)}, the trend also changed within 2 ${eu().many} of the jump. There the two cannot be told apart well, so read the size of the jump with care.`,
   noSpan: example => `The average over your own ${eu().many} is missing, because they have to lie within ${eu().the} of the data. Write them like ${example}.`,
   comparing: part => `Comparing the two, ${part}%`, twoGroups: 'Choose two different groups.',
+  pairsTooLong: k => `These series are too long for this comparison with ${k} joinpoints. Each test fits thousands of shuffled series and has to try every set of joinpoints for each of them. With fewer joinpoints, which you can set as the number of joinpoints, or with fewer permutations it comes within reach.`,
+  codeLong: 'The comparison of groups is left out here, because it would take hours for series this long',
   verdict: (a, b, line, slopes, pLine, pSlopes, ks, draws) => [
     slopes ? `The rates of ${a} and ${b} change at different speeds (test of parallel trends, p ${pSlopes}).` : `The data do not show that the rates of ${a} and ${b} change at different speeds (test of parallel trends, p ${pSlopes}).`,
     line ? `They do not follow the same line (test of coincident trends, p ${pLine}).` : `One and the same line could describe both (test of coincident trends, p ${pLine}).`,
@@ -208,7 +210,7 @@ const english = {
   codePairs: 'Every pair of groups, tested for the same line and for parallel lines', codeAverages: 'Is the average change of two groups different?',
   shuffled: (draws, alpha) => `a permutation test with ${draws} permutations and an overall significance level of ${alpha}`,
   short: (names, many, used) => `${listed(names)} ${many ? 'have' : 'has'} too few ${eu().many} for that many joinpoints, so the fit uses ${listed(used)}.`,
-  capped: k => `A series this long has too many possible sets of joinpoints to try them all, so the fit allows up to ${k}.`,
+  capped: k => `The permutation test, resampled intervals, a jump of unknown size and joinpoints between observations have to try every possible set of joinpoints. A series this long has too many of them, so the fit allows up to ${k}.`,
 
   // the words for a paper
   gone: (years, many) => `${years ? listed(years) : cap(eu().some)} ${!years || years.length > 1 ? 'were' : 'was'} left out of the ${many ? 'trends' : 'trend'}.`,
@@ -388,6 +390,8 @@ const spanish = {
   tangled: names => `En ${listed(names)}, la tendencia también cambió a menos de 2 ${su().many} del salto. Ahí no se pueden separar bien las dos cosas, así que toma con cautela el tamaño del salto.`,
   noSpan: example => `Falta el promedio de ${su().the} que elegiste, porque tienen que estar dentro de ${su().the} de los datos. Escribe, por ejemplo, ${example}.`,
   comparing: part => `Comparando los dos grupos, ${part}%`, twoGroups: 'Elige dos grupos distintos.',
+  pairsTooLong: k => `Estas series son demasiado largas para esta comparación con ${k} puntos de inflexión. Cada prueba ajusta miles de series permutadas y tiene que probar todos los conjuntos de puntos de inflexión en cada una. Con menos puntos de inflexión, que puedes fijar como número de puntos de inflexión, o con menos permutaciones se vuelve posible.`,
+  codeLong: 'La comparación de grupos se omite aquí, porque tardaría horas con series tan largas',
   verdict: (a, b, line, slopes, pLine, pSlopes, ks, draws) => [
     slopes ? `Las tasas de ${listed([a, b])} cambian a ritmos distintos (prueba de tendencias paralelas, p ${pSlopes}).` : `Los datos no muestran que las tasas de ${listed([a, b])} cambien a ritmos distintos (prueba de tendencias paralelas, p ${pSlopes}).`,
     line ? `No siguen la misma línea (prueba de tendencias coincidentes, p ${pLine}).` : `Una misma línea podría describir a los dos grupos (prueba de tendencias coincidentes, p ${pLine}).`,
@@ -415,7 +419,7 @@ const spanish = {
   codePairs: 'Cada par de grupos, con las pruebas de misma línea y de líneas paralelas', codeAverages: '¿Difiere el cambio promedio de dos grupos?',
   shuffled: (draws, alpha) => `una prueba de permutaciones con ${draws} permutaciones y un nivel de significancia global de ${alpha}`,
   short: (names, many, used) => `${listed(names)} no ${many ? 'tienen' : 'tiene'} suficientes ${su().many} para tantos puntos de inflexión, así que el ajuste usa ${listed(used)}.`,
-  capped: k => `Una serie tan larga tiene demasiados conjuntos posibles de puntos de inflexión para probarlos todos, así que el ajuste permite hasta ${k}.`,
+  capped: k => `La prueba de permutación, los intervalos por remuestreo, un salto de tamaño desconocido y los puntos de inflexión entre observaciones tienen que probar todos los conjuntos posibles de puntos de inflexión. Una serie tan larga tiene demasiados, así que el ajuste permite hasta ${k}.`,
 
   gone: (years, many) => `Se ${!years || years.length > 1 ? 'excluyeron' : 'excluyó'} ${years ? listed(years) : su().some} de ${many ? 'las tendencias' : 'la tendencia'}.`,
   byJoinpoint: version => `Estas son las tendencias que encontró Joinpoint${version ? ' ' + version : ''}.`,

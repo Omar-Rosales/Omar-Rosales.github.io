@@ -108,6 +108,6 @@ export function pythonCode(o, many) {
     'print(trends.segments)',
     `print(trends.models)       # ${t.codeModels}`,
     `print(trends.estimates)    # ${t.codeEstimates}`,
-    ...many > 1 ? ['', `# ${t.codePairs}`, call('print(compare_groups(', ['rates', '"group"', ...shared, ...pairs]) + ')', `# ${t.codeAverages}`, 'print(compare_averages(trends))'] : [],
+    ...many > 1 ? ['', ...o.longPairs ? [`# ${t.codeLong}`, ...(call('print(compare_groups(', ['rates', '"group"', ...shared, ...pairs]) + ')').split('\n').map(line => '# ' + line)] : [`# ${t.codePairs}`, call('print(compare_groups(', ['rates', '"group"', ...shared, ...pairs]) + ')'], `# ${t.codeAverages}`, 'print(compare_averages(trends))'] : [],
   ].join('\n');
 }
