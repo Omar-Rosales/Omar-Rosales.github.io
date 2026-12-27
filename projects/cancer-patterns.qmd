@@ -49,6 +49,6 @@ The method and its limitations are described [in more detail](../cancer-patterns
 
 ## What it shows
 
-The page opens with deaths from lung cancer. From 2011 to 2015 through 2020 to 2024 the rate of the country fell 30%, from 43.4 to 30.2 deaths per 100,000 people, and no county rose by more than chance explains. The map of hot spots hardly moved in that time. In 2020 to 2024, 242 counties were part of a hot spot, most of them in Appalachia, the lower Mississippi valley and eastern Oklahoma, and about 7.5 million people live in the counties that ended in one.
+The page opens with deaths from lung cancer. From 2011 to 2015 through 2020 to 2024 the rate of the country fell 30%, from 43.4 to 30.2 deaths per 100,000 people a year, and no county rose by more than chance explains. The map of hot spots hardly moved in that time. In 2020 to 2024, 242 counties were part of a hot spot, most of them in Appalachia, the lower Mississippi valley and eastern Oklahoma, and about 7.5 million people live in the counties that ended in one.
 
 Of the hot spots that lasted through nearly every period, 55 counties moved further above the country. Their rates fell too, but more slowly than the rate of the country, so the gap widened.
