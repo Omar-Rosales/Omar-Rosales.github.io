@@ -16,7 +16,7 @@ import pandas as pd
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
-from trend_charts import Series, average, choose_by_shuffling, compare_averages, compare_groups, compare_trends, describe, estimates, fit_trends, rates_from_counts, room_for, score, search, usual_most  # noqa: E402
+from trend_charts import Series, average, choose_by_shuffling, compare_averages, compare_groups, compare_trends, describe, estimates, fit_trends, rates_from_counts, room_for, score, search, time_name, to_time, usual_most  # noqa: E402
 
 # The numbers of the model estimates, in the order in which the page is checked against them
 ESTIMATES = [f"{a}{b}" for a in ("intercept", "slope", "change") for b in ("", "_se", "_t", "_p")] + ["covariance"]
@@ -196,6 +196,97 @@ def counts():
     return made
 
 
+def times():
+    """Points in time that are not whole years: the numbers that to_time gives them, what they are called, and the trends through them.
+
+    The numbers are saved with every digit, because the page has to arrive at the very same ones.
+    """
+    made, rng = [], np.random.default_rng(11)
+
+    def add(values, fit=None, span=False, **o):
+        x = to_time(values, **{k: v for k, v in o.items() if k != "table"})
+        a = x.attrs
+        said = lambda **how: [None if v != v else time_name(v, a["step"], a["per"], a["shift"], a["weeks"], **how) for v in x]
+        case = {"values": list(values), "options": o, "exact": [repr(float(v)) for v in x], "attrs": a, "names": None if span else said(),
+                "long": None if span else said(long=True), "spanish": None if span else said(language="es", long=True), "answer": {}}
+        if fit is not None:
+            fit = dict(fit)
+            # A trend that turns once, with chance errors, through the points that have a number
+            keep = x.notna().to_numpy()
+            n, turn = int(keep.sum()), int(keep.sum() * fit.pop("turn", 0.55))
+            steps = np.arange(n)
+            rates = (40 * np.exp(-0.02 * np.minimum(steps, turn) + 0.03 * np.maximum(steps - turn, 0) + rng.normal(0, 0.012, n))).round(5)
+            errors = None if fit.pop("plain", False) else (rates * 0.012).round(5)
+            data = pd.DataFrame({"time": x[keep].to_numpy(), "rate": rates, **({} if errors is None else {"se": errors})})
+            # As in the code that the page writes: the step is named, and so is the kind of week numbers
+            kw = {k: v for k, v in o.items() if k in ("step", "per", "shift", "weeks")} | ({"step": a["step"]} if a["dated"] else {}) | ({"weeks": a["weeks"]} if a["weeks"] != "date" else {})
+            when = lambda names: list(to_time(names, **kw))
+            how = {"most": 2} | fit      # a long series can have many joinpoints, and trying them all takes long
+            for key in ("leave_out",):
+                if key in how:
+                    how[key] = when(how[key])
+            if "jump" in how:
+                how["jump"] = when([how["jump"]])[0]
+            if "periods" in how:
+                how["periods"] = [when(pair) for pair in how["periods"]]
+            t = fit_trends(data, year="time", **how)
+            case["fit"] = {"most": 2} | fit | {"rates": rates.tolist(), "errors": None if errors is None else errors.tolist()}
+            case["answer"] = {"segments": t.segments[["from", "to", "apc", "low", "high", "p"]].to_numpy().tolist(), "averages": t.averages[["from", "to", "aapc", "low", "high", "p"]].to_numpy().tolist(),
+                              "places": t.joinpoints[["year", "low", "high"]].to_numpy().tolist(), "trend": t.yearly.trend.tolist(), "chosen": int(t.models.joinpoints[t.models.chosen].iloc[0])}
+            if "jump" in how:
+                case["answer"]["jump"] = t.jumps[["at", "ratio", "low", "high", "p"]].iloc[0].tolist()
+        made.append(case)
+
+    months = [f"{2012 + i // 12}-{i % 12 + 1:02d}" for i in range(42)]
+    weeks = [str(d.date()) for d in pd.date_range("2022-10-01", periods=40, freq="7D")]
+    days = [str(d.date()) for d in pd.date_range("2023-02-10", periods=45, freq="D")]
+    quarters = [f"{2010 + i // 4} Q{i % 4 + 1}" for i in range(36)]
+    # ---- how points in time are written ----
+    add(months)
+    add(months, per="year")
+    add(months, per="year", shift=0.5)
+    add(["Jan 2012", "Feb 2012", "mar 2012", "abr 2012", "May-12", "Jun., 2012", "julio de 2012", "2012 Aug", "2012M09", "10/2012", "2012/11", "DICIEMBRE 2012", "sept 2013", "setiembre 2014"])
+    add(["2012 Q1", "2012-Q2", "Q3 2012", "2012T4", "1T 2013", "T2 2013", "2013:Q3", "2013q4", "3Q2014"])
+    add(quarters, per="year")
+    add([f"{y}-W{w:02d}" for y, last in ((2019, 52), (2020, 53), (2021, 52)) for w in (1, 2, 26, last)])            # ISO weeks: 2020 has 53
+    add([f"{y}-W{w:02d}" for y, last in ((2013, 52), (2014, 53), (2015, 52)) for w in (1, 2, 26, last)])            # CDC's MMWR weeks: 2014 has 53
+    add([f"{y}-W{w:02d}" for y, last in ((2013, 52), (2014, 53), (2015, 52)) for w in (1, 2, 26, last)], per="year")
+    add(["2016-W01", "2016-W53", "2016-W54", "2016 SE 10", "2016w11"])                                              # week 53 exists in neither year, and week 54 never
+    add(weeks)
+    add(weeks, per="year", shift=0.5)
+    add(days)
+    add(days, per="year")
+    add([f"{2012 + i // 12}-{i % 12 + 1:02d}-01" for i in range(20)])                                               # the first of every month means months
+    add(["2012-03-31", "2012-06-30", "2012-09-30", "2012-12-31", "2013-03-31", "2013-06-30"])                       # the last day of every quarter
+    add(["12/31/2010", "12/31/2011", "12/31/2012", "12/31/2014"])                                                   # one date a year means years
+    add(["3/13/2023", "3/14/2023", "3/20/2023", "4/1/2023"])                                                        # a 13 in second place: the month comes first
+    add(["13/3/2023", "14/3/2023", "20/3/2023", "1/4/2023"])                                                        # a 13 in first place: the day comes first
+    add(["1/2/2023", "2/2/2023", "3/2/2023", "5/2/2023"])                                                           # nothing settles it: the month comes first here
+    add(["1/2/2023", "2/2/2023", "3/2/2023", "5/2/2023"], day_first=True)                                           # and the day comes first when asked
+    add(["15 Mar 2012", "16-Mar-2012", "March 17, 2012", "18 de marzo de 2012", "2012-03-19T08:30:00Z", "2012/03/20", "21.03.2012", "2012-02-30"])
+    add(["1999-2000", "2001-2002", "2003-2004", "2005-2006", "1999-2006", "2007"], span=True)                       # periods, a total over them, and a single year
+    add(["2005-06", "2006-07", "2007-08", "2008-09", "2009-10"], span=True)                                         # school years
+    add(["2011-12", "2012-01", "2012-02", "2012-13", "Total", "2012"])                                              # months with a wrong one, a word and a year
+    add([1, 2, 3, 4.5], step="month")
+    add([2000, 2001, 2002.5], shift=0.5)
+    add([0.5, 1.0, 1.5], step="other", shift=1)
+    # ---- trends through them ----
+    add(months, fit={})
+    add(months, per="year", fit={"leave_out": ["2013-02", "2013-03"], "periods": [["2012-06", "2014-12"]], "recent": 12, "spacing": 1 / 12})
+    add(months, per="year", shift=0.5, fit={"jump": "2013-10", "choose": "bic", "turn": 0.3})
+    add(months, per="year", fit={"phi": 0.3, "spacing": 1 / 12})
+    add(months, fit={"phi": 0.3})
+    add(quarters, fit={"recent": [5, 10], "choose": 1})
+    add(quarters, per="year", fit={"recent": [5, 10], "spacing": 0.25, "choose": 1, "intervals": "resampled", "resamples": 501})
+    add(weeks, fit={"leave_out": ["2022-12-24", "2022-12-31"], "periods": [["2022-10-08", "2023-03-04"]]})
+    add(weeks, per="year", fit={"plain": True, "finer": 1, "most": 1})
+    add(days, fit={"choose": "shuffle", "draws": 499, "most": 2})
+    add([f"{y}-W{w:02d}" for y in (2014, 2015) for w in range(1, 54 if y == 2014 else 31)], fit={"turn": 0.4, "periods": [["2014-W40", "2015-W10"]]})
+    add(["1999-2000", "2001-2002", "2003-2004", "2005-2006", "2007-2008", "2009-2010", "2011-2012", "2013-2014", "2015-2016", "2017-March 2020", "2021-2023"], span=True, fit={"plain": True})
+    add([1, 2, 3, 4, 6, 7, 8, 10, 11, 12, 13, 15, 16, 18], step="month", shift=0.25, fit={"recent": 5})
+    return made
+
+
 def tidy(x):
     """Plain numbers with ten digits, so that the saved file stays small."""
     if isinstance(x, dict):
@@ -216,7 +307,7 @@ def flat(x):
 
 if __name__ == "__main__":
     good = True
-    for name, make in (("cases", cases), ("options", options), ("pairs", pairs), ("groups", groups), ("counts", counts)):
+    for name, make in (("cases", cases), ("options", options), ("pairs", pairs), ("groups", groups), ("counts", counts), ("times", times)):
         file = HERE / f"{name}.json"
         new = json.loads(json.dumps([{**c, "answer": tidy(c["answer"])} for c in make()]))
         if "--check" not in sys.argv:

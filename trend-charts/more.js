@@ -2,6 +2,7 @@
 // groups, and the settings as Python code. page.js shows them. The math is in trends.js and every sentence in words.js.
 import { signed } from './figure.js';
 import { listed, t } from './words.js';
+import { name as year } from './time.js';
 
 const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el; };
 const none = v => v === undefined || v === null || !Number.isFinite(v);
@@ -9,7 +10,6 @@ const none = v => v === undefined || v === null || !Number.isFinite(v);
 const exact = v => none(v) ? '' : String(+v.toPrecision(10));
 const short = (v, digits = 4) => none(v) ? '' : (v && (Math.abs(v) >= 1e5 || Math.abs(v) < 10 ** -digits) ? v.toExponential(2) : v.toFixed(digits)).replace(/-/g, '−');  // a true minus sign, as in the rest of the page
 const chance = p => none(p) ? '' : p < .001 ? '<0.001' : p.toFixed(p < .0995 ? 3 : 2);
-const year = v => Number.isInteger(v) ? String(v) : String(+v.toFixed(1));
 const sizeOf = r => r.series.years.length;
 
 // ---- for files ----
@@ -65,8 +65,14 @@ export function pythonCode(o, many) {
   // shared goes to both functions, only to fit_trends and pairs to compare_groups, whose alpha and draws belong to its two tests
   const list = v => `[${v.join(', ')}]`, text = v => `"${v}"`, fixed = typeof o.choose === 'number', shared = [], only = [], pairs = [];
   const add = (to, name, v) => to.push(`${name}=${v}`);
+  // Where time is not plain years, the table names each point, and to_time turns the names into numbers. The points that the
+  // settings name go through the same function, so that they are the very same numbers.
+  const c = o.time, worded = c && (c.dated || c.span), other = c && !worded && c.unit !== 'year', num = v => String(+(+v).toPrecision(12));
+  const steps = !worded ? [] : [...c.dated ? [`step="${c.unit}"`] : [], ...c.yearly ? ['per="year"'] : [], ...c.dated && c.unit === 'week' && c.spec.weeks !== 'date' ? [`weeks="${c.spec.weeks}"`] : [], ...c.shift ? [`shift=${c.shift}`] : []];
+  const when = points => worded ? `when(${points.map(v => text(c.code(v))).join(', ')})` : list(points.map(String));
+  if (worded || other) add(shared, 'year', text('time'));
   if (o.equal) add(shared, 'se', 'None');
-  if (o.out.length) add(shared, 'leave_out', list(o.out));
+  if (o.out.length) add(shared, 'leave_out', when(o.out));
   if (o.choose !== 'wbic') add(shared, 'choose', fixed ? o.choose : text(o.choose));
   if (o.most !== undefined && !fixed) add(shared, 'most', o.most);
   if (o.fewest && !fixed) add(shared, 'fewest', o.fewest);
@@ -79,21 +85,24 @@ export function pythonCode(o, many) {
   }
   if (o.pairAlpha !== .05) add(pairs, 'alpha', o.pairAlpha); if (o.pairDraws !== 4499) add(pairs, 'draws', o.pairDraws);
   if (o.recent.length) add(only, 'recent', o.recent.length > 1 ? list(o.recent) : o.recent[0]);
-  if (o.periods.length) add(only, 'periods', list(o.periods.map(([a, b]) => `(${a}, ${b})`)));
+  if (o.periods.length) add(only, 'periods', list(o.periods.map(p => worded ? when(p) : `(${p.join(', ')})`)));
   if (o.intervals === 'resampled') { add(only, 'intervals', text('resampled')); if (o.resamples !== 5001 || o.choose === 'shuffle' && o.draws !== 4499) add(only, 'resamples', o.resamples); if (o.reseed && o.reseed !== 10000) add(only, 'resample_seed', o.reseed); }
   if (o.level !== .95) add(only, 'level', o.level);
   if (o.phi !== undefined) add(only, 'phi', o.phi === 'estimate' ? text('estimate') : o.phi);
-  if (o.jump) { add(only, 'jump', o.jump); if (o.ratio) { add(only, 'ratio', o.ratio); if (o.spread) add(only, 'ratio_se', o.spread); } }
+  if (c && c.size !== 1 && (o.recent.length || o.phi !== undefined)) add(only, 'spacing', String(c.size));
+  if (o.jump !== undefined) { add(only, 'jump', worded ? `${when([o.jump])}[0]` : String(o.jump)); if (o.ratio) { add(only, 'ratio', o.ratio); if (o.spread) add(only, 'ratio_se', o.spread); } }
   if (o.finer) add(only, 'finer', o.finer);
   if (o.worth) add(only, 'worth', o.worth);
   // A call with its arguments on as many lines as they need
   const call = (start, args) => { const lines = [start]; for (const a of args) { const next = lines.at(-1) + (lines.at(-1).endsWith('(') ? '' : ', ') + a; if (next.length > 96 && !lines.at(-1).endsWith('(')) { lines[lines.length - 1] += ','; lines.push(' '.repeat(start.length) + a); } else lines[lines.length - 1] = next; } return lines.join('\n') + ')'; };
   return [
     'import pandas as pd',
-    `from trend_charts import ${many > 1 ? 'compare_averages, compare_groups, ' : ''}fit_trends`,
+    `from trend_charts import ${many > 1 ? 'compare_averages, compare_groups, ' : ''}fit_trends${worded ? ', to_time' : ''}`,
     '',
     ...o.fromCounts ? [`# ${t.codeCounts}`] : [],
-    `rates = pd.read_csv("rates.csv")    # ${t.codeTable}`,
+    `rates = pd.read_csv("rates.csv")    # ${t.codeTable(worded ? 'period' : other ? 'time' : 'year')}`,
+    ...!worded && c?.shift ? [`rates["${other ? 'time' : 'year'}"] = rates["${other ? 'time' : 'year'}"] + ${c.shift}    # ${t.codeShift}`] : [],
+    ...worded ? [`when = lambda *names: list(to_time(names${steps.map(s => ', ' + s).join('')}))    # ${t.codeTime(year(o.first), num(o.first))}`, 'rates["time"] = when(*rates["period"])'] : [],
     call('trends = fit_trends(', ['rates', ...many > 1 ? ['by="group"'] : [], ...shared, ...only]),
     'print(trends.segments)',
     `print(trends.models)       # ${t.codeModels}`,

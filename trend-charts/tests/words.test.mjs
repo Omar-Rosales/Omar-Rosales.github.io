@@ -70,7 +70,7 @@ spanish('decimal commas, also with points between thousands', () => {
 
 spanish('mistakes are explained in Spanish', () => {
   const wrong = (text, say) => assert.throws(() => read(text), e => say.test(e.message), text.slice(0, 40));
-  wrong('Estimado Omar,\nesta es una carta.', /no parece una tabla de tasas anuales/);
+  wrong('Estimado Omar,\nesta es una carta.', /no parece una tabla de tasas/);
   wrong([...years, 2005].map((y, i) => `${y}\t${60 - i}`).join('\n'), /Hay dos filas para 2005\./);
   wrong(['Sexo\tAño\tTasa', ...[...years, 2005].map((y, i) => `Hombres\t${y}\t${60 - i}`), ...years.map((y, i) => `Mujeres\t${y}\t${40 - i}`)].join('\n'), /Hay dos filas para 2005 en Hombres\./);
   assert.throws(() => readFiles([{ name: 'run.jpo', text: 'PK' }]), /solo se abre en Joinpoint/);

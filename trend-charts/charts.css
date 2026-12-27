@@ -35,7 +35,7 @@
 .maker .sheet .settings { margin-top: 10px; } .sheet .settings summary { text-decoration-color: var(--accent); } .sheet .settings summary:hover { color: var(--accent-text); }
 .sheet .settings > .fields { grid-template-columns: minmax(0, 1fr); margin: 4px 0 0; padding: 14px 16px 16px; background: var(--pale); }
 .sheet .fields label, .sheet .hint { color: var(--soft); } .sheet .fields label { font-weight: 600; color: var(--ink); }
-.sheet .fields select { border-color: #9aa6ba; background: #fff; color: var(--ink); }
+.sheet .fields select, .sheet .fields input:not([type="checkbox"]) { border-color: #9aa6ba; background: #fff; color: var(--ink); } .sheet .fields input::placeholder { color: #636c7c; opacity: 1; }
 
 /* ---- the chart, shown as it will be saved ---- */
 .paper { position: relative; min-height: 120px; padding: 8px; border-radius: 16px; background: #fff; color: var(--ink); }

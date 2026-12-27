@@ -73,13 +73,15 @@ const hinge = (x, at) => x.map(v => Math.max(0, v - at));
 // jump    the first year that was counted in a new way. The size of the jump is estimated
 // ratio   how many the new way counts for each one that the old way did, when it is known, and spread, its standard error
 // finer   how many places between two years a joinpoint can have. With 0 it is always on a year
-export function prepare(years, rates, errors, { scale = 'log', phi = 0, jump, ratio, spread = 0, finer = 0 } = {}) {
+// spacing how far apart two neighboring points in time are. 1 for years, and 1 / 12 for months that are counted in years.
+//         phi is the share that is still there one such step later
+export function prepare(years, rates, errors, { scale = 'log', phi = 0, jump, ratio, spread = 0, finer = 0, spacing = 1 } = {}) {
   const x = Float64Array.from(years), mid = x.reduce((a, b) => a + b, 0) / x.length, n = x.length, linear = scale === 'linear';
   const old = i => ratio !== undefined && x[i] < jump, rate = i => old(i) ? rates[i] * ratio : rates[i];
   const error = i => old(i) ? Math.hypot(errors[i] * ratio, rates[i] * spread) : errors[i];
   const root = Float64Array.from(rates, (r, i) => !errors ? 1 : linear ? 1 / error(i) : rate(i) / error(i)), y = Float64Array.from(rates, (r, i) => linear ? rate(i) : Math.log(rate(i)));
   // Errors that carry over from year to year are taken apart first, so that everything below can treat them as independent
-  const keep = Float64Array.from(x, (v, i) => i && phi ? phi ** (v - x[i - 1]) : 0);
+  const keep = Float64Array.from(x, (v, i) => i && phi ? phi ** ((v - x[i - 1]) / spacing) : 0);
   const weigh = v => { const w = Float64Array.from(v, (a, i) => a * root[i]); if (phi) for (let i = n - 1; i > 0; i--) w[i] = (w[i] - keep[i] * w[i - 1]) / Math.sqrt(1 - keep[i] ** 2); return w; };
   const ones = weigh(x.map(() => 1)), line = weigh(x.map(v => v - mid)), z = weigh(y), fixed = [ones, line];
   if (jump !== undefined && ratio === undefined) fixed.push(weigh(x.map(v => v >= jump ? 1 : 0)));
@@ -106,7 +108,8 @@ function grid(s, most, ends, between) {
   const next = spots.map(j => { let k = 0; while (k < m && before(spots[k]) - after(j) < between) k++; return k; });
   return { spots, m, h, cross, next, most: Math.min(most, roomFor(s.n, ends, between)) };
 }
-// How many sets of each size there are. With places between years there can be billions, so that fewer joinpoints have to do.
+// How many sets of each size there are. A long series, such as ten years of months, or places between years can give billions,
+// so that fewer joinpoints have to do.
 const LIMIT = 3e7;
 function affordable(g) {
   let ways = new Array(g.m).fill(1), k = 0;
@@ -114,7 +117,7 @@ function affordable(g) {
   return k;
 }
 export function search(s, most, ends = 2, between = 2) {
-  const g = grid(s, most, ends, between); if (s.finer) g.most = affordable(g); const { m, cross, next, spots } = g, rest = strip(s.z, s.basis), total = dot(rest, rest);
+  const g = grid(s, most, ends, between); g.most = affordable(g); const { m, cross, next, spots } = g, rest = strip(s.z, s.basis), total = dot(rest, rest);
   const t = h => dot(h, rest), t0 = Float64Array.from(g.h, t), best = Array(g.most + 1).fill(-1), at = Array(g.most + 1).fill(null), rows = Array.from({ length: g.most }, () => new Float64Array(m)), u = [], path = [];
   best[0] = 0; at[0] = [];
   if (g.most) (function add(d, from, gain) {
@@ -476,8 +479,8 @@ export function carryOver(s, fit) { if (fit.sse <= s.floor) return 0; let a = 0,
 // how often the intervals from resampling are drawn. Besides the trend, the answer has what Joinpoint shows on its other tabs:
 // fits for every number of joinpoints, estimates for the chosen model, tests for the steps of the permutation test, and two things
 // that Joinpoint does not have: choices, what each rule would have chosen, and check, whether the errors carry over between years.
-export async function trend({ years, rates, errors }, { choose = 'wbic', most, ends = 2, between = 2, scale, phi = 0, jump, ratio, spread, finer, ranges = [], intervals = 'parametric', worth = 0, draws, seed, fewest = 0, level = .95, resamples, reseed, ...options } = {}) {
-  const ready = phi => prepare(years, rates, errors, { scale, phi, jump, ratio, spread, finer }); let s = ready(phi === 'estimate' ? 0 : phi); const room = roomFor(s.n, ends, between), fixed = typeof choose === 'number';
+export async function trend({ years, rates, errors }, { choose = 'wbic', most, ends = 2, between = 2, scale, phi = 0, jump, ratio, spread, finer, spacing, ranges = [], intervals = 'parametric', worth = 0, draws, seed, fewest = 0, level = .95, resamples, reseed, ...options } = {}) {
+  const ready = phi => prepare(years, rates, errors, { scale, phi, jump, ratio, spread, finer, spacing }); let s = ready(phi === 'estimate' ? 0 : phi); const room = roomFor(s.n, ends, between), fixed = typeof choose === 'number';
   const limit = fixed ? Math.min(choose, room) : Math.min(most ?? usualMost(s.n), room);
   if (phi === 'estimate') { const largest = search(s, Math.min(most ?? usualMost(s.n), room), ends, between).at(-1); s = ready(carryOver(s, largest)); }
   const fits = score(s, search(s, limit, ends, between)), low = Math.min(fewest, fits.at(-1).k);

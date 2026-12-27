@@ -15,7 +15,8 @@ joinpoints. It follows the methods that the National Cancer Institute documents
 for its Joinpoint program. To compare groups, use compare_groups for the tests of
 the same line and of parallel lines, and compare_averages for the difference of
 their average changes. To draw results that Joinpoint has already worked out,
-use read_joinpoint.
+use read_joinpoint. Rates by quarter, month, week or day go through to_time first, which
+turns their dates into the numbers that fit_trends takes as its years.
 
 Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE
 """
@@ -24,9 +25,11 @@ from __future__ import annotations
 
 import csv
 import re
+import unicodedata
 import warnings
 from dataclasses import dataclass
-from math import ceil, floor, log, log10
+from datetime import date, datetime
+from math import ceil, floor, log, log10, nan
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -60,12 +63,14 @@ class Series:
 
     scale   "log" for a percent change per year, "linear" for a change in the rate itself
     phi     how much of one year's chance error is still there a year later, from 0 to 1
+    spacing how far apart two neighboring points in time are: 1 for years, and 1 / 12 for months that are counted in years.
+            phi is the share that is still there one such step later
     jump    the first year that was counted in a new way. The size of the jump is estimated
     ratio   how many the new way counts for each one that the old way did, if that is known. spread is its standard error
     finer   how many places between two years a joinpoint can have. With 0 it is always on a year
     """
 
-    def __init__(self, years, rates, errors=None, scale="log", phi=0.0, jump=None, ratio=None, spread=0.0, finer=0):
+    def __init__(self, years, rates, errors=None, scale="log", phi=0.0, jump=None, ratio=None, spread=0.0, finer=0, spacing=1.0):
         self.x, rates = np.asarray(years, float), np.asarray(rates, float)
         self.n, self.mid, self.linear = len(self.x), self.x.mean(), scale == "linear"
         self.phi, self.jump, self.ratio, self.finer = phi, jump, ratio, finer
@@ -76,7 +81,7 @@ class Series:
             rates = np.where(old, rates * ratio, rates)
         self.root = np.ones(self.n) if errors is None else 1 / errors if self.linear else rates / errors
         # Errors that carry over from year to year are taken apart first, so that the rest can treat them as independent
-        self.keep = phi ** np.diff(self.x) if phi else None
+        self.keep = phi ** (np.diff(self.x) / spacing) if phi else None
         self.z = self.weigh(rates if self.linear else np.log(rates))
         columns = [np.ones(self.n), self.x - self.mid]
         if jump is not None and ratio is None:
@@ -134,7 +139,7 @@ def fit_at(s, joins):
 
 
 TIE = 1e-10  # what can be a rounding error, as a share of all that is to be explained
-LIMIT = 3e7  # how many sets of joinpoints to try at most when they can also fall between two years
+LIMIT = 3e7  # how many sets of joinpoints to try at most
 
 
 class Grid:
@@ -150,7 +155,7 @@ class Grid:
         self.cross = self.h.T @ self.h
 
     def affordable(self):
-        """With places between years there can be billions of sets, so that fewer joinpoints have to do."""
+        """A long series, such as ten years of months, or places between years can give billions of sets, so that fewer joinpoints have to do."""
         ways = np.ones(len(self.spots))
         for k in range(self.most):
             if k:
@@ -194,7 +199,7 @@ class Grid:
 def search(s, most, ends=2, between=2):
     """Tries every allowed set of joinpoints and returns the best model of each size."""
     g, rest = Grid(s, most, ends, between), s.strip(s.z)
-    g.most = g.affordable() if s.finer else g.most
+    g.most = g.affordable()
     best, where, total = np.full(g.most + 1, -1.0), [()] + [None] * g.most, rest @ rest
 
     def take(path, start, now):
@@ -640,6 +645,257 @@ def _named(data, by):
     return data[by].astype(str).agg(", ".join, axis=1) if by else pd.Series("All", data.index)
 
 
+# ---- quarters, months, weeks and days ----
+
+_PER_YEAR = {"quarter": 4, "month": 12, "week": 365.25 / 7, "day": 365.25}
+_MONTHS = [names.split() for names in ("january enero", "february febrero", "march marzo", "april abril", "may mayo", "june junio", "july julio",
+                                       "august agosto", "september septiembre setiembre", "october octubre", "november noviembre", "december diciembre")]
+_MONTH_WORDS = {
+    "en": ("January February March April May June July August September October November December".split(), "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()),
+    "es": ("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(), "ene feb mar abr may jun jul ago sep oct nov dic".split()),
+}
+
+
+def _day(year, month, day):
+    """Days since January 1, 1970, or None for a day that does not exist, such as February 30."""
+    try:
+        return date(int(year), int(month), int(day)).toordinal() - 719163
+    except ValueError:
+        return None
+
+
+def _date(day):
+    found = date.fromordinal(int(day) + 719163)
+    return found.year, found.month, found.day
+
+
+def _week_one(year, sunday):
+    """The first day of week 1, the week that holds January 4. ISO weeks begin on Monday, and CDC's MMWR weeks on Sunday."""
+    day = _day(year, 1, 4)
+    return day - ((day + 4) % 7 + (0 if sunday else 6)) % 7
+
+
+def _weeks_in(year, sunday):
+    return (_week_one(year + 1, sunday) - _week_one(year, sunday)) // 7
+
+
+def _month_of(word):
+    """The month that a word names, from 1 to 12, or 0. Three letters are enough, in English or in Spanish."""
+    plain = unicodedata.normalize("NFD", word).encode("ascii", "ignore").decode().lower().rstrip(".")
+    return next((i + 1 for i, names in enumerate(_MONTHS) if len(plain) >= 3 and any(n.startswith(plain) for n in names)), 0)
+
+
+def _a_day(year, month, day):
+    found = _day(year, month, day)
+    return None if found is None else ("day", found)
+
+
+def _a_month(year, month):
+    return ("month", year * 12 + month - 1) if 1 <= month <= 12 else None
+
+
+def _full(year):
+    """12 is 2012, and 99 is 1999."""
+    return year if year > 99 else 2000 + year if year < 70 else 1900 + year
+
+
+_Y, _W, _D, _YY = r"(1[89]\d\d|2[01]\d\d)", r"([^\W\d_]{3,10})\.?", r"(\d{1,2})", r"(\d{4}|\d{2})"
+# Each way of writing a point in time, with what it gives. Days are counted in days, months in months and quarters in quarters.
+_WAYS = [(re.compile(pattern), read) for pattern, read in (
+    (_Y + "[-/]" + _D + "[-/]" + _D + r"(?:[T ][\d:.]+(?:Z|[+-]\d\d:?\d\d)?)?", lambda m: _a_day(m[1], m[2], m[3])),          # 2012-03-15
+    (_D + "([/.-])" + _D + r"\2" + _YY, lambda m: ("open", (int(m[1]), int(m[3]), _full(int(m[4]))))),                     # 3/15/2012 or 15/3/2012: the column decides
+    (_D + "(?:[- ]| de )" + _W + "(?:[-, ]+| de )" + _YY, lambda m: _a_day(_full(int(m[3])), _month_of(m[2]), m[1])),     # 15 Mar 2012, 15 de marzo de 2012
+    (_W + " " + _D + ",? " + _Y, lambda m: _a_day(m[3], _month_of(m[1]), m[2])),                                         # March 15, 2012
+    (_Y + "[- ]?(?:[Ww]|[Ss][Ee])[- ]?" + _D, lambda m: ("week", (int(m[1]), int(m[2]))) if 1 <= int(m[2]) <= 53 else None),  # 2012-W11
+    (_Y + "[-/: ]?[QqTt]([1-4])", lambda m: ("quarter", int(m[1]) * 4 + int(m[2]) - 1)),                                # 2012 Q1, 2012-T1
+    ("(?:[QqTt]([1-4])|([1-4])[QqTt])[-/ ]?" + _Y, lambda m: ("quarter", int(m[3]) * 4 + int(m[1] or m[2]) - 1)),       # Q1 2012, 1T 2012
+    (_Y + " ?(?:-|/|to|a|al) ?" + _Y, lambda m: ("span", (int(m[1]), int(m[2]))) if int(m[2]) > int(m[1]) else None),   # 1999-2000
+    # 2012-03 is a month, and 2011-12 can also be the school year that ends in 2012: the column decides
+    (_Y + r"[-/](\d\d)", lambda m: ("month", int(m[1]) * 12 + int(m[2]) - 1 if 1 <= int(m[2]) <= 12 else None, int(m[1]), int(m[2]))),
+    (_Y + "(?:[-/]|[-/ ]?[Mm])" + _D, lambda m: _a_month(int(m[1]), int(m[2]))),                                        # 2012-3, 2012M03
+    (_D + "[-/]" + _Y, lambda m: _a_month(int(m[2]), int(m[1]))),                                                       # 03/2012
+    (_W + "(?:[-/, ]+| de )" + _YY, lambda m: _a_month(_full(int(m[2])), _month_of(m[1]))),                             # Mar 2012, Mar-12, marzo de 2012
+    (_Y + "[-/ ]" + _W, lambda m: _a_month(int(m[1]), _month_of(m[2]))),                                                # 2012 Mar
+)]
+
+
+def _moment(text):
+    """What one value says, or None."""
+    text = re.sub(r"\s+", " ", str(text).strip().translate({0x2212: "-", 0x2013: "-", 0x2014: "-"}))
+    for pattern, read in _WAYS:
+        match = pattern.fullmatch(text)
+        found = read(match) if match else None
+        if found:
+            return found
+    return None
+
+
+def to_time(values, step=None, per="step", shift=0.0, weeks=None, day_first=False):
+    """Turns quarters, months, weeks, days and periods of several years into the numbers that fit_trends takes as its years.
+
+        rates["time"] = to_time(rates["month"])                  # 2012-03 becomes 24146, and changes are per month
+        rates["time"] = to_time(rates["month"], per="year")      # 2012-03 becomes 2012.1667, and changes are per year
+        trends = fit_trends(rates, year="time")
+        time_name(24146, "month")                                # Mar 2012
+
+    values     text such as 2012-Q1, Mar 2012, 2012-03, 2012-W11, 2012-03-15 or 1999-2000, dates, or numbers, which stay as they are
+    step       "year", "quarter", "month", "week" or "day" for what one step of a column of dates is. Without it, the dates
+               decide: the same day of every month means months, steps of seven days mean weeks, and anything else means days
+    per        "step" counts in steps, so that changes are per quarter, month, week or day, as in Joinpoint.
+               "year" counts in years, so that changes are per year
+    shift      moves every point by this share of one step, such as 0.5 for the middle of a year. Joinpoint calls it shift data points
+    weeks      "iso" or "mmwr" for week numbers such as 2012-W11. Without it, a week 53 decides, and otherwise they count as ISO weeks
+    day_first  True reads 3/4/2012 as April 3 when no date in the column settles the order
+
+    A period of several years, such as 1999-2000, stands at its middle, 1999.5. A value that says no point in time becomes NaN.
+    The result keeps how it was made in its attrs, which time_name and plot_trends take as their step, per, shift and weeks.
+    """
+    if per not in ("step", "year") or step not in (None, "year", "quarter", "month", "week", "day", "other"):
+        raise ValueError('per is "step" or "year", and step is "year", "quarter", "month", "week", "day" or "other".')
+    values = values if isinstance(values, pd.Series) else pd.Series(list(values))
+
+    def read(value):
+        if isinstance(value, (pd.Timestamp, datetime, date, np.datetime64)):
+            stamp = pd.Timestamp(value)
+            return None if pd.isna(stamp) else ("day", _day(stamp.year, stamp.month, stamp.day))
+        if isinstance(value, (int, float, np.number)) and not isinstance(value, bool):
+            return ("number", float(value))
+        try:
+            return ("number", float(str(value).strip()))
+        except ValueError:
+            return _moment(value)
+
+    found = [read(v) for v in values]
+    kinds = ["day" if f and f[0] == "open" else f[0] if f else None for f in found]
+    written = [k for k in dict.fromkeys(kinds) if k not in (None, "number")]
+    calendar = False
+    if not written:
+        unit, n = step or "year", [f[1] if f else nan for f in found]
+    else:
+        unit = max(written, key=kinds.count)
+        mine = [f if k == unit else None for f, k in zip(found, kinds)]
+        some, calendar = [f for f in mine if f], True
+        if unit == "day":
+            # The month comes first in the United States and the day nearly everywhere else. A number above 12 gives the order away.
+            opens = [f[1] for f in some if f[0] == "open"]
+            first = True if any(a > 12 for a, _, _ in opens) else False if any(b > 12 for _, b, _ in opens) else bool(day_first)
+            days = [None if f is None else (_day(f[1][2], f[1][1], f[1][0]) if first else _day(f[1][2], f[1][0], f[1][1])) if f[0] == "open" else f[1] for f in mine]
+            real = sorted({d for d in days if d is not None})
+            parts, gaps = [_date(d) for d in real], np.diff(real)
+            turns = np.diff([y * 12 + m - 1 for y, m, _ in parts])
+            # The same day of every month, or always its last day, means that the dates stand for months, quarters or years
+            monthly = len(real) > 1 and (turns > 0).all() and (all(p[2] == parts[0][2] for p in parts) or all(_date(d + 1)[2] == 1 for d in real))
+            if step in (None, "other"):
+                step = ("year" if (turns % 12 == 0).all() else "quarter" if (turns % 3 == 0).all() else "month") if monthly else "week" if len(real) > 2 and (gaps % 7 == 0).all() else "day"
+            unit, calendar, weeks = step, step != "year", "date"
+            by_step = {"year": lambda d: _date(d)[0], "quarter": lambda d: _date(d)[0] * 4 + (_date(d)[1] - 1) // 3, "month": lambda d: _date(d)[0] * 12 + _date(d)[1] - 1, "week": lambda d: d / 7, "day": lambda d: d}[unit]
+            n = [nan if d is None else by_step(d) for d in days]
+        elif unit == "week":
+            # Week 53 exists in other years for ISO weeks than for CDC's MMWR weeks, which tells the two apart
+            over = lambda sunday: any(w > _weeks_in(y, sunday) for _, (y, w) in some)
+            sunday = weeks == "mmwr" if weeks else over(False) and not over(True)
+            n, weeks = [nan if f is None or f[1][1] > _weeks_in(f[1][0], sunday) else (_week_one(f[1][0], sunday) + 7 * (f[1][1] - 1)) / 7 for f in mine], "mmwr" if sunday else "iso"
+        elif unit == "month" and step is None and all(len(f) == 4 and f[3] == (f[2] + 1) % 100 for f in some):
+            unit, mine = "span", [("span", (f[2], f[2] + 1)) if f else None for f in mine]
+        elif unit in ("month", "quarter"):
+            n = [nan if f is None or f[1] is None else f[1] for f in mine]
+        if unit == "span":
+            # A single year among the periods is a period of one year. A period that holds several others is a total.
+            mine = [("span", (int(f[1]), int(f[1]))) if own is None and f and f[0] == "number" and f[1] % 1 == 0 and 1800 <= f[1] < 2200 else own for own, f in zip(mine, found)]
+            spans = {f[1] for f in mine if f}
+            n = [nan if f is None or sum(o != f[1] and o[0] >= f[1][0] and o[1] <= f[1][1] for o in spans) > 1 else (f[1][0] + f[1][1]) / 2 for f in mine]
+            unit, calendar = "year", False
+    dated = calendar and unit in _PER_YEAR
+    size = 1 / _PER_YEAR[unit] if dated and per == "year" else 1
+    origin = 1970 if size != 1 and unit in ("week", "day") else 0
+    out = pd.Series([origin + (v + shift) * size for v in n], index=values.index, name="time", dtype=float)
+    # Numbers that came as numbers keep no calendar: months counted from 1 are plain numbers to time_name and plot_trends
+    out.attrs.update(step=unit if dated or unit == "year" else "other", per="year" if size != 1 else "step", shift=shift, weeks=weeks if dated and unit == "week" else "date", dated=bool(dated))
+    return out
+
+
+def _clock(step, per, shift):
+    """How a number stands for a quarter, a month, or a day: the size of one step and where the count starts."""
+    yearly = per == "year" and step in _PER_YEAR
+    return (1 / _PER_YEAR[step] if yearly else 1), (1970 if yearly and step in ("week", "day") else 0), (7 if step == "week" else 1)
+
+
+def time_name(number, step="year", per="step", shift=0.0, weeks="date", language="en", long=False):
+    """What a number of to_time is called, such as Mar 2012 for 24146 with step="month".
+
+    step, per, shift and weeks are the ones that went into to_time. long=True writes the month out.
+    """
+    if step not in _PER_YEAR:
+        return f"{number:.{2 if step == 'year' else 4}f}".rstrip("0").rstrip(".")
+    size, origin, parts = _clock(step, per, shift)
+    whole = floor(((number - origin) / size - shift) * parts + 1e-6)
+    if step == "quarter":
+        return f"{'T' if language == 'es' else 'Q'}{whole % 4 + 1} {whole // 4}"
+    if step == "month":
+        name = _MONTH_WORDS[language][0 if long else 1][whole % 12]
+        return f"{name} de {whole // 12}" if long and language == "es" else f"{name} {whole // 12}"
+    if step == "week" and weeks != "date":
+        year = _date(whole)[0] + 1
+        while _week_one(year, weeks == "mmwr") > whole:
+            year -= 1
+        return f"{year}-W{(whole - _week_one(year, weeks == 'mmwr')) // 7 + 1:02d}"
+    return "%d-%02d-%02d" % _date(whole)
+
+
+def _time_ticks(first, last, width, wide, step="year", per="step", shift=0.0, weeks="date", language="en"):
+    """Where the axis gets a tick and what it says there, as pairs of a number and its words. wide measures the words."""
+    name = lambda v: time_name(v, step, per, shift, weeks, language)
+    each, ends = width / (last - first or 1), [(first, name(first)), (last, name(last))]
+    room = lambda ticks: max(wide(words) for _, words in ticks) * 1.35
+    fits = lambda ticks: len(ticks) > 1 and min(b[0] - a[0] for a, b in zip(ticks, ticks[1:])) * each >= room(ticks)
+    if step not in _PER_YEAR:
+        # The first and the last point always show, with round numbers between them where they fit
+        reach, size = last - first, room(ends)
+        gaps = ([5, 10, 20, 25, 50, 100] if reach > 12 else [1, 2, 5, 10]) if step == "year" else [float(f"{m * 10.0 ** e:.1g}") for e in range(floor(log10(reach or 1)) - 1, floor(log10(reach or 1)) + 4) for m in (1, 2, 5)]
+        for gap in gaps:
+            if each * gap >= size:
+                inner = [float(f"{i * gap:.12g}") for i in range(ceil(first / gap - 1e-9), floor(last / gap + 1e-9) + 1)]
+                return [(v, name(v)) for v in dict.fromkeys([first, *(v for v in inner if v - first >= size / each and last - v >= size / each), last])]
+        return ends[:1] if first == last else ends
+    size, origin, parts = _clock(step, per, shift)
+    whole = lambda v: floor(((v - origin) / size - shift) * parts + 1e-6)
+    spot = lambda count: origin + count / parts * size               # where a quarter, a month or a day stands, without the shift
+    said = lambda count: name(spot(count) + shift * size)
+    start, end, in_days = whole(first), whole(last), step in ("week", "day")
+    year_of = (lambda k: k // 4) if step == "quarter" else (lambda k: k // 12) if step == "month" else (lambda k: _date(k)[0])
+    year_at = (lambda y: y * 4) if step == "quarter" else (lambda y: y * 12) if step == "month" else (lambda y: _day(y, 1, 1))
+    # A long stretch shows its years, at the start of each
+    y0, y1 = year_of(start) + (year_at(year_of(start)) < start), year_of(end)
+    for gap in (1, 2, 5, 10, 20, 25, 50):
+        ticks = [(spot(year_at(y)), str(y)) for y in range(ceil(y0 / gap) * gap, y1 + 1, gap)]
+        if len(ticks) < 2:
+            break
+        if fits(ticks):
+            return ticks
+    # A shorter one shows quarters or months
+    if step == "quarter":
+        for gap in (1, 2):
+            ticks = [(spot(q), said(q)) for q in range(ceil(start / gap) * gap, end + 1, gap)]
+            if fits(ticks):
+                return ticks
+    else:
+        m0 = (lambda y, m, d: y * 12 + m - 1 + (d > 1))(*_date(start)) if in_days else start
+        m1 = (lambda y, m, d: y * 12 + m - 1)(*_date(end)) if in_days else end
+        for gap in (1, 2, 3, 6):
+            ticks = [(spot(_day(m // 12, m % 12 + 1, 1) if in_days else m), time_name(m, "month", language=language)) for m in range(ceil(m0 / gap) * gap, m1 + 1, gap)]
+            if len(ticks) < 2:
+                break
+            if fits(ticks):
+                return ticks
+    # A few weeks or days show their dates
+    if in_days:
+        for gap in (1, 2, 7, 14, 28, 56):
+            ticks = [(spot(d), said(d)) for d in range(start, end + 1, gap)]
+            if fits(ticks):
+                return ticks
+    return ends[:1] if start == end else ends
+
+
 def rates_from_counts(data, by=None, year="year", count="count", population="population", age=None, standard=None,
                       delay=None, kind="rate", per=100000):
     """Works out rates, proportions, percents or counts from counts, with the standard errors that NCI's Joinpoint
@@ -725,7 +981,7 @@ def rates_from_counts(data, by=None, year="year", count="count", population="pop
 def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), choose="wbic", most=None, least=2,
                recent=None, periods=(), alpha=0.05, seed=7160, scale="log", intervals="parametric", phi=0.0,
                jump=None, ratio=None, ratio_se=0.0, finer=0, worth=0.0, draws=None, ends=None, between=None,
-               fewest=0, level=0.95, resamples=None, resample_seed=10000, stop_early=False):
+               fewest=0, level=0.95, resamples=None, resample_seed=10000, stop_early=False, spacing=1.0):
     """Fits the trends of every group in a table and returns them as Trends.
 
     by         the column, or columns, that name the groups
@@ -739,6 +995,8 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
     least      the fewest years before, between and after joinpoints. ends and between set the two separately:
                ends for the years from a joinpoint to either end, between for the years between two joinpoints
     recent     also average the change over this many of the last years. A list such as [5, 10] gives several
+    spacing    how far apart two neighboring points in time are, for recent and phi. It is 1 for years, and 1 / 12 for
+               months that to_time counted in years
     periods    also average the change over these years, such as [(2010, 2019)]
     scale      "log" for percent changes, or "linear" for changes in the rate itself
     intervals  "parametric", or "resampled" for the empirical quantile method
@@ -788,7 +1046,7 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
             raise ValueError(f"{name} needs at least 2 years before {jump} and 2 from then on.")
 
         weighted = se in use and (use[se] > 0).all()
-        model = lambda phi: Series(use[year], use[rate], use[se] if weighted else None, scale, phi, jump, ratio, ratio_se, finer)
+        model = lambda phi: Series(use[year], use[rate], use[se] if weighted else None, scale, phi, jump, ratio, ratio_se, finer, spacing)
         s = model(0.0 if phi == "estimate" else phi)
         room = max(0, min(room_for(n, **rule), (n - s.parameters - 1) // 3))
         limit = min(room, choose if fixed else usual_most(n) if most is None else most)
@@ -803,7 +1061,7 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
             k -= 1
 
         (segments, links, gap), linear = describe(s, models[k], level), scale == "linear"
-        stretches = [(s.x[0], s.x[-1])] + [(s.x[-1] - last + 1, s.x[-1]) for last in recent if s.x[-1] - last + 1 > s.x[0]]
+        stretches = [(s.x[0], s.x[-1])] + [(s.x[-1] - (last - 1) * spacing, s.x[-1]) for last in recent if s.x[-1] - (last - 1) * spacing > s.x[0] + 1e-6 * spacing]
         for start, end in periods:
             if not s.x[0] <= start < end <= s.x[-1]:
                 raise ValueError(f"{name} has no trend from {start} to {end}.")
@@ -926,12 +1184,13 @@ def compare_groups(data, by, choose="wbic", most=None, least=2, ends=None, betwe
 
 
 def compare_trends(data, by, first, second, joinpoints, year="year", rate="rate", se="se", leave_out=(), least=2,
-                   scale="log", phi=0.0, draws=4499, seed=7160):
+                   scale="log", phi=0.0, draws=4499, seed=7160, spacing=1.0):
     """Do two groups have the same trend? Returns a table with two tests, each with F and p.
 
     same      one line for both groups
     parallel  lines that run side by side, so that both rates change equally fast
     joinpoints is how many both groups get, such as the larger of the two numbers that fit_trends found.
+    spacing   how far apart two neighboring points in time are, for phi, as in fit_trends.
     """
     names, pair = _named(data, by), []
     for name in (first, second):
@@ -942,7 +1201,7 @@ def compare_trends(data, by, first, second, joinpoints, year="year", rate="rate"
     shared = sorted(set(pair[0][year]) & set(pair[1][year]))
     pair = [rows[rows[year].isin(shared)] for rows in pair]
     weighted = all(se in rows and (rows[se] > 0).all() for rows in pair)
-    a, b = (Series(rows[year], rows[rate], rows[se] if weighted else None, scale, phi) for rows in pair)
+    a, b = (Series(rows[year], rows[rate], rows[se] if weighted else None, scale, phi, spacing=spacing) for rows in pair)
     k = min(joinpoints, room_for(a.n, least, least))
     return pd.DataFrame([compare(a, b, test, k, least, least, draws, seed) for test in ("same", "parallel")])
 
@@ -1161,16 +1420,6 @@ def _rate_ticks(low, high, kind, most):
     return list(np.arange(bottom, top * (1 + 1e-9), step).round(10)), bottom, top
 
 
-def _year_ticks(first, last, width, size):
-    """The first and the last year always show, with round years between them where they fit."""
-    for step in [5, 10, 20, 25, 50, 100] if last - first > 12 else [1, 2, 5, 10]:
-        each = width / max(1, last - first)
-        if each * step >= size * 1.35:
-            room = size * 1.35 / each
-            return [first, *(y for y in range(ceil(first / step) * step, int(last) + 1, step) if y - first >= room and last - y >= room), last]
-    return [first, last]
-
-
 def _spread(wants, sizes, start, end, gap):
     """Moves labels along a line just enough that none of them touch."""
     order = sorted(range(len(wants)), key=lambda i: wants[i])
@@ -1239,20 +1488,25 @@ class _Pen:
 # The words that the figure writes by itself
 WORDS = {
     "en": {
-        "rate": "Rate", "observed": "Observed rate", "fitted": "Fitted trend", "not_sure": "Not significant", "some": "Some years", "and": " and ",
-        "out": ", left out of the trend", "change": "Percent change per year", "below": "The numbers under each chart are the percent change per year.",
-        "slope": "Change in the rate per year", "slope_below": "The numbers under each chart are the change in the rate per year.", "new_way": "Counted in a new way from ",
+        "rate": "Rate", "observed": "Observed rate", "fitted": "Fitted trend", "not_sure": "Not significant", "some": "{some} {many}", "and": " and ",
+        "out": ", left out of the trend", "change": "Percent change {per}", "below": "The numbers under each chart are the percent change {per}.",
+        "slope": "Change in the rate {per}", "slope_below": "The numbers under each chart are the change in the rate {per}.", "new_way": "Counted in a new way from ",
+        # what the points in time are called, what a change is measured over, and how to say "some" of them
+        "steps": {"year": ("years", "per year", "Some"), "quarter": ("quarters", "per quarter", "Some"), "month": ("months", "per month", "Some"), "week": ("weeks", "per week", "Some"),
+                  "day": ("days", "per day", "Some"), "other": ("observations", "per unit", "Some")},
     },
     "es": {
-        "rate": "Tasa", "observed": "Tasa observada", "fitted": "Tendencia estimada", "not_sure": "No significativo", "some": "Algunos años", "and": " y ",
-        "out": ", fuera de la tendencia", "change": "Cambio porcentual anual", "below": "Los números debajo de cada gráfica son el cambio porcentual anual.",
-        "slope": "Cambio de la tasa por año", "slope_below": "Los números debajo de cada gráfica son el cambio de la tasa por año.", "new_way": "Otra forma de contar desde ",
+        "rate": "Tasa", "observed": "Tasa observada", "fitted": "Tendencia estimada", "not_sure": "No significativo", "some": "{some} {many}", "and": " y ",
+        "out": ", fuera de la tendencia", "change": "Cambio porcentual {each}", "below": "Los números debajo de cada gráfica son el cambio porcentual {each}.",
+        "slope": "Cambio de la tasa {per}", "slope_below": "Los números debajo de cada gráfica son el cambio de la tasa {per}.", "new_way": "Otra forma de contar desde ",
+        "steps": {"year": ("años", "por año", "Algunos", "anual"), "quarter": ("trimestres", "por trimestre", "Algunos", "trimestral"), "month": ("meses", "por mes", "Algunos", "mensual"),
+                  "week": ("semanas", "por semana", "Algunas", "semanal"), "day": ("días", "por día", "Algunos", "diario"), "other": ("observaciones", "por unidad", "Algunas", "por unidad")},
     },
 }
 
 
 def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight=None, axis="auto", colors="color",
-                changes=True, width=7.0, text=9, language="en"):
+                changes=True, width=7.0, text=9, language="en", step="year", per="step", shift=0.0, weeks="date"):
     """Draws the rates, the fitted trends and the percent change per year. Returns a matplotlib figure.
 
     layout     "one" chart, or "many" small ones. With "auto", up to five groups share a chart
@@ -1262,10 +1516,23 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
     changes    False leaves out the percent changes under the chart
     width      in inches. A journal page is 7, a column 3.5 (with text=8) and a slide 13.3 (with text=18)
     language   "en" or "es", for the words that you do not write yourself
+    step       "quarter", "month", "week" or "day" when the years of the trends are numbers from to_time, so that the
+               axis and the words say what they stand for. per, shift and weeks are the ones that went into to_time.
+               "other" is for any other numbers that are not years
     """
     if language not in WORDS:
         raise ValueError('The language is "en" or "es".')
-    say = WORDS[language]
+    kinds = WORDS[language]["steps"]
+    points, pace = kinds.get(step, kinds["other"]), kinds["year" if per == "year" and step in _PER_YEAR else step if step in kinds else "other"]
+    say = {key: words.format(many=points[0], some=points[2], per=pace[1], each=pace[-1]) if isinstance(words, str) else words for key, words in WORDS[language].items()}
+    name = lambda v: time_name(float(v), step, per, shift, weeks, language)
+    # A small chart has room for the month of a week or a day, but not for its date
+    def brief(v):
+        if step not in ("week", "day"):
+            return name(v)
+        size, origin, parts = _clock(step, per, shift)
+        year, month, _ = _date(floor(((v - origin) / size - shift) * parts + 1e-6))
+        return time_name(year * 12 + month - 1, "month", language=language)
     groups = [(g, trends.yearly[trends.yearly.group == g], trends.segments[trends.segments.group == g]) for g in trends.groups]
     linear, jumps = trends.scale == "linear", {g: trends.jump(g) for g in trends.groups}
     height = lambda g, years: trend_at(g[2], years, jumps[g[0]], linear)
@@ -1297,12 +1564,12 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
     # The words above and below
     titles, units = pen.wrap(title, inner, pen.big, True), pen.wrap(say["rate"] if unit is None else unit, inner)
     head = len(titles) * pen.big * pen.line + (3 * u if titles else 0) + len(units) * pen.body * pen.line + 8 * u
-    out = sorted({int(y) for _, yearly, _ in told for y in yearly.year[yearly.left_out]})
+    out = sorted({float(y) for _, yearly, _ in told for y in yearly.year[yearly.left_out]})
     stars = changes and any(q.significant.any() for _, _, q in told)
     hollow = changes and any(not q.significant.all() for _, _, q in told)
-    left = (say["some"] if len(out) > 3 else (say["and"] if len(out) < 3 else ", ").join(map(str, out))) + say["out"]
-    cuts = sorted({int(jumps[g[0]]["first"]) for g in told if jumps[g[0]] is not None})
-    key = [("dot", say["observed"]), ("ring", left if out else ""), ("line", say["fitted"]), ("cut", say["new_way"] + ", ".join(map(str, cuts)) if cuts else ""), ("open", say["not_sure"] if hollow else ""), ("", "* p < 0.05" if stars else "")]
+    left = (say["some"] if len(out) > 3 else (say["and"] if len(out) < 3 else ", ").join(map(name, out))) + say["out"]
+    cuts = sorted({float(jumps[g[0]]["first"]) for g in told if jumps[g[0]] is not None})
+    key = [("dot", say["observed"]), ("ring", left if out else ""), ("line", say["fitted"]), ("cut", say["new_way"] + ", ".join(map(name, cuts)) if cuts else ""), ("open", say["not_sure"] if hollow else ""), ("", "* p < 0.05" if stars else "")]
     rows, x = [[]], 0.0
     for mark, words in key:
         if words:
@@ -1330,13 +1597,13 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
         ax.set_yticks(ticks[0], [f"{t:,.6g}" for t in ticks[0]] if numbers else [], family=pen.font, size=text, color=SOFT)
         ax.tick_params(axis="y", pad=6 * u * 72)
         ax.set_xticks([])
-        for year in years:
+        for year, words in years:
             at = (year - first + edge) / (last - first + 2 * edge) * wide
-            half = pen.width(str(int(year))) / 2
+            half = pen.width(words) / 2
             over = 0 if many else 10 * u
             at = min(max(at, half - over), wide - half + over)
             pen.page.plot([left + (year - first + edge) / (last - first + 2 * edge) * wide] * 2, [top + tall + 3 * u, top + tall + 7 * u], color=MID, lw=0.75 * text / 9)
-            pen.put(pen.page, left + at, top + tall + 9 * u + body * 0.8, str(int(year)), color=SOFT, ha="center", va="baseline")
+            pen.put(pen.page, left + at, top + tall + 9 * u + body * 0.8, words, color=SOFT, ha="center", va="baseline")
         def line(g, **look):
             """The fitted trend. A jump breaks it in two."""
             segments, jump = g[2], jumps[g[0]]
@@ -1377,7 +1644,7 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
             rim = 0 if q.significant else 0.6 * u
             pen.page.add_patch(Rectangle((a + rim, y + rim), b - a - 2 * rim, bar - 2 * rim, facecolor=color if q.significant else "white", edgecolor=color, lw=0 if q.significant else 1.2 * u * 72))
             pen.put(pen.page, middle, base, words, size, ha="center", va="baseline", weight="bold")
-        turns = [f"{t:.5g}" for t in segments["from"].iloc[1:]]
+        turns = [name(t) for t in segments["from"].iloc[1:]]
         for words, middle in zip(turns, _spread([at(float(t)) for t in segments["from"].iloc[1:]], [pen.width(t, pen.small) for t in turns], start, end, 4 * u)):
             pen.put(pen.page, middle, y + bar + small * 1.02, words, pen.small, SOFT, ha="center", va="baseline")
         return y + bar / 2
@@ -1396,7 +1663,7 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
         pen.sheet(width, 2 * pad + head + tall + under + foot)
         left = pad + max(pen.width(f"{t:,.6g}") for t in ticks[0]) + 9 * u
         wide, top, high_up = inner + pad - name_room - left, pad + head + body * 0.5, tall - body * 0.5
-        ax = chart(top, left, wide, high_up, [(g, look(i)) for i, g in enumerate(groups)], [], ticks, _year_ticks(first, last, wide - 2 * inside, pen.width("2000")), True)
+        ax = chart(top, left, wide, high_up, [(g, look(i)) for i, g in enumerate(groups)], [], ticks, _time_ticks(first, last, wide - 2 * inside, pen.width, step, per, shift, weeks, language), True)
         if not single:
             share = [(np.log(e / ticks[1]) / np.log(ticks[2] / ticks[1])) if axis == "log" else (e - ticks[1]) / (ticks[2] - ticks[1]) for e in ends]
             wants = [top + high_up * (1 - s) for s in share]
@@ -1438,7 +1705,7 @@ def plot_trends(trends, title="", unit=None, source="", layout="auto", highlight
             left, top = pad + edge + column * (wide + gap), y + tops[lane]
             for j, line in enumerate(names[i]):
                 pen.put(pen.page, left, y + body * 0.84 + j * body * 1.18, line, va="baseline", weight="bold")
-            chart(top + body * 0.4, left, wide, tall - body * 0.4, [(g, look(i))], [o for o in groups if o is not g], ticks, [first, last], column == 0)
+            chart(top + body * 0.4, left, wide, tall - body * 0.4, [(g, look(i))], [o for o in groups if o is not g], ticks, [(first, brief(first)), (last, brief(last))], column == 0)
             if changes:
                 timeline(top + tall + years_room + 4 * u, left, wide, g[2], look(i)[0])
         y += tops[-1] + tall + under

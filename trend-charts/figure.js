@@ -1,7 +1,9 @@
 // Draws the figure as one SVG, at any size. The same drawing is shown on the page and saved to a file.
 // Under the rates, a timeline shows when each group's trend changed and the percent change per year in between.
+// The points can also be quarters, months, weeks, days or plain numbers. time.js knows what each one is called.
 import { rateAt as height } from './trends.js';
 import { t } from './words.js';
+import { name as year, time } from './time.js';
 
 export const COLORS = ['#2b50c8', '#d95f02', '#00998a', '#4a148c', '#8e1526', '#9b6ef3', '#55555f', '#0f2a5c'];
 const GREYS = ['#111111', '#767676', '#444444', '#999999', '#111111', '#767676', '#444444', '#999999'], DASHES = ['', '', '7 3', '7 3', '2 2.6', '2 2.6', '9 3 2 3', '9 3 2 3'];
@@ -11,7 +13,6 @@ export const FONT = "Arial, Helvetica, 'Liberation Sans', Arimo, sans-serif";
 const safe = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const r1 = v => +v.toFixed(2);
 export const signed = (v, digits = 1) => { const size = Math.abs(v).toFixed(digits); return (v < 0 && +size ? '\u2212' : '') + size; };
-const year = v => Number.isInteger(v) ? String(v) : v.toFixed(1);
 export const sure = q => q.sure ?? q.p < .05;
 // Percent changes have one decimal. A change in the rate itself can be small, so it gets as many as the largest one needs.
 export const digitsOf = segments => { const big = Math.max(0, ...segments.filter(q => q.linear).map(q => Math.abs(q.apc))); return big ? Math.min(5, Math.max(1, 1 - Math.floor(Math.log10(big)))) : 1; };
@@ -36,16 +37,6 @@ function rateScale(lo, hi, kind, most) {
   return { ticks, at: v => (v - bottom) / (top - bottom) };
 }
 const tickText = (v, all) => v.toLocaleString('en-US', { maximumFractionDigits: 6, minimumFractionDigits: 0 });
-// The first and the last year always show, with round years between them where they fit
-function yearTicks(from, to, width, size) {
-  for (const step of to - from > 12 ? [5, 10, 20, 25, 50, 100] : [1, 2, 5, 10]) {
-    const each = width / (to - from || 1) * step; if (each < size * 1.35) continue;
-    const list = []; for (let y = Math.ceil(from / step) * step; y <= to; y += step) list.push(y);
-    const room = size * 1.35 / (width / (to - from || 1)), inner = list.filter(y => y - from >= room && to - y >= room);
-    return [from, ...inner, to].filter((y, i, l) => l.indexOf(y) === i);
-  }
-  return [from, to];
-}
 
 // ---- words ----
 
@@ -156,12 +147,13 @@ function compose(groups, look, size, measure) {
       out.push(`<path d="M${r1(x0)} ${r1(up(v))}H${r1(x1)}" stroke="${v === 0 ? '#8f8f99' : GRID}" stroke-width="${r1(v === 0 ? s : .9 * s)}"/>`);
       if (labelsLeft) put(tickText(v), x0 - 6 * s, up(v) + b * .34, { anchor: 'end', fill: SOFT });
     }
-    for (const y of yearsShown) { const xt = at(y); out.push(`<path d="M${r1(xt)} ${r1(bottom + 3 * s)}v${r1(4 * s)}" stroke="#8f8f99" stroke-width="${r1(s)}"/>`); const w = measure(year(y), b) / 2, over = tight ? 0 : 10 * s; put(year(y), Math.min(Math.max(xt, x0 + w - over), x1 - w + over), bottom + 9 * s + b * .8, { anchor: 'middle', fill: SOFT }); }
+    for (const tick of yearsShown) { const xt = at(tick.at); out.push(`<path d="M${r1(xt)} ${r1(bottom + 3 * s)}v${r1(4 * s)}" stroke="#8f8f99" stroke-width="${r1(s)}"/>`); const w = measure(tick.text, b) / 2, over = tight ? 0 : 10 * s; put(tick.text, Math.min(Math.max(xt, x0 + w - over), x1 - w + over), bottom + 9 * s + b * .8, { anchor: 'middle', fill: SOFT }); }
     // A jump breaks the line in two
     const curve = g => {
       const parts = [[]], cut = g.jump?.at, dot = (v, rate) => { if (rate > 0 || look.axis !== 'log') parts.at(-1).push(`${r1(at(v))} ${r1(up(rate))}`); };
       for (const q of g.segments) {
-        const n = Math.max(1, Math.ceil((q.to - q.from) * 2)), list = Array.from({ length: n + 1 }, (_, i) => q.from + (q.to - q.from) * i / n);
+        // Enough points for a smooth curve: two for each year, or one every few dots of the screen when time is not counted in years
+        const n = Math.max(1, time().unit === 'year' ? Math.ceil((q.to - q.from) * 2) : Math.ceil((at(q.to) - at(q.from)) / (6 * s))), list = Array.from({ length: n + 1 }, (_, i) => q.from + (q.to - q.from) * i / n);
         for (const [i, v] of list.entries()) { if (i && cut > list[i - 1] && cut <= v) { const was = rateAt(g, cut); dot(cut, was); parts.push([]); dot(cut, was * g.jump.ratio); if (cut === v) continue; } dot(v, rateAt(g, v)); }
       }
       return parts.filter(p => p.length).map(p => 'M' + p.join('L')).join('');
@@ -197,7 +189,7 @@ function compose(groups, look, size, measure) {
     if (focus && stack > tall + b) for (const n of names) if (n.p.off) n.lines = [];
     const scale = rateScale(lo, hi, look.axis, Math.max(3, Math.min(6, Math.floor(tall / (2.9 * b))))), x0 = tickRoom(scale), x1 = W - nameRoom, top = y + b * .5, bottom = y + tall;
     plot = bottom - top;
-    const { at, up } = panel(focusList, [], x0, x1, top, bottom, scale, { labelsLeft: true, yearsShown: yearTicks(from, to, x1 - x0 - 2 * inside, measure('2000', b)) });
+    const { at, up } = panel(focusList, [], x0, x1, top, bottom, scale, { labelsLeft: true, yearsShown: time().ticks(from, to, x1 - x0 - 2 * inside, text => measure(text, b)) });
     if (!single) {
       const tags = spread(names.filter(n => n.lines.length).map(n => ({ n, at: up(endOf(n.g)), size: n.lines.length * b * 1.12 })), top - b, bottom + b * .4, 3 * s);
       for (const tag of tags) {
@@ -227,7 +219,7 @@ function compose(groups, look, size, measure) {
     list.forEach((g, i) => {
       const l = Math.floor(i / columns), c = i % columns, left = x0 + c * (wide + gap), top0 = y + heads.slice(0, l).reduce((a, h) => a + h, 0) + l * (tall + under), top = top0 + heads[l], bottom = top + tall, p = { ...paint[groups.indexOf(g)], off: false };
       block(names[i], left, top0 + b * .84, { bold: true, size: b });
-      const { at } = panel([[g, p]], groups.filter(o => o !== g), left, left + wide, top + b * .4, bottom, scale, { labelsLeft: c === 0, yearsShown: [from, to], tight: true });
+      const { at } = panel([[g, p]], groups.filter(o => o !== g), left, left + wide, top + b * .4, bottom, scale, { labelsLeft: c === 0, yearsShown: [from, to].map(v => ({ at: v, text: time().brief(v) })), tight: true });
       if (timeline) row(g, p, left + inside, left + wide - inside, at, bottom + yearRoom + 4 * s);
     });
     y += heads.reduce((a, h) => a + h, 0) + lanes * (tall + under);

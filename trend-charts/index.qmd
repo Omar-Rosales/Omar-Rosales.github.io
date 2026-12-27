@@ -1,6 +1,6 @@
 ---
 pagetitle: "Joinpoint trend chart maker"
-description: "Joinpoint regression in your browser. Paste annual rates to estimate the years in which each trend changed, the annual percent change and a chart that is ready for publication. The tool is free, and your data stays with you."
+description: "Joinpoint regression in your browser. Paste rates by year, quarter, month, week or day to estimate when each trend changed, the percent change and a chart that is ready for publication. The tool is free, and your data stays with you."
 image: ../assets/img/trend-charts-card.png
 image-alt: "Joinpoint trend chart maker, with a chart of colorectal cancer rates for men and women and the percent change per year in each period."
 html-math-method: plain
@@ -8,7 +8,7 @@ css: charts.css
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
-      <link rel="modulepreload" href="words.js"><link rel="modulepreload" href="trends.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="read.js"><link rel="modulepreload" href="save.js"><link rel="modulepreload" href="example.js">
+      <link rel="modulepreload" href="words.js"><link rel="modulepreload" href="trends.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="read.js"><link rel="modulepreload" href="time.js"><link rel="modulepreload" href="save.js"><link rel="modulepreload" href="example.js">
       <link rel="alternate" hreflang="en" href="https://omar-rosales.github.io/trend-charts/"><link rel="alternate" hreflang="es" href="https://omar-rosales.github.io/graficas-de-tendencias/"><link rel="alternate" hreflang="x-default" href="https://omar-rosales.github.io/trend-charts/">
 ---
 
@@ -16,7 +16,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Joinpoint trend chart maker</h1>
-<div><p class="lede">Joinpoint regression in your browser, with charts that are ready for publication. Paste annual rates to see when each trend changed and how quickly it moved. The tool is independent of NCI’s Joinpoint program, and it can also redraw that program’s results.</p>
+<div><p class="lede">Joinpoint regression in your browser, with charts that are ready for publication. Paste rates by year, quarter, month, week or day to see when each trend changed and how quickly it moved. The tool is independent of NCI’s Joinpoint program, and it can also redraw that program’s results.</p>
 <p class="otherlang"><a href="../graficas-de-tendencias/index.html" hreflang="es" lang="es">En español</a></p></div>
 </div>
 <noscript><p class="lede">The chart maker needs JavaScript, which is turned off in this browser.</p></noscript>
@@ -32,13 +32,16 @@ include-in-header:
 <div class="paste" id="drawer" hidden>
 <label for="paste">Paste the cells here</label>
 <textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="paste-help" placeholder="Sex&#9;Year&#9;Rate&#9;SE&#10;Male&#9;2005&#9;58.4&#9;0.32&#10;Male&#9;2006&#9;56.0&#9;0.31"></textarea>
-<p class="help" id="paste-help">Every row needs a year and a rate. Add the standard error if it is available, and a column for each group. Counts with populations work too, with or without age groups.</p>
+<p class="help" id="paste-help">Every row needs a year and a rate. Quarters, months, weeks and days work in place of years. Add the standard error if it is available, and a column for each group. Counts with populations work too, with or without age groups.</p>
 </div>
 <details class="settings" id="databox"><summary>How to read the table</summary>
 <div class="fields">
 <p class="whole"><label for="d-kind">What the numbers are</label><select id="d-kind" aria-describedby="kind-help"><option value="">Automatic</option><option value="rate">Rates from counts and populations</option><option value="proportion">Proportions from counts and totals</option><option value="percent">Percents from counts and totals</option><option value="count">Counts</option></select><span class="hint" id="kind-help">Automatic reads rates where the table has them. From counts and populations it works out crude rates, and it analyzes counts that come alone.</span></p>
 <p class="whole"><label for="d-per">Rates per</label><select id="d-per" aria-describedby="per-help"><option value="100">100</option><option value="1000">1,000</option><option value="10000">10,000</option><option value="100000" selected>100,000</option><option value="1000000">1,000,000</option></select><span class="hint" id="per-help">For rates that the page works out from counts.</span></p>
 <p class="whole"><label for="d-standard">Age groups</label><select id="d-standard" aria-describedby="standard-help"><option value="">Automatic</option><option value="none">Each age group by itself</option><option value="us2000">Adjusted to the 2000 U.S. standard</option><option value="who">Adjusted to the WHO world standard</option><option value="segi">Adjusted to the Segi world standard</option></select><span class="hint" id="standard-help">Counts and populations by age group give one age-adjusted rate for each year. Automatic adjusts when the table has a column with the standard population. A column with delay factors multiplies the counts.</span></p>
+<p class="whole"><label for="d-step">One step of time</label><select id="d-step" aria-describedby="step-help"><option value="">Automatic</option><option value="year">A year</option><option value="quarter">A quarter</option><option value="month">A month</option><option value="week">A week</option><option value="day">A day</option><option value="other">Another number</option></select><span class="hint" id="step-help">Automatic reads years, quarters, months, weeks, days and periods of several years as the table writes them. Choose a step when the time column holds plain numbers, such as months counted from 1. NCI’s program calls this the interval type.</span></p>
+<p class="whole" id="pacebox" hidden><label for="d-pace">Changes are</label><select id="d-pace" aria-describedby="pace-help"><option value="">Per step</option><option value="year">Per year</option></select><span class="hint" id="pace-help">Per step is what NCI’s program reports, such as the monthly percent change. Per year gives annual percent changes from quarterly, monthly, weekly or daily rates. The joinpoints and the tests stay the same.</span></p>
+<p class="whole"><label for="d-shift">Move every point by</label><input id="d-shift" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="shift-help"><span class="hint" id="shift-help">A share of one step, from 0 to 1. With 0.5 a yearly rate stands in the middle of its year, as with the shift of data points in NCI’s program. The percent changes stay the same.</span></p>
 </div>
 </details>
 <p class="help">To redraw results from NCI’s program, open its exported data and APC files together. Nothing is uploaded.</p>
@@ -152,6 +155,8 @@ In the example, colorectal cancer incidence has declined since 2000, and around 
 - Use one row for each year, with the rate and its standard error. Other columns, such as sex or race, name the groups.
 - A table with one column of rates for each group also works, as do tables copied from SEER*Stat.
 - Without standard errors, every year receives equal weight.
+- Time does not have to be counted in years. The page also reads quarters, months, weeks and days, written as 2012 Q1, Mar 2012, 2012-03, 2012-W11 or a date, and a column of months, quarters or weeks beside the years. The percent change is then per quarter, month, week or day, as in NCI’s program, or per year if you choose that under “How to read the table”.
+- Periods of several years, such as the survey cycles 1999-2000 and 2001-2002, stand at their middle and do not need the same length. Plain numbers work too, such as months counted from 1.
 - Counts work as well. From counts and populations the page calculates crude rates. With a column of age groups and a standard population it calculates age-adjusted rates, and a column of delay factors gives delay-adjusted rates. The standard errors are the ones that NCI’s program calculates.
 - Counts and sample sizes can also become proportions or percents, and counts can be analyzed by themselves. These choices are under “How to read the table”.
 - A year with a rate of 0 cannot be fitted, because the method works on the logarithm of the rate. Combine years or areas until every year has cases. When the page calculates crude rates or analyzes counts, it takes a count of 0 as 0.5, as NCI’s program does.
@@ -179,14 +184,15 @@ It then selects the number of joinpoints. The default criterion is the weighted 
 The options follow [NCI’s documentation](https://surveillance.cancer.gov/help/joinpoint) of its own program.
 
 - **What the numbers are.** Rates that the table brings, or crude, age-adjusted and delay-adjusted rates, proportions, percents and counts that the page works out from counts. Rates can be per 100 to 1,000,000 people, and a table without a standard population can use the 2000 U.S. standard or a world standard.
+- **The step of time.** Years, quarters, months, weeks, days, periods of several years or plain numbers, which can be unequally spaced. A series by quarter, month, week or day can report its changes per step or per year. Every point can also be moved by a share of one step, such as half a year. NCI’s program calls these the interval type and the shift of data points.
 - **The number of joinpoints.** The weighted BIC, BIC, BIC3, the modified BIC, a choice between BIC and BIC3 that depends on the data, a permutation test, or a number that you set. The most and the fewest joinpoints allowed can also be set, up to 7 as in NCI’s program.
 - **Where a joinpoint can lie.** The fewest observations from a joinpoint to either end of the series and between two joinpoints, joinpoints between two years, and the minimum change that warrants one.
 - **The weights.** Standard errors serve as weights when the table has them, or they can be left out so that every year counts the same.
 - **The permutation test.** Its overall significance level, its number of permutations and the seed of its random numbers. Each test can also stop as soon as it can no longer be significant, which saves time.
 - **The intervals.** They come from the standard parametric formula, or from refitting resampled series in which the joinpoints can also move. Their level can be 90%, 95% or 99%, and the number of resampled series and their seed can be set as well.
-- **The average change** over the last 5 years, the last 10 years or both, or over as many as seven ranges of years that you choose.
+- **The average change** over the last 5 years, the last 10 years or both, or over as many as seven ranges that you choose. With another step of time these are the last 5 or 10 quarters, months, weeks or days.
 - **A jump** in a year when the coding changed. Its size is estimated from the rates or taken from a comparability ratio that a study has measured.
-- **Autocorrelated errors,** for rates where a high year tends to follow a high year.
+- **Autocorrelated errors,** for rates where a high year tends to follow a high year. With another step of time the errors carry over from one step to the next, whichever way the changes are reported.
 - **An amount instead of a percent,** with straight lines through the rates themselves.
 - **Groups.** One test asks whether two groups follow the same line, and the other whether their lines are parallel. The page runs both for one pair or for every pair of groups, with a significance level and a number of permutations of their own, and it gives the difference between their average changes with its interval.
 
@@ -207,6 +213,9 @@ Three further aids are not part of NCI’s program.
 - Its tables were compared with the Model Estimates and Model Selection tables that NCI’s program exported for 330 trends from the same two sources. All 609 segments agree to the last printed digit in the intercept, the slope and the change of slope, and in the standard error, test statistic and p-value of each. In the 1,147 rows of the selection tables for the UK trends, the sum of squared errors, BIC and BIC3 agree to six decimal places, and the weight and the weighted BIC agree within 0.00002.
 - From the counts in the two sample files that come with NCI’s program, it calculates the same 69 age-adjusted rates, 69 standard errors and 66 crude rates as the program, to nine decimal places. All 30 models with 0 to 4 joinpoints then give the same fitted rates as the program, to eight decimal places. A standard population that the page brings gives the same rates as the one in NCI’s file.
 - Delay-adjusted rates, proportions and percents follow the formulas that NCI publishes. No sample output of NCI’s program includes them, so they were checked against a second calculation in Python.
+- A series by quarter, month, week or day is the same calculation as a yearly one, because NCI’s program takes time as plain numbers. The reading of dates was checked separately. The web page and the Python version turn 41 lists of quarters, months, weeks, days and periods into the same numbers to the last digit, and they fit the same trends through 13 of them with settings that name points in time. Measuring time in years instead of months multiplied every slope by 12 and changed no joinpoint, test or criterion.
+- Week numbers follow ISO weeks or the MMWR weeks of CDC. A week 53 in the table shows which of the two it uses, because they give 53 weeks to different years.
+- The Python code that the page writes was run as written on 10 tables by quarter, month, week, day, period and shifted year. It returned the estimates of the page to eight decimal places and the same table of trends.
 - With the jump model, it finds the joinpoints that NCI shows [for melanoma deaths](https://surveillance.cancer.gov/joinpoint/methods.html), 2009 when the jump is estimated and 2010 with the published ratio. It estimates the same ratio, 0.94.
 - The weighted BIC selected the same number of joinpoints in all 253 trends that used it. The permutation test selected the same number in 48 of 50, and the other two were at the margin of significance. Across the 147 steps of those tests, no p-value differs from that of NCI’s program by more than 0.02, which is within the random variation of the permutations.
 - The two tests that compare groups were tried on simulated pairs of series with a known truth, 2,000 pairs for each setting, because no shared output of NCI’s program includes them. With the number of joinpoints set in advance, they rejected a true assumption in 3.6% to 5.0% of pairs at the 5% level. With the number chosen from the same rates, which is NCI’s rule, they rejected it in 6.8% to 8.1% of pairs. A number set in advance is therefore the safer choice for a formal test.
@@ -215,7 +224,9 @@ Three further aids are not part of NCI’s program.
 
 ## What it does not do
 
-NCI’s program also accepts series by month or by quarter, and it offers methods for surveys with a complex design and for clustering groups that share a trend. This page does not include them yet. It works with one value for each year, and it cannot read the results of the program’s jump model. NCI’s program also lets the joinpoints, the percent changes, the averages and the jump each have a significance level of their own, where this page uses one level for all of them.
+NCI’s program also offers methods for surveys with a complex design and for clustering groups that share a trend. This page does not include them yet, and it cannot read the results of the program’s jump model. NCI’s program also lets the joinpoints, the percent changes, the averages and the jump each have a significance level of their own, where this page uses one level for all of them.
+
+The page tries every possible set of joinpoints. A series of more than about 60 points has too many sets for seven joinpoints, so the page lowers the limit and says so. The permutation test takes long with such a series, and one of the BIC rules is the practical choice there.
 
 In a comparison with [18 opioid series](https://github.com/mkiang/opioid_trends) that other researchers fitted with the jump model of version 4.5, the percent changes agree in 17, but the intervals agree in only 4, and the permutation test here stopped at fewer joinpoints in 6. The reason has not yet been identified, so a paper should state which tool was used. Intervals from resampling differ slightly from NCI’s because the random numbers differ.
 
@@ -238,7 +249,7 @@ The Python version works on a pandas table, reads the files that NCI’s program
 ```python
 import pandas as pd
 from trend_charts import (compare_averages, compare_groups, compare_trends, fit_trends,
-                          plot_trends, rates_from_counts, read_joinpoint)
+                          plot_trends, rates_from_counts, read_joinpoint, to_time)
 
 # The table has the columns sex, year, rate and se
 rates = pd.read_csv("rates.csv")
@@ -265,6 +276,12 @@ compare_averages(trends)
 # Rates from counts: crude, or age-adjusted with the columns age and standard
 counts = pd.read_csv("counts.csv")
 rates = rates_from_counts(counts, by="sex", age="age", standard="standard")
+
+# Rates by quarter, month, week or day: to_time turns their dates into numbers first
+monthly = pd.read_csv("monthly.csv")                      # columns: month, rate, se
+monthly["time"] = to_time(monthly["month"])               # 2012-03 becomes 24146, and changes are per month
+by_month = fit_trends(monthly, year="time")
+plot_trends(by_month, step="month").savefig("monthly.png", dpi=600)
 
 # Or draw what NCI's program has already fitted
 trends = read_joinpoint("run.Export.Data.txt", "run.Export.APC.txt")
