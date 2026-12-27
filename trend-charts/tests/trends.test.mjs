@@ -37,7 +37,7 @@ test('the same answers as the Python version', async () => {
 });
 
 test('every option gives the same answers as the Python version', async () => {
-  const saved = JSON.parse(fs.readFileSync(new URL('options.json', import.meta.url))); assert.ok(saved.length >= 30); let flagged = 0, others = 0, early = 0;
+  const saved = JSON.parse(fs.readFileSync(new URL('options.json', import.meta.url))); assert.ok(saved.length >= 30); let flagged = 0, others = 0, early = 0, matrices = 0;
   for (const [i, c] of saved.entries()) {
     const r = await trend(c, c.options), name = `series ${i} with ${JSON.stringify(c.options)},`, same = (list, want, what) => { assert.equal(list.length, want.length, `${name} ${what}`); list.forEach((row, j) => row.forEach((v, m) => near(v, want[j][m], `${name} ${what} ${j}, number ${m}:`))); };
     same(r.segments.map(g => [g.from, g.to, g.apc, g.low, g.high, g.p]), c.answer.segments, 'segment');
@@ -45,18 +45,19 @@ test('every option gives the same answers as the Python version', async () => {
     same((r.places ?? []).map(p => [p.at, p.low, p.high]), c.answer.places, 'joinpoint');
     same([c.years.map(y => rateAt(r.segments, y, r.jump))], [c.answer.trend], 'trend');
     if (c.answer.jump) same([[r.jump.at, r.jump.ratio, r.jump.low, r.jump.high, r.jump.p, r.jump.valueSe, r.jump.se, r.jump.ratioLow, r.jump.ratioHigh, r.jump.ratioP]], [c.answer.jump], 'jump');
+    if (c.answer.matrix) { same([[r.matrix.scatter, r.matrix.df, r.matrix.p, 1 / r.df]], [c.answer.matrix], 'matrix'); matrices++; }
     same(r.estimates.map(listed), c.answer.estimates, 'estimates of segment'); assert.equal(r.k, c.answer.chosen, `${name} joinpoints`);
     same([[r.check.lag1, r.check.limit, +r.check.flagged, r.check.other ?? NaN]], [c.answer.check], 'check'); assert.deepEqual(Object.values(r.choices ?? {}), c.answer.choices, `${name} choices`);
     same((r.tests ?? []).map(s => [s.few, s.many, s.p, s.level, s.draws]), c.answer.tests, 'step of the permutation test');
     flagged += r.check.flagged; others += r.check.other !== undefined; early += (r.tests ?? []).some(s => s.draws < (c.options.draws ?? 4499)); if (!c.options.early) assert.ok((r.tests ?? []).every(s => s.draws === (c.options.draws ?? 4499)), `${name} every permutation was used`);
   }
-  assert.ok(flagged >= 2 && others >= 2, 'the check for errors that carry over was not tried'); assert.ok(early >= 1, 'no test stopped early');
+  assert.ok(flagged >= 2 && others >= 2, 'the check for errors that carry over was not tried'); assert.ok(early >= 1, 'no test stopped early'); assert.ok(matrices >= 10, 'the variance-covariance matrix was not tried');
 });
 
 test('comparing two groups gives the same answers as the Python version', async () => {
   const file = open('nci_sex_1975_2009.csv');
   for (const c of JSON.parse(fs.readFileSync(new URL('pairs.json', import.meta.url)))) {
-    const [a, b] = c.names.map(name => { const p = file.find(g => g.name === name).points; return prepare(p.map(q => q.year), p.map(q => q.rate), p.map(q => q.se), { phi: c.phi }); });
+    const [a, b] = c.names.map(name => { const p = file.find(g => g.name === name).points, cov = c.shared ? p.map((q, i) => p.map((r, j) => q.se * r.se * (i === j ? 1 : c.shared))) : undefined; return prepare(p.map(q => q.year), p.map(q => q.rate), p.map(q => q.se), { phi: c.phi, cov }); });
     for (const [i, test] of ['same', 'parallel'].entries()) { const r = await compare(a, b, { test, k: c.joinpoints, draws: 499 }); assert.deepEqual(r.joins, c.answer.joins[i]); near(r.f, c.answer.f[i], 'F'); near(r.p, c.answer.p[i], 'p'); }
   }
 });

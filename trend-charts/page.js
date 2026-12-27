@@ -8,6 +8,7 @@ import { detail, fileName, handOver, toCsv, toPng, toSvg } from './save.js';
 import { EXAMPLE } from './example.js';
 import { listed, stepName, t } from './words.js';
 import { estimateRows, jumpRows, modelRows, pairRows, pythonCode, showMore, showPairs } from './more.js';
+import { assign, partOf, readMatrices } from './matrix.js';
 import { name, time, useTime } from './time.js';
 
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -28,8 +29,22 @@ function leftOut() {
 const number = id => { const v = parseFloat(value(id).replace(',', '.')); return v > 0 ? v : undefined; };
 function special() {
   const scale = value('f-scale'), typed = scale === 'log' ? time().periods(value('f-jump')) : [], jump = typed.length === 1 ? typed[0][0] : undefined, ratio = jump !== undefined && number('f-ratio'), phi = value('f-phi');
-  return { scale, ...time().size !== 1 ? { spacing: time().size } : {}, finer: +value('f-finer'), intervals: value('f-intervals'), ...number('f-worth') ? { worth: number('f-worth') } : {}, ...phi !== '0' ? { phi: phi === 'estimate' ? phi : +phi } : {}, ...jump !== undefined ? { jump } : {}, ...ratio ? { ratio, spread: number('f-spread') ?? 0 } : {}, ...jump !== undefined && !ratio && value('f-jump-as') === 'program' ? { jumpAs: 'program' } : {}, ...rulesNow() };
+  // A variance-covariance matrix already says how the errors go together, so errors that carry over are not modeled beside it
+  const survey = pasted() ? { matrix: true, ...value('f-errors-as') === 'matrix' ? { errorsAs: 'matrix', ...whole('f-design-df') ? { designDf: whole('f-design-df') } : {} } : {} } : phi !== '0' ? { phi: phi === 'estimate' ? phi : +phi } : {};
+  return { scale, ...time().size !== 1 ? { spacing: time().size } : {}, finer: +value('f-finer'), intervals: value('f-intervals'), ...number('f-worth') ? { worth: number('f-worth') } : {}, ...survey, ...jump !== undefined ? { jump } : {}, ...ratio ? { ratio, spread: number('f-spread') ?? 0 } : {}, ...jump !== undefined && !ratio && value('f-jump-as') === 'program' ? { jumpAs: 'program' } : {}, ...rulesNow() };
 }
+// The variance-covariance matrices that someone pasted for estimates from a survey, or null. Reading them again waits for a new text.
+let matrixBox = { text: '', blocks: null };
+function pasted() { const text = value('f-matrix'); if (text !== matrixBox.text) matrixBox = { text, blocks: text.trim() ? readMatrices(text) : null }; return matrixBox.blocks?.length ? matrixBox.blocks : null; }
+// The matrix of one group for the points in its fit, or what is wrong with it. Groups get the matrices in the order of the chart.
+function matrixOf(g, points, use) {
+  const shown = data.groups.filter(q => q.on), found = assign(pasted(), shown.map(q => q.name)), mine = found.of(shown.indexOf(g));
+  if (!mine) return { problem: t.matrixNone };
+  if (mine.problem) return { problem: mine.problem === 'shape' ? t.matrixShape(mine.rows, mine.columns) : t.matrixNumber };
+  const part = partOf(mine.matrix, points.length, use.map(p => points.indexOf(p)), points.map(p => p.se));
+  return part.problem ? { problem: part.problem === 'size' ? t.matrixSize(part.rows, part.every, part.used) : t.matrixErrors } : part;
+}
+const matrixSays = { number: 'matrixNumber', diagonal: 'matrixDiagonal', symmetric: 'matrixSymmetric', definite: 'matrixDefinite' };
 // The settings that NCI's program keeps on its Method and Parameters tab and in its preferences. They only count where they apply.
 const fixedNow = () => !(value('f-choose') in t.rules);
 const whole = id => /^\s*\d{1,9}\s*$/.test(value(id)) && +value(id) > 0 ? +value(id) : undefined;  // a seed that someone typed
@@ -60,14 +75,18 @@ async function work(g, pause) {
   if (zero.length && extra.scale === 'log') return Object.assign(r, { problem: zero.length > 4 ? t.zero(said(zero.slice(0, 3)), true) : t.zero(said(zero)) });
   if (extra.jump !== undefined && (before < 2 || n - before < 2)) return Object.assign(r, { problem: t.jumpEdge(name(extra.jump, true)) });
 
-  const weighted = value('f-weights') !== 'equal' && use.every(p => p.se > 0), least = +value('f-least'), between = +value('f-between'), method = value('f-choose'), room = Math.max(0, Math.min(roomFor(n, least, between), Math.floor((n - (extra.jump !== undefined && !extra.ratio ? 4 : 3)) / 3)));
+  const given = extra.matrix ? matrixOf(g, points, use) : null; if (given?.problem) return Object.assign(r, { problem: given.problem });
+  const cov = given?.cov, weighted = !!cov || value('f-weights') !== 'equal' && use.every(p => p.se > 0), least = +value('f-least'), between = +value('f-between'), method = value('f-choose'), room = Math.max(0, Math.min(roomFor(n, least, between), Math.floor((n - (extra.jump !== undefined && !extra.ratio ? 4 : 3)) / 3)));
   const choose = method in t.rules ? method : Math.min(+method, room), most = Math.min(room, value('f-most') === '' ? usualMost(n) : +value('f-most'));
-  const ranges = span(use.map(p => p.year), points.map(p => p.year)), series = { years: use.map(p => p.year), rates: use.map(p => p.rate), errors: weighted ? use.map(p => p.se) : null };
-  const key = JSON.stringify([series, choose, most, least, between, extra, ranges]);
+  const ranges = span(use.map(p => p.year), points.map(p => p.year)), series = { years: use.map(p => p.year), rates: use.map(p => p.rate), errors: weighted && !cov ? use.map(p => p.se) : null };
+  const key = JSON.stringify([series, choose, most, least, between, extra, ranges, cov]);
   // With a seed for each group, the first group starts from the seed, the second from the seed plus 1 and so on
   const each = extra.reseedEach ? { reseed: (extra.reseed ?? 10000) + Math.max(0, data.groups.indexOf(g)) } : {};
-  if (!fitted.has(key)) fitted.set(key, await trend(series, { choose, most, ends: least, between, ...extra, ...each, ranges, pause }));
+  try { if (!fitted.has(key)) fitted.set(key, await trend(series, { choose, most, ends: least, between, ...extra, ...cov ? { cov } : {}, ...each, ranges, pause })); }
+  catch (e) { if (!matrixSays[e?.matrix]) throw e; return Object.assign(r, { problem: t[matrixSays[e.matrix]] }); }
   const f = fitted.get(key);
+  // A point without a standard error of its own shows the one that the matrix holds for it
+  if (cov) { use.forEach((p, i) => { if (!(p.se > 0)) p.se = Math.sqrt(cov[i][i]); }); Object.assign(r, { cov, matrix: f.matrix }); }
   // What counts as significant follows the level of the intervals
   if (f.level !== .95) for (const q of f.segments) q.sure = q.p < 1 - f.level + 1e-12;
   Object.assign(r, { series, weighted, k: f.k, most: f.most, segments: f.segments, averages: [f.overall, ...f.ranges ?? []], places: f.places, jump: f.jump, phi: f.phi, fits: f.fits, tests: f.tests, estimates: f.estimates, choices: f.choices, check: f.check, parameters: extra.jump !== undefined && !extra.ratio && !extra.jumpAs ? 3 : 2 });
@@ -191,6 +210,7 @@ function numbers() {
   if (close.length) notes.push(close.length > 3 ? t.closeMany(close.length, close[0].name) : t.close(close.map(r => [r.name, ...r.close])));
   if (short.length) notes.push(t.short(short.slice(0, 3).map(r => r.name), short.length > 1, [...new Set(short.map(r => r.short))]));
   const capped = results.filter(r => r.capped !== undefined); if (capped.length) notes.push(t.capped(Math.min(...capped.map(r => r.capped))));
+  const spare = pasted() && data.from !== 'joinpoint' ? assign(pasted(), data.groups.filter(g => g.on).map(g => g.name)).spare : 0; if (spare) notes.push(t.matrixSpare(spare));
   $('#notes').replaceChildren(...notes.map(n => make('p', {}, n)));
   toCompare(); more();
 }
@@ -212,7 +232,7 @@ function toCompare() {
 // number of joinpoints in a test is the largest of three: what each group gets alone and what both get together.
 async function testPair(a, b, pause) {
   const years = a.series.years.filter(y => b.series.years.includes(y)), weighted = a.weighted && b.weighted, extra = special(), method = value('f-choose');
-  const ready = r => { const keep = r.series.years.map((y, i) => i).filter(i => years.includes(r.series.years[i])), pick = v => keep.map(i => v[i]); return prepare(pick(r.series.years), pick(r.series.rates), weighted ? pick(r.series.errors) : null, { ...extra, phi: extra.phi === 'estimate' ? Math.max(a.phi, b.phi) : extra.phi }); };
+  const ready = r => { const keep = r.series.years.map((y, i) => i).filter(i => years.includes(r.series.years[i])), pick = v => keep.map(i => v[i]); return prepare(pick(r.series.years), pick(r.series.rates), weighted && r.series.errors ? pick(r.series.errors) : null, { ...extra, phi: extra.phi === 'estimate' ? Math.max(a.phi, b.phi) : extra.phi, ...r.cov ? { cov: keep.map(i => keep.map(j => r.cov[i][j])) } : {} }); };
   const tests = await comparePair(ready(a), ready(b), { choose: method in t.rules ? method : +method, ...value('f-most') === '' ? {} : { most: +value('f-most') }, ends: +value('f-least'), between: +value('f-between'), fewest: extra.fewest ?? 0, alpha: pairLevel(), draws: pairDraws(), selectAlpha: +value('f-alpha'), selectDraws: shuffles(), ...extra.seed ? { seed: extra.seed } : {}, pause });
   const apart = a.averages.map((m, i) => { const o = b.averages[i]; return o && m.slope !== undefined && o.from === m.from && o.to === m.to ? compareAverages(m, o, pctOf('means') / 100, extra.scale === 'linear') : null; }).filter(Boolean);
   return { a, b, tests, apart };
@@ -248,7 +268,7 @@ function more() {
   // The comparison of groups in the Python code would take hours for long series, so the code leaves it out then
   const longPairs = good.length > 1 && !extra.finer && pairWork(Math.max(...good.map(r => r.series.years.length)), Math.max(...good.map(r => r.k)), +value('f-least'), +value('f-between'), pairDraws()) > PAIR_LIMIT;
   $('#code').textContent = pythonCode({ ...extra, longPairs, time: time(), first: good[0].points[0].year, out: [...leftOut()].sort((a, b) => a - b), choose: method in t.rules ? method : +method, most: value('f-most') === '' ? undefined : +value('f-most'), ends: +value('f-least'), between: +value('f-between'),
-    recent: lastYears(), periods: value('f-recent') === 'own' ? span(good[0].series.years, good[0].points.map(p => p.year), true) : [], alpha: +value('f-alpha'), draws: +value('f-draws'), resamples: +value('f-resamples'), equal: value('f-weights') === 'equal', pairAlpha: pairLevel(), pairDraws: pairDraws(), fromCounts: data.kind && data.kind !== 'given' }, good.length);
+    recent: lastYears(), periods: value('f-recent') === 'own' ? span(good[0].series.years, good[0].points.map(p => p.year), true) : [], alpha: +value('f-alpha'), draws: +value('f-draws'), resamples: +value('f-resamples'), equal: value('f-weights') === 'equal', pairAlpha: pairLevel(), pairDraws: pairDraws(), fromCounts: data.kind && data.kind !== 'given', matrices: good.filter(r => r.cov).map(r => [r.name, r.cov]) }, good.length);
 }
 for (const id of ['c-alpha', 'c-draws']) $('#' + id).addEventListener('input', more);  // the code names the level and the permutations of the comparison
 
@@ -328,7 +348,7 @@ $('#allnone').addEventListener('click', e => { const b = e.target.closest('butto
 
 // ---- putting numbers in ----
 
-const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'd-step-name', 'f-intervals', 'f-level', 'f-level-places', 'f-level-means', 'f-level-jump', 'f-resamples', 'f-reseed', 'f-reseed-each', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-jump-as', 'f-phi', 'f-finer', 'f-worth', 's-size', 'd-kind', 'd-per', 'd-standard', 'd-step', 'd-pace', 'd-shift'];
+const CONTROLS = ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'f-out', 'f-choose', 'f-most', 'f-fewest', 'f-least', 'f-between', 'd-step-name', 'f-intervals', 'f-level', 'f-level-places', 'f-level-means', 'f-level-jump', 'f-resamples', 'f-reseed', 'f-reseed-each', 'f-alpha', 'f-draws', 'f-early', 'f-seed', 'f-weights', 'c-alpha', 'c-draws', 'f-recent', 'f-span', 'f-scale', 'f-jump', 'f-ratio', 'f-spread', 'f-jump-as', 'f-phi', 'f-matrix', 'f-errors-as', 'f-design-df', 'f-finer', 'f-worth', 's-size', 'd-kind', 'd-per', 'd-standard', 'd-step', 'd-pace', 'd-shift'];
 const snapshot = () => JSON.stringify({ data, files: lastFiles, controls: Object.fromEntries(CONTROLS.map(id => [id, value(id)])), timeline: $('#l-timeline').checked });
 function restore(text) {
   const s = JSON.parse(text, (k, v) => v === null ? NaN : v); // JSON writes a missing number as null
@@ -338,7 +358,7 @@ function restore(text) {
   $('#l-timeline').checked = s.timeline;
   setUp(); return update();
 }
-const choosing = () => { $('#mostbox').hidden = $('#fewestbox').hidden = !(value('f-choose') in t.rules); $('#choose-help').hidden = value('f-choose') !== 'shuffle'; for (const q of $$('.perms')) q.hidden = value('f-choose') !== 'shuffle'; $('#resamplebox').hidden = $('#reseedbox').hidden = $('#reseedeachbox').hidden = value('f-intervals') !== 'resampled'; $('#spanbox').hidden = value('f-recent') !== 'own'; for (const p of $$('.jumps')) p.hidden = value('f-scale') !== 'log'; };
+const choosing = () => { $('#mostbox').hidden = $('#fewestbox').hidden = !(value('f-choose') in t.rules); $('#choose-help').hidden = value('f-choose') !== 'shuffle'; for (const q of $$('.perms')) q.hidden = value('f-choose') !== 'shuffle'; $('#resamplebox').hidden = $('#reseedbox').hidden = $('#reseedeachbox').hidden = value('f-intervals') !== 'resampled'; $('#spanbox').hidden = value('f-recent') !== 'own'; for (const p of $$('.jumps')) p.hidden = value('f-scale') !== 'log'; for (const p of $$('.surveys')) p.hidden = !value('f-matrix').trim(); $('#designbox').hidden = !value('f-matrix').trim() || value('f-errors-as') !== 'matrix'; };
 // Joinpoint has already fitted the trends, so there a year can only be marked as left out
 function setUp() {
   // Plain numbers can have a name of the person's own for one step, which has to be known before any sentence is made
@@ -366,7 +386,7 @@ function start(table, controls) {
   longTable = false;
   data = { from: table.from, version: table.version || '', parts: table.parts, kind: table.kind || 'given', method: table.method || '', time: table.time || {}, groups: table.groups.map((g, i) => ({ ...g, id: nextId++, on: i < MANY })) };
   useTime(data.time);
-  for (const [id, v] of Object.entries({ 'l-title': '', 'l-source': '', 'l-unit': table.unit || t.rate, 'l-layout': 'auto', 'l-focus': '', 'l-axis': 'auto', 'f-out': (table.leftOut || []).join(', '), 'f-most': '', 'f-span': '', 'f-jump': '', 'f-ratio': '', 'f-spread': '', 'f-worth': '', ...controls })) $('#' + id).value = v;
+  for (const [id, v] of Object.entries({ 'l-title': '', 'l-source': '', 'l-unit': table.unit || t.rate, 'l-layout': 'auto', 'l-focus': '', 'l-axis': 'auto', 'f-out': (table.leftOut || []).join(', '), 'f-most': '', 'f-span': '', 'f-jump': '', 'f-ratio': '', 'f-spread': '', 'f-worth': '', 'f-matrix': '', ...controls })) $('#' + id).value = v;
   setUp(); return update();
 }
 // How to read a table: what to work out from counts, per how many people, what to do with age groups, what one step of time is,
@@ -381,7 +401,7 @@ function take(files, again) {
     // Reading the same table another way keeps what was typed for the chart and the trend
     // What was typed as points in time stays only while it still means the same
     const same = again && table.time.unit === data.time.unit && !!table.time.calendar === !!data.time.calendar;
-    start(table, again ? Object.fromEntries(['l-title', 'l-source', 'l-layout', 'l-axis', 'f-most', 'f-ratio', 'f-spread', 'f-worth', ...same ? ['f-out', 'f-span', 'f-jump'] : []].map(id => [id, value(id)])) : undefined);
+    start(table, again ? Object.fromEntries(['l-title', 'l-source', 'l-layout', 'l-axis', 'f-most', 'f-ratio', 'f-spread', 'f-worth', 'f-matrix', ...same ? ['f-out', 'f-span', 'f-jump'] : []].map(id => [id, value(id)])) : undefined);
     tell([...table.notes, ...more > 0 ? [t.firstOnes(MANY, table.groups.length)] : []], !again);
     return true;
   } catch (e) { tell([e.message], false, true); return false; }
@@ -421,7 +441,11 @@ sheet.addEventListener('drop', e => { sheet.classList.remove('drop'); const { fi
 const redraw = () => { show(); words(); };
 for (const id of ['l-title', 'l-unit', 'l-source', 'l-layout', 'l-focus', 'l-axis', 'l-colors', 'l-timeline', 's-size']) $('#' + id).addEventListener('input', redraw);
 $('#l-layout').addEventListener('input', () => { if (value('l-layout') === 'many') { $('#l-focus').value = ''; redraw(); } });
-for (const id of CONTROLS.filter(id => id.startsWith('f-'))) $('#' + id).addEventListener('input', () => { choosing(); update(); });
+// A matrix is typed or pasted as many lines, so the trends wait until the typing pauses
+let typing = 0;
+for (const id of CONTROLS.filter(id => id.startsWith('f-'))) $('#' + id).addEventListener('input', id === 'f-matrix' ? () => { clearTimeout(typing); typing = setTimeout(() => { choosing(); update(); }, 400); } : () => { choosing(); update(); });
+$('#matrixopen').onclick = () => $('#matrixfile').click();
+$('#matrixfile').onchange = async e => { const [file] = e.target.files; e.target.value = ''; if (!file) return; if (/\.(xlsx?|xlsm|numbers|ods)$/i.test(file.name)) return tell([t.spreadsheet], false, true); $('#f-matrix').value = await textOf(file); choosing(); update(); };
 
 let wide = 0;
 new ResizeObserver(() => { const w = paper.clientWidth; if (w === wide || !data) return; wide = w; if (results.length) show(); }).observe(paper);

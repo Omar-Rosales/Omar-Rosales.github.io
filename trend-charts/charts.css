@@ -35,7 +35,7 @@
 .maker .sheet .settings { margin-top: 10px; } .sheet .settings summary { text-decoration-color: var(--accent); } .sheet .settings summary:hover { color: var(--accent-text); }
 .sheet .settings > .fields { grid-template-columns: minmax(0, 1fr); margin: 4px 0 0; padding: 14px 16px 16px; background: var(--pale); }
 .sheet .fields label, .sheet .hint { color: var(--soft); } .sheet .fields label { font-weight: 600; color: var(--ink); }
-.sheet .fields select, .sheet .fields input:not([type="checkbox"]) { border-color: #9aa6ba; background: #fff; color: var(--ink); } .sheet .fields input::placeholder { color: #636c7c; opacity: 1; }
+.sheet .fields select, .sheet .fields input:not([type="checkbox"]), .sheet .fields textarea { border-color: #9aa6ba; background: #fff; color: var(--ink); } .sheet .fields input::placeholder, .sheet .fields textarea::placeholder { color: #636c7c; opacity: 1; }
 
 /* ---- the chart, shown as it will be saved ---- */
 .paper { position: relative; min-height: 120px; padding: 8px; border-radius: 16px; background: #fff; color: var(--ink); }
@@ -60,6 +60,7 @@
 .maker .btn-line { background: none; box-shadow: inset 0 0 0 1.5px #ffffff80; } .maker .btn-line:hover { background: #fff; color: var(--ink); box-shadow: none; }
 
 /* ---- the options ---- */
+.fields textarea { display: block; width: 100%; min-height: 104px; padding: 10px 12px; border: 1px solid #ffffff59; border-radius: 10px; background: var(--night); font-size: .9rem; line-height: 1.45; font-variant-numeric: tabular-nums; white-space: pre; overflow: auto; resize: vertical; tab-size: 12; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
 .fields p { margin: 0; } .fields .whole { grid-column: 1 / -1; }
 .hint { display: block; margin-top: 5px; font-size: .88rem; line-height: 1.4; color: var(--haze); }
@@ -128,7 +129,7 @@ details.code pre { max-height: 560px; overflow: auto; }
   .trends th, .trends td { padding-left: 8px; font-size: .95rem; } .trends .who span { display: block; margin-top: 2px; }
 }
 @media (pointer: coarse) {
-  .paste textarea, .fields select, .fields input, .size select, .groups input { font-size: 16px; }
+  .paste textarea, .fields select, .fields input, .fields textarea, .size select, .groups input { font-size: 16px; }
   .ways button { min-height: 44px; }
 }
 @media print { .sheet, .takebar, .looks, .maker .actions, .plainbtn { display: none; } }

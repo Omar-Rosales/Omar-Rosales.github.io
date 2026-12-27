@@ -39,7 +39,7 @@ import pandas as pd
 from matplotlib.font_manager import FontProperties, fontManager
 from matplotlib.patches import Rectangle
 from matplotlib.textpath import TextPath
-from scipy import special, stats
+from scipy import linalg, special, stats
 
 
 # ---- where joinpoints can be ----
@@ -72,20 +72,43 @@ class Series:
     jump_as "program" to compute everything around an estimated jump as NCI's program does. It fits the jump with the trend,
             but leaves it out of the standard errors of the trend, of the weighted BIC, of the count of parameters and of the
             residuals that the permutation test shuffles. Without it, the jump counts everywhere, as its paper describes
+    cov     the variance-covariance matrix of the rates, as survey software gives it for estimates that share sampled units
+            from year to year. It takes the place of the standard errors, and row i belongs to the i-th rate
+    errors_as "matrix" to take the standard errors of the results from the matrix as it is, which is right when the matrix
+            is the whole truth about the errors. Without it they are scaled by the scatter around the trend, as weighted
+            least squares does. design_df is then the degrees of freedom of the survey design, usually the number of
+            sampled clusters minus the number of strata. Without it the intervals come from the normal distribution
     """
 
-    def __init__(self, years, rates, errors=None, scale="log", phi=0.0, jump=None, ratio=None, spread=0.0, finer=0, spacing=1.0, jump_as=None):
+    def __init__(self, years, rates, errors=None, scale="log", phi=0.0, jump=None, ratio=None, spread=0.0, finer=0, spacing=1.0, jump_as=None,
+                 cov=None, errors_as=None, design_df=None):
         self.x, rates = np.asarray(years, float), np.asarray(rates, float)
         self.n, self.mid, self.linear = len(self.x), self.x.mean(), scale == "linear"
-        self.phi, self.jump, self.ratio, self.finer = phi, jump, ratio, finer
+        self.jump, self.ratio, self.finer = jump, ratio, finer
+        self.dense, self.tri, self.part = cov is not None, None, None
+        self.given, self.free = self.dense and errors_as == "matrix", float(design_df) if design_df and design_df > 0 else inf
+        self.phi = phi = 0.0 if self.dense else phi
         errors = None if errors is None else np.asarray(errors, float)
+        if self.dense:
+            cov = check_matrix(cov, self.n)
         if ratio is not None:
             old = self.x < jump
             # The error of a rate times a ratio that has an error of its own. The last part is tiny, and NCI's program has it too.
             errors = None if errors is None else np.where(old, np.sqrt((errors * ratio) ** 2 + (rates * spread) ** 2 + (errors * spread) ** 2), errors)
+            if self.dense:
+                # A known ratio scales the old rates and their entries, and its own error widens their variances
+                times = np.where(old, ratio, 1.0)
+                cov = cov * np.outer(times, times) + np.diag(np.where(old, (rates ** 2 + np.diag(cov)) * spread ** 2, 0.0))
             rates = np.where(old, rates * ratio, rates)
-        self.root = np.ones(self.n) if errors is None else 1 / errors if self.linear else rates / errors
-        # Errors that carry over from year to year are taken apart first, so that the rest can treat them as independent
+        if self.dense:
+            # The errors of the logarithms follow from those of the rates: every entry is divided by its two rates, as in NCI's program
+            self.part = cov if self.linear else cov / np.outer(rates, rates)
+            self.tri = _triangle(self.part)
+            self.root = 1 / np.sqrt(np.diag(self.part))
+        else:
+            self.root = np.ones(self.n) if errors is None else 1 / errors if self.linear else rates / errors
+        # Errors that go together are taken apart first, so that the rest can treat them as independent. With a matrix that is its
+        # lower triangle, and with errors that carry over from year to year it is one step back.
         self.keep = phi ** (np.diff(self.x) / spacing) if phi else None
         self.z = self.weigh(rates if self.linear else np.log(rates))
         columns = [np.ones(self.n), self.x - self.mid]
@@ -102,6 +125,8 @@ class Series:
         self.floor = 1e-20 * float(((self.root * rates if self.linear else self.root) ** 2).sum())
 
     def weigh(self, values):
+        if self.tri is not None:
+            return linalg.solve_triangular(self.tri, values, lower=True)
         shape = (-1,) + (1,) * (np.ndim(values) - 1)
         values = values * self.root.reshape(shape)
         if self.keep is not None:
@@ -119,12 +144,57 @@ class Series:
         """The year of a place. Place 5.5 is halfway between the sixth and the seventh year."""
         return np.interp(np.asarray(places, float), np.arange(self.n), self.x)
 
-    def rows(self, part):
-        """The rows that belong to these places. Two groups in one model have every place twice."""
-        return part
+    def window(self, start, stop):
+        """A stretch of the series on its own, from one place up to another, as a function that takes prepared columns.
+        With a matrix, the errors of the stretch are those of its own part of the matrix, so a column goes back to what it
+        was and is taken apart again with that part alone. With errors that carry over, only the first point of the stretch
+        changes: it no longer has a point before it to lean on."""
+        if self.tri is not None:
+            low = _triangle(self.part[start:stop, start:stop])
+            return lambda values: linalg.solve_triangular(low, (self.tri @ values)[start:stop], lower=True)
+        if self.keep is not None and 0 < start < stop:
+            def take(values):
+                out, first = np.array(values[start:stop], float), values[0]
+                for i in range(1, start + 1):
+                    first = values[i] * np.sqrt(1 - self.keep[i - 1] ** 2) + self.keep[i - 1] * first
+                out[0] = first
+                return out
+            return take
+        return lambda values: values[start:stop]
 
     def hinges(self, places):
         return self.weigh(np.clip(self.x[:, None] - self.at(list(places)), 0, None))
+
+
+def check_matrix(cov, n):
+    """A matrix of variances and covariances has one row and one column for every rate, the same number on both sides of
+    its diagonal, and variances above zero. Returns it as numbers, or says which of these fails."""
+    try:
+        cov = np.array(cov, float)
+    except (TypeError, ValueError):
+        raise ValueError("The matrix has an entry that is not a number, or rows of different lengths.") from None
+    if cov.shape != (n, n):
+        raise ValueError(f"The matrix needs {n} rows and {n} columns, one for every rate. It has {' by '.join(map(str, cov.shape))}.")
+    if not np.isfinite(cov).all():
+        raise ValueError("The matrix has an entry that is not a number.")
+    spread = np.diag(cov)
+    if not (spread > 0).all():
+        raise ValueError("The variances on the diagonal of the matrix have to be above zero.")
+    if (abs(cov - cov.T) > 1e-6 * np.sqrt(np.outer(spread, spread))).any():
+        raise ValueError("The matrix has to be the same on both sides of its diagonal.")
+    return (cov + cov.T) / 2
+
+
+def _triangle(v):
+    """The lower triangle whose product with itself, turned over, gives the matrix. Only a matrix that can be the variances
+    and covariances of real numbers has one, which is called positive definite."""
+    try:
+        low = np.linalg.cholesky(v)
+    except np.linalg.LinAlgError:
+        low = None
+    if low is None or not (np.diag(low) ** 2 > 1e-10 * np.diag(v)).all():
+        raise ValueError("The matrix cannot be the variances and covariances of real numbers, because it is not positive definite.")
+    return low
 
 
 @dataclass
@@ -240,7 +310,7 @@ def search(s, most, ends=2, between=2, quick=False):
 # at least 1 between two, and without a jump whose size is estimated.
 
 def _can_build(s, ends, between):
-    return type(s) is Series and s.parameters == 2 and not s.finer and ends >= 2 and between >= 1
+    return type(s) is Series and s.parameters == 2 and not s.finer and not s.dense and ends >= 2 and between >= 1
 
 
 def _forwards(s, rest):
@@ -510,16 +580,16 @@ def _span(columns):
 def _near(s, joins, i):
     """The two segments around a joinpoint on their own, and what a straight line through both explains."""
     edges = (-1, *joins, s.n - 1)
-    part = s.rows(slice(floor(edges[i]) + 1, floor(edges[i + 2]) + 1))
-    return part, _span(getattr(s, "aux", s.fixed)[part])
+    take = s.window(floor(edges[i]) + 1, floor(edges[i + 2]) + 1)
+    return take, _span(take(getattr(s, "aux", s.fixed)))
 
 
 def bend(s, joins):
     """How much of what is left in two neighboring segments a bend between them explains, from 0 to 1."""
     shares = []
     for i, j in enumerate(joins):
-        part, q = _near(s, joins, i)
-        y, z = s.z[part], s.hinges([j])[part, 0]
+        take, q = _near(s, joins, i)
+        y, z = take(s.z), take(s.hinges([j])[:, 0])
         y, z = y - q @ (q.T @ y), z - q @ (q.T @ z)
         size = (y @ y) * (z @ z)
         shares.append((y @ z) ** 2 / size if size > 0 else 0.0)
@@ -551,8 +621,8 @@ def choose_by_data(s, models):
         """How plainly the weakest joinpoint shows, measured against the scatter around the largest model."""
         shown = []
         for i, j in enumerate(m.joins):
-            part, q = _near(s, m.joins, i)
-            z = s.hinges([j])[part, 0]
+            take, q = _near(s, m.joins, i)
+            z = take(s.hinges([j])[:, 0])
             z = z - q @ (q.T @ z)
             shown.append(m.b[i + 2] ** 2 * (z @ z) / scatter)
         return min(shown, default=0.0)
@@ -712,40 +782,95 @@ def _apart(s, model):
     return errors, use["df"], jump
 
 
+def _joined(s, model):
+    """With a matrix, or with errors that carry over, the errors of the years go together, so the lines of the segments cannot
+    be fitted one by one. They are fitted together instead. Each segment has a level and a slope of its own, and every point
+    that sits on a joinpoint gets a level of its own, which leaves that point out. Without correlation this gives the numbers
+    of _apart. Returns the errors of the slopes, their degrees of freedom, the error of the jump with its degrees of
+    freedom (or None), how the errors of the slopes go together, and what estimates needs for the intercepts."""
+    edges, k, leap, index = (-1, *model.joins, s.n), model.k, s.parameters > 2, np.arange(s.n)
+    level, slope, columns, hold = [], [], [], -1
+    for i, (a, b) in enumerate(zip(edges, edges[1:])):
+        start, stop = floor(a) + 1, ceil(b)
+        inside = (index >= start) & (index < stop)
+        level.append(len(columns) if stop > start else -1)
+        if stop > start:
+            columns.append(inside.astype(float))
+        slope.append(len(columns) if stop - start > 1 else -1)
+        if stop - start > 1:
+            columns.append(np.where(inside, s.x - s.mid, 0.0))
+        if leap and stop > start and s.x[start] < s.jump <= s.x[stop - 1]:
+            hold = i                                                  # this segment has years before and after the jump
+    columns += [(index == j).astype(float) for j in model.joins if j % 1 == 0]
+    design, tail = s.weigh(np.column_stack(columns)), None
+    if hold >= 0:
+        # The jump as its own segment sees it, so that the levels of the later segments stay their own. The jump is part of these
+        # lines where its segment can tell it from its own line. A segment of two years around the jump cannot.
+        step = s.weigh(((index > edges[hold]) & (index < edges[hold + 1]) & (s.x >= s.jump)).astype(float))
+        q = np.linalg.qr(design)[0]
+        left = step - q @ (q.T @ step)
+        left = left - q @ (q.T @ left)
+        tail = step if left @ left > 1e-12 * (step @ step) else None
+
+    def read(d):
+        q, r = np.linalg.qr(d)
+        back = np.linalg.inv(r)
+        rest = s.z - q @ (q.T @ s.z)
+        rest, left = rest - q @ (q.T @ rest), s.n - d.shape[1]
+        with np.errstate(divide="ignore"):
+            square = 1.0 if s.given else np.divide(max(s.floor, float(rest @ rest)), left)
+        return left, s.free if s.given else left, back @ back.T * square
+
+    plain = read(design)
+    full = read(np.column_stack([design, tail])) if tail is not None else plain
+    left, df, v = plain if s.program else full
+    lost = hold >= 0 and tail is None and not s.program
+    at = lambda i, j: v[i, j] if i >= 0 and j >= 0 else nan
+    errors = np.array([inf if slope[i] < 0 or (lost and i == hold) else sqrt(at(slope[i], slope[i])) for i in range(k + 1)])
+    links = np.array([[at(slope[i], slope[j]) if slope[i] >= 0 and slope[j] >= 0 else inf if i == j else 0.0 for j in range(k + 1)] for i in range(k + 1)])
+    with np.errstate(invalid="ignore"):
+        wide = np.sqrt(np.array([at(level[i], level[i]) - 2 * s.mid * at(level[i], slope[i]) + s.mid ** 2 * at(slope[i], slope[i]) for i in range(k + 1)]))
+    together = np.array([at(level[i], slope[i]) - s.mid * at(slope[i], slope[i]) for i in range(k + 1)])
+    jump = (sqrt(full[2][-1, -1]), full[1]) if tail is not None and (s.given or full[0] > 0) else None
+    return errors, df, jump, links, (wide, together)
+
+
 def _at_once(s, model):
     """Standard errors from the whole model at once. The slopes then share information, and links says how."""
     v = np.linalg.inv(np.linalg.qr(np.column_stack([s.fixed[:, :2], s.hinges(model.joins), s.fixed[:, 2:]]))[1])
-    df, k = s.n - s.parameters - 2 * model.k, model.k
-    v = v @ v.T * model.sse / df
+    left, k = s.n - s.parameters - 2 * model.k, model.k
+    df = s.free if s.given else left
+    v = v @ v.T * (1.0 if s.given else model.sse / left)
     links = v[1:k + 2, 1:k + 2].cumsum(0).cumsum(1)
     return np.sqrt(np.diag(links)), df, links, np.sqrt(v[-1, -1]) if s.parameters > 2 else None
 
 
 def _errors(s, model):
-    """The standard errors of the slopes, their degrees of freedom, how they go together (None if they do not), and
-    the standard error of the jump with its degrees of freedom (None without an estimated jump)."""
-    on_years, leap = all(j % 1 == 0 for j in model.joins), s.parameters > 2
-    one = _apart(s, model) if not s.phi or on_years else None
-    whole = _at_once(s, model) if one is None or leap else None
+    """The standard errors of the slopes, their degrees of freedom, how they go together (None if they do not), the
+    standard error of the jump with its degrees of freedom (None without an estimated jump), and what estimates needs
+    for the intercepts where the lines were fitted together (None otherwise)."""
+    leap = s.parameters > 2
+    one = _joined(s, model) if s.dense or s.phi else (*_apart(s, model), None, None)
+    whole = _at_once(s, model) if leap else None
     jump = None
     if leap:
         # From the lines where one of them holds the jump. Where a joinpoint sits right beside the jump, no line does, and the error
         # comes from the whole model at once. NCI's program then divides by the degrees of freedom that it counts without the jump.
-        if one is not None and one[2] is not None:
+        if one[2] is not None:
             jump = one[2]
-        elif s.program:
-            jump = (whole[3] * np.sqrt(whole[1] / (s.n - 2 - 2 * model.k)), one[1] if one is not None and one[1] > 0 else whole[1])
+        elif s.program and not s.given:
+            jump = (whole[3] * np.sqrt(whole[1] / (s.n - 2 - 2 * model.k)), one[1] if one[1] > 0 else whole[1])
         else:
             jump = (whole[3], whole[1])
-    if one is not None and (not leap or s.program or (one[1] > 0 and np.isfinite(one[0]).all())):
-        return one[0], one[1], None, jump
-    return whole[0], whole[1], whole[2], jump
+    if not leap or s.program or (one[1] > 0 and np.isfinite(one[0]).all()):
+        return one[0], one[1], one[3], jump, one[4]
+    return whole[0], whole[1], whole[2], jump, None
 
 
 def describe(s, model, level=0.95, jump_level=None):
     """Change per year in each segment, with its interval. Returns the table of the segments, how the errors of their
     slopes go together (None if they do not), and what is known about the jump."""
-    se, df, links, leap = _errors(s, model)
+    se, df, links, leap, _ = _errors(s, model)
     slopes, per = np.cumsum(model.b[1:]), (lambda v: v) if s.linear else percent
     turns, limit = np.r_[s.x[0], s.at(list(model.joins)), s.x[-1]], stats.t.ppf((1 + level) / 2, df)
     # With a known ratio the model is in the new way of counting, and the heights go back to the old one
@@ -775,11 +900,16 @@ def estimates(s, model):
     lines for each segment, so do those of the intercepts, and the error of a change is the root of the summed squares
     of the errors of its two slopes, as in Joinpoint. covariance is that of a segment's intercept with its slope."""
     k, joins = model.k, s.at(list(model.joins))
-    se, df, links, _ = _errors(s, model)
+    se, df, links, _, lines = _errors(s, model)
     slopes, changes = np.cumsum(model.b[1:]), np.r_[np.nan, model.b[2:]]
     heights = model.b[0] - model.b[1] * s.mid - np.r_[0.0, np.cumsum(model.b[2:] * joins)]
     wide, change_se, together = np.full(k + 1, np.nan), np.full(k + 1, np.nan), np.full(k + 1, np.nan)
-    if links is None:
+    if lines is not None:
+        # Lines that were fitted together: the errors of two neighboring slopes go together, which the error of their difference takes in
+        wide, together = lines
+        with np.errstate(invalid="ignore"):
+            change_se[1:] = np.sqrt(se[1:] ** 2 + se[:-1] ** 2 - 2 * np.diag(links, -1))
+    elif links is None:
         # The same lines as for the slopes: one for each segment, with the jump in the segment that holds it unless it is left out
         edges, width = (-1, *model.joins, s.n), 2 if s.program else s.parameters
         for i, (a, b) in enumerate(zip(edges, edges[1:])):
@@ -799,7 +929,7 @@ def estimates(s, model):
         change_se[1:] = np.hypot(se[1:], se[:-1])
     else:
         r = np.linalg.inv(np.linalg.qr(np.column_stack([s.fixed[:, :2], s.hinges(model.joins), s.fixed[:, 2:]]))[1])
-        v = r @ r.T * model.sse / (len(s.z) - s.parameters - 2 * k)
+        v = r @ r.T * (1.0 if s.given else model.sse / (len(s.z) - s.parameters - 2 * k))
         for i in range(k + 1):
             level, slope = np.zeros(len(v)), np.zeros(len(v))
             level[0], level[1], level[2:2 + i], slope[1:2 + i] = 1, -s.mid, -joins[:i], 1
@@ -924,7 +1054,7 @@ class _Pair:
     """Two groups as one model: the same line for both, or lines that run side by side."""
 
     def __init__(self, a, b, parallel):
-        self.pair, self.n, self.x, self.finer, self.at = (a, b), a.n, a.x, a.finer, a.at
+        self.pair, self.n, self.x, self.finer, self.at, self.dense = (a, b), a.n, a.x, a.finer, a.at, a.dense or b.dense
         self.z, self.fixed = np.r_[a.z, b.z], np.vstack([a.fixed, b.fixed])
         if parallel:
             self.fixed = np.column_stack([self.fixed, np.r_[np.zeros(a.n), b.fixed[:, 0]]])
@@ -935,9 +1065,9 @@ class _Pair:
     def hinges(self, places):
         return np.vstack([s.hinges(places) for s in self.pair])
 
-    def rows(self, part):
-        here = np.arange(self.n)[part]
-        return np.r_[here, here + self.n]
+    def window(self, start, stop):
+        first, second = (s.window(start, stop) for s in self.pair)
+        return lambda values: np.concatenate([first(values[:self.n]), second(values[self.n:])])
 
 
 PAIR_LIMIT = 5e9  # how many sets of joinpoints times shuffles a comparison of two groups may take, which is a few minutes
@@ -991,7 +1121,7 @@ class Trends:
     estimates: pd.DataFrame = None    # group, segment, from, to, df, then intercept, slope and change, each with _se, _t and _p, and covariance
     tests: pd.DataFrame = None        # group, few, many, p, level, draws: the steps of the permutation test, if it chose
     choices: pd.DataFrame = None      # group, rule, joinpoints: what each rule would have chosen
-    checks: pd.DataFrame = None       # group, lag1, limit, flagged, joinpoints_if_correlated: do the errors carry over from year to year?
+    checks: pd.DataFrame = None       # group, lag1, limit, flagged, joinpoints_if_correlated: do the errors carry over from year to year? With a matrix also scatter, scatter_df and scatter_p
     level: float = 0.95               # the level of the intervals
     levels: dict = None               # the levels of the joinpoints, the averages and the jump, which can differ from level
 
@@ -1374,11 +1504,43 @@ def rates_from_counts(data, by=None, year="year", count="count", population="pop
     return pd.DataFrame(rows, columns=keys + ["rate", "se"])
 
 
+def _matrix_of(covariance, name, position, groups):
+    """The matrix of one group. covariance is one matrix when there is one group, a dict by the names of the groups, or a
+    list of matrices in the order of the groups."""
+    if covariance is None:
+        return None
+    if isinstance(covariance, dict):
+        if name not in covariance:
+            raise ValueError(f"covariance has no matrix for {name}. Its names are {', '.join(map(str, covariance))}.")
+        return np.array(covariance[name], float)
+    if isinstance(covariance, (list, tuple)) and len(covariance) and np.ndim(covariance[0]) == 2:
+        if position >= len(covariance):
+            raise ValueError(f"covariance has {len(covariance)} matrices, and {name} is group number {position + 1}.")
+        return np.array(covariance[position], float)
+    if groups > 1:
+        raise ValueError("With several groups, covariance is a dict with one matrix for the name of each group, or a list of matrices in the order of the groups.")
+    return np.array(covariance, float)
+
+
+def _cut(matrix, name, every, used):
+    """The part of a group's matrix that belongs to the years in use. The matrix has one row for every year of the group
+    that has a rate, in order of time, or only for the years in the fit."""
+    every, used = list(every), list(used)
+    if matrix is None or matrix.shape == (len(used), len(used)):
+        return matrix
+    if matrix.shape == (len(every), len(every)):
+        keep = [i for i, y in enumerate(every) if y in set(used)]
+        return matrix[np.ix_(keep, keep)]
+    raise ValueError(f"The matrix of {name} needs {len(every)} rows and {len(every)} columns, one for every year with a rate in order of time"
+                     + (f", or {len(used)} for the years in the fit" if len(used) != len(every) else "") + f". It has {' by '.join(map(str, matrix.shape))}.")
+
+
 def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), choose="wbic", most=None, least=2,
                recent=None, periods=(), alpha=0.05, seed=7160, scale="log", intervals="parametric", phi=0.0,
                jump=None, ratio=None, ratio_se=0.0, finer=0, worth=0.0, draws=None, ends=None, between=None,
                fewest=0, level=0.95, resamples=None, resample_seed=10000, stop_early=False, spacing=1.0,
-               joinpoint_level=None, average_level=None, jump_level=None, resample_seed_varies=False, jump_as=None):
+               joinpoint_level=None, average_level=None, jump_level=None, resample_seed_varies=False, jump_as=None,
+               covariance=None, errors_as=None, design_df=None):
     """Fits the trends of every group in a table and returns them as Trends.
 
     by         the column, or columns, that name the groups
@@ -1410,9 +1572,20 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
                of the residuals that the permutation test shuffles. Without it the jump counts everywhere, as the paper of
                the jump model describes (Chen and others 2020), so intervals and the permutation test can differ from the program's
     finer      how many places between two years a joinpoint can have. With 0 it is always on a year
+    covariance the variance-covariance matrix of the rates, for estimates from a survey whose years share sampled units. It
+               takes the place of the standard errors. Survey software gives it, such as the COV option of PROC SURVEYMEANS
+               in SAS, COVMEAN in SUDAAN, or vcov() of a svyby() result in R. Its rows and columns follow the years of the
+               group that have a rate, in order of time. Years in leave_out can be in it or not. With several groups it is a
+               dict with one matrix for the name of each group, or a list of matrices in the order of the groups. On the log
+               scale the errors of the logarithms follow by dividing every entry by its two rates, as in NCI's program
+    errors_as  "matrix" takes the standard errors of the results from the matrix as it is, which is right when the matrix is
+               the whole truth about the errors. Without it they are scaled by the scatter around the trend, as weighted
+               least squares does and as with standard errors. The choice of joinpoints and their intervals stay the same
+    design_df  with errors_as="matrix", the degrees of freedom of the survey design for the intervals and tests, usually
+               the number of sampled clusters minus the number of strata. Without it they come from the normal distribution
     A series that is too long for trying every set of joinpoints, such as ten years of months, is built from one
     joinpoint to the next instead, which finds the same joinpoints. The permutation test, resampled intervals, a jump
-    of unknown size and finer places still try every set, so a long series gets fewer joinpoints with them.
+    of unknown size, finer places and a matrix still try every set, so a long series gets fewer joinpoints with them.
     worth      the smallest change of the trend that is worth a joinpoint, such as 0.5 for half a percentage point a year
     draws      how often to shuffle or to resample. The usual numbers are 4,499 and 5,001, as in Joinpoint.
                resamples sets the second number on its own
@@ -1426,7 +1599,9 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
 
     Besides the segments, the result has the tables that Joinpoint shows on its other tabs: models for every number
     of joinpoints, estimates for the chosen model, tests for the steps of the permutation test, choices for what each
-    rule would have chosen, and checks for errors that carry over from year to year.
+    rule would have chosen, and checks for errors that carry over from year to year. With a matrix, checks also says how
+    the scatter around the trend compares with what the matrix says: scatter is 1 when they agree, and scatter_p is the
+    chance of a scatter at least this large if the matrix is right, from a chi-square test with scatter_df degrees of freedom.
     """
     rules = ("wbic", "bic", "bic3", "mbic", "data", "shuffle")
     if not isinstance(choose, (int, np.integer)) and choose not in rules:
@@ -1440,15 +1615,22 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
     own = {"joinpoints": joinpoint_level or level, "averages": average_level or level, "jump": jump_level or level}
     if not all(0 < v < 1 for v in own.values()):
         raise ValueError("Every level is between 0 and 1, such as 0.95.")
+    if covariance is not None and phi:
+        raise ValueError("A matrix already says how the errors go together, so it cannot be combined with phi.")
+    if errors_as not in (None, "matrix") or (errors_as and covariance is None):
+        raise ValueError('errors_as is "matrix", and it needs covariance.')
     leave_out, parts, names, carried = list(leave_out), [], _named(data, by), {}
     rule, fixed = dict(ends=ends or least, between=between or least), isinstance(choose, (int, np.integer))
     # A series too long for trying every set is built knot by knot, unless the permutation test or resampling has to fit it thousands of times
     quick = choose != "shuffle" and intervals != "resampled"
     recent = [recent] if isinstance(recent, (int, np.integer)) else list(recent or [])
     more = {"models": [], "estimates": [], "tests": [], "choices": [], "checks": []}
+    count = names[data[rate].notna()].nunique()
     for index, (name, rows) in enumerate(data[data[rate].notna()].groupby(names, sort=False)):
         rows = rows.sort_values(year)
         use = rows[~rows[year].isin(leave_out)]
+        whole = _matrix_of(covariance, name, index, count)
+        matrix = _cut(whole, name, rows[year], use[year])
         n, zero, twice = len(use), use.loc[use[rate] <= 0, year] if scale == "log" else (), use.loc[use[year].duplicated(), year]
         if len(twice):
             raise ValueError(f"{name} has two rows for {twice.iloc[0]}. Add the column that tells them apart to by.")
@@ -1460,7 +1642,7 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
             raise ValueError(f"{name} needs at least 2 years before {jump} and 2 from then on.")
 
         weighted = se in use and (use[se] > 0).all()
-        model = lambda phi: Series(use[year], use[rate], use[se] if weighted else None, scale, phi, jump, ratio, ratio_se, finer, spacing, jump_as)
+        model = lambda phi: Series(use[year], use[rate], use[se] if weighted else None, scale, phi, jump, ratio, ratio_se, finer, spacing, jump_as, matrix, errors_as, design_df)
         s = model(0.0 if phi == "estimate" else phi)
         room = max(0, min(room_for(n, **rule), (n - s.parameters - 1) // 3))
         limit = min(room, choose if fixed else usual_most(n) if most is None else most)
@@ -1493,7 +1675,8 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
             if parts_of[3]:
                 gap |= {"low": np.exp(parts_of[3]["low"]), "high": np.exp(parts_of[3]["high"]), "p": parts_of[3]["p"]}
         yearly = pd.DataFrame({
-            "year": rows[year], "rate": rows[rate], "se": rows[se] if se in rows else np.nan,
+            "year": rows[year], "rate": rows[rate],
+            "se": rows[se] if se in rows else np.nan if whole is None else np.sqrt(np.diag(whole)) if len(whole) == len(rows) else rows[year].map(dict(zip(use[year], np.sqrt(np.diag(matrix))))),
             "trend": trend_at(segments, rows[year], gap, linear), "left_out": rows[year].isin(leave_out),
         })
         parts.append((name, segments, averages, yearly, places, pd.DataFrame([gap] if gap else [], columns=["at", "first", "ratio", "low", "high", "p", "value", "value_se", "df", "ratio_se", "ratio_low", "ratio_high", "ratio_p"])))
@@ -1512,7 +1695,11 @@ def fit_trends(data, by=None, year="year", rate="rate", se="se", leave_out=(), c
             more["choices"].append(pd.DataFrame({"rule": list(others), "joinpoints": list(others.values())}).assign(group=name))
         rest = models[k].rest
         lag1 = float(rest[1:] @ rest[:-1] / (rest @ rest)) if models[k].sse > s.floor else 0.0
-        check = {"lag1": lag1, "limit": 2 / np.sqrt(size), "flagged": bool(lag1 > 2 / np.sqrt(size) and not s.phi), "joinpoints_if_correlated": np.nan}
+        check = {"lag1": lag1, "limit": 2 / np.sqrt(size), "flagged": bool(lag1 > 2 / np.sqrt(size) and not s.phi and not s.dense), "joinpoints_if_correlated": np.nan}
+        if s.dense:
+            # Is the scatter around the trend what the matrix says it should be? 1 means exactly that
+            left = size - s.parameters - 2 * k
+            check |= {"scatter": models[k].sse / left if left > 0 else np.nan, "scatter_df": left, "scatter_p": float(stats.chi2.sf(models[k].sse, left)) if left > 0 else np.nan}
         if check["flagged"] and not fixed and choose != "shuffle":
             again = model(carry_over(s, models[-1]))
             check["joinpoints_if_correlated"] = pick(again, search(again, limit, **rule, quick=quick), choose, fewest=low)[0]
@@ -1558,7 +1745,7 @@ def compare_averages(trends, first=None, second=None, level=None):
 
 
 def compare_groups(data, by, choose="wbic", most=None, least=2, ends=None, between=None, fewest=0, year="year", rate="rate", se="se",
-                   leave_out=(), scale="log", alpha=0.05, draws=4499, seed=7160, pairs=None, select_alpha=None, select_draws=None):
+                   leave_out=(), scale="log", alpha=0.05, draws=4499, seed=7160, pairs=None, select_alpha=None, select_draws=None, covariance=None):
     """Compares every pair of groups, or the pairs that you list: do both have the same trend, and are their trends parallel?
 
     As in Joinpoint, all models of a test have the same number of joinpoints, the largest of three: what each group gets
@@ -1572,20 +1759,24 @@ def compare_groups(data, by, choose="wbic", most=None, least=2, ends=None, betwe
     alpha and draws are the significance level and the number of permutations of the two tests. With choose="shuffle",
     the three numbers of joinpoints come from permutation tests of their own, whose overall level and number of
     permutations are select_alpha and select_draws. Without them, they are alpha and draws as well.
+    covariance is a dict or a list with the matrix of each group, as in fit_trends. The two groups of a pair still count as
+    independent of each other, as in Joinpoint.
     """
     names, rule, fixed, rows = _named(data, by), dict(ends=ends or least, between=between or least), isinstance(choose, (int, np.integer)), []
     groups = list(names.unique())
     for first, second in pairs or [(a, b) for i, a in enumerate(groups) for b in groups[i + 1:]]:
-        pair = []
+        pair, every = [], []
         for name in (first, second):
             mine = data[(names == name) & data[rate].notna() & ~data[year].isin(list(leave_out))].sort_values(year)
             if mine.empty:
                 raise ValueError(f"There is no group called {name}. The groups are {', '.join(groups)}.")
             pair.append(mine)
+            every.append(data.loc[(names == name) & data[rate].notna(), year].sort_values())
         shared = sorted(set(pair[0][year]) & set(pair[1][year]))
         pair = [mine[mine[year].isin(shared)] for mine in pair]
         weighted = all(se in mine and (mine[se] > 0).all() for mine in pair)
-        a, b = (Series(mine[year], mine[rate], mine[se] if weighted else None, scale) for mine in pair)
+        a, b = (Series(mine[year], mine[rate], mine[se] if weighted else None, scale, cov=_cut(_matrix_of(covariance, name, groups.index(name), len(groups)), name, years, mine[year]))
+                for mine, years, name in zip(pair, every, (first, second)))
         room = max(0, min(room_for(a.n, **rule), (a.n - 3) // 3))
         limit = min(room, choose if fixed else usual_most(a.n) if most is None else most)
         number = lambda s: pick(s, models := search(s, limit, **rule), choose, alpha if select_alpha is None else select_alpha, seed, select_draws or draws, min(fewest, models[-1].k), **rule)[0]
@@ -1598,24 +1789,28 @@ def compare_groups(data, by, choose="wbic", most=None, least=2, ends=None, betwe
 
 
 def compare_trends(data, by, first, second, joinpoints, year="year", rate="rate", se="se", leave_out=(), least=2,
-                   scale="log", phi=0.0, draws=4499, seed=7160, spacing=1.0):
+                   scale="log", phi=0.0, draws=4499, seed=7160, spacing=1.0, covariance=None):
     """Do two groups have the same trend? Returns a table with two tests, each with F and p.
 
     same      one line for both groups
     parallel  lines that run side by side, so that both rates change equally fast
     joinpoints is how many both groups get, such as the larger of the two numbers that fit_trends found.
     spacing   how far apart two neighboring points in time are, for phi, as in fit_trends.
+    covariance is a dict or a list with the matrix of each group, as in fit_trends.
     """
-    names, pair = _named(data, by), []
+    names, pair, every = _named(data, by), [], []
+    groups = list(names.unique())
     for name in (first, second):
         rows = data[(names == name) & data[rate].notna() & ~data[year].isin(list(leave_out))].sort_values(year)
         if rows.empty:
-            raise ValueError(f"There is no group called {name}. The groups are {', '.join(names.unique())}.")
+            raise ValueError(f"There is no group called {name}. The groups are {', '.join(groups)}.")
         pair.append(rows)
+        every.append(data.loc[(names == name) & data[rate].notna(), year].sort_values())
     shared = sorted(set(pair[0][year]) & set(pair[1][year]))
     pair = [rows[rows[year].isin(shared)] for rows in pair]
     weighted = all(se in rows and (rows[se] > 0).all() for rows in pair)
-    a, b = (Series(rows[year], rows[rate], rows[se] if weighted else None, scale, phi, spacing=spacing) for rows in pair)
+    a, b = (Series(rows[year], rows[rate], rows[se] if weighted else None, scale, phi, spacing=spacing, cov=_cut(_matrix_of(covariance, name, groups.index(name), len(groups)), name, years, rows[year]))
+            for rows, years, name in zip(pair, every, (first, second)))
     k = min(joinpoints, room_for(a.n, least, least))
     return pd.DataFrame([compare(a, b, test, k, least, least, draws, seed) for test in ("same", "parallel")])
 

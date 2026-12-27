@@ -88,7 +88,8 @@ def options():
         o["ranges"] = [[int(years[2]), int(years[-2])]]
         t = fit_trends(pd.DataFrame({"year": years, "rate": rates, **({} if errors is None else {"se": errors})}), periods=o["ranges"], ratio_se=o.get("spread", 0.0),
                        resample_seed=o.get("reseed", 10000), stop_early=o.get("early", False), joinpoint_level=o.get("levels", {}).get("places"), average_level=o.get("levels", {}).get("means"),
-                       jump_level=o.get("levels", {}).get("jump"), jump_as=o.get("jumpAs"), **{k: v for k, v in o.items() if k not in ("ranges", "spread", "reseed", "early", "levels", "jumpAs")})
+                       jump_level=o.get("levels", {}).get("jump"), jump_as=o.get("jumpAs"), covariance=o.get("cov"), errors_as=o.get("errorsAs"), design_df=o.get("designDf"),
+                       **{k: v for k, v in o.items() if k not in ("ranges", "spread", "reseed", "early", "levels", "jumpAs", "cov", "errorsAs", "designDf")})
         columns = ["from", "to", "apc", "low", "high", "p"]
         answer = {"segments": t.segments[columns].to_numpy().tolist(), "averages": t.averages[["from", "to", "aapc", "low", "high", "p"]].to_numpy().tolist(),
                   "places": t.joinpoints[["year", "low", "high"]].to_numpy().tolist(), "trend": t.yearly.trend.tolist(),
@@ -97,6 +98,9 @@ def options():
                   "tests": [] if t.tests is None or t.tests.empty else t.tests[["few", "many", "p", "level", "draws"]].to_numpy(float).tolist()}
         if o.get("jump") and not o.get("ratio"):
             answer["jump"] = t.jumps[JUMP].iloc[0].tolist()
+        if "cov" in o:
+            # How the scatter compares with the matrix, and one over the degrees of freedom of the intervals, which is 0 for the normal distribution
+            answer["matrix"] = [*t.checks[["scatter", "scatter_df", "scatter_p"]].iloc[0].astype(float), 1 / t.estimates.df.iloc[0]]
         made.append({"years": years.tolist(), "rates": rates.tolist(), "errors": None if errors is None else errors.tolist(), "options": o, "answer": answer})
 
     for i, (years, rates, errors) in enumerate(all_series[j] for j in range(0, len(all_series), 2)):
@@ -121,6 +125,22 @@ def options():
         add(years, bent, None, dict(o, jump=(2002 - 1985) / len(years) + 1e-9))
     # A straight line with noise, where the B-value rule stops each test early as not significant
     add(years, np.exp(3 + 0.01 * (years - 1985) + rng.normal(0, 0.02, len(years))).round(6), None, {"choose": "shuffle", "early": "bvalue"})
+    # Estimates from a survey whose years share sampled clusters, with their variance-covariance matrix: every year has an error of
+    # its own, neighboring years share part of it, all years share a little, and two random directions make the matrix a general one
+    rng = np.random.default_rng(11)
+    for i, o in enumerate(({}, {"errorsAs": "matrix"}, {"errorsAs": "matrix", "designDf": 28}, {"scale": "linear", "choose": "shuffle", "draws": 499}, {"jump": 0.5, "choose": "data"},
+                           {"jump": 0.45, "jumpAs": "program", "choose": 1}, {"jump": 0.6, "ratio": 0.95, "spread": 0.01}, {"intervals": "resampled", "resamples": 301}, {"finer": 1},
+                           {"ends": 2, "between": 1, "choose": 2}, {"errorsAs": "matrix", "jump": 0.5, "level": 0.9, "choose": 1}, {"choose": "bic3", "errorsAs": "matrix", "designDf": 40, "levels": {"means": 0.9}})):
+        n = 14 + i % 3
+        years, lag = 2005 + np.arange(n), abs(np.arange(n)[:, None] - np.arange(n))
+        level = np.exp(3 + 0.03 * np.arange(n) - 0.07 * np.clip(np.arange(n) - n // 2, 0, None) + (0.12 * (np.arange(n) >= n // 2) if "jump" in o else 0))
+        extra = rng.normal(0, 0.25, (n, 2))
+        together = 0.15 + 0.45 * 0.6 ** lag + 0.4 * (lag == 0) + extra @ extra.T
+        spread = level * rng.uniform(0.02, 0.05, n) / np.sqrt(np.diag(together))
+        cov = np.array([[float(f"{v:.10g}") for v in row] for row in np.outer(spread, spread) * together])
+        cov = np.triu(cov) + np.triu(cov, 1).T
+        rates = (level + np.linalg.cholesky(cov) @ rng.normal(0, 1, n)).round(5)
+        add(years, rates, np.sqrt(np.diag(cov)).round(6) if i % 2 else None, dict(o, cov=cov.tolist()))
     return made
 
 
@@ -131,6 +151,13 @@ def pairs():
     for k, phi in ((0, 0.0), (1, 0.0), (2, 0.1)):
         t = compare_trends(data, "sex", names[0], names[1], k, phi=phi, draws=499)
         made.append({"names": names[:2], "joinpoints": k, "phi": phi, "answer": {"joins": t.joinpoints.tolist(), "f": t.f.tolist(), "p": t.p.tolist()}})
+    # Both groups with a matrix: a quarter of every year's error is shared by all years of the group
+    shared, matrices = 0.25, {}
+    for name in names[:2]:
+        se = data.se[data.sex == name].to_numpy()
+        matrices[name] = np.outer(se, se) * (shared + (1 - shared) * np.eye(len(se)))
+    t = compare_trends(data, "sex", names[0], names[1], 1, draws=499, covariance=matrices)
+    made.append({"names": names[:2], "joinpoints": 1, "phi": 0.0, "shared": shared, "answer": {"joins": t.joinpoints.tolist(), "f": t.f.tolist(), "p": t.p.tolist()}})
     return made
 
 

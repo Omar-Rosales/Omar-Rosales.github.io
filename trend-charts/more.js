@@ -10,6 +10,8 @@ const none = v => v === undefined || v === null || !Number.isFinite(v);
 const exact = v => none(v) ? '' : String(+v.toPrecision(10));
 const short = (v, digits = 4) => none(v) ? '' : (v && (Math.abs(v) >= 1e5 || Math.abs(v) < 10 ** -digits) ? v.toExponential(2) : v.toFixed(digits)).replace(/-/g, '−');  // a true minus sign, as in the rest of the page
 const chance = p => none(p) ? '' : p < .001 ? '<0.001' : p.toFixed(p < .0995 ? 3 : 2);
+// A p in a sentence, and degrees of freedom that have no limit where the intervals come from the normal distribution
+const pSaid = p => p < .001 ? '< 0.001' : '= ' + chance(p), free = df => Number.isFinite(df) ? df : 'Inf';
 const sizeOf = r => r.series.years.length;
 
 // ---- for files ----
@@ -21,11 +23,11 @@ export const modelRows = results => [t.modelHeads, ...results.filter(r => r.fits
 }))];
 // One row for every segment of the chosen model, as on the Model Estimates tab of Joinpoint
 export const estimateRows = results => [t.estimateHeads, ...results.filter(r => r.estimates).flatMap(r => r.estimates.map(e =>
-  [r.name, e.segment, year(e.from), year(e.to), e.df, ...[e.intercept, e.slope, e.change ?? {}].flatMap(v => [exact(v.value), exact(v.se), exact(v.t), exact(v.p)]), exact(e.covariance)]))];
+  [r.name, e.segment, year(e.from), year(e.to), free(e.df), ...[e.intercept, e.slope, e.change ?? {}].flatMap(v => [exact(v.value), exact(v.se), exact(v.t), exact(v.p)]), exact(e.covariance)]))];
 // One row for every group with a jump whose size was estimated, as on the Jump Model tab of Joinpoint: the jump itself, which is the
 // logarithm of the ratio, and the ratio with its error and interval by the delta method
 export const jumpRows = results => [t.jumpHeads, ...results.filter(r => r.jump && !r.jump.known).map(({ name, jump: j }) =>
-  [name, exact(j.at), j.df, exact(j.value), exact(j.valueSe), exact(Math.log(j.low)), exact(Math.log(j.high)), exact(j.value / j.valueSe), exact(j.p), exact(j.ratio), exact(j.se), exact(j.ratioLow), exact(j.ratioHigh), exact((j.ratio - 1) / j.se), exact(j.ratioP)])];
+  [name, exact(j.at), free(j.df), exact(j.value), exact(j.valueSe), exact(Math.log(j.low)), exact(Math.log(j.high)), exact(j.value / j.valueSe), exact(j.p), exact(j.ratio), exact(j.se), exact(j.ratioLow), exact(j.ratioHigh), exact((j.ratio - 1) / j.se), exact(j.ratioP)])];
 // Two rows for every pair of groups, one for each test
 export const pairRows = found => [t.pairHeads, ...found.flatMap(({ a, b, tests, apart: [d] }) => tests.map(x =>
   [a.name, b.name, t.testNames[x.test], x.alone[0], x.alone[1], x.together, x.k, exact(x.f), exact(x.p), ...d ? [exact(d.difference), exact(d.low), exact(d.high), exact(d.p)] : ['', '', '', '']]))];
@@ -50,10 +52,12 @@ export function showMore(box, list, draws) {
       ...picks.length ? [make('p', {}, same ? t.rulesAgree(picks[0][1]) : t.everyRule(listed(picks.map(([rule, k]) => `${t.ruleNames[rule]} ${k}`))))] : [],
       ...r.tests?.length ? [make('p', {}, t.steps(r.tests.map(s => t.step(s.few, s.many, s.p < .001 ? '< 0.001' : '= ' + chance(s.p), +s.level.toPrecision(3), s.draws < draws ? s.draws.toLocaleString('en-US') : ''))))] : [],
       table(t.estimateColumns, r.estimates.map(e => ({ cells: [t.to(year(e.from), year(e.to)), withError(e.intercept), withError(e.slope), e.change ? withError(e.change) : ''] })), t.estimatesOf(r.name)),
-      ...r.jump && !r.jump.known ? [make('p', {}, t.jumpSaid(short(r.jump.value, 5), short(r.jump.valueSe, 5), chance(r.jump.p), short(r.jump.ratio), short(r.jump.se), short(r.jump.ratioLow), short(r.jump.ratioHigh), r.jump.df))] : []);
+      ...r.jump && !r.jump.known ? [make('p', {}, t.jumpSaid(short(r.jump.value, 5), short(r.jump.valueSe, 5), pSaid(r.jump.p), short(r.jump.ratio), short(r.jump.se), short(r.jump.ratioLow), short(r.jump.ratioHigh), r.jump.df))] : []);
   });
-  const flagged = list.filter(r => r.check?.flagged);
-  const notes = flagged.length ? flagged.map(r => t.carries(r.name, r.check.lag1.toFixed(2), r.k, r.check.other)) : list.some(r => r.check) ? [t.noCarry] : [];
+  // With a matrix, the question is whether the scatter around the trend is what the matrix says. Without one, it is whether the errors carry over.
+  const flagged = list.filter(r => r.check?.flagged), survey = list.filter(r => r.matrix && r.matrix.df > 0);
+  const notes = [...survey.map(r => t.scatterSaid(r.name, short(r.matrix.scatter, 2), pSaid(r.matrix.p), r.matrix.p < .05 ? 1 : r.matrix.p > .95 ? -1 : 0, r.matrix.given)),
+    ...flagged.length ? flagged.map(r => t.carries(r.name, r.check.lag1.toFixed(2), r.k, r.check.other)) : list.some(r => r.check && !r.matrix) ? [t.noCarry] : []];
   box.replaceChildren(...parts, ...notes.map(n => make('p', { className: 'check' }, n)));
 }
 
@@ -95,6 +99,9 @@ export function pythonCode(o, many) {
   if (o.level !== .95) add(only, 'level', o.level);
   for (const [kind, word] of [['places', 'joinpoint_level'], ['means', 'average_level'], ['jump', 'jump_level']]) if (o.levels?.[kind] !== undefined) add(only, word, o.levels[kind]);
   if (o.phi !== undefined) add(only, 'phi', o.phi === 'estimate' ? text('estimate') : o.phi);
+  // The matrices are part of the code, so that it runs as it stands. One group has one matrix, and several have one under each name.
+  const survey = o.matrices?.length ? o.matrices : null, rowsOf = (m, pad) => m.map(row => `${pad}[${row.map(v => String(+v.toPrecision(10))).join(', ')}],`);
+  if (survey) { add(shared, 'covariance', many > 1 ? 'matrices' : 'matrix'); if (o.errorsAs) { add(only, 'errors_as', text(o.errorsAs)); if (o.designDf) add(only, 'design_df', o.designDf); } }
   if (c && c.size !== 1 && (o.recent.length || o.phi !== undefined)) add(only, 'spacing', String(c.size));
   if (o.jump !== undefined) { add(only, 'jump', worded ? `${when([o.jump])}[0]` : String(o.jump)); if (o.ratio) { add(only, 'ratio', o.ratio); if (o.spread) add(only, 'ratio_se', o.spread); } else if (o.jumpAs) add(only, 'jump_as', text(o.jumpAs)); }
   if (o.finer) add(only, 'finer', o.finer);
@@ -102,6 +109,7 @@ export function pythonCode(o, many) {
   // A call with its arguments on as many lines as they need
   const call = (start, args) => { const lines = [start]; for (const a of args) { const next = lines.at(-1) + (lines.at(-1).endsWith('(') ? '' : ', ') + a; if (next.length > 96 && !lines.at(-1).endsWith('(')) { lines[lines.length - 1] += ','; lines.push(' '.repeat(start.length) + a); } else lines[lines.length - 1] = next; } return lines.join('\n') + ')'; };
   return [
+    ...survey ? ['import numpy as np'] : [],
     'import pandas as pd',
     `from trend_charts import ${many > 1 ? 'compare_averages, compare_groups, ' : ''}fit_trends${worded ? ', to_time' : ''}`,
     '',
@@ -109,6 +117,7 @@ export function pythonCode(o, many) {
     `rates = pd.read_csv("rates.csv")    # ${t.codeTable(worded ? 'period' : other ? 'time' : 'year')}`,
     ...!worded && c?.shift ? [`rates["${other ? 'time' : 'year'}"] = rates["${other ? 'time' : 'year'}"] + ${c.shift}    # ${t.codeShift}`] : [],
     ...worded ? [`when = lambda *names: list(to_time(names${steps.map(s => ', ' + s).join('')}))    # ${t.codeTime(year(o.first), num(o.first))}`, 'rates["time"] = when(*rates["period"])'] : [],
+    ...!survey ? [] : many > 1 ? [`# ${t.codeMatrix}`, 'matrices = {', ...survey.flatMap(([name, m]) => [`    ${JSON.stringify(name)}: np.array([`, ...rowsOf(m, '        '), '    ]),']), '}'] : [`# ${t.codeMatrix}`, 'matrix = np.array([', ...rowsOf(survey[0][1], '    '), '])'],
     call('trends = fit_trends(', ['rates', ...many > 1 ? ['by="group"'] : [], ...shared, ...only]),
     'print(trends.segments)',
     `print(trends.models)       # ${t.codeModels}`,
