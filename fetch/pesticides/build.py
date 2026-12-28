@@ -236,10 +236,15 @@ def compare(d, work):
         crops = [c for c in t.columns if c not in known and c not in ("STATE", "UNITS") and pd.to_numeric(t[c].replace("", np.nan), errors="coerce").notna().any()]
         total = t[crops].apply(lambda c: pd.to_numeric(c.replace("", np.nan), errors="coerce")).sum(axis=1)
         theirs = pd.DataFrame({"name": t[known[0]].str.strip(), "year": t[known[1]].str.strip().astype(int), "state": t[known[2]].str.strip().str.zfill(2), "theirs": total})
-        names = readable()
+        # The state tables write two names without the hyphen or the space of the county tables
+        names = {**readable(), "DIALLATE": "di-allate", "METHYLIODIDE": "methyl iodide"}
         theirs["name"] = theirs.name.str.upper().str.replace(r"\s+", " ", regex=True).map(lambda n: names.get(n, n))
         strange = sorted(set(theirs.name) - set(d.name.unique()))
-        theirs = theirs[theirs.name.isin(set(d.name.unique())) & (theirs.theirs > 0)].groupby(["name", "year", "state"]).theirs.sum()
+        # They also have the two sums of an ingredient and its isomer for every year, and the county tables only since 2013. Those years cannot be compared.
+        began = d[d.name.str.contains(" & ", regex=False)].groupby("name").year.min().to_dict()
+        early = theirs.name.isin(began) & (theirs.year < theirs.name.map(began).fillna(0))
+        print(f"    state totals of the sums that the county tables do not have yet: {int((early & (theirs.theirs > 0)).sum()):,}", flush=True)
+        theirs = theirs[theirs.name.isin(set(d.name.unique())) & (theirs.theirs > 0) & ~early].groupby(["name", "year", "state"]).theirs.sum()
         own = mine[kind][mine[kind] > 0].rename("mine")
         j = pd.concat([own, theirs], axis=1)
         both = j.dropna()
