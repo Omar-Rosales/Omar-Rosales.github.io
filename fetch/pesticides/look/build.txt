@@ -1,0 +1,47 @@
+    EPest.county.estimates.1992.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 301,806 rows, years [np.int64(1992)], 290 compounds, low empty 122,686, high empty 26
+    EPest.county.estimates.1993.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 296,142 rows, years [np.int64(1993)], 294 compounds, low empty 120,303, high empty 55
+    EPest.county.estimates.1994.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 307,830 rows, years [np.int64(1994)], 298 compounds, low empty 122,206, high empty 13
+    EPest.county.estimates.1995.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 323,230 rows, years [np.int64(1995)], 310 compounds, low empty 132,103, high empty 40
+    EPest.county.estimates.1996.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 334,467 rows, years [np.int64(1996)], 304 compounds, low empty 140,904, high empty 19
+    EPest.county.estimates.1997.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 340,426 rows, years [np.int64(1997)], 324 compounds, low empty 137,853, high empty 22
+    EPest.county.estimates.1998.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 323,239 rows, years [np.int64(1998)], 324 compounds, low empty 114,014, high empty 32
+    EPest.county.estimates.1999.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 327,794 rows, years [np.int64(1999)], 338 compounds, low empty 120,510, high empty 56
+    EPest.county.estimates.2000.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 334,102 rows, years [np.int64(2000)], 343 compounds, low empty 124,015, high empty 87
+    EPest.county.estimates.2001.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 332,702 rows, years [np.int64(2001)], 348 compounds, low empty 123,532, high empty 47
+    EPest.county.estimates.2002.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 337,607 rows, years [np.int64(2002)], 346 compounds, low empty 129,418, high empty 86
+    EPest.county.estimates.2003.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 336,615 rows, years [np.int64(2003)], 351 compounds, low empty 132,370, high empty 54
+    EPest.county.estimates.2004.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 350,874 rows, years [np.int64(2004)], 358 compounds, low empty 136,049, high empty 75
+    EPest.county.estimates.2005.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 338,288 rows, years [np.int64(2005)], 359 compounds, low empty 128,564, high empty 43
+    EPest.county.estimates.2006.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 346,582 rows, years [np.int64(2006)], 361 compounds, low empty 131,732, high empty 114
+    EPest.county.estimates.2007.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 334,841 rows, years [np.int64(2007)], 365 compounds, low empty 130,080, high empty 84
+    EPest.county.estimates.2008.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 350,694 rows, years [np.int64(2008)], 383 compounds, low empty 120,793, high empty 137
+    EPest.county.estimates.2009.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 370,402 rows, years [np.int64(2009)], 386 compounds, low empty 125,408, high empty 71
+    EPest.county.estimates.2010.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 372,993 rows, years [np.int64(2010)], 385 compounds, low empty 120,140, high empty 82
+    EPest.county.estimates.2011.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 370,198 rows, years [np.int64(2011)], 383 compounds, low empty 119,023, high empty 43
+    EPest.county.estimates.2012.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 369,394 rows, years [np.int64(2012)], 389 compounds, low empty 122,036, high empty 90
+    5e95c12282ce172707f2524e Estimated Annual Agricultural Pesticide Use for Counties of the Conterminous United States, 2013-17 (ver. 2.0, | [('EPest_county_estimates_2013_2017_v2.txt', 67766658), ('Version_history_2.0_county.txt', 2052), ('Metadata_EPest_county_estimates_2013_2017_v2.xml', 32784)]
+    EPest_county_estimates_2013_2017_v2.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 2,004,805 rows, years [np.int64(2013), np.int64(2014), np.int64(2015), np.int64(2016), np.int64(2017)], 448 compounds, low empty 641,662, high empty 0
+    6081a706d34e8564d686618e Preliminary estimated annual agricultural pesticide use for counties of the conterminous United States, 2018 | [('Metadata_EPest_county_estimates_2018.xml', 30404), ('EPest_county_estimates_2018.txt', 11939816)]
+    EPest_county_estimates_2018.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 349,441 rows, years [np.int64(2018)], 401 compounds, low empty 115,376, high empty 0
+    6081a924d34e8564d68661a1 Preliminary estimated annual agricultural pesticide use for counties of the conterminous United States, 2019 | [('Metadata_EPest_county_estimates_2019.xml', 30215), ('EPest_county_estimates_2019.txt', 3800946)]
+    EPest_county_estimates_2019.txt: columns ['COMPOUND', 'YEAR', 'STATE_FIPS_CODE', 'COUNTY_FIPS_CODE', 'EPEST_LOW_KG', 'EPEST_HIGH_KG'], 107,742 rows, years [np.int64(2019)], 69 compounds, low empty 30,864, high empty 0
+all years: 9,562,214 rows; high empty 1,276; low empty 3,441,641; low above high 119,696; below zero 0
+codes that are not counties of 2020 in the lower 48 states: 0 codes, 0 rows, 0 kg of 13,144,128,530: {}
+pesticides: 533 | written in more than one way: 0 []
+pesticides by year: {1992: 290, 1993: 294, 1994: 298, 1995: 310, 1996: 304, 1997: 324, 1998: 324, 1999: 338, 2000: 343, 2001: 348, 2002: 346, 2003: 351, 2004: 358, 2005: 359, 2006: 361, 2007: 365, 2008: 383, 2009: 386, 2010: 385, 2011: 383, 2012: 389, 2013: 402, 2014: 413, 2015: 405, 2016: 407, 2017: 408, 2018: 401, 2019: 69}
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/pesticides/site/pesticide-use/model/build.py", line 262, in <module>
+    main(*sys.argv[1:4])
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/pesticides/site/pesticide-use/model/build.py", line 161, in main
+    last = max(y for y, v in zip(years, head["high"]) if v)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: max() iterable argument is empty
+12M	out/data
+COMPOUND	YEAR	STATE_FIPS_CODE	COUNTY_FIPS_CODE	EPEST_LOW_KG	EPEST_HIGH_KG
+2,4-D	1992	01	001	233.3	913.8
+2,4-D	1992	01	003	2895.2	3821.3
+2,4-D	1992	01	005	1114.7	1836.2
+COMPOUND	YEAR	STATE_FIPS_CODE	COUNTY_FIPS_CODE	EPEST_LOW_KG	EPEST_HIGH_KG
+2,4-D	2012	01	001	2863.3	2874.9
+2,4-D	2012	01	003	2854.3	4116.9
+2,4-D	2012	01	005	556.9	749.4
