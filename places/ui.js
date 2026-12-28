@@ -29,23 +29,24 @@ export function tip(note, html, x, y) { if (!html) { note.hidden = true; return;
 export const leave = note => e => { clearTimeout(note.later); if (e.pointerType === 'mouse') tip(note, ''); else note.later = setTimeout(() => tip(note, ''), 4000); };
 
 // ---- the search box ----
-// items: [{ name, more, weight }]. code(text) gives [[place in items, text]] for a number that somebody types, and may take time.
+// items: [{ name, more, weight }]. code(text) gives [[place in items, text]] for a number that somebody types, and may take time. Without it, numbers are searched like names.
+// A page with two search boxes gives the second one a prefix of its own, so that the choices of the two lists have different ids.
 export class Finder {
-  constructor(input, list, { items, code, choose, now, none = W.noName }) {
-    Object.assign(this, { input, list, items, code, choose, now, none }); this.names = items.map(c => plain(`${c.name} ${c.more} ${c.also ?? ''}`).split(' ')); this.firsts = items.map(c => plain(c.name)); this.states = items.map(c => plain(c.also ?? '')); this.shown = []; this.active = -1;
+  constructor(input, list, { items, code, choose, now, none = W.noName, prefix = 'o' }) {
+    Object.assign(this, { input, list, items, code, choose, now, none, prefix }); this.names = items.map(c => plain(`${c.name} ${c.more} ${c.also ?? ''}`).split(' ')); this.firsts = items.map(c => plain(c.name)); this.states = items.map(c => plain(c.also ?? '')); this.shown = []; this.active = -1;
     input.oninput = () => this.suggest(); input.onkeydown = e => this.keys(e); input.onfocus = () => input.select(); input.onclick = () => { if (list.hidden) setTimeout(() => input.select()); }; input.onblur = () => { this.close(); input.value = now(); };
   }
   async search(text) {
-    const q = plain(text); if (!q) return []; if (/^\d{3,}$/.test(q)) return this.code(q);
+    const q = plain(text); if (!q) return []; if (this.code && /^\d{3,}$/.test(q)) return this.code(q);
     const words = q.split(' '), hits = []; this.names.forEach((parts, i) => { if (words.every(w => parts.some(p => p.startsWith(w)))) hits.push([words.length > 1 && this.states[i] && words.at(-1) === this.states[i] ? -1 : this.firsts[i] === q ? 0 : this.firsts[i].startsWith(q) ? 1 : this.firsts[i].startsWith(words[0]) ? 2 : 3, -this.items[i].weight, i]); });   // Jefferson CO means Colorado
     return hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 8).map(h => [h[2], this.items[h[2]].more]);
   }
   close() { this.list.hidden = true; this.input.setAttribute('aria-expanded', 'false'); this.input.removeAttribute('aria-activedescendant'); this.active = -1; }
-  mark(k) { this.active = k; [...this.list.children].forEach((o, i) => { o.setAttribute('aria-selected', i === k); if (i === k) o.scrollIntoView({ block: 'nearest' }); }); if (k >= 0) this.input.setAttribute('aria-activedescendant', `o${k}`); else this.input.removeAttribute('aria-activedescendant'); }
+  mark(k) { this.active = k; [...this.list.children].forEach((o, i) => { o.setAttribute('aria-selected', i === k); if (i === k) o.scrollIntoView({ block: 'nearest' }); }); if (k >= 0) this.input.setAttribute('aria-activedescendant', `${this.prefix}${k}`); else this.input.removeAttribute('aria-activedescendant'); }
   async suggest() {
     const text = this.input.value, found = await this.search(text).catch(() => []); if (this.input.value !== text) return; this.shown = found; this.list.innerHTML = '';
-    found.forEach(([i, more], k) => { const o = Object.assign(document.createElement('li'), { id: `o${k}` }); o.setAttribute('role', 'option'); o.append(this.items[i].name, Object.assign(document.createElement('span'), { textContent: more })); o.onpointerdown = e => { e.preventDefault(); this.pick(k); this.input.blur(); }; this.list.append(o); });
-    if (!found.length && plain(text).length > 1) { const o = document.createElement('li'); o.className = 'none'; o.textContent = /^\d+$/.test(plain(text)) ? plain(text).length < 5 ? W.digits : W.noCode : this.none; this.list.append(o); }
+    found.forEach(([i, more], k) => { const o = Object.assign(document.createElement('li'), { id: `${this.prefix}${k}` }); o.setAttribute('role', 'option'); o.append(this.items[i].name, Object.assign(document.createElement('span'), { textContent: more })); o.onpointerdown = e => { e.preventDefault(); this.pick(k); this.input.blur(); }; this.list.append(o); });
+    if (!found.length && plain(text).length > 1) { const o = document.createElement('li'); o.className = 'none'; o.textContent = this.code && /^\d+$/.test(plain(text)) ? plain(text).length < 5 ? W.digits : W.noCode : this.none; this.list.append(o); }
     this.list.hidden = !this.list.children.length; this.input.setAttribute('aria-expanded', String(!this.list.hidden)); this.mark(found.length ? 0 : -1);
   }
   pick(k) { const [i] = this.shown[k]; this.close(); this.choose(i); this.input.value = this.now(); }

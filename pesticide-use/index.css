@@ -1,0 +1,13 @@
+/* What the pesticide use finder adds to the shared styles */
+.heat { --strong: #7a4a00; } #line, #nation { min-height: 250px; }
+.sheet .measure input { width: 100%; height: 50px; padding: 0 14px; border: 1.5px solid #9aa6ba; border-radius: 12px; background: #fff; font: inherit; font-weight: 600; color: var(--ink); }
+.sheet .measure .soft { margin: 6px 0 0; font-size: .9rem; color: var(--soft); min-height: 1.3em; }
+#top { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; } #top li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; }
+#top button { justify-self: start; padding: 4px 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); text-align: left; text-decoration: underline; text-decoration-color: #2f6fed; text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
+#top button[aria-pressed="true"] { text-decoration-color: #b86e00; } #top span { font-variant-numeric: tabular-nums; color: var(--soft); } #top i { grid-column: 1 / -1; height: 8px; border-radius: 8px; background: #d9a441; min-width: 3px; } #top li.on i { background: #b86e00; }
+.picks { margin: 14px 0 4px; } .picks label { display: block; margin-bottom: 5px; font-weight: 600; } .picks input { width: 100%; height: 46px; padding: 0 12px; border: 1.5px solid #9aa6ba; border-radius: 10px; background: #fff; font: inherit; color: var(--ink); }
+#picked { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } #picked li { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px; border-radius: 20px; background: #e9edf5; font-weight: 600; font-size: .95rem; } #picked li:has(button) { padding-right: 2px; }
+#picked button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; font: inherit; font-size: 1.15rem; line-height: 1; color: var(--ink); cursor: pointer; } #picked button:hover { background: #d5dbe8; } #picksay { margin: 6px 0 0; font-size: .92rem; color: var(--soft); min-height: 1.3em; }
+.sheet .picklabel { margin: 4px 0 0; font-family: var(--display, inherit); font-size: 1.15rem; font-weight: 600; } .sheet .picklabel + .pick { margin-top: 8px; }
+.scalehead { margin: 12px 0 4px; font-size: .9rem; color: #c9d1de; }
+.adder .picks .pick { margin: 0; } .adder .picks .pick input { background-image: none; padding-left: 12px; height: 46px; }

@@ -1,0 +1,224 @@
+---
+pagetitle: "Pesticide use finder"
+description: "How much of each pesticide was applied to crops in every U.S. county of the lower 48 states, in each year from 1992 to 2019, from the estimates of the U.S. Geological Survey. Look up a county or attach pesticide use to your own list. The tool is free, and your data stays in your browser."
+image: ../assets/img/pesticide-use-card.png
+image-alt: "Map of the lower 48 states made of dots, colored by the glyphosate applied to crops in 2017. The Corn Belt, the lower Mississippi Valley and the Central Valley of California are bright, and the mountain West is dark."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat-waves/heat.css
+  - ../places/places.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="modulepreload" href="../places/page.js"><link rel="modulepreload" href="../places/list.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/chart.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="read.js"><link rel="modulepreload" href="match.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Pesticide use finder</h1>
+<p class="lede">How much of each pesticide was applied to crops in every county of the lower 48 states, in each year from 1992 to 2019, from the estimates of the U.S. Geological Survey. Look up a county and a pesticide, or <a href="#add">attach pesticide use to your own list</a> of places and years.</p>
+</div>
+<noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
+
+<div class="heat" id="heat">
+<section class="sheet" aria-labelledby="h-county">
+<h2 id="h-county"><label for="county">Find a county</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County name or ZIP code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
+<p class="picklabel"><label for="pesticide">Choose a pesticide</label></p>
+<div class="pick"><input id="pesticide" type="text" role="combobox" aria-expanded="false" aria-controls="pestoptions" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Name of a pesticide" value="Glyphosate"><ul id="pestoptions" role="listbox" aria-label="Pesticides" hidden></ul></div>
+<!-- The hidden text holds the room that the first answer takes, so the page does not jump when the numbers arrive. The page replaces it. -->
+<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true">In 2017, an estimated <b>199,000 to 206,000 kilograms</b> of glyphosate were applied to crops in Weld County. 63% of the other counties had less per square kilometer of land.</span></p>
+<p id="records"><span class="hold" aria-hidden="true">By the high estimate, that is 20 kilograms per square kilometer of land. The estimate for the lower 48 states was 127 million to 128 million kilograms.</span></p>
+<table class="weeks">
+<thead><tr id="spans"><td></td><th scope="col"><span class="hold" aria-hidden="true">1992</span></th><th scope="col"><span class="hold" aria-hidden="true">2019</span></th></tr></thead>
+<tbody id="numbers"><tr><th scope="row">Low estimate, kilograms</th><td><span class="hold" aria-hidden="true">6,290</span></td><td><span class="hold" aria-hidden="true">183,000</span></td></tr><tr><th scope="row">High estimate, kilograms</th><td><span class="hold" aria-hidden="true">7,860</span></td><td><span class="hold" aria-hidden="true">185,000</span></td></tr><tr><th scope="row">Per square kilometer of land</th><td><span class="hold" aria-hidden="true">0.76</span></td><td><span class="hold" aria-hidden="true">18</span></td></tr><tr><th scope="row">Share of counties with less</th><td><span class="hold" aria-hidden="true">55%</span></td><td><span class="hold" aria-hidden="true">61%</span></td></tr></tbody>
+</table>
+</section>
+
+<section class="country" aria-labelledby="h-map">
+<div class="maphead">
+<h2 id="h-map">Glyphosate, 2017</h2>
+</div>
+<div class="mapbox"><canvas id="country" role="img" aria-label="Map of the lower 48 states. Each dot has the color of the county under it, by the amount of the pesticide per square kilometer of land. The search boxes give the same numbers in words."></canvas><div class="tip" id="maptip" hidden></div></div>
+<p class="scalehead" aria-hidden="true">Kilograms per square kilometer of land</p>
+<div class="scale" id="scale" aria-hidden="true"><i></i><ol></ol></div>
+<p id="mapsay" role="status"></p>
+<div class="years"><button type="button" class="btn-line" id="play" aria-label="Play all years">Play</button>
+<div class="strip"><svg id="strip" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="year" min="0" max="27" value="25" step="1" aria-label="Year"><p aria-hidden="true"><span id="firstyear">1992</span><span id="lastyear">2019</span></p></div></div>
+</section>
+
+<section class="paper" aria-label="Charts of the county and the country">
+<div class="one">
+<h2 id="h-line">Glyphosate in the county</h2>
+<p class="soft" id="linesay"></p>
+<div class="plot"><div id="line" role="img" aria-label="The pesticide in the county in every year"></div><div class="tip" id="linetip" hidden></div></div>
+<p class="save"><button type="button" id="saveyears">Save the picture</button><button type="button" id="savenumbers">Save the numbers</button></p>
+</div>
+<div class="one">
+<h2 id="h-nation">Glyphosate in the lower 48 states</h2>
+<p class="soft">The sum of all counties, by the high estimate and by the low estimate.</p>
+<div class="plot"><div id="nation" role="img" aria-label="The pesticide in the lower 48 states in every year"></div><div class="tip" id="nationtip" hidden></div></div>
+<p class="save"><button type="button" id="savenation">Save the picture</button></p>
+</div>
+<div class="one">
+<h2 id="h-top">The most used pesticides in the county</h2>
+<p class="soft" id="topsay"></p>
+<ol id="top"></ol>
+<p class="save"><button type="button" id="savetop">Save the list</button></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">What the numbers mean</h2>
+<p>The amounts are kilograms of active ingredient, which is the chemical that acts on the pest and not the weight of the product that contains it.</p>
+<p>They cover what was applied to crops. Use in homes and gardens, on lawns and roadsides and in forests is not included.</p>
+<p>The U.S. Geological Survey gives a low and a high estimate. They differ where the farms of a district were surveyed and none of them reported the pesticide on a crop. The low estimate takes that as no use, and the high estimate fills it in from the districts nearby.</p>
+<p>A share of 80% means that 80% of the other counties had less of the pesticide per square kilometer of land in that year.</p>
+<p>The U.S. Geological Survey made the estimates for regions and watersheds. A single county in a single year is an approximation.</p>
+</section>
+</div>
+</div></header>
+
+<section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
+<div class="say">
+<h2 id="h-add">Add it to your own data</h2>
+<p>If you have patients, participants or study sites with a place and a year, paste the list here. Every row receives the estimated use of the pesticides that you choose, in the county of that place.</p>
+<p>The place can be a county, a census tract of 2000, 2010 or 2020, a block group or a ZIP code. The page detects which one it is. A census tract or a ZIP code receives the numbers of its county, because the estimates stop at the county.</p>
+<p>Your list stays in this browser, and the page requests only the files of the pesticides that you choose.</p>
+</div>
+<div class="work">
+<p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
+<textarea id="list" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="id, county_fips, year&#10;1, 08123, 2012"></textarea>
+<p class="open"><button type="button" class="second" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><span id="opened"></span></p>
+<p id="listsay" role="status"></p>
+<div class="picks">
+<label for="pick">Pesticides to add</label>
+<div class="pick"><input id="pick" type="text" role="combobox" aria-expanded="false" aria-controls="pickoptions" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Add another pesticide by name"><ul id="pickoptions" role="listbox" aria-label="Pesticides to add" hidden></ul></div>
+<ul id="picked" aria-label="Chosen pesticides"></ul>
+<p id="picksay" role="status"></p>
+</div>
+<div id="columns" hidden>
+<div class="fields">
+<p><label for="place">Place</label><select id="place"></select></p>
+<p id="kindbox" hidden><label for="kind">The codes are</label><select id="kind"></select></p>
+<p><label for="when">Year</label><select id="when"></select></p>
+<p id="onebox" hidden><label for="one">Year for every row</label><select id="one"></select></p>
+<p><label for="window">Take the use</label><select id="window"><option value="same">of the same year</option><option value="1">of the year before</option><option value="3">of the 3 years before, averaged</option><option value="5">of the 5 years before, averaged</option><option value="10">of the 10 years before, averaged</option></select></p>
+</div>
+<p><button type="button" class="go" id="go">Add the pesticide use</button></p>
+</div>
+<div id="result" hidden>
+<h3 id="resultsay" role="status"></h3>
+<p id="nearsay" hidden></p>
+<div class="scroll"><table id="preview"><thead></thead><tbody></tbody></table></div>
+<p id="more"></p>
+<p><button type="button" class="go" id="take">Download the file</button></p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p><button type="button" class="second" id="copy">Copy this text</button></p>
+</div>
+</div>
+</div></section>
+<script type="module" src="page.js"></script>
+```
+
+## Download the data {#download}
+
+Every zip file has one table for each year, a list of all pesticides with the years that have estimates, a data dictionary that explains every column, and a read-me.
+
+```{=html}
+<ul class="files" id="files">
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pesticides/pesticide-use-1992-2001.zip" data-file="pesticide-use-1992-2001">All pesticides by county, 1992 to 2001</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pesticides/pesticide-use-2002-2011.zip" data-file="pesticide-use-2002-2011">All pesticides by county, 2002 to 2011</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pesticides/pesticide-use-2012-2019.zip" data-file="pesticide-use-2012-2019">All pesticides by county, 2012 to 2019</a> <span></span></li>
+</ul>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+```
+
+## How it works
+
+1. **The estimates** come from the Pesticide National Synthesis Project of the U.S. Geological Survey (USGS). The project takes surveys of farm operations, which report the use of each pesticide on each crop for districts of several counties, and combines them with the acres of each crop that were harvested. The result is a rate of use for every pesticide and crop in a district, which is applied to the harvested acres of each county. USGS calls the method EPest and [describes it in detail](https://water.usgs.gov/nawqa/pnsp/usage/maps/about.php).
+2. **The two estimates** treat gaps in the surveys differently. Where a district was surveyed and no farm reported a pesticide on a crop, the low estimate takes that as no use. The high estimate takes it as missing and uses the rates of neighboring districts. For California, USGS takes the amounts from the use reports that the state requires, so the two estimates are equal there.
+3. **This page changes no amount.** It reads the tables of all 28 years, gives every county its code of 2020, writes the names of the pesticides in lower case, and joins 6 pesticides that the tables list under two names.
+4. **Per square kilometer.** To compare counties of different size, the page divides the high estimate by the land area of the county. This step is mine and not part of the USGS estimates.
+5. **The share of counties with less** compares a county with the other 3,107 counties of the lower 48 states in the same year.
+
+## How it was checked
+
+- **Every row was read.** The USGS tables of the 28 years have 9,562,214 rows. After the rows in which both estimates are zero were left out and the two names of one ingredient were joined, 9,455,682 rows remain, for 527 pesticides. Every county code in the tables matched one of the 3,108 counties of 2020.
+- **State totals.** USGS publishes the same estimates a second time as totals for each state. The county amounts here were added up by state and compared with them, for 215,836 totals of a pesticide in a state and year. 98.18% of the totals agree within 1 kilogram or 0.1%, and 99.52% within 1%. Added over all of them, the two sources differ by 0.0003%.
+- **What that comparison shows.** It confirms that every table was read completely and that no amount was lost, doubled or moved to another state. It does not test the estimates themselves. USGS compared its estimates with state totals of the U.S. Department of Agriculture for selected crops and found that most did not differ significantly. It also cautions that the estimate of a single county is [more uncertain than that of a district](https://doi.org/10.3133/sir20135009).
+- **Names.** All 533 names in the tables were read one by one. Five pairs differ only in spelling and never have an amount in the same year. A sixth pair, IBA and indolyl-butyric acid, is one ingredient that USGS lists under a single name in its state totals. These 6 pairs were joined.
+- **Code.** The web page and the Python version are tested against each other every time the site is updated.
+
+## What it cannot tell you
+
+- **The exposure of a person.** The amount applied in a county does not say where in the county it was applied, in which month, or how much of it reached the people who live there. A census tract or a ZIP code receives the numbers of its whole county.
+- **Differences between neighboring counties.** The rates come from districts of several counties, so two neighboring counties with the same crops receive the same rate. USGS made the estimates for regions and watersheds and does not recommend a detailed reading of single counties.
+- **Use outside of crops.** Pesticides used in homes and gardens, on lawns and roadsides, in forests or against mosquitoes are not included.
+- **Seed treatments since 2015.** From 2015 on, the surveys that USGS uses no longer include pesticides that are applied to seed. Pesticides that are mostly used that way fall in that year without a real change in use. The high estimate of imidacloprid for the lower 48 states is 1.05 million kilograms in 2014 and 468,000 in 2015.
+- **The years 2018 and 2019.** USGS calls them preliminary. The table of 2019 has 69 pesticides, where the years before it have between 289 and 410. USGS has announced final estimates for 2018 to 2022 for March 2027.
+- **A year without an estimate.** A pesticide that has no estimate in a year was not estimated, which is different from no use. The page then shows no point for that year, and a list receives an empty cell.
+- **Low estimates above high ones.** In 1.31% of the rows, the low estimate of USGS is larger than the high one, in half of them by 9% or less. The page shows both as they were published.
+- **Sums of two pesticides.** From 2013 on, the tables contain metolachlor and dimethenamid a second time, each added to its isomer. These two entries can be looked up, and the list of the most used pesticides leaves them out so that nothing is counted twice.
+- **State rules.** The estimates do not take into account that a state has restricted a pesticide.
+- **Land and cropland.** The amount per square kilometer refers to all land of the county. A county with few fields has a low value even if those fields are treated heavily.
+- **Alaska, Hawaii and Puerto Rico.** USGS makes the estimates for the lower 48 states only.
+
+## I can fit this to your study {#adapt}
+
+The page gives the amounts by county, as USGS publishes them. I can prepare them differently for your study in the following ways.
+
+- **Groups of pesticides.** The sum of a class, such as all organophosphates or all triazines, by county and year.
+- **Other areas.** Watersheds, health districts or the service area of a hospital.
+- **Finer data for California.** The use reports of California give the amounts for sections of about one square mile and by date, which allows estimates near an address.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Pesticide%20use%20finder) with a brief description of your study. Please leave patient data out of the message.
+
+## The same thing in Python
+
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [pesticide_use.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/pesticide-use/pesticide_use.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
+
+```python
+import pandas as pd
+from pesticide_use import add_pesticides
+
+cases = pd.read_csv("cases.csv", dtype={"county_fips": str})
+
+# The year of each diagnosis
+cases = add_pesticides(cases, place="county_fips", year="diagnosis_year", pesticides=["Glyphosate", "Atrazine"])
+
+# The 5 years before each diagnosis, averaged
+cases = add_pesticides(cases, place="county_fips", year="diagnosis_year", pesticides=["Glyphosate"], years_before=5)
+```
+
+It downloads the files of the pesticides that you name, and nothing about your table leaves your computer.
+
+## Data and credit
+
+- Pesticide use: county estimates of the Pesticide National Synthesis Project, U.S. Geological Survey, for [1992 to 2012](https://water.usgs.gov/nawqa/pnsp/usage/maps/county-level/), for [2013 to 2017](https://doi.org/10.5066/P9F2SRYH), and the preliminary estimates for [2018](https://doi.org/10.5066/P920L09S) and [2019](https://doi.org/10.5066/P9EDTHQL). The method is described by [Thelin and Stone](https://doi.org/10.3133/sir20135009). Public domain.
+- State totals for the check: [estimated use by state and crop group, 1992 to 2019](https://doi.org/10.5066/P900FZ6Y), U.S. Geological Survey.
+- Land area and county names: Gazetteer files and redistricting files of the 2020 census, U.S. Census Bureau.
+
+This is an independent project. None of these groups made or reviewed it.
+
+## Cite this tool {#cite}
+
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the U.S. Geological Survey as the source of the estimates, as listed under [Data and credit](#data-and-credit).
+
+The estimates of USGS are in the public domain. You may use, modify and share the tables that I compiled from them under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both require attribution.
+
+```{=html}
+<div class="citing" data-title="Pesticide use finder" data-path="pesticide-use/" data-year="2026" data-key="rosales-pesticide-use">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Pesticide use finder. 2026. https://omar-rosales.github.io/pesticide-use/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the pesticide use finder used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```
