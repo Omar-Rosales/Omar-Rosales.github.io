@@ -1,0 +1,36 @@
+{2000: {'tract': 65174, 'county': 3141, 'state': 51}, 2010: {'tract': 72531, 'county': 3143, 'state': 51}, 2020: {'tract': 83848, 'county': 3143, 'state': 51, 'zip': 33499}}
+the picture: (6000, 13000) first square at (10.005, -169.994995) steps (0.01, 0.01) without a value 0.0%, at or below zero 52.880%
+   blocks outside the picture: 199 with 8,381 people
+   blocks outside the picture: 211 with 10,591 people
+   blocks outside the picture: 197 with 10,843 people
+1998 average over all people 12.70, blocks that took the squares around them 0, people without a value 10,843, highest block 28.4, lowest 0.00, 7 s
+1999 average over all people 12.59, blocks that took the squares around them 0, people without a value 10,843, highest block 32.1, lowest 0.00, 15 s
+   monitors 1999 {'PM25 Annual 1997': 1205, 'PM25 Annual 2024': 1203, 'PM25 Annual 2006': 1202, 'PM25 Annual 2012': 1202} {'No Events': 4124, 'Events Included': 236, 'Concurred Events Excluded': 228, 'Events Excluded': 224} {'N': 3530, 'Y': 1282}
+2000 average over all people 12.72, blocks that took the squares around them 0, people without a value 10,843, highest block 24.6, lowest 0.00, 22 s
+2001 average over all people 12.34, blocks that took the squares around them 0, people without a value 10,843, highest block 27.1, lowest 0.00, 29 s
+2002 average over all people 12.16, blocks that took the squares around them 0, people without a value 10,843, highest block 26.1, lowest 0.00, 36 s
+2003 average over all people 11.76, blocks that took the squares around them 0, people without a value 10,843, highest block 24.4, lowest 0.00, 44 s
+2004 average over all people 11.38, blocks that took the squares around them 0, people without a value 10,843, highest block 39.0, lowest 0.00, 52 s
+2005 average over all people 12.06, blocks that took the squares around them 0, people without a value 10,843, highest block 26.4, lowest 0.00, 59 s
+2006 average over all people 11.00, blocks that took the squares around them 0, people without a value 10,843, highest block 21.0, lowest 0.00, 68 s
+2007 average over all people 11.27, blocks that took the squares around them 0, people without a value 10,843, highest block 38.0, lowest 0.00, 75 s
+2008 average over all people 10.30, blocks that took the squares around them 0, people without a value 10,843, highest block 27.3, lowest 0.00, 84 s
+2009 average over all people 9.45, blocks that took the squares around them 0, people without a value 10,843, highest block 22.9, lowest 0.00, 92 s
+2010 average over all people 9.45, blocks that took the squares around them 0, people without a value 10,843, highest block 17.5, lowest 0.00, 101 s
+2011 average over all people 9.63, blocks that took the squares around them 0, people without a value 10,843, highest block 18.2, lowest 0.00, 109 s
+2012 average over all people 8.88, blocks that took the squares around them 0, people without a value 10,843, highest block 37.5, lowest 0.00, 117 s
+   monitors 2012 {'PM25 Annual 1997': 1306, 'PM25 Annual 2024': 1301, 'PM25 Annual 2006': 1300, 'PM25 Annual 2012': 1298} {'No Events': 4192, 'Events Included': 496, 'Concurred Events Excluded': 265, 'Events Excluded': 252} {'Y': 3693, 'N': 1512}
+2013 average over all people 8.57, blocks that took the squares around them 0, people without a value 10,843, highest block 29.8, lowest 0.00, 125 s
+2014 average over all people 8.56, blocks that took the squares around them 0, people without a value 10,843, highest block 17.3, lowest 0.00, 133 s
+2015 average over all people 8.39, blocks that took the squares around them 0, people without a value 10,843, highest block 26.3, lowest 0.00, 141 s
+2016 average over all people 7.65, blocks that took the squares around them 0, people without a value 10,843, highest block 15.9, lowest 0.00, 149 s
+2017 average over all people 8.04, blocks that took the squares around them 0, people without a value 10,843, highest block 20.6, lowest 0.00, 157 s
+2018 average over all people 8.08, blocks that took the squares around them 0, people without a value 10,843, highest block 25.3, lowest 0.00, 166 s
+2019 average over all people 7.21, blocks that took the squares around them 0, people without a value 10,843, highest block 16.0, lowest 0.00, 173 s
+2020 average over all people 7.90, blocks that took the squares around them 0, people without a value 10,843, highest block 71.3, lowest 0.00, 181 s
+2021 average over all people 8.20, blocks that took the squares around them 0, people without a value 10,843, highest block 47.9, lowest 0.00, 187 s
+2022 average over all people 7.38, blocks that took the squares around them 0, people without a value 10,843, highest block 23.6, lowest 0.00, 195 s
+2023 average over all people 8.80, blocks that took the squares around them 0, people without a value 10,843, highest block 22.2, lowest 0.00, 201 s
+2024 average over all people 7.63, blocks that took the squares around them 0, people without a value 10,843, highest block 23.3, lowest 0.00, 208 s
+   monitors 2024 {'PM25 Annual 1997': 1741, 'PM25 Annual 2006': 1733, 'PM25 Annual 2024': 1729, 'PM25 Annual 2012': 1727} {'No Events': 5596, 'Events Included': 624, 'Concurred Events Excluded': 366, 'Events Excluded': 344} {'Y': 5448, 'N': 1482}
+done 213 s
