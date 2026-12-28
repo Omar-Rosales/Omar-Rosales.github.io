@@ -210,7 +210,9 @@ def main(work, page, downloads=None):
     # ---- 5. the check: the counties of a state, summed, against the state tables that USGS publishes ----
     checks = compare(d, work)
     above = int((d.low > d.high).sum())
-    book = {"first": FIRST, "last": LAST, "preliminary": PRELIMINARY, "k": TOP, "counties": len(counties), "read": int(read), "zero": zero, "rows": int(len(d)), "low_above": above, "low_above_share": round(above / len(d) * 100, 2), "joined": int(sum(len(p["usgs"]) > 1 for p in listing)),
+    larger = d[(d.low > d.high) & (d.high > 0)]
+    excess = int(round(float((larger.low / larger.high).median() - 1) * 100)) if len(larger) else 0       # in half of these rows, the low estimate is larger by this many percent or less
+    book = {"first": FIRST, "last": LAST, "preliminary": PRELIMINARY, "k": TOP, "counties": len(counties), "read": int(read), "zero": zero, "rows": int(len(d)), "low_above": above, "low_above_share": round(above / len(d) * 100, 2), "low_above_median": excess, "joined": int(sum(len(p["usgs"]) > 1 for p in listing)),
             "pesticides": [{k: v for k, v in p.items() if k != "usgs"} for p in listing], "by_year": [int(n_by_year[y]) for y in years], "checks": checks}
     page.mkdir(parents=True, exist_ok=True)
     (page / "index.json").write_text(json.dumps(book, separators=(",", ":"), ensure_ascii=False))
