@@ -5,7 +5,7 @@ mkdir -p look out
 pip install --quiet numpy pandas
 git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/Omar-Rosales/Omar-Rosales.github.io.git site
 (cd site && git sparse-checkout set places)
-mkdir -p site/pesticide-use/model && cp build.py site/pesticide-use/model/build.py
+mkdir -p site/pesticide-use/model && cp build.py names.tsv site/pesticide-use/model/
 python site/pesticide-use/model/build.py "$RUNNER_TEMP/usgs" "$RUNNER_TEMP/page" "$RUNNER_TEMP/downloads" 2>&1 | tee look/build.txt
 rm -rf out && mkdir -p out && cp -r "$RUNNER_TEMP/page" out/data
 ls -la "$RUNNER_TEMP/downloads" | tee -a look/build.txt
