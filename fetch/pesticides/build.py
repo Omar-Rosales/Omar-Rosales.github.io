@@ -4,9 +4,8 @@
 
 The numbers are the county estimates of the Pesticide National Synthesis Project of the U.S. Geological Survey (EPest-low and
 EPest-high, in kilograms of active ingredient). They are in the public domain. This script changes no amount. It puts the 28
-years into one table, gives every county its code of 2020, writes the names in lower case, joins five pesticides that the tables
-of different years spell in two ways (names.tsv), adds the land area of the county, and writes the small files that the page
-reads. It also compares the sums of the counties with the state tables that USGS publishes separately.
+years into one table, gives every county its code of 2020, writes the names in lower case, joins six pesticides that the tables
+list under two names (names.tsv), adds the land area of the county, and writes the small files that the page reads. It also compares the sums of the counties with the state tables that USGS publishes separately.
 """
 import json
 import os
@@ -97,7 +96,10 @@ def cap(name):
 
 
 def readable():
-    """names.tsv: every name as USGS writes it, in capitals, with the way this site writes it. Two spellings of one pesticide lead to one name."""
+    """names.tsv: every name as USGS writes it, in capitals, with the way this site writes it. Two names of one pesticide lead to one name.
+
+    Five pairs differ only in spelling and never have an amount in the same year. The sixth, IBA and indolyl-butyric acid, is one ingredient,
+    and the state tables of USGS have it under IBA alone."""
     lines = (Path(__file__).parent / "names.tsv").read_text(encoding="utf-8").splitlines()[1:]
     return dict(line.split("\t") for line in lines if line.strip())
 
@@ -276,7 +278,7 @@ def share(out, d, names, land, listing, years, page):
     know = ["One row is one pesticide in one county in one year. The amounts are kilograms of active ingredient applied to crops, as estimated by the U.S. Geological Survey (EPest).",
             "The two estimates differ where the farms of a crop district were surveyed and none of them reported the pesticide on a crop. The low estimate takes that as no use. The high estimate takes it as missing and uses the rates of neighboring districts.",
             "The amounts are exactly those that USGS published. In about 1 of every 80 rows the low estimate is larger than the high one, usually by a small amount, and those rows are kept as they are.",
-            "The names are written in lower case here, and five pesticides that the tables of different years spell in two ways are joined under one name. pesticides.csv lists every name as USGS writes it.",
+            "The names are written in lower case here, and six pesticides that the tables list under two names are joined under one name. pesticides.csv lists every name as USGS writes it.",
             "Two entries, metolachlor & metolachlor-S and dimethenamid & dimethenamid-P, repeat the amounts of their two parts from 2013 on. Do not add them to the parts.",
             "A county without a row had no estimated use of that pesticide in that year. A pesticide without any row in a year was not estimated in that year, which is different from no use. The file pesticides.csv lists the years of every pesticide.",
             "From 2015 on, seed treatments are not included, so pesticides that are mostly applied to seed drop in that year without a real change in use.",
