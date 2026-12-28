@@ -1,4 +1,4 @@
-"""Adds five area-level exposures to a table of places and dates in one step, with the same numbers as the exposure linker.
+"""Adds six area-level exposures to a table of places and dates in one step, with the same numbers as the exposure linker.
 
     import pandas as pd
     from link_exposures import add_exposures
@@ -6,9 +6,9 @@
     cases = pd.read_csv("cases.csv", dtype={"tract": str})
     cases = add_exposures(cases, place="tract", date="diagnosis_date")
 
-Every row gets heat, wildfire smoke, light at night, the deprivation index and the drive to the closest cancer center.
-Each measure is worked out by the Python file of its own tool, so save these five files in the same folder as this one:
-heat_by_tract.py, smoke_days.py, light_at_night.py, deprivation.py and drive_times.py. They are on
+Every row gets heat, wildfire smoke, fine particles (PM2.5), light at night, the deprivation index and the drive to the closest
+cancer center. Each measure is worked out by the Python file of its own tool, so save these six files in the same folder as this one:
+heat_by_tract.py, smoke_days.py, air_pollution.py, light_at_night.py, deprivation.py and drive_times.py. They are on
 https://omar-rosales.github.io/tools.html#code. How it was made: https://omar-rosales.github.io/exposures/
 Please cite: Rosales O. Exposure linker. 2026. https://omar-rosales.github.io/exposures/
 
@@ -17,7 +17,7 @@ Copyright (c) 2026 Omar Rosales. MIT License, https://github.com/Omar-Rosales/om
 import pandas as pd
 
 SITE = "https://omar-rosales.github.io/"
-PARTS = ("heat", "smoke", "light", "readi", "drive")
+PARTS = ("heat", "smoke", "air", "light", "readi", "drive")
 # Two columns of the heat tool have names that would be unclear beside the columns of the other tools
 RENAME = {"days": "heat_days", "summer_days": "heat_summer_days"}
 
@@ -28,9 +28,9 @@ def add_exposures(df, place, date, days=365, annual="before", light_record="long
     place         the column with the codes: census tracts of 2000, 2010 or 2020, block groups or ZIP codes
     date          the column with the dates, such as 2015-07-04, 7/4/2015 or 04JUL2015
     days          how many days before the date the daily measures (heat and smoke) cover. The period ends on the day before the date
-    annual        "before" takes the yearly measures (light, deprivation, cancer centers) from the year before the date, "same" from its year
+    annual        "before" takes the yearly measures (fine particles, light, deprivation, cancer centers) from the year before the date, "same" from its year
     light_record  "long" for the record from 1992 to 2025, which gives ranks only, or "light" for the measured record from 2012 to 2024
-    parts         the measures to add, any of "heat", "smoke", "light", "readi" and "drive"
+    parts         the measures to add, any of "heat", "smoke", "air", "light", "readi" and "drive"
     kind          "tract", "block_group" or "zip". It is worked out from the codes if you leave it out
     census        2000, 2010 or 2020. It is worked out from the codes if you leave it out
     source        a folder with a copy of the website's files, for computers without internet
@@ -58,6 +58,9 @@ def add_exposures(df, place, date, days=365, annual="before", light_record="long
         elif part == "smoke":
             import smoke_days
             got = smoke_days.add_smoke(helper, place, "_x_day", window=(1, days), **same)
+        elif part == "air":
+            import air_pollution
+            got = air_pollution.add_pm25(helper, place, "_x_day", years_before=0 if annual == "same" else 1, **same)
         elif part == "light":
             import light_at_night
             got = light_at_night.add_light(helper, place, "_x_day", years_before=0 if annual == "same" else 1, record=light_record, **same)

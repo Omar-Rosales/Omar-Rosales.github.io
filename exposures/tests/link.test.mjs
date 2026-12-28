@@ -10,6 +10,7 @@ import { readDate } from '../../heat-waves/list.js';
 import { TractHeat } from '../../heat-waves/tracts/data.js';
 import { addHeat } from '../../heat-waves/tracts/match.js';
 import { addSmoke } from '../../smoke-days/match.js';
+import { addParticles } from '../../air-pollution/match.js';
 import { addLight } from '../../light-at-night/match.js';
 import { addDrive } from '../../drive-times/match.js';
 import { Store as ReadiStore } from '../../deprivation-index/data.js';
@@ -21,10 +22,10 @@ import * as say from '../words.js';
 await loadRegions(); acsCode.set(RENAMED);
 const heat = new TractHeat(new URL('../../heat-waves/tracts/tests/data/', import.meta.url), get); await heat.start();
 const place = async folder => { const store = storeOf(`${folder}/data/`); return { store, book: await store.json('index.json'), counts: await store.pack('counties.gz') }; };
-const smoke = await place('smoke-days'), light = await place('light-at-night'), drive = await place('drive-times');
+const smoke = await place('smoke-days'), air = await place('air-pollution'), light = await place('light-at-night'), drive = await place('drive-times');
 const readiStore = new ReadiStore(new URL('../../deprivation-index/data/', import.meta.url), get), readiBook = await readiStore.index();
 const load = async y => ({ list: await readiStore.areas('tract', readiBook.census[y]), ...await readiStore.release('tract', y) });
-const sources = { heat: async () => heat, smoke: async () => smoke, light: async () => light, drive: async () => drive, readi: async () => ({ book: readiBook, load }) };
+const sources = { heat: async () => heat, smoke: async () => smoke, air: async () => air, light: async () => light, drive: async () => drive, readi: async () => ({ book: readiBook, load }) };
 
 // Places of the two counties of Vermont that the heat tool's own tests have files for
 const LIST = { 2020: ['50013020100', '50013020200', '50009950100', '50009950200', '50009950500', '50013020100', '50013999999', 'abc'], 2010: ['50013020100', '50013020200', '50009950100', '50009950200', '50009950300'], zip: ['05458', '05486', '05905', '05846', '05463', '00001'] };
@@ -41,6 +42,7 @@ for (const way of ['2020', '2010', 'zip']) for (const [days, annual] of [[365, '
     let rows = rowsOf(way); for (const r of rows) if (!r.note) { r.to = r.day - 1; r.day -= days; }
     await addHeat({ rows, way, rule: 'fixed', level: 5, shortest: 2, heat, toTracts }); check('heat', rows);
     rows = rowsOf(way); await addSmoke({ rows, way, span: [1, days], ...smoke, toTracts }); check('smoke', rows);
+    rows = rowsOf(way); await addParticles({ rows, way, choice: annual === 'same' ? 'same' : '1', ...air, old }); check('air', rows);
     rows = rowsOf(way); await addLight({ rows, way, choice: annual === 'same' ? 'same' : '1', record: 'long', ...light, old }); check('light', rows);
     rows = rowsOf(way); await addDrive({ rows, way, rule: annual === 'same' ? 'same' : 'before', ...drive, old }); check('drive', rows);
     rows = rowsOf(way); const census = way === 'zip' ? 2020 : +way, tracts = way === 'zip' ? await toTracts(rows, way) : null;
@@ -54,7 +56,7 @@ test('the numbers of one row, written out', async () => {
   const [r] = await run('2020'), names = columns(PARTS).map(c => c[0]), value = name => r.cells[names.indexOf(name)];
   // Grand Isle County, Vermont, for March 10, 2015: the 365 days before it, and the year 2014
   assert.equal(value('tract_2020'), '50013020100'); assert.equal(value('heat_days'), '365'); assert.equal(value('heat_summer_days'), '153');
-  assert.equal(value('smoke_from'), '2014-03-10'); assert.equal(value('smoke_to'), '2015-03-09'); assert.equal(value('light_years'), '2014'); assert.equal(String(value('centers_of')), '2014');
+  assert.equal(value('smoke_from'), '2014-03-10'); assert.equal(value('smoke_to'), '2015-03-09'); assert.equal(value('light_years'), '2014'); assert.equal(value('pm25_years'), '2014'); assert.equal(value('pm25'), '6.99'); assert.equal(String(value('pm25_quintile')), '1'); assert.equal(String(value('centers_of')), '2014');
   // Codes of the 2020 census exist in the survey from 2016-2020 on, so an earlier date gets that period, and the note says so
   assert.equal(value('readi_years'), '2016-2020'); assert.equal(value('readi_note'), 'nearest years with this code');
   const [older] = await run('2010'), at = name => older.cells[names.indexOf(name)]; assert.equal(at('readi_years'), '2010-2014'); assert.equal(at('readi_note'), '');
@@ -66,9 +68,9 @@ test('a row that only some tools can answer keeps the answers it has, and says w
   const day = readDate('2011-02-01'), rows = [{ code: '50013020100', day, year: 2011 }, { code: '50013999999', day: readDate('2016-05-05'), year: 2016 }, { note: 'code', text: 'abc' }];
   await link({ rows, way: '2020', sources, toTracts, old, notes: W.notes });
   const names = columns(PARTS).map(c => c[0]), value = (r, name) => r.cells[names.indexOf(name)];
-  // Smoke starts in 2011, so the 365 days before February 2011 have no smoke, but heat, light, the index and the drive are there
-  assert.equal(value(rows[0], 'smoke_note'), W.notes.range); assert.equal(value(rows[0], 'smoke_days'), ''); assert.equal(value(rows[0], 'heat_days'), '365'); assert.notEqual(value(rows[0], 'light_rank'), ''); assert.notEqual(value(rows[0], 'drive_minutes'), '');
-  assert.equal(rows[0].filled, 4); assert.equal(rows[1].cells, undefined); assert.equal(rows[1].note, 'code'); assert.equal(rows[2].cells, undefined); assert.equal(rows[2].note, 'code');
+  // Smoke starts in 2011, so the 365 days before February 2011 have no smoke, but heat, fine particles, light, the index and the drive are there
+  assert.equal(value(rows[0], 'smoke_note'), W.notes.range); assert.equal(value(rows[0], 'smoke_days'), ''); assert.equal(value(rows[0], 'heat_days'), '365'); assert.notEqual(value(rows[0], 'light_rank'), ''); assert.notEqual(value(rows[0], 'pm25'), ''); assert.equal(value(rows[0], 'pm25_years'), '2010'); assert.notEqual(value(rows[0], 'drive_minutes'), '');
+  assert.equal(rows[0].filled, 5); assert.equal(rows[1].cells, undefined); assert.equal(rows[1].note, 'code'); assert.equal(rows[2].cells, undefined); assert.equal(rows[2].note, 'code');
 });
 
 test('only the parts that are asked for are worked out, in the order of the list', async () => {
@@ -95,7 +97,7 @@ test('no two columns share a name, and every column is in the data dictionary', 
 
 test('the sentence for the methods section names the settings', () => {
   const text = say.methods({ way: '2020', parts: PARTS, days: 365, annual: 'before', record: 'long' });
-  for (const piece of ['365 days before', 'year before', 'heat index', 'Hazard Mapping System', 'ReADI', 'cancer center', 'omar-rosales.github.io/exposures']) assert.ok(text.includes(piece), piece);
+  for (const piece of ['365 days before', 'year before', 'heat index', 'Hazard Mapping System', 'SatPM2.5 V6.GL.03', 'ReADI', 'cancer center', 'omar-rosales.github.io/exposures']) assert.ok(text.includes(piece), piece);
   assert.ok(!say.methods({ way: 'zip', parts: ['smoke'], days: 30, annual: 'same', record: 'long' }).includes('heat index'));
 });
 

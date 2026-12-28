@@ -13,9 +13,9 @@ import { readMe } from '../../assets/download.js';
 import { countyTable, DICTIONARY, ODBL } from '../county.js';
 
 const place = async folder => { const store = storeOf(`${folder}/data/`); return { store, book: await store.json('index.json'), counts: await store.pack('counties.gz') }; };
-const heat = new HeatStore(new URL('../../heat-waves/data/', import.meta.url), get), smoke = await place('smoke-days'), light = await place('light-at-night'), drive = await place('drive-times');
+const heat = new HeatStore(new URL('../../heat-waves/data/', import.meta.url), get), smoke = await place('smoke-days'), air = await place('air-pollution'), light = await place('light-at-night'), drive = await place('drive-times');
 const readiStore = new ReadiStore(new URL('../../deprivation-index/data/', import.meta.url), get), readi = { book: await readiStore.index(), store: readiStore }, list = await counties();
-const table = await countyTable({ heat, smoke, light, drive, readi, counties: list }), head = table.rows[0], col = name => head.indexOf(name), body = table.rows.slice(1), years = table.last - table.first + 1;
+const table = await countyTable({ heat, smoke, air, light, drive, readi, counties: list }), head = table.rows[0], col = name => head.indexOf(name), body = table.rows.slice(1), years = table.last - table.first + 1;
 const row = (fips, year) => body[list.ids.indexOf(fips) * years + year - table.first], value = (r, name) => r[col(name)];
 
 test('one row for every county and year, in the order of the dictionary', () => {
@@ -34,6 +34,12 @@ test('smoke counted from the daily files equals the yearly numbers of the smoke 
   const { medium, heavy, any } = smoke.counts.layers; let n = 0;
   list.ids.forEach(fips => { const k = smoke.counts.find(fips); if (k < 0) return; for (let y = smoke.book.first; y <= smoke.book.last; y++) { const r = row(fips, y); assert.deepEqual([value(r, 'smoke_days'), value(r, 'heavy_smoke_days'), value(r, 'any_smoke_days')], [medium.at(k, y), heavy.at(k, y), any.at(k, y)].map(String), `${fips} ${y}`); n++; } });
   assert.ok(n > 48000, String(n)); assert.equal(value(row('08031', 2010), 'smoke_days'), ''); assert.equal(value(row('08031', 2020), 'smoke_days_known'), '366');
+});
+
+test('fine particles equal the file of the air pollution finder for every county and year', () => {
+  const pm = air.counts.layers.pm; let n = 0;
+  list.ids.forEach(fips => { const k = air.counts.find(fips); if (k < 0) return; for (let y = air.book.first; y <= air.book.last; y++) { const v = pm.at(k, y), r = row(fips, y); assert.deepEqual([value(r, 'pm25'), value(r, 'pm25_rank')], v === null ? ['', ''] : [v.toFixed(2), rank(v, air.book.steps[y - air.book.first]).toFixed(1)], `${fips} ${y}`); n++; } });
+  assert.ok(n > 78000, String(n)); assert.equal(value(row('08031', 2020), 'pm25'), '8.90'); assert.equal(value(row('08031', 2020), 'pm25_rank'), '81.8'); assert.equal(value(row('08031', 1999), 'pm25'), ''); assert.equal(value(row('08031', 2025), 'pm25'), ''); assert.equal(value(row('02185', 2020), 'pm25'), '');
 });
 
 test('light, the deprivation index and the drive equal the files of their tools', async () => {

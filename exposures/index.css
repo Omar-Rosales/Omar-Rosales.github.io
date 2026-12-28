@@ -4,7 +4,9 @@
 .five li { display: grid; gap: 4px; align-content: start; padding: 16px 18px 0 0; }
 .five a { color: #fff; font-family: var(--display); font-weight: 600; font-size: 1.18rem; text-decoration-color: var(--bright); text-decoration-thickness: 2px; text-underline-offset: 4px; } .five a:hover { color: var(--bright); }
 .five span { font-size: .93rem; line-height: 1.4; color: #c3cbd9; }
+.five.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .parts { margin: 18px 0 4px; padding: 0; border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; } .parts legend { padding: 0; margin-bottom: 2px; font-weight: 600; font-size: 1rem; }
 .work .parts .tick { margin-top: 0; }
-@media (max-width: 860px) { .five { grid-template-columns: repeat(2, minmax(0, 1fr)); } .five li { padding-bottom: 4px; } }
+@media (max-width: 1100px) { .five.six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .five.six li { padding-bottom: 4px; } }
+@media (max-width: 860px) { .five, .five.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } .five li { padding-bottom: 4px; } }
 @media (max-width: 480px) { .parts { grid-template-columns: minmax(0, 1fr); } }

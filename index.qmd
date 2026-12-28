@@ -154,7 +154,7 @@ include-in-header:
 </div>
 <div>
 <h3>Link several exposures in one step</h3>
-<p>Heat, wildfire smoke, light at night, deprivation and drive time to a cancer center for one list of places and dates, returned as a single file.</p>
+<p>Heat, wildfire smoke, fine particles, light at night, deprivation and drive time to a cancer center for one list of places and dates, returned as a single file.</p>
 <p class="links"><a class="more" href="exposures/index.html">Open the exposure linker</a></p>
 </div>
 <div>

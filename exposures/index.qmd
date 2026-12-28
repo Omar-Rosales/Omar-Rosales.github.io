@@ -1,8 +1,8 @@
 ---
 pagetitle: "Exposure linker"
-description: "Paste one list of census tracts or ZIP codes with dates to add heat, wildfire smoke, light at night, neighborhood deprivation and drive time to cancer care in a single step. The tool is free, and your data stays in your browser."
+description: "Paste one list of census tracts or ZIP codes with dates to add heat, wildfire smoke, fine particles, light at night, neighborhood deprivation and drive time to cancer care in a single step. The tool is free, and your data stays in your browser."
 image: ../assets/img/exposures-card.png
-image-alt: "Exposure linker, with one row of a list and the five measures that the tool adds to it."
+image-alt: "Exposure linker, with one row of a list and the six measures that the tool adds to it."
 html-math-method: plain
 html-table-processing: none
 css:
@@ -19,11 +19,12 @@ include-in-header:
 <header class="quarto-title-block band sea toolband linkband"><div class="wrap">
 <div class="toolhead">
 <h1>Exposure linker</h1>
-<p class="lede">Paste one list of places and dates to add heat, wildfire smoke, light at night, neighborhood deprivation and drive time to cancer care in a single step.</p>
+<p class="lede">Paste one list of places and dates to add heat, wildfire smoke, fine particles, light at night, neighborhood deprivation and drive time to cancer care in a single step.</p>
 </div>
-<ul class="five" aria-label="The five measures">
+<ul class="five six" aria-label="The six measures">
 <li><a href="../heat-waves/tracts/index.html">Heat</a><span>Hot days and heat waves by census tract</span></li>
 <li><a href="../smoke-days/index.html">Wildfire smoke</a><span>Smoke days from NOAA’s daily plumes</span></li>
+<li><a href="../air-pollution/index.html">Fine particles</a><span>PM2.5 in the air where people live</span></li>
 <li><a href="../light-at-night/index.html">Light at night</a><span>Brightness where people live</span></li>
 <li><a href="../deprivation-index/index.html">Deprivation</a><span>The ReADI index for every five-year period</span></li>
 <li><a href="../drive-times/index.html">Drive time</a><span>Minutes to the closest cancer center</span></li>
@@ -51,6 +52,7 @@ include-in-header:
 <fieldset class="parts"><legend>Measures to add</legend>
 <p class="tick"><label><input type="checkbox" id="p-heat" checked> Heat</label></p>
 <p class="tick"><label><input type="checkbox" id="p-smoke" checked> Wildfire smoke</label></p>
+<p class="tick"><label><input type="checkbox" id="p-air" checked> Fine particles</label></p>
 <p class="tick"><label><input type="checkbox" id="p-light" checked> Light at night</label></p>
 <p class="tick"><label><input type="checkbox" id="p-readi" checked> Deprivation index</label></p>
 <p class="tick"><label><input type="checkbox" id="p-drive" checked> Drive to a cancer center</label></p>
@@ -79,7 +81,7 @@ include-in-header:
 
 ## Download the county file {#download}
 
-For studies at the county level, one table holds every measure for every county and year since 1979. The page assembles it in your browser from the current files of the five tools, so it is always up to date. The zip file has the data, a data dictionary that explains every column, and a read-me.
+For studies at the county level, one table holds every measure for every county and year since 1979. The page assembles it in your browser from the current files of the six tools, so it is always up to date. The zip file has the data, a data dictionary that explains every column, and a read-me.
 
 ```{=html}
 <p class="save"><button type="button" id="whole">Download the county table</button><span class="soft" id="wholesay" role="status">Zip file, about 3 MB</span></p>
@@ -91,7 +93,7 @@ For studies at the county level, one table holds every measure for every county 
 Each measure follows the method of its own tool. The linker only decides which days and years to request, so that every measure describes the time before the date of the record.
 
 - **Heat and wildfire smoke** are daily measures. They are summarized over the 30, 90 or 365 days that end on the day before the date. Heat has numbers from May to September only, and the column `heat_summer_days` reports how many days of the period fall in those months.
-- **Light at night, the deprivation index and the cancer centers** are yearly measures. By default they come from the year before the date, so that the exposure precedes the event. The deprivation index covers the five years that end with that year, and the cancer centers are those designated by December 31 of that year.
+- **Fine particles, light at night, the deprivation index and the cancer centers** are yearly measures. By default they come from the year before the date, so that the exposure precedes the event. The deprivation index covers the five years that end with that year, and the cancer centers are those designated by December 31 of that year.
 - **Hot days and heat waves** use the default definition of the heat wave finder, which is the hottest 5% of days by a limit that stays the same every year, and at least 2 hot days in a row for a heat wave.
 
 For other definitions, such as a different heat limit, a window around the date or an average of several years of light, use the tool of that measure, which offers every option.
@@ -102,6 +104,7 @@ For other definitions, such as a different heat limit, a window around the date 
 |---|---|---|---|
 | [Heat](../heat-waves/tracts/index.qmd) | 1980 to 2025 | Lower 48 states and D.C. | Daymet and gridMET |
 | [Wildfire smoke](../smoke-days/index.qmd) | 2011 to now | 50 states and D.C. | NOAA Hazard Mapping System |
+| [Fine particles](../air-pollution/index.qmd) | 2000 to 2024 | 50 states and D.C. | SatPM2.5 |
 | [Light at night](../light-at-night/index.qmd) | 1992 to 2025 | 50 states and D.C. | VIIRS and Harmonized Nighttime Lights |
 | [Deprivation index](../deprivation-index/index.qmd) | 2005–2009 to 2020–2024 | 50 states and D.C. | American Community Survey |
 | [Drive to a cancer center](../drive-times/index.qmd) | 1985 to now | 50 states and D.C. | NIH RePORTER and OpenStreetMap |
@@ -113,6 +116,7 @@ A row outside the years or the places of a measure keeps the other measures, and
 - For every measure, the linker returns exactly what the tool of that measure returns for the same rows. Automated tests compare them column by column for census tracts of 2010 and 2020 and for ZIP codes, with three settings of the windows.
 - The page and the Python version agree on more than 400 rows and 17,000 cells for tracts, block groups and ZIP codes.
 - In the county table, heat equals the table of the heat wave finder for more than 140,000 county summers, and the smoke counted from the daily files equals the yearly totals of the smoke day finder for more than 48,000 county years.
+- Fine particles in the county table equal the file of the air pollution finder for more than 78,000 county years.
 - Light at night, the deprivation index and the drive time in the county table equal the files of their tools for the counties and years that the tests sample.
 
 The validation of each measure against independent sources is described on the page of its tool and on the [Quality page](../checks.qmd).
@@ -123,7 +127,7 @@ The validation of each measure against independent sources is described on the p
 - **The place has to be the residence at the time.** A list with current addresses assigns today’s neighborhood to an earlier date.
 - **Census tract codes limit the deprivation index.** The survey reports codes of the 2020 census from the period 2016–2020 on and codes of the 2010 census through 2015–2019. A record outside those years takes the nearest period, and `readi_note` reports it.
 - **A ZIP code is coarser than a tract.** Heat, smoke and the deprivation index of a ZIP code are those of the census tract where most of its residents live.
-- **The measures are not adjusted for one another.** Heat, smoke and light are correlated with deprivation and with distance to care, which matters when several of them enter the same model.
+- **The measures are not adjusted for one another.** Heat, smoke, fine particles and light are correlated with deprivation and with distance to care, which matters when several of them enter the same model.
 
 ## I can fit this to your study {#adapt}
 
@@ -131,13 +135,13 @@ The page applies one window to every row. For a study, I can adapt it in the fol
 
 - **Windows that follow your design.** Trimesters of a pregnancy, the years between diagnosis and death, or lags that differ by measure.
 - **Residential histories.** Exposure accumulated over several addresses, weighted by the time at each.
-- **Other measures.** Any area-level variable that can be linked by census tract and date, such as air pollution or rurality.
+- **Other measures.** Any area-level variable that can be linked by census tract and date, such as rurality or green space.
 
 [Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Exposure%20linker) with a brief description of your study. Please leave patient data out of the message.
 
 ## The same thing in Python
 
-The Python version calls the Python file of each tool and joins the columns. Save it in one folder with `heat_by_tract.py`, `smoke_days.py`, `light_at_night.py`, `deprivation.py` and `drive_times.py`, which are listed under [Python code](../tools.qmd#code).
+The Python version calls the Python file of each tool and joins the columns. Save it in one folder with `heat_by_tract.py`, `smoke_days.py`, `air_pollution.py`, `light_at_night.py`, `deprivation.py` and `drive_times.py`, which are listed under [Python code](../tools.qmd#code).
 
 ```python
 import pandas as pd
