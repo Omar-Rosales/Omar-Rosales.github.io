@@ -25,7 +25,10 @@
 67766658 EPest_county_estimates_2013_2017_v2.txt
 11939816 EPest_county_estimates_2018.txt
 3800946 EPest_county_estimates_2019.txt
+11963286 HighEstimate_AgPestUsebyCropGroup92to19.txt
+10326498 LowEstimate_AgPestUsebyCropGroup92to19.txt
 141524 counties-2020.zip
 14049 item-5e95c12282ce172707f2524e.json
 15730 item-6081a706d34e8564d686618e.json
 15653 item-6081a924d34e8564d68661a1.json
+20612 item-6081ae7cd34e8564d6866222.json
