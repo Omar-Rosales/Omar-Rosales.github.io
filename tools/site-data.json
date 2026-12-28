@@ -17,6 +17,7 @@
     "heat-waves",
     "heat-waves/tracts",
     "smoke-days",
+    "air-pollution",
     "light-at-night",
     "deprivation-index",
     "drive-times",
@@ -82,6 +83,23 @@
         "environmental epidemiology"
       ],
       "temporalCoverage": "2011/..",
+      "spatialCoverage": "United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "air-pollution": {
+      "name": "Fine particles (PM2.5) by U.S. county, census tract and ZIP code, every year and month since 2000",
+      "description": "The concentration of fine particles in the air where people live, for every county, census tract and ZIP code of the 50 states and D.C., in every year and every month from 2000 to 2024, with the rank of each place among all Americans. The tracts come in the borders of 2000, 2010 and 2020. The concentrations are estimates from satellites, an atmospheric model and ground monitors (SatPM2.5 V6.GL.03, Washington University in St. Louis), averaged over the people of every census block. Each zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": [
+        "PM2.5",
+        "fine particulate matter",
+        "air pollution",
+        "air quality",
+        "counties",
+        "census tracts",
+        "ZIP codes",
+        "environmental epidemiology"
+      ],
+      "temporalCoverage": "2000/2024",
       "spatialCoverage": "United States",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },

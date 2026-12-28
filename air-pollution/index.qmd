@@ -20,7 +20,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Air pollution finder</h1>
-<p class="lede">Fine particles in the air, known as PM2.5, where people live, for every year since 2000. Look up a county, or <a href="#add">attach PM2.5 to your own list</a> of places and years.</p>
+<p class="lede">Fine particles in the air, known as PM2.5, where people live, for every county, census tract and ZIP code in each year and month since 2000. Look up a county, or <a href="#add">attach PM2.5 to your own list</a> of places and years.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -160,7 +160,7 @@ Every zip file has the data, a data dictionary that explains every column, and a
 - **Differences inside a city.** The squares are about 1 km wide, but the authors caution that the estimates do not fully resolve differences at that scale. A busy road or a single plant does not appear.
 - **Local sources.** Valleys that fill with wood smoke, dusty places and volcanic smog are underestimated. In its 16 years of complete records, the monitor in Fairbanks, Alaska, averaged 14.7 micrograms where the estimates average 8.2. The monitor in Oakridge, Oregon, averaged 11.4 over 25 years where the estimates average 6.9, and a monitor on the Kona coast of Hawaii averaged 9.0 over 15 years where the estimates average 5.6.
 - **Wildfires.** Near large fires the estimates can be far off in either direction. In 2020 the estimate for Willits, California, was 27.6 micrograms where the monitor measured 12.4, and for Mammoth Lakes it was 19.2 where the monitor measured 33.0. For days of smoke, use the [smoke day finder](../smoke-days/index.qmd).
-- **The years 1998 and 1999.** The record includes them, and this page leaves them out. The national monitor network started in 1999, so the estimates of 1998 cannot be compared with any monitor. In that year the authors' average for California is 29% lower than in the three years after it. In 1999 the estimates were 1.0 microgram below the monitors on average, twice the gap of any later year.
+- **The years 1998 and 1999.** The record includes them, and this page leaves them out. The national monitor network started in 1999, so the estimates of 1998 cannot be compared with any monitor. In that year the authors' average for California is 29% lower than in the three years after it. In 1999 the estimates were 1.0 microgram below the monitors on average, almost twice the gap of any later year.
 - **Single months.** A month is less certain than a year. With monitors held back from training, the authors report a relative error of 0.29 to 0.35 for January, April, July and October in North America, and of 0.25 for yearly averages.
 - **The last two years.** In 2023 and 2024 the estimates are 0.3 and 0.5 micrograms above the monitors on average, more than in any year before.
 - **The far north and west.** The record ends at 70 degrees north and 170 degrees west, so most people of the North Slope and of the western Aleutians have no value. Alaska and Hawaii have few monitors, which makes their estimates less certain. Puerto Rico is not included.

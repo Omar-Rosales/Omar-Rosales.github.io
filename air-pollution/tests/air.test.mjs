@@ -121,7 +121,8 @@ test('the project page and the list of checks quote what the numbers give', { sk
     `the national average rose from ${at(2022).toFixed(1)} to ${at(2023).toFixed(1)}`, `Over ${n0(s.rows)} state-years, the two differ by ${s.typical} micrograms on average and by ${s.largest} at most`,
     `at ${n0(m.sites)} sites, in ${n0(m.rows)} site-years from ${m.first} to ${m.last}. The correlation is ${m.r.toFixed(2)}, and ${m.within1}% of the estimates are within 1 microgram`, `average for ${s.before.state} is ${-s.before.percent}% lower`])
     assert.ok(project.includes(part), part);
-  for (const part of [`Within 1 microgram of EPA's monitors in ${m.within1}% of ${n0(m.rows)} site-years`, `At ${n0(m.sites)} regulatory monitor sites`, `a correlation of ${m.r.toFixed(2)}`, `to ${s.typical} micrograms on average`]) assert.ok(list.includes(part), part);
+  for (const part of [`its average for ${s.before.state} is ${-s.before.percent}% lower than in the three years after it`, `In ${m.first - 1} the estimates were ${(-m.years[m.first - 1][1]).toFixed(1)} microgram below the monitors on average, almost twice the gap of any later year`,
+    `Within 1 microgram of EPA's monitors in ${m.within1}% of ${n0(m.rows)} site-years`, `At ${n0(m.sites)} regulatory monitor sites`, `a correlation of ${m.r.toFixed(2)}`, `to ${s.typical} micrograms on average`]) assert.ok(list.includes(part), part);
   // 2023 had more smoke than any other year of the smoke day finder, which the project page says
   const smoke = JSON.parse(await readFile(new URL('../../smoke-days/data/index.json', import.meta.url), 'utf8')), days = smoke.national.medium; assert.equal(smoke.first + days.indexOf(Math.max(...days)), 2023);
 });

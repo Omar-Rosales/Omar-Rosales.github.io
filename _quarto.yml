@@ -22,6 +22,7 @@ project:
     - "deprivation-index/index.qmd"
     - "smoke-days/index.qmd"
     - "light-at-night/index.qmd"
+    - "air-pollution/index.qmd"
     - "drive-times/index.qmd"
     - "hot-spots/index.qmd"
     - "cancer-patterns/index.qmd"
@@ -81,6 +82,8 @@ project:
     - smoke-days/data/**
     - light-at-night/*.js
     - light-at-night/data/**
+    - air-pollution/*.js
+    - air-pollution/data/**
     - drive-times/*.js
     - drive-times/data/**
     - indice-de-marginacion/*.js

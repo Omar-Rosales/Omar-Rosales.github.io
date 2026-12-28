@@ -230,6 +230,17 @@ On 2.5 million county days, EPA's air quality monitors averaged 7\ µg/m³ with 
 
 ::: {.job}
 ::: {.when}
+[Air pollution finder](projects/air-pollution.qmd#how-it-was-checked)
+:::
+::: {.what}
+### Within 1 microgram of EPA's monitors in 62% of 19,561 site-years
+
+At 1,902 regulatory monitor sites, the estimates of fine particles and the measurements have a correlation of 0.90. The authors of the record trained their model on these monitors, so this confirms that the grids were read and placed correctly and is not an independent test. The state averages also match the authors' own to 0.03 micrograms on average.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Light at night finder](projects/light-at-night.qmd#how-it-was-checked)
 :::
 ::: {.what}
@@ -274,6 +285,7 @@ A check is most valuable when it fails. The comparisons revealed the following f
 - **Drift in humidity.** Humidity drifts in some summers after 2010, so it is corrected with airport records.
 - **A shortcut that overstates desert heat.** My first heat project estimated humidity from the daily minimum temperature, which is a common shortcut. At the Phoenix airport, this made a typical summer day 27\ °F too hot, so the [version for census tracts](heat-waves/tracts/index.qmd) takes humidity from another source.
 - **An unusable satellite year.** In 2009, almost a third of all neighborhoods share the same maximum value in the older record, so the [light at night finder](projects/light-at-night.qmd) excludes that year.
+- **Two early years that do not fit.** The record of fine particles begins in 1998. In that year its average for California is 29% lower than in the three years after it, and the national monitor network did not exist yet. In 1999 the estimates were 1.0 microgram below the monitors on average, almost twice the gap of any later year. The [air pollution finder](projects/air-pollution.qmd) therefore begins in 2000.
 - **A suppression rule that is easy to overlook.** The Census Bureau suppresses a median that is smaller than its own margin of error, although its older files still contain it. In the [deprivation index](projects/deprivation-index.qmd), those medians are now treated as missing in every period.
 - **A source that proved unreliable.** Medicare's annual hospital files were evaluated as a way to identify every facility with radiation therapy. They proved too unreliable, so the [drive time finder](projects/drive-times.qmd) does not use them.
 - **A popular method that underperformed.** AutoTS, a package that searches automatically for the best forecasting model, had about twice the error of CDC's combined forecast for the flu in each of four configurations. The [flu forecast](projects/flu-forecast.qmd) uses the model that performed best on the same weeks.

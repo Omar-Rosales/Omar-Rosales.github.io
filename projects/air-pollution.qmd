@@ -1,0 +1,54 @@
+---
+title: "Air pollution finder"
+pagetitle: "Air pollution finder, how it was made"
+short: "Air pollution"
+description: "Fine particles in the air (PM2.5) in every U.S. county, census tract and ZIP code, for each year and month since 2000. Look up a place or attach PM2.5 to your own list."
+order: 0.115
+tool: true
+still: "../assets/img/air-pollution.webp"
+still-alt: "Map of the census tracts of Los Angeles County, California. The basin in the south is amber, and the mountains and the high desert north of it are teal."
+live: "air-pollution/index.html"
+live-label: "Open the air pollution finder"
+image: ../assets/img/air-pollution-card.png
+image-alt: "Map of the census tracts of Los Angeles County, California. The basin in the south is amber, and the mountains and the high desert north of it are teal."
+area: "us"
+place: "50 states and D.C."
+number: "25"
+number-label: "years, from 2000 to 2024, with every month"
+themes: [Maps, Informatics]
+data: "SatPM2.5 V6.GL.03 (Washington University in St. Louis), EPA air quality monitors, 2000, 2010 and 2020 Census"
+methods: "Concentration at every census block, population weighting, national ranks, comparison with regulatory monitors"
+tools: "Python, h5py, JavaScript, GitHub Actions"
+---
+
+## Why it is useful
+
+Fine particles are the air pollutant that studies of cancer, heart disease and birth outcomes examine most often, and the International Agency for Research on Cancer classifies particulate matter in outdoor air as a cause of lung cancer. Such a study needs the exposure of each participant. The most detailed national estimates are published as grids of about 1 km for the whole continent, with one large file for every month, and connecting them with a list of participants takes considerable work.
+
+This tool performs that step for the whole country. Every county, census tract and ZIP code has a value for every year and every month since 2000, within the boundaries of three censuses, so the codes in older records work as well as those in new ones.
+
+## What it does
+
+- Shows the fine particles in any county, neighborhood by neighborhood, with the change over the years and the months of each year.
+- Attaches PM2.5 to a list of census tracts, block groups, counties or ZIP codes with years. It can use the same year or the average of the preceding 1, 3, 5 or 10 years, which is what studies of cancer usually require.
+- Reports a rank from 0 to 100 and a quintile beside the concentration, and writes a paragraph for the methods section.
+- Provides all of the data as downloadable files by year and by month, with a data dictionary and a read-me.
+- Keeps the list private, because all processing happens in the browser and the rows are never uploaded.
+
+## How it was checked
+
+- The populations of the census blocks sum to the official count of each of the three censuses, to the last person.
+- The state averages were compared with those that the authors of the record publish from a population grid of their own. Over 1,225 state-years, the two differ by 0.03 micrograms on average and by 0.16 at most.
+- The estimates were compared with EPA's regulatory monitors at 1,902 sites, in 19,561 site-years from 2000 to 2024. The correlation is 0.90, and 62% of the estimates are within 1 microgram of the measurement. The authors trained their model on these monitors, so the comparison confirms that the grids were read and placed correctly, and it is not an independent test of the estimates.
+- The record includes 1998 and 1999, and the tool leaves them out. In 1998 the authors' average for California is 29% lower than in the three years after it, and the national monitor network did not exist yet.
+- The web page and the Python version are tested against each other every time the site is updated.
+
+The checks and the limitations are described [in more detail](../air-pollution/index.qmd#how-it-was-checked) on the tool's page.
+
+## What it shows
+
+The average American breathed 12.7 micrograms of fine particles per cubic meter in 2000 and 7.6 in 2024, a decline of 40%. In 2000, 86% of the population lived in a census tract above 9 micrograms, the limit that EPA set in 2024. In 2024, 15% did. Between those two years the average fell in every state except Idaho and North Dakota, and it fell most in West Virginia, by 56%.
+
+The decline was not steady. In 2023, the year with the most wildfire smoke in the record of the [smoke day finder](smoke-days.qmd), the national average rose from 7.4 to 8.8.
+
+This is an independent project. Washington University in St. Louis, which makes the record, and the Environmental Protection Agency did not make or review it.
