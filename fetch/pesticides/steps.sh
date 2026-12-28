@@ -1,6 +1,6 @@
 # Estimated agricultural pesticide use by county, 1992 to 2019, from the tables of the U.S. Geological Survey.
 # The script is the one of the site. It needs two helpers and the list of counties from the site, which are fetched here.
-set -e
+set -eo pipefail
 mkdir -p look out
 pip install --quiet numpy pandas
 git clone --quiet --depth 1 --filter=blob:none --sparse https://github.com/Omar-Rosales/Omar-Rosales.github.io.git site

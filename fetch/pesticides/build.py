@@ -103,6 +103,14 @@ def main(work, page, downloads=None):
     assert set(d.year.unique()) == set(range(FIRST, LAST + 1)), sorted(d.year.unique())
     d = d[d.high.notna() | d.low.notna()]
     print(f"all years: {len(d):,} rows; high empty {int(d.high.isna().sum()):,}; low empty {int(d.low.isna().sum()):,}; low above high {int((d.low > d.high * 1.0001).sum()):,}; below zero {int(((d.low < 0) | (d.high < 0)).sum())}", flush=True)
+    above = d[d.low > d.high * 1.0001]
+    if len(above):       # how the tables look where the low estimate is the larger one, and where only the low one is given
+        ratio = above.low / above.high
+        print("   low above high: by year", above.groupby("year").size().to_dict(), "| ratio low/high: median %.3f, 90%% of rows below %.3f, largest %.1f | share of all kilograms in these rows %.2f%%" % (ratio.median(), ratio.quantile(.9), ratio.max(), above.high.sum() / d.high.sum() * 100), flush=True)
+        print("   by state:", above.assign(st=above.fips.str[:2]).groupby("st").size().sort_values(ascending=False).head(8).to_dict(), "| examples:", above.sample(6, random_state=1)[["name", "year", "fips", "low", "high"]].values.tolist(), flush=True)
+    only = d[d.high.isna()]
+    if len(only):
+        print("   only a low estimate: by year", only.groupby("year").size().to_dict(), "| examples:", only.head(5)[["name", "year", "fips", "low"]].values.tolist(), flush=True)
     d["high"] = d.high.fillna(d.low)           # a row with a low estimate only keeps it as its high one
     d["low"] = d.low.fillna(0)                 # an empty low estimate: the low method took a district without reports of the pesticide as no use
 
@@ -127,7 +135,8 @@ def main(work, page, downloads=None):
     print("pesticides:", len(newest), "| written in more than one way:", int((spellings > 1).sum()), list(d[d.key.isin(spellings[spellings > 1].index)].groupby("key").name.unique().head(6).items()), flush=True)
     d["name"] = d.key.map(newest)
     d = d.groupby(["name", "year", "fips"], as_index=False)[["low", "high"]].sum()
-    d["low"], d["high"] = np.minimum(d.low, d.high).round(1), d.high.round(1)
+    d["low"], d["high"] = d.low.round(1), d.high.round(1)
+    d = d[d.high > 0]                # a row whose amounts round to nothing says nothing
     order = sorted(d.name.unique(), key=str.casefold)
     ids = {}
     for n in order:
@@ -156,10 +165,10 @@ def main(work, page, downloads=None):
         estimated = rows.groupby("y").high.sum().reindex(range(len(years)))
         total_low = rows.groupby("y").low.sum().reindex(range(len(years)))
         head = {"id": ids[name], "name": name, "first": FIRST, "count": len(years), "ids": " ".join(counties[c] for c in used), "years": "".join("1" if v > 0 else "0" for v in estimated.fillna(0)),
-                "high": [None if pd.isna(v) or v <= 0 else round(float(v)) for v in estimated], "low": [None if pd.isna(v) or pd.isna(e) or e <= 0 else round(float(v)) for v, e in zip(total_low, estimated)]}
+                "high": [None if pd.isna(v) or v <= 0 else round(float(v), 1) for v in estimated], "low": [None if pd.isna(v) or pd.isna(e) or e <= 0 else round(float(v), 1) for v, e in zip(total_low, estimated)]}
         write_gz(page / f"compounds/{ids[name]}.gz", json.dumps(head, separators=(",", ":")).encode() + b"\n" + high.astype("<u4").tobytes() + low.astype("<u4").tobytes())
-        last = max(y for y, v in zip(years, head["high"]) if v)
-        listing.append({"id": ids[name], "name": name, "years": head["years"], "kg": head["high"][col[last]], "counties": int(len(used)), "top": round(float(np.quantile(rows.density, .99)), 4)})
+        last = max(y for y, flag in zip(years, head["years"]) if flag == "1")
+        listing.append({"id": ids[name], "name": name, "years": head["years"], "kg": round(head["high"][col[last]]), "counties": int(len(used)), "top": round(float(np.quantile(rows.density, .99)), 4)})
     write_gz(page / "land.gz", {"ids": counties, "km2": [round(float(v), 1) for v in land]})
     # the pesticides with the most use in every county and year
     place = {n: i for i, n in enumerate(order)}
