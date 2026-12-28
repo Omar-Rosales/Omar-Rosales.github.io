@@ -1,0 +1,5 @@
+# The versions that the numbers were made with
+h5py==3.16.0
+numpy==2.6.0
+pandas==3.1.2
+requests==2.34.2

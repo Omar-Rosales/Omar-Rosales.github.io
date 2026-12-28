@@ -1,0 +1,6 @@
+// What every column of the files to download means. The page of the tool and the Tools page show it
+export default [
+  { column: 'fips, tract or zip', meaning: 'The code of the county, the census tract or the ZIP code area.', unit: 'text', example: '08031' }, { column: 'state, county', meaning: 'The state in two letters and the name of the county.', unit: 'text', example: 'CO, Denver County' }, { column: 'year', meaning: 'The year.', unit: 'year', values: '2000 to 2024', example: '2020' }, { column: 'people', meaning: 'People who lived there in the census that the codes are from.', unit: 'people', example: '715522' },
+  { column: 'pm25', meaning: 'Fine particles (PM2.5) in the air where the average resident lives, as the average of the year.', unit: 'micrograms per cubic meter', values: '0 or more', example: '8.90' }, { column: 'pm25_rank', meaning: 'Share of all people in the country who lived in a census tract with less PM2.5 in that year.', unit: 'percent', values: '0 to 100', example: '81.7' }, { column: 'pm25_quintile', meaning: 'That rank in fifths.', unit: 'fifth of the people of the country', values: '1 (cleanest) to 5 (most polluted)', example: '5' },
+  { column: 'pm25_jan to pm25_dec', meaning: 'In the files by month, the average of each month.', unit: 'micrograms per cubic meter', values: '0 or more', example: '6.82' },
+];

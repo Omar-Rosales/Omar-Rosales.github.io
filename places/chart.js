@@ -5,13 +5,16 @@ export const niceStep = (range, most) => { const p = 10 ** Math.floor(Math.log10
 
 // One place over the years, as a line or as bars, with the whole country as a thin line behind it
 // values and other: [{ year, value }], name: [the place, the country], text: how a value is written, year: the chosen one, steps: for numbers that stay
-// the same until something happens
-export function overTime(p, { values, other = [], names, year, text, bars, color, strong, title, least = 0, first, last, steps }, { x, y, width, height, size }, measure) {
+// the same until something happens, marks: levels to hold the numbers against, each a dashed line with its name: [{ value, label }]
+export function overTime(p, { values, other = [], names, year, text, bars, color, strong, title, least = 0, first, last, steps, marks = [] }, { x, y, width, height, size }, measure) {
   first ??= Math.min(...values.map(q => q.year)); last ??= Math.max(...values.map(q => q.year));
   const n = last - first + 1, high = Math.max(least, ...values.map(q => q.value), ...other.map(q => q.value)), gap = niceStep(high || 1, 5), ceiling = Math.max(gap, Math.ceil(high / gap - 1e-9) * gap), ticks = Array.from({ length: Math.round(ceiling / gap) + 1 }, (_, i) => i * gap);
-  const left = x + Math.max(...ticks.map(t => measure(text(t, true), size))) + 10, right = x + width, head = y + size * (title ? 2.5 : 1.2), foot = y + height - size * 1.9, each = (right - left) / n, at = v => foot - v / ceiling * (foot - head), middle = t => left + (t - first + .5) * each;
+  // The names of the marks stand in a margin of their own at the right, so that they never lie on the lines
+  const room = marks.length ? Math.max(...marks.map(m => measure(m.label, size * .92))) + 8 : 0;
+  const left = x + Math.max(...ticks.map(t => measure(text(t, true), size))) + 10, right = x + width - room, head = y + size * (title ? 2.5 : 1.2), foot = y + height - size * 1.9, each = (right - left) / n, at = v => foot - v / ceiling * (foot - head), middle = t => left + (t - first + .5) * each;
   if (title) p.put(title, x, y + size * .9, { size, fill: SOFT });
   for (const t of ticks) { p.line(left, at(t), right, at(t), t ? GRID : AXIS); p.put(text(t, true), left - 8, at(t) + size * .35, { size, anchor: 'end', fill: SOFT }); }
+  for (const m of marks) if (m.value <= ceiling) { p.line(left, at(m.value), right, at(m.value), SOFT, 1.1, ' stroke-dasharray="5 4"'); p.put(m.label, right + 6, at(m.value) + size * .33, { size: size * .92, fill: SOFT }); }
   const path = list => { const runs = []; for (const q of list) if (runs.length && q.year - runs.at(-1).at(-1).year === 1) runs.at(-1).push(q); else runs.push([q]); return runs.map(run => run.map((q, i) => steps && i ? `H${r1(middle(q.year) - each / 2)}V${r1(at(q.value))}H${r1(middle(q.year))}` : `${i ? 'L' : 'M'}${r1(middle(q.year))} ${r1(at(q.value))}`).join('')).join(''); };
   if (bars) { const w = Math.max(2, each - Math.max(1, each * .22)); for (const q of values) if (q.value > 0) p.box(middle(q.year) - w / 2, at(q.value), w, Math.max(1, foot - at(q.value)), q.year === year ? strong : color); }
   if (other.length) p.out.push(`<path d="${path(other)}" fill="none" stroke="${bars ? INK : OTHER}" stroke-width="${bars ? 2 : 1.8}" stroke-linejoin="round"${bars ? ' stroke-dasharray="1 5" stroke-linecap="round"' : ''}/>`);

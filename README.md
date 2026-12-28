@@ -49,6 +49,7 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | The heat wave finder | the folder `heat-waves/`, described below. It updates itself too |
 | The deprivation index | the folder `deprivation-index/`, described below. It adds new years by itself |
 | The smoke day finder | the folder `smoke-days/`, described below. It updates itself each week |
+| The air pollution finder | the folder `air-pollution/`, described below with the tools about places |
 | The light at night finder | the folder `light-at-night/`, described below |
 | The drive time finder | the folder `drive-times/`, described below |
 | The hot spot tracker | the folder `hot-spots/`, described below |
@@ -243,13 +244,15 @@ Each tool has its own folder with the same parts.
 | `index.qmd`, `index.css` | the words on the page and how it looks |
 | `page.js`, `words.js`, `match.js` | what is special about this tool, its sentences, and how numbers are added to a list |
 | `dictionary.js` | the data dictionary that the page and the Tools page show |
-| `smoke_days.py`, `light_at_night.py`, `drive_times.py` | the Python versions, made by `places/model/make_python.py` from `model/tool.py` |
+| `smoke_days.py`, `air_pollution.py`, `light_at_night.py`, `drive_times.py` | the Python versions, made by `places/model/make_python.py` from `model/tool.py` |
 | `model/build.py`, `model/finish.py` | get the source files, work out the numbers, and write `data/` and the downloads |
 | `tests/` | the page against the Python version. `make_cases.py` renews the answers after a change of the Python |
 
 A job on GitHub, `.github/workflows/smoke-days.yml`, renews the current year of smoke every Monday and the downloads once a month. Light at night has no job. To add a year, run `light-at-night/model/build.py` and `finish.py` when the new pictures are published. The downloads are in the releases `smoke` and `light`.
 
 `smoke-days/model/ground.py` compares the smoke with EPA's air monitors. It ran once, and the numbers are in the text of the page.
+
+The air pollution finder has a job as well, `.github/workflows/air-pollution.yml`. It reads the yearly and monthly pictures of SatPM2.5 at every census block, which takes about an hour, writes `air-pollution/data/` and puts the downloads in the release `pm25`. It runs when `build.py`, `finish.py` or `check.py` in `air-pollution/model/` change, and you can start it by hand. When the authors add a year, change the last year in the job and the name of their summary file in `build.py`. `model/check.py` compares the numbers with EPA's monitors and with the state averages that the authors publish. Its results go into `data/index.json`, and a test fails if the page quotes a number that they no longer give. `figure.js` draws the chart of the months, which only this tool has.
 
 ## The drive time finder
 

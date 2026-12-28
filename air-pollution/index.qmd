@@ -1,0 +1,223 @@
+---
+pagetitle: "Air pollution finder"
+description: "Fine particles in the air (PM2.5) for every U.S. county, census tract and ZIP code, in every year since 2000. Look up a place or attach PM2.5 to your own list. The tool is free, and your data stays in your browser."
+image: ../assets/img/air-pollution-card.png
+image-alt: "Map of the census tracts of Los Angeles County, California. The basin in the south is amber, and the mountains and the high desert north of it are teal."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat-waves/heat.css
+  - ../places/places.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <script>var early = new Map(['data/index.json', 'data/counties.gz', '../places/data/counties.gz'].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
+      <link rel="modulepreload" href="../places/page.js"><link rel="modulepreload" href="../places/list.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/chart.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="match.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Air pollution finder</h1>
+<p class="lede">Fine particles in the air, known as PM2.5, where people live, for every year since 2000. Look up a county, or <a href="#add">attach PM2.5 to your own list</a> of places and years.</p>
+</div>
+<noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
+
+<div class="heat" id="heat">
+<section class="sheet" aria-labelledby="h-county">
+<h2 id="h-county"><label for="county">Find a county</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County name or ZIP code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
+<p class="measure"><label for="measure">Show</label><select id="measure"><option value="pm">Micrograms per cubic meter</option><option value="rank">Rank among Americans</option></select></p>
+<!-- The hidden text holds the room that the first answer takes, so the page does not jump when the numbers arrive. The page replaces it. -->
+<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true">In 2024, the average person in Denver County breathed air with <b>7.5 micrograms</b> of fine particles per cubic meter. That was more than where 53% of Americans lived.</span></p>
+<p id="records"><span class="hold" aria-hidden="true">The average of the country was about the same, 7.6. It was below the limit of 9 that EPA set in 2024, and above the 5 that the World Health Organization recommends. Since 2000 it has fallen by 11%.</span></p>
+<table class="weeks">
+<thead><tr id="spans"><td></td><th scope="col"><span class="hold" aria-hidden="true">2000</span></th><th scope="col"><span class="hold" aria-hidden="true">2024</span></th></tr></thead>
+<tbody id="numbers"><tr><th scope="row">Micrograms per cubic meter</th><td><span class="hold" aria-hidden="true">8.4</span></td><td><span class="hold" aria-hidden="true">7.5</span></td></tr><tr><th scope="row">Rank among Americans, 0 to 100</th><td><span class="hold" aria-hidden="true">12</span></td><td><span class="hold" aria-hidden="true">53</span></td></tr><tr><th scope="row">Average of the country</th><td><span class="hold" aria-hidden="true">12.7</span></td><td><span class="hold" aria-hidden="true">7.6</span></td></tr></tbody>
+</table>
+</section>
+
+<section class="country" aria-labelledby="h-map">
+<div class="maphead">
+<h2 id="h-map">Census tracts</h2>
+<div class="chips" id="view" role="group" aria-label="What the map shows"><button type="button" value="county" aria-pressed="true">This county</button><button type="button" value="country" aria-pressed="false">Whole country</button></div>
+</div>
+<div class="mapbox"><canvas id="map" role="img" aria-label="Map of the census tracts of the county. The text below says how much their air differs."></canvas><canvas id="country" role="img" aria-label="Map of the lower 48 states. Each dot has the color of the county under it. The search box gives the same numbers in words." hidden></canvas><div class="tip" id="maptip" hidden></div></div>
+<div class="scale" id="scale" aria-hidden="true"><i></i><ol></ol></div>
+<p id="mapsay" role="status"></p>
+<div class="years"><button type="button" class="btn-line" id="play" aria-label="Play all years">Play</button>
+<div class="strip"><svg id="strip" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="year" min="0" max="24" value="24" step="1" aria-label="Year"><p aria-hidden="true"><span id="firstyear">2000</span><span id="lastyear">2024</span></p></div></div>
+</section>
+
+<section class="paper" aria-label="Charts of the county">
+<div class="one">
+<h2 id="h-line">The county over the years</h2>
+<p class="soft" id="linesay"></p>
+<div class="plot"><div id="line" role="img" aria-label="Fine particles in every year"></div><div class="tip" id="linetip" hidden></div></div>
+<p class="save"><button type="button" id="saveyears">Save the picture</button><button type="button" id="savenumbers">Save the numbers</button></p>
+</div>
+<div class="one" id="monthbox">
+<h2 id="h-months">The county month by month</h2>
+<p class="soft" id="monthsay"></p>
+<div class="plot"><div id="months" role="img" aria-label="Fine particles in every month of the year"></div><div class="tip" id="monthtip" hidden></div></div>
+<p class="save"><button type="button" id="savemonths">Save the picture</button></p>
+</div>
+<div class="one">
+<h2 id="h-tenths">How its neighborhoods compare</h2>
+<p class="soft">The national population divided into ten equal groups, from the cleanest air to the most polluted, with the share of this county’s residents in each. The dotted line shows what every group would hold if the county matched the country.</p>
+<div class="plot"><div id="tenths" role="img" aria-label="People of the county by the fine particles of their neighborhood"></div></div>
+<p class="save"><button type="button" id="savesecond">Save the picture</button></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">What the number means</h2>
+<p>Fine particles, known as PM2.5, are smaller than 2.5 micrometers. They come from traffic, power plants, industry, wood stoves, wildfires and dust, and they are small enough to reach deep into the lungs.</p>
+<p>The value is the average of a year where the average resident of the place lives, in micrograms per cubic meter of air.</p>
+<p>For a sense of scale, EPA lowered its limit for the average of a year from 12 to 9 in 2024, and the World Health Organization recommends 5 or less. EPA judges an area by its monitors over three years and not by estimates like these.</p>
+<p>A rank of 80 means that the place has more particles than the places where 80% of Americans live.</p>
+<p id="limit"></p>
+</section>
+</div>
+</div></header>
+
+<section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
+<div class="say">
+<h2 id="h-add">Add it to your own data</h2>
+<p>If you have patients, participants or study sites with a place and a year, paste the list here. Every row receives the fine particles of its neighborhood in the years that you choose.</p>
+<p>The place can be a census tract of 2000, 2010 or 2020, a block group, a county or a ZIP code. The page detects which one it is.</p>
+<p>Your list stays in this browser, and the page requests only the air pollution data for the states that it contains.</p>
+</div>
+<div class="work">
+<p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
+<textarea id="list" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="id, tract, year&#10;1, 08031001701, 2019"></textarea>
+<p class="open"><button type="button" class="second" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><span id="opened"></span></p>
+<p id="listsay" role="status"></p>
+<div id="columns" hidden>
+<div class="fields">
+<p><label for="place">Place</label><select id="place"></select></p>
+<p id="kindbox" hidden><label for="kind">The codes are</label><select id="kind"></select></p>
+<p><label for="when">Year</label><select id="when"></select></p>
+<p id="onebox" hidden><label for="one">Year for every row</label><select id="one"></select></p>
+<p><label for="window">Take the particles</label><select id="window"><option value="same">of the same year</option><option value="1">of the year before</option><option value="3">of the 3 years before, averaged</option><option value="5">of the 5 years before, averaged</option><option value="10">of the 10 years before, averaged</option></select></p>
+</div>
+<p><button type="button" class="go" id="go">Add the particles</button></p>
+</div>
+<div id="result" hidden>
+<h3 id="resultsay" role="status"></h3>
+<p id="nearsay" hidden></p>
+<div class="scroll"><table id="preview"><thead></thead><tbody></tbody></table></div>
+<p id="more"></p>
+<p><button type="button" class="go" id="take">Download the file</button></p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p><button type="button" class="second" id="copy">Copy this text</button></p>
+</div>
+</div>
+</div></section>
+<script type="module" src="page.js"></script>
+```
+
+## Download the data {#download}
+
+Every zip file has the data, a data dictionary that explains every column, and a read-me.
+
+```{=html}
+<ul class="files" id="files">
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pm25/pm25-counties.zip" data-file="pm25-counties">Counties, by year</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pm25/pm25-tracts-2020.zip" data-file="pm25-tracts-2020">Census tracts of 2020, by year</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pm25/pm25-tracts-2010.zip" data-file="pm25-tracts-2010">Census tracts of 2010, by year</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pm25/pm25-tracts-2000.zip" data-file="pm25-tracts-2000">Census tracts of 2000, by year</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pm25/pm25-zip-codes.zip" data-file="pm25-zip-codes">ZIP codes, by year</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pm25/pm25-counties-by-month.zip" data-file="pm25-counties-by-month">Counties, by month</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pm25/pm25-tracts-2020-by-month.zip" data-file="pm25-tracts-2020-by-month">Census tracts of 2020, by month</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pm25/pm25-tracts-2010-by-month.zip" data-file="pm25-tracts-2010-by-month">Census tracts of 2010, by month</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pm25/pm25-tracts-2000-by-month.zip" data-file="pm25-tracts-2000-by-month">Census tracts of 2000, by month</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/pm25/pm25-zip-codes-by-month.zip" data-file="pm25-zip-codes-by-month">ZIP codes, by month</a> <span></span></li>
+</ul>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+```
+
+## How it works
+
+1. **The particles** come from SatPM2.5, a record by the Atmospheric Composition Analysis Group at Washington University in St. Louis. Satellites measure the haze in the whole column of air, an atmospheric model estimates how much of it is at the ground, and a neural network corrects the result with the readings of ground monitors. The record has one picture of North America for every month and every year, in squares of about 1 km.
+2. **The population** comes from the census. Every census block, which is about the size of a city block, takes the value of the square over its center and is weighted by the number of people who live there. A block whose square has no value, as at the edge of the sea, takes the nearest squares that have one.
+3. **The value of a place** is the population-weighted average, so that empty land at the edge of a county does not make its air appear cleaner than the air that its residents breathe.
+4. **The rank** compares a place with the census tracts where all Americans live, in the same year.
+
+## How it was checked
+
+- **People.** The populations of the blocks sum to the official count of each of the three censuses, to the last person.
+- **The authors' own state averages.** The group that makes the record publishes a population-weighted average for 48 states and the District of Columbia, from a population grid of its own. Over 1,225 state-years, the averages from the census blocks here differ from theirs by 0.03 micrograms on average and by 0.16 at most.
+- **EPA's monitors.** At 1,902 regulatory monitor sites, the square under the monitor was compared with the monitor's average of the year, in 19,561 site-years from 2000 to 2024. The correlation is 0.90. Half of the differences are smaller than 0.76 micrograms, 62% are within 1 microgram and 89% within 2.
+- **What that comparison shows.** The authors trained their model on these monitors, so it confirms that the pictures were read and placed correctly, and it shows how close the estimates stay to the measurements. It is not an independent test. With monitors held back from training, the authors found that their estimates explained [57% of the differences between North American monitors](https://doi.org/10.1021/acsestair.3c00054) in yearly averages.
+- **Code.** The web page and the Python version are tested against each other every time the site is updated.
+
+## What it cannot tell you
+
+- **Clean and polluted places are pulled toward the middle.** Where monitors measured less than 5 micrograms, the estimates are 1.3 higher on average. Where they measured 15 or more, the estimates are 1.4 lower. A study that compares the two will therefore see a smaller difference in exposure than there was.
+- **Differences inside a city.** The squares are about 1 km wide, but the authors caution that the estimates do not fully resolve differences at that scale. A busy road or a single plant does not appear.
+- **Local sources.** Valleys that fill with wood smoke, dusty places and volcanic smog are underestimated. In its 16 years of complete records, the monitor in Fairbanks, Alaska, averaged 14.7 micrograms where the estimates average 8.2. The monitor in Oakridge, Oregon, averaged 11.4 over 25 years where the estimates average 6.9, and a monitor on the Kona coast of Hawaii averaged 9.0 over 15 years where the estimates average 5.6.
+- **Wildfires.** Near large fires the estimates can be far off in either direction. In 2020 the estimate for Willits, California, was 27.6 micrograms where the monitor measured 12.4, and for Mammoth Lakes it was 19.2 where the monitor measured 33.0. For days of smoke, use the [smoke day finder](../smoke-days/index.qmd).
+- **The years 1998 and 1999.** The record includes them, and this page leaves them out. The national monitor network started in 1999, so the estimates of 1998 cannot be compared with any monitor. In that year the authors' average for California is 29% lower than in the three years after it. In 1999 the estimates were 1.0 microgram below the monitors on average, twice the gap of any later year.
+- **Single months.** A month is less certain than a year. With monitors held back from training, the authors report a relative error of 0.29 to 0.35 for January, April, July and October in North America, and of 0.25 for yearly averages.
+- **The last two years.** In 2023 and 2024 the estimates are 0.3 and 0.5 micrograms above the monitors on average, more than in any year before.
+- **The far north and west.** The record ends at 70 degrees north and 170 degrees west, so most people of the North Slope and of the western Aleutians have no value. Alaska and Hawaii have few monitors, which makes their estimates less certain. Puerto Rico is not included.
+- **What a person breathed.** The value describes outdoor air near home. It does not include the air indoors, at work or on the road.
+- **Places where nobody lives.** A census tract without residents at the census, such as an airport or a large park, has no value. The map shows it in gray, and a list with its code receives the note that the code was not found.
+
+## I can fit this to finer data {#adapt}
+
+The page gives one value a year to each census tract, county or ZIP code. The same steps also apply at a finer scale, so I can run them for your study in the following ways.
+
+- **Exact places and dates.** The particles at an address or a study site, for the months before a date such as a diagnosis or a birth.
+- **What the particles are made of.** The same group publishes sulfate, nitrate, ammonium, organic matter, black carbon, dust and sea salt for North America, as well as nitrogen dioxide.
+- **Other areas.** School districts, hospital service areas, or the municipalities of Mexico, because the record covers the whole world.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Air%20pollution%20finder) with a brief description of your study. Please leave patient data out of the message.
+
+## The same thing in Python
+
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [air_pollution.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/air-pollution/air_pollution.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
+
+```python
+import pandas as pd
+from air_pollution import add_pm25
+
+cases = pd.read_csv("cases.csv", dtype={"tract": str})
+
+# The year of each diagnosis
+cases = add_pm25(cases, place="tract", year="diagnosis_year")
+
+# The 5 years before each diagnosis, averaged
+cases = add_pm25(cases, place="tract", year="diagnosis_year", years_before=5)
+```
+
+It downloads the fine particles of the states in your table, and nothing about your table leaves your computer.
+
+## Data and credit
+
+- Fine particles: SatPM2.5 V6.GL.03 by the Atmospheric Composition Analysis Group at Washington University in St. Louis, described by [Shen and others](https://doi.org/10.1021/acsestair.3c00054), from the [Registry of Open Data on AWS](https://registry.opendata.aws/satpmdata). License CC BY 4.0.
+- Monitors for the check: annual summaries of the Air Quality System, U.S. Environmental Protection Agency.
+- People and places: redistricting files of the 2000, 2010 and 2020 censuses, U.S. Census Bureau.
+
+This is an independent project. None of these groups made or reviewed it.
+
+## Cite this tool {#cite}
+
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the source of the particles, which is listed under [Data and credit](#data-and-credit).
+
+You may use, modify and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both require attribution.
+
+```{=html}
+<div class="citing" data-title="Air pollution finder" data-path="air-pollution/" data-year="2026" data-key="rosales-air-pollution">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Air pollution finder. 2026. https://omar-rosales.github.io/air-pollution/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the air pollution finder used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```
