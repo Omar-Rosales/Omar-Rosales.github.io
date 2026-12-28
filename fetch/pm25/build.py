@@ -64,7 +64,7 @@ def picture(file):
     step_lat, step_lon = (lat[-1] - lat[0]) / (len(lat) - 1), (lon[-1] - lon[0]) / (len(lon) - 1)
     assert np.abs(np.diff(lat) - step_lat).max() < 1e-3 and np.abs(np.diff(lon) - step_lon).max() < 1e-3 and step_lon > 0
     v = np.ascontiguousarray(v, np.float32)
-    v[~(v < 1e30)] = np.nan                    # the files mark squares without a value with a very large number
+    v[~((v > 0) & (v < 1e30))] = np.nan        # the sea and the land outside of the record are zero in these files, and air is never without particles
     return v, (round(float(lat[0]), 6), round(float(lon[0]), 6), round(float(step_lat), 8), round(float(step_lon), 8))
 
 
@@ -171,21 +171,35 @@ def main(blocks, folder, first=FIRST, last=LAST, months=False):
             v, geo = picture(file)
             if geo0 is None:
                 geo0 = geo
-                print("the picture:", v.shape, "first square at", geo[:2], "steps", geo[2:], f"without a value {np.isnan(v).mean():.1%}, at or below zero {(v <= 0).mean():.3%}", flush=True)
+                with h5py.File(file, "r") as h:
+                    raw = h["PM25"][:]
+                print("the picture:", v.shape, "first square at", geo[:2], "steps", geo[2:], f"squares that are exactly zero {(raw == 0).mean():.2%}, below zero {(raw < 0).mean():.4%}, above zero and below 0.5 {((raw > 0) & (raw < .5)).mean():.4%},",
+                      f"from 0.5 to 1 {((raw >= .5) & (raw < 1)).mean():.3%}, not a number {np.isnan(raw).mean():.3%}, smallest above zero {raw[raw > 0].min():.4f}", flush=True)
+                del raw
             assert geo == geo0, (geo, geo0)
             for c, p in places.items():
                 b, gaps = p.sample(v, geo)
                 for k in p.groups:
                     out[c, k][y, m] = p.mean(b, k)
-                if c == 2020 and m == 0:
+                if m == 0 and (c == 2020 or y == years[0]):
                     good = ~np.isnan(b)
-                    print(y, f"average over all people {np.average(b[good], weights=p.people[good]):.2f}, blocks that took the squares around them {gaps:,}, people without a value {p.people[~good].sum():,.0f},",
-                          f"highest block {np.nanmax(b):.1f}, lowest {np.nanmin(b):.2f}, {time.time() - began:.0f} s", flush=True)
+                    r, cc, inside = p.kept[geo, v.shape]
+                    empty = inside.copy()
+                    empty[inside] = np.isnan(v[r[inside], cc[inside]])
+                    print(y, f"census {c}: average over all people {np.average(b[good], weights=p.people[good]):.2f}, blocks on a square without a value {gaps:,} with {p.people[empty].sum():,.0f} people,",
+                          f"people without a value after looking around {p.people[~good].sum():,.0f}, highest block {np.nanmax(b):.1f}, lowest {np.nanmin(b):.2f}, {time.time() - began:.0f} s", flush=True)
             if m == 0:
                 s = monitors(y, folder)
                 s["grid"], _ = at(v, geo, s.lat.to_numpy(), s.lon.to_numpy())
                 sites.append(s)
             del v
+    if months:                   # is the picture of a year the average of its twelve months?
+        v = out[2020, "county"]
+        for y in years:
+            mean = np.mean([v[y, m] for m in range(1, 13)], 0)
+            days = np.array([31, 29 if y % 4 == 0 else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])
+            by_days = np.sum([v[y, m] * days[m - 1] for m in range(1, 13)], 0) / days.sum()
+            print(y, f"year against the average of its months, by county: largest difference {np.nanmax(np.abs(v[y, 0] - mean)):.3f}, with months weighted by their days {np.nanmax(np.abs(v[y, 0] - by_days)):.3f}", flush=True)
     for (c, k), v in out.items():
         g, names = places[c].groups[k]
         more = {"months": np.stack([np.stack([v[y, m] for m in range(1, 13)], 1) for y in years], 1)} if months else {}
