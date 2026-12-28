@@ -114,6 +114,7 @@ def main(work, page, downloads=None):
     d = pd.concat(parts, ignore_index=True)
     assert set(d.year.unique()) == set(range(FIRST, LAST + 1)), sorted(d.year.unique())
     d = d[d.high.notna() | d.low.notna()]
+    read = len(d)
     print(f"all years: {len(d):,} rows; high empty {int(d.high.isna().sum()):,}; low empty {int(d.low.isna().sum()):,}; low above high {int((d.low > d.high * 1.0001).sum()):,}; below zero {int(((d.low < 0) | (d.high < 0)).sum())}", flush=True)
     above = d[d.low > d.high * 1.0001]
     if len(above):       # how the tables look where the low estimate is the larger one, and where only the low one is given
@@ -153,7 +154,8 @@ def main(work, page, downloads=None):
     print("pesticides:", d.name.nunique(), "| names that names.tsv does not have:", unknown[:20], "| spellings joined:", joined.to_dict(), "| rows where both spellings have a number:", int((twice > 1).sum()), flush=True)
     d = d.groupby(["name", "year", "fips"], as_index=False)[["low", "high"]].sum()
     d["low"], d["high"] = d.low.round(1), d.high.round(1)
-    print(f"rows where both estimates are 0: {int(((d.high <= 0) & (d.low <= 0)).sum()):,}; rows with a low estimate and a high estimate of 0: {int(((d.high <= 0) & (d.low > 0)).sum()):,}", flush=True)
+    zero = int(((d.high <= 0) & (d.low <= 0)).sum())
+    print(f"rows where both estimates are 0: {zero:,}; rows with a low estimate and a high estimate of 0: {int(((d.high <= 0) & (d.low > 0)).sum()):,}", flush=True)
     d = d[(d.high > 0) | (d.low > 0)]                # a row whose amounts are both zero says nothing
     spelled = spelled.to_dict()
     order = sorted(d.name.unique(), key=str.casefold)
@@ -206,7 +208,7 @@ def main(work, page, downloads=None):
     # ---- 5. the check: the counties of a state, summed, against the state tables that USGS publishes ----
     checks = compare(d, work)
     above = int((d.low > d.high).sum())
-    book = {"first": FIRST, "last": LAST, "preliminary": PRELIMINARY, "k": TOP, "counties": len(counties), "rows": int(len(d)), "low_above": above, "low_above_share": round(above / len(d) * 100, 2), "joined": int(sum(len(p["usgs"]) > 1 for p in listing)),
+    book = {"first": FIRST, "last": LAST, "preliminary": PRELIMINARY, "k": TOP, "counties": len(counties), "read": int(read), "zero": zero, "rows": int(len(d)), "low_above": above, "low_above_share": round(above / len(d) * 100, 2), "joined": int(sum(len(p["usgs"]) > 1 for p in listing)),
             "pesticides": [{k: v for k, v in p.items() if k != "usgs"} for p in listing], "by_year": [int(n_by_year[y]) for y in years], "checks": checks}
     page.mkdir(parents=True, exist_ok=True)
     (page / "index.json").write_text(json.dumps(book, separators=(",", ":"), ensure_ascii=False))
