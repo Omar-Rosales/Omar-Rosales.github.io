@@ -14,7 +14,7 @@ kinds=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,sec
 one() {   # one region: download it, keep its streets and ferries, and delete the download
   n=$(basename "$1")
   curl -sSL --fail --retry 8 --retry-delay 30 --retry-all-errors -A "omar-rosales.github.io drive times" -o "$W/$n.pbf" "https://download.geofabrik.de/north-america/$1-latest.osm.pbf"
-  osmium fileinfo "$W/$n.pbf" | grep -i "timestamp" | head -1 | sed "s/^ */$n: /"
+  { osmium fileinfo "$W/$n.pbf" | grep -i -m 1 "timestamp" | sed "s/^ */$n: /"; } || true
   osmium tags-filter -O -o "$W/$n-streets.pbf" "$W/$n.pbf" w/highway=$kinds w/route=ferry > /dev/null; rm "$W/$n.pbf"
 }
 # Two downloads at a time. The server sends each one slowly.

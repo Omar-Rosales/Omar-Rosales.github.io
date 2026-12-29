@@ -13,6 +13,8 @@ Sources, all public files of the Centers for Medicare & Medicaid Services (CMS) 
   facilities moved in 2026. It adds the facilities that are new and the endings that were recorded late.
 - Dialysis Facility - Listing by Facility, the list behind Medicare's Care Compare, of October 2026: what each open facility offers.
 Addresses are located with the geocoder of the U.S. Census Bureau, and what it does not find with Nominatim of OpenStreetMap.
+The county of a facility comes from the outlines of the census tracts in deprivation-index/data/shapes/2020 of this site.
+It needs numpy, pandas and shapely.
 """
 import csv, gzip, io, json, os, re, sys, time, urllib.parse, urllib.request, zipfile
 from pathlib import Path
@@ -196,6 +198,47 @@ def km(a, b, c, d):
     p = np.pi / 180
     x = np.sin((np.asarray(c, float) - a) * p / 2) ** 2 + np.cos(np.asarray(a, float) * p) * np.cos(np.asarray(c, float) * p) * np.sin((np.asarray(d, float) - b) * p / 2) ** 2
     return 2 * 6371.0088 * np.arcsin(np.sqrt(x))
+
+
+def within_tracts(lat, lon, states, reach=0.003):
+    """The census tract of 2020 that holds each point, and the counties that have a tract within reach degrees of it (about 300 m), from the
+    outlines in deprivation-index/data/shapes/2020 of the site, which are simplified to about 30 m. The tract is "" where no tract of the given
+    state holds the point or the outlines are not there. states: the two digits of the state to look in."""
+    import shapely
+    folder = HERE.parents[1] / "deprivation-index/data/shapes/2020"
+    out, close = np.full(len(lat), "", object), [set() for _ in range(len(lat))]
+    for st in sorted(set(states)):
+        file = folder / f"{st}.gz"
+        if not file.exists():
+            continue
+        s = json.loads(gzip.decompress(file.read_bytes()))
+        (sx, sy), (tx, ty) = s["k"]["scale"], s["k"]["translate"]
+        lines = []
+        for a in s["arcs"]:
+            xy = np.cumsum(np.asarray(a, float).reshape(-1, 2), 0) * (sx, sy) + (tx, ty)
+            xy[:, 0] = np.where(xy[:, 0] > 0, xy[:, 0] - 360, xy[:, 0])
+            lines.append(xy)
+        rings, owner = [], []
+        for k, shape in enumerate(s["shapes"]):
+            for ring in ([r for part in shape["a"] for r in part] if shape.get("t") else shape["a"]):
+                xy = np.concatenate([lines[~r][::-1] if r < 0 else lines[r] for r in ring])
+                if len(xy) >= 4:
+                    rings.append(shapely.Polygon(xy))
+                    owner.append(k)
+        tree, owner = shapely.STRtree(rings), np.array(owner)
+        mine = np.flatnonzero(np.asarray(states) == st)
+        points = shapely.points(np.asarray(lon, float)[mine], np.asarray(lat, float)[mine])
+        pts, hit = tree.query(points, predicate="within")
+        # A point is inside a tract if an odd number of its rings hold it, which leaves the holes out
+        for i in np.unique(pts):
+            tract, times = np.unique(owner[hit[pts == i]], return_counts=True)
+            odd = tract[times % 2 == 1]
+            if len(odd):
+                out[mine[i]] = st + s["shapes"][odd[0]]["i"]
+        pts, hit = tree.query(points, predicate="dwithin", distance=reach)
+        for i, k in zip(pts, owner[hit]):
+            close[mine[i]].add(st + s["shapes"][k]["i"][:3])
+    return pd.Series(out), close
 
 
 def zip_centers(work, kind="zip"):
@@ -464,7 +507,7 @@ def places(work):
                 lat, lon, how = best.lat, best.lon, "street" if best.how == "osm-street" else "address"
             located[best.how if best.how != "none" else how or "nowhere"] = located.get(best.how if best.how != "none" else how or "nowhere", 0) + 1
             codes = [r.fips for r in sorted(spots[k], key=lambda r: -r.file) if r.fips]
-            rows.append({"ccn": ccn, "name": p["name"], "street": title(newest.street), "city": title(newest.city), "state": newest.state, "zip": newest.zip, "filed": max(set(codes), key=codes.count) if codes else "", "certified": p.begin.date().isoformat(), "ended": "" if pd.isna(p.end) else p.end.date().isoformat(),
+            rows.append({"ccn": ccn, "name": p["name"], "street": title(newest.street), "city": title(newest.city), "state": newest.state, "zip": newest.zip, "filed": codes[0] if codes else "", "certified": p.begin.date().isoformat(), "ended": "" if pd.isna(p.end) else p.end.date().isoformat(),
                          "in_center_hemodialysis": "yes" if p.in_center else "no", "special_purpose": "yes" if ccn[2:4] in SPECIAL else "no", "from_year": first, "to_year": last, "latitude": round(float(lat), 5) if lat == lat else "", "longitude": round(float(lon), 5) if lon == lon else "", "located_by": how})
         if len(runs) > 1 or True:
             at = {y: k for k, first, last in runs for y in range(first, last + 1)}
@@ -475,16 +518,31 @@ def places(work):
     d = pd.DataFrame(rows)
     lost = d[d.located_by == ""]
     d = d[d.located_by != ""].reset_index(drop=True)
-    # The county: the one in Medicare's files if the place is within 60 km of the middle of that county's people, else the county of the closest census tract
+    # The county. A place that was found by its address is in the county whose census tract of 2020 holds it, by the outlines that the site's
+    # maps use. An address is found on the middle line of its street and the outlines are simplified to about 30 m, so where Medicare's newest
+    # record of the address names another county that begins within about 300 m of the place, Medicare's county counts. A place that stands
+    # at the middle of a ZIP code area or a city gets the county of Medicare's newest record if that county is within 60 km. Whatever is
+    # left gets the county of the closest census tract.
     tracts = zip_centers(work, "tract-2020")
     lat, lon = d.latitude.to_numpy(float), d.longitude.to_numpy(float)
-    close = np.concatenate([np.argmin((tracts.lat.to_numpy()[None] - lat[k:k + 500, None]) ** 2 + ((tracts.lon.to_numpy()[None] - lon[k:k + 500, None]) * np.cos(np.radians(lat[k:k + 500, None]))) ** 2, 1) for k in range(0, len(d), 500)])
-    by_map = pd.Series(tracts.index.str[:5].to_numpy()[close], d.index)
+    nearest = np.concatenate([np.argmin((tracts.lat.to_numpy()[None] - lat[k:k + 500, None]) ** 2 + ((tracts.lon.to_numpy()[None] - lon[k:k + 500, None]) * np.cos(np.radians(lat[k:k + 500, None]))) ** 2, 1) for k in range(0, len(d), 500)])
+    by_map = pd.Series(tracts.index.str[:5].to_numpy()[nearest], d.index)
     middle = tracts.assign(c=tracts.index.str[:5]).groupby("c").apply(lambda t: pd.Series({"lat": np.average(t.lat, weights=t.people), "lon": np.average(t.lon, weights=t.people)}), include_groups=False)
     filed = d.filed.where(d.filed.isin(middle.index), "")
     near = pd.Series([c != "" and km(la, lo, middle.lat[c], middle.lon[c]) <= 60 for c, la, lo in zip(filed, lat, lon)], d.index)
-    d["county"] = filed.where(near, by_map)
-    print(f"county: from Medicare's files for {int(near.sum()):,} rows, from the closest census tract for {int((~near).sum()):,}; the two agree for {int((filed[near] == by_map[near]).sum()):,} of the {int(near.sum()):,}")
+    inside, close = within_tracts(lat, lon, np.where(filed != "", filed.str[:2], by_map.str[:2]))
+    again = np.flatnonzero((inside == "") & (filed.str[:2] != by_map.str[:2]).to_numpy())
+    if len(again):
+        more, more_close = within_tracts(lat[again], lon[again], by_map.str[:2].to_numpy()[again])
+        for k, tract, c in zip(again, more, more_close):
+            inside[k], close[k] = tract, close[k] | c
+    inside.index = d.index
+    exact = d.located_by.isin(["address", "street"]) & (inside != "")
+    border = exact & (filed != "") & (filed != inside.str[:5]) & pd.Series([f in c for f, c in zip(filed, close)], d.index)
+    d["county"] = np.where(border, filed, np.where(exact, inside.str[:5], np.where(near, filed, np.where(inside != "", inside.str[:5], by_map))))
+    print(f"county: from the outlines of the census tracts for {int((exact & ~border).sum()):,} rows, of which Medicare's files have the same county for {int((exact & ~border & (filed == d.county)).sum()):,} "
+          f"and no usable county for {int((exact & (filed == '')).sum()):,}; from Medicare's files at a border for {int(border.sum()):,}; from Medicare's files for a place at the middle of an area for {int((~exact & near).sum()):,}; "
+          f"from the closest census tract for {int((~exact & ~near).sum()):,}")
     d = d.drop(columns="filed")[["ccn", "name", "street", "city", "state", "zip", "county", "certified", "ended", "in_center_hemodialysis", "special_purpose", "from_year", "to_year", "latitude", "longitude", "located_by"]]
     d.to_csv(HERE / "facilities.csv", index=False)
     m = pd.DataFrame(moved, columns=["ccn", "other", "km"])

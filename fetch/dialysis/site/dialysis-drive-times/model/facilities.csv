@@ -170,8 +170,8 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 012649,FKC Union Springs,112 W Conecuh Ave,Union Springs,AL,36089,01011,2011-12-14,,yes,no,2011,2025,32.14625,-85.71883,address
 012650,DaVita Limestone County Dialysis,16236 Lucas Ferry Road,Athens,AL,35611,01083,2012-02-17,,yes,no,2012,2025,34.79441,-87.00105,address
 012651,FMC Forestdale,1004 Forestdale Blvd,Birmingham,AL,35214,01073,2012-03-14,,yes,no,2012,2025,33.55595,-86.88858,address
-012652,DaVita Leeds Dialysis,1650 Maxey Drive,Leeds,AL,35094,01073,2012-02-29,,yes,no,2012,2025,33.55754,-86.52374,address
-012653,Fresenius Kidney Care Phenix City,5009 Riverchase Dr Ste 300,Phenix City,AL,36867,01113,2012-04-11,,yes,no,2012,2025,32.51687,-85.01454,address
+012652,DaVita Leeds Dialysis,1650 Maxey Drive,Leeds,AL,35094,01115,2012-02-29,,yes,no,2012,2025,33.55754,-86.52374,address
+012653,Fresenius Kidney Care Phenix City,5009 Riverchase Dr Ste 300,Phenix City,AL,36867,01081,2012-04-11,,yes,no,2012,2025,32.51687,-85.01454,address
 012654,FMC of Taylor Road,100 Mitylene Park Ln,Montgomery,AL,36117,01101,2012-05-25,,yes,no,2012,2025,32.38137,-86.17618,address
 012655,Andalusia Dialysis,757 South Three Notch Street,Andalusia,AL,36420,01039,2012-06-21,2021-11-20,yes,no,2012,2020,31.29956,-86.49225,address
 012656,DCI Mitylene Park,29 Mitylene Park Lane,Montgomery,AL,36117,01101,2012-10-11,2026-06-30,yes,no,2012,2025,32.38192,-86.17608,address
@@ -190,7 +190,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 012669,DaVita Monarch Dialysis,2958 Dorchester Drive,Montgomery,AL,36116,01101,2013-08-22,,yes,no,2013,2025,32.32451,-86.25994,address
 012670,DaVita Red Mountain HT at Home,300-B 22nd Street South,Birmingham,AL,35233,01073,2013-09-26,,no,no,2013,2025,33.51121,-86.7999,address
 012671,FMC Huntsville Home,2325 Pansy Street,Huntsville,AL,35801,01089,2014-01-23,,no,no,2014,2025,34.71396,-86.5775,address
-012672,FMC West Madison,29569 Huntsville Browns Ferry Rd,Madison,AL,35756,01089,2014-01-22,,yes,no,2014,2025,34.72912,-86.79511,address
+012672,FMC West Madison,29569 Huntsville Browns Ferry Rd,Madison,AL,35756,01083,2014-01-22,,yes,no,2014,2025,34.72912,-86.79511,address
 012673,DaVita Home Options of Dothan (PD),1763 E Main Street,Dothan,AL,36301,01069,2014-04-25,,no,no,2014,2025,31.2189,-85.3652,address
 012674,Fresenius Medical Care Brundidge,700 Sara G Lott Blvd,Brundidge,AL,36010,01109,2014-07-01,2023-09-01,yes,no,2014,2022,31.68204,-85.82309,ZIP code area
 012675,Rrc Bessemer Home Choice,650 9th Avenue SW Suite 104,Bessemer,AL,35020,01073,2014-08-06,2015-01-01,no,no,2014,2014,33.42766,-86.92371,address
@@ -233,14 +233,14 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 012713,Huntsville Metro Dialysis,"2317 Memorial Pkwy SW, Suite 105",Huntsville,AL,35801,01089,2021-03-11,2022-11-22,yes,no,2021,2021,34.72994,-86.59663,street
 012714,FKC Central Mobile,664 S University Blvd,Mobile,AL,36609,01097,2021-02-12,,yes,no,2021,2025,30.65307,-88.16124,address
 012715,"East Montgomery Community Dialysis, LLC",6890 Winton Blount Blvd,Montgomery,AL,36117,01101,2021-10-05,2023-05-31,yes,no,2021,2022,32.3779,-86.17581,address
-012716,DaVita Imperial Home Dialysis,5406 Hwy 280 Ste C100,Birmingham,AL,35242,01073,2022-04-08,,no,no,2022,2025,33.41833,-86.67034,address
+012716,DaVita Imperial Home Dialysis,5406 Hwy 280 Ste C100,Birmingham,AL,35242,01117,2022-04-08,,no,no,2022,2025,33.41833,-86.67034,address
 012717,PCD Auburn,1562 Professional Way,Auburn,AL,36830,01081,2022-05-06,,yes,no,2022,2025,32.63148,-85.44892,address
 012718,FKC Foothills Dialysis,914 Dr Edward Hillard Dr,Tuscaloosa,AL,35401,01125,2022-08-25,,yes,no,2022,2025,33.206,-87.53029,address
 012719,FMC Mobile Transitional Care and Home Therapies,3250 Airport Blvd Ste C,Mobile,AL,36606,01097,2023-02-17,,yes,no,2023,2025,30.67845,-88.12047,address
 012720,FKC Narrow Lane,2010 E South Blvd,Montgomery,AL,36116,01101,2023-04-12,,yes,no,2023,2025,32.3271,-86.25782,street
 012721,DaVita Marshall County Home Training,777 US Highway 431,Boaz,AL,35957,01095,2023-05-03,,no,no,2023,2025,34.19782,-86.15024,address
 012722,Vaughan Kidney Care An Innovative Renal Care Cente,1360 E Highland Ave,Selma,AL,36703,01047,2024-08-14,2025-08-08,yes,no,2024,2024,32.43122,-87.01606,address
-012723,DaVita Chace Lake Dialysis,"1837 Montgomery Hwy, Ste 109",Hoover,AL,35244,01073,2024-09-04,,yes,no,2024,2025,33.35053,-86.79512,address
+012723,DaVita Chace Lake Dialysis,"1837 Montgomery Hwy, Ste 109",Hoover,AL,35244,01117,2024-09-04,,yes,no,2024,2025,33.35053,-86.79512,address
 012725,Fresenius Kidney Care Madison Home,1896 Slaughter Rd,Madison,AL,35758,01089,2024-06-26,,no,no,2024,2025,34.75328,-86.71444,address
 012727,Fresenius Medical Care Metro Huntsville,2317 Memorial Parkway SW,Huntsville,AL,35801,01089,2025-11-05,,yes,no,2025,2025,34.71802,-86.59169,street
 013500,Univ of Al Hosp Dial Clin at Sylacauga,1385 West Fort Williams Street,Sylacauga,AL,35150,01121,1987-08-10,1998-08-01,yes,no,1987,1997,33.16439,-86.27436,address
@@ -384,7 +384,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 032594,Salt River Dialysis Center (FMC),10301 E Osborn Rd Bldg 14,Scottsdale,AZ,85256,04013,2002-07-10,,yes,no,2012,2025,33.48774,-111.86009,address
 032595,Glendale Family Health Center and Dialysis Service,5141 West Lamar Road,Glendale,AZ,85301,04013,2002-10-16,2017-05-31,yes,no,2002,2016,33.53659,-112.16985,address
 032596,USRC Northeast Phoenix,3305 E Greenway Rd Ste 1,Phoenix,AZ,85032,04013,2002-10-18,,yes,no,2002,2025,33.62627,-112.01142,address
-032597,San Carlos Dialysis (FMC),Highway 70 & 170 Srt,Peridot,AZ,85542,04007,2003-02-19,,yes,no,2003,2019,33.30198,-110.43074,ZIP code area
+032597,San Carlos Dialysis (FMC),Highway 70 & 170 Srt,Peridot,AZ,85542,04009,2003-02-19,,yes,no,2003,2019,33.30198,-110.43074,ZIP code area
 032597,San Carlos Dialysis (FMC),860 US Highway 70,Peridot,AZ,85542,04007,2003-02-19,,yes,no,2020,2025,33.29909,-110.47438,address
 032598,Renal Care Group - Mammoth,14786 South State Highway 77,Mammoth,AZ,85618,04021,2003-04-16,2024-10-01,yes,no,2003,2023,32.72223,-110.64453,ZIP code area
 032599,Ahwatukee Dialysis (FMC),"4629 East Chandler Boulevard, Suite 100",Phoenix,AZ,85048,04013,2003-05-07,,yes,no,2003,2013,33.30519,-111.98621,address
@@ -697,7 +697,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 052529,Gambro Healthcare - San Fernando,12990 Branford Ste P,Pacoima,CA,91331,06037,1976-09-01,1999-04-30,yes,no,1985,1998,34.23907,-118.41561,address
 052530,University Dialysis Center,300 University Ave Ste 103,Sacramento,CA,95825,06067,1977-08-19,2005-07-28,yes,no,1985,2004,38.57142,-121.41474,address
 052531,SCH Modesto Coffee,3500 Coffee Road #21,Modesto,CA,95355,06099,1977-08-10,,yes,no,1985,2025,37.68894,-120.976,address
-052532,DaVita Riverside Dialysis Center,"4361 Latham Street, Suite 100",Riverside,CA,92501,06071,1978-11-02,,yes,no,1985,2025,34.00214,-117.37406,address
+052532,DaVita Riverside Dialysis Center,"4361 Latham Street, Suite 100",Riverside,CA,92501,06065,1978-11-02,,yes,no,1985,2025,34.00214,-117.37406,address
 052534,RAI-East Bay-Oakland,"3012 Summit Street, Suite 6630",Oakland,CA,94609,06001,1976-09-01,2026-05-01,yes,no,1985,2011,37.81912,-122.26458,address
 052534,RAI-East Bay-Oakland,2628 International Boulevard Suite 100,Oakland,CA,94601,06001,1976-09-01,2026-05-01,yes,no,2012,2025,37.78117,-122.23204,address
 052535,Artificial Kidney Med Clinic Inc,2350 N California,Stockton,CA,95204,06077,1977-08-12,1990-12-20,yes,no,1985,1989,37.97492,-121.29072,address
@@ -715,7 +715,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 052548,Bio-Medical Applications of Uk,425 S Orchard Avenue,Ukiah,CA,95482,06045,1977-07-25,2006-06-29,yes,no,1985,2005,39.14866,-123.19881,address
 052549,Fresenius Medical Care Burbank,"2031 Alameda Avenue, Suite 202",Burbank,CA,91506,06037,1977-08-30,,yes,no,1985,2025,34.15988,-118.32332,address
 052550,Loma Linda University Kidney Center,11375 Anderson Street,Loma Linda,CA,92354,06071,1977-12-02,,no,no,1985,2025,34.04711,-117.26107,address
-052551,Satellite Dialysis Ctr,"585 Glenwood Avenue,",Menlo Park,CA,94025,06085,1977-12-05,1996-07-28,yes,no,1985,1995,37.45615,-122.18693,address
+052551,Satellite Dialysis Ctr,"585 Glenwood Avenue,",Menlo Park,CA,94025,06081,1977-12-05,1996-07-28,yes,no,1985,1995,37.45615,-122.18693,address
 052552,DaVita Upland Dialysis,600 N. 13th Avenue,Upland,CA,91786,06071,1978-04-28,,yes,no,1985,2025,34.101,-117.63357,address
 052553,DaVita Chico Dialysis Center,530 Cohasset Road,Chico,CA,95926,06007,1981-08-22,,yes,no,1985,2025,39.75184,-121.85306,street
 052554,DaVita Valley Dialysis Center,16149 Hart Street,Van Nuys,CA,91406,06037,1978-12-01,,yes,no,1985,2012,34.19759,-118.48473,address
@@ -961,7 +961,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 052768,DaVita Diamond Valley Dialysis Center,1181 N. State St.,San Jacinto,CA,92583,06065,1995-07-06,,yes,no,2019,2025,33.80339,-116.972,address
 052769,DaVita Chinatown Dialysis,636 Clay Street,San Francisco,CA,94111,06075,1995-09-19,,yes,no,1995,2025,37.79457,-122.40431,address
 052770,DaVita Selma Dialysis,2711 Cinema Way #111,Selma,CA,93662,06019,1995-09-27,,yes,no,1995,2025,36.57294,-119.62423,address
-052771,Visalia at Home,1120 N Chinowth St,Visalia,CA,93291,06019,1995-10-24,2023-03-01,no,no,1995,2022,36.3386,-119.33626,address
+052771,Visalia at Home,1120 N Chinowth St,Visalia,CA,93291,06107,1995-10-24,2023-03-01,no,no,1995,2022,36.3386,-119.33626,address
 052772,RAI - Hospital Circle - Westminster,290 Hospital Circle,Westminster,CA,92683,06059,1995-12-20,,yes,no,1995,2025,33.76217,-117.99567,address
 052773,DaVita Westminster South Dialysis,14014 Magnolia St.,Westminster,CA,92683,06059,1995-09-29,,yes,no,1995,2025,33.75893,-117.97225,address
 052774,Sunrise Community Dialysis Clinic,2951 Sunrise Blvd,Rancho Cordova,CA,95742,06067,1995-11-15,2011-10-01,yes,no,1995,2010,38.5957,-121.26553,address
@@ -1002,7 +1002,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 052804,DaVita Montclair Dialysis Center,9142 Monte Vista Ave,Montclair,CA,91763,06071,1997-05-23,,yes,no,2015,2025,34.08802,-117.69832,address
 052805,DaVita Grass Valley Dialysis,"360 Crown Point Circle, Suite 210",Grass Valley,CA,95945,06057,1997-05-12,,yes,no,1997,2025,39.21996,-121.03231,address
 052806,USRC Baldwin Hills,3705 S. La Brea Avenue,Los Angeles,CA,90016,06037,1997-07-03,,yes,no,1997,2025,34.01984,-118.35566,address
-052807,DaVita Valley View Dialysis,26900 Cactus Avenue,Moreno Valley,CA,92555,06071,1997-05-18,,yes,no,1997,2025,33.91019,-117.19363,address
+052807,DaVita Valley View Dialysis,26900 Cactus Avenue,Moreno Valley,CA,92555,06065,1997-05-18,,yes,no,1997,2025,33.91019,-117.19363,address
 052808,DaVita Saddleback Dialysis,23141 Plaza Pointe Drive,Laguna Hills,CA,92653,06059,1997-09-10,,yes,no,1997,2025,33.62689,-117.72325,address
 052809,USRC West LA Dialysis,1801 S. La Cienega Blvd.,Los Angeles,CA,90035,06037,1997-08-28,,yes,no,1997,2025,34.04448,-118.37689,address
 052810,DaVita Benicia Dialysis,560 1st Street,Benicia,CA,94510,06095,1997-06-30,,yes,no,1997,2025,38.04862,-122.15934,address
@@ -1106,7 +1106,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 052898,RAI - Laguna Canyon - Irvine,16255 Laguna Canyon Road,Irvine,CA,92618,06059,2003-02-19,,yes,no,2003,2025,33.65874,-117.76836,address
 052899,USRC LA Dialysis,"1125 West Sixth Street, Suite 101-102",Los Angeles,CA,90017,06037,2003-03-12,,yes,no,2003,2020,34.05443,-118.26287,address
 052899,USRC LA Dialysis,2100 W 3rd St. Suite 110 and 105,Los Angeles,CA,90057,06037,2003-03-12,,yes,no,2021,2025,34.06292,-118.27275,address
-053500,Uc Renal Center,1001 Potrero Avenue Building 100,San Francisco,CA,94110,06001,1977-08-10,1997-11-01,yes,no,1985,1996,37.75611,-122.40656,address
+053500,Uc Renal Center,1001 Potrero Avenue Building 100,San Francisco,CA,94110,06075,1977-08-10,1997-11-01,yes,no,1985,1996,37.75611,-122.40656,address
 053501,Pediatric Dialysis Unit at UCSF,"400 Parnassus Avenue, A276",San Francisco,CA,94143,06075,1977-08-09,,yes,no,1985,2015,37.7636,-122.45763,address
 053501,Pediatric Dialysis Unit at UCSF,"1825 4th Street, Room M5209",San Francisco,CA,94143,06075,1977-08-09,,yes,no,2016,2025,37.76594,-122.39077,address
 053502,Pioneers Mem Hosp Hdial Unit,207 W Legions Rd,Brawley,CA,92227,06025,1977-08-12,1990-10-31,yes,no,1985,1989,32.95989,-115.55303,address
@@ -1163,7 +1163,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 062516,Westminster Dialysis Center,9053 Harlan St #90,Westminster,CO,80031,08059,1990-10-26,2018-11-01,yes,no,1990,2017,39.86007,-105.06399,address
 062517,DaVita Boulder Dialysis Center,2880 Folsom St Ste 110,Boulder,CO,80304,08013,1990-12-31,,yes,no,1990,2025,40.0286,-105.26304,address
 062518,South Denver Dialysis Center,850 E Harvard Ave Ste 60,Denver,CO,80210,08031,1976-09-01,2019-07-20,yes,no,1985,2018,39.67124,-104.97755,address
-062519,DaVita Littleton Dialysis Center,209 W County Line Rd,Highlands Ranch,CO,80129,08035,1993-09-15,,yes,no,1993,2025,39.56617,-104.99129,address
+062519,DaVita Littleton Dialysis Center,209 W County Line Rd,Highlands Ranch,CO,80129,08005,1993-09-15,,yes,no,1993,2025,39.56617,-104.99129,address
 062520,Pueblo Dialysis (FMC),41 Montebello Rd Ste 102,Pueblo,CO,81001,08101,1994-10-01,,yes,no,1994,2025,38.30572,-104.59826,address
 062521,DaVita Arvada Dialysis Center,9950 W 80th Ave,Arvada,CO,80005,08059,1995-12-05,,yes,no,1995,2025,39.8419,-105.10959,address
 062522,Fresenius Medical Care Canon City Dialysis,2245 Fremont Drive,Canon City,CO,81212,08043,1996-05-17,2023-12-01,yes,no,1996,2022,38.44823,-105.21504,address
@@ -1189,9 +1189,9 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 062540,DaVita East Aurora Dialysis,482 South Chambers Road,Aurora,CO,80017,08005,2002-05-01,,yes,no,2002,2025,39.7066,-104.8099,address
 062541,DaVita Mile High Home Dialysis,1750 Pierce St,Lakewood,CO,80214,08059,2002-08-23,,no,no,2002,2025,39.74462,-105.07194,address
 062542,DaVita Brighton Dialysis,4700 E Bromley Ln,Brighton,CO,80601,08001,2004-05-27,,yes,no,2004,2025,39.97232,-104.7615,address
-062543,DaVita Lonetree Dialysis Center,9777 Pyramid Ct Ste 140,Englewood,CO,80112,08005,2004-11-17,,yes,no,2004,2025,39.53835,-104.86599,address
+062543,DaVita Lonetree Dialysis Center,9777 Pyramid Ct Ste 140,Englewood,CO,80112,08035,2004-11-17,,yes,no,2004,2025,39.53835,-104.86599,address
 062544,Belcaro Dialysis Center,755 S Colorado Blvd,Denver,CO,80246,08031,2004-11-19,2023-06-08,yes,no,2004,2022,39.70322,-104.94087,address
-062545,Fresenius Medical Care East Denver Dialysis,962 Potomac St,Aurora,CO,80011,08001,2005-02-02,,yes,no,2005,2025,39.73238,-104.82817,address
+062545,Fresenius Medical Care East Denver Dialysis,962 Potomac St,Aurora,CO,80011,08005,2005-02-02,,yes,no,2005,2025,39.73238,-104.82817,address
 062546,DaVita Denver Dialysis Center,2900 N Downing St Ste C,Denver,CO,80205,08031,2005-04-27,,yes,no,2005,2025,39.7583,-104.97327,address
 062547,DaVita Durango Dialysis Center,72 Suttle St,Durango,CO,81303,08067,2005-05-04,,yes,no,2005,2016,37.24708,-107.87643,address
 062547,DaVita Durango Dialysis Center,72 Suttle Street,Denver,CO,80260,08001,2005-05-04,,yes,no,2017,2017,39.8673,-105.00868,ZIP code area
@@ -1220,7 +1220,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 062569,DaVita Black Canyon Dialysis,3421 S Rio Grande Ave,Montrose,CO,81401,08085,2010-10-13,,yes,no,2010,2025,38.44593,-107.86912,address
 062570,Kidney Center of Bear Creek (ARA),11058 West Jewell Ave,Lakewood,CO,80232,08059,2011-06-13,,yes,no,2011,2025,39.68205,-105.12156,address
 062571,"Thornton Kidney Center, LLC",8451 Pearl St,Thornton,CO,80229,08001,2011-10-12,2022-03-25,yes,no,2011,2021,39.85008,-104.97938,address
-062572,DaVita South West Denver Dialysis,8601 W Cross Dr Unit C2,Littleton,CO,80123,08005,2011-11-23,,yes,no,2011,2025,39.61456,-105.09379,address
+062572,DaVita South West Denver Dialysis,8601 W Cross Dr Unit C2,Littleton,CO,80123,08059,2011-11-23,,yes,no,2011,2025,39.61456,-105.09379,address
 062573,"Kidney Center on Main, LLC, the","2144 N Main St, Ste 2",Longmont,CO,80501,08013,2012-03-16,2022-03-01,yes,no,2012,2021,40.19671,-105.10233,address
 062574,DaVita Red Hawk Dialysis,4348 Woodland Blvd Ste 131,Castle Rock,CO,80104,08035,2012-05-03,,yes,no,2012,2025,39.4054,-104.85313,address
 062575,Pavilion Dialysis (FMC),723 Delaware St #M105,Denver,CO,80204,08031,2012-05-02,,yes,no,2012,2025,39.72774,-104.99292,address
@@ -1233,7 +1233,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 062581,Kidney Center of Northridge (ARA),"1865 W 121st Ave, Ste 300C",Westminster,CO,80234,08001,2013-08-23,,yes,no,2013,2025,39.91617,-105.00915,address
 062582,DaVita West Lakewood Dialysis,"11700 W 2nd Pl, Ste 325",Lakewood,CO,80228,08059,2013-12-04,,yes,no,2013,2025,39.71796,-105.12912,address
 062583,Parker Kidney Center (ARA),18320 E Cottonwood Dr Ste C,Parker,CO,80138,08035,2013-12-18,,yes,no,2013,2025,39.5586,-104.77445,address
-062584,South Denver Dialysis (FMC),3410 S Galena St Suite 100,Denver,CO,80231,08005,2014-04-30,,yes,no,2014,2025,39.65487,-104.87012,address
+062584,South Denver Dialysis (FMC),3410 S Galena St Suite 100,Denver,CO,80231,08031,2014-04-30,,yes,no,2014,2025,39.65487,-104.87012,address
 062585,North Greeley Dialysis (FMC),1212 9th St,Greeley,CO,80631,08123,2014-09-17,,yes,no,2014,2025,40.4239,-104.69832,address
 062586,DaVita Greeley Dialysis,2812 W 10th St,Greeley,CO,80634,08123,2014-10-24,,yes,no,2014,2025,40.42279,-104.7258,address
 062587,Kidney Center of Wheat Ridge (ARA),6920 W 38th AVE,Wheat Ridge,CO,80033,08059,2015-07-31,,yes,no,2015,2025,39.76933,-105.0735,address
@@ -1246,7 +1246,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 062594,Liberty Dialysis-Colorado Springs West,3326 Centennial Blvd,Colorado Springs,CO,80907,08041,2020-03-31,,yes,no,2020,2025,38.87898,-104.84765,address
 062595,Fresenius Kidney Care Castle Rock Dialysis,4352 Trail Boss Drive,Castle Rock,CO,80104,08035,2020-04-10,,yes,no,2020,2025,39.40555,-104.85911,address
 062596,Fresenius Kidney Care Sloans Lake,4097 West Colfax Ave,Denver,CO,80204,08031,2020-10-09,,yes,no,2020,2025,39.7404,-105.04039,address
-062597,USRC Altitude Dialysis,12100 E Illiff Ave,Aurora,CO,80014,08001,2021-09-17,,yes,no,2021,2025,39.67474,-104.84719,address
+062597,USRC Altitude Dialysis,12100 E Illiff Ave,Aurora,CO,80014,08005,2021-09-17,,yes,no,2021,2025,39.67474,-104.84719,address
 062598,USRC Lone Tree,9777 S Yosemite St,Lonetree,CO,80124,08035,2022-02-23,,yes,no,2022,2025,39.53937,-104.88557,address
 062599,DaVita Red Rocks Dialysis,"9945 W Remington Place, Suite 1",Littleton,CO,80128,08059,2022-11-28,,yes,no,2022,2025,39.56472,-105.10812,address
 062600,Fresenius Kidney Care West Belleview,200 W Belleview Ave,Englewood,CO,80110,08005,2023-07-06,,yes,no,2023,2025,39.62401,-104.98993,address
@@ -1341,7 +1341,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 082504,Renal Care Centers of Wilmington,7th & Clayton Streets,Wilmington,DE,19805,10003,1989-01-01,1990-12-31,yes,no,1989,1989,39.74463,-75.57005,address
 082505,FKC Riverside Park,"700 W Lea Blvd, Unit G2",Wilmington,DE,19802,10003,1989-12-15,,yes,no,1989,2025,39.76835,-75.53002,address
 082506,FKC Christiana,63 University Plaza,Newark,DE,19702,10003,1989-12-29,,yes,no,1989,2025,39.66661,-75.67008,address
-082507,FKC Milford,656D North DuPont Highway,Milford,DE,19963,10005,1995-02-23,,yes,no,1995,2025,38.91793,-75.44062,address
+082507,FKC Milford,656D North DuPont Highway,Milford,DE,19963,10001,1995-02-23,,yes,no,1995,2025,38.91793,-75.44062,address
 082508,Fresenius Medical Care Seaford,23006 Sussex Highway,Seaford,DE,19973,10005,1998-03-23,2017-12-01,yes,no,1998,2016,38.65135,-75.59442,street
 082509,FKC First State,608 Ferry Cut-Off,New Castle,DE,19720,10003,1998-04-27,,yes,no,1998,2025,39.66439,-75.56423,address
 082510,FKC Rehoboth,"20699 Coastal Highway, Unit 3",Rehoboth,DE,19971,10005,2000-06-28,,yes,no,2000,2014,38.70524,-75.08645,address
@@ -1642,7 +1642,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 102665,DaVita Palmetto Artificial Kidney Center,7150 W 20th Ave Ste 109,Hialeah,FL,33016,12086,1993-11-19,,yes,no,1993,2025,25.88689,-80.32449,address
 102666,DaVita Marianna Dialysis Center,2930 Optimist Dr,Marianna,FL,32448,12063,1994-04-25,,yes,no,1994,2025,30.77834,-85.2529,address
 102668,BMA - Starke,444 W Madison St,Starke,FL,32091,12007,1994-05-23,,yes,no,1994,2025,29.9445,-82.11428,address
-102669,Suncoast Dialysis Inc,2820 Scherer Drive Ste #210a,Saint Petersburg,FL,33716,12081,1994-05-26,1998-12-01,yes,no,1994,1997,27.88553,-82.67159,address
+102669,Suncoast Dialysis Inc,2820 Scherer Drive Ste #210a,Saint Petersburg,FL,33716,12103,1994-05-26,1998-12-01,yes,no,1994,1997,27.88553,-82.67159,address
 102670,DaVita Lighthouse Point Dialysis,1983 West Hillsboro Blvd,Deerfield Beach,FL,33442,12011,1994-06-20,,yes,no,1994,2012,26.31807,-80.13075,address
 102670,DaVita Lighthouse Point Dialysis,200 SW Natura Ave,Deerfield Beach,FL,33441,12011,1994-06-20,,yes,no,2013,2025,26.31408,-80.11298,address
 102671,Renex Dialysis Clinic of Tampa,3614 W Kennedy Blvd Suite A,Tampa,FL,33609,12057,1994-08-01,2004-08-31,yes,no,1994,2003,27.94475,-82.5019,address
@@ -1712,7 +1712,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 102728,DaVita Palm Coast Dialysis,13 Kingswood Dr Suite A,Palm Coast,FL,32137,12035,1997-11-19,,yes,no,1997,2025,29.55359,-81.21281,address
 102729,Physicians Dialysis Assoc of Tampa,"829 W Martin Luther King, Jr Blvd",Tampa,FL,33603,12057,1998-03-04,2001-12-31,yes,no,1998,2000,27.98163,-82.47025,address
 102730,BMA of St Lucie West,1095 NW St Lucie Blvd,Port Saint Lucie,FL,34986,12111,1998-01-22,2002-04-09,yes,no,1998,2001,27.32994,-80.39765,ZIP code area
-102731,DaVita Ocala Regional Kidney Center-South,13940 US Hwy 441 Bldg 400,Lady Lake,FL,32159,12069,1998-03-19,,yes,no,1998,2025,28.95825,-81.96369,address
+102731,DaVita Ocala Regional Kidney Center-South,13940 US Hwy 441 Bldg 400,Lady Lake,FL,32159,12119,1998-03-19,,yes,no,1998,2025,28.95825,-81.96369,address
 102732,North Melbourne Dialysis,14 Suntree Place Suite 102,Melbourne,FL,32940,12009,1998-05-08,,yes,no,1998,2025,28.22747,-80.67985,address
 102733,Lakewood Ranch Dialysis,8470 Cooper Creek Blvd,University Park,FL,34201,12081,1998-04-06,2022-10-12,yes,no,1998,2021,27.40343,-82.46854,ZIP code area
 102734,Hemodialysis of Florida Inc,"13500 N Kendall Drive, Suite 131",Miami,FL,33186,12086,1998-05-06,2001-03-16,yes,no,1998,2000,25.68536,-80.41321,address
@@ -1821,7 +1821,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 102827,DaVita Sanford Dialysis,1701 W 1st St,Sanford,FL,32771,12117,2005-11-30,,yes,no,2005,2020,28.81174,-81.28614,address
 102827,DaVita Sanford Dialysis,902 S Persimmon Ave,Sanford,FL,32771,12117,2005-11-30,,yes,no,2021,2025,28.80362,-81.28895,address
 102828,Renal Care Partners Home Program Inc,4970 SW 52nd Street Ste 302,Davie,FL,33314,12011,2005-11-28,2016-11-18,yes,no,2005,2015,26.05712,-80.21189,address
-102829,DaVita Apopka Dialysis,640 Executive Park Court,Apopka,FL,32703,12095,2006-03-08,,yes,no,2006,2020,28.66811,-81.4469,address
+102829,DaVita Apopka Dialysis,640 Executive Park Court,Apopka,FL,32703,12117,2006-03-08,,yes,no,2006,2020,28.66811,-81.4469,address
 102829,DaVita Apopka Dialysis,9200 Bear Lake Road,Apopka,FL,32703,12095,2006-03-08,,yes,no,2021,2025,28.64164,-81.44306,address
 102830,Middleburg Dialysis LLC,2070 Palmetto St,Middleburg,FL,32068,12019,2006-03-20,,yes,no,2006,2025,30.07242,-81.86295,address
 102831,Hilliard Dialysis Center LLC,551858 US Hwy 1 #118,Hilliard,FL,32046,12089,2006-03-27,,yes,no,2006,2025,30.69413,-81.9198,address
@@ -1997,7 +1997,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 112567,Piedmont Dialysis,"105 Collier Road, N.W., Level B",Atlanta,GA,30309,13121,1989-11-05,2016-05-27,yes,no,1989,2015,33.80856,-84.39811,address
 112568,DaVita Atlanta Airport Dialysis,2685 Metropolitan Parkway SW,Atlanta,GA,30315,13121,1990-08-22,,yes,no,1990,2025,33.68159,-84.40779,address
 112569,Gwinnett Dialysis Center,605 Old Norcross Road,Lawrenceville,GA,30045,13135,1990-09-27,,yes,no,1990,2025,33.95889,-84.00972,address
-112570,Gambro Healthcare- Augusta,"130 Davis Road, Ste B",Martinez,GA,30907,13073,1990-09-12,2005-04-30,yes,no,1990,2004,33.50078,-82.08258,address
+112570,Gambro Healthcare- Augusta,"130 Davis Road, Ste B",Martinez,GA,30907,13245,1990-09-12,2005-04-30,yes,no,1990,2004,33.50078,-82.08258,address
 112571,DaVita Milledgeville Dialysis,400 South Wayne Street,Milledgeville,GA,31061,13009,1990-10-18,,yes,no,1990,2025,33.07693,-83.22581,address
 112572,East Cobb Dialysis,"4880 Lower Roswell Road, Ste # 770",Marietta,GA,30068,13067,2015-06-24,2023-03-11,yes,no,2015,2022,33.96604,-84.40929,address
 112573,Columbus Dialysis Center,6228 Bradley Park Drive,Columbus,GA,31904,13215,1990-01-02,,yes,no,1990,2025,32.53456,-84.9637,address
@@ -2009,7 +2009,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 112579,DaVita Wylds Road Dialysis,1815 Wylds Road,Augusta,GA,30909,13245,1992-10-21,,yes,no,1992,2025,33.45633,-82.07205,address
 112580,Nephrology Center of Macon Inc,750 Baconsfield Drive Suite 103,Macon,GA,31201,13021,1992-10-13,1995-02-19,yes,no,1992,1994,32.85049,-83.62727,address
 112581,DaVita Cobb Dialysis,3865 Medical Park Drive,Austell,GA,30106,13067,1991-05-17,,yes,no,1991,2025,33.8596,-84.60264,address
-112582,FMC- Central Atl Dialysis Ctr,22 Executive Pk W Ste 2200,Atlanta,GA,30309,13121,1993-04-30,2016-01-08,yes,no,1993,2015,33.82699,-84.33666,address
+112582,FMC- Central Atl Dialysis Ctr,22 Executive Pk W Ste 2200,Atlanta,GA,30309,13089,1993-04-30,2016-01-08,yes,no,1993,2015,33.82699,-84.33666,address
 112583,DaVita Dialysis Center of Middle Georgia-Macon,747 Second Street,Macon,GA,31201,13021,1993-05-27,,yes,no,1993,2017,32.83226,-83.63275,address
 112583,DaVita Dialysis Center of Middle Georgia-Macon,2494 2nd St,Macon,GA,31206,13021,1993-05-27,,yes,no,2018,2025,32.81532,-83.64613,address
 112584,Nephrology Center of Statesboro,4b College Plaza,Statesboro,GA,30458,13031,1993-07-28,2014-10-20,yes,no,1993,2013,32.44156,-81.78422,address
@@ -2176,7 +2176,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 112729,Bakers Ferry Dialysis,3645 Bakers Ferry Road,Atlanta,GA,30331,13121,2002-11-19,2023-10-28,yes,no,2002,2022,33.76003,-84.50812,address
 112730,FMC - Newnan Dialysis Services,101 Werz Industrial Drive,Newnan,GA,30263,13077,2002-11-05,,yes,no,2002,2025,33.39968,-84.76342,address
 112731,"Atlanta Home Dialysis, LLC","231 14th Street, NW, Suite A",Atlanta,GA,30318,13121,2003-02-26,2004-12-31,no,no,2003,2003,33.78651,-84.39486,address
-112732,"Fort Valley Dialysis Center, LLC",135 Avera Drive,Fort Valley,GA,31030,13079,2003-03-07,,yes,no,2003,2025,32.56761,-83.87931,address
+112732,"Fort Valley Dialysis Center, LLC",135 Avera Drive,Fort Valley,GA,31030,13225,2003-03-07,,yes,no,2003,2025,32.56761,-83.87931,address
 112733,USRC Adel,203 East Robin Street,Adel,GA,31620,13075,2003-06-04,,yes,no,2003,2011,31.13064,-83.42617,ZIP code area
 112733,USRC Adel,701 North Hutchinson Ave,Adel,GA,31620,13075,2003-06-04,,yes,no,2012,2025,31.14401,-83.42589,address
 112734,FMCNA Dialysis Services of Chattahoochee Valley,2042 Wynnton Road,Columbus,GA,31906,13215,2003-06-17,,yes,no,2003,2025,32.46911,-84.96204,address
@@ -2196,12 +2196,12 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 112748,"Community Dialysis Center of Columbus, LLC",1120-13th Street,Columbus,GA,31901,13215,2005-03-30,,yes,no,2005,2025,32.47045,-84.97656,address
 112749,Fresenius Medical Care Carroll County,"157 Clinic Avenue, Ste 102",Carrollton,GA,30117,13045,2005-04-21,,yes,no,2005,2024,33.5691,-85.07695,address
 112749,Fresenius Medical Care Carroll County,305 Centennial Dr,Carrollton,GA,30116,13045,2005-04-21,,yes,no,2025,2025,33.58042,-85.01571,ZIP code area
-112750,Fresenius Medical Care College Park,2545 Sullivan Road,College Park,GA,30337,13063,2005-06-29,2026-04-01,yes,no,2005,2025,33.62475,-84.46764,address
+112750,Fresenius Medical Care College Park,2545 Sullivan Road,College Park,GA,30337,13121,2005-06-29,2026-04-01,yes,no,2005,2025,33.62475,-84.46764,address
 112751,Fresenius Medical Care Bremen,108 Redding Drive,Bremen,GA,30110,13143,2005-07-27,,yes,no,2005,2025,33.71951,-85.11945,address
 112752,Fresenius Kidney Care Seven Hills,172 Three Rivers Drive NE,Rome,GA,30161,13115,2005-09-08,,yes,no,2005,2025,34.29049,-85.14664,address
 112753,"Stockbridge Dialysis Clinic,LLC",3580 Cameron Parkway,Stockbridge,GA,30281,13063,2005-09-21,,yes,no,2005,2025,33.55288,-84.27488,address
 112754,USRC Macon Hemlock Dialysis,657 Hemlock St Ste 100,Macon,GA,31201,13021,2005-12-22,,yes,no,2005,2025,32.83187,-83.63421,address
-112755,Fresenius Medical Care Loganville,3431 Hwy 81 S,Loganville,GA,30052,13135,2005-12-02,,yes,no,2005,2025,33.81942,-83.87684,address
+112755,Fresenius Medical Care Loganville,3431 Hwy 81 S,Loganville,GA,30052,13297,2005-12-02,,yes,no,2005,2025,33.81942,-83.87684,address
 112756,Lindbergh Dialysis Center,2695 Buford Hwy Ste 108,Atlanta,GA,30324,13089,2006-01-04,2011-05-31,yes,no,2006,2010,33.82792,-84.34658,address
 112757,Barnesville Dialysis,783 Hwy 341 S,Barnesville,GA,30204,13171,2006-01-03,2014-04-25,yes,no,2006,2013,33.05583,-84.14698,ZIP code area
 112758,DaVita Sugarloaf Dialysis,1705 Belle Meade Ct Ste 110,Lawrenceville,GA,30043,13135,2005-12-19,,yes,no,2005,2025,33.96104,-84.05542,address
@@ -2232,7 +2232,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 112782,FMC Sandy Springs,7840 Roswell Rd Bldg 200 St 210,Atlanta,GA,30350,13121,2006-12-12,2023-01-03,yes,no,2006,2022,33.9735,-84.3572,address
 112783,FMC - Palmetto Dialysis Clinic,500 Walnut Way,Palmetto,GA,30268,13121,2007-09-19,,yes,no,2007,2025,33.52986,-84.65871,address
 112784,DaVita North Henry Dialysis,5627 N Henry Blvd Ste I-1,Stockbridge,GA,30281,13151,2007-09-18,,yes,no,2007,2016,33.5517,-84.25776,address
-112784,DaVita North Henry Dialysis,3546 Highway 138 SE,Stockbridge,GA,30281,13151,2007-09-18,,yes,no,2017,2025,33.59918,-84.10297,address
+112784,DaVita North Henry Dialysis,3546 Highway 138 SE,Stockbridge,GA,30281,13247,2007-09-18,,yes,no,2017,2025,33.59918,-84.10297,address
 112785,Fresenius Medical Care South Dekalb / Rockdale,6085 Hillandale Drive,Lithonia,GA,30058,13089,2007-07-26,,yes,no,2007,2025,33.73552,-84.12411,ZIP code area
 112786,Fresenius Medical Care River City,2443 Brookstone Center Parkway,Columbus,GA,31904,13215,2007-11-07,,yes,no,2007,2025,32.53704,-84.98077,address
 112787,FMC Candler County Dialysis,380 Sconyers Street,Metter,GA,30439,13043,2008-01-03,2010-06-19,yes,no,2008,2009,32.4061,-82.06752,address
@@ -2281,13 +2281,13 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 112827,Snellville Dialysis Center,2290 Oak Road,Snellville,GA,30078,13135,2010-02-23,,yes,no,2010,2025,33.86056,-84.01898,address
 112828,DaVita Conyers Dialysis,1501 Milstead Rd NE,Conyers,GA,30012,13247,2010-03-16,,yes,no,2010,2025,33.68227,-84.00171,address
 112829,Colonial Springs Dialysis,"2840 East West Connector, Ste 350",Austell,GA,30106,13067,2010-03-02,2023-01-28,yes,no,2010,2022,33.84028,-84.62175,ZIP code area
-112830,Fresenius Medical Care Hiram,3919 Atlanta Highway,Hiram,GA,30141,13067,2010-04-28,,yes,no,2010,2025,33.90445,-84.77225,street
+112830,Fresenius Medical Care Hiram,3919 Atlanta Highway,Hiram,GA,30141,13223,2010-04-28,,yes,no,2010,2025,33.90445,-84.77225,street
 112831,DaVita Magnolia Oaks Dialysis,2377 Hwy 196 West,Hinesville,GA,31313,13179,2010-06-09,,yes,no,2010,2025,31.80893,-81.66087,address
 112832,US Renal Care Macon Pine Dialysis,745 Pine Street,Macon,GA,31210,13021,2010-06-18,2023-04-07,yes,no,2010,2022,32.83407,-83.63457,address
 112833,USRC Milledgeville Dialysis,411 North Jefferson Street,Milledgeville,GA,31061,13009,2010-07-22,,yes,no,2010,2025,33.08597,-83.22657,address
 112834,Fresenius Kidney Care Mableton,"1338 Veterans Memorial Hwy, #200",Mableton,GA,30126,13067,2010-07-06,2023-01-05,yes,no,2010,2022,33.81585,-84.59328,address
-112835,Fresenius Medical Care Honey Creek,1901 Honey Creek Commons,Conyers,GA,30013,13217,2010-10-13,,yes,no,2010,2025,33.59164,-84.01271,address
-112836,FMC - RAI-Eagles Landing-Stockbridge,500 Eagles Landing Pkwy,Stockbridge,GA,30281,13063,2010-11-04,,yes,no,2010,2025,33.51176,-84.22198,street
+112835,Fresenius Medical Care Honey Creek,1901 Honey Creek Commons,Conyers,GA,30013,13247,2010-10-13,,yes,no,2010,2025,33.59164,-84.01271,address
+112836,FMC - RAI-Eagles Landing-Stockbridge,500 Eagles Landing Pkwy,Stockbridge,GA,30281,13151,2010-11-04,,yes,no,2010,2025,33.51176,-84.22198,street
 112837,Nephron-Norcross Dialysis Center,6060 Singleton Road Suite A,Norcross,GA,30093,13135,2010-11-16,,yes,no,2010,2025,33.9052,-84.2002,address
 112838,FMC - RAI - Hwy - Fayetteville,1240 Hwy 54 West Ste 408,Fayetteville,GA,30215,13113,2010-12-29,,yes,no,2010,2025,33.45064,-84.50534,address
 112839,USRC Cumming Dialysis,1370 Buford Highway Ste 110,Cumming,GA,30041,13117,2011-02-09,,yes,no,2011,2025,34.16883,-84.12331,address
@@ -2308,7 +2308,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 112854,DaVita Lake Hartwell Dialysis,1065 E. Franklin Street,Hartwell,GA,30643,13147,2012-08-30,,yes,no,2012,2025,34.35478,-82.91218,address
 112855,DaVita McDuffie Dialysis,621 McNEIL CIRCLE,Thomson,GA,30824,13189,2012-09-20,,yes,no,2012,2025,33.47732,-82.49072,ZIP code area
 112856,"Renal Care Partners of Stone Mountain, LLC",5329 Memorial Drive Suite B,Stone Mountain,GA,30083,13089,2012-09-26,2014-07-07,yes,no,2012,2013,33.79893,-84.21971,address
-112857,DaVita Valdosta Home Training,401 Northside Drive,Valdosta,GA,31602,13027,2012-09-05,,no,no,2012,2025,30.87178,-83.28111,address
+112857,DaVita Valdosta Home Training,401 Northside Drive,Valdosta,GA,31602,13185,2012-09-05,,no,no,2012,2025,30.87178,-83.28111,address
 112858,DaVita Troup County Dialysis,140 Glenn Bass Road,Lagrange,GA,30240,13285,2012-03-01,,yes,no,2012,2025,32.9969,-85.04784,address
 112859,DaVita Savannah Gateway Dialysis,5973 Ogeechee Road,Savannah,GA,31419,13051,2012-11-14,,yes,no,2012,2025,32.00119,-81.24709,address
 112860,Advanced Kidney Therapies,3200 Cobb Galleria Pkwy Ste 228,Atlanta,GA,30339,13067,2012-07-24,2015-05-04,yes,no,2012,2014,33.88106,-84.45678,address
@@ -2325,10 +2325,10 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 112871,Fresenius Kidney Care La Grange Home,1300 Lafayette Pkwy,Lagrange,GA,30241,13285,2013-08-07,,yes,no,2013,2025,33.04116,-84.99734,address
 112872,Ellijay Home Training,449 Industrial Blvd Suite 245,Ellijay,GA,30540,13123,2013-11-25,2023-09-30,no,no,2013,2022,34.68614,-84.48477,street
 112873,Brookhaven Dialysis Center,"2695 Buford Highway, Suite 108",Atlanta,GA,30324,13089,2013-12-20,2016-06-15,yes,no,2013,2015,33.82792,-84.34658,address
-112874,Hephzibah Dialysis Clinic,2516 Tobacco Rd,Hephzibah,GA,30815,13033,2013-12-18,,yes,no,2013,2025,33.37694,-82.07445,address
+112874,Hephzibah Dialysis Clinic,2516 Tobacco Rd,Hephzibah,GA,30815,13245,2013-12-18,,yes,no,2013,2025,33.37694,-82.07445,address
 112875,DaVita Old National Dialysis,5615 Old National Hwy,Atlanta,GA,30349,13121,2013-08-07,,yes,no,2013,2025,33.60188,-84.47209,address
 112876,DaVita Victory Dialysis,2401 Shelby Street,Columbus,GA,31903,13215,2014-01-08,,yes,no,2014,2025,32.41719,-84.94166,address
-112877,DaVita Tri County Dialysis,2540 Flat Shoals Road,Atlanta,GA,30349,13063,2013-12-23,,yes,no,2013,2025,33.58908,-84.47243,address
+112877,DaVita Tri County Dialysis,2540 Flat Shoals Road,Atlanta,GA,30349,13121,2013-12-23,,yes,no,2013,2025,33.58908,-84.47243,address
 112878,Dialysis Clinic Inc- Camp Creek,3492 Washington Road Suite 400,East Point,GA,30344,13121,2014-01-22,2023-03-19,yes,no,2014,2022,33.66025,-84.47597,address
 112879,Fresenius Kidney Care Chapel Hill,3138 Golf Ridge Boulevard,Douglasville,GA,30135,13097,2014-03-04,,yes,no,2014,2025,33.71909,-84.72409,address
 112880,DaVita South Fulton Home Training,1275 E Cleveland Ave,Atlanta,GA,30344,13121,2014-04-30,,no,no,2014,2025,33.67958,-84.43146,address
@@ -2341,7 +2341,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 112886,Athens Renal Center,2047 Prince Avenue,Athens,GA,30606,13059,2014-06-26,,yes,no,2014,2025,33.96942,-83.40925,address
 112887,Georgia Kidney Institute,1625 Hardeman Avenue,Macon,GA,31201,13021,2014-07-16,,yes,no,2014,2025,32.84075,-83.64483,address
 112888,Fresenius Kidney Care Rome,"315 W. 10th Street, NE",Rome,GA,30165,13115,2014-08-27,,yes,no,2014,2025,34.26286,-85.17999,address
-112889,Fresenius Medical Care Braselton,2349 Sparta Way,Buford,GA,30519,13121,2014-09-05,,yes,no,2014,2025,34.10805,-83.87841,address
+112889,Fresenius Medical Care Braselton,2349 Sparta Way,Buford,GA,30519,13139,2014-09-05,,yes,no,2014,2025,34.10805,-83.87841,address
 112890,USRC Georgia Home Therapies,3753 Marietta Highway,Canton,GA,30114,13057,2014-07-22,,no,no,2014,2025,34.19499,-84.50911,address
 112891,DaVita Savannah Riverside at Home,540 E Oglethorpe Ave,Savannah,GA,31401,13051,2014-12-09,,yes,no,2014,2025,32.0753,-81.08641,address
 112892,DaVita Locust Grove Dialysis,521 Stanley K. Tanger Blvd.,Locust Grove,GA,30248,13151,2014-12-30,,yes,no,2014,2025,33.34586,-84.12131,address
@@ -2355,7 +2355,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 113500,Quitman Dialysis,101 E. Davis Street,Quitman,GA,31643,13027,1989-02-15,2017-10-31,yes,no,1989,2016,30.79458,-83.5595,address
 113501,Flint River Dialysis,700 Gordon Avenue,Bainbridge,GA,39819,13087,1990-08-14,2017-10-31,yes,no,1990,2016,30.89957,-84.55091,address
 113502,Camilla Dialysis,251 US 19 N,Camilla,GA,31730,13205,1990-08-14,2017-10-31,yes,no,1990,2016,31.23444,-84.20018,address
-113503,Warm Springs Dialysis Unit of West,97 Oak Road,Warm Springs,GA,31830,13215,1996-01-17,2002-06-01,yes,no,1996,2001,32.88341,-84.68592,address
+113503,Warm Springs Dialysis Unit of West,97 Oak Road,Warm Springs,GA,31830,13199,1996-01-17,2002-06-01,yes,no,1996,2001,32.88341,-84.68592,address
 113504,Grady County Dialysis Facility,"1182 5th St., S.E.",Cairo,GA,39828,13131,1996-04-04,2017-10-31,yes,no,1996,2016,30.86292,-84.20007,address
 122300,Kuakini Didney Disease Center,347 N Kuakini Street,Honolulu,HI,96817,15003,1977-08-11,2001-09-04,yes,no,1985,2000,21.32213,-157.85621,address
 122301,Siemsen Dialysis Center,2230 Liliha Street,Honolulu,HI,96817,15003,1977-08-26,2006-01-15,no,no,1985,2005,21.32853,-157.85191,address
@@ -2499,7 +2499,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 142331,Childrens Memorial Hospital,2611n Halsted,Chicago,IL,60614,17031,1977-09-01,2000-04-01,yes,no,1985,1999,41.92938,-87.64882,address
 142332,United Medical Center,635 - 10th Avenue,Moline Rock Island,IL,61201,17161,1981-10-19,1989-10-23,yes,no,1985,1988,41.50411,-90.5846,address
 142333,Highland Park Hospital,718 Glenview,Highland Park,IL,60035,17097,1980-11-05,2000-01-01,yes,no,1985,1999,42.19102,-87.80473,street
-142334,Midwest Kidney Centers - Crescent,112 Crescent Avenue,Peoria,IL,61636,17143,1989-06-08,1995-06-12,yes,no,1989,1994,40.65927,-89.58203,address
+142334,Midwest Kidney Centers - Crescent,112 Crescent Avenue,Peoria,IL,61636,17179,1989-06-08,1995-06-12,yes,no,1989,1994,40.65927,-89.58203,address
 142335,Norwood Park Dialysis,7435 W Talcott Ave,Chicago,IL,60631,17031,1992-07-13,2018-12-01,yes,no,1992,2017,41.98861,-87.81292,address
 142336,Highland Park Hospital,777 Park Ave West,Highland Park,IL,60035,17097,2008-03-05,2015-04-24,yes,no,2008,2014,42.18887,-87.80784,address
 142337,Carle Health Home Dialysis Clinic,"5401 N Knoxville Avenue, Suite 300",Peoria,IL,61614,17143,2019-05-09,,no,no,2019,2025,40.75223,-89.59338,address
@@ -2588,7 +2588,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 142566,FMC - Marquette Park,6535 South Western Ave.,Chicago,IL,60636,17031,1993-10-04,,yes,no,1993,2025,41.77495,-87.68345,address
 142567,DaVita Waukegan Home Training,1616 Grand Ave Suite F,Waukegan,IL,60085,17097,1993-11-18,,no,no,1993,2014,42.37033,-87.85187,address
 142567,DaVita Waukegan Home Training,3350 Grand Ave Ste 101,Waukegan,IL,60085,17097,1993-11-18,,no,no,2015,2025,42.37054,-87.88437,address
-142568,Fox Valley Dialysis Ltd,1300 Waterford Drive,Aurora,IL,60504,17043,1994-08-25,,yes,no,1994,2025,41.73184,-88.26829,address
+142568,Fox Valley Dialysis Ltd,1300 Waterford Drive,Aurora,IL,60504,17089,1994-08-25,,yes,no,1994,2025,41.73184,-88.26829,address
 142569,FMC - Prairie,1717 S Wabash Avenue,Chicago,IL,60616,17031,1995-01-05,,yes,no,1995,2025,41.85884,-87.62556,address
 142570,Renal Life Link Inc,324 S 4th St,Marion,IL,62959,17199,1995-01-24,2019-10-01,yes,no,1995,2018,37.7287,-88.95116,address
 142571,FMC - Central Illinois Pekin,"600 S 13th St, 3rd Floor",Pekin,IL,61554,17179,1995-02-23,,yes,no,1995,2014,40.56227,-89.63309,address
@@ -2690,7 +2690,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 142648,DaVita Whiteside Dialysis,2600 N Locust,Sterling,IL,61081,17195,2003-05-01,,yes,no,2003,2017,41.80841,-89.69865,street
 142648,DaVita Whiteside Dialysis,4406 East Lincolnway,Sterling,IL,61081,17195,2003-05-01,,yes,no,2018,2025,41.7906,-89.75044,address
 142649,DaVita Montclare Dialysis Center,7009 W Belmont Avenue,Chicago,IL,60634,17031,2004-06-07,,yes,no,2004,2025,41.93801,-87.80158,address
-142650,DaVita Buffalo Grove Dialysis,1291 West Dundee Road,Buffalo Grove,IL,60089,17097,2004-07-20,,yes,no,2004,2025,42.13919,-87.98657,address
+142650,DaVita Buffalo Grove Dialysis,1291 West Dundee Road,Buffalo Grove,IL,60089,17031,2004-07-20,,yes,no,2004,2025,42.13919,-87.98657,address
 142651,DaVita Dixon Kidney Center,N Galena Ave,Dixon,IL,61021,17103,2004-09-08,,yes,no,2004,2016,41.8475,-89.48436,street
 142651,DaVita Dixon Kidney Center,1131 N Galena Avenue,Dixon,IL,61021,17103,2004-09-08,,yes,no,2017,2025,41.85834,-89.49242,address
 142652,RCG Central Illinois-Bloomington Capd,"1404 Eastland Drive, Suite 103",Bloomington,IL,61701,17113,2004-11-03,2022-06-01,no,no,2004,2021,40.48387,-88.96058,address
@@ -2705,7 +2705,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 142660,DaVita Mt Greenwood Dialysis,3401 West 111th Street,Chicago,IL,60655,17031,2005-03-07,,yes,no,2005,2025,41.69126,-87.70595,address
 142661,DaVita Stony Creek Dialysis,9115 South Cicero Suite B,Oak Lawn,IL,60453,17031,2005-03-21,,yes,no,2005,2015,41.72669,-87.74094,address
 142661,DaVita Stony Creek Dialysis,6246 W 95th St,Oak Lawn,IL,60453,17031,2005-03-21,,yes,no,2016,2025,41.71969,-87.7766,address
-142662,ARA - South Barrington Dialysis Center,"33 W Higgins Road, Suites 920-945",South Barrington,IL,60010,17097,2005-04-06,,yes,no,2005,2025,42.06877,-88.1699,address
+142662,ARA - South Barrington Dialysis Center,"33 W Higgins Road, Suites 920-945",South Barrington,IL,60010,17031,2005-04-06,,yes,no,2005,2025,42.06877,-88.1699,address
 142663,FKC Lincolnwood Dialysis,"7301 North Lincoln Ave., Ste 205",Lincolnwood,IL,60712,17031,2005-05-04,,yes,no,2005,2025,42.01359,-87.74158,address
 142664,ARA - Crystal Lake Dialysis Center,"6298 Northwest Hwy., Suite 300",Crystal Lake,IL,60014,17111,2005-05-16,,yes,no,2005,2025,42.22628,-88.32006,address
 142665,DaVita Roxbury Dialysis Center,622 Roxbury Road,Rockford,IL,61107,17201,2005-05-27,,yes,no,2005,2025,42.2726,-89.01124,address
@@ -2820,7 +2820,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 142762,DaVita Moline Home Training,4650 38th Ave,Moline,IL,61265,17161,2013-11-08,,no,no,2013,2025,41.47153,-90.47165,address
 142763,DaVita Timber Creek,1001 S Annie Glidden Road,Dekalb,IL,60115,17037,2013-10-25,,yes,no,2013,2025,41.91912,-88.77385,address
 142764,FMC - Oak Forest,5340a W 159th Street,Oak Forest,IL,60452,17031,2013-11-25,,yes,no,2013,2025,41.6031,-87.7502,address
-142765,FMC - Naperbrook,2451 South Washington,Naperville,IL,60565,17043,2013-09-23,,yes,no,2013,2025,41.72117,-88.13285,address
+142765,FMC - Naperbrook,2451 South Washington,Naperville,IL,60565,17197,2013-09-23,,yes,no,2013,2025,41.72117,-88.13285,address
 142766,FMC - Logan Square,2721 N Spaulding Ave,Chicago,IL,60647,17031,2013-09-13,,yes,no,2013,2025,41.93011,-87.71083,address
 142767,Tazewell County Dialysis,"1021 Court St, Suite A",Pekin,IL,61554,17179,2014-01-29,,yes,no,2014,2025,40.56524,-89.63641,address
 142768,DaVita Lawndale Dialysis,3934 West 24th St,Chicago,IL,60623,17031,2013-12-06,,yes,no,2013,2025,41.84799,-87.7235,address
@@ -2944,7 +2944,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 142880,FKC - Grayslake,1837 Victor Dr,Grayslake,IL,60030,17097,2022-07-29,,yes,no,2022,2025,42.34759,-88.02788,ZIP code area
 142882,Home Dialysis of Illinois LLC,4141 Dundee Rd,Northbrook,IL,60062,17031,2023-05-08,2024-06-08,no,no,2023,2023,42.1384,-87.88178,address
 142883,DaVita Kenwood Dialysis,4259 S Cottage Grove Ave Ste 100,Chicago,IL,60653,17031,2023-05-09,,yes,no,2023,2025,41.81729,-87.60664,address
-142884,Vitality Home Therapies Inc,"33 W Higgins Rd, Ste 4100",South Barrington,IL,60010,17097,2024-10-09,,no,no,2024,2025,42.06877,-88.1699,address
+142884,Vitality Home Therapies Inc,"33 W Higgins Rd, Ste 4100",South Barrington,IL,60010,17031,2024-10-09,,no,no,2024,2025,42.06877,-88.1699,address
 142885,United Renal Services,7530 Woodward Ave Suite G,Woodridge,IL,60517,17043,2024-07-22,,no,no,2024,2025,41.75014,-88.03107,address
 142886,Rendevor - Il Post Acute Services LLC,"330 Madison St, Ste L12, Joliet, Il 60435 - 6569",Joliet,IL,60435,17197,2025-12-19,,no,no,2025,2025,41.52797,-88.13455,address
 143501,Gambro Healthcare - Effingham,205 N Fourth,Effingham,IL,62401,17049,1977-09-01,1998-01-01,yes,no,1985,1997,39.12253,-88.54213,address
@@ -3280,7 +3280,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 162502,George G Spellman Dialysis Unit,801 Fifth Street,Sioux City,IA,51101,19193,1977-07-27,1998-10-10,yes,no,1985,1997,42.49532,-96.4001,address
 162503,O H Regional Dialysis,1001 Pennsylvania Avenue,Ottumwa,IA,52501,19179,1992-05-28,1994-12-31,yes,no,1992,1993,41.02755,-92.39042,address
 162505,Gambro Healthcare Davenport,1020 West 35th Street,Davenport,IA,52806,19163,1995-10-13,1999-06-04,yes,no,1995,1998,41.55571,-90.58697,address
-162506,DaVita West Des Moines Dialysis,6800 Lake Dr,West Des Moines,IA,50266,19153,1996-01-01,,yes,no,1996,2025,41.59452,-93.80139,address
+162506,DaVita West Des Moines Dialysis,6800 Lake Dr,West Des Moines,IA,50266,19049,1996-01-01,,yes,no,1996,2025,41.59452,-93.80139,address
 162507,FMC - Davenport,120 W. Locust St.,Davenport,IA,52803,19163,1996-04-19,,yes,no,1996,2025,41.53832,-90.57485,address
 162508,Tri-State Dialysis,Second and Main,Guttenberg,IA,52052,19043,1997-01-08,,yes,no,1997,2025,42.78545,-91.09901,address
 162509,"Southeastern Renal Dialysis, L.C. - Mount Pleasant",507 S White St,Mount Pleasant,IA,52641,19087,1997-04-01,,yes,no,1997,2025,40.96162,-91.5583,address
@@ -3444,7 +3444,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 172561,DaVita Emporia at Home Dialysis,1616 Industrial Road Ste 2004,Emporia,KS,66801,20111,2016-10-31,,yes,no,2016,2025,38.41738,-96.21696,address
 172562,"Concerto Kansas, LLC",6740 W 121st St Suite 100,Overland Park,KS,66209,20091,2017-04-18,,no,no,2017,2025,38.90696,-94.66443,address
 172563,Wanamaker Dialysis,3711 SW Wanamaker Road,Topeka,KS,66610,20177,2018-05-08,2022-10-31,yes,no,2018,2021,38.99973,-95.76243,address
-172564,DaVita Manhattan Dialysis,519 McCall Rd Suite 100,Manhattan,KS,66502,20161,2018-05-04,,yes,no,2018,2025,39.18961,-96.55017,address
+172564,DaVita Manhattan Dialysis,519 McCall Rd Suite 100,Manhattan,KS,66502,20149,2018-05-04,,yes,no,2018,2025,39.18961,-96.55017,address
 172565,DaVita Nottingham Dialysis,14010 W 134th Pl,Olathe,KS,66062,20091,2018-04-25,,yes,no,2018,2025,38.88473,-94.74756,address
 172566,DaVita Mission Dialysis,2852 W 47th Ave,Kansas City,KS,66103,20209,2018-05-22,,yes,no,2018,2025,39.04413,-94.61955,address
 172567,DaVita Hopefield Dialysis,2425 S Rouse St,Pittsburg,KS,66762,20037,2018-05-25,,yes,no,2018,2025,37.38236,-94.68666,address
@@ -3460,13 +3460,13 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 172577,FKC-Wyandotte East,927 Minnesota Ave,Kansas City,KS,66101,20209,2024-02-12,,yes,no,2024,2025,39.1155,-94.63313,address
 173500,Dodge City-St Francis Dialysis Facilty,108 Ross Blvd,Dodge City,KS,67801,20057,1985-02-20,1989-10-20,yes,no,1985,1988,37.78743,-100.01665,address
 173501,Hays-St Francis Dialysis Facility,108 Ross Blvd,Hays,KS,67601,20051,1985-11-05,1988-03-17,yes,no,1985,1987,38.87944,-99.32268,ZIP code area
-173502,Gambro Healthcare-Atchison,1301 N 3rd Street,Atchison,KS,66002,20043,1996-08-01,2001-08-01,yes,no,1996,2000,39.57649,-95.11656,address
+173502,Gambro Healthcare-Atchison,1301 N 3rd Street,Atchison,KS,66002,20005,1996-08-01,2001-08-01,yes,no,1996,2000,39.57649,-95.11656,address
 182301,Owensboro Mercy Health System Inc,1325 Triplett Street,Owensboro,KY,42301,21059,1976-09-01,2000-08-05,yes,no,1985,1999,37.76405,-87.10322,address
 182302,Jewish Hospital ESRD,200 Abraham Flexner Way,Louisville,KY,40202,21111,1976-09-01,2009-02-19,no,no,1985,2008,38.24904,-85.74898,address
 182304,Ren Center Hopkinsville,320 W 18th St,Hopkinsville,KY,42240,21047,1976-09-01,1990-10-01,yes,no,1985,1989,36.86037,-87.49539,address
 182305,Kentucky Childrens Hospital,"800 Rose Street, Mn-109",Lexington,KY,40536,21067,1976-09-01,1990-04-12,yes,no,1985,1989,38.03283,-84.50672,address
 182306,RCG Paducah,1532 Lone Oak Rd,Paducah,KY,42001,21145,1976-09-01,2002-01-31,yes,no,1985,2001,37.0534,-88.64713,address
-182308,Ashland Kidney Center of Our Lady,118 St Christopher Drive,Ashland,KY,41101,21019,1984-03-15,1995-08-03,yes,no,1985,1994,38.5092,-82.69375,address
+182308,Ashland Kidney Center of Our Lady,118 St Christopher Drive,Ashland,KY,41101,21089,1984-03-15,1995-08-03,yes,no,1985,1994,38.5092,-82.69375,address
 182309,Norton Hospital & Kosair Childrens Hospital/Norton,231 East Chestnut St,Louisville,KY,40202,21111,1986-10-16,2008-09-03,no,no,1986,2007,38.2487,-85.75509,address
 182310,St Elizabeth Medical Center,401 E 20th Street,Covington,KY,41014,21117,1988-03-09,2009-08-18,yes,no,1988,2008,39.06787,-84.50009,address
 182311,University of Kentucky Hospital-Chandler Medical C,800 Rose Street,Lexington,KY,40536,21067,1991-09-12,,yes,no,1991,2025,38.03283,-84.50672,address
@@ -3759,7 +3759,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 192580,North Lafayette Dialysis Center,910 Martin Luther King Jr Drive,Lafayette,LA,70501,22055,1994-04-04,2023-02-01,yes,no,1994,2022,30.2488,-92.0202,address
 192581,New Orleans Uptown Dialysis,1401 Foucher Street 4th Floor,New Orleans,LA,70115,22071,1994-03-14,2023-09-30,yes,no,1994,2022,29.92493,-90.09261,address
 192582,FMCNA - Ouachita Dialysis,102 Thomas Rd Ste 306,West Monroe,LA,71291,22073,1994-05-10,,yes,no,1994,2025,32.51716,-92.15718,address
-192583,St Helena Parish Dialysis Center,211 North 1st Street,Amite,LA,70422,22091,1994-06-17,2000-02-25,yes,no,1994,1999,30.7282,-90.51066,address
+192583,St Helena Parish Dialysis Center,211 North 1st Street,Amite,LA,70422,22105,1994-06-17,2000-02-25,yes,no,1994,1999,30.7282,-90.51066,address
 192584,Dialysis Clinic Inc - Gretna,1010 Behrman Hwy,Gretna,LA,70056,22051,1994-06-20,2023-04-08,yes,no,1994,2022,29.88711,-90.0197,address
 192586,DCI - Shreveport,1322 Kings Hwy,Shreveport,LA,71103,22017,1994-09-20,,yes,no,1994,2025,32.48192,-93.75716,address
 192587,FMCNA - Franklin,1604 Cynthia St,Franklin,LA,70538,22101,1994-10-21,,yes,no,1994,2025,29.80564,-91.49855,address
@@ -3769,7 +3769,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 192590,Crescent City Dialysis Center,"3909 Bienville Street, Suite 1-B",New Orleans,LA,70119,22071,1995-05-31,2006-02-15,yes,no,1995,2005,29.97497,-90.0971,address
 192591,Plaquemines Dialysis Center in,27376 Highway 23,Port Sulphur,LA,70083,22075,1995-09-29,2001-04-27,yes,no,1995,2000,29.49129,-89.70722,address
 192592,FMCNA - Zachary Crossroad,4709 Secretary Dr,Zachary,LA,70791,22033,1996-02-01,,yes,no,1996,2025,30.64813,-91.14106,address
-192593,Vacherie Dx,"4781 Highway 1, Suite A",Napoleonville,LA,70390,22093,1996-05-24,,yes,no,1996,2012,29.94082,-91.02343,address
+192593,Vacherie Dx,"4781 Highway 1, Suite A",Napoleonville,LA,70390,22007,1996-05-24,,yes,no,1996,2012,29.94082,-91.02343,address
 192593,Vacherie Dx,2504 Hiway 20 Ste B,Vacherie,LA,70090,22093,1996-05-24,,yes,no,2013,2025,29.99437,-90.72522,address
 192594,BMA Bastrop Dialysis,1006 North Washington Street,Bastrop,LA,71220,22067,1996-02-29,2009-06-12,yes,no,1996,2008,32.78659,-91.91333,address
 192596,BMA Central New Orleans,1701 Franklin Avenue,New Orleans,LA,70117,22071,1996-03-11,2005-08-29,yes,no,1996,2004,29.97515,-90.0482,address
@@ -4108,14 +4108,14 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 212599,FMC Dialysis Services Lorien-Columbia,6334 Cedar Lane,Columbia,MD,21044,24027,1999-03-16,2002-12-28,yes,no,1999,2001,39.19708,-76.88469,address
 212600,Bon Secours at Ravenwood,501 W Franklin Street,Baltimore,MD,21201,24510,1999-01-29,2002-06-30,yes,no,1999,2001,39.29475,-76.62271,address
 212601,Bon Secours Dialysis at Liberty,3100 Towanda Avenue 2nd Floor,Baltimore,MD,21215,24510,1999-01-28,2004-03-31,yes,no,1999,2003,39.32184,-76.65762,address
-212602,Gambro Healthcare - Mt Airy,"1605 South Mainst, Suite 205",Mount Airy,MD,21771,24021,1998-07-01,1999-07-01,yes,no,1998,1998,39.39092,-77.14231,address
+212602,Gambro Healthcare - Mt Airy,"1605 South Mainst, Suite 205",Mount Airy,MD,21771,24013,1998-07-01,1999-07-01,yes,no,1998,1998,39.39092,-77.14231,address
 212603,FMC of Porter Dialysis - Rosedale,9411 Philadelphia Road Suite A,Rosedale,MD,21237,24005,1999-04-30,,yes,no,1999,2017,39.35427,-76.46251,address
 212603,FMC of Porter Dialysis - Rosedale,5235 King Ave,Rosedale,MD,21237,24005,1999-04-30,,yes,no,2018,2025,39.35836,-76.47185,address
 212604,FMC Randallstown,9109 Liberty Road,Randallstown,MD,21133,24005,1999-05-07,2004-07-31,yes,no,1999,2003,39.36922,-76.79964,address
 212605,DaVita Harford Road Dialysis Center,5800 Harford Road,Baltimore,MD,21214,24510,1999-06-18,,yes,no,1999,2025,39.35548,-76.55911,address
 212606,Howard Street Dialysis,22 South Howard Street,Baltimore,MD,21201,24510,1999-07-23,2008-10-09,yes,no,1999,2007,39.2891,-76.61955,address
 212607,Gambro Healthcare White Square,9015 Fraklin Square Drive Suite 316,Baltimore,MD,21237,24005,1999-09-09,2003-12-12,no,no,1999,2002,39.35043,-76.48148,address
-212609,FMC of Porter Dialysis - Dundalk,1107 North Point Blvd Suite 201,Baltimore,MD,21224,24510,2000-03-28,,yes,no,2000,2024,39.29038,-76.50681,address
+212609,FMC of Porter Dialysis - Dundalk,1107 North Point Blvd Suite 201,Baltimore,MD,21224,24005,2000-03-28,,yes,no,2000,2024,39.29038,-76.50681,address
 212609,FMC of Porter Dialysis - Dundalk,7840 Wise Avenue,Dundalk,MD,21222,24005,2000-03-28,,yes,no,2025,2025,39.26678,-76.49538,address
 212610,FMC - Waldorf,3510 Old Washington Road,Waldorf,MD,20603,24017,2000-03-17,,yes,no,2000,2025,38.61625,-76.9168,address
 212611,FMC - Prince Georges County Dialysis,7558 Annapolis Road Suite C 1,Lanham,MD,20706,24033,2000-03-07,,yes,no,2000,2012,38.96309,-76.8607,street
@@ -4150,7 +4150,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 212634,DaVita Catonsville North Dialysis,1108 North Rolling Road,Baltimore,MD,21228,24005,2003-04-25,,yes,no,2003,2013,39.28526,-76.7529,address
 212634,DaVita Catonsville North Dialysis,5401 Baltimore National Pike,Baltimore,MD,21229,24005,2003-04-25,,yes,no,2014,2025,39.29116,-76.71627,address
 212636,DaVita Pikesville Dialysis,1500 Reisterstown Road,Pikesville,MD,21208,24005,2003-05-12,,yes,no,2003,2012,39.37741,-76.72575,address
-212636,DaVita Pikesville Dialysis,6609 Reisterstown Road STE 100,Baltimore,MD,21215,24005,2003-05-12,,yes,no,2013,2025,39.35715,-76.70359,address
+212636,DaVita Pikesville Dialysis,6609 Reisterstown Road STE 100,Baltimore,MD,21215,24510,2003-05-12,,yes,no,2013,2025,39.35715,-76.70359,address
 212637,FMC - Anne Arundel,2032 Industrial Dr,Annapolis,MD,21401,24003,2003-07-15,,yes,no,2003,2025,38.99356,-76.54522,address
 212638,DaVita Germantown Dialysis,20111 Century Blvd Ste C,Germantown,MD,20874,24031,2003-11-18,,yes,no,2003,2025,39.18535,-77.25936,address
 212639,DaVita Cambridge Dialysis Center,300 Byrn Street,Cambridge,MD,21613,24019,2003-12-03,,yes,no,2003,2017,38.57096,-76.06866,address
@@ -4213,7 +4213,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 212695,DaVita Forestville Dialysis,3424 Donnell Dr,Forestville,MD,20747,24033,2015-06-26,,yes,no,2015,2025,38.84499,-76.88456,address
 212696,"New Generation Dialysis, LLC",14014 Marsh Pike,Hagerstown,MD,21742,24043,2015-10-06,2016-12-31,no,no,2015,2015,39.70009,-77.68577,address
 212697,"NxStage Baltimore West, LLC","809 Pinnacle Drive, Suite A-C",Linthicum,MD,21090,24003,2015-12-10,2019-10-19,no,no,2015,2018,39.21214,-76.68207,address
-212698,DaVita Brandywine Dialysis,7651 Matapeake Business Drive,Brandywine,MD,20613,24017,2015-12-15,,yes,no,2015,2025,38.67135,-76.87462,address
+212698,DaVita Brandywine Dialysis,7651 Matapeake Business Drive,Brandywine,MD,20613,24033,2015-12-15,,yes,no,2015,2025,38.67135,-76.87462,address
 212699,DaVita Glenarden Dialysis,9701 Philadelphia Ct.,Lanham,MD,20706,24033,2016-01-20,,yes,no,2016,2025,38.96045,-76.83849,address
 212700,Fresenius Medical Care Franklin Square Home,5233 King Avenue,Baltimore,MD,21237,24005,2016-03-08,,no,no,2016,2025,39.35839,-76.47191,address
 212701,"Nkc Baltimore North , LLC","1940 Greenspring Drive, Suites G & H",Timonium,MD,21093,24005,2016-03-09,2019-09-30,yes,no,2016,2018,39.43339,-76.62947,address
@@ -4223,7 +4223,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 212705,Fresenius Medical Care Towson,"7801 York Road, Ste. 150",Towson,MD,21204,24005,2016-07-01,,yes,no,2016,2025,39.39007,-76.60531,address
 212706,DaVita Briggs Chaney Dialysis,13875 Outlet Drive,Silver Spring,MD,20904,24031,2016-07-11,,yes,no,2016,2025,39.08252,-76.94662,address
 212707,Fresenius Kidney Care Caroline Street,407 North Caroline Street,Baltimore,MD,21231,24510,2016-06-28,,yes,no,2016,2025,39.29568,-76.59738,address
-212708,Fresenius Kidney Care Fleet Street,3700 Fleet Street,Baltimore,MD,21224,24005,2016-06-24,,yes,no,2016,2025,39.2857,-76.56607,address
+212708,Fresenius Kidney Care Fleet Street,3700 Fleet Street,Baltimore,MD,21224,24510,2016-06-24,,yes,no,2016,2025,39.2857,-76.56607,address
 212709,Fresenius Kidney Care Broadway Street,1900 North Broadway Street,Baltimore,MD,21213,24510,2016-08-23,,yes,no,2016,2025,39.31221,-76.59531,address
 212710,DaVita Greenbelt Home Training (PD Only),10210 Greenbelt Road,Lanham,MD,20706,24033,2016-07-18,,no,no,2016,2025,38.99105,-76.82864,address
 212711,DaVita Odenton Dialysis,1360 Blair Drive,Odenton,MD,21113,24003,2016-08-15,,yes,no,2016,2025,39.08976,-76.7023,address
@@ -4233,7 +4233,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 212715,USRC Fort Washington Dialysis,10707 Indian Head Highway,Fort Washington,MD,20744,24033,2016-09-12,,yes,no,2016,2025,38.74508,-76.99224,address
 212716,Fresenius Kidney Care Nashua Court,3 Nashua Court,Baltimore,MD,21221,24005,2016-09-02,,yes,no,2016,2025,39.33981,-76.46869,address
 212717,Fresenius Kidney Care Lutherville/Greenspring Dr,1940 Greenspring Drive Suite A-B,Lutherville,MD,21093,24005,2016-08-25,2021-12-01,yes,no,2016,2020,39.43339,-76.62947,address
-212718,Fresenius Kidney Care Eastern Avenue,"4940 Eastern Avenue, 5th Floor",Baltimore,MD,21224,24005,2017-09-30,2018-11-11,yes,no,2017,2017,39.2872,-76.5547,address
+212718,Fresenius Kidney Care Eastern Avenue,"4940 Eastern Avenue, 5th Floor",Baltimore,MD,21224,24510,2017-09-30,2018-11-11,yes,no,2017,2017,39.2872,-76.5547,address
 212719,Woodlawn Peritoneal Dialysis Center,7141 Security Blvd,Windsor Mill,MD,21244,24005,2017-02-14,,no,no,2017,2025,39.31388,-76.75925,address
 212720,DaVita Mt. Rainier Dialysis,2303 Varnum Street,Mount Rainier,MD,20712,24033,2017-07-31,,yes,no,2017,2025,38.94417,-76.9726,address
 212721,DaVita Union Memorial Dialysis,201 East University Parkway,Baltimore,MD,21218,24510,2017-06-30,,yes,no,2017,2025,39.33031,-76.61439,address
@@ -4452,7 +4452,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 232350,Chippewa Dialysis Services,"509 Osborn Blvd, Ste 200",Sault Sainte Marie,MI,49783,26033,2011-01-01,,yes,no,2011,2025,46.49819,-84.34932,address
 232351,Oakwood Renal Services,18100 Oakwood Blvd Suite 206,Dearborn,MI,48124,26163,2011-03-23,2014-07-01,yes,no,2011,2013,42.29201,-83.21198,address
 232500,BMA Detroit,9300 Conant St,Hamtramck,MI,48212,26163,1977-09-01,2018-07-27,yes,no,1985,2017,42.39646,-83.04856,address
-232501,BMA Livonia,32423 Schoolcraft Rd,Livonia,MI,48150,26125,1977-09-01,2026-04-01,yes,no,1985,2025,42.38203,-83.37175,address
+232501,BMA Livonia,32423 Schoolcraft Rd,Livonia,MI,48150,26163,1977-09-01,2026-04-01,yes,no,1985,2025,42.38203,-83.37175,address
 232502,Washtenaw Regional Dialysis Ctr,5205 McAuley Dr,Ypsilanti,MI,48197,26161,1978-06-05,,yes,no,1985,2025,42.26425,-83.66019,address
 232503,FMC Dialysis - East Detroit,22151 Moross Rd,Detroit,MI,48236,26163,1979-04-16,,yes,no,1985,2025,42.41879,-82.91439,address
 232504,US Renal Care SE Jackson Dialysis,200 S East Ave,Jackson,MI,49201,26075,1980-12-17,2018-07-31,yes,no,1985,2017,42.24867,-84.39312,address
@@ -4600,7 +4600,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 232637,DaVita Commerce Township Dialysis,120 W Commerce Rd,Commerce Township,MI,48382,26125,2007-09-21,,yes,no,2007,2025,42.59132,-83.48128,address
 232638,DaVita Ionia Dialysis,2622 Heartland Blvd,Ionia,MI,48846,26067,2007-09-21,,yes,no,2007,2025,42.94889,-85.07249,address
 232639,DaVita Kalamazoo Central Dialysis,535 S Burdick St Ste 110,Kalamazoo,MI,49007,26077,2007-12-18,,yes,no,2007,2025,42.28699,-85.58293,address
-232640,FMC Hastings Ave - Holland,649 Hastings Ave,Holland,MI,49423,26005,2007-12-06,,yes,no,2007,2025,42.77214,-86.08492,address
+232640,FMC Hastings Ave - Holland,649 Hastings Ave,Holland,MI,49423,26139,2007-12-06,,yes,no,2007,2025,42.77214,-86.08492,address
 232641,Kalamazoo West Dialysis,1040 North 10th Street,Kalamazoo,MI,49007,26077,2007-12-18,2018-06-16,yes,no,2007,2017,42.29899,-85.6675,address
 232642,Macomb Regional Dialysis Center,16151 19 Mile Rd,Clinton Township,MI,48038,26099,2008-01-25,,yes,no,2008,2025,42.61283,-82.9593,address
 232643,DaVita Grosse Pointe Dialysis,18000 E Warren Ave,Detroit,MI,48224,26163,2008-02-17,,yes,no,2008,2025,42.40983,-82.9194,address
@@ -4723,7 +4723,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 233503,Samaritan Health Ctr Deaconess Renal,10201 E Jefferson,Detroit,MI,48214,26163,1981-01-02,2000-02-01,yes,no,1985,1999,42.36181,-82.98086,address
 233504,Traverse Bay Regional Dialysis Center,3147 Logan Valley Road,Traverse City,MI,49684,26055,1980-03-10,1992-05-01,yes,no,1985,1991,44.73187,-85.61875,address
 233505,Gratiot Comm Hosp Satellite Dial Unit,4005 Orchard Dr,Midland,MI,48640,26111,1988-07-01,1995-03-22,yes,no,1988,1994,43.63415,-84.25697,address
-233506,Gambro Healthcare - Zeeland,"300 State St, Suite 7",Zeeland,MI,49464,26081,1989-12-18,1998-10-01,yes,no,1989,1997,42.81705,-86.01917,address
+233506,Gambro Healthcare - Zeeland,"300 State St, Suite 7",Zeeland,MI,49464,26139,1989-12-18,1998-10-01,yes,no,1989,1997,42.81705,-86.01917,address
 233507,Hurley Park Plaza Dialysis Cen,G-1075 N Ballenger Highway,Flint,MI,48532,26049,1991-06-27,2003-06-01,yes,no,1991,2002,43.00276,-83.73327,address
 233508,"Renal Dialysis Centers, Inc-Baldwin",1101 Washington Street,Baldwin,MI,49304,26085,1991-07-09,2001-01-29,yes,no,1991,2000,43.9008,-85.84286,address
 233509,RCG Allegan,"551 Linn St, Suite 010",Allegan,MI,49010,26005,1993-03-17,1998-08-01,yes,no,1993,1997,42.51845,-85.8577,address
@@ -4762,7 +4762,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 242317,St Marys Hospital Pediatric Es,1216 Second St SW,Rochester,MN,55902,27109,1991-01-09,2008-08-07,no,no,1991,2007,44.02157,-92.48167,address
 242318,Sanford Dialysis Detroit Lakes,114 East Frazee Street,Detroit Lakes,MN,56501,27005,2000-04-28,,yes,no,2000,2019,46.81594,-95.84503,address
 242318,Sanford Dialysis Detroit Lakes,1234 Washington Avenue,Detroit Lakes,MN,56501,27005,2000-04-28,,yes,no,2020,2025,46.80983,-95.84584,address
-242319,Centracare Dialysis Lakewood H,401 East Prairie Avenue,Staples,MN,56479,27153,2000-08-01,2004-01-01,yes,no,2000,2003,46.37584,-94.79445,address
+242319,Centracare Dialysis Lakewood H,401 East Prairie Avenue,Staples,MN,56479,27159,2000-08-01,2004-01-01,yes,no,2000,2003,46.37584,-94.79445,address
 242320,Centracare Kidney Program,48 29th Avenue North,Saint Cloud,MN,56303,27145,2007-01-04,2008-04-15,yes,no,2007,2007,45.5541,-94.19301,address
 242323,Avera Dialysis Marshall,300 S Bruce St,Marshall,MN,56258,27083,2018-08-10,,yes,no,2018,2025,44.44807,-95.77624,address
 242324,Mayo Clinic Dialysis St Marys,1216 2nd St SW,Rochester,MN,55902,27109,2020-01-24,,yes,no,2020,2025,44.02157,-92.48167,address
@@ -4863,7 +4863,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 242585,DaVita Dialysis at Mankato Clinic,1400 Madison Ave Ste 400,Mankato,MN,56001,27013,2013-02-27,,yes,no,2013,2025,44.16696,-93.97213,address
 242586,Sanford Detroit Lakes Home Dialysis,1245 Washington Avenue,Detroit Lakes,MN,56501,27005,2013-02-07,,no,no,2013,2025,46.81032,-95.84565,address
 242587,Park Rapids Dialysis,110 7th Street West,Park Rapids,MN,56470,27057,2013-10-25,2019-10-29,yes,no,2013,2018,46.9158,-95.0593,address
-242588,DaVita Northfield at Home,2004 Jefferson Rd,Northfield,MN,55057,27037,2013-10-30,,yes,no,2013,2025,44.43872,-93.18141,address
+242588,DaVita Northfield at Home,2004 Jefferson Rd,Northfield,MN,55057,27131,2013-10-30,,yes,no,2013,2025,44.43872,-93.18141,address
 242589,DaVita East Valley Dialysis,14050 Pilot Knob Rd Ste 100,Apple Valley,MN,55124,27037,2013-12-05,,yes,no,2013,2025,44.74538,-93.17673,address
 242590,Fresenius Medical Care Round Lake Dialysis,3777 Coon Rapids Blvd NW #120,Coon Rapids,MN,55433,27003,2014-04-30,2023-01-21,yes,no,2014,2022,45.18183,-93.36259,address
 242591,DaVita Central Avenue Dialysis,10994 Baltimore St NE,Blaine,MN,55449,27003,2014-06-25,,yes,no,2014,2025,45.16984,-93.2333,address
@@ -4893,7 +4893,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 242615,Fresenius Kidney Care Olivia,600 E. Park Ave.,Olivia,MN,56277,27129,2021-09-01,,yes,no,2021,2025,44.77341,-94.98411,address
 242616,Fresenius Kidney Care St. Cloud,2035 15th St. N.,Saint Cloud,MN,56303,27145,2021-09-01,,yes,no,2021,2025,45.57671,-94.18388,address
 242617,Fresenius Kidney Care Rum River,112 S. Rum River Dr.,Princeton,MN,55371,27095,2021-09-01,,yes,no,2021,2025,45.56952,-93.58005,address
-242618,Fresenius Kidney Care Wadena County,403 Prairie Ave. NE,Staples,MN,56479,27153,2021-09-01,,yes,no,2021,2025,46.37584,-94.79443,address
+242618,Fresenius Kidney Care Wadena County,403 Prairie Ave. NE,Staples,MN,56479,27159,2021-09-01,,yes,no,2021,2025,46.37584,-94.79443,address
 242619,Fresenius Kidney Care Willmar,301 Becker Avenue Southwest,Willmar,MN,56201,27067,2021-09-01,,yes,no,2021,2024,45.12055,-95.04562,address
 242619,Fresenius Kidney Care Willmar,1320 1st ST S,Willmar,MN,56201,27067,2021-09-01,,yes,no,2025,2025,45.11029,-95.04286,address
 242697,DaVita Mankato Uptown Dialysis,1802 Commerce Dr,North Mankato,MN,56003,27103,2017-03-01,,yes,no,2017,2025,44.17892,-94.03891,address
@@ -4934,7 +4934,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 243528,Fresenius Kidney Care St Cloud,"2035 15th Street North, #220",Saint Cloud,MN,56303,27145,2002-03-01,2021-09-01,yes,no,2014,2020,45.57671,-94.18388,address
 243529,Mayo Dialysis - Fairmont,835 Johnson St,Fairmont,MN,56031,27091,2004-01-29,,yes,no,2004,2025,43.63768,-94.44939,address
 243530,Sanford Dialysis Morris,400 E 1st Street,Morris,MN,56267,27149,2002-06-24,,yes,no,2002,2025,45.58516,-95.90549,address
-243531,Fresenius Kidney Care Wadena County,403 Prairie Avenue NE,Staples,MN,56479,27153,2004-01-01,2021-09-01,yes,no,2004,2020,46.37584,-94.79443,address
+243531,Fresenius Kidney Care Wadena County,403 Prairie Avenue NE,Staples,MN,56479,27159,2004-01-01,2021-09-01,yes,no,2004,2020,46.37584,-94.79443,address
 243532,Mayo Dialysis Rochester - Northeast,3041 Stonehedge Drive NE,Rochester,MN,55906,27109,2004-06-08,,yes,no,2004,2025,44.05412,-92.43316,address
 243533,Satellite Dialysis Ortonville,814 Roy Street,Ortonville,MN,56278,27011,2004-06-19,2025-06-28,yes,no,2004,2024,45.31496,-96.44721,address
 243534,Sanford Dialysis Red Lake,24760 Hospital Drive,Redlake,MN,56671,27007,2005-03-30,,yes,no,2005,2025,47.86976,-95.04584,ZIP code area
@@ -5045,12 +5045,12 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 252579,North Gulfport Home Program,3301 25th Avenue,Gulfport,MS,39501,28047,2014-10-29,,no,no,2014,2025,30.39023,-89.09332,address
 252580,RCG Lowndes County Dialysis,3499 Bluecutt Road,Columbus,MS,39705,28087,2015-03-30,,yes,no,2015,2025,33.51746,-88.41687,address
 252581,FMC Central New Albany,925 Denmill Road,New Albany,MS,38652,28145,2015-10-21,,yes,no,2015,2025,34.48186,-88.99547,address
-252582,DIberville Home Program,14215 Cook Road,Biloxi,MS,39532,28047,2015-11-12,,no,no,2015,2025,30.45756,-88.84548,address
+252582,DIberville Home Program,14215 Cook Road,Biloxi,MS,39532,28059,2015-11-12,,no,no,2015,2025,30.45756,-88.84548,address
 252583,DaVita Gulf Islands HT at Home,"3200 Mallett Road, Suite F",Diberville,MS,39540,28047,2016-06-20,,no,no,2016,2025,30.45747,-88.88973,address
 252584,Tupelo Home Therapies,1542 Medical Park Circle,Tupelo,MS,38801,28081,2016-06-20,,no,no,2016,2025,34.23499,-88.71646,address
 252585,FMC - West Hinds County,105 Johnston Place,Clinton,MS,39056,28049,2016-11-09,,yes,no,2016,2025,32.32236,-90.31935,address
 252586,FMC West Point,1612 West Church Hill Road,West Point,MS,39773,28025,2016-11-09,,yes,no,2016,2025,33.59243,-88.66142,address
-252587,West Hattiesburg Clinic Dialysis,6855 Lincoln Road Ext,Hattiesburg,MS,39402,28035,2016-10-26,,yes,no,2016,2025,31.31108,-89.40018,address
+252587,West Hattiesburg Clinic Dialysis,6855 Lincoln Road Ext,Hattiesburg,MS,39402,28073,2016-10-26,,yes,no,2016,2025,31.31108,-89.40018,address
 252588,FKC Neshoba County Dialysis,1100 Central Drive,Philadelphia,MS,39350,28099,2017-08-14,,yes,no,2017,2025,32.75948,-89.14804,address
 252589,Lauderdale County Dialysis,1300 38th Avenue East,Meridian,MS,39301,28075,2017-09-25,,yes,no,2017,2025,32.36976,-88.7157,address
 252590,FMC Mid Mississippi,656 North State Street,Jackson,MS,39202,28049,2017-11-29,,yes,no,2017,2025,32.30598,-90.17907,address
@@ -5104,12 +5104,12 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 262335,Ozark Dialysis Services Branson,"215 South Second, Suite 2b",Branson,MO,65616,29213,1997-09-01,1998-10-21,yes,no,1997,1997,36.64256,-93.21839,address
 262336,Ozark Dialysis Services Lebanon,200 C Lawson,Lebanon,MO,65536,29105,1997-09-01,1998-10-21,yes,no,1997,1997,37.65982,-92.65236,address
 262337,Ozarks Dialysis Services,330 East Division St,Springfield,MO,65803,29077,1997-09-01,2009-02-02,yes,no,1997,2008,37.22608,-93.29011,address
-262339,Freeman Nephrology & Dialysis Center,932 E 34th ST,Joplin,MO,64804,29097,2004-05-12,,yes,no,2004,2025,37.0508,-94.50401,address
+262339,Freeman Nephrology & Dialysis Center,932 E 34th ST,Joplin,MO,64804,29145,2004-05-12,,yes,no,2004,2025,37.0508,-94.50401,address
 262340,Cameron Regional Medical Center Renal Dialysis Center,1600 E Evergreen,Cameron,MO,64429,29049,2010-04-09,,yes,no,2010,2025,39.73039,-94.21741,address
 262501,FMC - Kansas City Dialysis Center,6400 Prospect Ste 100,Kansas City,MO,64132,29095,1977-06-20,,yes,no,1985,2014,39.01066,-94.55633,address
 262501,FMC - Kansas City Dialysis Center,2340 E Meyer Blvd,Kansas City,MO,64132,29095,1977-06-20,,yes,no,2015,2025,39.00733,-94.55747,address
 262502,Chromalloy American Kidney Center,4950 Childrens Place - Wohl Clinic Bldg,Saint Louis,MO,63110,29510,1977-07-13,2025-03-01,yes,no,1985,2024,38.63725,-90.26535,address
-262503,DaVita St. Louis Dialysis Center,2610 Clark Ave,Saint Louis,MO,63103,29189,1980-08-05,,yes,no,1985,2025,38.6287,-90.21721,address
+262503,DaVita St. Louis Dialysis Center,2610 Clark Ave,Saint Louis,MO,63103,29510,1980-08-05,,yes,no,1985,2025,38.6287,-90.21721,address
 262504,DaVita Northland Dialysis,2750 Clay Edwards Dr. #100,North Kansas City,MO,64116,29047,1979-07-13,,yes,no,1985,2025,39.14999,-94.54998,address
 262505,"Dialysis Clinics, Inc - Kirksville",600 Rosewood Drive,Kirksville,MO,63501,29001,1979-06-13,,yes,no,1985,2025,40.20901,-92.58051,address
 262506,"Dialysis Clinics, Inc - Columbia",3300 Lemone Industrial Blvd,Columbia,MO,65201,29019,1979-07-09,,yes,no,1985,2025,38.91384,-92.29179,address
@@ -5181,7 +5181,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 262564,DaVita Kansas City Renal Center,4333 Madison Ave,Kansas City,MO,64111,29095,1998-02-01,,yes,no,1998,2023,39.04908,-94.59695,address
 262564,DaVita Kansas City Renal Center,4601 Madison ave,Kansas City,MO,64112,29095,1998-02-01,,yes,no,2024,2025,39.04423,-94.59721,address
 262565,DaVita Forest Park St Louis Dialysis,4205 Forest Park Ave.,Saint Louis,MO,63108,29510,1998-03-09,,yes,no,1998,2025,38.63648,-90.24966,address
-262566,Dialysis Services West,#6 Millstone Campus Drive Ste 301,Saint Louis,MO,63146,29510,1998-03-09,2000-07-14,no,no,1998,1999,38.68778,-90.40792,address
+262566,Dialysis Services West,#6 Millstone Campus Drive Ste 301,Saint Louis,MO,63146,29189,1998-03-09,2000-07-14,no,no,1998,1999,38.68778,-90.40792,address
 262567,Renal Care Group - Union,"1780 Old Highway 50 East, Suite 111",Union,MO,63084,29071,1998-07-09,2010-12-20,yes,no,1998,2009,38.44719,-91.05177,address
 262568,St Charles Dialysis,2125 Bluestone Dr,Saint Charles,MO,63303,29183,1998-08-10,2019-10-16,yes,no,1998,2018,38.75831,-90.53463,address
 262569,Jefferson County Dialysis Center,"1301 YMCA Dr., #200",Festus,MO,63028,29099,1998-10-14,,yes,no,1998,2025,38.20954,-90.40319,address
@@ -5253,7 +5253,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 262625,DaVita North St Louis County Dialysis,13015 New Halls Ferry Rd,Florissant,MO,63033,29189,2007-11-15,,yes,no,2020,2025,38.79333,-90.2873,address
 262626,DaVita Eastland Dialysis,19101 E Valley View Pkwy Ste E,Independence,MO,64055,29095,2008-01-22,,yes,no,2008,2025,39.03719,-94.3549,address
 262627,Frontenac Home Dialysis Center,10435 Clayton Rd Suite 201,Frontenac,MO,63131,29189,2007-12-14,,yes,no,2007,2025,38.63309,-90.41036,address
-262628,Eureka Dialysis Center,419 Meramec Blvd,Eureka,MO,63025,29099,2008-02-20,2023-11-04,yes,no,2008,2022,38.50692,-90.63336,address
+262628,Eureka Dialysis Center,419 Meramec Blvd,Eureka,MO,63025,29189,2008-02-20,2023-11-04,yes,no,2008,2022,38.50692,-90.63336,address
 262629,FMC - Wentzville,1534 West Meyer Road,Wentzville,MO,63385,29183,2008-02-27,,yes,no,2008,2025,38.82434,-90.87718,address
 262630,FMC - Centerpoint,19401 E 37th Terrace Court South Suite 200,Independence,MO,64057,29095,2008-05-22,,yes,no,2008,2025,39.0514,-94.35085,address
 262631,Westport Renal Center,3947 Broadway Boulevard,Kansas City,MO,64111,29095,2008-10-16,2023-04-29,yes,no,2008,2022,39.05483,-94.5908,address
@@ -5269,14 +5269,14 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 262639,Villa of St John,9030 St Charles Rock Road,Saint Louis,MO,63114,29189,2010-05-12,2019-12-31,yes,no,2010,2018,38.71244,-90.35356,address
 262640,DaVita Maple Valley Dialysis,649 Maple Valley Drive,Farmington,MO,63640,29187,2010-07-07,,yes,no,2010,2025,37.79008,-90.4387,address
 262641,DaVita Lake St. Louis Home At Home,200 Brevco Plaza,Lake Saint Louis,MO,63367,29183,2010-07-21,,no,no,2010,2025,38.80347,-90.7844,address
-262642,"Gateway St Louis Dialysis, LLC",4100 Union Blvd,Saint Louis,MO,63115,29510,2011-02-09,,yes,no,2011,2025,38.50748,-90.33394,address
+262642,"Gateway St Louis Dialysis, LLC",4100 Union Blvd,Saint Louis,MO,63115,29189,2011-02-09,,yes,no,2011,2025,38.50748,-90.33394,address
 262643,DaVita Sikeston Jaycee Regional Dialysis,135 Plaza Dr # 101,Sikeston,MO,63801,29201,2011-03-01,,yes,no,2011,2025,36.89038,-89.58135,address
 262644,DaVita Grandview Dialysis,13812 S US Highway 71,Grandview,MO,64030,29095,2011-08-30,,yes,no,2011,2025,38.88098,-94.52036,ZIP code area
 262645,USRC St Charles Dialysis,2655 Muegge Road Suite 101,Saint Charles,MO,63303,29183,2011-09-29,,yes,no,2011,2025,38.78359,-90.56089,address
 262646,DaVita Chambers Dialysis,10241 Lewis & Clark Boulevard,Saint Louis,MO,63136,29189,2012-01-30,,yes,no,2012,2025,38.75557,-90.23888,address
 262647,DaVita Arnold Dialysis,102 Richardson Xing,Arnold,MO,63010,29099,2012-01-31,,yes,no,2012,2025,38.41183,-90.38417,address
 262648,DaVita Town and Country West Dialysis,12855 N 40 Drive Suite LL4,Saint Louis,MO,63141,29189,2012-01-31,,yes,no,2012,2025,38.63894,-90.47375,address
-262649,DaVita Bowles Avenue Dialysis,1011 Bowles Avenue Suite 210,Fenton,MO,63026,29099,2012-02-29,,yes,no,2012,2025,38.52564,-90.4735,address
+262649,DaVita Bowles Avenue Dialysis,1011 Bowles Avenue Suite 210,Fenton,MO,63026,29189,2012-02-29,,yes,no,2012,2025,38.52564,-90.4735,address
 262650,Heartland Kidney Center,2828 South Grand,Carthage,MO,64836,29097,2012-04-11,,yes,no,2012,2025,37.13968,-94.31052,address
 262651,DaVita Swope Dialysis,4407 East 50th Terrace,Kansas City,MO,64130,29095,2012-10-19,,yes,no,2012,2025,39.03378,-94.53391,address
 262652,FMC - West Plains,1449 Gibson Ave,West Plains,MO,65775,29091,2012-10-02,,no,no,2012,2025,36.74268,-91.87307,address
@@ -5688,7 +5688,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 312586,FMC Maplewood,2130 Milburn Avenue Suite B1,Maplewood,NJ,07040,34013,2006-12-08,,yes,no,2006,2025,40.72151,-74.28086,address
 312587,DaVita Hillside Dialysis,1529 North Broad Street,Hillside,NJ,07205,34039,2006-12-20,,yes,no,2006,2025,40.70019,-74.21384,address
 312588,FMC Egg Harbor,6701 Blackhorse Pike,Egg Harbor Township,NJ,08234,34001,2007-01-05,,yes,no,2007,2025,39.40779,-74.5647,address
-312589,FKC Hackettstown,657 Willow Grove Street Suite 202,Hackettstown,NJ,07840,34027,2007-09-26,,yes,no,2007,2025,40.86161,-74.81389,address
+312589,FKC Hackettstown,657 Willow Grove Street Suite 202,Hackettstown,NJ,07840,34041,2007-09-26,,yes,no,2007,2025,40.86161,-74.81389,address
 312590,DaVita Marlton,769 Route 70 E,Marlton,NJ,08053,34005,2008-04-01,,yes,no,2008,2025,39.89571,-74.93927,address
 312591,FMC Hamilton Home,3836 Quakerbridge Road,Hamilton,NJ,08619,34021,2008-07-11,,no,no,2008,2025,40.26562,-74.67405,address
 312592,FKC Liberty Runnemede,170 Ninth Avenue Unit B,Runnemede,NJ,08078,34007,2008-06-20,,yes,no,2008,2025,39.85747,-75.07214,address
@@ -5792,7 +5792,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 312691,DaVita Parsippany Dialysis,900 Lanidex Plaza,Parsippany,NJ,07054,34027,2019-06-06,,yes,no,2019,2025,40.86232,-74.42025,address
 312692,FKC Kennedy Voorhees,201 Laurel Oak Rd Suite A,Voorhees,NJ,08043,34007,2019-06-01,,yes,no,2019,2025,39.84687,-74.98812,address
 312693,FKC Sewell,300 Medical Center Drive Suite A,Sewell,NJ,08080,34015,2019-06-01,,yes,no,2019,2025,39.72508,-75.05092,address
-312694,DaVita Gloucester Dialysis,1217 S Black Horse Pike,Williamstown,NJ,08094,34001,2019-11-11,,yes,no,2019,2025,39.67106,-74.97629,address
+312694,DaVita Gloucester Dialysis,1217 S Black Horse Pike,Williamstown,NJ,08094,34015,2019-11-11,,yes,no,2019,2025,39.67106,-74.97629,address
 312695,DaVita Mays Landing,4403 E Black Horse Pike,Mays Landing,NJ,08330,34001,2019-11-18,,yes,no,2019,2025,39.45111,-74.64329,address
 312696,Fresenius Kidney Care Bridgeton,12 Cornwell Drive,Bridgeton,NJ,08302,34011,2019-12-16,2023-03-01,yes,no,2019,2022,39.46097,-75.21487,address
 312697,DaVita South Dean Dialysis,100 West Forest Avenue,Englewood,NJ,07631,34003,2020-03-23,,yes,no,2020,2025,40.8982,-73.9738,address
@@ -6593,10 +6593,10 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 342589,FMC BMA of Zebulon Inc,465 Stratford Dr.,Zebulon,NC,27597,37183,1997-04-02,,yes,no,1997,2025,35.82276,-78.32487,address
 342590,FMC West Pettigrew Dialysis Center,1507 W Pettigrew Street,Durham,NC,27705,37063,1997-04-23,,yes,no,1997,2025,36.00537,-78.92004,address
 342591,USRC Glenwater Dialysis,9030 Glenwater Dr.,Charlotte,NC,28262,37119,1998-04-13,,yes,no,1998,2025,35.31685,-80.75032,address
-342592,DaVita Dialysis Care of Kannapolis,1607 North Main Street,Kannapolis,NC,28081,37025,1998-04-08,,yes,no,1998,2025,35.51783,-80.61417,address
+342592,DaVita Dialysis Care of Kannapolis,1607 North Main Street,Kannapolis,NC,28081,37159,1998-04-08,,yes,no,1998,2025,35.51783,-80.61417,address
 342593,FMC Dialysis Services North Ramsey,130 Longview Drive,Fayetteville,NC,28311,37051,1998-11-16,,yes,no,1998,2025,35.1109,-78.87859,address
 342594,FMC BMA Nations Ford,7901 England St.,Charlotte,NC,28273,37119,1999-04-26,,yes,no,1999,2025,35.13249,-80.88112,address
-342595,FMC BMA Kings Mountain,604 Canterbury Road,Kings Mountain,NC,28086,37045,1999-05-28,,yes,no,1999,2025,35.23729,-81.31993,address
+342595,FMC BMA Kings Mountain,604 Canterbury Road,Kings Mountain,NC,28086,37071,1999-05-28,,yes,no,1999,2025,35.23729,-81.31993,address
 342596,FMC Dialysis Services East Carolina University,2355 West Arlington Blvd,Greenville,NC,27834,37147,1999-05-26,,yes,no,1999,2024,35.60955,-77.41043,address
 342596,FMC Dialysis Services East Carolina University,1041 WH Smith Blvd,Greenville,NC,27834,37147,1999-05-26,,yes,no,2025,2025,35.59882,-77.40181,address
 342597,Renal Care Group - Caswell,1702 Hwy 86 N.,Yanceyville,NC,27379,37033,1999-06-30,2026-04-01,yes,no,1999,2025,36.419,-79.35085,address
@@ -6675,7 +6675,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 342659,DaVita Wallace Dialysis,5650 S NC 41 Hwy,Wallace,NC,28466,37061,2007-11-30,,yes,no,2007,2025,34.74077,-77.97198,address
 342660,DaVita Mayland Dialysis Center,575 Altapass Hwy,Spruce Pine,NC,28777,37121,2007-12-31,,yes,no,2007,2025,35.90826,-82.06287,address
 342661,"DCI - Dialysis Clinic, Inc",108 Creekside Dr,Shelby,NC,28150,37045,2008-05-21,,yes,no,2008,2025,35.24969,-81.67868,address
-342662,Fresenius Medical Care St Pauls,153 E McLean Street,Saint Pauls,NC,28384,37017,2008-08-18,2019-11-04,yes,no,2008,2018,34.80452,-78.97086,address
+342662,Fresenius Medical Care St Pauls,153 E McLean Street,Saint Pauls,NC,28384,37155,2008-08-18,2019-11-04,yes,no,2008,2018,34.80452,-78.97086,address
 342663,DaVita North Charlotte Dialysis Center,6620 Old Statesville Road,Charlotte,NC,28269,37119,2008-07-28,,yes,no,2008,2025,35.31294,-80.83577,address
 342664,FMC Scotland County,1061 Aberdeen Road,Laurinburg,NC,28353,37165,2008-09-03,2019-06-30,yes,no,2008,2018,34.79257,-79.45802,address
 342665,Yadkin Dialysis Center,225 Washington St.,Yadkinville,NC,27055,37197,2008-09-05,,yes,no,2008,2025,36.13669,-80.66913,address
@@ -6719,7 +6719,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 342699,FMC Hickory Home Program,1899 Tate Blvd SE,Hickory,NC,28602,37035,2014-10-14,,no,no,2014,2025,35.72866,-81.30537,address
 342700,DaVita New River Dialysis,111 Yopp Rd.,Jacksonville,NC,28540,37133,2015-02-06,,yes,no,2015,2025,34.7483,-77.45656,address
 342701,FMC Anderson Creek,290 H.M. Cagle Drive,Cameron,NC,28326,37085,2015-02-04,,yes,no,2015,2025,35.26371,-79.04333,address
-342702,FMC Sea Spray,1165 Cedar Point Boulevard,Swansboro,NC,28584,37133,2015-05-21,,yes,no,2015,2025,34.68638,-77.07573,address
+342702,FMC Sea Spray,1165 Cedar Point Boulevard,Swansboro,NC,28584,37031,2015-05-21,,yes,no,2015,2025,34.68638,-77.07573,address
 342703,DaVita Surf City Dialysis,22807 US Highway 17 N,Hampstead,NC,28443,37141,2015-09-09,,yes,no,2015,2025,34.4522,-77.61268,address
 342704,DaVita Kerr Lake Dialysis,1274 Ruin Creek Road,Henderson,NC,27537,37181,2015-10-05,,yes,no,2015,2025,36.32095,-78.45286,address
 342705,Fresenius Medical Care Northern Wake,2700 Leighton Ridge Drive,Wake Forest,NC,27587,37183,2016-01-11,,yes,no,2016,2025,35.92167,-78.54032,address
@@ -6731,13 +6731,13 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 342711,Fresenius Medical Care Bladen Home Dialysis,101 S Craig Street,Elizabethtown,NC,28337,37017,2016-10-03,2019-09-30,no,no,2016,2018,34.63054,-78.61168,address
 342712,DaVita Sampson County Home Training,331 North Blvd,Clinton,NC,28328,37163,2016-11-14,,no,no,2016,2025,35.0162,-78.33109,address
 342713,Fresenius Medical Care Southwest Charlotte,14166 Steele Creek Rd,Charlotte,NC,28275,37119,2016-11-23,,yes,no,2016,2025,35.1005,-80.98843,address
-342714,North Randolph Dialysis Center of Wake Forest University,5948 Mendenhall Road Ext,Archdale,NC,27263,37081,2016-11-09,,yes,no,2016,2025,35.8973,-79.99918,address
+342714,North Randolph Dialysis Center of Wake Forest University,5948 Mendenhall Road Ext,Archdale,NC,27263,37151,2016-11-09,,yes,no,2016,2025,35.8973,-79.99918,address
 342715,FMC Tar River,935 North Main Street,Louisburg,NC,27549,37069,2016-12-30,,yes,no,2016,2025,36.11319,-78.29598,address
 342716,DaVita Leland Dialysis Center,1220 Magnolia Village Way,Leland,NC,28451,37019,2017-03-07,,yes,no,2017,2025,34.21232,-78.02928,address
 342717,DaVita New Hanover,3147 S 17th Street,Wilmington,NC,28412,37129,2017-03-14,,yes,no,2017,2025,34.18776,-77.91681,address
 342718,DaVita Research Triangle Park Dialysis,"4021 Stirrup Creek Drive, Suite 400",Durham,NC,27703,37063,2017-03-24,,yes,no,2017,2025,35.91756,-78.84269,address
 342719,Fresenius Kidney Care Regal Oaks,6646 Regal Oaks Drive,Charlotte,NC,28212,37119,2017-05-22,,yes,no,2017,2025,35.2014,-80.73101,address
-342720,Fresenius Medical Care - High Point,1320 Eastchester Drive,High Point,NC,27265,37067,2017-09-18,,yes,no,2017,2025,35.99657,-79.99533,address
+342720,Fresenius Medical Care - High Point,1320 Eastchester Drive,High Point,NC,27265,37081,2017-09-18,,yes,no,2017,2025,35.99657,-79.99533,address
 342721,FMC Edgecombe Home Dialysis,122 Hospital Drive,Tarboro,NC,27886,37065,2017-10-02,,no,no,2017,2025,35.92257,-77.55661,address
 342722,Fresenius Medical Care - Tarboro,120 Hospital Drive,Tarboro,NC,27886,37065,2017-10-03,,yes,no,2017,2025,35.92262,-77.55658,address
 342723,DaVita Coastal Plain Dialysis,209 NC Hwy 111 S,Goldsboro,NC,27534,37191,2018-01-10,,yes,no,2018,2025,35.3768,-77.91915,ZIP code area
@@ -6745,7 +6745,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 342725,Sharpsburg Dialysis,191 SE Railroad Street,Sharpsburg,NC,27878,37195,2018-04-09,2022-12-03,yes,no,2018,2021,35.86602,-77.82887,address
 342726,DaVita Glen Raven Dialysis,2210 W. Webb Ave,Burlington,NC,27217,37001,2018-03-26,,yes,no,2018,2025,36.11095,-79.46805,address
 342727,DaVita Fayetteville Road Dialysis,285 Paraclete Dr,Raeford,NC,28376,37093,2018-06-04,,yes,no,2018,2025,35.03245,-79.10522,address
-342728,Nash County Dialysis,110 Enterprise Drive,Rocky Mount,NC,27804,37065,2018-07-18,2024-03-26,yes,no,2018,2023,35.97657,-77.84341,street
+342728,Nash County Dialysis,110 Enterprise Drive,Rocky Mount,NC,27804,37127,2018-07-18,2024-03-26,yes,no,2018,2023,35.97657,-77.84341,street
 342729,DaVita Catawba County Dialysis,1900 3rd Avenue Lane SE,Hickory,NC,28602,37035,2018-07-24,,yes,no,2018,2025,35.7273,-81.30691,address
 342730,DaVita Spencer Dialysis,1287 N. Salisbury Avenue,Spencer,NC,28159,37159,2018-07-25,,yes,no,2018,2025,35.70459,-80.41407,address
 342731,DaVita Brookshire,5601 Tuckaseegee Rd,Charlotte,NC,28208,37119,2018-06-26,,yes,no,2018,2025,35.24473,-80.9189,address
@@ -6753,7 +6753,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 342732,DaVita Bull City Dialysis,3607 Witherspoon Blvd,Durham,NC,27707,37063,2017-12-31,,yes,no,2020,2025,35.95051,-78.98952,address
 342733,Fresenius Medical Care Morrisville,100 Samford Drive,Cary,NC,27513,37183,2018-08-06,,yes,no,2018,2025,35.82115,-78.80864,address
 342734,DaVita Durham Regional Dialysis,3901 N. Roxboro Street Ste. 108,Durham,NC,27704,37063,2018-08-13,,yes,no,2018,2025,36.04141,-78.90012,address
-342735,Fresenius Medical Care White Oak,520 Timber Drive East,Garner,NC,27529,37101,2018-08-08,,yes,no,2018,2025,35.6863,-78.6121,address
+342735,Fresenius Medical Care White Oak,520 Timber Drive East,Garner,NC,27529,37183,2018-08-08,,yes,no,2018,2025,35.6863,-78.6121,address
 342736,Sugar Creek Dialysis,5100 Reagan Drive Ste 10,Charlotte,NC,28206,37119,2018-07-02,2023-01-31,yes,no,2018,2022,35.27697,-80.79911,address
 342737,Fresenius Kidney Care Indian Trail,7862 Idlewild Road,Indian Trail,NC,28079,37179,2018-06-26,,yes,no,2018,2025,35.10583,-80.63325,address
 342738,Fresenius Medical Care Aldersgate,"3211 Bishops Way Lane, Suite 2000",Charlotte,NC,28215,37119,2018-10-01,,yes,no,2018,2025,35.22985,-80.76905,address
@@ -6765,7 +6765,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 342744,DaVita Oak City Dialysis,3645 Trust Drive,Raleigh,NC,27616,37183,2019-06-03,,yes,no,2019,2025,35.8589,-78.58014,address
 342745,Fresenius Kidney Care North Gaston,1510 Lower Dallas HWY,Dallas,NC,28034,37071,2019-07-18,,yes,no,2019,2025,35.30292,-81.15856,address
 342746,Robersonville Dialysis,102 Coyote Lane,Robersonville,NC,27871,37117,2019-07-24,2024-02-17,yes,no,2019,2023,35.82013,-77.25331,ZIP code area
-342747,DaVita Hickory Ridge Dialysis,9562 Rocky River Road,Charlotte,NC,28215,37119,2019-08-14,,yes,no,2019,2025,35.28379,-80.6629,address
+342747,DaVita Hickory Ridge Dialysis,9562 Rocky River Road,Charlotte,NC,28215,37025,2019-08-14,,yes,no,2019,2025,35.28379,-80.6629,address
 342748,Fresenius Kidney Care Captains Cove,565 Regency Blvd,Winterville,NC,28590,37147,2019-08-30,,yes,no,2019,2025,35.54002,-77.4008,ZIP code area
 342749,DaVita Perquimans Dialysis NC,210 Ocean Hwy S,Hertford,NC,27944,37143,2019-05-31,,yes,no,2019,2025,36.17788,-76.46192,address
 342750,Fresenius Kidney Care Southeast Mecklenburg County,10501 Centrum Parkway,Pineville,NC,28134,37119,2019-09-11,,yes,no,2019,2025,35.0908,-80.87702,address
@@ -6777,7 +6777,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 342755,Fresenius Kidney Care Holly Springs,105 Cotten Lane,Holly Springs,NC,27540,37183,2020-04-06,,yes,no,2021,2025,35.6445,-78.83703,address
 342756,DaVita Arden Dialysis Center,2621 Hendersonville Road,Arden,NC,28704,37021,2020-07-15,,yes,no,2020,2025,35.4473,-82.50812,address
 342757,Fresenius Kidney Care East Johnston,"67 Jr Rd, STE 1200",Selma,NC,27576,37101,2020-09-02,,yes,no,2020,2025,35.51784,-78.28826,address
-342758,Hope Valley Dialysis,101 W. Woodcroft Pkwy.,Durham,NC,27713,37037,2020-12-02,2025-09-10,yes,no,2020,2024,35.92334,-78.92697,address
+342758,Hope Valley Dialysis,101 W. Woodcroft Pkwy.,Durham,NC,27713,37063,2020-12-02,2025-09-10,yes,no,2020,2024,35.92334,-78.92697,address
 342759,DaVita Bladenboro Dialysis,"219 Martin Luther King, Jr Drive",Bladenboro,NC,28320,37017,2020-10-23,,yes,no,2020,2025,34.5386,-78.78599,address
 342760,DaVita Cannon Dialysis,614 S. Cannon Blvd.,Kannapolis,NC,28083,37025,2020-12-09,,yes,no,2020,2025,35.48676,-80.61139,address
 342761,Fresenius Kidney Care Boice-Willis,1422 Meadowbrook Rd,Rocky Mount,NC,27801,37065,2020-09-04,,yes,no,2020,2025,35.94722,-77.7637,address
@@ -6789,7 +6789,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 342767,North Davidson Dialysis Center of Wake Forest University,295 Millers Creek Dr.,Winston Salem,NC,27127,37067,2022-06-27,,yes,no,2022,2025,36.03261,-80.2657,ZIP code area
 342768,Highland Oaks Dialysis Center,730 Highland Oaks Dr. Suite 101,Winston Salem,NC,27103,37067,2022-09-20,,no,no,2022,2025,36.0617,-80.30266,address
 342769,DaVita Downtown Raleigh,3031 New Bern Ave Suit 100,Raleigh,NC,27610,37183,2023-08-17,,yes,no,2023,2025,35.78667,-78.58888,address
-342770,FMC Carolina Dialysis Orange County Home,119 Mayo St Ste 102,Hillsborough,NC,27278,37063,2024-02-01,,no,no,2024,2025,36.06038,-79.10443,address
+342770,FMC Carolina Dialysis Orange County Home,119 Mayo St Ste 102,Hillsborough,NC,27278,37135,2024-02-01,,no,no,2024,2025,36.06038,-79.10443,address
 342771,DaVita Eagles Nest Home Training,"105 Adair Dr, Ste B",Goldsboro,NC,27530,37191,2024-06-12,,no,no,2024,2025,35.38942,-78.02385,ZIP code area
 342772,Fresenius Kidney Care Rock Quarry,1205 Martin Luther King Jr Blvd,Raleigh,NC,27610,37183,2024-12-20,,yes,no,2024,2025,35.768,-78.62,address
 342773,DaVita Ogden Park Home Training,150 Hays Lane Ste 150,Wilmington,NC,28411,37129,2025-06-04,,no,no,2025,2025,34.28521,-77.80762,ZIP code area
@@ -6841,7 +6841,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 362314,Mercy St. Vincent Dialysis,"2213 Cherry Street, Hemodialysis Unit",Toledo,OH,43608,39095,1977-09-01,,yes,no,1985,2025,41.66861,-83.54191,address
 362315,Good Samaritan Hospital,375 Dixmyth Avenue,Cincinnati,OH,45220,39061,1977-09-01,2012-12-13,yes,no,1985,2011,39.14101,-84.52048,address
 362316,University Hospitals of Cleveland - Dialysis,"11100 Euclid Avenue, Suite 2100",Cleveland,OH,44106,39035,1977-09-01,,yes,no,1985,2025,41.50659,-81.608,address
-362317,Western Reserve Care System,3622 Belmont Ave Suite #21,Youngstown,OH,44505,39099,1977-09-01,2010-02-01,no,no,1985,2009,41.14848,-80.66531,address
+362317,Western Reserve Care System,3622 Belmont Ave Suite #21,Youngstown,OH,44505,39155,1977-09-01,2010-02-01,no,no,1985,2009,41.14848,-80.66531,address
 362318,Harold E McDonald Regional Dialysis Ct,630 East River Street,Elyria,OH,44035,39093,1977-09-01,1997-10-08,yes,no,1985,1996,41.3667,-82.09791,address
 362319,The Christ Hospital Dialysis,2139 Auburn Avenue,Cincinnati,OH,45219,39061,1977-09-01,2014-02-01,yes,no,1985,2013,39.12113,-84.50858,address
 362320,Cleveland Clinic,"9500 Euclid Avenue, Desk Q6-1",Cleveland,OH,44195,39035,1977-09-01,2015-02-01,yes,no,1985,2014,41.50334,-81.62288,address
@@ -7150,7 +7150,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 362764,Villa of North Ridgeville,35143 Center Ridge Road,North Ridgeville,OH,44039,39093,2010-09-30,2014-09-05,yes,no,2010,2013,41.39308,-82.00851,address
 362765,DaVita Dover Community Dialysis,899 E. Iron Ave.,Dover,OH,44622,39157,2010-12-01,,yes,no,2010,2025,40.5145,-81.45091,address
 362766,DaVita Amherst Dialysis,3200 Cooper Foster Park Rd. W.,Lorain,OH,44053,39093,2011-01-19,,yes,no,2011,2025,41.41838,-82.21296,address
-362767,"Youngstown-Warren Home Dialysis, LLC",4531 Belmont Avenue,Youngstown,OH,44505,39099,2011-04-19,2025-01-11,no,no,2011,2024,41.16307,-80.66475,address
+362767,"Youngstown-Warren Home Dialysis, LLC",4531 Belmont Avenue,Youngstown,OH,44505,39155,2011-04-19,2025-01-11,no,no,2011,2024,41.16307,-80.66475,address
 362768,Fresenius Medical Care East State Street Dialysis,"2005 East State Street, Suite 102",Athens,OH,45701,39009,2011-03-30,2017-07-28,yes,no,2011,2016,39.33447,-82.0508,address
 362769,Villa of Lakewood,14050 Madison Avenue,Lakewood,OH,44107,39035,2011-03-15,2015-07-31,yes,no,2011,2014,41.47717,-81.79113,address
 362770,FMC - Ironton,158 N 2nd Street,Ironton,OH,45638,39087,2011-07-13,,yes,no,2011,2025,38.53464,-82.68603,address
@@ -7201,7 +7201,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 362813,Champion Dialysis Center LLC,4554 Mahoning Avenue NW,Champion,OH,44483,39155,2014-05-28,2023-07-17,yes,no,2014,2022,41.28279,-80.84489,address
 362814,FMC Cleveland Home Dialysis,12000 McCracken Road Suite 153,Garfield Heights,OH,44125,39035,2014-07-29,,no,no,2014,2018,41.42235,-81.59919,address
 362814,FMC Cleveland Home Dialysis,9729 Granger Road,Garfield Heights,OH,44125,39035,2014-07-29,,no,no,2019,2025,41.41708,-81.6173,address
-362815,DaVita Canal Winchester Dialysis,3568 Gender Road,Canal Winchester,OH,43110,39045,2014-07-08,,yes,no,2014,2025,39.90893,-82.82433,address
+362815,DaVita Canal Winchester Dialysis,3568 Gender Road,Canal Winchester,OH,43110,39049,2014-07-08,,yes,no,2014,2025,39.90893,-82.82433,address
 362816,DaVita Galion Dialysis,856 Harding Way West,Galion,OH,44833,39033,2014-09-17,,yes,no,2014,2025,40.73416,-82.80466,address
 362817,DaVita Pike County Dialysis,609 W. Emmitt Avenue,Waverly,OH,45690,39131,2014-10-18,,yes,no,2014,2025,39.12128,-82.99282,address
 362818,West Toledo Dialysis,2900 Carskaddon Avenue,Toledo,OH,43606,39095,2014-09-30,2021-10-16,yes,no,2014,2020,41.68472,-83.61647,street
@@ -7254,7 +7254,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 362864,Upper Sandusky Dialysis,111 Tarhe Trail,Upper Sandusky,OH,43351,39175,2017-11-02,2023-11-01,yes,no,2017,2022,40.8529,-83.27936,address
 362865,Fresenius Kidney Care New Albany - OH,991 E. Johnstown Rd.,Columbus,OH,43230,39049,2017-11-22,,yes,no,2017,2025,40.03882,-82.86461,address
 362866,DaVita Canton Dialysis,2912 W Tuscarawas St,Canton,OH,44708,39151,2017-09-01,,yes,no,2017,2025,40.79858,-81.40709,address
-362867,DaVita Boettler Dialysis,1587 Boettler Rd Suite 130,Uniontown,OH,44685,39151,2017-11-29,,yes,no,2017,2025,40.95944,-81.4715,address
+362867,DaVita Boettler Dialysis,1587 Boettler Rd Suite 130,Uniontown,OH,44685,39153,2017-11-29,,yes,no,2017,2025,40.95944,-81.4715,address
 362868,Fresenius Kidney Care Dayton East,821 S. Edwin C. Moses Blvd.,Dayton,OH,45417,39113,2018-02-27,,yes,no,2018,2025,39.74581,-84.19633,address
 362869,Fresenius Kidney Care Westgate,3546 West Sylvania Avenue,Toledo,OH,43623,39095,2018-02-21,2023-07-01,yes,no,2018,2022,41.69165,-83.62894,address
 362870,USRC Briarfield Home Dialysis,3214 Briarfield Blvd.,Maumee,OH,43537,39095,2018-03-13,,no,no,2018,2025,41.58213,-83.69689,address
@@ -7300,7 +7300,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 363508,Putnam County Ambulatory Care,"601 State Route 224, PO Box 100",Glandorf,OH,45848,39137,1998-12-17,2005-01-01,yes,no,1998,2004,41.02405,-84.07694,ZIP code area
 363509,Canton Dialysis,2912 West Tuscarawas Avenue,Canton,OH,44708,39151,1999-03-04,2017-09-01,yes,no,1999,2016,40.79858,-81.40709,address
 363510,Atrium Dialysis,"4421 Roosevelt Blvd, Suite D",Middletown,OH,45044,39017,2002-05-20,2013-04-01,yes,no,2002,2012,39.49942,-84.35461,address
-363511,Firelands Bellevue Dialysis Center,"290 Progress Drive, Suite A",Bellevue,OH,44811,39077,2009-07-16,,yes,no,2009,2025,41.2844,-82.88398,street
+363511,Firelands Bellevue Dialysis Center,"290 Progress Drive, Suite A",Bellevue,OH,44811,39143,2009-07-16,,yes,no,2009,2025,41.2844,-82.88398,street
 363512,Aultman Dialysis Center of Navarre,"517 Park Street, Suite A",Navarre,OH,44662,39151,2016-04-22,2017-07-26,yes,no,2016,2016,40.72601,-81.52493,address
 372300,Hillcrest Center for Renal Care,1120 South Utica,Tulsa,OK,74104,40143,1977-09-01,2004-12-31,no,no,1985,2003,36.14743,-95.96654,address
 372301,Renal Care Group - Ponca City,"1900 North Fourteenth Street, Box 1270",Ponca City,OK,74601,40071,1977-09-01,1996-11-01,yes,no,1985,1995,36.7241,-97.06731,address
@@ -7315,14 +7315,14 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 372310,VA Hospital,921 NE 13th Street,Oklahoma City,OK,73104,40109,1977-08-31,1996-01-31,yes,no,1985,1995,35.48246,-97.49651,address
 372311,Ou Children's Dialysis,940 Northeast 13th Street,Oklahoma City,OK,73104,40109,1977-09-01,,yes,no,1985,2014,35.48228,-97.50144,address
 372311,Ou Children's Dialysis,1200 Everett Drive,Oklahoma City,OK,73104,40109,1977-09-01,,yes,no,2015,2025,35.60552,-97.45446,street
-372312,Dialysis Specialists of Tulsa T,744 West Ninth Street,Tulsa,OK,74127,40113,1977-08-31,1997-05-19,yes,no,1985,1996,36.14691,-96.0,address
+372312,Dialysis Specialists of Tulsa T,744 West Ninth Street,Tulsa,OK,74127,40143,1977-08-31,1997-05-19,yes,no,1985,1996,36.14691,-96.0,address
 372313,O U Medical Center - Transplant Unit,1200 Everett Drive,Oklahoma City,OK,73104,40109,1977-08-31,2008-09-08,yes,no,1985,2007,35.60552,-97.45446,street
 372314,Presbyterian Hospital - ESRD,700 Northeast 13th Street,Oklahoma City,OK,73104,40109,1983-01-20,1998-02-05,yes,no,1985,1997,35.48229,-97.50278,address
 372319,"Mercy Hospital Ada, Inc.",430 North Monta Vista,Ada,OK,74820,40123,1987-08-24,2014-12-24,yes,no,1987,2013,34.77698,-96.63469,address
 372320,"Kidney Center,the",1011 14th Avenue Northwest,Ardmore,OK,73401,40019,1987-09-30,2000-02-04,yes,no,1987,1999,34.1885,-97.1408,address
 372321,Fresenius Medical Care Xanthus,"1923 East 21st Street, Ste 100",Tulsa,OK,74114,40143,1992-02-06,2013-11-01,yes,no,1992,2012,36.13334,-95.9643,address
 372322,Fresenius Medical Care Jane Phillips,3500 State Street,Bartlesville,OK,74006,40147,1996-02-01,2013-11-01,yes,no,1996,2012,36.75349,-95.93871,address
-372324,Osu Med Center Outpatient Dialysis Unit,744 West 9th Street,Tulsa,OK,74127,40113,2019-08-16,2025-01-30,yes,no,2019,2024,36.14691,-96.0,address
+372324,Osu Med Center Outpatient Dialysis Unit,744 West 9th Street,Tulsa,OK,74127,40143,2019-08-16,2025-01-30,yes,no,2019,2024,36.14691,-96.0,address
 372500,FKC - Lake Hefner Dialysis,"3435 Northwest 56th Street, Suite 600",Oklahoma City,OK,73112,40109,1977-08-03,,yes,no,1985,2017,35.52756,-97.57662,address
 372500,FKC - Lake Hefner Dialysis,7201 Cherokee Plaza,Warr Acres,OK,73132,40109,1977-08-03,,yes,no,2018,2025,35.54435,-97.61357,address
 372502,Gambro Healthcare-Oklahoma City,312 Northwest 13th Street,Oklahoma City,OK,73103,40109,1978-07-10,1998-03-09,yes,no,1985,1997,35.48231,-97.51777,address
@@ -7360,11 +7360,11 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 372532,FMCNA - SE Oklahoma,"1011 North Dewey Ave, Suite 300",Oklahoma City,OK,73102,40109,1995-12-01,,yes,no,1995,2015,35.47744,-97.52279,address
 372532,FMCNA - SE Oklahoma,810 NW 10th Ste B,Oklahoma City,OK,73106,40109,1995-12-01,,yes,no,2016,2025,35.4787,-97.52582,address
 372533,FMCNA - Shawnee,3807 N Harrison,Shawnee,OK,74804,40125,1996-08-26,,yes,no,1996,2025,35.3691,-96.91199,address
-372534,Eufaula Dialysis Center,100 North 2nd Street,Eufaula,OK,74432,40091,1996-12-09,2001-07-01,yes,no,1996,2000,35.24097,-95.52685,address
+372534,Eufaula Dialysis Center,100 North 2nd Street,Eufaula,OK,74432,40121,1996-12-09,2001-07-01,yes,no,1996,2000,35.24097,-95.52685,address
 372535,"American Dialysis, Inc",1819 West Gore Boulevard,Lawton,OK,73501,40031,1997-01-02,2009-03-17,yes,no,1997,2008,34.60888,-98.41541,address
 372536,Heartland Miami Dx Llp,2111 Denver Harner Dr,Miami,OK,74354,40115,1997-01-22,,yes,no,1997,2025,36.8982,-94.85941,address
 372537,BMA Morning Star Dialysis Center,3806 North Barr,Oklahoma City,OK,73112,40109,1997-05-16,2010-01-31,yes,no,1997,2009,35.50902,-97.60556,address
-372538,Fresenius Medical Care South Tulsa,744 West 9th Street,Tulsa,OK,74127,40113,1997-05-17,,yes,no,1997,2013,36.14691,-96.0,address
+372538,Fresenius Medical Care South Tulsa,744 West 9th Street,Tulsa,OK,74127,40143,1997-05-17,,yes,no,1997,2013,36.14691,-96.0,address
 372538,Fresenius Medical Care South Tulsa,8260 S Lewis,Tulsa,OK,74137,40143,1997-05-17,,yes,no,2014,2025,36.04286,-95.95787,address
 372539,FMCNA - North Central Oklahoma City,200 NE 50th St,Oklahoma City,OK,73105,40109,1997-04-23,,yes,no,1997,2025,35.52226,-97.50764,address
 372540,FMCNA - Northwest Oklahoma City,"5401 North Portland, Suite 280",Oklahoma City,OK,73112,40109,1997-07-11,,yes,no,1997,2011,35.52526,-97.58351,address
@@ -7405,7 +7405,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 372568,Cinema Dialysis,3909 South Western,Oklahoma City,OK,73109,40109,2005-04-22,2017-08-25,yes,no,2005,2016,35.42545,-97.53028,address
 372569,Greenwood Dialysis,1345 North Lansing Avenue,Tulsa,OK,74106,40143,2005-04-20,2023-11-04,yes,no,2005,2022,36.17423,-95.98055,address
 372570,FMCNA - East Tulsa,5147 S Garnett Rd Ste C,Tulsa,OK,74146,40143,2005-11-02,,yes,no,2005,2025,36.08811,-95.85097,address
-372571,FMCNA - Southwest Oklahoma City Jv,10301 Greenbriar Pkwy,Oklahoma City,OK,73159,40109,2005-11-21,,yes,no,2005,2025,35.36511,-97.54454,address
+372571,FMCNA - Southwest Oklahoma City Jv,10301 Greenbriar Pkwy,Oklahoma City,OK,73159,40027,2005-11-21,,yes,no,2005,2025,35.36511,-97.54454,address
 372572,DaVita Chickasha Dialysis,228 S 29th St,Chickasha,OK,73018,40051,2005-12-07,,yes,no,2005,2025,35.04941,-97.97039,address
 372573,FMCNA - Ada Dialysis Ctr,324 NW J.A. Richardson Loop,Ada,OK,74820,40123,2006-04-27,,yes,no,2006,2025,34.7844,-96.68131,ZIP code area
 372574,USRC Sooner Dialysis,"5116 West Gore Boulevard, Suite #1",Lawton,OK,73505,40031,2006-08-30,,yes,no,2006,2012,34.6089,-98.45635,address
@@ -7490,7 +7490,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 382505,DaVita Rogue Valley Dialysis,760 Golf View Dr Ste 100,Medford,OR,97504,41029,1988-01-22,,yes,no,1988,2025,42.31552,-122.82316,address
 382506,"Portland Peritoneal Center, in","7931 NE Halsey Street, Suite 307",Portland,OR,97213,41051,1990-02-28,2000-10-01,no,no,1990,1999,45.53367,-122.58163,address
 382507,Qualicenters - Albany Ltd,"1050 7th Avenue, SW",Albany,OR,97321,41043,1991-11-07,,yes,no,1991,2015,44.63127,-123.11623,address
-382507,Qualicenters - Albany Ltd,605 Hickory St NW,Albany,OR,97321,41043,1991-11-07,,yes,no,2016,2025,44.64425,-123.11246,address
+382507,Qualicenters - Albany Ltd,605 Hickory St NW,Albany,OR,97321,41003,1991-11-07,,yes,no,2016,2025,44.64425,-123.11246,address
 382508,Qualicenters - Eugene-Springfield Ltd,304 Q St,Springfield,OR,97477,41039,1992-05-04,,yes,no,1992,2025,44.06215,-123.02177,address
 382509,Pnrs Home Dialysis,"2300 SW 6th Avenue, Suite 101",Portland,OR,97201,41051,1992-11-12,2022-07-09,yes,no,1992,2017,45.50657,-122.68422,address
 382509,Pnrs Home Dialysis,"2701 NW Vaughn Street, Suite 150",Portland,OR,97210,41051,1992-11-12,2022-07-09,yes,no,2018,2021,45.53683,-122.70696,address
@@ -7570,7 +7570,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 382573,FMC Madras Dialysis,PO Box 180,Madras,OR,97741,41031,2015-10-07,,yes,no,2021,2025,44.63153,-121.1262,ZIP code area
 382574,FMC Emerald Valley,350 Q Street,Springfield,OR,97477,41039,2015-11-30,,no,no,2015,2025,44.06215,-123.02121,address
 382575,Kaiser Sunnybrook Peritoneal Dialysis Facility,9900 SE Sunnyside Rd,Clackamas,OR,97015,41005,2016-01-20,,no,no,2016,2025,45.43335,-122.56159,address
-382576,Fresenius Kidney Care Tualatin,8050 SW Warm Springs St Ste 120,Tualatin,OR,97062,41005,2016-10-27,,no,no,2016,2025,45.37886,-122.75963,address
+382576,Fresenius Kidney Care Tualatin,8050 SW Warm Springs St Ste 120,Tualatin,OR,97062,41067,2016-10-27,,no,no,2016,2025,45.37886,-122.75963,address
 382577,DaVita Lancaster Drive Dialysis,421 Lancaster Dr NE,Salem,OR,97301,41047,2017-10-30,,yes,no,2017,2025,44.93426,-122.98323,address
 382578,DaVita Gresham Station Dialysis,878 NW Burnside Rd,Gresham,OR,97030,41051,2017-12-14,,yes,no,2017,2025,45.51156,-122.441,address
 382579,Fresenius Kidney Care Piedmont,7474 NE Martin Luther King Jr Blvd,Portland,OR,97211,41051,2018-02-05,,yes,no,2018,2025,45.57702,-122.66127,address
@@ -7623,7 +7623,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 392320,Quincy Avenue Dialysis,700 Quincy Ave,Scranton,PA,18510,42069,1977-09-01,2013-11-30,yes,no,1985,2012,41.41013,-75.65037,address
 392321,VA Pittsburgh Healthcare System,"University Avenue, Drive C",Pittsburgh,PA,15240,42003,1977-09-01,2014-12-01,yes,no,1985,2013,40.45612,-79.95769,city
 392322,Lehigh Valley Hospital ESRD,1200 South Cedar Crest Boulevard Box 689,Allentown,PA,18105,42077,1977-08-01,,yes,no,1985,2025,40.56715,-75.51874,address
-392323,Bryn Mawr Hosp,Bryn Mawr Ave,Bryn Mawr,PA,19010,42045,1977-10-02,1992-12-29,no,no,1985,1991,40.02187,-75.31709,street
+392323,Bryn Mawr Hosp,Bryn Mawr Ave,Bryn Mawr,PA,19010,42091,1977-10-02,1992-12-29,no,no,1985,1991,40.02187,-75.31709,street
 392324,Mercy Hospital of Philadelphia,501 South 54th Street,Philadelphia,PA,19143,42101,1977-09-01,2004-06-30,yes,no,1985,2003,39.95241,-75.23026,address
 392326,St Joseph's Hosp Hemodialysis Ctr,215 N 12 St,Reading,PA,19603,42011,1977-07-01,1993-12-09,no,no,1985,1992,40.33845,-75.91408,address
 392327,UPMC Presbyterian Renal Unit,200 Lothrop Street,Pittsburgh,PA,15213,42003,1977-09-01,,yes,no,1985,2025,40.4419,-79.96075,address
@@ -7664,7 +7664,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 392365,Geisinger Wyoming Valley Kidney Transplant Unit,1000 East Mountain Boulevard,Wilkes Barre,PA,18711,42079,2006-02-01,2007-12-23,no,no,2006,2006,41.25688,-75.81171,address
 392366,Childrens Hospital of Pittsburgh - Renal Unit,3705 Fifth Avenue,Pittsburgh,PA,15213,42003,2006-03-28,2008-09-14,no,no,2006,2007,40.44162,-79.95878,address
 392367,UPMC Children's Hospital of Pittsburgh,One Children's Hospital Drive,Pittsburgh,PA,15224,42003,2009-10-02,,yes,no,2009,2025,40.46594,-79.95386,address
-392500,Belle Vernon Dialysis,350 Tri County Lane,Rostraver Township,PA,15012,42051,2020-11-19,2023-12-03,yes,no,2020,2022,40.13709,-79.84198,street
+392500,Belle Vernon Dialysis,350 Tri County Lane,Rostraver Township,PA,15012,42129,2020-11-19,2023-12-03,yes,no,2020,2022,40.13709,-79.84198,street
 392501,BMA of Philadelphia,4216 Market Street,Philadelphia,PA,19104,42101,1977-07-01,2019-11-12,yes,no,1985,2018,39.95765,-75.20647,address
 392502,DaVita Waverly Dialysis,407 Baltimore Pike,Morton,PA,19070,42045,1977-08-01,,yes,no,1985,2025,39.91791,-75.33083,address
 392503,Fresenius Medical Care Pittsburgh,5301 Fifth Avenue,Pittsburgh,PA,15232,42003,1977-09-01,2011-03-31,yes,no,1985,2010,40.44814,-79.93522,address
@@ -7806,13 +7806,13 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 392623,DCI Grove City,631 North Broad Street Extension,Grove City,PA,16127,42085,1997-06-02,,yes,no,1997,2025,41.16134,-80.08219,ZIP code area
 392624,Harrisburg Dialysis Center,2601 North Third Street,Harrisburg,PA,17111,42043,1997-05-16,2001-09-01,yes,no,1997,2000,40.2872,-76.89944,address
 392625,Slate Belt Dialysis Center,701 Slate Belt Blvd,Bangor,PA,18013,42095,1997-06-18,1998-08-21,yes,no,1997,1997,40.87504,-75.22665,address
-392626,FKC Redstone Centerville,685B National Pike W.,Brownsville,PA,15417,42051,1997-07-01,,yes,no,1997,2025,40.04273,-79.96343,address
+392626,FKC Redstone Centerville,685B National Pike W.,Brownsville,PA,15417,42125,1997-07-01,,yes,no,1997,2025,40.04273,-79.96343,address
 392627,USRC Carlisle,101 Noble Boulevard Suite 103,Carlisle,PA,17013,42041,1997-07-28,,yes,no,1997,2024,40.19111,-77.19343,address
 392627,USRC Carlisle,3 Jennifer Court,Carlisle,PA,17015,42041,1997-07-28,,yes,no,2025,2025,40.18486,-77.22466,address
 392628,DaVita Selinsgrove Dialysis,503a South US Highway 11 & 15,Selinsgrove,PA,17870,42109,1997-08-06,,yes,no,1997,2019,40.82269,-76.8482,address
 392628,DaVita Selinsgrove Dialysis,1030 North Susquehanna Trail,Selinsgrove,PA,17870,42109,1997-08-06,,yes,no,2020,2025,40.81378,-76.87247,ZIP code area
 392629,FKC Cambria,2850 North 21st Street,Philadelphia,PA,19132,42101,1997-08-05,,yes,no,1997,2025,39.99776,-75.16553,address
-392630,DaVita Radnor Dialysis,250 King of Prussia Road,Radnor,PA,19087,42029,1997-08-13,,yes,no,1997,2019,40.08042,-75.38828,address
+392630,DaVita Radnor Dialysis,250 King of Prussia Road,Radnor,PA,19087,42091,1997-08-13,,yes,no,1997,2019,40.08042,-75.38828,address
 392630,DaVita Radnor Dialysis,170 N. Henderson Road,King of Prussia,PA,19406,42091,1997-08-13,,yes,no,2020,2025,40.09645,-75.36535,address
 392631,DaVita Jennersville Dialysis Center,"1011 West Baltimore Pike, Suite 107",West Grove,PA,19390,42029,1997-10-08,,yes,no,1997,2025,39.82362,-75.88126,address
 392632,FKC Penn Hills,11624 Keleket Drive,Pittsburgh,PA,15235,42003,1997-10-15,,yes,no,1997,2025,40.46124,-79.82515,ZIP code area
@@ -7840,7 +7840,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 392654,Northern Lancaster County Dialysis,67 West Church Street,Stevens,PA,17578,42071,1999-07-23,2002-06-15,yes,no,1999,2001,40.21833,-76.12916,address
 392655,Belmont Court Dialysis-Fairles,183 Bristol Oxford Valley Road,Langhorne,PA,19047,42017,1999-12-06,2010-06-30,yes,no,1999,2009,40.17921,-74.87025,address
 392656,USRC Huntingdon,"820 Bryan Street, Suite 4",Huntingdon,PA,16652,42061,1999-11-29,,yes,no,1999,2025,40.4932,-78.01223,address
-392657,DCI Parks Bend,1143 Industrial Park Road,Vandergrift,PA,15690,42129,1999-08-25,,yes,no,1999,2025,40.63175,-79.57871,address
+392657,DCI Parks Bend,1143 Industrial Park Road,Vandergrift,PA,15690,42005,1999-08-25,,yes,no,1999,2025,40.63175,-79.57871,address
 392658,FKC Mount Airy,6656 Germantown Avenue,Phila,PA,19119,42101,1999-12-16,,yes,no,1999,2012,40.0519,-75.18546,address
 392658,FKC Mount Airy,"10 East Moreland Avenue, Suite 300",Philadelphia,PA,19118,42101,1999-12-16,,yes,no,2013,2025,40.06957,-75.1978,address
 392659,FKC Palmyra Lebanon County,38-42 N. Londonderry Square,Palmyra,PA,17078,42075,1999-12-31,,yes,no,1999,2025,40.32015,-76.56619,address
@@ -7941,7 +7941,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 392745,Physicians Dialysis of Lancaster LLC,2110 Harrisburg Pike Suite 310,Lancaster,PA,17601,42071,2008-02-25,2013-09-30,no,no,2008,2012,40.06583,-76.3496,address
 392746,FKC DuBois,635 D Maple Avenue,Dubois,PA,15801,42033,2008-03-24,,yes,no,2008,2022,41.11595,-78.74923,address
 392746,FKC DuBois,Sandy Plaza at 5730 Shaffer Road,Dubois,PA,15801,42033,2008-03-24,,yes,no,2023,2025,41.12405,-78.72859,address
-392747,FKC North Philipsburg,1031 North Front Street,Philipsburg,PA,16866,42027,2008-04-25,,yes,no,2008,2025,40.90385,-78.23235,address
+392747,FKC North Philipsburg,1031 North Front Street,Philipsburg,PA,16866,42033,2008-04-25,,yes,no,2008,2025,40.90385,-78.23235,address
 392748,DaVita East End Pittsburgh Dialysis,7714 Penn Avenue,Pittsburgh,PA,15221,42003,2008-07-07,,yes,no,2008,2021,40.44631,-79.8938,address
 392748,DaVita East End Pittsburgh Dialysis,1618 Pacific Avenue,Natrona Heights,PA,15065,42003,2008-07-07,,yes,no,2022,2023,40.61741,-79.72938,address
 392748,DaVita East End Pittsburgh Dialysis,7714 Penn Avenue,Pittsburgh,PA,15221,42003,2008-07-07,,yes,no,2024,2025,40.44631,-79.8938,address
@@ -8013,7 +8013,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 392814,Prodigy Dialysis,Georgian Place Suite 211,Somerset,PA,15501,42111,2015-04-02,2019-03-01,yes,no,2015,2018,40.02127,-79.07419,street
 392815,St Luke's Quakertown Dialysis,1021 Park Avenue,Quakertown,PA,18951,42017,2013-09-01,2025-06-02,yes,no,2013,2024,40.43786,-75.34851,address
 392816,Prodigy Dialysis,88 Osbourne Street,Johnstown,PA,15905,42021,2014-08-21,2017-10-13,no,no,2014,2016,40.30311,-78.91499,address
-392817,DaVita St Luke's Bethlehem Dialysis,1425 8th Avenue,Bethlehem,PA,18018,42095,2013-09-01,,yes,no,2013,2025,40.63152,-75.39532,address
+392817,DaVita St Luke's Bethlehem Dialysis,1425 8th Avenue,Bethlehem,PA,18018,42077,2013-09-01,,yes,no,2013,2025,40.63152,-75.39532,address
 392818,DaVita St Luke's Allentown Dialysis,1736 Hamilton St,Allentown,PA,18104,42077,2013-09-01,,yes,no,2013,2015,40.59613,-75.49366,address
 392818,DaVita St Luke's Allentown Dialysis,"1901 Hamilton St., Suite 100",Allentown,PA,18104,42077,2013-09-01,,yes,no,2016,2025,40.59546,-75.49654,address
 392819,Quincy Avenue Dialysis,700 Quincy Ave,Scranton,PA,18510,42069,2013-12-01,2016-01-31,yes,no,2013,2015,41.41013,-75.65037,address
@@ -8062,7 +8062,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 392860,Penn Trafford Dialysis,4044 Route 130,Irwin,PA,15642,42129,2017-09-08,2021-12-30,yes,no,2017,2020,40.37506,-79.6852,address
 392861,Point Breeze Dialysis,2501 Reed Street Suite A,Philadelphia,PA,19146,42101,2017-09-13,2024-02-09,yes,no,2017,2023,39.93533,-75.18608,address
 392862,DaVita Concord Township Dialysis,265 Wilmington West Chester Pike,Chadds Ford,PA,19317,42045,2017-09-20,,yes,no,2017,2025,39.8541,-75.54088,address
-392863,Fresenius Kidney Care Southside Dialysis,1005 Harvard Avenue,Bethlehem,PA,18015,42077,2017-10-16,2026-04-01,yes,no,2017,2025,40.60215,-75.33897,address
+392863,Fresenius Kidney Care Southside Dialysis,1005 Harvard Avenue,Bethlehem,PA,18015,42095,2017-10-16,2026-04-01,yes,no,2017,2025,40.60215,-75.33897,address
 392864,Roaring Spring Dialysis,96 June Drive,Roaring Spring,PA,16673,42013,2017-10-16,2022-06-08,yes,no,2017,2021,40.33612,-78.38897,address
 392865,Paoli Park Dialysis,4 Industrial Blvd Suite 155,Paoli,PA,19301,42029,2017-11-14,2025-10-15,yes,no,2017,2024,40.04313,-75.4985,address
 392866,Fresenius Kidney Care Lewistown,325 W Freedom Avenue Suite 110,Burnham,PA,17009,42087,2017-11-27,2024-11-25,yes,no,2017,2023,40.63248,-77.56407,address
@@ -8119,7 +8119,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 393516,Susquehanna Health System Dial,24 Cree Drive,Lock Haven,PA,17745,42035,2001-01-05,2004-02-03,yes,no,2001,2003,41.13322,-77.46768,address
 393517,Moses Taylor ESRD Unit,1212 O'Neil Highway,Dunmore,PA,18510,42069,2000-09-06,2005-04-30,yes,no,2000,2004,41.4084,-75.64838,ZIP code area
 393518,Justin Drive Dialysis,32 Justin Drive Suite 101,Danville,PA,17821,42093,2010-03-02,2025-01-31,yes,no,2010,2024,40.96401,-76.57706,address
-393519,St Luke's Hospital Dialysis Center,1425 8th Avenue,Bethlehem,PA,18018,42095,2011-09-29,2013-08-31,yes,no,2011,2012,40.63152,-75.39532,address
+393519,St Luke's Hospital Dialysis Center,1425 8th Avenue,Bethlehem,PA,18018,42077,2011-09-29,2013-08-31,yes,no,2011,2012,40.63152,-75.39532,address
 412300,Ri Hosp Dialysis Unit,593 Eddy St,Providence,RI,02905,44007,1977-08-31,2014-09-01,yes,no,1985,2013,41.81424,-71.40689,address
 412301,Miriam Hosp ESRD,164 Summit Ave,Providence,RI,02906,44007,1977-08-31,2014-09-01,yes,no,1985,2013,41.85121,-71.39791,address
 412500,Dsi Providence Renal Center,40 Hemingway Drive,East Providence,RI,02915,44007,1977-08-30,2009-01-06,yes,no,1985,2008,41.79759,-71.34856,address
@@ -8190,7 +8190,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 422537,Fresenius Medical Care Manning,3107 Sumter Hwy,Manning,SC,29102,45027,1988-09-06,,yes,no,1988,2025,33.65766,-80.21835,ZIP code area
 422538,FMC of Fort Mill,535 Rivercrossing Drive,Fort Mill,SC,29715,45091,1988-09-20,,yes,no,1988,2025,34.99755,-80.97307,address
 422539,DaVita Greer Kidney Center,211 Village Drive,Greer,SC,29651,45045,1988-10-13,,yes,no,1988,2014,34.95159,-82.23413,address
-422539,DaVita Greer Kidney Center,14152 East Wade Hampton Blvd,Greer,SC,29651,45045,1988-10-13,,yes,no,2015,2025,34.94765,-82.21239,address
+422539,DaVita Greer Kidney Center,14152 East Wade Hampton Blvd,Greer,SC,29651,45083,1988-10-13,,yes,no,2015,2025,34.94765,-82.21239,address
 422540,DaVita Upstate Dialysis Center,308 Mills Ave,Greenville,SC,29605,45045,1988-10-07,,yes,no,1988,2025,34.82925,-82.40822,address
 422541,USRC Downtown Easley Dialysis,125 Whitmire Road,Easley,SC,29640,45077,1988-11-02,,yes,no,1988,2020,34.83891,-82.60898,address
 422541,USRC Downtown Easley Dialysis,200 East 1st Ave,Easley,SC,29640,45077,1988-11-02,,yes,no,2021,2025,34.82923,-82.60109,address
@@ -8228,7 +8228,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 422568,DCI James Island,959 Folly Road,Charleston,SC,29412,45019,1999-03-18,,yes,no,1999,2025,32.73171,-79.9691,address
 422569,FMC Dialysis Services North Myrtle Beach,710 A Highway 17 South,N Myrtle Beach,SC,29582,45051,1999-03-31,,yes,no,1999,2017,33.82385,-78.68561,address
 422569,FMC Dialysis Services North Myrtle Beach,1307 13th Avenue North,North Myrtle Beach,SC,29582,45051,1999-03-31,,yes,no,2018,2025,33.84099,-78.66615,address
-422570,FMC Dialysis Services the Marshlands,28 Rice Pond Road,Ridgeland,SC,29936,45013,1999-05-06,,yes,no,1999,2025,32.31889,-80.93898,address
+422570,FMC Dialysis Services the Marshlands,28 Rice Pond Road,Ridgeland,SC,29936,45053,1999-05-06,,yes,no,1999,2025,32.31889,-80.93898,address
 422571,FMC Dialysis Services Murrells Inlet,5011 Highway 17,Murrells Inlet,SC,29576,45043,1999-06-30,,yes,no,1999,2025,33.54002,-79.05474,address
 422572,FMC Meadowlake Dialysis,7631 Wilson Blvd,Columbia,SC,29203,45079,2000-02-17,,yes,no,2000,2025,34.07779,-80.99757,address
 422573,FMC Dialysis Services Lake Marion,4 Buff Boulevard,Summerton,SC,29148,45027,2000-03-09,2022-02-01,yes,no,2000,2021,33.59834,-80.35677,address
@@ -8277,7 +8277,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 422613,Fresenius of York,1440 E Alexander Love Hwy,York,SC,29745,45091,2007-10-09,,yes,no,2007,2025,34.99049,-81.20533,address
 422614,Fresenius Medical Care Cheraw,104 Grace Lane,Cheraw,SC,29520,45025,2008-01-18,,yes,no,2008,2025,34.69631,-79.92583,address
 422615,USRC Barnwell,10708 Marlboro Ave,Barnwell,SC,29812,45011,2008-02-13,,yes,no,2008,2025,33.25701,-81.35424,address
-422616,DaVita Fountain Inn Dialysis,289 Chapman Rd,Fountain Inn,SC,29644,45045,2008-01-22,,yes,no,2008,2025,34.68271,-82.18234,address
+422616,DaVita Fountain Inn Dialysis,289 Chapman Rd,Fountain Inn,SC,29644,45059,2008-01-22,,yes,no,2008,2025,34.68271,-82.18234,address
 422617,Fresenius Medical Care Church Street,406 South Church Street,Florence,SC,29501,45041,2008-03-27,,yes,no,2008,2025,34.19188,-79.76155,address
 422618,Fresenius Medical Care Johnsonville,200 Stuckey St,Johnsonville,SC,29555,45041,2008-07-21,,yes,no,2008,2025,33.81047,-79.44387,address
 422619,Fresenius Medical Care West Conway,1702 Mill Pond Road,Conway,SC,29527,45051,2008-10-16,,yes,no,2008,2025,33.84185,-79.0709,address
@@ -8287,7 +8287,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 422623,Fresenius Medical Care Myrtle Beach,4592 Oleander Dr,Myrtle Beach,SC,29577,45051,2009-06-30,,yes,no,2009,2025,33.73124,-78.86284,address
 422624,Dialysis Clinic Inc-Saluda,301 W Butler Avenue,Saluda,SC,29138,45081,2009-12-04,,yes,no,2009,2025,34.00336,-81.7751,address
 422625,FMC Winyah,2623 South Fraser Street,Georgetown,SC,29440,45043,2009-12-30,,yes,no,2009,2025,33.33828,-79.30468,address
-422626,Ridgeland Dialysis,112 Weathersby Street,Ridgeland,SC,29936,45013,2010-02-03,2022-12-03,yes,no,2010,2021,32.48325,-80.98291,address
+422626,Ridgeland Dialysis,112 Weathersby Street,Ridgeland,SC,29936,45053,2010-02-03,2022-12-03,yes,no,2010,2021,32.48325,-80.98291,address
 422627,Fresenius Medical Care Columbia Home,121 Park Central Dr,Columbia,SC,29203,45079,2010-10-25,,no,no,2010,2025,34.02943,-81.03961,address
 422628,Abbeville Dialysis,904 W Greenwood St,Abbeville,SC,29620,45001,2010-12-17,2023-03-25,yes,no,2010,2022,34.16086,-82.38359,address
 422629,North Main Kidney Center,3900 NORTH MAIN STREET Suite A,Columbia,SC,29203,45079,2011-01-07,,yes,no,2011,2025,34.03887,-81.04057,address
@@ -8297,7 +8297,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 422633,DaVita Charles Towne Home Program,1964 Ashley River Road,Charleston,SC,29407,45019,2012-05-22,,no,no,2012,2025,32.80834,-80.02445,address
 422634,Fresenius Kidney Care Spartanburg,128 Dillon Dr,Spartanburg,SC,29307,45083,2012-05-16,,yes,no,2012,2025,34.9832,-81.89996,address
 422635,Keowee Dialysis Center LLC,537 Hwy 123,Seneca,SC,29678,45073,2012-09-07,,yes,no,2012,2025,34.69733,-82.95293,address
-422636,DCI Archdale,5300 Archdale Blvd,Charleston,SC,29418,45019,2012-08-29,,yes,no,2012,2025,32.90588,-80.09423,address
+422636,DCI Archdale,5300 Archdale Blvd,Charleston,SC,29418,45035,2012-08-29,,yes,no,2012,2025,32.90588,-80.09423,address
 422637,"Greenville Dialysis Clinic, LLC",220-A Howe Street,Greenville,SC,29601,45045,2012-10-18,,yes,no,2012,2025,34.83937,-82.40428,address
 422638,DaVita Greer South Home Training (PD),3254 Brushy Creek Road,Greer,SC,29650,45045,2012-12-19,,no,no,2012,2025,34.91967,-82.25823,address
 422639,USRC Lyman Dialysis,208 Holly Springs Road,Lyman,SC,29365,45083,2013-07-24,,yes,no,2013,2025,34.95664,-82.12726,address
@@ -8308,7 +8308,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 422644,USRC Easley Home Therapies,121 Commerce Blvd,Easley,SC,29642,45077,2014-05-07,,no,no,2014,2025,34.82495,-82.53193,address
 422645,DaVita Pamplico Dialysis,1520 Flag Drive,Florence,SC,29505,45041,2014-04-16,,yes,no,2014,2025,34.16283,-79.75759,address
 422646,USRC North Aiken Dialysis,208 University Parkway,Aiken,SC,29801,45003,2014-05-22,,yes,no,2014,2025,33.58915,-81.7434,street
-422647,DaVita Bluffton Dialysis,101 Okatie Center Blvd S,Bluffton,SC,29909,45053,2014-07-22,,yes,no,2014,2025,32.29659,-80.93601,address
+422647,DaVita Bluffton Dialysis,101 Okatie Center Blvd S,Bluffton,SC,29909,45013,2014-07-22,,yes,no,2014,2025,32.29659,-80.93601,address
 422648,DaVita Cypress Gardens HT at Home,526 Broad Street,Sumter,SC,29150,45085,2014-08-22,,no,no,2014,2025,33.9382,-80.36165,address
 422649,DaVita Market Commons Dialysis Center,1350 Farrow Parkway,Myrtle Beach,SC,29577,45051,2014-08-27,,yes,no,2014,2025,33.67073,-78.9451,address
 422650,Fresenius Medical Care Sumter Home,653 W. Wesmark Boulevard,Sumter,SC,29150,45085,2015-02-25,,yes,no,2015,2025,33.95189,-80.39978,address
@@ -8319,7 +8319,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 422655,Fresenius Medical Care Swan Lake Dialysis Center,520 Physicians Lane,Sumter,SC,29150,45085,2015-10-21,,yes,no,2015,2025,33.93667,-80.36242,address
 422656,DaVita Wofford at Home,8024 White Ave,Spartanburg,SC,29303,45083,2015-10-28,,yes,no,2015,2025,34.9823,-81.9641,address
 422657,Fresenius Medical Care Walterboro,904 N. Jefferies Boulevard,Walterboro,SC,29488,45029,2015-10-26,,yes,no,2015,2025,32.91478,-80.66765,address
-422658,Fresenius Medical Care Low Country Home Dialysis,1980 N Main St,Summerville,SC,29483,45035,2015-10-13,,no,no,2015,2025,33.04416,-80.12016,address
+422658,Fresenius Medical Care Low Country Home Dialysis,1980 N Main St,Summerville,SC,29483,45015,2015-10-13,,no,no,2015,2025,33.04416,-80.12016,address
 422659,Fresenius Medical Care Aiken,690 Medical Park Dr,Aiken,SC,29801,45003,2015-11-09,,yes,no,2015,2025,33.57239,-81.76237,address
 422660,USRC Travelers Rest Dialysis,36 S Main St,Travelers Rest,SC,29690,45045,2015-11-20,,yes,no,2015,2025,34.9664,-82.44197,address
 422661,DaVita Cypress Gardens Dialysis,418 Broad Street,Sumter,SC,29150,45085,2015-12-15,,yes,no,2015,2025,33.9358,-80.35784,address
@@ -8371,7 +8371,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 432501,Black Hills Dialysis - Eagle Butte,201 South Sycamore Street,Eagle Butte,SD,57625,46041,1994-01-10,,yes,no,2014,2025,45.00844,-101.20988,ZIP code area
 432502,Porcupine Dialysis Unit,Main St PO Box 275,Porcupine,SD,57772,46102,1994-06-24,2002-08-21,yes,no,1994,2001,43.2397,-102.32949,street
 432503,DaVita Sioux Falls Community Dialysis,1325 S Cliff Avenue,Sioux Falls,SD,57105,46099,1995-02-16,,yes,no,1995,2013,43.53455,-96.7114,address
-432503,DaVita Sioux Falls Community Dialysis,2326 W 69th St,Sioux Falls,SD,57108,46099,1995-02-16,,yes,no,2014,2025,43.48969,-96.74936,address
+432503,DaVita Sioux Falls Community Dialysis,2326 W 69th St,Sioux Falls,SD,57108,46083,1995-02-16,,yes,no,2014,2025,43.48969,-96.74936,address
 432504,DaVita Rosebud Dialysis,1 Soldier Creek Rd,Rosebud,SD,57570,46121,1995-07-06,,yes,no,1995,2025,43.2584,-100.84497,address
 432505,Mitchell Dialysis,525 N Foster,Mitchell,SD,57301,46035,1995-08-11,2023-12-08,yes,no,1995,2013,43.71398,-98.00742,address
 432505,Mitchell Dialysis,819 E Spruce Street Suite 100,Mitchell,SD,57301,46035,1995-08-11,2023-12-08,yes,no,2014,2022,43.6875,-98.01608,address
@@ -8531,7 +8531,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 442603,FMC Tipton County,2047 Highway 51 South,Covington,TN,38019,47167,1997-05-07,,yes,no,1997,2025,35.53202,-89.68077,address
 442604,DaVita Tipton County Dialysis,107 Tennessee Avenue,Covington,TN,38019,47167,1997-03-26,,yes,no,1997,2025,35.57988,-89.64299,address
 442605,U.S. Renal Care South Memphis Dialysis,3960 Knight Arnold Suite 107,Memphis,TN,38118,47157,1997-07-24,2022-08-30,yes,no,1997,2021,35.06491,-89.93071,address
-442606,FMC West Kingsport,3600 Netherland Inn Road,Kingsport,TN,37660,47163,1997-08-08,,yes,no,1997,2025,36.55123,-82.62218,address
+442606,FMC West Kingsport,3600 Netherland Inn Road,Kingsport,TN,37660,47073,1997-08-08,,yes,no,1997,2025,36.55123,-82.62218,address
 442607,DaVita Huntingdon Dialysis,168 West Main Street Ste A,Camden,TN,38320,47005,1998-01-21,,yes,no,1998,2021,36.05817,-88.10413,address
 442607,DaVita Huntingdon Dialysis,50 Taylor Ave,Huntingdon,TN,38344,47017,1998-01-21,,yes,no,2022,2025,36.00333,-88.41813,address
 442608,Fresenius Kidney Care Pulaski,110 Ivy Lane,Pulaski,TN,38478,47055,1998-03-09,,yes,no,1998,2025,35.1916,-87.01306,address
@@ -8825,7 +8825,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 452531,Watson W Wise Mem Dialysis Ctr,2200 Haine Dr,Harlingen,TX,78550,48061,1979-06-28,1986-08-31,yes,no,1985,1985,26.17789,-97.668,address
 452532,Watson Wise Dialysis Center,815 E First St,Tyler,TX,75701,48423,1979-07-09,,yes,no,1985,2025,32.33455,-95.29247,address
 452533,Southeast Kidney Center,8537 Gulf Freeway,Houston,TX,77017,48201,1979-06-04,,yes,no,1985,2025,29.66868,-95.26152,address
-452534,Mid Cities Dialysis Center,522 E Ave K East,Grand Prairie,TX,75050,48113,1979-05-21,1992-10-01,yes,no,1985,1991,32.77349,-97.06138,address
+452534,Mid Cities Dialysis Center,522 E Ave K East,Grand Prairie,TX,75050,48439,1979-05-21,1992-10-01,yes,no,1985,1991,32.77349,-97.06138,address
 452535,Greenville Dialysis Center,2805 Mitchell St,Greenville,TX,75401,48231,1980-02-04,1994-12-01,yes,no,1985,1993,33.10891,-96.10974,address
 452537,DaVita Alice Renal Center,2345 Alice Regional Blvd,Alice,TX,78332,48249,1980-10-29,,yes,no,1985,2025,27.76289,-98.04433,address
 452539,Cypress Creek Dialysis,9449 Grogans Mill Rd,The Woodlands,TX,77380,48339,1980-11-20,,yes,no,1985,2025,30.16713,-95.46571,address
@@ -8933,7 +8933,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 452634,Northwest Dallas Dialysis Ctr,2309 Spring Lake Rd 650,Farmers Branch,TX,75234,48113,1991-07-22,1994-09-07,yes,no,1991,1993,32.91985,-96.90428,address
 452635,DaVita Mainland Dialysis,2600 Gulf Frwy,La Marque,TX,77568,48167,1991-08-22,,yes,no,1991,2025,29.45612,-95.08327,address
 452636,South Texas Dialysis Center,1615 E Expy 83,Mission,TX,78572,48215,1991-09-18,,yes,no,1991,2025,26.19819,-98.30316,address
-452637,USRC Tarrant Dialysis Center South Fort Worth,12201 Bear Plaza,Burleson,TX,76028,48251,1991-10-09,2022-09-30,yes,no,1991,2021,32.5804,-97.31404,address
+452637,USRC Tarrant Dialysis Center South Fort Worth,12201 Bear Plaza,Burleson,TX,76028,48439,1991-10-09,2022-09-30,yes,no,1991,2021,32.5804,-97.31404,address
 452638,BMA Southeast San Antonio,4626 E Southcross Blvd,San Antonio,TX,78222,48029,1992-01-14,,yes,no,1992,2025,29.37443,-98.4018,address
 452639,aQua Dialysis Lufkin LLC,700 S John Redditt,Lufkin,TX,75904,48005,1992-01-23,,yes,no,1992,2025,31.33754,-94.76166,address
 452640,Fresenius Medical Care El Paso Gateway,10767 Gateway West,El Paso,TX,79935,48141,1992-03-06,,yes,no,1992,2025,31.7497,-106.33987,address
@@ -9180,7 +9180,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 452845,DaVita Pearland Dialysis,6516 Broadway,Pearland,TX,77581,48039,2002-06-06,,yes,no,2002,2025,29.55933,-95.32054,address
 452846,FMC Dialysis Services of North Brownsville,"1900 N. Expressway, Suite E",Brownsville,TX,78521,48061,2002-06-07,,yes,no,2002,2024,25.92881,-97.49172,street
 452846,FMC Dialysis Services of North Brownsville,2600 N Coria St,Brownsville,TX,78520,48061,2002-06-07,,yes,no,2025,2025,25.94009,-97.50732,address
-452847,DaVita Pin Oak Dialysis,1302 Pin Oak Road,Katy,TX,77494,48201,2002-08-21,,yes,no,2002,2018,29.76774,-95.81674,address
+452847,DaVita Pin Oak Dialysis,1302 Pin Oak Road,Katy,TX,77494,48157,2002-08-21,,yes,no,2002,2018,29.76774,-95.81674,address
 452847,DaVita Pin Oak Dialysis,24968 Katy Ranch Rd Unit 500,Katy,TX,77494,48201,2002-08-21,,yes,no,2019,2025,29.78215,-95.79604,address
 452848,FMC Dialysis Services Plainview,3304 Olton Road,Plainview,TX,79072,48189,2002-09-04,,yes,no,2002,2025,34.18601,-101.74425,address
 452849,RCG Mineola Dialysis,301 Greenville Hwy,Mineola,TX,75773,48499,2002-09-30,,yes,no,2002,2025,32.67565,-95.48664,address
@@ -9367,11 +9367,11 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492304,Mary Immaculate Hosp,2 Bernadine Drive,Newport News,VA,23602,51700,1977-09-01,2003-04-30,yes,no,1985,2002,37.14438,-76.5123,address
 492306,Riverside Regional Med Cntr-ESRD,500 J Clyde Morris Blvd,Newport News,VA,23601,51700,1977-01-01,2006-06-30,yes,no,1985,2005,37.0649,-76.48464,address
 492307,Southside Regional Medical Center ESRD,3335 South Crater Road,Petersburg,VA,23805,51730,1977-08-01,2016-04-16,yes,no,1985,2015,37.18434,-77.36734,address
-492308,Richmond Mem Hosp - Jerome Frost Smith,1300 Westwood Ave,Richmond,VA,23227,51087,1977-08-01,1999-12-31,yes,no,1985,1998,37.57824,-77.45209,address
+492308,Richmond Mem Hosp - Jerome Frost Smith,1300 Westwood Ave,Richmond,VA,23227,51760,1977-08-01,1999-12-31,yes,no,1985,1998,37.57824,-77.45209,address
 492309,Maryview Hospital ESRD,3636 High Street,Portsmouth,VA,23707,51740,1977-08-01,2003-04-30,yes,no,1985,2002,36.83632,-76.34828,address
 492310,Veterans Admin Med Ctr,1201 Broad Rock Blvd,Richmond,VA,23249,51760,1977-09-01,2007-12-06,yes,no,1985,2006,37.49635,-77.46564,address
 492311,V A Med Ctr Renal Unit,1970 Roanoke-Salem Blvd,Salem,VA,24153,51775,1977-09-01,1989-09-01,yes,no,1985,1988,37.28806,-80.07722,ZIP code area
-492312,Fairfax Hosp ESRD,3300 Gallows Rd,Falls Church,VA,22046,51610,1980-10-17,2009-09-16,yes,no,1985,2008,38.85872,-77.22687,address
+492312,Fairfax Hosp ESRD,3300 Gallows Rd,Falls Church,VA,22046,51059,1980-10-17,2009-09-16,yes,no,1985,2008,38.85872,-77.22687,address
 492313,Sentara Hope Medical Center,300 Marcella Road,Hampton,VA,23666,51650,1980-09-08,1999-08-31,yes,no,1985,1998,37.05013,-76.39638,address
 492314,Newport News Genl Hosp,5100 Marshall Ave,Newport News,VA,23605,51700,1986-08-29,1994-08-31,yes,no,1986,1993,36.99992,-76.42571,address
 492315,Riverside Dialysis Center - Middle Peninsula,Rt 17 Box 1130,Gloucester,VA,23061,51073,1986-11-07,2001-03-31,yes,no,1986,2000,37.42746,-76.54778,ZIP code area
@@ -9387,7 +9387,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492501,Renal Care Group - Danville,129 Broad St Ste C,Danville,VA,24541,51590,1977-09-01,,yes,no,1985,2025,36.58044,-79.40346,address
 492502,Fresenius Medical Care Norfolk,5623 Tidewater Dr,Norfolk,VA,23509,51710,1977-08-01,,yes,no,1985,2025,36.88901,-76.25946,address
 492503,BMA - West End,1501 Santa Rosa Rd,Richmond,VA,23229,51087,1977-09-01,,yes,no,1985,2025,37.60126,-77.54828,address
-492504,Fairfax Dialysis Center,8316 Arlington Blvd,Fairfax,VA,22031,51600,1977-09-01,,yes,no,1985,2025,38.86571,-77.23283,address
+492504,Fairfax Dialysis Center,8316 Arlington Blvd,Fairfax,VA,22031,51059,1977-09-01,,yes,no,1985,2025,38.86571,-77.23283,address
 492505,Alexandria Kidney Center,4141 Duke Street,Alexandria,VA,22304,51510,1980-11-30,,yes,no,1985,2025,38.81103,-77.10138,address
 492506,DaVita Three Chopt Dialysis,8813 Three Chopt Rd,Richmond,VA,23229,51087,1977-08-01,,yes,no,1985,2025,37.60266,-77.55842,address
 492507,DaVita Harrisonburg Dialysis,871 Martin Luther King Jr Way,Harrisonburg,VA,22801,51660,1978-05-01,,yes,no,1985,2025,38.44154,-78.85561,address
@@ -9401,16 +9401,16 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492516,Renal Care Group - South Boston,2043 Hamilton Blvd,South Boston,VA,24592,51083,1979-07-12,,yes,no,1985,2025,36.71451,-78.89084,address
 492517,DaVita Camelot Dialysis Center,1800 Camelot Dr Ste 100,Virginia Beach,VA,23454,51810,1979-08-20,,yes,no,1985,2025,36.8681,-76.02754,address
 492518,Richardson Memorial Dialysis Ctr,306 Weaver Ave,Emporia,VA,23847,51595,1979-10-15,1990-11-16,yes,no,1985,1989,36.69964,-77.54054,address
-492519,Rockwood Dialysis Ctr,2505 Pocoshock Place,Richmond,VA,23225,51760,1980-04-01,2006-08-29,yes,no,1985,2005,37.46914,-77.5348,address
+492519,Rockwood Dialysis Ctr,2505 Pocoshock Place,Richmond,VA,23225,51041,1980-04-01,2006-08-29,yes,no,1985,2005,37.46914,-77.5348,address
 492521,DaVita CDC of Woodbridge,2751 Killarey Dr,Woodbridge,VA,22192,51153,1980-08-11,,yes,no,1985,2025,38.65821,-77.29399,address
-492522,DaVita Covington Dialysis,2504 Valley Ridge Road,Covington,VA,24426,51580,1980-07-23,,yes,no,1985,2025,37.77996,-79.91875,address
+492522,DaVita Covington Dialysis,2504 Valley Ridge Road,Covington,VA,24426,51005,1980-07-23,,yes,no,1985,2025,37.77996,-79.91875,address
 492523,DaVita Winchester Dialysis,2301 Valor Dr,Winchester,VA,22601,51840,1980-07-23,,yes,no,1985,2025,39.15923,-78.18162,address
 492524,BMA - Nassawadox,9550 Hospital Avenue,Nassawadox,VA,23413,51131,1980-07-01,,yes,no,1985,2025,37.47533,-75.86212,address
 492525,FMC - Warrenton,170 W Shirley Ave Ste 100,Warrenton,VA,20186,51061,1980-08-24,,yes,no,1985,2025,38.7114,-77.80371,address
 492526,BMA - Farmville,1801 East Third Street,Farmville,VA,23901,51147,1980-09-03,,yes,no,1985,2015,37.29078,-78.37277,address
 492526,BMA - Farmville,500 SunChase Blvd.,Farmville,VA,23901,51147,1980-09-03,,yes,no,2016,2025,37.29483,-78.37448,street
 492527,Renal Care Group - Martinsville,500 Blue Ridge St,Martinsville,VA,24112,51690,1982-01-11,,yes,no,1985,2025,36.69067,-79.84258,address
-492528,DaVita Staunton Dialysis,29 Idlewood Blvd,Staunton,VA,24401,51790,1982-08-19,,yes,no,1985,2025,38.11224,-78.99861,address
+492528,DaVita Staunton Dialysis,29 Idlewood Blvd,Staunton,VA,24401,51015,1982-08-19,,yes,no,1985,2025,38.11224,-78.99861,address
 492529,BMA - Twin County,1159 Glendale Rd,Galax,VA,24333,51640,1982-10-13,,yes,no,1985,2025,36.69437,-80.88395,address
 492530,Artificial Kidney Center - Suffolk,1005 Commercial Lane,Suffolk,VA,23434,51800,1983-01-19,,yes,no,1985,2025,36.77835,-76.58127,address
 492531,BMA Southwest Virginia,23758 Riverside Drive - PO Box 1335,Grundy,VA,24614,51027,1983-02-21,2026-05-01,yes,no,1985,2015,37.28306,-82.11798,address
@@ -9425,7 +9425,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492536,Tappahannock Dialysis Center,1922 Tappahannock Boulevard,Tappahannock,VA,22560,51057,1986-10-22,,yes,no,1986,2025,37.90107,-76.8683,address
 492537,DaVita Norfolk Dialysis Center,962 Norfolk Sq,Norfolk,VA,23502,51710,1986-12-16,,yes,no,1986,2025,36.85361,-76.23424,address
 492538,Chesapeake Kidney Center,111 Medical Pkwy,Chesapeake,VA,23320,51550,1986-12-22,,yes,no,1986,2025,36.74478,-76.24532,address
-492539,DaVita Lexington Dialysis (VA),756 North Lee Highway,Lexington,VA,24450,51678,1987-10-30,,yes,no,1987,2025,37.79642,-79.42249,address
+492539,DaVita Lexington Dialysis (VA),756 North Lee Highway,Lexington,VA,24450,51163,1987-10-30,,yes,no,1987,2025,37.79642,-79.42249,address
 492540,Dulles Regional Dialysis Center,45662 Terminal Dr,Dulles,VA,20166,51107,1988-03-22,2006-03-22,yes,no,1988,2005,38.98577,-77.42087,address
 492541,DaVita CDC Sterling Dialysis,46396 Benedict Dr Ste 100,Sterling,VA,20164,51107,1988-07-27,,yes,no,1988,2025,39.02467,-77.39443,address
 492542,BMA of Norfolk at Depaul,150 Kingsley Lane,Norfolk,VA,23505,51710,1988-07-22,1991-05-01,yes,no,1988,1990,36.89857,-76.28184,address
@@ -9436,7 +9436,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492546,Fresenius Medical Care Giles,1 Taylor Avenue,Pearisburg,VA,24134,51071,1989-12-07,2021-12-01,yes,no,2013,2020,37.32295,-80.72205,address
 492547,Tazewell Dialysis Facility,Ben Bolt Ave,Tazewell,VA,24651,51185,1989-12-06,1996-11-15,no,no,1989,1995,37.12523,-81.49282,street
 492548,BMA - North Roanoke,1326 7th St NE,Roanoke,VA,24012,51770,1990-01-17,,yes,no,1990,2025,37.28365,-79.92832,address
-492549,DaVita CDC Manassas Dialysis,10655 Lomond Dr,Manassas,VA,20109,51683,1990-01-09,,yes,no,1990,2025,38.7825,-77.51435,address
+492549,DaVita CDC Manassas Dialysis,10655 Lomond Dr,Manassas,VA,20109,51153,1990-01-09,,yes,no,1990,2025,38.7825,-77.51435,address
 492551,DaVita Meherrin Dialysis Center,201 A Weaver Ave,Emporia,VA,23847,51595,1990-03-05,,yes,no,1990,2025,36.6985,-77.53707,address
 492552,RAI - Thimble Shoals-Newport News,739 Thimble Shoals Blvd,Newport News,VA,23606,51700,1990-08-10,,yes,no,1990,2025,37.08355,-76.46725,address
 492554,RAI - Goode Way-Portsmouth,311 Goode Way,Portsmouth,VA,23704,51740,1990-11-08,,yes,no,1990,2025,36.83782,-76.31068,address
@@ -9478,8 +9478,8 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492587,FMC - Fort Belvoir,8796 P Sacramento Dr,Alexandria,VA,22309,51059,1997-07-09,,yes,no,1997,2025,38.7205,-77.12577,address
 492588,BMA - Greater Norfolk,1902 Omohundro Avenue Suite 100,Norfolk,VA,23517,51710,1997-09-26,,yes,no,1997,2025,36.86639,-76.28688,address
 492589,DaVita Alexandria Dialysis,5150 Duke St,Alexandria,VA,22304,51510,1998-01-14,,yes,no,1998,2025,38.81216,-77.12117,address
-492590,Westhampton Dialysis Center LLC,5320 Patterson Avenue,Richmond,VA,23226,51087,1998-04-22,,yes,no,1998,2025,37.57624,-77.50897,address
-492591,DaVita Fairfax Dialysis Center,8501 Arlington Boulevard Suite 100,Fairfax,VA,22031,51600,1998-07-27,,yes,no,1998,2025,38.8654,-77.23605,address
+492590,Westhampton Dialysis Center LLC,5320 Patterson Avenue,Richmond,VA,23226,51760,1998-04-22,,yes,no,1998,2025,37.57624,-77.50897,address
+492591,DaVita Fairfax Dialysis Center,8501 Arlington Boulevard Suite 100,Fairfax,VA,22031,51059,1998-07-27,,yes,no,1998,2025,38.8654,-77.23605,address
 492592,RAI - Airline-Portsmouth 7253,2809 Airline Blvd,Portsmouth,VA,23701,51740,1998-08-24,,yes,no,1998,2014,36.8104,-76.36507,address
 492592,RAI - Airline-Portsmouth 7253,3080 Airline Blvd,Portsmouth,VA,23701,51740,1998-08-24,,yes,no,2015,2025,36.80817,-76.37196,address
 492593,BMA - Bowling Green,102 W Broaddus Ave,Bowling Green,VA,22427,51033,1998-09-25,,yes,no,1998,2025,38.05553,-77.3506,address
@@ -9491,7 +9491,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492599,DaVita Richmond Community Dialysis,1510 N 28th Street Suite 110,Richmond,VA,23223,51760,1999-07-30,,yes,no,1999,2012,37.54042,-77.40618,address
 492599,DaVita Richmond Community Dialysis,913 N 25th Street,Richmond,VA,23223,51760,1999-07-30,,yes,no,2013,2025,37.53696,-77.41363,address
 492600,RAI - West Leigh-Richmond,"800 West Leigh Street, Suite B",Richmond,VA,23220,51760,1999-09-15,,yes,no,1999,2020,37.5526,-77.446,address
-492600,RAI - West Leigh-Richmond,3407 W Broad St,Richmond,VA,23230,51087,1999-09-15,,yes,no,2021,2025,37.56789,-77.47718,address
+492600,RAI - West Leigh-Richmond,3407 W Broad St,Richmond,VA,23230,51760,1999-09-15,,yes,no,2021,2025,37.56789,-77.47718,address
 492601,Hope Dialysis Center,300 Marcella Road,Hampton,VA,23666,51650,1999-09-01,2008-01-12,yes,no,1999,2007,37.05013,-76.39638,address
 492602,USRC Arlington County,2445 Army Navy Dr,Arlington,VA,22206,51013,1999-12-13,,yes,no,1999,2025,38.84861,-77.07718,address
 492603,ARA - Mechanicsville Dialysis,8400 North Run Medical Dr,Mechanicsville,VA,23116,51085,2000-03-24,,yes,no,2000,2025,37.62506,-77.38766,address
@@ -9549,7 +9549,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492648,South Laburnum Dialysis LLC,4817 S Laburnum Ave,Richmond,VA,23231,51087,2007-08-15,,yes,no,2007,2025,37.52125,-77.35153,address
 492649,Fresenius Medical Care Spotsylvania,10718 Ballantraye Dr,Fredericksburg,VA,22407,51177,2007-07-18,,yes,no,2007,2025,38.24622,-77.51241,address
 492650,DaVita Charter Colony Dialysis Center,2312 Colony Crossing Pl,Midlothian,VA,23112,51041,2007-10-01,,yes,no,2007,2025,37.45961,-77.65625,address
-492651,DaVita Williamsburg Dialysis,500 Sentara Cir Ste 103,Williamsburg,VA,23188,51095,2007-09-25,,yes,no,2007,2025,37.33834,-76.73964,address
+492651,DaVita Williamsburg Dialysis,500 Sentara Cir Ste 103,Williamsburg,VA,23188,51199,2007-09-25,,yes,no,2007,2025,37.33834,-76.73964,address
 492652,DaVita Haymarket Dialysis,14664 Gap Way,Gainesville,VA,20155,51153,2007-09-26,,yes,no,2007,2025,38.80739,-77.62792,address
 492653,DaVita Butler Farm Dialysis,501 Butler Farm Rd,Hampton,VA,23666,51650,2007-12-18,,yes,no,2007,2025,37.06175,-76.40912,address
 492654,DaVita Leesburg Virginia Dialysis,224D Cornwall St NW,Leesburg,VA,20176,51107,2008-09-17,,yes,no,2008,2025,39.11784,-77.5682,address
@@ -9562,7 +9562,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492661,Fresenius Medical Care King George,10344 Indiantown Rd,King George,VA,22485,51099,2011-02-02,,yes,no,2011,2025,38.27016,-77.18426,address
 492662,"Liberty Dialysis - South Hill, LLC",201a E Ferrell St,South Hill,VA,23970,51117,2011-02-01,,yes,no,2011,2025,36.73311,-78.11893,address
 492663,DaVita Forest Hill Avenue Dialysis,4900 Forest Hill Ave,Richmond,VA,23225,51760,2012-06-13,,yes,no,2012,2025,37.52126,-77.48958,address
-492664,Raceway Dialysis Center,500 East Laburnum Ave Suite 3,Richmond,VA,23222,51760,2012-08-06,,yes,no,2012,2025,37.58572,-77.42592,address
+492664,Raceway Dialysis Center,500 East Laburnum Ave Suite 3,Richmond,VA,23222,51087,2012-08-06,,yes,no,2012,2025,37.58572,-77.42592,address
 492665,DaVita Little Creek Dialysis,1817 E Little Creek Rd,Norfolk,VA,23518,51710,2012-11-14,,yes,no,2012,2025,36.91587,-76.22519,address
 492666,USRC Colonial Heights Dialysis,1617 Boulevard,Colonial Heights,VA,23834,51570,2013-02-05,,yes,no,2013,2025,37.25472,-77.41106,address
 492667,DaVita Lynchburg Home Training PD,2091 Langhorne Rd,Lynchburg,VA,24501,51680,2013-02-20,,no,no,2013,2025,37.41367,-79.1804,address
@@ -9601,14 +9601,14 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492699,Fresenius Kidney Care Indian River,4303 Indian River Road,Chesapeake,VA,23325,51550,2016-10-12,,yes,no,2016,2025,36.82069,-76.22641,address
 492700,Fresenius Kidney Care Smyth County,945 N Main Street,Marion,VA,24354,51173,2016-09-29,,yes,no,2016,2025,36.84234,-81.50485,address
 492701,DaVita Glenside Dialysis,7001 West Broad Street,Richmond,VA,23294,51087,2016-09-28,,yes,no,2016,2025,37.60841,-77.51838,address
-492702,East Henrico Dialysis Center,3384 Creighton Road,Richmond,VA,23223,51760,2016-11-01,,yes,no,2016,2025,37.5614,-77.3772,address
+492702,East Henrico Dialysis Center,3384 Creighton Road,Richmond,VA,23223,51087,2016-11-01,,yes,no,2016,2025,37.5614,-77.3772,address
 492703,DaVita Langley Dialysis,5 W. Mercury Boulevard,Hampton,VA,23669,51650,2016-11-02,,yes,no,2016,2025,37.04348,-76.35393,address
 492704,DaVita Rutherford Crossing Dialysis,141 Market Street,Winchester,VA,22603,51069,2017-01-12,,yes,no,2017,2025,39.21982,-78.13522,address
 492705,USRC Falls Church Dialysis,6541 Arlington Blvd,Falls Church,VA,22042,51059,2017-01-23,,yes,no,2017,2025,38.8704,-77.16861,address
 492706,DaVita Port Warwick Dialysis,445 Oriana Road,Newport News,VA,23608,51700,2017-02-06,,yes,no,2017,2025,37.1313,-76.53549,address
-492707,Fresenius Kidney Care Richmond South,5802 Jefferson Davis Hwy,Richmond,VA,23234,51041,2017-03-29,,yes,no,2017,2025,37.5079,-77.44749,street
+492707,Fresenius Kidney Care Richmond South,5802 Jefferson Davis Hwy,Richmond,VA,23234,51760,2017-03-29,,yes,no,2017,2025,37.5079,-77.44749,street
 492708,Meherrin Home Training,201 B Weaver Avenue,Emporia,VA,23847,51595,2017-04-27,2022-05-06,no,no,2017,2021,36.6985,-77.53707,address
-492709,DaVita Glenvar Dialysis,3737 West Main Street,Salem,VA,24153,51775,2017-06-09,,yes,no,2017,2025,37.27714,-80.12716,address
+492709,DaVita Glenvar Dialysis,3737 West Main Street,Salem,VA,24153,51161,2017-06-09,,yes,no,2017,2025,37.27714,-80.12716,address
 492710,DaVita Laburnum Dialysis,4352 South Laburnum Avenue,Henrico,VA,23231,51087,2017-06-29,,yes,no,2017,2025,37.52963,-77.35903,address
 492711,Fresenius Kidney Care Laurel Park,4008 East Parham Road,Henrico,VA,23228,51087,2017-08-23,,yes,no,2017,2025,37.63249,-77.50866,address
 492712,DaVita Hopkins Road Dialysis,5750 Hopkins Road,North Chesterfield,VA,23234,51041,2017-08-18,,yes,no,2017,2025,37.44283,-77.47289,address
@@ -9628,10 +9628,10 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492726,DaVita Chatham Dialysis,13912 US Hwy 29,Chatham,VA,24531,51143,2018-11-01,,yes,no,2018,2025,36.79204,-79.39364,address
 492727,Fresenius Kidney Care South Roanoke,117 Duke Gloucester Street SW,Roanoke,VA,24014,51770,2018-11-28,,yes,no,2018,2025,37.23778,-79.96835,address
 492728,DaVita Daleville Dialysis,245 Commons Pkwy,Daleville,VA,24083,51023,2019-01-25,,yes,no,2019,2025,37.39505,-79.91118,address
-492729,Fresenius Kidney Care Alleghany,117 Mall Rd,Covington,VA,24426,51580,2019-03-06,2025-06-01,yes,no,2019,2024,37.77057,-79.96678,address
+492729,Fresenius Kidney Care Alleghany,117 Mall Rd,Covington,VA,24426,51005,2019-03-06,2025-06-01,yes,no,2019,2024,37.77057,-79.96678,address
 492730,Somatus Dialysis of Mount Vernon,2501 Parkers Lane,Alexandria,VA,22306,51059,2019-03-20,,yes,no,2019,2025,38.73966,-77.0767,address
 492731,DaVita Ashburn Dialysis,19980 Highland Vista Drive,Ashburn,VA,20147,51107,2019-04-04,,yes,no,2019,2025,39.06323,-77.45007,address
-492732,DaVita Merrimac Trail Dialysis,469 Merrimac Trail,Williamsburg,VA,23185,51095,2019-07-24,,yes,no,2019,2025,37.273,-76.67941,address
+492732,DaVita Merrimac Trail Dialysis,469 Merrimac Trail,Williamsburg,VA,23185,51199,2019-07-24,,yes,no,2019,2025,37.273,-76.67941,address
 492733,DaVita James River Home Dialysis,13859 Village Place Drive,Midlothian,VA,23114,51041,2019-10-02,,no,no,2019,2025,37.50364,-77.65651,address
 492734,Fort Belvoir Dialysis,8123 Richmond Highway,Alexandria,VA,22309,51059,2019-11-26,2023-12-16,yes,no,2019,2022,38.73756,-77.09178,address
 492735,DaVita Vienna Dialysis,8605 Westwood Center Drive,Vienna,VA,22182,51059,2019-12-30,,yes,no,2019,2025,38.92901,-77.24571,address
@@ -9646,7 +9646,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 492744,Caton Hill Peritoneal Dialysis Center,13285 Minnieville Rd,Woodbridge,VA,22192,51153,2023-05-09,,no,no,2023,2025,38.66107,-77.29589,address
 492745,Fresenius Kidney Care Richmond Manchester,406 Cowardin Ave,Richmond,VA,23224,51760,2023-11-06,,yes,no,2023,2025,37.52217,-77.45122,address
 492746,Legacy Dialysis of Reston,1897 Preston White Dr,Reston,VA,20191,51059,2023-07-26,,yes,no,2023,2025,38.94151,-77.32693,address
-492747,Nova Dialysis Canterbury,1776 Cambridge Rd,Richmond,VA,23238,51075,2024-10-31,,yes,no,2024,2025,37.61506,-77.6362,address
+492747,Nova Dialysis Canterbury,1776 Cambridge Rd,Richmond,VA,23238,51087,2024-10-31,,yes,no,2024,2025,37.61506,-77.6362,address
 492748,NOVA Dialysis Woodbine,2729 King St,Alexandria,VA,22302,51510,2025-04-07,,yes,no,2025,2025,38.81494,-77.07247,address
 492750,Childrens Hospital of the Kings Daughter Inc,601 Childrens Ln,Norfolk,VA,23507,51710,2024-04-19,,yes,no,2024,2025,36.8613,-76.30171,address
 493500,Sentara Leigh Dialysis Center,844 Kempsville Rd,Norfolk,VA,23502,51710,1977-08-01,2000-04-30,yes,no,1985,1999,36.8531,-76.19316,address
@@ -9654,7 +9654,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 493502,Riverside Healthcare Center - Hilton,314 Main St,Newport News,VA,23601,51700,1990-09-07,2006-06-30,yes,no,1990,2005,37.03493,-76.45791,address
 493503,Riverside Healthcare Center - Williamsburg,4511 John Tyler Highway - Unit J,Williamsburg,VA,23185,51095,1991-02-05,2006-06-30,yes,no,1991,2005,37.25237,-76.76491,address
 493504,Fairfax Hospital Children Kidney Center,3299 Woodburn Road Suite 220,Annandale,VA,22003,51059,1994-06-15,1998-11-01,no,no,1994,1997,38.85449,-77.22601,address
-493505,UVA Zion Crossroads Dialysis,75 Circle Pointe Dr,Gordonsville,VA,22942,51137,1997-06-05,,yes,no,1997,2025,37.97393,-78.21201,address
+493505,UVA Zion Crossroads Dialysis,75 Circle Pointe Dr,Gordonsville,VA,22942,51109,1997-06-05,,yes,no,1997,2025,37.97393,-78.21201,address
 493506,Riverside Dialysis Center - Norge,7364 Richmond Road,Norge,VA,23127,51095,1997-07-04,2006-06-30,yes,no,1997,2005,37.36724,-76.76871,address
 493507,UVA Orange Dialysis,661 University Lane Ste E,Orange,VA,22960,51137,1999-05-03,,yes,no,1999,2025,38.25987,-78.11868,address
 493508,Riverside Dialysis Center,245 Chesapeake Avenue,Newport News,VA,23607,51700,1999-07-07,2006-06-30,yes,no,1999,2005,36.98509,-76.39335,address
@@ -9666,7 +9666,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 493513,UVA Lynchburg Dialysis,103 Clifton St,Lynchburg,VA,24501,51680,2004-11-08,,yes,no,2004,2025,37.4159,-79.18075,address
 493514,UVA Altavista Dialysis,701 5th Street Ste 102,Altavista,VA,24517,51031,2008-03-26,,yes,no,2008,2025,37.11015,-79.28586,address
 493515,UVA Farmville Dialysis,937 S Main St,Farmville,VA,23901,51147,2014-06-23,,yes,no,2014,2025,37.2915,-78.39709,address
-493516,UVA Staunton Dialysis,81 Orchard Hill Circle Suite 103,Staunton,VA,24401,51015,2016-06-13,,yes,no,2016,2025,38.16652,-79.06159,address
+493516,UVA Staunton Dialysis,81 Orchard Hill Circle Suite 103,Staunton,VA,24401,51790,2016-06-13,,yes,no,2016,2025,38.16652,-79.06159,address
 493517,UVA - Appomattox Dialysis,7787 Richmond Highway,Appomattox,VA,24522,51011,2016-06-27,2026-04-18,yes,no,2016,2025,37.36417,-78.84612,address
 493518,UVA- Culpeper Dialysis,610 Laurel St,Culpeper,VA,22701,51047,2020-06-04,2026-04-15,yes,no,2020,2025,38.45443,-78.01448,address
 502300,Virginia Mason Transplant Ctr,1100 9th Avenue,Seattle,WA,98111,53033,1980-08-10,2008-09-26,no,no,1985,2007,47.6092,-122.32799,address
@@ -9910,7 +9910,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 513500,United Dialysis - Weston,Suite 1 C Market Place Plaza,Weston,WV,26452,54041,2003-08-13,2005-01-31,yes,no,2003,2004,39.04375,-80.47427,ZIP code area
 522300,Stevens Point Dialysis,900 Illinois Ave,Stevens Point,WI,54481,55097,1977-09-01,2011-06-01,yes,no,1985,2010,44.52658,-89.56624,address
 522301,Ssm Health Dialysis Center,620 W Brown St,Waupun,WI,53963,55027,1977-09-01,2024-09-21,yes,no,1985,2023,43.63105,-88.74534,address
-522302,Marshfield Dialysis,123 Northridge St,Marshfield,WI,54449,55141,1977-09-01,2011-06-01,yes,no,1985,2010,44.69252,-90.15522,address
+522302,Marshfield Dialysis,123 Northridge St,Marshfield,WI,54449,55073,1977-09-01,2011-06-01,yes,no,1985,2010,44.69252,-90.15522,address
 522304,St Michael Hospital Dialysis Unit,2400 W Villard Ave,Milwaukee,WI,53209,55079,1977-09-01,2003-05-31,yes,no,1985,2002,43.11227,-87.9423,address
 522305,Meriter Hsptl Dlys Unit,309 W Washington Ave,Madison,WI,53703,55025,1977-09-01,2003-07-14,yes,no,1985,2002,43.07243,-89.38726,address
 522306,Theda Clark Reg Med Ctr,130 Second St,Neenah,WI,54956,55139,1977-09-01,2006-04-26,yes,no,1985,2005,44.18219,-88.48705,ZIP code area
@@ -10055,7 +10055,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 522586,DaVita Northern Star Dialysis,311 Elm St,Woodruff,WI,54568,55085,2011-06-01,,yes,no,2011,2025,45.8936,-89.69938,address
 522587,DaVita Stevens Point Dialysis,900 Illinois Ave,Stevens Point,WI,54481,55097,2011-06-01,,yes,no,2011,2012,44.52658,-89.56624,address
 522587,DaVita Stevens Point Dialysis,1100 Meridian Dr,Plover,WI,54467,55097,2011-06-01,,yes,no,2013,2025,44.49383,-89.51332,address
-522588,DaVita Marshfield Dialysis,123 Northridge St,Marshfield,WI,54449,55141,2011-06-01,,yes,no,2011,2025,44.69252,-90.15522,address
+522588,DaVita Marshfield Dialysis,123 Northridge St,Marshfield,WI,54449,55073,2011-06-01,,yes,no,2011,2025,44.69252,-90.15522,address
 522589,DaVita Wisconsin Rapids Dialysis,1041b Hill St,Wisconsin Rapids,WI,54494,55141,2011-06-01,,yes,no,2011,2025,44.38234,-89.82692,address
 522590,Meadow Lane Dialysis,1120 Pine St,Stanley,WI,54768,55017,2011-06-01,2014-08-17,yes,no,2011,2013,44.95526,-90.92024,address
 522591,DaVita Rhinelander Dialysis,232 S Courtney St Ste 2,Rhinelander,WI,54501,55085,2011-06-01,,yes,no,2011,2012,45.63586,-89.41385,address
@@ -10088,7 +10088,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 522616,DaVita Estabrook Park Dialysis,733 E Capitol Dr,Milwaukee,WI,53212,55079,2019-09-10,,yes,no,2019,2025,43.08915,-87.9018,address
 522617,Concerto Wisconsin LLC,13905 W Burleigh Rd,Brookfield,WI,53005,55133,2020-06-02,,yes,no,2020,2025,43.07502,-88.08488,address
 522618,Fresenius Kidney Care Greenfield,5125 W Morgan Ave,Greenfield,WI,53220,55079,2020-07-10,,yes,no,2020,2025,42.9811,-87.97832,address
-522619,Fresenius Medical Care Midwest Burlington,2049 Lynch Way,Burlington,WI,53105,55059,2021-08-04,,yes,no,2021,2025,42.7031,-88.24796,address
+522619,Fresenius Medical Care Midwest Burlington,2049 Lynch Way,Burlington,WI,53105,55101,2021-08-04,,yes,no,2021,2025,42.7031,-88.24796,address
 522620,Tri State Dialysis,190 N Orange St,Richland Center,WI,53581,55103,2021-08-09,,yes,no,2021,2025,43.33638,-90.38921,address
 522621,DaVita Dialysis Allouez,151 W St. Joseph St,Allouez,WI,54301,55009,2022-01-26,,yes,no,2022,2025,44.48551,-88.02243,address
 522622,Fresenius Kidney Care Lombardi,2240 Holmgren Way,Green Bay,WI,54304,55009,2022-02-04,,yes,no,2022,2025,44.48953,-88.05923,address
@@ -10137,7 +10137,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 523531,Beaver Dam Dialysis,2100 Kellom Road,Beaver Dam,WI,53916,55027,2011-07-01,,yes,no,2024,2025,43.49182,-88.81436,street
 523532,Gundersen Lutheran Renal Dialysis Richland Center,1313 West Seminary St,Richland Center,WI,53581,55103,2014-02-19,2019-07-12,yes,no,2014,2018,43.33422,-90.40107,address
 523533,Fresenius Kidney Care Oconto Falls,853 S Main St Suite A,Oconto Falls,WI,54154,55083,2016-08-18,2022-01-14,yes,no,2016,2021,44.86616,-88.12761,address
-523534,Mile Bluff Wisconsin Dells Dialysis Center,28 Commerce St,Wisconsin Dells,WI,53965,55021,2016-10-18,2025-10-02,yes,no,2016,2024,43.58719,-89.81386,address
+523534,Mile Bluff Wisconsin Dells Dialysis Center,28 Commerce St,Wisconsin Dells,WI,53965,55111,2016-10-18,2025-10-02,yes,no,2016,2024,43.58719,-89.81386,address
 532301,Ihc Evanston Regional Hospital-ESRD,190 Arrowhead Dr,Evanston,WY,82930,56041,1993-03-23,1997-01-01,yes,no,1993,1996,41.24227,-110.99126,address
 532302,Watt Dialysis Center LLC,1401 West 5th Street,Sheridan,WY,82801,56033,1995-03-24,2015-08-31,yes,no,1995,2014,44.80749,-106.97638,address
 532303,Big Horn Basin Regional Dialysis Center LLC,707 Sheridan Avenue,Cody,WY,82414,56029,1995-05-24,2013-11-02,yes,no,1995,2012,44.52609,-109.07422,address
@@ -10490,7 +10490,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 552821,DaVita South Gate Dialysis,9848 Atlantic Avenue,South Gate,CA,90280,06037,2017-10-18,,yes,no,2017,2025,33.94243,-118.18122,address
 552822,DaVita Huntington Dialysis,390 S Fair Oaks Ave,Pasadena,CA,91105,06037,2017-12-22,,yes,no,2017,2025,34.13918,-118.15033,address
 552823,DaVita Casa Del Rio Home Training,"8331 Brimhall Road Building 900, Suite 902",Bakersfield,CA,93312,06029,2018-02-26,,no,no,2018,2025,35.36877,-119.0953,address
-552824,Westlake Village Dialysis,"30730 Russell Ranch Road, Suite A",Westlake Village,CA,91362,06111,2018-01-22,2022-12-13,yes,no,2018,2021,34.14896,-118.79473,address
+552824,Westlake Village Dialysis,"30730 Russell Ranch Road, Suite A",Westlake Village,CA,91362,06037,2018-01-22,2022-12-13,yes,no,2018,2021,34.14896,-118.79473,address
 552825,USRC Victorville Home Dialysis,"12611 Hesperia Rd, Suite B",Victorville,CA,92395,06071,2018-02-08,,no,no,2018,2020,34.4802,-117.29074,address
 552825,USRC Victorville Home Dialysis,"17125 Silica Drive, Suite 102",Victorville,CA,92395,06071,2018-02-08,,no,no,2021,2025,34.47816,-117.28801,address
 552826,DaVita Circle City Dialysis,1180 W 6th Street,Corona,CA,92882,06065,2018-01-10,,yes,no,2018,2025,33.8774,-117.58544,address
@@ -10703,7 +10703,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 672620,North Hills Dialysis,7927 Boulevard 26,North Richland Hills,TX,76180,48439,2009-10-15,2020-02-29,yes,no,2009,2019,32.83719,-97.21007,address
 672621,West Park Dialysis,6400 Southwest Freeway Suite G,Houston,TX,77074,48201,2009-11-19,2023-02-28,yes,no,2009,2022,29.71935,-95.49682,address
 672623,Fresenius Kidney Care Hillcroft Dialysis Center,"6015 Hillcroft, Suite 3000",Houston,TX,77081,48201,2009-12-07,,yes,no,2009,2025,29.71626,-95.49856,address
-672624,USRC Friendswood Dialysis,3324 East F.M. 528,Friendswood,TX,77546,48167,2009-12-03,,yes,no,2009,2025,29.52204,-95.16516,address
+672624,USRC Friendswood Dialysis,3324 East F.M. 528,Friendswood,TX,77546,48201,2009-12-03,,yes,no,2009,2025,29.52204,-95.16516,address
 672625,DaVita Magnolia Dialysis Center,17649 FM 1488 Rd,Magnolia,TX,77354,48339,2009-12-29,,yes,no,2009,2025,30.21827,-95.74294,address
 672626,Elik Dialysis Home Therapy,1445 North Loop West,Houston,TX,77008,48201,2009-12-22,,no,no,2009,2025,29.81444,-95.38039,address
 672627,Fresenius Medical Care Desert Milagro Dialysis Center,230 North Washington Ave,Odessa,TX,79761,48135,2010-01-21,,yes,no,2010,2025,31.84384,-102.37203,address
@@ -10758,7 +10758,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 672674,DaVita Valley Baptist-Raymondville Dialysis,894 FM 3168,Raymondville,TX,78580,48489,2011-01-01,,yes,no,2011,2025,26.46696,-97.77274,address
 672675,DaVita TC Jester Dialysis,1800 West 26th Street,Houston,TX,77008,48201,2011-09-01,,yes,no,2011,2025,29.80964,-95.43053,address
 672676,DaVita Champions Dialysis,4427 FM 1960 Rd W,Houston,TX,77068,48201,2011-09-15,,yes,no,2011,2025,29.99142,-95.49177,address
-672677,Fresenius Medical Care Pamela Heights,15917 SOUTH POST OAK Rd,Houston,TX,77053,48201,2011-10-06,,yes,no,2011,2025,29.59504,-95.4672,address
+672677,Fresenius Medical Care Pamela Heights,15917 SOUTH POST OAK Rd,Houston,TX,77053,48157,2011-10-06,,yes,no,2011,2025,29.59504,-95.4672,address
 672678,Dialyspa Medical Center,"2453 South Braeswood, Suite 100",Houston,TX,77030,48201,2011-10-03,2023-12-31,yes,no,2011,2022,29.69742,-95.41594,address
 672679,Woodforest Dialysis,"12626 Woodforest Blvd, Suite C",Houston,TX,77015,48201,2011-10-05,2021-12-15,yes,no,2011,2020,29.79133,-95.2017,address
 672680,"Brazoria County Dialysis, Llp",405 This Way Street,Lake Jackson,TX,77566,48039,2011-11-29,,yes,no,2011,2025,29.03985,-95.4538,address
@@ -10785,7 +10785,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 672699,"Humble Dialysis, Lp",19502 MCKAY Dr.,Humble,TX,77338,48201,2013-01-28,,yes,no,2013,2025,29.99947,-95.27549,address
 672700,USRC South El Paso Dialysis,10651 North Loop,Socorro,TX,79927,48141,2013-01-31,,yes,no,2013,2025,31.65484,-106.27003,address
 672701,Liberty Dialysis Lake Lewisville,3400 Corinth Parkway,Corinth,TX,76208,48121,2013-05-15,,yes,no,2013,2025,33.15313,-97.05588,address
-672702,DaVita Wylie Dialysis,941 South Westgate Way,Wylie,TX,75098,48113,2013-04-04,,yes,no,2013,2025,33.00352,-96.55424,address
+672702,DaVita Wylie Dialysis,941 South Westgate Way,Wylie,TX,75098,48085,2013-04-04,,yes,no,2013,2025,33.00352,-96.55424,address
 672703,Fresenius Medical Care of Burleson,200 McPherson Blvd,Fort Worth,TX,76140,48439,2013-04-26,,yes,no,2013,2025,32.59934,-97.32199,address
 672704,Bluebonnet Dialysis,3601 Manor Road,Austin,TX,78723,48453,2013-05-13,2022-12-05,yes,no,2013,2021,30.28907,-97.69848,address
 672705,USRC East Fort Worth,6450 Brentwood Stair Rd,Fort Worth,TX,76112,48439,2013-05-30,,yes,no,2013,2025,32.75667,-97.21878,address
@@ -10832,7 +10832,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 672745,DaVita College Park Dialysis,17191 St Lukes Way,The Woodlands,TX,77384,48339,2014-10-06,,yes,no,2014,2025,30.20512,-95.46065,address
 672746,"Complete Dialysis Care, LLC",607 E 7th Street,Odessa,TX,79761,48135,2014-10-15,,yes,no,2014,2025,31.85307,-102.36532,address
 672747,Eastchase Dialysis Center,1451 Eastchase Parkway,Fort Worth,TX,76120,48439,2014-10-14,2022-12-07,yes,no,2014,2021,32.7581,-97.1671,address
-672748,USRC Premier Wylie,2300 W FM 544,Wylie,TX,75098,48113,2014-09-17,,yes,no,2014,2025,33.01764,-96.543,street
+672748,USRC Premier Wylie,2300 W FM 544,Wylie,TX,75098,48085,2014-09-17,,yes,no,2014,2025,33.01764,-96.543,street
 672749,"Blalock Dialysis Center, Inc",1170 Blalock Road,Houston,TX,77055,48201,2014-10-15,,yes,no,2014,2025,29.78809,-95.52171,address
 672750,US Renal Care Tarrant Dialysis Flower Mound,785 Cross Timbers Suite 145,Flower Mound,TX,75028,48121,2014-10-16,2019-09-01,yes,no,2014,2018,33.04221,-97.03837,address
 672751,USRC Premier Charlton,3571 W Wheatland Road,Dallas,TX,75237,48113,2014-11-05,,yes,no,2014,2025,32.64765,-96.87864,address
@@ -10933,11 +10933,11 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 672843,Donna Dialysis,1006 E Interstate Highway 2,Donna,TX,78537,48215,2018-04-04,,yes,no,2018,2025,26.19224,-98.05461,ZIP code area
 672844,USRC Gulfgate Kidney Center,2916 Woodridge Drive,Houston,TX,77087,48201,2018-05-01,,yes,no,2018,2025,29.69964,-95.29688,address
 672845,FMC North East Houston,4810 E Sam Houston Pkwy N,Houston,TX,77015,48201,2018-05-01,,yes,no,2018,2025,29.79379,-95.16195,address
-672846,USRC Richardson,3321 E. Renner Rd,Richardson,TX,75082,48113,2018-04-18,,yes,no,2018,2025,32.99719,-96.66175,address
+672846,USRC Richardson,3321 E. Renner Rd,Richardson,TX,75082,48085,2018-04-18,,yes,no,2018,2025,32.99719,-96.66175,address
 672847,Fresenius Medical Care Kingwood,9767 FM 1960 Bypass Rd W,Humble,TX,77338,48201,2018-05-04,,yes,no,2018,2025,30.0051,-95.2832,address
 672848,DaVita Dairy Ashford Dialysis,12606 West Park Drive,Houston,TX,77082,48201,2018-05-07,,yes,no,2018,2025,29.72387,-95.60358,address
 672849,DaVita Zapata Falcon Lake Dialysis,2860 S. US Highway 83,Zapata,TX,78076,48505,2018-04-19,,yes,no,2018,2025,26.80956,-99.23268,street
-672850,Fresenius Kidney Care North Frisco Dialysis Clinic,6116 Sports Village Rd.,Frisco,TX,75033,48121,2018-05-02,,yes,no,2018,2025,33.16217,-96.83029,address
+672850,Fresenius Kidney Care North Frisco Dialysis Clinic,6116 Sports Village Rd.,Frisco,TX,75033,48085,2018-05-02,,yes,no,2018,2025,33.16217,-96.83029,address
 672851,Weimar Dialysis,407 E South Street,Weimar,TX,78962,48089,2018-06-05,2022-12-19,yes,no,2018,2021,29.69687,-96.77658,address
 672852,Edinburg Citrus Grove Dialysis,404 S Veterans Blvd. Suite D,Edinburg,TX,78539,48215,2018-03-14,2021-10-30,yes,no,2018,2020,26.29711,-98.15515,address
 672853,FKC Pearland Town Center,2850 Kirby Drive,Pearland,TX,77584,48039,2018-05-04,,yes,no,2018,2025,29.55818,-95.39812,address
@@ -10981,7 +10981,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 672891,FKC Woodlands Park,26865 Interstate 45 Ste 100,Spring,TX,77380,48339,2018-10-10,,yes,no,2018,2025,30.15223,-95.44895,address
 672892,Fresenius Medical Care Galveston,6011 Broadway St,Galveston,TX,77551,48167,2018-09-27,2026-04-01,yes,no,2018,2025,29.28818,-94.83788,address
 672893,"Sweeny Dialysis Care, LLP",208 N McKinney St Ste 1,Sweeny,TX,77480,48039,2018-10-25,,yes,no,2018,2025,29.04793,-95.69063,address
-672894,FKC Renner Road,3517 Spectrum Blvd,Richardson,TX,75082,48113,2018-10-02,,yes,no,2018,2025,32.999,-96.66222,street
+672894,FKC Renner Road,3517 Spectrum Blvd,Richardson,TX,75082,48085,2018-10-02,,yes,no,2018,2025,32.999,-96.66222,street
 672895,DaVita Atascocita Dialysis,5414 FM 1960 Rd E,Humble,TX,77346,48201,2018-10-09,,yes,no,2018,2025,29.99885,-95.19768,address
 672896,DaVita Barker Cypress Dialysis,18003 Longenbaugh Dr,Cypress,TX,77433,48201,2018-10-25,,yes,no,2018,2025,29.89561,-95.6893,address
 672897,FKC New Caney,22310 McCleskey RD,New Caney,TX,77357,48339,2018-10-17,,yes,no,2018,2025,30.14194,-95.22793,address
@@ -11160,7 +11160,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 682668,Kidney Doctor's Dialysis Center,12145 Pembroke Rd,Hollywood,FL,33025,12011,2019-02-14,,yes,no,2019,2025,25.99334,-80.30849,address
 682669,DaVita Clermont Dialysis,1350 N Hancock Road,Clermont,FL,34711,12069,2019-04-12,,yes,no,2019,2025,28.5495,-81.70708,address
 682670,Fresenius Kidney Care Ocala,2645 SW 20th St,Ocala,FL,34471,12083,2019-06-14,,yes,no,2019,2022,29.16798,-82.16792,address
-682670,Fresenius Kidney Care Ocala,2701 SW College Rd.,Ocala,FL,34474,12001,2019-06-14,,yes,no,2023,2025,29.15924,-82.17614,address
+682670,Fresenius Kidney Care Ocala,2701 SW College Rd.,Ocala,FL,34474,12083,2019-06-14,,yes,no,2023,2025,29.15924,-82.17614,address
 682671,Fresenius Kidney Care Pembroke Pines,8100 Johnson St,Pembroke Park,FL,33023,12011,2019-05-06,,yes,no,2019,2025,25.98769,-80.21478,ZIP code area
 682672,Fresenius Kidney Care Marianna,4319 Lafayette Street,Marianna,FL,32446,12063,2019-06-18,2023-09-01,yes,no,2019,2022,30.77759,-85.23658,address
 682673,"First Class Kidney Care Dialysis Center, LLC",3170 North Federal Highway,Lighthouse Point,FL,33064,12011,2019-07-15,,yes,no,2019,2025,26.279,-80.11558,ZIP code area
@@ -11233,7 +11233,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 682740,Lejeune Renal Center LLC,7900NW 27th Ave #F-10,Miami,FL,33147,12086,2022-07-18,,yes,no,2022,2025,25.84611,-80.24181,address
 682742,DaVita Gatlin Kidney Care,1631 SW Gatlin Blvd,Port Saint Lucie,FL,34953,12111,2022-09-20,,yes,no,2022,2025,27.26487,-80.39732,address
 682743,DaVita Treasure Coast Dialysis,1407 SE Goldtree Dr Ste A,Port Saint Lucie,FL,34952,12111,2022-09-28,,yes,no,2022,2025,27.28479,-80.29401,address
-682744,DaVita Big Lake Kidney Center,3240 US Highway 441 S,Okeechobee,FL,34974,12043,2022-10-19,,yes,no,2022,2025,27.21032,-80.82978,address
+682744,DaVita Big Lake Kidney Center,3240 US Highway 441 S,Okeechobee,FL,34974,12093,2022-10-19,,yes,no,2022,2025,27.21032,-80.82978,address
 682745,DaVita Fort Pierce Kidney Center,2000 Hartman Rd Ste 2,Fort Pierce,FL,34947,12111,2022-10-31,,yes,no,2022,2025,27.42956,-80.36645,address
 682751,"SDA Dialysis, LLC",3911 Hollywood Blvd Suite 104,Hollywood,FL,33021,12011,2022-07-13,,no,no,2022,2025,26.01172,-80.18314,address
 682752,DaVita Ocala Central Dialysis,3930 SW 42nd St,Ocala,FL,34474,12083,2022-10-20,,yes,no,2022,2025,29.14625,-82.18667,address
@@ -11247,7 +11247,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 682766,DaVita Manatee Bay,109 44th Avenue East,Bradenton,FL,34203,12081,2023-05-26,,yes,no,2023,2025,27.46245,-82.56269,address
 682767,DaVita Deland Home Training,1697 North Woodland Blvd,Deland,FL,32720,12127,2023-06-16,,no,no,2023,2025,29.06096,-81.30431,address
 682768,Kidney Doctors Dialysis Centers at Miami Lakes,14505 Commerce Way,Miami Lakes,FL,33016,12086,2023-07-07,,yes,no,2023,2025,25.90523,-80.32815,address
-682769,"Kidney Care of Bonita Springs, LLC",26381 South Tamiami Trail,Bonita Springs,FL,34134,12021,2023-06-24,,yes,no,2023,2025,26.35697,-81.80755,address
+682769,"Kidney Care of Bonita Springs, LLC",26381 South Tamiami Trail,Bonita Springs,FL,34134,12071,2023-06-24,,yes,no,2023,2025,26.35697,-81.80755,address
 682770,Fresenius Kidney Care Winter Lake,7325 Cypress Gardens Blvd,Winter Haven,FL,33884,12105,2023-09-21,,yes,no,2023,2025,27.97861,-81.65419,address
 682772,Fresenius Kidney Care Highlands Home Therapies Clinic,4635 Sun N Lake Blvd,Sebring,FL,33872,12055,2023-11-08,,no,no,2023,2025,27.53481,-81.51177,address
 682773,Fresenius Kidney Care Villages Dialysis,1585 Santa Barbara Blvd,Lady Lake,FL,32159,12069,2023-11-03,,yes,no,2023,2025,28.93,-81.93337,ZIP code area
@@ -11302,14 +11302,14 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 742500,DaVita Sienna Dialysis,9340 Highway 6 Ste 400,Missouri City,TX,77459,48157,2018-11-01,,yes,no,2018,2025,29.53767,-95.5297,address
 742501,USRC Sunnyvale Dialysis,220 S Collins Rd,Sunnyvale,TX,75182,48113,2018-11-15,,yes,no,2018,2025,32.79525,-96.5611,address
 742502,Brownwood Dialysis,2511 Crockett Drive,Brownwood,TX,76801,48049,2018-10-17,2019-09-30,yes,no,2018,2018,31.68029,-98.99384,address
-742503,FMC - Renner Road Home,3317 Essex Dr Ste 150,Richardson,TX,75082,48113,2018-10-03,,no,no,2018,2025,33.00062,-96.6608,street
+742503,FMC - Renner Road Home,3317 Essex Dr Ste 150,Richardson,TX,75082,48085,2018-10-03,,no,no,2018,2025,33.00062,-96.6608,street
 742504,USRC Las Canteras Dialysis,10502 Sandia Dr,Laredo,TX,78045,48479,2018-10-22,,yes,no,2018,2025,27.60345,-99.48295,address
 742505,FKC West Rosenberg,2733 1st ST,Rosenberg,TX,77471,48157,2018-10-09,,yes,no,2018,2025,29.53943,-95.80831,address
 742506,US Renal Care Premier Dialysis East Dallas Dialysis,11255 Garland Rd.,Dallas,TX,75218,48113,2018-10-24,,yes,no,2018,2025,32.84857,-96.68423,address
 742507,FKC Cypress Fairbanks,10505 Jones Rd,Houston,TX,77065,48201,2018-11-30,,yes,no,2018,2025,29.92441,-95.58502,address
 742508,FMC Strawberry Park,1210 Southmore Ave,Pasadena,TX,77502,48201,2018-11-20,,yes,no,2018,2025,29.69083,-95.19732,address
 742509,FMC Texas Avenue,400 W Medical Center Blvd Ste 125,Webster,TX,77598,48201,2018-11-29,,yes,no,2018,2025,29.54494,-95.12138,address
-742510,USRC Premier West Grand Prairie,4045 S. Great Southwest Parkway,Grand Prairie,TX,75052,48113,2018-10-31,,yes,no,2018,2025,32.6731,-97.04454,address
+742510,USRC Premier West Grand Prairie,4045 S. Great Southwest Parkway,Grand Prairie,TX,75052,48439,2018-10-31,,yes,no,2018,2025,32.6731,-97.04454,address
 742511,USRC Premier Cedar Hill,458 N Highway 67 Ste 400,Cedar Hill,TX,75104,48113,2018-11-06,,yes,no,2018,2025,32.59707,-96.93797,address
 742512,"Key Dialysis, LLC","1400 Creek Way Dr, Suite 211",Sugar Land,TX,77478,48157,2018-12-13,2026-06-30,no,no,2018,2025,29.6058,-95.61999,address
 742513,DaVita McKinney Corner Dialysis,4601 Medical Center Dr Ste G,McKinney,TX,75069,48085,2018-11-02,,yes,no,2018,2025,33.16068,-96.63529,address
@@ -11521,9 +11521,9 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 852509,Fresenius Medical Care Coweta County,65 Francis Way,Sharpsburg,GA,30277,13077,2016-03-10,,yes,no,2016,2025,33.40316,-84.66102,address
 852510,DaVita Chapel Woods Dialysis,"2460 Wesley Chapel Rd, Ste 25D",Decatur,GA,30035,13089,2016-05-24,,yes,no,2016,2025,33.71628,-84.21552,address
 852511,Fresenius Medical Care Savannah South,5694A Ogeechee Road,Savannah,GA,31405,13051,2016-06-01,,yes,no,2016,2025,32.02949,-81.22132,address
-852512,DCI - Crawford Long 016,240 Ponce de Leon Ave NE,Atlanta,GA,30308,13089,2016-07-11,,yes,no,2016,2025,33.77265,-84.37928,address
+852512,DCI - Crawford Long 016,240 Ponce de Leon Ave NE,Atlanta,GA,30308,13121,2016-07-11,,yes,no,2016,2025,33.77265,-84.37928,address
 852513,Fresenius Medical Care St. Marys,234 Kingsbay Road,Saint Marys,GA,31558,13039,2016-07-14,,yes,no,2016,2025,30.78093,-81.61893,address
-852514,DaVita Braselton Dialysis,1241 Friendship Rd,Braselton,GA,30517,13013,2016-08-17,,yes,no,2016,2025,34.12181,-83.82882,address
+852514,DaVita Braselton Dialysis,1241 Friendship Rd,Braselton,GA,30517,13139,2016-08-17,,yes,no,2016,2025,34.12181,-83.82882,address
 852516,Fresenius Kidney Care Columbus Home,711 Talbotten Road,Columbus,GA,31904,13215,2016-08-08,,no,no,2016,2025,32.48263,-84.98361,address
 852517,US Renal Care Paulding County Home Dialysis,"500 Nathan Dean Blvd, Ste 102",Dallas,GA,30157,13223,2016-08-08,2025-05-29,no,no,2016,2024,33.90881,-84.82464,address
 852518,DaVita Senoia Dialysis,105 Village Circle,Senoia,GA,30276,13077,2016-09-27,,yes,no,2016,2025,33.29365,-84.57307,address
@@ -11555,7 +11555,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 852544,Dialysis Clinic Inc.-Pointe North,650 Pointe North Blvd.,Albany,GA,31721,13095,2018-05-24,,yes,no,2018,2025,31.61085,-84.22583,address
 852545,DaVita Lilburn Dialysis,4805 Lawrenceville Highway NW,Lilburn,GA,30047,13135,2018-07-03,,yes,no,2018,2025,33.89457,-84.14287,address
 852546,DaVita MacLand Dialysis,4110 Austell Powder Springs Rd,Powder Springs,GA,30127,13067,2018-07-03,,yes,no,2018,2025,33.85421,-84.66965,address
-852547,DaVita Cowan Lake Dialysis,1950 Honey Creek Commons SE,Conyers,GA,30013,13217,2018-08-28,,yes,no,2018,2025,33.59218,-84.01291,address
+852547,DaVita Cowan Lake Dialysis,1950 Honey Creek Commons SE,Conyers,GA,30013,13247,2018-08-28,,yes,no,2018,2025,33.59218,-84.01291,address
 852548,Putnam Dialysis LLC,301 South Jefferson Avenue,Eatonton,GA,31024,13237,2018-08-14,,yes,no,2018,2025,33.32881,-83.38989,address
 852549,Fresenius Kidney Care Cascade,1149 Cascade Parkway SW,Atlanta,GA,30311,13121,2018-08-30,,yes,no,2018,2025,33.72464,-84.50082,address
 852550,Dublin Kidney Institute,207 Industrial Blvd,Dublin,GA,31021,13175,2018-09-20,,no,no,2018,2025,32.54016,-82.95762,address
@@ -11575,7 +11575,7 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 852564,Fresenius Kidney Care Locust Grove,2855-Ga-155 S,Locust Grove,GA,30248,13151,2019-10-09,,yes,no,2019,2025,33.36253,-84.17931,address
 852565,"Satellite Healthcare of LaGrange, LLC",109 Parker Drive,Lagrange,GA,30240,13285,2019-09-27,,yes,no,2019,2025,33.02737,-85.06924,address
 852566,Fresenius Kidney Care Candler Road,2886 Memorial Dr. SE,Atlanta,GA,30317,13089,2019-12-20,,yes,no,2019,2025,33.74712,-84.29249,address
-852567,DaVita Fairburn Palmetto Dialysis,501 Walnut Way,Palmetto,GA,30268,13077,2019-12-13,,yes,no,2019,2025,33.5299,-84.65858,address
+852567,DaVita Fairburn Palmetto Dialysis,501 Walnut Way,Palmetto,GA,30268,13121,2019-12-13,,yes,no,2019,2025,33.5299,-84.65858,address
 852568,DaVita Windermere Dialysis,3015 The Commons Drive,Cumming,GA,30041,13117,2020-01-24,,yes,no,2020,2025,34.11471,-84.15516,address
 852569,Dialysis Center of Athens,210 Hawthorne Park,Athens,GA,30606,13059,2020-01-16,,yes,no,2020,2025,33.96962,-83.41761,address
 852570,DaVita Sandy Plains Dialysis,"2550 Sandy Plains Road, Suite 160",Marietta,GA,30066,13067,2020-02-18,,yes,no,2020,2025,34.01871,-84.49091,address
@@ -11591,12 +11591,12 @@ ccn,name,street,city,state,zip,county,certified,ended,in_center_hemodialysis,spe
 852579,"Home Dialysis Services Norcross, LLC","3780 Holcomb Bridge Road, Suite E",Norcross,GA,30092,13135,2020-10-20,,no,no,2020,2025,33.96256,-84.25016,address
 852580,Satellite Healthcare Columbus,2724 Warm Springs Road,Columbus,GA,31904,13215,2020-10-14,,yes,no,2020,2025,32.50268,-84.95269,address
 852581,USRC Northwest Georgia Home Dialysis,3721 New Macland Road,Powder Springs,GA,30127,13067,2020-12-17,,no,no,2020,2025,33.86182,-84.67564,address
-852582,DaVita West Clayton Dialysis,100 Promenade Pkwy,Fayetteville,GA,30214,13063,2020-12-09,,yes,no,2020,2025,33.48258,-84.43348,address
+852582,DaVita West Clayton Dialysis,100 Promenade Pkwy,Fayetteville,GA,30214,13113,2020-12-09,,yes,no,2020,2025,33.48258,-84.43348,address
 852583,Fresenius Kidney Care Liberty County,145 West Hendry St,Hinesville,GA,31313,13179,2020-12-02,,yes,no,2020,2025,31.84405,-81.59678,address
 852584,DaVita Mountainside Dialysis,700 North Main Street,Jasper,GA,30143,13227,2021-01-21,,yes,no,2021,2025,34.47415,-84.43935,address
 852585,"Evans Dialysis Center, LLC.",398 Town Park Blvd,Evans,GA,30809,13073,2021-06-02,,yes,no,2021,2025,33.53059,-82.13498,address
 852586,DCC Gwinnett,558 Old Norcross Road,Lawrenceville,GA,30046,13135,2021-08-23,,yes,no,2021,2025,33.95891,-84.00668,address
-852587,Fresenius Kidney Care Richmond County,2556 Tobacco Road Ste. A,Hephzibah,GA,30815,13033,2021-09-15,,yes,no,2021,2025,33.37822,-82.08017,address
+852587,Fresenius Kidney Care Richmond County,2556 Tobacco Road Ste. A,Hephzibah,GA,30815,13245,2021-09-15,,yes,no,2021,2025,33.37822,-82.08017,address
 852588,DaVita Tribble Mill Dialysis,1719 New Hope Road,Lawrenceville,GA,30045,13135,2021-11-22,,yes,no,2021,2025,33.92394,-83.92042,address
 852589,DaVita Jesup Home Kidney Care,320 Peachtree St.,Jesup,GA,31545,13305,2022-04-20,,no,no,2022,2025,31.60078,-81.89842,street
 852590,DaVita Douglas Home Dialysis,1345 Bowens Mill Rd SE Ste D,Douglas,GA,31533,13069,2022-05-31,,no,no,2022,2025,31.52777,-82.87744,address

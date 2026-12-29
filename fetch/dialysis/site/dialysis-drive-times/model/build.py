@@ -28,6 +28,12 @@ FAR = 30                             # minutes: the drive that the page calls fa
 STATES = {"01": "AL", "02": "AK", "04": "AZ", "05": "AR", "06": "CA", "08": "CO", "09": "CT", "10": "DE", "11": "DC", "12": "FL", "13": "GA", "15": "HI", "16": "ID", "17": "IL", "18": "IN", "19": "IA", "20": "KS", "21": "KY", "22": "LA", "23": "ME", "24": "MD", "25": "MA", "26": "MI", "27": "MN", "28": "MS", "29": "MO", "30": "MT", "31": "NE", "32": "NV", "33": "NH", "34": "NJ", "35": "NM", "36": "NY", "37": "NC", "38": "ND", "39": "OH", "40": "OK", "41": "OR", "42": "PA", "44": "RI", "45": "SC", "46": "SD", "47": "TN", "48": "TX", "49": "UT", "50": "VT", "51": "VA", "53": "WA", "54": "WV", "55": "WI", "56": "WY"}
 
 
+def month(source):
+    """The month in which the streets were downloaded: the routing step writes it to streets.txt, and without that file it is this month"""
+    file = Path(source) / "streets.txt"
+    return file.read_text().strip() if file.exists() else f"{date.today():%B %Y}"
+
+
 def main(source, page, downloads=None):
     source, page = Path(source), Path(page)
     o = pd.read_csv(source / "origins.csv.gz", dtype={"id": str})
@@ -83,7 +89,7 @@ def main(source, page, downloads=None):
     middle = [float(m[order[:, j], j][np.searchsorted(np.cumsum(w[order[:, j]]), w.sum() / 2)]) for j in range(len(YEARS))]
     national = {k: [round(float((w[road[:, j]] * v[rows, j][road[:, j]]).sum() / w[road[:, j]].sum()), 2) for j in range(len(YEARS))] for k, v in (("minutes", best), ("miles", far))}
     book = {"first": FIRST, "last": LAST, "whole": LAST, "edges": BANDS, "far": FAR, "national": national, "middle": [round(v, 1) for v in middle], "bands": bands.round(2).tolist(), "open": there.sum(0).tolist(),
-            "over": share(m > FAR).round(2).tolist(), "streets": f"{date.today():%B %Y}", "located": {k: int(v) for k, v in f.located_by.value_counts().items()}}
+            "over": share(m > FAR).round(2).tolist(), "streets": month(source), "located": {k: int(v) for k, v in f.located_by.value_counts().items()}}
     if (source / "check.json").exists():                                       # the second routing of Colorado, one facility at a time
         book["again"] = json.loads((source / "check.json").read_text())
     (page / "index.json").write_text(json.dumps(book, separators=(",", ":"), ensure_ascii=False))
@@ -100,6 +106,7 @@ def main(source, page, downloads=None):
 
 def share_files(out, page, o, of, best, far, at, f, county, fips, people):
     out.mkdir(parents=True, exist_ok=True)
+    streets = json.loads((page / "index.json").read_text())["streets"]
     names = {r["fips"]: r["name"] for r in csv.DictReader(open(ROOT / "places/model/counties.csv", encoding="utf-8"))}
     title, number, town = (np.array([*v, ""], object) for v in (f.name, f.ccn, f.city + ", " + f.state))
     sizes = {}
@@ -108,8 +115,8 @@ def share_files(out, page, o, of, best, far, at, f, county, fips, people):
             "From 2011 on, a facility is where Medicare's file of that year has it. Before 2011 it is where it was in 2011, or at its last address if it closed earlier, because the older addresses are not in the files.",
             "The drive is the fastest one by car over today's streets, without traffic jams. It begins where the average resident of the area lives and ends at the address of the facility.",
             "Most addresses were found by a geocoder. The others stand at the population center of their ZIP code area. The list of facilities says which one it was for each facility.",
-            "The drives follow roads inside the United States only. Alaska outside of its road network, most islands of Hawaii except Oahu and a few smaller islands have no numbers. Puerto Rico and the other territories are not in the files."]
-    sources = ["Facilities: Provider of Services files, Dialysis Facility - Listing by Facility and Dialysis Facility Reports, Centers for Medicare & Medicaid Services, data.cms.gov", f"Streets: OpenStreetMap contributors, {date.today():%B %Y}, under the Open Database License, https://www.openstreetmap.org/copyright",
+            "The drives follow roads and car ferries inside the United States only. A place from which none of them leads to a facility has no number, as in Alaska outside of its road network and on some islands. Puerto Rico and the other territories are not in the files."]
+    sources = ["Facilities: Provider of Services files, Dialysis Facility - Listing by Facility and Dialysis Facility Reports, Centers for Medicare & Medicaid Services, data.cms.gov", f"Streets: OpenStreetMap contributors, {streets}, under the Open Database License, https://www.openstreetmap.org/copyright",
                "People and places: redistricting files of the 2000, 2010 and 2020 censuses, U.S. Census Bureau. Addresses were located with the Census Geocoder and with Nominatim of OpenStreetMap."]
     row = lambda v: np.where(np.isnan(v), -1, v).astype(int)
     drives = lambda r, j: {"minutes": best[r, j].round(1), "miles": far[r, j].round(1), "closest_facility": title[row(at[r, j])], "facility_ccn": number[row(at[r, j])], "facility_place": town[row(at[r, j])]}
