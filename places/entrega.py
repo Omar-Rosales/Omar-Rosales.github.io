@@ -20,7 +20,7 @@ def diccionario(rows, example):
     return pd.DataFrame([(c, m, u, v, example.get(c, "")) for c, m, u, v in rows], columns=["columna", "que_significa", "unidad_o_tipo", "valores_posibles", "ejemplo"])
 
 
-def leeme(title, about, files, know, sources, path, codes):
+def leeme(title, about, files, know, sources, path, codes, licencia=LICENCIA, cita="Cita también a CONAPO como la fuente del índice."):
     day = date.today()
     first = next(iter(files))
     kinds, cols = ", ".join(f'"{c}": str' for c in codes), ", ".join(f'{c} = "c"' for c in codes)
@@ -28,8 +28,8 @@ def leeme(title, about, files, know, sources, path, codes):
              "LO QUE HAY QUE SABER", *(f"- {k}" for k in know), "",
              "CÓMO ABRIRLO", f"- Excel: elige Datos, luego De texto/CSV, y pon {' y '.join(codes)} como Texto. Si no, las claves pierden el cero del inicio.", f'- Python: pd.read_csv("{first}", dtype={{{kinds}}})', f'- R: readr::read_csv("{first}", col_types = readr::cols({cols}))', "",
              "DE DÓNDE VIENE", *(f"- {s}" for s in sources), f"- Cómo se preparó: {SITE}{path}", "",
-             "LICENCIA", *(f"- {l}" for l in LICENCIA), "",
-             "CÓMO CITARLO", f"Rosales O. {title}. {day.year}. Consultado el {day.day} de {MESES[day.month - 1]} de {day.year}. {SITE}{path}", "Cita también a CONAPO como la fuente del índice.", "",
+             "LICENCIA", *(f"- {l}" for l in licencia), "",
+             "CÓMO CITARLO", f"Rosales O. {title}. {day.year}. Consultado el {day.day} de {MESES[day.month - 1]} de {day.year}. {SITE}{path}", cita, "",
              "PREGUNTAS", "Omar Rosales, omar.rosales@cuanschutz.edu", ""]
     return "\ufeff" + "\r\n".join(lines)
 

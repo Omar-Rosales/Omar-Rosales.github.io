@@ -1,0 +1,191 @@
+---
+pagetitle: "Mortalidad por cáncer en los municipios de México"
+description: "Defunciones por cáncer de cada municipio de México de 2000 a 2024, comparadas con las esperadas para su edad y sexo, con la tasa ajustada por edad, por tipo de cáncer. Usa los registros del INEGI y la población de CONAPO. La herramienta es gratuita."
+lang: es-MX
+open-graph:
+  locale: es_MX
+image: ../assets/img/mortalidad-por-cancer-card.png
+image-alt: "Mapa de los municipios de México con el color de su mortalidad por cáncer frente al país. Hay más defunciones que las esperadas en el norte y en la costa de Chiapas, y menos en Guerrero y en las sierras de Oaxaca."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat-waves/heat.css
+  - ../places/places.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="../deprivation-index/map.js"><link rel="modulepreload" href="../sir-calculator/sir.js"><link rel="modulepreload" href="palabras.js"><link rel="modulepreload" href="datos.js"><link rel="modulepreload" href="figura.js">
+---
+
+```{=html}
+{{< include ../templates/menu-es.html >}}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Mortalidad por cáncer en los municipios de México</h1>
+<p class="lede">Las defunciones por cáncer de cada municipio de 2000 a 2024, comparadas con las que se esperarían con las tasas del país para la edad y el sexo de su población. Donde hay suficientes defunciones, la página también da la tasa ajustada por edad.</p>
+</div>
+<noscript><p class="lede">La herramienta necesita JavaScript, que está desactivado en este navegador.</p></noscript>
+
+<div class="heat" id="heat">
+<section class="sheet" aria-labelledby="h-county">
+<h2 id="h-county"><label for="county">Busca un municipio</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nombre o clave del municipio"><ul id="options" role="listbox" aria-label="Municipios" hidden></ul></div>
+<p class="measure"><label for="group">Tipo de cáncer</label><select id="group"><option value="todos">Todos los tipos de cáncer</option></select></p>
+<p class="measure"><label for="sex">Sexo</label><select id="sex"><option value="a">Mujeres y hombres</option><option value="m">Mujeres</option><option value="h">Hombres</option></select></p>
+<!-- The hidden text holds the room that the first answer takes, so the page does not jump when the numbers arrive. The page replaces it. -->
+<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true">De 2015 a 2024 se registraron <b>2,609 defunciones</b> por cáncer entre los residentes de Oaxaca de Juárez, Oaxaca.</span></p>
+<p id="records"><span class="hold" aria-hidden="true">Con las tasas del país por edad y sexo se esperaban 2,184. Hubo 19% más que las esperadas, y la razón es de 1.19, con un intervalo de confianza de 95% de 1.15 a 1.24. La tasa ajustada por edad fue de 84.6 por 100,000 habitantes al año, con un intervalo de 81.4 a 87.9. La de Oaxaca fue de 65.4 y la del país de 71.5.</span></p>
+<p id="quality"><span class="hold" aria-hidden="true">En ese periodo, 1.5% de todas sus defunciones tuvieron una causa mal definida, frente a 1.3% en el país.</span></p>
+<table class="weeks">
+<thead><tr><td></td><th scope="col">Defunciones</th><th scope="col">Razón</th><th scope="col">Tasa</th></tr></thead>
+<tbody id="numbers"><tr><th scope="row">2000 a 2004</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">2005 a 2009</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">2010 a 2014</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">2015 a 2019</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">2020 a 2024</th><td>&nbsp;</td><td></td><td></td></tr><tr><th scope="row">2015 a 2024</th><td>&nbsp;</td><td></td><td></td></tr></tbody>
+</table>
+</section>
+
+<section class="country" aria-labelledby="h-map">
+<div class="maphead">
+<h2 id="h-map">Los municipios del estado</h2>
+<div class="chips" id="view" role="group" aria-label="Qué muestra el mapa"><button type="button" value="estado" aria-pressed="true">Este estado</button><button type="button" value="pais" aria-pressed="false">Todo el país</button></div>
+</div>
+<div class="mapbox"><canvas id="map" role="img" aria-label="Mapa de los municipios con el color de sus defunciones por cáncer frente a las esperadas. El texto de abajo dice cuántos municipios tuvieron más y cuántos menos."></canvas><div class="tip" id="maptip" hidden></div></div>
+<ul class="key" aria-label="Defunciones frente a las esperadas"><li><i style="background:#19c8ad"></i>Muchas menos</li><li><i style="background:#3e9d91"></i>Menos</li><li><i style="background:#5d6b84"></i>Sin diferencia clara</li><li><i style="background:#cb8c44"></i>Más</li><li><i style="background:#ffa63a"></i>Muchas más</li></ul>
+<div class="when"><span id="h-period">Periodo</span><div class="chips" id="periods" role="group" aria-labelledby="h-period"><button type="button" value="0" aria-pressed="false">2000 a 2004</button><button type="button" value="1" aria-pressed="false">2005 a 2009</button><button type="button" value="2" aria-pressed="false">2010 a 2014</button><button type="button" value="3" aria-pressed="false">2015 a 2019</button><button type="button" value="4" aria-pressed="false">2020 a 2024</button><button type="button" value="5" aria-pressed="true">2015 a 2024</button></div></div>
+<p id="mapsay" role="status"></p>
+</section>
+
+<section class="paper" aria-label="Gráficas">
+<div class="one">
+<h2 id="h-profile">Cada tipo de cáncer</h2>
+<p class="soft">Razón entre las defunciones registradas y las esperadas de 2015 a 2024. La línea gris es el intervalo de confianza de 95%, y un punto relleno indica que el intervalo no incluye el 1. Elige una fila para ver ese tipo de cáncer.</p>
+<div class="plot"><div id="profile" role="img" aria-label="Razón de cada tipo de cáncer"></div></div>
+<p class="save"><button type="button" id="saveprofile">Guardar la imagen</button><button type="button" id="savenumbers">Guardar los números</button></p>
+</div>
+<div class="one">
+<h2 id="h-time">De 2000 a 2024</h2>
+<p class="soft">Tasa ajustada por edad por 100,000 habitantes al año en cada periodo de cinco años. Las barras verticales son el intervalo de confianza de 95% del municipio. El eje empieza cerca de la tasa más baja cuando todas están lejos de cero.</p>
+<div class="plot"><div id="time" role="img" aria-label="Tasa ajustada por edad en cada periodo"></div></div>
+<p class="soft" id="timesay" hidden>El municipio no tiene 20 defunciones en ningún periodo, así que la gráfica solo muestra a su estado y al país.</p>
+<p class="save"><button type="button" id="savetime">Guardar la imagen</button></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">Qué significa el número</h2>
+<p>Las defunciones esperadas son las que habría tenido el municipio si su población, con su edad y su sexo, hubiera muerto de cáncer al ritmo del país en esos mismos años.</p>
+<p>Una razón de 1 significa que hubo tantas como las esperadas. El intervalo dice cuánto puede moverse la razón por azar, y si incluye el 1 la diferencia con el país no es clara.</p>
+<p>Una razón baja no siempre significa menos cáncer. Donde muchas defunciones tienen una causa mal definida, faltan defunciones por cáncer en los registros.</p>
+</section>
+</div>
+</div></header>
+<script type="module" src="page.js"></script>
+```
+
+## Descarga los datos {#descargar}
+
+Cada archivo zip trae los datos, un diccionario que explica cada columna y una hoja con lo que hay que saber.
+
+```{=html}
+<ul class="files" id="files">
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/mortalidad/mortalidad-cancer-municipios.zip" data-file="mortalidad-cancer-municipios">Municipios, estados y país, por tipo de cáncer, sexo y periodo</a> <span></span></li>
+<li><a href="https://github.com/Omar-Rosales/omar-rosales.github.io/releases/download/mortalidad/mortalidad-cancer-por-anio.zip" data-file="mortalidad-cancer-por-anio">Defunciones y población por año, sexo y edad, de 2000 a 2024</a> <span></span></li>
+</ul>
+<details class="dictionary"><summary>Ver el diccionario de datos</summary><dl id="dictionary"></dl></details>
+```
+
+El segundo archivo sirve para hacer tus propias cuentas con otros periodos, otras edades u otra población estándar, y es el que lee la [versión de Python](#python).
+
+## De dónde viene
+
+Las defunciones son las de las [Estadísticas de Defunciones Registradas del INEGI](https://www.inegi.org.mx/programas/edr/) y la población es la de [CONAPO](https://www.datos.gob.mx/dataset/proyecciones-de-poblacion). Las cuentas se hicieron para esta página.
+
+1. **Las defunciones** se toman de los microdatos de cada año. Cuentan las que tienen como causa básica un tumor maligno, con los códigos C00 a C97 de la CIE-10, en el año en que se registraron y en el municipio donde vivía la persona.
+2. **La población** viene de la reconstrucción y las proyecciones de CONAPO para los municipios, de 1990 a 2040, por sexo y en grupos de cinco años de edad.
+3. **Las defunciones esperadas** resultan de aplicar a la población del municipio las tasas del país por edad y sexo del mismo periodo. La razón entre las registradas y las esperadas se conoce como razón de mortalidad estandarizada, y su intervalo de confianza de 95% es el exacto de la distribución de Poisson.
+4. **La tasa ajustada por edad** usa la población estándar mundial de la OMS para 2000 a 2025, en 18 grupos de edad. Su intervalo es el gamma de Fay y Feuer con la modificación de Tiwari, igual que en la [calculadora de tasas](../calculadora-de-tasas/index.qmd) de este sitio.
+5. **Los periodos** son de cinco años, contados hacia atrás desde 2024, más los últimos diez años juntos.
+6. **Los tipos de cáncer** son 17 grupos de códigos de la CIE-10, que vienen en los archivos de descarga. El cáncer de mama se cuenta solo en mujeres.
+7. **El mapa** usa los límites del Marco Geoestadístico del INEGI de diciembre de 2025, simplificados. Un municipio tiene color cuando el intervalo de su razón no incluye el 1, y los dos colores más fuertes marcan una diferencia de más de 25% con lo esperado.
+
+## Cómo se revisó {#revision}
+
+- **La lectura de los archivos.** Los archivos de 2022, 2023 y 2024 dan exactamente las defunciones totales y las defunciones por tumores malignos que el INEGI publicó para esos años, que en 2024 fueron 819,672 y 95,108. Esta comparación comprueba que los archivos se leyeron bien, pero no es una fuente independiente, porque los comunicados del INEGI salen de los mismos registros.
+- **La base de mortalidad de la OMS.** La OMS cuenta cada defunción en el año en que ocurrió. De 2015 a 2023, sus números para México son iguales a los de las defunciones que se registraron el mismo año en que ocurrieron, en las 270 combinaciones de año, tipo de cáncer y sexo, que suman 766,295 defunciones. Tampoco es una fuente independiente, porque México entrega a la OMS estos mismos registros.
+- **La población.** La tabla de municipios de CONAPO suma lo mismo que la tabla por estado que CONAPO publica aparte, en las 58,752 combinaciones de estado, año, sexo y grupo de edad.
+- **Las cuentas.** En cada tipo de cáncer, sexo y periodo, las defunciones esperadas de todos los municipios suman las defunciones del país. La versión de Python, que parte de los archivos de descarga, da los mismos números que esta página en las 246 combinaciones de tipo de cáncer, sexo y periodo. Además, 400 tasas elegidas al azar se calcularon de nuevo con la calculadora de tasas de este sitio, y los intervalos de las razones con su [calculadora de razones estandarizadas](../sir-calculator/index.qmd).
+- **El año 2025.** Los archivos de 2025 ya son definitivos y se leyeron, pero la página todavía no los usa. En ese año las defunciones registradas por todas las causas bajan 41.6% en Campeche frente a 2024, y más de 12% en otros cinco estados, lo que apunta a registros que faltan y no a un descenso real.
+
+## Lo que hay que saber
+
+- **Una razón baja puede venir de los registros.** En los municipios donde 10% o más de las defunciones tienen una causa mal definida, las defunciones por cáncer registradas de 2015 a 2024 fueron 28% menos que las esperadas. Donde ese porcentaje es menor de 2%, fueron 1% más. Por eso la página da ese porcentaje para cada municipio.
+- **El año es el del registro.** Cerca de 2% de las defunciones por cáncer se registran en un año posterior al de la muerte.
+- **Cuenta el lugar de residencia.** Las personas se cuentan donde vivían, y no donde murieron o se atendieron. Quien cambió su domicilio a una ciudad para tratarse cuenta en la ciudad.
+- **Son muchas comparaciones.** Con un intervalo de 95%, de cada 100 municipios con el mismo riesgo que el país, cerca de 5 aparecerían con más o con menos defunciones que las esperadas solo por azar.
+- **Pocas defunciones.** La tasa ajustada solo se da con 20 defunciones o más. La razón se da siempre, con un intervalo que es muy amplio cuando las defunciones son pocas.
+- **Municipios nuevos.** La población de CONAPO tiene los límites de hoy en todos los años, pero los registros siguen usando la clave anterior por un tiempo. Por eso un municipio nuevo se cuenta junto con el municipio del que salió la mayor parte de su gente hasta que los registros llevan dos años usando su clave, y la página lo dice cuando ocurre.
+- **La población es una estimación.** En municipios pequeños o con mucha migración, la población de CONAPO puede alejarse de la real, y con ella las defunciones esperadas.
+- **Los años de la pandemia.** En 2020 y 2021, muchas personas con cáncer murieron por COVID-19, que quedó como causa básica en su certificado.
+- **No explica por qué.** La comparación toma en cuenta la edad y el sexo. No toma en cuenta el tabaquismo, la pobreza, el acceso al diagnóstico y al tratamiento, ni la calidad de los certificados.
+- **No son las tasas del INEGI.** El INEGI ajusta sus tasas con la estructura de edad de la población mexicana, así que sus valores no coinciden con los de esta página, que usa el estándar de la OMS.
+
+## Puedo adaptarlo a tus datos {#adaptar}
+
+La página trabaja con municipios, 17 tipos de cáncer y periodos fijos. Si tu estudio tiene otras necesidades, puedo adaptarla de las siguientes maneras.
+
+- **Otras áreas.** Jurisdicciones sanitarias, zonas metropolitanas o regiones de un estado.
+- **Otras causas.** Cualquier grupo de códigos de la CIE-10, y no solo el cáncer.
+- **Tus propios casos.** Si tienes un registro de casos o de defunciones, se pueden comparar con lo esperado de la misma manera.
+- **Mapas suavizados.** Tasas que toman en cuenta a los municipios vecinos, para ver patrones donde los números son pequeños.
+
+[Escríbeme](mailto:omar.rosales@cuanschutz.edu?subject=Mortalidad%20por%20c%C3%A1ncer%20en%20los%20municipios%20de%20M%C3%A9xico) con una breve descripción de tu estudio. Por favor, no pongas datos de pacientes en el mensaje.
+
+## Lo mismo en Python {#python}
+
+Usa la versión de Python para elegir tus propios periodos, edades o población estándar. Guarda [mortalidad_por_cancer.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/mortalidad-por-cancer/mortalidad_por_cancer.py) junto a tu programa, con el segundo archivo de descarga. Requiere NumPy, pandas y SciPy, y con los periodos de esta página produce los mismos números.
+
+```python
+from mortalidad_por_cancer import leer, mortalidad
+
+datos = leer("mortalidad-cancer-por-anio.zip")
+
+# Cáncer de mama, de 2015 a 2024
+tabla = mortalidad(datos, grupo="mama", desde=2015, hasta=2024)
+
+# Mortalidad prematura por cáncer de pulmón en hombres, de 30 a 69 años
+tabla = mortalidad(datos, grupo="pulmon", sexo="hombres", desde=2020, hasta=2024, edades=(30, 69))
+```
+
+La tabla tiene una fila para el país, una para cada estado y una para cada municipio. Todo se calcula en tu computadora.
+
+## Datos y créditos {#datos}
+
+- Defunciones. Fuente: INEGI, [Estadísticas de Defunciones Registradas](https://www.inegi.org.mx/programas/edr/), microdatos de 2000 a 2024. Se usan con los [Términos de Libre Uso de la Información del INEGI](https://www.inegi.org.mx/inegi/terminos.html).
+- Población: CONAPO, [Reconstrucción y proyecciones de la población de los municipios de México 1990-2040](https://www.datos.gob.mx/dataset/proyecciones-de-poblacion), con licencia CC BY 4.0.
+- Población estándar: Ahmad OB y colaboradores. *Age standardization of rates: a new WHO standard*. Organización Mundial de la Salud, 2001. Los valores son los del [programa SEER](https://seer.cancer.gov/stdpopulations/).
+- Fay MP, Feuer EJ. [Confidence intervals for directly standardized rates: a method based on the gamma distribution](https://doi.org/10.1002/%28SICI%291097-0258%2819970415%2916:7%3C791::AID-SIM500%3E3.0.CO;2-%23). *Stat Med.* 1997;16(7):791-801.
+- Tiwari RC, Clegg LX, Zou Z. [Efficient interval estimation for age-adjusted cancer rates](https://doi.org/10.1177/0962280206070621). *Stat Methods Med Res.* 2006;15(6):547-569.
+- Defunciones por año de ocurrencia: [base de mortalidad de la OMS](https://platform.who.int/mortality).
+- Límites de los municipios: [Marco Geoestadístico del INEGI](https://www.inegi.org.mx/temas/mg/).
+
+Los números de esta página son una transformación de esos datos. Este es un proyecto independiente, y ni el INEGI ni CONAPO lo hicieron ni lo revisaron.
+
+## Cita esta herramienta {#cite}
+
+Si la herramienta contribuyó a un artículo, un cartel o un proyecto, por favor cítala, porque las citas me permiten mostrar que el trabajo es útil. Cita también al INEGI y a CONAPO como las fuentes de las defunciones y de la población, que aparecen en [Datos y créditos](#datos).
+
+Las defunciones son del INEGI y la población es de CONAPO, y siguen las condiciones de cada uno. Puedes usar, modificar y compartir las tasas, las razones y las defunciones esperadas que se calcularon para esta página con la licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) y el código con la [licencia MIT](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Las dos piden dar crédito.
+
+```{=html}
+<h3>Para tu sección de métodos</h3>
+<p id="methods">Las defunciones por cáncer (CIE-10 C00 a C97) de 2000 a 2024 se tomaron de las Estadísticas de Defunciones Registradas del INEGI, por año de registro y municipio de residencia, y la población de las proyecciones municipales de CONAPO, con la herramienta de mortalidad por cáncer en los municipios de México (Rosales, 2026). Para cada municipio se calcularon las defunciones esperadas con las tasas del país por edad y sexo del mismo periodo, la razón entre las defunciones registradas y las esperadas con su intervalo exacto de Poisson, y la tasa ajustada por edad con la población estándar mundial de la OMS y el intervalo gamma de Fay y Feuer con la modificación de Tiwari. La tasa se omitió con menos de 20 defunciones.</p>
+<p class="links"><button type="button" class="more" id="copy">Copiar este texto</button></p>
+<div class="citing" data-title="Mortalidad por cáncer en los municipios de México" data-path="mortalidad-por-cancer/" data-year="2026" data-key="rosales-mortalidad-por-cancer">
+<div class="chips onwhite" role="group" aria-label="Estilo de la cita"><button type="button" value="first" aria-pressed="true">Vancouver</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Mortalidad por cáncer en los municipios de México [Internet]. 2026. Disponible en: https://omar-rosales.github.io/mortalidad-por-cancer/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copiar</button><button type="button" class="more" data-ris>Archivo para Zotero o EndNote</button></p>
+<h3>Para tus agradecimientos</h3>
+<p class="thanks">Agradecemos a Omar Rosales, MPH, MS, por la herramienta de mortalidad por cáncer en los municipios de México que usamos en este estudio.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copiar</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

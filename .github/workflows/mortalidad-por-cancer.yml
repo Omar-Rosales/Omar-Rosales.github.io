@@ -1,0 +1,70 @@
+# Reads Mexico's registered deaths from INEGI's public files, counts the cancer deaths of every municipality, holds them against the
+# deaths that the country's rates would give, writes the files of the page in Spanish and the files to download, and updates the site.
+# It takes about fifteen minutes. It runs when the model changes, and you can also start it by hand from the Actions tab.
+# It has no schedule: INEGI adds one year a year, and a new year needs a look first. mortalidad-por-cancer/model/LEEME.md says which.
+name: Update the cancer mortality of Mexico's municipalities
+
+on:
+  push:
+    branches: [main]
+    paths: ["mortalidad-por-cancer/model/get.py", "mortalidad-por-cancer/model/build.py", "mortalidad-por-cancer/model/unidades.csv", "mortalidad-por-cancer/model/municipios.csv", "mortalidad-por-cancer/model/poblacion.csv.gz", "mortalidad-por-cancer/model/requirements.txt", ".github/workflows/mortalidad-por-cancer.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: mortalidad-por-cancer
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: mortalidad-por-cancer/model/requirements.txt
+
+      - name: Read the deaths from INEGI and from the WHO
+        run: |
+          pip install --quiet -r mortalidad-por-cancer/model/requirements.txt
+          python mortalidad-por-cancer/model/get.py "$RUNNER_TEMP/defunciones"
+
+      # The build stops if the files do not give the totals that INEGI published, if the WHO's numbers differ, or if a rate that the
+      # rate calculator of this site computes again comes out differently
+      - name: Write the files of the page and the files to download
+        run: |
+          rm -rf mortalidad-por-cancer/data
+          python mortalidad-por-cancer/model/build.py "$RUNNER_TEMP/defunciones" mortalidad-por-cancer/data "$RUNNER_TEMP/descargas"
+
+      # Nothing goes online if the page and the Python version disagree. The test that holds the text of the page against the numbers
+      # is left out here and runs with the site's own tests, because the text is brought up to date by hand.
+      - name: Check it
+        env:
+          SOLO_DATOS: "1"
+        run: |
+          python mortalidad-por-cancer/tests/hacer_casos.py "$RUNNER_TEMP/descargas/mortalidad-cancer-por-anio.zip"
+          node --test mortalidad-por-cancer/tests/*.test.mjs
+
+      - name: Renew the files to download
+        run: |
+          gh release view mortalidad > /dev/null 2>&1 || gh release create mortalidad --target main --title "Mortalidad por cáncer en los municipios de México, 2000 a 2024" --notes-file mortalidad-por-cancer/model/notas.md
+          gh release upload mortalidad "$RUNNER_TEMP"/descargas/*.zip --clobber
+
+      - name: Save it and update the site
+        run: |
+          git add mortalidad-por-cancer/data mortalidad-por-cancer/tests/casos.json
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Update the cancer mortality of Mexico's municipalities through $(node -p 'require("./mortalidad-por-cancer/data/index.json").ultimo')"
+          for k in 1 2 3 4 5; do git pull --quiet --rebase && git push --quiet && break; sleep 5; done
+          gh workflow run publish.yml
