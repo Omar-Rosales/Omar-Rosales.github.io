@@ -1,0 +1,88 @@
+
+==================== INEGI: the lists of places of every year, and the deaths by year of occurrence ====================
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones_base_datos_2025_dbf.zip | 200 application/x-zip-compressed 27200911 | 27,200,911 bytes
+2025: 95,362 cancer deaths, 93,390 of them in the year they were registered
+   2025: CATEMLDE25.dbf (28936, 5) ['cvegeo', 'cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2024/defunciones_base_datos_2024_dbf.zip | 200 application/x-zip-compressed 28238311 | 28,238,311 bytes
+   2024: CATEMLDE24.dbf (28497, 5) ['cvegeo', 'cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2024: 95,108 cancer deaths, 92,945 of them in the year they were registered
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2023/defunciones_base_datos_2023_dbf.zip | 200 application/x-zip-compressed 28755241 | 28,755,241 bytes
+   2023: CATEMLDE23.dbf (28283, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2023: 91,562 cancer deaths, 89,594 of them in the year they were registered
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2022/defunciones_base_datos_2022_dbf.zip | 200 application/x-zip-compressed 25864505 | 25,864,505 bytes
+   2022: CATEMLDE22.dbf (29780, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2022: 89,574 cancer deaths, 87,473 of them in the year they were registered
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2021/defunciones_base_datos_2021_dbf.zip | 200 application/x-zip-compressed 31035888 | 31,035,888 bytes
+   2021: CATEMLDE21.DBF (32923, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2021: 90,123 cancer deaths, 87,979 of them in the year they were registered
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2020/defunciones_base_datos_2020_dbf.zip | 200 application/x-zip-compressed 32344612 | 32,344,612 bytes
+   2020: CATEMLDE20.dbf (30644, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2020: 90,603 cancer deaths, 88,954 of them in the year they were registered
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2015_2019_dbf.zip | 200 application/x-zip-compressed 116617815 | 116,617,815 bytes
+   2015: defunciones_base_datos_2015/CATEMLDE15.dbf (28382, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2015: 79,514 cancer deaths, 78,009 of them in the year they were registered
+   2016: defunciones_base_datos_2016/CATEMLDE16.dbf (27889, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2016: 82,502 cancer deaths, 80,954 of them in the year they were registered
+   2017: defunciones_base_datos_2017/CATEMLDE17.dbf (28926, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2017: 84,142 cancer deaths, 82,492 of them in the year they were registered
+   2018: defunciones_base_datos_2018/CATEMLDE18.dbf (26588, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2018: 85,754 cancer deaths, 84,066 of them in the year they were registered
+   2019: defunciones_base_datos_2019/CATEMLDE19.dbf (27967, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2019: 88,683 cancer deaths, 86,791 of them in the year they were registered
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2010_2014_dbf.zip | 200 application/x-zip-compressed 94456752 | 94,456,752 bytes
+   2010: defunciones_base_datos_2010_dbf/CATEMLDE10.dbf (26267, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2010: 70,240 cancer deaths, 69,073 of them in the year they were registered
+   2011: defunciones_base_datos_2011_dbf/CATEMLDE11.dbf (26458, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2011: 71,350 cancer deaths, 70,032 of them in the year they were registered
+   2012: defunciones_base_datos_2012_dbf/CATEMLDE12.dbf (26584, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2012: 73,240 cancer deaths, 71,834 of them in the year they were registered
+   2013: defunciones_base_datos_2013_dbf/CATEMLDE13.DBF (56099, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2013: 75,240 cancer deaths, 73,716 of them in the year they were registered
+   2014: defunciones_base_datos_2014_dbf/CATEMLDE14.dbf (27470, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2014: 77,091 cancer deaths, 75,653 of them in the year they were registered
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2005_2009_dbf.zip | 200 application/x-zip-compressed 72856934 | 72,856,934 bytes
+   2008: defunciones_base_datos_2008_dbf/CATEMLDE08.dbf (24973, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2008: 67,048 cancer deaths, 65,812 of them in the year they were registered
+   2009: defunciones_base_datos_2009_dbf/CATEMLDE09.dbf (26044, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2009: 68,454 cancer deaths, 67,190 of them in the year they were registered
+   2005: defunciones_base_datos_2005_dbf/CATEMLDE05.DBF (23367, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2005: 63,128 cancer deaths, 61,992 of them in the year they were registered
+   2006: defunciones_base_datos_2006_dbf/CATEMLDE06.DBF (23237, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2006: 63,888 cancer deaths, 62,629 of them in the year they were registered
+   2007: defunciones_base_datos_2007_dbf/CATEMLDE07.dbf (24165, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2007: 65,112 cancer deaths, 63,908 of them in the year they were registered
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2000_2004_dbf.zip | 200 application/x-zip-compressed 60459601 | 60,459,601 bytes
+   2003: defunciones_base_datos_2003_dbf/CATEMLDE03.dbf (22663, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2003: 60,046 cancer deaths, 58,950 of them in the year they were registered
+   2004: defunciones_base_datos_2004_dbf/CATEMLDE04.DBF (22881, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+2004: 61,248 cancer deaths, 60,202 of them in the year they were registered
+2000: 54,996 cancer deaths, 54,088 of them in the year they were registered
+2001: 56,201 cancer deaths, 55,101 of them in the year they were registered
+   2002: defunciones_base_datos_2002_dbf/CATEMLDE02.dbf (22497, 5) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc', 'bann']
+2002: 58,599 cancer deaths, 57,485 of them in the year they were registered
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_1995_1999_dbf.zip | 200 application/x-zip-compressed 45943611 | 45,943,611 bytes
+1998: 52,670 cancer deaths, 51,798 of them in the year they were registered
+1999: 53,662 cancer deaths, 52,820 of them in the year they were registered
+
+==================== CONAPO: the population by state, from its own server ====================
+https://conapo.segob.gob.mx/work/models/CONAPO/pry23/DB/ConDem50a19_ProyPob20a70.zip | 200 application/zip 80454093 80,454,093
+ConDem50a19_ProyPob20a70/0_Pob_Mitad_1950_2070.xlsx (737660, 7) ['RENGLON', 'AÑO', 'ENTIDAD', 'CVE_GEO', 'EDAD', 'SEXO', 'POBLACION']
+  RENGLON   AÑO             ENTIDAD CVE_GEO EDAD     SEXO POBLACION
+0       1  1950  República Mexicana       0    0  Hombres    580871
+1       2  1950  República Mexicana       0    0  Mujeres    568159
+2       3  1950  República Mexicana       0    1  Hombres    525478
+saved (3366, 21) | whole numbers: True
+the country by year: {1990: 84502988, 1991: 86127477, 1992: 87753131, 1993: 89364560, 1994: 90953505, 1995: 92506744, 1996: 94005638, 1997: 95438019, 1998: 96799183, 1999: 98085415, 2000: 99368858, 2001: 100739263, 2002: 102167274, 2003: 103587899, 2004: 104970581, 2005: 106370948, 2006: 107885646, 2007: 109538665, 2008: 111275915, 2009: 113030218, 2010: 114756059, 2011: 116446180, 2012: 118060514, 2013: 119597654, 2014: 121048604, 2015: 122368490, 2016: 123587407, 2017: 124777172, 2018: 125995825, 2019: 127215666, 2020: 128209170, 2021: 128982939, 2022: 129960600, 2023: 131135337, 2024: 132274416, 2025: 133367428, 2026: 134407258, 2027: 135391662, 2028: 136321595, 2029: 137200808, 2030: 138033990, 2031: 138825843, 2032: 139580548, 2033: 140301983, 2034: 140993393, 2035: 141656637, 2036: 142291504, 2037: 142895488, 2038: 143464237, 2039: 143992746, 2040: 144476530}
+
+done
