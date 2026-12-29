@@ -3,7 +3,8 @@
 It writes four small tables into the folder:
   muertes.csv.gz   cancer deaths (ICD-10 C00 to C97) by year of registration, state and municipality of residence, sex, age group
                    and three-character cause. mismo is 1 when the death occurred in the year in which it was registered.
-  todas.csv.gz     all deaths by year and municipality of residence, to see when the records start to use a new municipal code
+  todas.csv.gz     all deaths by year and municipality of residence, and how many of them have an ill-defined cause (ICD-10 R00 to
+                   R99). Where many causes are ill-defined, cancer deaths are missing from the counts.
   leidos.json      what was read for every year: the address, the size, the rows and the cancer deaths
   oms.csv.gz       Mexico's cancer deaths in the WHO Mortality Database by year, cause and sex, which build.py holds against INEGI's
 
@@ -86,8 +87,9 @@ def one_year(y, raw):
     same = (pd.to_numeric(d.anio_ocur, errors="coerce") == y).astype(int)
     c = pd.DataFrame({"anio": y, "ent": ent, "mun": mun, "sexo": d.sexo, "edad": age, "causa": cause.str[:3], "mismo": same})[cancer]
     c = c.value_counts().rename("n").reset_index().sort_values(["ent", "mun", "sexo", "edad", "causa", "mismo"], ignore_index=True)
-    every = pd.DataFrame({"anio": y, "ent": ent, "mun": mun}).value_counts().rename("n").reset_index().sort_values(["ent", "mun"], ignore_index=True)
-    return c, every, {"filas": int(len(d)), "cancer": int(cancer.sum())}
+    vague = cause.str.match(r"R\d\d")
+    every = pd.DataFrame({"anio": y, "ent": ent, "mun": mun, "mal": vague.astype(int)}).groupby(["anio", "ent", "mun"], as_index=False).agg(n=("mal", "size"), mal=("mal", "sum"))
+    return c, every.sort_values(["ent", "mun"], ignore_index=True), {"filas": int(len(d)), "cancer": int(cancer.sum()), "mal_definidas": int(vague.sum())}
 
 
 def inegi(out):
@@ -101,7 +103,7 @@ def inegi(out):
             c, e, note = one_year(y, z.read(i))
             cancer.append(c), every.append(e)
             read[y] = {"direccion": INEGI + f, "bytes": len(raw), "archivo": i.filename, **note}
-            print(f"{y}: {note['filas']:,} defunciones, {note['cancer']:,} por cáncer", flush=True)
+            print(f"{y}: {note['filas']:,} defunciones, {note['cancer']:,} por cáncer, {note['mal_definidas']:,} con causa mal definida", flush=True)
         del raw
         time.sleep(2)
     assert sorted(read) == list(range(PRIMERO, ULTIMO + 1)), sorted(read)
