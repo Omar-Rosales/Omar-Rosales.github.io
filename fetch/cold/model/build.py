@@ -117,10 +117,14 @@ def find_airports():
 def one_winter(winter, airports=False):
     """County low and high of every day of a winter, in tenths of °F
 
-    NOAA's day ends in the morning of its date, as it does for the volunteers who read most of the thermometers. So the
-    low of January 5 in its files is nearly always the morning of January 5, and it stays. The high of January 5 is
-    nearly always the afternoon of January 4, so each high is moved to the day before. The high of March 31 comes
-    from the file of April.
+    NOAA's day ends in the morning of its date, as it does for the volunteers who read most of the thermometers. A
+    calendar day therefore lies across two of NOAA's days: its first hours are in the file of its own date, and the rest
+    of it is in the file of the next date.
+
+    The high of January 5 is nearly always reached in the afternoon, which NOAA files under January 6. So each high is
+    moved to the day before. The low of January 5 can be the cold of its morning, which is filed under January 5, or the
+    cold of its evening, which is filed under January 6. So the low is the average of the two files. At 183 airports
+    this came closest to the lows of the calendar day (check.py). The numbers for March 31 need the file of April 1.
     """
     began = time.time()
     squares, share, points = load_places(airports)
@@ -134,20 +138,21 @@ def one_winter(winter, airports=False):
         if min(len(got["tmin"]), len(got["tmax"])) < pd.Period(f"{y}-{m}").days_in_month:
             break
     else:
-        april = month(winter, 4, rows, cols, ("tmax",), days=1)
+        april = month(winter, 4, rows, cols, ("tmin", "tmax"), days=1)
         if april is not None:
-            highs.append(april["tmax"])
+            lows.append(april["tmin"]); highs.append(april["tmax"])
     if not lows:
         return f"{name(winter)}: nothing yet"
-    low, high = np.concatenate(lows), np.concatenate(highs)[1:]
-    n = min(len(low), len(high), length(winter))
+    filed_low, filed_high = np.concatenate(lows), np.concatenate(highs)
+    n = min(len(filed_low) - 1, len(filed_high) - 1, length(winter))      # a day needs the file of the day after it
     if n < 1:
         return f"{name(winter)}: nothing yet"
-    low, high = low[:n], high[:n]
+    low, high = (filed_low[:n] + filed_low[1:n + 1]) / 2, filed_high[1:n + 1]
     own, tenths = len(squares), lambda a: np.rint(a * 10).astype("i2")
     out = {k: tenths((share @ v[:, :own].T).T) for k, v in (("low", low), ("high", high))}
     if airports:
-        out |= {"point_low": tenths(low[:, own:]), "point_high": tenths(high[:, own:])}
+        # For the check, the lows as NOAA files them are kept beside the ones that the tool uses
+        out |= {"point_low": tenths(low[:, own:]), "point_high": tenths(high[:, own:]), "point_filed_low": tenths(filed_low[:n, own:])}
     (WORK / "winters").mkdir(parents=True, exist_ok=True)
     np.savez_compressed(WORK / "winters" / f"{winter}.npz", **out)
     return f"{name(winter)}: {n} days, {time.time() - began:.0f} s"

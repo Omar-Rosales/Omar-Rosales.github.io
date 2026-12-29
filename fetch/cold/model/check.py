@@ -42,22 +42,22 @@ def fetch(first, last):
 
 
 def gather():
-    """The grid at the airports for every winter that build.py kept them for: {winter: (low, high)} in °F, days x airports"""
+    """The grid at the airports for every winter that build.py kept them for: {winter: (low, high, low as NOAA files it)} in °F, days x airports"""
     out = {}
     for path in sorted((WORK / "winters").glob("*.npz")):
         z = np.load(path)
         if "point_low" in z:
-            out[int(path.stem)] = z["point_low"] / 10, z["point_high"] / 10
+            out[int(path.stem)] = z["point_low"] / 10, z["point_high"] / 10, z["point_filed_low"] / 10
     return out
 
 
 def long_table(points, stations):
     """One row for each airport and day: the low and the high of the grid, with the day that they stand for"""
     parts = []
-    for winter, (low, high) in points.items():
+    for winter, (low, high, filed) in points.items():
         days = pd.date_range(str(first_day(winter)), periods=len(low))
         parts.append(pd.DataFrame({"station": np.tile(stations, len(days)), "day": np.repeat(days, len(stations)), "winter": winter,
-                                   "grid_low": low.ravel(), "grid_high": high.ravel()}))
+                                   "grid_low": low.ravel(), "grid_high": high.ravel(), "filed_low": filed.ravel()}))
     return pd.concat(parts, ignore_index=True)
 
 

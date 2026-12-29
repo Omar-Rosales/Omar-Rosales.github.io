@@ -41,24 +41,22 @@ for state in ("CO", "IL"):
     print(state, t.shape, list(t.columns)); print(t.head(3).to_string()); print(t.groupby("station").size().to_string())
 PY
 else
-  python check.py fetch 1952 2026 > ../../../look/airports.txt 2>&1 &
-  asking=$!
+  # The airport records are kept from the run before, so the archive is not asked twice
   python build.py 1952 2027 airports 2>&1 | tee ../../../look/build.txt
   python finish.py 2>&1 | tee -a ../../../look/build.txt
-  wait $asking || echo "The airport records did not all arrive" | tee -a ../../../look/build.txt
-  tail -3 ../../../look/airports.txt
   python - <<'PY'
-import numpy as np, pandas as pd
+import numpy as np
 from check import gather
 from build import WORK
 points = gather()
-np.savez_compressed(WORK / "points.npz", **{f"{k}_{w}": np.rint(v * 10).astype("i2") for w, (low, high) in points.items() for k, v in (("low", low), ("high", high))})
+np.savez_compressed(WORK / "points.npz", **{f"{k}_{w}": np.rint(v * 10).astype("i2") for w, three in points.items() for k, v in zip(("low", "high", "filed"), three)})
 print(len(points), "winters with the squares at the airports")
 PY
   cd ../../..
+  mkdir -p keep && cp out/check/airport-days.csv.gz keep/ && cp out/check/points.npz keep/points-as-filed.npz
   rm -rf out && mkdir -p out/check && cp -r site/cold-waves/data out/data
   cp "$COLD_WORK/airports.csv" "$COLD_WORK/points.npz" out/check/
-  cp "$COLD_WORK/airport-days.csv.gz" out/check/ || true
+  mv keep/airport-days.csv.gz keep/points-as-filed.npz out/check/ && rmdir keep
   du -sh out/data out/data/* out/check/* | tee -a look/build.txt
   cd site/cold-waves/model
 fi
