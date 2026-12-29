@@ -1,0 +1,689 @@
+
+===== Provider of Services file of 2011-12
+   2011-12: 125,364,015 bytes, 138,586 rows, 500 columns, kinds of providers {'01': 12056, '02': 14124, '03': 4294, '04': 2027, '05': 22895, '06': 461, '07': 1414, '08': 6562, '09': 7605, '10': 17368, '11': 10781, '12': 8613, '14': 1572, '15': 6955, '16': 4807, '17': 74, '18': 9442, '19': 1875, '21': 5661}
+   dialysis facilities: 7,605
+   end codes: {'00': 5755, '01': 1139, '07': 452, '04': 181, '03': 31, '05': 29, '06': 10, '02': 6, '08': 2}
+   first certified: missing 0 | earliest 1976-08-31 00:00:00 | latest 2011-12-21 00:00:00 | ended with a date 1850 | earliest end 1982-11-01 00:00:00 | latest end 2011-10-07 00:00:00
+   ended by decade: {1980.0: 166, 1990.0: 592, 2000.0: 935, 2010.0: 157}
+   active (code 00): 5755 | active with an end date 0 | ended without a date 0
+   open on December 31 by the two dates: {1975: 0, 1978: 854, 1981: 1136, 1984: 1386, 1987: 1718, 1990: 2090, 1993: 2506, 1996: 3130, 1999: 3806, 2002: 4333, 2005: 4753, 2008: 5299, 2011: 5755, 2014: 5755, 2017: 5755, 2020: 5755, 2023: 5755, 2026: 5755}
+   PRVDR_CTGRY_SBTYP_CD: {'01': 7605}
+   ACUTE_RNL_DLYS_SRVC_CD: {'': 7605}
+   GNRL_CNTL_TYPE_CD: {'01': 5672, '02': 1698, '03': 228, '13': 7}
+   columns that are filled: 159 ['PRVDR_CTGRY_SBTYP_CD', 'PRVDR_CTGRY_CD', 'CHOW_CNT', 'CHOW_DT', 'CITY_NAME', 'ACPTBL_POC_SW', 'CMPLNC_STUS_CD', 'SSA_CNTY_CD', 'CROSS_REF_PROVIDER_NUMBER', 'CRTFCTN_DT', 'ELGBLTY_SW', 'FAC_NAME', 'INTRMDRY_CARR_CD', 'MDCD_VNDR_NUM', 'ORGNL_PRTCPTN_DT', 'CHOW_PRIOR_DT', 'INTRMDRY_CARR_PRIOR_CD', 'PRVDR_NUM', 'REC_STUS_CD', 'RGN_CD', 'SKLTN_REC_SW', 'STATE_CD', 'SSA_STATE_CD', 'STATE_RGN_CD', 'ST_ADR', 'PHNE_NUM', 'PGM_TRMNTN_CD', 'TRMNTN_EXPRTN_DT', 'SRVY_PRPSE_CD', 'GNRL_CNTL_TYPE_CD', 'ZIP_CD', 'FIPS_STATE_CD', 'FIPS_CNTY_CD', 'CBSA_URBN_RRL_IND', 'BRNCH_OPRTN_SW', 'CHOW_SW', 'RN_24_HR_WVR_SW', 'RN_7_DAY_WVR_SW', 'BED_PER_ROOM_WVR_SW', 'LSC_WVR_SW', 'ROOM_SIZE_WVR_SW', 'SCOPE_OF_SRVC_WVR_SW', 'TCHNCL_PRSNEL_WVR_SW', 'SRVY_EVER_ACRDTD_SW', 'SRVY_EVER_NACRDTD_SW', 'SRVY_EVER_SB_SW', 'DIETN_CNT', 'ESRD_NTWRK_NUM', 'EXPRMT_RSRCH_CNDCTD_SW', 'FED_PGM_SPRT_SW', 'FED_FUNDD_FQHC_SW', 'FY_END_MO_DAY_CD', 'FQHC_APRVD_RHC_SW', 'HHA_QLFYD_OPT_SPCH_SW', 'MDCR_HOSPC_SW', 'HOSP_BSD_SW', 'MEET_1861_SW', 'MLT_FAC_ORG_NAME', 'MLT_OWND_FAC_ORG_SW', 'ORGNZ_FMLY_MBR_GRP_SW', 'ORGNZ_RSDNT_GRP_SW', 'PRSNEL_OTHR_CNT', 'MDCR_PRTCPTN_OP_PT_SPCH_SW', 'PHYSN_EXT_SRVC_OFSITE_RSDNT_SW', 'PHYSN_EXT_SRVC_ONST_NRSDNT_SW', 'PHYSN_EXT_SRVC_ONST_RSDNT_SW', 'PGM_PRTCPTN_CD', 'PRVDR_BSD_FAC_SW', 'PSYCH_UNIT_BED_CNT', 'PSYCH_UNIT_SW', 'OVRRD_BED_CNT_SW', 'OVRRD_STFG_SW', 'OVRRD_NRS_BED_SW', 'RN_CNT', 'REHAB_UNIT_BED_CNT', 'REHAB_UNIT_SW', 'RELATED_PROVIDER_NUMBER', 'RSDNT_PGM_ADA_APRVD_SW', 'RSDNT_PGM_AMA_APRVD_SW', 'RSDNT_PGM_AOA_APRVD_SW', 'RSDNT_PGM_OTHR_APRVD_SW', 'ACTVTY_OFSITE_RSDNT_SW', 'ACTVTY_ONST_NRSDNT_SW', 'ACTVTY_ONST_RSDNT_SW', 'BLOOD_SRVC_OFSITE_RSDNT_SW', 'BLOOD_SRVC_ONST_NRSDNT_SW', 'BLOOD_SRVC_ONST_RSDNT_SW', 'CL_SRVC_OFSITE_RSDNT_SW', 'CL_SRVC_ONST_NRSDNT_SW', 'CL_SRVC_ONST_RSDNT_SW', 'DNTL_SRVC_ONST_NRSDNT_SW', 'DNTL_SRVC_OFSITE_RSDNT_SW', 'DNTL_SRVC_ONST_RSDNT_SW', 'DTRY_ONST_NRSDNT_SW', 'DTRY_OFSITE_RSDNT_SW', 'DTRY_ONST_RSDNT_SW', 'HSEKPNG_SRVC_ONST_NRSDNT_SW', 'HSEKPNG_SRVC_OFSITE_RSDNT_SW', 'HSEKPNG_SRVC_ONST_RSDNT_SW', 'MENTL_HLTH_OFSITE_RSDNT_SW', 'MENTL_HLTH_ONST_RSDNT_SW', 'MENTL_HLTH_ONST_NRSDNT_SW', 'NRSNG_SRVC_ONST_NRSDNT_SW', 'NRSNG_SRVC_OFSITE_RSDNT_SW', 'NRSNG_SRVC_ONST_RSDNT_SW', 'OT_SRVC_ONST_NRSDNT_SW', 'OT_SRVC_OFSITE_RSDNT_SW', 'OT_SRVC_ONST_RSDNT_SW', 'ACTVTY_OTHR_OFSITE_RSDNT_SW', 'ACTVTY_OTHR_ONST_NRSDNT_SW', 'ACTVTY_OTHR_ONST_RSDNT_SW', 'SCL_SRVC_OTHR_OFSITE_RSDNT_SW', 'SCL_SRVC_OTHR_ONST_NRSDNT_SW', 'SCL_SRVC_OTHR_ONST_RSDNT_SW', 'PHRMCY_SRVC_OFSITE_RSDNT_SW', 'PHRMCY_SRVC_ONST_NRSDNT_SW', 'PHRMCY_SRVC_ONST_RSDNT_SW', 'PT_OFSITE_RSDNT_SW', 'PT_ONST_NRSDNT_SW', 'PT_ONST_RSDNT_SW', 'PHYSN_SRVC_OFSITE_RSDNT_SW', 'PHYSN_SRVC_ONST_NRSDNT_SW', 'PHYSN_SRVC_ONST_RSDNT_SW', 'PDTRY_SRVC_OFSITE_RSDNT_SW', 'PDTRY_SRVC_ONST_NRSDNT_SW', 'PDTRY_SRVC_ONST_RSDNT_SW', 'SCL_WORK_SRVC_OFSITE_RSDNT_SW', 'SCL_WORK_SRVC_ONST_NRSDNT_SW', 'SCL_WORK_SRVC_ONST_RSDNT_SW', 'SPCH_PTHLGY_OFSITE_RSDNT_SW', 'SPCH_PTHLGY_ONST_NRSDNT_SW', 'SPCH_PTHLGY_ONST_RSDNT_SW', 'THRPTC_RCRTNL_OFSITE_RSDNT_SW', 'THRPTC_RCRTNL_ONST_NRSDNT_SW', 'THRPTC_RCRTNL_ONST_RSDNT_SW', 'VCTNL_SRVC_OFSITE_RSDNT_SW', 'VCTNL_SRVC_ONST_NRSDNT_SW', 'VCTNL_SRVC_ONST_RSDNT_SW', 'DGNSTC_XRAY_OFSITE_RSDNT_SW', 'DGNSTC_XRAY_ONST_NRSDNT_SW', 'DGNSTC_XRAY_ONST_RSDNT_SW', 'SCL_WORKR_CNT', 'THORC_SRGRY_SW', 'URLGY_SRGRY_SW', 'CRDVSCLR_SRGRY_SW', 'FT_SRGRY_SW', 'NRLGCL_SRGRY_SW', 'OB_GYN_SRGRY_SW', 'OPTHMLGY_SRGRY_SW', 'ORAL_SRGRY_SW', 'ORTHPDC_SRGRY_SW', 'OTLRYNGLGY_SRGRY_SW', 'PLSTC_SRGRY_SW', 'GNRL_SRGRY_SW', 'HMDLYS_STN_ESRD_CNT', 'DLYS_STN_CNT', 'SBUNIT_OPRTN_SW', 'SBUNIT_SW', 'SB_SW']
+
+===== Provider of Services file of 2015-12
+   2015-12: 100,611,981 bytes, 138,803 rows, 470 columns, kinds of providers {'01': 12375, '02': 14666, '03': 4258, '04': 2080, '05': 24913, '06': 521, '07': 1508, '08': 6880, '09': 8662, '10': 17512, '11': 11027, '12': 9534, '14': 1594, '15': 7668, '16': 5833, '17': 74, '19': 1894, '21': 7804}
+   dialysis facilities: 8,662
+   end codes: {'00': 6546, '01': 1306, '07': 531, '04': 185, '05': 39, '03': 36, '06': 10, '02': 7, '08': 2}
+   first certified: missing 0 | earliest 1976-08-31 00:00:00 | latest 2015-12-21 00:00:00 | ended with a date 2116 | earliest end 1982-11-01 00:00:00 | latest end 2015-10-30 00:00:00
+   ended by decade: {1980.0: 165, 1990.0: 594, 2000.0: 955, 2010.0: 402}
+   active (code 00): 6546 | active with an end date 0 | ended without a date 0
+   open on December 31 by the two dates: {1975: 0, 1978: 854, 1981: 1136, 1984: 1386, 1987: 1718, 1990: 2091, 1993: 2507, 1996: 3130, 1999: 3805, 2002: 4332, 2005: 4750, 2008: 5287, 2011: 5744, 2014: 6378, 2017: 6546, 2020: 6546, 2023: 6546, 2026: 6546}
+   PRVDR_CTGRY_SBTYP_CD: {'01': 8662}
+   HMDLYS_SRVC_SW: {'Y': 8101, 'N': 561}
+   PRTNL_DLYS_SRVC_SW: {'N': 7504, 'Y': 1158}
+   ACUTE_RNL_DLYS_SRVC_CD: {'': 8662}
+   GNRL_CNTL_TYPE_CD: {'01': 6726, '02': 1729, '03': 204, '13': 3}
+   columns that are filled: 55 ['PRVDR_CTGRY_SBTYP_CD', 'PRVDR_CTGRY_CD', 'CHOW_CNT', 'CHOW_DT', 'CITY_NAME', 'ACPTBL_POC_SW', 'CMPLNC_STUS_CD', 'SSA_CNTY_CD', 'CROSS_REF_PROVIDER_NUMBER', 'CRTFCTN_DT', 'ELGBLTY_SW', 'FAC_NAME', 'INTRMDRY_CARR_CD', 'MDCD_VNDR_NUM', 'ORGNL_PRTCPTN_DT', 'CHOW_PRIOR_DT', 'INTRMDRY_CARR_PRIOR_CD', 'PRVDR_NUM', 'RGN_CD', 'SKLTN_REC_SW', 'STATE_CD', 'SSA_STATE_CD', 'STATE_RGN_CD', 'ST_ADR', 'PHNE_NUM', 'PGM_TRMNTN_CD', 'TRMNTN_EXPRTN_DT', 'CRTFCTN_ACTN_TYPE_CD', 'GNRL_CNTL_TYPE_CD', 'ZIP_CD', 'FIPS_STATE_CD', 'FIPS_CNTY_CD', 'CBSA_URBN_RRL_IND', 'CBSA_CD', 'ESRD_NTWRK_NUM', 'FY_END_MO_DAY_CD', 'HOME_TRNG_SPRT_ONLY_SRVC_SW', 'INCNTR_NCTRNL_SRVC_SW', 'MLT_FAC_ORG_NAME', 'MLT_OWND_FAC_ORG_SW', 'PSYCH_UNIT_BED_CNT', 'REHAB_UNIT_BED_CNT', 'RELATED_PROVIDER_NUMBER', 'SP_HOME_TRNG_SPRT_HD_SW', 'HMDLYS_SRVC_SW', 'SP_HOME_TRNG_SPRT_PD_SW', 'PRTNL_DLYS_SRVC_SW', 'PRSNEL_OTHR_CNT', 'DIETN_CNT', 'LPN_CNT', 'RN_CNT', 'SCL_WORKR_CNT', 'TCHNCL_STF_NUM', 'TCHNCN_CNT', 'DLYS_STN_CNT']
+
+===== Provider of Services file of 2019-12
+   2019-12: 106,699,918 bytes, 149,206 rows, 473 columns, kinds of providers {'01': 12656, '02': 15060, '03': 4323, '04': 2107, '05': 26110, '06': 577, '07': 1589, '08': 7207, '09': 10012, '10': 17606, '11': 11301, '12': 10687, '14': 1604, '15': 8585, '16': 7110, '17': 75, '19': 1920, '21': 10677}
+   dialysis facilities: 10,012
+   end codes: {'00': 7594, '01': 1514, '07': 599, '04': 196, '03': 50, '05': 39, '06': 11, '02': 7, '08': 2}
+   first certified: missing 0 | earliest 1976-08-31 00:00:00 | latest 2019-12-02 00:00:00 | ended with a date 2418 | earliest end 1982-11-01 00:00:00 | latest end 2019-12-14 00:00:00
+   ended by decade: {1980.0: 165, 1990.0: 594, 2000.0: 957, 2010.0: 702}
+   active (code 00): 7594 | active with an end date 0 | ended without a date 0
+   open on December 31 by the two dates: {1975: 0, 1978: 853, 1981: 1135, 1984: 1385, 1987: 1717, 1990: 2089, 1993: 2505, 1996: 3129, 1999: 3806, 2002: 4334, 2005: 4751, 2008: 5288, 2011: 5741, 2014: 6361, 2017: 7054, 2020: 7594, 2023: 7594, 2026: 7594}
+   PRVDR_CTGRY_SBTYP_CD: {'01': 10012}
+   HMDLYS_SRVC_SW: {'Y': 9265, 'N': 747}
+   PRTNL_DLYS_SRVC_SW: {'N': 9158, 'Y': 854}
+   ACUTE_RNL_DLYS_SRVC_CD: {'': 10012}
+   GNRL_CNTL_TYPE_CD: {'01': 8007, '02': 1697, '03': 307, '13': 1}
+   columns that are filled: 54 ['PRVDR_CTGRY_SBTYP_CD', 'PRVDR_CTGRY_CD', 'CHOW_CNT', 'CHOW_DT', 'CITY_NAME', 'ACPTBL_POC_SW', 'CMPLNC_STUS_CD', 'SSA_CNTY_CD', 'CROSS_REF_PROVIDER_NUMBER', 'CRTFCTN_DT', 'ELGBLTY_SW', 'FAC_NAME', 'INTRMDRY_CARR_CD', 'MDCD_VNDR_NUM', 'ORGNL_PRTCPTN_DT', 'CHOW_PRIOR_DT', 'INTRMDRY_CARR_PRIOR_CD', 'PRVDR_NUM', 'RGN_CD', 'SKLTN_REC_SW', 'STATE_CD', 'SSA_STATE_CD', 'STATE_RGN_CD', 'ST_ADR', 'PHNE_NUM', 'PGM_TRMNTN_CD', 'TRMNTN_EXPRTN_DT', 'CRTFCTN_ACTN_TYPE_CD', 'GNRL_CNTL_TYPE_CD', 'ZIP_CD', 'FIPS_STATE_CD', 'FIPS_CNTY_CD', 'CBSA_URBN_RRL_IND', 'CBSA_CD', 'ACRDTN_TYPE_CD', 'ESRD_NTWRK_NUM', 'FY_END_MO_DAY_CD', 'HOME_TRNG_SPRT_ONLY_SRVC_SW', 'INCNTR_NCTRNL_SRVC_SW', 'MLT_FAC_ORG_NAME', 'MLT_OWND_FAC_ORG_SW', 'RELATED_PROVIDER_NUMBER', 'SP_HOME_TRNG_SPRT_HD_SW', 'HMDLYS_SRVC_SW', 'SP_HOME_TRNG_SPRT_PD_SW', 'PRTNL_DLYS_SRVC_SW', 'PRSNEL_OTHR_CNT', 'DIETN_CNT', 'LPN_CNT', 'RN_CNT', 'SCL_WORKR_CNT', 'TCHNCL_STF_NUM', 'TCHNCN_CNT', 'DLYS_STN_CNT']
+                                                         581                           582
+PRVDR_CTGRY_SBTYP_CD                                      01                            01
+PRVDR_CTGRY_CD                                            09                            09
+CHOW_CNT                                                   0                             0
+CHOW_DT                                                                                   
+CITY_NAME                                         BIRMINGHAM                    HUNTSVILLE
+ACPTBL_POC_SW                                              Y                             N
+CMPLNC_STUS_CD                                             A                             B
+SSA_CNTY_CD                                              360                           440
+CROSS_REF_PROVIDER_NUMBER                             012589                              
+CRTFCTN_DT                                          19950427                      19840627
+ELGBLTY_SW                                                 Y                             Y
+FAC_NAME                     UNIVERSITY OF ALABAMA HOSP ESRD  HUNTSVILLE GENERAL HOSP ESRD
+INTRMDRY_CARR_CD                                       00010                         00010
+MDCD_VNDR_NUM                                                                             
+ORGNL_PRTCPTN_DT                                    19760901                      19760901
+CHOW_PRIOR_DT                                                                             
+INTRMDRY_CARR_PRIOR_CD                                                                    
+PRVDR_NUM                                             012300                        012301
+RGN_CD                                                    04                            04
+SKLTN_REC_SW                                               N                             N
+STATE_CD                                                  AL                            AL
+SSA_STATE_CD                                              01                            01
+STATE_RGN_CD                                             001                           001
+ST_ADR                                 619 SOUTH 19TH STREET                 101 SIVLEY RD
+PHNE_NUM                                          2059344444                    2055338020
+PGM_TRMNTN_CD                                             01                            01
+TRMNTN_EXPRTN_DT                                    19980731                      19850820
+CRTFCTN_ACTN_TYPE_CD                                       2                             2
+GNRL_CNTL_TYPE_CD                                         03                            03
+ZIP_CD                                                 35233                         35801
+FIPS_STATE_CD                                             01                            01
+FIPS_CNTY_CD                                             073                           089
+CBSA_URBN_RRL_IND                                          U                             U
+CBSA_CD                                                13820                         26620
+ACRDTN_TYPE_CD                                             0                             0
+ESRD_NTWRK_NUM                                            08                            08
+FY_END_MO_DAY_CD                                        0930                          0630
+HOME_TRNG_SPRT_ONLY_SRVC_SW                                N                             N
+INCNTR_NCTRNL_SRVC_SW                                      N                             N
+MLT_FAC_ORG_NAME                                                                          
+MLT_OWND_FAC_ORG_SW                                        N                             N
+RELATED_PROVIDER_NUMBER                               010033                        010039
+SP_HOME_TRNG_SPRT_HD_SW                                    N                             N
+HMDLYS_SRVC_SW                                             Y                             Y
+SP_HOME_TRNG_SPRT_PD_SW                                    N                             N
+PRTNL_DLYS_SRVC_SW                                         Y                             Y
+PRSNEL_OTHR_CNT                                            0                             0
+DIETN_CNT                                                  0                             0
+LPN_CNT                                                    0                             0
+RN_CNT                                                     0                             0
+SCL_WORKR_CNT                                              0                             0
+TCHNCL_STF_NUM                                                                            
+TCHNCN_CNT                                                 0                             0
+DLYS_STN_CNT                                               3                          
+
+===== Provider of Services file of 2022-12
+   2022-12: 112,543,496 bytes, 157,649 rows, 473 columns, kinds of providers {'01': 13204, '02': 15277, '03': 4301, '04': 2108, '05': 26838, '06': 641, '07': 1662, '08': 7418, '09': 10604, '10': 17636, '11': 11401, '12': 11855, '14': 1610, '15': 9129, '16': 9227, '17': 75, '19': 1939, '21': 12724}
+   dialysis facilities: 10,604
+   end codes: {'00': 7815, '01': 1851, '07': 627, '04': 196, '03': 52, '05': 42, '06': 11, '02': 8, '08': 2}
+   first certified: missing 0 | earliest 1976-08-31 00:00:00 | latest 2022-11-02 00:00:00 | ended with a date 2789 | earliest end 1982-11-01 00:00:00 | latest end 2022-12-21 00:00:00
+   ended by decade: {1980.0: 165, 1990.0: 594, 2000.0: 958, 2010.0: 760, 2020.0: 312}
+   active (code 00): 7815 | active with an end date 0 | ended without a date 0
+   open on December 31 by the two dates: {1975: 0, 1978: 853, 1981: 1135, 1984: 1385, 1987: 1717, 1990: 2089, 1993: 2505, 1996: 3129, 1999: 3806, 2002: 4334, 2005: 4751, 2008: 5288, 2011: 5739, 2014: 6359, 2017: 7053, 2020: 7773, 2023: 7815, 2026: 7815}
+   PRVDR_CTGRY_SBTYP_CD: {'01': 10604}
+   HMDLYS_SRVC_SW: {'Y': 9722, 'N': 881, '': 1}
+   PRTNL_DLYS_SRVC_SW: {'N': 9648, 'Y': 955, '': 1}
+   ACUTE_RNL_DLYS_SRVC_CD: {'': 10604}
+   GNRL_CNTL_TYPE_CD: {'01': 8605, '02': 1702, '03': 296, '13': 1}
+   columns that are filled: 54 ['PRVDR_CTGRY_SBTYP_CD', 'PRVDR_CTGRY_CD', 'CHOW_CNT', 'CHOW_DT', 'CITY_NAME', 'ACPTBL_POC_SW', 'CMPLNC_STUS_CD', 'SSA_CNTY_CD', 'CROSS_REF_PROVIDER_NUMBER', 'CRTFCTN_DT', 'ELGBLTY_SW', 'FAC_NAME', 'INTRMDRY_CARR_CD', 'MDCD_VNDR_NUM', 'ORGNL_PRTCPTN_DT', 'CHOW_PRIOR_DT', 'INTRMDRY_CARR_PRIOR_CD', 'PRVDR_NUM', 'RGN_CD', 'SKLTN_REC_SW', 'STATE_CD', 'SSA_STATE_CD', 'STATE_RGN_CD', 'ST_ADR', 'PHNE_NUM', 'PGM_TRMNTN_CD', 'TRMNTN_EXPRTN_DT', 'CRTFCTN_ACTN_TYPE_CD', 'GNRL_CNTL_TYPE_CD', 'ZIP_CD', 'FIPS_STATE_CD', 'FIPS_CNTY_CD', 'CBSA_URBN_RRL_IND', 'CBSA_CD', 'ACRDTN_TYPE_CD', 'ESRD_NTWRK_NUM', 'FY_END_MO_DAY_CD', 'HOME_TRNG_SPRT_ONLY_SRVC_SW', 'INCNTR_NCTRNL_SRVC_SW', 'MLT_FAC_ORG_NAME', 'MLT_OWND_FAC_ORG_SW', 'RELATED_PROVIDER_NUMBER', 'SP_HOME_TRNG_SPRT_HD_SW', 'HMDLYS_SRVC_SW', 'SP_HOME_TRNG_SPRT_PD_SW', 'PRTNL_DLYS_SRVC_SW', 'PRSNEL_OTHR_CNT', 'DIETN_CNT', 'LPN_CNT', 'RN_CNT', 'SCL_WORKR_CNT', 'TCHNCL_STF_NUM', 'TCHNCN_CNT', 'DLYS_STN_CNT']
+
+===== Provider of Services file of 2023-12
+   2023-12: 82,941,399 bytes, 114,047 rows, 473 columns, kinds of providers {'01': 13321, '02': 15328, '03': 4291, '04': 2112, '06': 647, '07': 1682, '08': 7496, '09': 10709, '10': 17645, '11': 11425, '12': 12169, '14': 1612, '17': 75, '19': 1952, '21': 13583}
+   dialysis facilities: 10,709
+   end codes: {'00': 7675, '01': 2090, '07': 632, '04': 196, '03': 53, '05': 42, '06': 11, '02': 8, '08': 2}
+   first certified: missing 0 | earliest 1976-08-31 00:00:00 | latest 2023-09-26 00:00:00 | ended with a date 3034 | earliest end 1982-11-01 00:00:00 | latest end 2023-12-20 00:00:00
+   ended by decade: {1980.0: 165, 1990.0: 594, 2000.0: 958, 2010.0: 764, 2020.0: 553}
+   active (code 00): 7675 | active with an end date 0 | ended without a date 0
+   open on December 31 by the two dates: {1975: 0, 1978: 853, 1981: 1135, 1984: 1385, 1987: 1716, 1990: 2088, 1993: 2504, 1996: 3128, 1999: 3805, 2002: 4333, 2005: 4750, 2008: 5287, 2011: 5739, 2014: 6358, 2017: 7051, 2020: 7769, 2023: 7675, 2026: 7675}
+   PRVDR_CTGRY_SBTYP_CD: {'01': 10709}
+   HMDLYS_SRVC_SW: {'Y': 9806, 'N': 902, '': 1}
+   PRTNL_DLYS_SRVC_SW: {'N': 9696, 'Y': 1012, '': 1}
+   ACUTE_RNL_DLYS_SRVC_CD: {'': 10709}
+   GNRL_CNTL_TYPE_CD: {'01': 8704, '02': 1713, '03': 291, '13': 1}
+   columns that are filled: 54 ['PRVDR_CTGRY_SBTYP_CD', 'PRVDR_CTGRY_CD', 'CHOW_CNT', 'CHOW_DT', 'CITY_NAME', 'ACPTBL_POC_SW', 'CMPLNC_STUS_CD', 'SSA_CNTY_CD', 'CROSS_REF_PROVIDER_NUMBER', 'CRTFCTN_DT', 'ELGBLTY_SW', 'FAC_NAME', 'INTRMDRY_CARR_CD', 'MDCD_VNDR_NUM', 'ORGNL_PRTCPTN_DT', 'CHOW_PRIOR_DT', 'INTRMDRY_CARR_PRIOR_CD', 'PRVDR_NUM', 'RGN_CD', 'SKLTN_REC_SW', 'STATE_CD', 'SSA_STATE_CD', 'STATE_RGN_CD', 'ST_ADR', 'PHNE_NUM', 'PGM_TRMNTN_CD', 'TRMNTN_EXPRTN_DT', 'CRTFCTN_ACTN_TYPE_CD', 'GNRL_CNTL_TYPE_CD', 'ZIP_CD', 'FIPS_STATE_CD', 'FIPS_CNTY_CD', 'CBSA_URBN_RRL_IND', 'CBSA_CD', 'ACRDTN_TYPE_CD', 'ESRD_NTWRK_NUM', 'FY_END_MO_DAY_CD', 'HOME_TRNG_SPRT_ONLY_SRVC_SW', 'INCNTR_NCTRNL_SRVC_SW', 'MLT_FAC_ORG_NAME', 'MLT_OWND_FAC_ORG_SW', 'RELATED_PROVIDER_NUMBER', 'SP_HOME_TRNG_SPRT_HD_SW', 'HMDLYS_SRVC_SW', 'SP_HOME_TRNG_SPRT_PD_SW', 'PRTNL_DLYS_SRVC_SW', 'PRSNEL_OTHR_CNT', 'DIETN_CNT', 'LPN_CNT', 'RN_CNT', 'SCL_WORKR_CNT', 'TCHNCL_STF_NUM', 'TCHNCN_CNT', 'DLYS_STN_CNT']
+
+===== Provider of Services file of 2024-12
+   2024-12: 83,978,787 bytes, 115,647 rows, 473 columns, kinds of providers {'01': 13430, '02': 15397, '03': 4262, '04': 2112, '06': 691, '07': 1711, '08': 7549, '09': 10806, '10': 17654, '11': 11457, '12': 12511, '14': 1615, '17': 75, '19': 1969, '21': 14408}
+   dialysis facilities: 10,806
+   end codes: {'00': 7614, '01': 2240, '07': 639, '04': 196, '03': 53, '05': 43, '06': 11, '02': 8, '08': 2}
+   first certified: missing 0 | earliest 1976-08-31 00:00:00 | latest 2024-11-25 00:00:00 | ended with a date 3192 | earliest end 1982-11-01 00:00:00 | latest end 2024-12-31 00:00:00
+   ended by decade: {1980.0: 165, 1990.0: 594, 2000.0: 957, 2010.0: 767, 2020.0: 709}
+   active (code 00): 7614 | active with an end date 0 | ended without a date 0
+   open on December 31 by the two dates: {1975: 0, 1978: 853, 1981: 1135, 1984: 1385, 1987: 1715, 1990: 2087, 1993: 2503, 1996: 3127, 1999: 3804, 2002: 4332, 2005: 4749, 2008: 5287, 2011: 5739, 2014: 6358, 2017: 7050, 2020: 7764, 2023: 7626, 2026: 7614}
+   PRVDR_CTGRY_SBTYP_CD: {'01': 10806}
+   HMDLYS_SRVC_SW: {'Y': 9885, 'N': 921}
+   PRTNL_DLYS_SRVC_SW: {'N': 9765, 'Y': 1041}
+   ACUTE_RNL_DLYS_SRVC_CD: {'': 10806}
+   GNRL_CNTL_TYPE_CD: {'01': 8799, '02': 1723, '03': 283, '13': 1}
+   columns that are filled: 54 ['PRVDR_CTGRY_SBTYP_CD', 'PRVDR_CTGRY_CD', 'CHOW_CNT', 'CHOW_DT', 'CITY_NAME', 'ACPTBL_POC_SW', 'CMPLNC_STUS_CD', 'SSA_CNTY_CD', 'CROSS_REF_PROVIDER_NUMBER', 'CRTFCTN_DT', 'ELGBLTY_SW', 'FAC_NAME', 'INTRMDRY_CARR_CD', 'MDCD_VNDR_NUM', 'ORGNL_PRTCPTN_DT', 'CHOW_PRIOR_DT', 'INTRMDRY_CARR_PRIOR_CD', 'PRVDR_NUM', 'RGN_CD', 'SKLTN_REC_SW', 'STATE_CD', 'SSA_STATE_CD', 'STATE_RGN_CD', 'ST_ADR', 'PHNE_NUM', 'PGM_TRMNTN_CD', 'TRMNTN_EXPRTN_DT', 'CRTFCTN_ACTN_TYPE_CD', 'GNRL_CNTL_TYPE_CD', 'ZIP_CD', 'FIPS_STATE_CD', 'FIPS_CNTY_CD', 'CBSA_URBN_RRL_IND', 'CBSA_CD', 'ACRDTN_TYPE_CD', 'ESRD_NTWRK_NUM', 'FY_END_MO_DAY_CD', 'HOME_TRNG_SPRT_ONLY_SRVC_SW', 'INCNTR_NCTRNL_SRVC_SW', 'MLT_FAC_ORG_NAME', 'MLT_OWND_FAC_ORG_SW', 'RELATED_PROVIDER_NUMBER', 'SP_HOME_TRNG_SPRT_HD_SW', 'HMDLYS_SRVC_SW', 'SP_HOME_TRNG_SPRT_PD_SW', 'PRTNL_DLYS_SRVC_SW', 'PRSNEL_OTHR_CNT', 'DIETN_CNT', 'LPN_CNT', 'RN_CNT', 'SCL_WORKR_CNT', 'TCHNCL_STF_NUM', 'TCHNCN_CNT', 'DLYS_STN_CNT']
+                                                         441                           442
+PRVDR_CTGRY_SBTYP_CD                                      01                            01
+PRVDR_CTGRY_CD                                            09                            09
+CHOW_CNT                                                   0                             0
+CHOW_DT                                                                                   
+CITY_NAME                                         BIRMINGHAM                    HUNTSVILLE
+ACPTBL_POC_SW                                              Y                             N
+CMPLNC_STUS_CD                                             A                             B
+SSA_CNTY_CD                                              360                           440
+CROSS_REF_PROVIDER_NUMBER                             012589                              
+CRTFCTN_DT                                          19950427                      19840627
+ELGBLTY_SW                                                 Y                             Y
+FAC_NAME                     UNIVERSITY OF ALABAMA HOSP ESRD  HUNTSVILLE GENERAL HOSP ESRD
+INTRMDRY_CARR_CD                                       00010                         00010
+MDCD_VNDR_NUM                                                                             
+ORGNL_PRTCPTN_DT                                    19760901                      19760901
+CHOW_PRIOR_DT                                                                             
+INTRMDRY_CARR_PRIOR_CD                                                                    
+PRVDR_NUM                                             012300                        012301
+RGN_CD                                                    04                            04
+SKLTN_REC_SW                                               N                             N
+STATE_CD                                                  AL                            AL
+SSA_STATE_CD                                              01                            01
+STATE_RGN_CD                                             001                           001
+ST_ADR                                 619 SOUTH 19TH STREET                 101 SIVLEY RD
+PHNE_NUM                                          2059344444                    2055338020
+PGM_TRMNTN_CD                                             01                            01
+TRMNTN_EXPRTN_DT                                    19980731                      19850820
+CRTFCTN_ACTN_TYPE_CD                                       2                             2
+GNRL_CNTL_TYPE_CD                                         03                            03
+ZIP_CD                                                 35233                         35801
+FIPS_STATE_CD                                             01                            01
+FIPS_CNTY_CD                                             073                           089
+CBSA_URBN_RRL_IND                                          U                             U
+CBSA_CD                                                13820                         26620
+ACRDTN_TYPE_CD                                             0                             0
+ESRD_NTWRK_NUM                                            08                            08
+FY_END_MO_DAY_CD                                        0930                          0630
+HOME_TRNG_SPRT_ONLY_SRVC_SW                                N                             N
+INCNTR_NCTRNL_SRVC_SW                                      N                             N
+MLT_FAC_ORG_NAME                                                                          
+MLT_OWND_FAC_ORG_SW                                        N                             N
+RELATED_PROVIDER_NUMBER                               010033                        010039
+SP_HOME_TRNG_SPRT_HD_SW                                    N                             N
+HMDLYS_SRVC_SW                                             Y                             Y
+SP_HOME_TRNG_SPRT_PD_SW                                    N                             N
+PRTNL_DLYS_SRVC_SW                                         Y                             Y
+PRSNEL_OTHR_CNT                                            0                             0
+DIETN_CNT                                                  0                             0
+LPN_CNT                                                    0                             0
+RN_CNT                                                     0                             0
+SCL_WORKR_CNT                                              0                             0
+TCHNCL_STF_NUM                                                                            
+TCHNCN_CNT                                                 0                             0
+DLYS_STN_CNT                                               3                          
+
+===== Provider of Services file of 2025-04
+   2025-04: 84,423,831 bytes, 116,331 rows, 473 columns, kinds of providers {'01': 13474, '02': 15442, '03': 4236, '04': 2115, '06': 708, '07': 1722, '08': 7563, '09': 10845, '10': 17656, '11': 11479, '12': 12637, '14': 1618, '17': 75, '19': 1976, '21': 14785}
+   dialysis facilities: 10,845
+   end codes: {'00': 7610, '01': 2276, '07': 645, '04': 196, '03': 54, '05': 43, '06': 11, '02': 8, '08': 2}
+   first certified: missing 0 | earliest 1976-08-31 00:00:00 | latest 2025-05-30 00:00:00 | ended with a date 3235 | earliest end 1982-11-01 00:00:00 | latest end 2025-06-01 00:00:00
+   ended by decade: {1980.0: 165, 1990.0: 594, 2000.0: 957, 2010.0: 767, 2020.0: 752}
+   active (code 00): 7610 | active with an end date 0 | ended without a date 0
+   open on December 31 by the two dates: {1975: 0, 1978: 853, 1981: 1135, 1984: 1385, 1987: 1715, 1990: 2087, 1993: 2503, 1996: 3127, 1999: 3804, 2002: 4332, 2005: 4749, 2008: 5287, 2011: 5739, 2014: 6358, 2017: 7050, 2020: 7765, 2023: 7622, 2026: 7610}
+   PRVDR_CTGRY_SBTYP_CD: {'01': 10845}
+   HMDLYS_SRVC_SW: {'Y': 9919, 'N': 926}
+   PRTNL_DLYS_SRVC_SW: {'N': 9802, 'Y': 1043}
+   ACUTE_RNL_DLYS_SRVC_CD: {'': 10845}
+   GNRL_CNTL_TYPE_CD: {'01': 8851, '02': 1729, '03': 264, '13': 1}
+   columns that are filled: 54 ['PRVDR_CTGRY_SBTYP_CD', 'PRVDR_CTGRY_CD', 'CHOW_CNT', 'CHOW_DT', 'CITY_NAME', 'ACPTBL_POC_SW', 'CMPLNC_STUS_CD', 'SSA_CNTY_CD', 'CROSS_REF_PROVIDER_NUMBER', 'CRTFCTN_DT', 'ELGBLTY_SW', 'FAC_NAME', 'INTRMDRY_CARR_CD', 'MDCD_VNDR_NUM', 'ORGNL_PRTCPTN_DT', 'CHOW_PRIOR_DT', 'INTRMDRY_CARR_PRIOR_CD', 'PRVDR_NUM', 'RGN_CD', 'SKLTN_REC_SW', 'STATE_CD', 'SSA_STATE_CD', 'STATE_RGN_CD', 'ST_ADR', 'PHNE_NUM', 'PGM_TRMNTN_CD', 'TRMNTN_EXPRTN_DT', 'CRTFCTN_ACTN_TYPE_CD', 'GNRL_CNTL_TYPE_CD', 'ZIP_CD', 'FIPS_STATE_CD', 'FIPS_CNTY_CD', 'CBSA_URBN_RRL_IND', 'CBSA_CD', 'ACRDTN_TYPE_CD', 'ESRD_NTWRK_NUM', 'FY_END_MO_DAY_CD', 'HOME_TRNG_SPRT_ONLY_SRVC_SW', 'INCNTR_NCTRNL_SRVC_SW', 'MLT_FAC_ORG_NAME', 'MLT_OWND_FAC_ORG_SW', 'RELATED_PROVIDER_NUMBER', 'SP_HOME_TRNG_SPRT_HD_SW', 'HMDLYS_SRVC_SW', 'SP_HOME_TRNG_SPRT_PD_SW', 'PRTNL_DLYS_SRVC_SW', 'PRSNEL_OTHR_CNT', 'DIETN_CNT', 'LPN_CNT', 'RN_CNT', 'SCL_WORKR_CNT', 'TCHNCL_STF_NUM', 'TCHNCN_CNT', 'DLYS_STN_CNT']
+
+===== Provider of Services file of 2025-10
+   2025-10: 51,436,939 bytes, 77,522 rows, 473 columns, kinds of providers {'01': 13510, '06': 714, '07': 1729, '08': 7581, '09': 10872, '11': 11505, '12': 12758, '14': 1619, '17': 75, '19': 1980, '21': 15179}
+   dialysis facilities: 10,872
+   end codes: {'00': 7606, '01': 2305, '07': 646, '04': 196, '03': 54, '05': 43, '06': 12, '02': 8, '08': 2}
+   first certified: missing 0 | earliest 1976-08-31 00:00:00 | latest 2025-11-18 00:00:00 | ended with a date 3266 | earliest end 1982-11-01 00:00:00 | latest end 2025-11-17 00:00:00
+   ended by decade: {1980.0: 165, 1990.0: 594, 2000.0: 957, 2010.0: 767, 2020.0: 783}
+   active (code 00): 7606 | active with an end date 0 | ended without a date 0
+   open on December 31 by the two dates: {1975: 0, 1978: 853, 1981: 1135, 1984: 1385, 1987: 1715, 1990: 2087, 1993: 2503, 1996: 3127, 1999: 3804, 2002: 4332, 2005: 4749, 2008: 5287, 2011: 5739, 2014: 6358, 2017: 7050, 2020: 7765, 2023: 7621, 2026: 7606}
+   PRVDR_CTGRY_SBTYP_CD: {'01': 10872}
+   HMDLYS_SRVC_SW: {'Y': 9948, 'N': 924}
+   PRTNL_DLYS_SRVC_SW: {'N': 9813, 'Y': 1059}
+   ACUTE_RNL_DLYS_SRVC_CD: {'': 10872}
+   GNRL_CNTL_TYPE_CD: {'01': 8887, '02': 1733, '03': 251, '13': 1}
+   columns that are filled: 54 ['PRVDR_CTGRY_SBTYP_CD', 'PRVDR_CTGRY_CD', 'CHOW_CNT', 'CHOW_DT', 'CITY_NAME', 'ACPTBL_POC_SW', 'CMPLNC_STUS_CD', 'SSA_CNTY_CD', 'CROSS_REF_PROVIDER_NUMBER', 'CRTFCTN_DT', 'ELGBLTY_SW', 'FAC_NAME', 'INTRMDRY_CARR_CD', 'MDCD_VNDR_NUM', 'ORGNL_PRTCPTN_DT', 'CHOW_PRIOR_DT', 'INTRMDRY_CARR_PRIOR_CD', 'PRVDR_NUM', 'RGN_CD', 'SKLTN_REC_SW', 'STATE_CD', 'SSA_STATE_CD', 'STATE_RGN_CD', 'ST_ADR', 'PHNE_NUM', 'PGM_TRMNTN_CD', 'TRMNTN_EXPRTN_DT', 'CRTFCTN_ACTN_TYPE_CD', 'GNRL_CNTL_TYPE_CD', 'ZIP_CD', 'FIPS_STATE_CD', 'FIPS_CNTY_CD', 'CBSA_URBN_RRL_IND', 'CBSA_CD', 'ACRDTN_TYPE_CD', 'ESRD_NTWRK_NUM', 'FY_END_MO_DAY_CD', 'HOME_TRNG_SPRT_ONLY_SRVC_SW', 'INCNTR_NCTRNL_SRVC_SW', 'MLT_FAC_ORG_NAME', 'MLT_OWND_FAC_ORG_SW', 'RELATED_PROVIDER_NUMBER', 'SP_HOME_TRNG_SPRT_HD_SW', 'HMDLYS_SRVC_SW', 'SP_HOME_TRNG_SPRT_PD_SW', 'PRTNL_DLYS_SRVC_SW', 'PRSNEL_OTHR_CNT', 'DIETN_CNT', 'LPN_CNT', 'RN_CNT', 'SCL_WORKR_CNT', 'TCHNCL_STF_NUM', 'TCHNCN_CNT', 'DLYS_STN_CNT']
+
+===== the file of the Internet Quality Improvement and Evaluation System, third quarter of 2026
+   238,101,556 bytes, 100,334 rows, columns 186: ['prvdr_num', 'fac_name', 'prvdr_sbtyp_id', 'mdcd_vndr_num', 'orgnl_prtcptn_dt', 'prvdr_type_id', 'st_adr', 'city_name', 'ssa_cnty_cd', 'zip_cd', 'phne_num', 'crtfctn_dt', 'trmntn_exprtn_dt', 'state_cd', 'ssa_state_cd', 'state_rgn_cd', 'rgn_cd', 'fips_state_cd', 'fips_cnty_cd', 'cbsa_cd', 'cbsa_urbn_rrl_ind', 'acrdtn_type_cd', 'intrmdry_carr_cd', 'acptbl_poc_sw', 'fy_end_mo_day_cd', 'cmplnc_stus_cd', 'crtfctn_actn_type_cd', 'chow_dt', 'phrmcy_srvc_cd', 'hh_aide_srvc_cd', 'lab_srvc_cd', 'lpn_lvn_cnt', 'mdcl_scl_srvc_cd', 'othr_srvc_cd', 'ot_srvc_cd', 'nrsng_srvc_cd', 'prsnel_othr_cnt', 'pt_srvc_cd', 'rn_cnt', 'asc_bgn_srvc_dt', 'dntl_srgry_sw', 'endscpy_srgry_sw', 'ft_srgry_sw', 'ob_gyn_srgry_sw', 'oprtg_room_cnt', 'procedure_room_cnt', 'opthmlgy_srgry_sw', 'orthpdc_srgry_sw', 'othr_srgry_sw', 'otlrynglgy_srgry_sw', 'pain_srgry_sw', 'plstc_srgry_sw', 'rdlgy_srvc_cd', 'aplnc_equip_srvc_cd', 'brnch_cnt', 'brnch_oprtn_sw', 'chow_sw', 'dietn_cnt', 'hh_aide_cnt', 'hh_aide_trng_pgm_cd', 'intrn_rsdnt_srvc_cd', 'mdcr_hospc_sw', 'medicare_hospice_provider_num', 'ntrtnl_gdnc_srvc_cd', 'ocptnl_thrpst_cnt', 'pgm_prtcptn_cd', 'phys_thrpst_stf_cnt', 'reg_phrmcst_cnt', 'sbunit_cnt', 'sbunit_oprtn_sw', 'sbunit_sw', 'scl_workr_cnt', 'spch_pthlgst_audlgst_cnt', 'spch_thrpy_srvc_cd', 'vctnl_gdnc_srvc_cd', 'hospice_type', 'acute_resp_care_cd', 'cnslng_srvc_cd', 'cnslr_emplee_cnt', 'cnslr_vlntr_cnt']
+   prvdr_type_id: {'3': 23764, '20': 17082, '15': 14581, '12': 9372, '7': 8659, '11': 8492, '9': 7136, '8': 6710, '6': 2738, '5': 705, '4': 547, '14': 263, '10': 226, '13': 59}
+   acrdtn_type_cd: {'Not Applicable': 39947, 'Not Available': 31452, '7': 7265, '6': 7070, '1': 7029, '3': 2557, '9': 2236, '4': 1876, '16': 865, '8': 32, '5': 3, '2': 2}
+   crtfctn_actn_type_cd: {'Recertification': 42676, 'Not Available': 36412, 'Initial': 12729, 'Other': 4078, 'Complaint': 2272, 'Termination': 1285, 'CHOW': 628, 'Onsite Visit': 198, 'Validation': 37, 'Termination of ICF Beds': 10, 'Full Survey After Complaint': 9}
+   hospice_type: {'Not Applicable': 90962, 'Freestanding Hospice': 7539, 'Not Available': 900, 'Home Health Agency': 552, 'Hospital': 372, 'Skilled Nursing Facility': 8, 'Nursing Facility': 1}
+   control_type: {'Proprietary': 27948, 'OTHER': 11520, 'For Profit': 7655, 'Corporation': 5819, 'Limited Liability Corporation': 5581, 'Proprietary - Corporation': 5324, 'Not Available': 4015, 'Non-Profit': 3426, 'Private (non-profit)': 3315, 'Nonprofit Corporation': 2716, 'Non Profit Corporation': 2716, 'Private (proprietary)': 2658, 'PRIVATE': 1994, 'For Profit Corporation': 1592, 'Government Operated': 1033, 'Local Government': 809, 'Individual': 782, 'Not for Profit': 702, 'Proprietary - Other': 633, 'Non-Profit - Private': 615, 'Other': 613, 'For Profit Individual': 501, 'Partnership': 489, 'State': 455, 'County': 431}
+   gnrl_fac_type_cd: {'Not Applicable': 73832, '7': 11354, 'Not Available': 9361, '4': 1920, '3': 1647, '5': 1321, '1': 543, '6': 297, '2': 59}
+   digits 3 to 4 of the provider numbers: {'10': 4349, '11': 2374, '14': 3, '15': 4431, '16': 2920, '17': 2021, '18': 4712, '19': 3146, '23': 252, '24': 13, '25': 3642, '26': 2193, '27': 1457, '28': 927, '29': 13, '31': 787, '32': 22, '34': 1323, '35': 155, '37': 7, '38': 1250, '39': 1255, '45': 145, '46': 221, '47': 26, '48': 59, '49': 13, '50': 1832, '51': 2016, '52': 2035, '53': 2167, '54': 2052, '55': 1582, '56': 1105, '57': 977, '58': 766, '59': 476, '60': 455, '61': 450, '62': 241, '63': 252, '64': 248, '65': 863, '66': 916, '67': 510, '68': 298, '69': 151, '70': 2897, '71': 2250, '72': 1981, '73': 961, '74': 1512, '75': 1407, '76': 1388, '77': 1271, '78': 819, '79': 485, '80': 927, '81': 871, '82': 612, '83': 571, '84': 423, '85': 1433, '86': 633, '87': 232, '88': 77, '89': 933, '90': 631, '91': 634, '92': 639, '93': 623, '94': 541, '95': 396, '96': 398, '97': 396, 'A0': 51, 'A1': 40, 'A2': 22, 'A3': 23, 'A4': 31, 'A5': 2, 'C0': 8492, 'E0': 47, 'E1': 50, 'E2': 39, 'E3': 22, 'E4': 16, 'E5': 19, 'E6': 25, 'E7': 15, 'E8': 10, 'E9': 1, 'F0': 2, 'F1': 2, 'F2': 1, 'F4': 4, 'F6': 3, 'F9': 3, 'G0': 1399, 'G1': 1013, 'G2': 763, 'G3': 653, 'G4': 606, 'G5': 409, 'G6': 409, 'G7': 392, 'G8': 257, 'G9': 203, 'H0': 113, 'H1': 110, 'H2': 97, 'H3': 116, 'H4': 96, 'H5': 63, 'H6': 9, 'H7': 1, 'H9': 1, 'K0': 210, 'K1': 84, 'K2': 50, 'L0': 433, 'L1': 16, 'L2': 1, 'L5': 52, 'L6': 43, 'L9': 2, 'P0': 59, 'X0': 705}
+                                                             0                          1
+prvdr_num                                               687114                     687235
+fac_name                                   HOME CARE FOR U INC  BEST FLORIDA HOMECARE INC
+prvdr_sbtyp_id                                  Not Applicable             Not Applicable
+mdcd_vndr_num                                    Not Available                  118670200
+orgnl_prtcptn_dt                                    06/23/2021                 11/03/2021
+prvdr_type_id                                                3                          3
+st_adr                         13575 58TH STREET NORTH STE 180     3001 ALOMA AVE STE 223
+city_name                                           CLEARWATER                WINTER PARK
+ssa_cnty_cd                                                510                        470
+zip_cd                                                   33760                      32792
+phne_num                                         Not Available              Not Available
+crtfctn_dt                                          07/08/2021                 12/20/2022
+trmntn_exprtn_dt                                    12/30/2023              Not Available
+state_cd                                                    FL                         FL
+ssa_state_cd                                                10                         10
+state_rgn_cd                                               STP                        ORL
+rgn_cd                                                      04                         04
+fips_state_cd                                               12                         12
+fips_cnty_cd                                               103                        095
+cbsa_cd                                                  41304                      36740
+cbsa_urbn_rrl_ind                                            U                          U
+acrdtn_type_cd                                               6                          1
+intrmdry_carr_cd                                 Not Available              Not Available
+acptbl_poc_sw                                               No                        Yes
+fy_end_mo_day_cd                                 Not Available              Not Available
+cmplnc_stus_cd                                              No                        Yes
+crtfctn_actn_type_cd                               Termination                    Initial
+chow_dt                                          Not Available              Not Available
+phrmcy_srvc_cd                                   Not Available              Not Available
+hh_aide_srvc_cd                                            PAS              Not Available
+lab_srvc_cd                                      Not Available              Not Available
+lpn_lvn_cnt                                                0.5              Not Available
+mdcl_scl_srvc_cd              
+
+===== today's list of dialysis facilities
+   rows 7471 | certification dates: missing 0 | earliest 1968-01-01 00:00:00 | latest 2026-07-31 00:00:00
+   certified by decade: {1960: 2, 1970: 297, 1980: 665, 1990: 1457, 2000: 1893, 2010: 2424, 2020: 733}
+   Offers in-center hemodialysis: {'Yes': 6959, 'No': 512}
+   Offers peritoneal dialysis: {'Yes': 4067, 'No': 3404}
+   Offers home hemodialysis training: {'No': 5060, 'Yes': 2411}
+   Profit or Non-Profit: {'Profit': 6689, 'Non-profit': 782}
+   Chain Owned: {'Yes': 6734, 'No': 737}
+   State: {'TX': 744, 'CA': 734, 'FL': 535, 'GA': 356, 'NY': 338, 'IL': 334, 'OH': 310, 'PA': 298, 'NC': 252, 'MI': 219, 'VA': 206, 'NJ': 192, 'TN': 189, 'AL': 172, 'MD': 170, 'LA': 168, 'IN': 153, 'MO': 148, 'SC': 148, 'AZ': 123, 'WI': 122, 'KY': 121, 'MN': 113, 'WA': 113, 'MS': 98, 'CO': 83, 'MA': 83, 'OK': 82, 'OR': 69, 'AR': 65, 'IA': 61, 'NM': 60, 'KS': 59, 'NV': 52, 'UT': 51, 'PR': 50, 'CT': 49, 'HI': 41, 'WV': 40, 'NE': 36, 'DE': 34, 'ID': 28, 'SD': 26, 'ME': 20, 'NH': 20, 'MT': 19, 'DC': 17, 'ND': 16, 'RI': 16, 'WY': 11, 'VT': 8, 'AK': 7, 'GU': 5, 'VI': 3, 'AS': 2, 'MP': 2}
+   digits 3 to 4 of the numbers: {'23': 200, '24': 10, '25': 3185, '26': 1870, '27': 1272, '28': 796, '29': 1, '35': 136, '37': 1}
+                                                             0                       1                        2
+CMS Certification Number (CCN)                          012306                  012500                   012501
+Network                                                      8                       8                        8
+Facility Name                      CHILDRENS HOSPITAL DIALYSIS        FMC CAPITOL CITY  DaVita Gadsden Dialysis
+Five Star Date                             01Jan2022-31Dec2025     01Jan2022-31Dec2025      01Jan2022-31Dec2025
+Five Star                                                                            2                        2
+Five Star Data Availability Code                           260                     001                      281
+Address Line 1                           1600 7TH AVENUE SOUTH    255 S JACKSON STREET   409 SOUTH FIRST STREET
+Address Line 2                                                                                                 
+City/Town                                           BIRMINGHAM              MONTGOMERY                  GADSDEN
+State                                                       AL                      AL                       AL
+ZIP Code                                                 35233                   36104                    35901
+County/Parish                                        Jefferson              Montgomery                   Etowah
+Telephone Number                                (205) 638-9275          (334) 263-1028           (256) 547-2511
+Profit or Non-Profit                                Non-profit                  Profit                   Profit
+Chain Owned                                                 No                     Yes                      Yes
+Chain Organization                                 Independent  Fresenius Medical Care                   DaVita
+Late Shift                                                  No                      No                       No
+# of Dialysis Stations                                       7                      28                       24
+Offers in-center hemodialysis                              Yes                     Yes                      Yes
+Offers peritoneal dialysis                                 Yes                     Yes                       No
+Offers home hemodialysis training                          Yes                     Yes                       No
+Certification Date                                  11/17/1982                9/1/1976                 9/1/1976
+Claims Date                                01Jan2025-31Dec2025     01Jan2025-31Dec2025      01Jan2025-31Dec2025
+EQRS Date                                  01Jan2025-31Dec2025     01Jan2025-31Dec2025      01Jan2025-31Dec2025
+SMR Date                                   01Jan2022-31Dec2025     01Jan2022-31Dec2025      01Jan2022-31Dec2025
+Patient Survival Category Text                     As Expected             As Expected              As Expected
+   file of 2011-12: of today's 7471 facilities 4648 are in it, 4642 as active. Active in it and not on today's list: 1113
+   file of 2015-12: of today's 7471 facilities 5521 are in it, 5513 as active. Active in it and not on today's list: 1033
+   file of 2019-12: of today's 7471 facilities 6673 are in it, 6663 as active. Active in it and not on today's list: 931
+   file of 2022-12: of today's 7471 facilities 7174 are in it, 7166 as active. Active in it and not on today's list: 649
+   file of 2023-12: of today's 7471 facilities 7266 are in it, 7258 as active. Active in it and not on today's list: 417
+   file of 2024-12: of today's 7471 facilities 7356 are in it, 7346 as active. Active in it and not on today's list: 268
+   file of 2025-04: of today's 7471 facilities 7396 are in it, 7386 as active. Active in it and not on today's list: 224
+   file of 2025-10: of today's 7471 facilities 7421 are in it, 7412 as active. Active in it and not on today's list: 194
+
+===== the archives of the list
+   2015-01: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2015/dialysis_facilities_01_2015.zip
+   2015-01: HTTPError HTTP Error 404: Not Found is%20facilities/2015/dialysis_facilities_archive_01_2015.zip
+   2016-01: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2016/dialysis_facilities_01_2016.zip
+   2016-01: HTTPError HTTP Error 404: Not Found is%20facilities/2016/dialysis_facilities_archive_01_2016.zip
+   2018-01: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2018/dialysis_facilities_01_2018.zip
+   2018-01: HTTPError HTTP Error 404: Not Found is%20facilities/2018/dialysis_facilities_archive_01_2018.zip
+   2019-10: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2019/dialysis_facilities_10_2019.zip
+   2019-10: HTTPError HTTP Error 404: Not Found is%20facilities/2019/dialysis_facilities_archive_10_2019.zip
+   2020-01: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2020/dialysis_facilities_01_2020.zip
+   2020-01: HTTPError HTTP Error 404: Not Found is%20facilities/2020/dialysis_facilities_archive_01_2020.zip
+   2021-01: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2021/dialysis_facilities_01_2021.zip
+   2021-01: HTTPError HTTP Error 404: Not Found is%20facilities/2021/dialysis_facilities_archive_01_2021.zip
+   2021-10: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2021/dialysis_facilities_10_2021.zip
+   2021-10: HTTPError HTTP Error 404: Not Found is%20facilities/2021/dialysis_facilities_archive_10_2021.zip
+   2022-01: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2022/dialysis_facilities_01_2022.zip
+   2022-01: HTTPError HTTP Error 404: Not Found is%20facilities/2022/dialysis_facilities_archive_01_2022.zip
+   2023-01: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2023/dialysis_facilities_01_2023.zip
+   2023-01: HTTPError HTTP Error 404: Not Found is%20facilities/2023/dialysis_facilities_archive_01_2023.zip
+   2024-01: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2024/dialysis_facilities_01_2024.zip
+   2024-01: HTTPError HTTP Error 404: Not Found is%20facilities/2024/dialysis_facilities_archive_01_2024.zip
+   2025-01: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2025/dialysis_facilities_01_2025.zip
+   2025-01: HTTPError HTTP Error 404: Not Found is%20facilities/2025/dialysis_facilities_archive_01_2025.zip
+   2026-01: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2026/dialysis_facilities_01_2026.zip
+   2026-01: HTTPError HTTP Error 404: Not Found is%20facilities/2026/dialysis_facilities_archive_01_2026.zip
+   2026-07: HTTPError HTTP Error 404: Not Found e/Dialysis%20facilities/2026/dialysis_facilities_07_2026.zip
+   2026-07: HTTPError HTTP Error 404: Not Found is%20facilities/2026/dialysis_facilities_archive_07_2026.zip
+   https://data.cms.gov/provider-data/api/1/pdc/topics/archive HTTPError HTTP Error 404: Not Found
+   https://data.cms.gov/provider-data/api/1/archive/topics HTTPError HTTP Error 404: Not Found
+   https://data.cms.gov/provider-data/api/1/pdc/archive/topics HTTPError HTTP Error 404: Not Found
+   https://data.cms.gov/provider-data/archived-data/dialysis-facilities 200 text/html; charset=utf-8 b'<!DOCTYPE html>\n<html lang="en">\n  <head>\n    <meta charset="utf-8" />\n    <base href="/provider-data/">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>PQDC</title>\n    <!-- Tealium Tag Manager - Automatic Pageviews Suppress -->\n    <script type="text/javascript">\n        window.utag_cfg_ovrd = window.utag_cfg_ovrd || {};\n        window.utag_cfg_ovrd.noview = true;\n        \n        const getEnvironment = () => {\n          const hostname = window.location.hostname;\n          const parts = hostname.split(\'.\');\n          // For "dev.data.cms.gov", parts[0] wou'
+
+===== CMS's file of ESRD providers of February 2020
+   in the zip: [('ESRD Provider PUF as of 01FEB2020.txt', 2470846)]
+   ESRD Provider PUF as of 01FEB2020.txt: first lines
+      As of Date: 02/01/2020
+      
+      Record Count: 7840
+      
+      012306CHILDRENS HOSPITAL DIALYSIS                                 1600 7TH AVENUE SOUTH                                                                                                   BIRMINGHAM          AL35233   YYYYNNYYYYYNNYNN0007198211173        08                 2056389275  NONPROFIT           20200201
+      lines: 7862
+
+===== the yearly reports about every dialysis facility
+   2009: 10,918,454 bytes, in the zip: [('DFR_Data_2009.csv', 63313318)]
+      DFR_Data_2009.csv: 5,278 rows, 1862 columns, first: ['provfs', 'provname', 'provcity', 'state', 'network', 'chainnam', 'owner_f', 'pahy1_f', 'agey1_f', 'viny1_f', 'age1y1_f', 'age2y1_f', 'age3y1_f', 'dis1y1_f', 'dis2y1_f', 'dis3y1_f', 'dis4y1_f', 'dis5y1_f', 'rac1y1_f', 'rac2y1_f', 'rac3y1_f', 'rac4y1_f', 'rac5y1_f', 'eth1y1_f', 'eth2y1_f', 'eth3y1_f', 'vin1y1_f', 'vin2y1_f', 'vin3y1_f', 'vin4y1_f']
+      provfs: ['="012306"', '="012500"', '="012501"'] distinct 5278
+      provname: ["CHILDREN'S HOSPITAL DIALYSIS", 'FMC CAPITOL CITY', 'GADSDEN DIALYSIS'] distinct 5203
+      provcity: ['BIRMINGHAM', 'MONTGOMERY', 'GADSDEN'] distinct 2517
+      state: ['AL', 'AL', 'AL'] distinct 56
+   2015: 21,625,213 bytes, in the zip: [('DFR_Data_2015.csv', 135528979)]
+      DFR_Data_2015.csv: 6,371 rows, 3442 columns, first: ['provfs', 'provname', 'provcity', 'state', 'network', 'chainnam', 'owner_f', 'pahy1_f', 'agey1_f', 'viny1_f', 'age1y1_f', 'age2y1_f', 'age3y1_f', 'dis1y1_f', 'dis2y1_f', 'dis3y1_f', 'dis4y1_f', 'dis5y1_f', 'rac1y1_f', 'rac2y1_f', 'rac3y1_f', 'rac4y1_f', 'rac5y1_f', 'eth1y1_f', 'eth2y1_f', 'eth3y1_f', 'vin1y1_f', 'vin2y1_f', 'vin3y1_f', 'vin4y1_f']
+      provfs: ['="012500"', '="012501"', '="012502"'] distinct 6371
+      provname: ['FMC CAPITOL CITY', 'GADSDEN DIALYSIS', 'TUSCALOOSA UNIVERSITY DIALYSIS'] distinct 6257
+      provcity: ['MONTGOMERY', 'GADSDEN', 'TUSCALOOSA'] distinct 2759
+      state: ['AL', 'AL', 'AL'] distinct 56
+   2019: 24,368,454 bytes, in the zip: [('DFR_Data_2019.csv', 150308299)]
+      DFR_Data_2019.csv: 7,346 rows, 3251 columns, first: ['provfs', 'pahy1_f', 'agey1_f', 'viny1_f', 'age1y1_f', 'age2y1_f', 'age3y1_f', 'dis1y1_f', 'dis2y1_f', 'dis3y1_f', 'dis4y1_f', 'dis5y1_f', 'rac1y1_f', 'rac2y1_f', 'rac3y1_f', 'rac4y1_f', 'rac5y1_f', 'eth1y1_f', 'eth2y1_f', 'eth3y1_f', 'vin1y1_f', 'vin2y1_f', 'vin3y1_f', 'vin4y1_f', 'vin5y1_f', 'sexy1_f', 'nrshomey1_f', 'modhdy1_f', 'modhhdy1_f', 'modcapdy1_f']
+      provfs: ['012500', '012501', '012502'] distinct 7346
+
+===== NBER's older copies
+   https://data.nber.org/pos/1995/desc_pos1995.txt: 36,499 characters
+      
+      _dta:
+        1.  by Jean Roth , jroth@nber.org , 2012-10-05
+      
+        obs:        96,723                          
+       vars:           498                          5 Oct 2012 09:54
+       size:   125,933,346                          (_dta has notes)
+      ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                    storage   display    value
+      variable name   type    format     label      variable label
+      ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      prov0085        str2    %2s                   category - subtype of provider
+      prov0075        str2    %2s                   category of provider/supplier
+      prov0095        byte    %8.0g                 change of ownership counter
+      prov0100        str6    %6s                   change of ownership date
+      prov3225        str27   %27s                  city
+      prov0220        str1    %1s                   compliance: plan of correction
+      prov2715        str1    %1s                   compliance: status
+      prov2695        str3    %3s                   county code
+      prov0300        str10   %10s                  cross reference provider number
+      prov0500        str6    %6s                   current fms survey date
+      prov2740        str6    %6s                   current survey date
+      prov0455        str1    %1s                   eligibility code
+      prov0475        str38   %38s                  facility name
+      prov0605        str5    %5s                   intermediary number
+      prov1565        str6    %6s                   participation date
+      prov1615        str6    %6s                   prior change of ownership
+      prov1620        str5    %5s                   prior intermediary number
+      prov1680        str10   %10s                  provider number
+      prov1720        str1    %1s                   record type
+      prov1725        str2    %2s                   region code
+      prov2045        str1    %1s                   skeleton record indicator
+      prov3230        str2    %2s                   state abbreviation
+      prov2700        str2    %2s                   state code (ssa)
+      prov2710        str3    %3s                   states region code
+      prov2720        str38   %38s                  street address
+      prov1605        str10   %10s                  telephone number
+      prov4770        str2    %2s                   termination code # 1
+      prov4500        str6    %6s                   termination date/expiration date 1
+      prov2880        str1    %1s                   type of action
+      prov2885        str2    %2s                   type of control
+      prov2905        str5    %5s                   zip code
+      fipstate        str2    %2s                   fips state code
+      fipcnty         str3    %3s                   fips county code
+      ssamsa          str3    %3s                   ssa msa code
+      ssamsasz        str1    %1s                   ssa msa size code
+      prov0000        str6    %6s                   accreditation effective date
+      prov0005        str6    %6s                   accreditation expiration date
+      prov0010        str1    %1s                   accreditation indicator
+      prov0040        int     %8.0g                 alcohol/drug unit beds
+      prov0045        str6    %6s                   alcohol/drug unit effective date
+      prov0050        str1    %1s                   alcohol/drug unit indicator
+      prov0055        str1    %1s                   alcohol/drug unit termination code
+      prov0060        str6    %6s                   alcohol/drug unit termination date
+      prov0740        int     %8.0g                 beds - total
+      prov0755        int     %8.0g                 beds - total certified
+      prov0760        float   %9.0g                 certified rn anesthetists
+      prov0130        str10   %10s                  clia - hosp lab id #1
+      prov0135        str10   %10s                  clia - hosp lab id #2
+      prov0140        str10   %10s                  clia - hosp lab id #3
+      prov0145        str10   %10s                  clia - hosp lab id #4
+      prov0150        str10   %10s                  clia - hosp lab id #5
+      prov0240        str1    %1s                   compliance: life safety code
+      prov0280        str1    %1s                   compliance: scope of service
+      prov0285        str1    %1s                   compliance: technical personnel
+      prov0290        str1    %1s                   compliance: 24 hr registered nurse
+      prov3545        str1    %1s                   current survey ever accredited
+      prov3555        str1    %1s                   current survey ever non-accred
+      prov3550        str1    %1s                   current survey ever swingbed
+      prov0450        str6    %6s                   date of validation survey
+      prov0820        float   %9.0g                 dietitians
+      prov0485        str4    %4s                   fiscal year ending date
+      prov0950        float   %9.0g                 inhalation therapists
+      prov0955        float   %9.0g                 licensed practical nurses
+      prov0645        str1    %1s                   medical school affiliation
+      prov0655        str12   %12s                  medicare or medicaid vendor number
+      prov0670        str1    %1s                   meets 1861 definition
+      prov1050        float   %9.0g                 occupational therapists
+      prov1075        float   %9.0g                 other personnel
+      prov1575        str1    %1s                   participating code (y,n)
+      prov1125        float   %9.0g                 physical therapists
+      prov1115        float   %9.0g                 physician assistants
+      prov1520        str6    %6s                   pps previous provider number
+      prov1670        str1    %1s                   program participation
+      prov1690        int     %8.0g                 psychiatric unit beds
+      prov1695        str6    %6s                   psychiatric unit effective date
+      prov1700        str1    %1s                   psychiatric unit indicator
+      prov1705        str1    %1s                   psychiatric unit termination code
+      prov1710        str6    %6s                   psychiatric unit termination date
+      prov1545        str1    %1s                   regional override #1 (number beds)
+      prov1550        str1    %1s                   regional override #2 (staffing)
+      prov1555        str1    %1s                   regional override #3 (nurse - bed)
+      prov1145        float   %9.0g                 registered nurses
+      prov1100        float   %9.0g                 registered pharmacists
+      prov1730        int     %8.0g                 rehabilitation unit beds
+      prov1735        str6    %6s                   rehabilitation unit effect date
+      prov1740        str1    %1s                   rehabilitation unit indicator
+      prov1745        str1    %1s                   rehabilitation unit terminat code
+      prov1750        str6    %6s                   rehabilitation unit terminat date
+      prov1755        str10   %10s                  related provider number
+      prov1805        str1    %1s                   resident program approved by ada
+      prov1810        str1    %1s                   resident program approved by ama
+      prov1815        str1    %1s                   resident program approved by aoa
+      prov1820        str1    %1s                   resident program approved by other
+      prov1165        float   %9.0g                 residents (physicians)
+      prov2040        str1    %1s                   separate cost entity indicator
+      prov2055        str1    %1s                   srv: acute renal dialysis
+      prov2065        str1    %1s                   srv: alcohol and/or drug
+      prov2070        str1    %1s                   srv: anesthesia
+      prov2080        str1    %1s                   srv: blood bank
+      prov2090        str1    %1s                   srv: burn care unit
+      prov2100        str1    %1s                   srv: chiropractic
+      prov2110        str1    %1s                   srv: coronary care unit
+      prov2120        str1    %1s                   srv: dental
+      prov2130        str1    %1s                   srv: dietary
+      prov2140        str1    %1s                   srv: emergency services(organized)
+      prov2160        str1    %1s                   srv: home care unit
+      prov2175        str1    %1s                   srv: hospice
+      prov2190        str1    %1s                   srv: inpatient surgical
+      prov2185        str1    %1s                   srv: intensive care unit
+      prov2205        str1    %1s                   srv: laboratory (anatomical)
+      prov2210        str1    %1s                   srv: laboratory (clinical)
+      prov2215        str1    %1s                   srv: long term care unit
+      prov2235        str1    %1s                   srv: neonatal nursery
+      prov2245        str1    %1s                   srv: nuclear medicine
+      prov2265        str1    %1s                   srv: obstetrics
+      prov2270        str1    %1s                   srv: occupational therapy
+      prov2285        str1    %1s                   srv: open heart surgery facility
+      prov2300        str1    %1s                   srv: operating rooms
+      prov2295        str1    %1s                   srv: optometric
+      prov2310        str1    %1s                   srv: organ bank
+      prov2315        str1    %1s                   srv: organ transplant
+      prov2350        str1    %1s                   srv: outpatient
+      prov2355        str1    %1s                   srv: outpatient surgery unit
+      prov2360        str1    %1s                   srv: pediatric
+      prov2365        str1    %1s                   srv: pharmacy
+      prov2370        str1    %1s                   srv: physical therapy
+      prov2410        str1    %1s                   srv: postoperative recovery room
+      prov2415        str1    %1s                   srv: psychiatric
+      prov2440        str1    %1s                   srv: radiology (diagnostic)
+      prov2445        str1    %1s                   srv: radiology (therapeutic)
+      prov2450        str1    %1s                   srv: rehabilitation
+      prov2470        str1    %1s                   srv: self care unit
+      prov2475        str1    %1s                   srv: shock trauma
+      prov2485        str1    %1s                   srv: social
+      prov2505        str1    %1s                   srv: speech pathology
+      prov2795        str1    %1s                   swing bed indicator
+      prov2800        str1    %1s                   swing bed size code
+      prov2890        str2    %2s                   type of facility (clia lab type)
+      prov0690        str1    %1s                   type of non-participating provider
+   https://data.nber.org/pos/pos-prov-to-2011-suggested-crosswalk.txt: 16,181 characters
+      
+      ** by Jean Roth , jroth@nber.org , 2015-12-07
+      ** These are likely, possible PROV to 2011 POS version name pairs for selected POS variables.
+      
+      zip_cd zip_cd prov2905
+      year year
+      xtrcrprl_shck_lthtrptr_srvcdsc xtrcrprl_shck_lthtrptr_srvcdsc
+      xtrcrprl_shck_lthtrptr_srvc_cd xtrcrprl_shck_lthtrptr_srvc_cd
+      prov6185 prov6185  // NOTE may be xtrcrprl_shck_lthtrptr_srvc_cd 
+      vntltr_bed_cnt prov1460
+      vlntr_cnt prov2860
+      vlntr_othr_cnt prov1080
+      vctnl_srvc_onst_rsdnt_sw prov3470
+      vctnl_srvc_onst_nrsdnt_sw prov3475
+      vctnl_srvc_ofsite_rsdnt_sw prov3480
+      vctnl_gdnc_srvc_cd prov2535
+      urlgy_srgry_sw prov2530
+      urgnt_care_srvc_desc urgnt_care_srvc_desc
+      urgnt_care_srvc_cd prov6280 urgnt_care_srvc_cd
+      trmntn_exprtn_dt prov4500
+      thrptc_rdlgy_srvc_desc thrptc_rdlgy_srvc_desc
+      thrptc_rdlgy_srvc_cd prov2445
+      thrptc_rcrtnl_prtm_cnt prov5235
+      thrptc_rcrtnl_onst_rsdnt_sw prov5215
+      thrptc_rcrtnl_onst_nrsdnt_sw prov5220
+      thrptc_rcrtnl_ofsite_rsdnt_sw prov5225
+      thrptc_rcrtnl_fltm_cnt prov5235
+      thrptc_rcrtnl_cntrct_cnt prov5240
+      thorc_srgry_sw prov2525
+      tchnlgst_bs_ba_dgr_cnt prov0750
+      tchnlgst_asct_dgr_cnt prov0735
+      tchnlgst_2_yr_rdlgc_cnt prov1515
+      tchncl_prsnel_wvr_sw prov0285
+      stf_othr_prtm_cnt prov3255
+      stf_othr_fltm_cnt prov3245
+      stf_othr_cntrct_cnt prov3265
+      st_adr prov2720
+      srvy_prpse_cd prov2880
+      srvy_ever_sb_sw prov3550
+      srvy_ever_nacrdtd_sw prov3555
+      srvy_ever_acrdtd_sw prov3545
+      srty_bond_cd prov5680
+      srgcl_icu_srvc_desc prov6205
+      srgcl_icu_srvc_cd srgcl_icu_srvc_cd
+      srgcl_icu_srvc_desc prov6205
+      spch_pthlgy_srvc_desc spch_pthlgy_srvc_desc
+      spch_pthlgy_srvc_cd prov2505
+      spch_pthlgy_onst_rsdnt_sw prov3410
+      spch_pthlgy_onst_nrsdnt_sw prov3415
+      spch_pthlgy_ofsite_rsdnt_sw prov3420
+      spch_pthlgy_3_srvc_cd prov2515
+      spch_pthlgy_2_srvc_cd prov2510
+      spch_pthlgst_prtm_cnt prov1200
+      spch_pthlgst_fltm_cnt prov1195
+      spch_pthlgst_cntrct_cnt prov1190
+      spch_pthlgst_cnt prov1210
+      spch_pthlgst_audlgst_cnt prov1220
+      spch_pthlgst_arngmt_cnt prov1215
+      skltn_rec_sw prov2045
+      shrt_term_ip_srvc_cd prov2480
+      shift_4_tue_ptnt_cnt prov5540
+      shck_trma_srvc_desc shck_trma_srvc_desc
+      shck_trma_srvc_cd prov2475
+      scope_of_srvc_wvr_sw prov0280
+      scl_workr_prtm_cnt prov1180
+      scl_workr_fttm_cnt prov1175
+      scl_workr_cntrct_cnt prov1170
+      scl_workr_cnt prov1185
+      scl_work_srvc_onst_rsdnt_sw prov3395
+      scl_work_srvc_onst_nrsdnt_sw prov3400
+      scl_work_srvc_ofsite_rsdnt_sw prov5275
+      scl_srvc_othr_stf_prtm_cnt prov5295
+      scl_srvc_othr_stf_fttm_cnt prov5290
+      scl_srvc_othr_stf_cntrct_cnt prov5300
+      scl_srvc_othr_onst_rsdnt_sw provXXXX
+      scl_srvc_othr_onst_nrsdnt_sw provXXXX
+      scl_srvc_othr_ofsite_rsdnt_sw provXXXX
+      scl_srvc_desc scl_srvc_desc
+      scl_srvc_cd prov2485
+      scl_2_srvc_cd prov2490
+      scl_3_srvc_cd prov2495
+      sb_sw prov2795
+      sb_size_cd prov2800
+      rsprtry_care_srvc_desc rsprtry_care_srvc_desc
+      rsprtry_care_srvc_cd prov2455
+      rsprtry_care_srvc_cd prov2455
+      rsprtry_care_3_srvc_cd prov2465
+      rsprtry_care_2_srvc_cd prov2460
+      rsdnt_physn_cnt prov1165
+      rsdnt_pgm_othr_aprvd_sw prov1820
+      rsdnt_pgm_aoa_aprvd_sw prov1815
+      rsdnt_pgm_ama_aprvd_sw prov1810
+      rsdnt_pgm_ada_aprvd_sw prov1805
+      rscnd_suspnsn_prior_dt prov1640
+      rscnd_suspnsn_dt prov1825
+      room_size_wvr_sw prov0270
+      rn_vlntr_cnt prov1505
+      rn_prtm_cnt prov1160
+      rn_fltm_cnt prov1155
+      rn_drctr_prtm_cnt prov5140
+      rn_drctr_fltm_cnt prov5120
+      rn_drctr_cntrct_cnt prov5130
+      rn_cntrct_cnt prov1150
+      rn_cnt prov1145
+      rn_7_day_wvr_sw prov0295
+      rn_24_hr_wvr_sw prov0290
+      rltd_prvdr_num rltd_prvdr_num  // NOTE not sure how this compares to related_provider_number
+      rgn_cd prov1725
+      related_provider_number prov1755
+      rehab_unit_trmntn_dt prov1750
+      rehab_unit_trmntn_cd prov1745
+      rehab_unit_sw prov1740
+      rehab_unit_efctv_dt prov1735
+      rehab_unit_bed_cnt prov1730
+      rehab_bed_cnt prov1205
+      rdlgy_tchncn_cnt rdlgy_tchncn_cnt // NOTE may be prov6305
+      rdlgy_srvc_cd prov2435
+      rcnstrctn_srgy_srvc_desc rcnstrctn_srgy_srvc_desc
+      rcnstrctn_srgy_srvc_cd prov6260
+      pt_srvc_desc pt_srvc_desc
+      pt_srvc_cd prov2370
+      pt_onst_rsdnt_sw prov3365
+      pt_onst_nrsdnt_sw prov3370
+      pt_ofsite_rsdnt_sw prov3375
+      pt_astnt_prtm_cnt prov5205
+      pt_astnt_fltm_cnt prov5200
+      pt_astnt_cntrct_cnt prov5210
+      pt_aide_prtm_cnt prov1425
+      pt_aide_fltm_cnt prov1420
+      pt_aide_cntrct_cnt prov1415
+      pt_3_srvc_cd prov2380
+      pt_2_srvc_cd prov2375
+      psychlgst_cnt prov6300
+      psychlgcl_srvc_cd prov2420
+      psychlgcl_3_srvc_cd prov2430
+      psychlgcl_2_srvc_cd prov2425
+      psych_unit_trmntn_dt prov1710
+      psych_unit_trmntn_cd prov1705
+      psych_unit_sw prov1700
+      psych_unit_bed_cnt prov1690
+      psych_srvc_desc psych_srvc_desc
+      psych_srvc_cd prov2415
+      pstoprtv_rcvry_srvc_desc pstoprtv_rcvry_srvc_desc
+      pstoprtv_rcvry_srvc_cd prov2410
+      prvdr_num prov1680 
+      prvdr_ctgry_sbtyp_cd prov0085 
+      prvdr_ctgry_cd prov0075 
+      prvdr_bsd_fac_sw prov1675 
+      prsnel_othr_cnt prov1075 
+      profnl_admin_prtm_cnt prov0720 
+   in the zip: [('pos1985.csv', 19571337)]
+   1985: 19,571,337 bytes, 73,395 rows, 52 columns, first: ['prov1720', 'prov1680', 'prov0605', 'prov1565', 'prov0100', 'prov0500', 'stapdate', 'prov2810', 'detapdate', 'hsqbdate', 'category', 'prov2880', 'prov0455', 'titlevi', 'solvent', 'termination', 'nocomply', 'compliance', 'prov0755', 'prov0740', 'prov0475', 'prov2720', 'prov0115', 'prov2905', 'orbit', 'prov2890', 'prov2885', 'state', 'county', 'state_region', 'prov1545', 'prov1550', 'prov1555', 'psrocode', 'recsize', 'authdate', 'prov1605', 'prov0485', 'pos_common', 'previnter1']
+      category: {'04': 25945, '10': 13441, '01': 10948, '06': 8002, '05': 7212, '11': 2781, '09': 1454, '08': 1148, '12': 753, '02': 662, '07': 475, '15': 255, '03': 137, '16': 114, '14': 61, '': 7}
+      intertype: {'': 48291, '1': 18474, '5': 3707, '3': 1552, '0': 1362, '4': 7, 'P': 1, '2': 1}
+   in the zip: []
+   1995: IndexError list index out of range
+   in the zip: []
+   2005: IndexError list index out of range
