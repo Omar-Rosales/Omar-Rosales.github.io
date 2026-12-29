@@ -9,9 +9,10 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-for folder in ("smoke-days", "air-pollution", "light-at-night", "drive-times", "tract-converter", "indice-de-marginacion", "heat-waves/model"):
+for folder in ("smoke-days", "air-pollution", "pesticide-use", "light-at-night", "drive-times", "tract-converter", "indice-de-marginacion", "heat-waves/model"):
     sys.path.insert(0, str(ROOT / folder))
 import air_pollution  # noqa: E402
+import pesticide_use  # noqa: E402
 import drive_times  # noqa: E402
 import heat_exposure  # noqa: E402
 import indice_marginacion  # noqa: E402
@@ -71,7 +72,7 @@ example = ROOT / "heat-waves/tests/example"
 heat = pd.DataFrame({"fips": ["08001", "08005", "08031", "08013", "08001", "08031"], "dx": ["2019-07-04", "2020-07-10", "2021-06-02", "2019-08-01", "2020-06-30", "2021-07-20"], "days": range(6)})
 mexico = pd.DataFrame({"clave": ["19039", "07078", "20067", "14039", "12028", "02004"], "dx": ["2019", "2012-01-03", "03/02/2016", "2021", "2010", "2014"]})
 for what, table, add in (("smoke", t, lambda d: s.add_smoke(d, "fips", "dx", (1, 30), source=ROOT)), ("smoke by county", county, lambda d: s.add_smoke(d, "fips", "dx", (0, 2), source=ROOT)),
-                         ("light", t, lambda d: light_at_night.add_light(d, "fips", "dx", 5, source=ROOT)), ("fine particles", t, lambda d: air_pollution.add_pm25(d, "fips", "dx", 5, source=ROOT)), ("drive times", t, lambda d: drive_times.add_drive_time(d, "fips", "dx", source=ROOT)),
+                         ("light", t, lambda d: light_at_night.add_light(d, "fips", "dx", 5, source=ROOT)), ("fine particles", t, lambda d: air_pollution.add_pm25(d, "fips", "dx", 5, source=ROOT)), ("pesticides", t, lambda d: pesticide_use.add_pesticides(d, "fips", "dx", ["Glyphosate", "Atrazine"], 5, source=ROOT)), ("drive times", t, lambda d: drive_times.add_drive_time(d, "fips", "dx", source=ROOT)),
                          ("tracts", t, lambda d: tract_converter.add_tract(d, "fips", 2010, source=ROOT)), ("heat", heat, lambda d: heat_exposure.add_heat(d, "fips", "dx", before=30, source=example)),
                          ("marginación", mexico, lambda d: indice_marginacion.agregar_marginacion(d, "clave", "dx", fuente=ROOT))):
     clean, odd = add(table), add(table.set_axis(index))

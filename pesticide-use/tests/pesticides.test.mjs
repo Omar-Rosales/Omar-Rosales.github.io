@@ -89,6 +89,7 @@ test('the numbers look like the farming of the country', async () => {
 test('says it in plain words', async () => {
   assert.deepEqual([0, .04, .4, 5, 12.34, 99.96, 123.4, 4567, 310456, 999999, 1234567, 12345678, 124827735].map(say.kg), ['0', 'less than 0.1', '0.4', '5', '12.3', '100', '123', '4,570', '310,000', '1.00 million', '1.23 million', '12.3 million', '125 million']);
   assert.deepEqual([0, .0004, .0784, .784, 7.84, 78.4, 784].map(say.density), ['0', 'less than 0.001', '0.078', '0.78', '7.8', '78', '780']);
+  assert.deepEqual([0, .2, .6, 54.5, 99.4, 99.97, 100].map(say.rankText), ['0', 'less than 1', '1', '55', '99', 'more than 99', 'more than 99']);
   assert.equal(say.span(10, 20), '10 to 20 kilograms'); assert.equal(say.span(20, 10), '10 to 20 kilograms'); assert.equal(say.span(15, 15), '15 kilograms'); assert.equal(say.span(1, 1), '1 kilogram');
   const s = { low: 199000, high: 206000, density: 19.95, rank: 63.4, used: 1 };
   assert.equal(say.answer('Weld County', 'glyphosate', 2017, s), 'In 2017, an estimated <b>199,000 to 206,000 kilograms</b> of glyphosate were applied to crops in Weld County. 63% of the other counties had less per square kilometer of land.');

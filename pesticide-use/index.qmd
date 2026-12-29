@@ -12,6 +12,7 @@ css:
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <script>var early = new Map(['data/index.json', 'data/land.gz', '../places/data/counties.gz'].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
       <link rel="modulepreload" href="../places/page.js"><link rel="modulepreload" href="../places/list.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/chart.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="read.js"><link rel="modulepreload" href="match.js">
 ---
 
@@ -160,7 +161,7 @@ Every zip file has one table for each year, a list of all pesticides with the ye
 - **Differences between neighboring counties.** The rates come from districts of several counties, so two neighboring counties with the same crops receive the same rate. USGS made the estimates for regions and watersheds and does not recommend a detailed reading of single counties.
 - **Use outside of crops.** Pesticides used in homes and gardens, on lawns and roadsides, in forests or against mosquitoes are not included.
 - **Seed treatments since 2015.** From 2015 on, the surveys that USGS uses no longer include pesticides that are applied to seed. Pesticides that are mostly used that way fall in that year without a real change in use. The high estimate of imidacloprid for the lower 48 states is 1.05 million kilograms in 2014 and 468,000 in 2015.
-- **The years 2018 and 2019.** USGS calls them preliminary. The table of 2019 has 69 pesticides, where the years before it have between 289 and 410. USGS has announced final estimates for 2018 to 2022 for March 2027.
+- **The years 2018 and 2019.** USGS calls them preliminary. The table of 2019 has 69 pesticides, where the years before it have between 289 and 410. USGS has announced final estimates for 2018 to 2022.
 - **A year without an estimate.** A pesticide that has no estimate in a year was not estimated, which is different from no use. The page then shows no point for that year, and a list receives an empty cell.
 - **Low estimates above high ones.** In 1.31% of the rows, the low estimate of USGS is larger than the high one, in half of them by 9% or less. The page shows both as they were published.
 - **Sums of two pesticides.** From 2013 on, the tables contain metolachlor and dimethenamid a second time, each added to its isomer. These two entries can be looked up, and the list of the most used pesticides leaves them out so that nothing is counted twice.
@@ -174,6 +175,7 @@ The page gives the amounts by county, as USGS publishes them. I can prepare them
 
 - **Groups of pesticides.** The sum of a class, such as all organophosphates or all triazines, by county and year.
 - **Other areas.** Watersheds, health districts or the service area of a hospital.
+- **Finer maps for recent years.** For 101 pesticides and the years 2013 to 2017, USGS has also published [maps at 1 km](https://catalog.data.gov/dataset/mapping-of-101-agricultural-pesticides-annually-for-2013-2017-for-the-conterminous-united-) of the estimated use. They can be summarized for census tracts or for the surroundings of an address.
 - **Finer data for California.** The use reports of California give the amounts for sections of about one square mile and by date, which allows estimates near an address.
 
 [Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Pesticide%20use%20finder) with a brief description of your study. Please leave patient data out of the message.

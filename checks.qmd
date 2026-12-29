@@ -241,6 +241,17 @@ At 1,902 regulatory monitor sites, the estimates of fine particles and the measu
 
 ::: {.job}
 ::: {.when}
+[Pesticide use finder](projects/pesticide-use.qmd#how-it-was-checked)
+:::
+::: {.what}
+### County amounts add up to the published state totals in 98.18% of 215,836 cases
+
+The county estimates of pesticide use of the U.S. Geological Survey were read for 28 years and added up by state. Of 215,836 state totals that the agency publishes separately, 98.18% agree within 1 kilogram or 0.1%, and all of them together differ by 0.0003%. This confirms that every table was read completely, and it does not test the estimates themselves.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Light at night finder](projects/light-at-night.qmd#how-it-was-checked)
 :::
 ::: {.what}
@@ -286,6 +297,7 @@ A check is most valuable when it fails. The comparisons revealed the following f
 - **A shortcut that overstates desert heat.** My first heat project estimated humidity from the daily minimum temperature, which is a common shortcut. At the Phoenix airport, this made a typical summer day 27\ °F too hot, so the [version for census tracts](heat-waves/tracts/index.qmd) takes humidity from another source.
 - **An unusable satellite year.** In 2009, almost a third of all neighborhoods share the same maximum value in the older record, so the [light at night finder](projects/light-at-night.qmd) excludes that year.
 - **Two early years that do not fit.** The record of fine particles begins in 1998. In that year its average for California is 29% lower than in the three years after it, and the national monitor network did not exist yet. In 1999 the estimates were 1.0 microgram below the monitors on average, almost twice the gap of any later year. The [air pollution finder](projects/air-pollution.qmd) therefore begins in 2000.
+- **One pesticide under two names.** The county tables of pesticide use spell five pesticides in two ways, each in different years, and they list a sixth, IBA, under two names that the state tables of the same agency treat as one. Left as they are, each of these series is split in two. The [pesticide use finder](projects/pesticide-use.qmd) joins the six pairs and lists every original name in its downloads.
 - **A suppression rule that is easy to overlook.** The Census Bureau suppresses a median that is smaller than its own margin of error, although its older files still contain it. In the [deprivation index](projects/deprivation-index.qmd), those medians are now treated as missing in every period.
 - **A source that proved unreliable.** Medicare's annual hospital files were evaluated as a way to identify every facility with radiation therapy. They proved too unreliable, so the [drive time finder](projects/drive-times.qmd) does not use them.
 - **A popular method that underperformed.** AutoTS, a package that searches automatically for the best forecasting model, had about twice the error of CDC's combined forecast for the flu in each of four configurations. The [flu forecast](projects/flu-forecast.qmd) uses the model that performed best on the same weeks.

@@ -23,6 +23,7 @@ project:
     - "smoke-days/index.qmd"
     - "light-at-night/index.qmd"
     - "air-pollution/index.qmd"
+    - "pesticide-use/index.qmd"
     - "drive-times/index.qmd"
     - "hot-spots/index.qmd"
     - "cancer-patterns/index.qmd"
@@ -84,6 +85,8 @@ project:
     - light-at-night/data/**
     - air-pollution/*.js
     - air-pollution/data/**
+    - pesticide-use/*.js
+    - pesticide-use/data/**
     - drive-times/*.js
     - drive-times/data/**
     - indice-de-marginacion/*.js

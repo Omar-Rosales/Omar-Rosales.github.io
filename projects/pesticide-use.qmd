@@ -1,0 +1,55 @@
+---
+title: "Pesticide use finder"
+pagetitle: "Pesticide use finder, how it was made"
+short: "Pesticide use"
+description: "How much of each pesticide was applied to crops in every county of the lower 48 states, in each year from 1992 to 2019. Look up a county or attach pesticide use to your own list."
+order: 0.117
+tool: true
+still: "../assets/img/pesticide-use.webp"
+still-alt: "Map of the lower 48 states made of dots, colored by the glyphosate applied to crops in 2017. The Corn Belt, the lower Mississippi Valley and the Central Valley of California are bright, and the mountain West is dark."
+live: "pesticide-use/index.html"
+live-label: "Open the pesticide use finder"
+image: ../assets/img/pesticide-use-card.png
+image-alt: "Map of the lower 48 states made of dots, colored by the glyphosate applied to crops in 2017. The Corn Belt, the lower Mississippi Valley and the Central Valley of California are bright, and the mountain West is dark."
+area: "us"
+place: "Lower 48 states"
+number: "527"
+number-label: "pesticides, by county, from 1992 to 2019"
+themes: [Maps, Informatics]
+data: "EPest county estimates of agricultural pesticide use (Pesticide National Synthesis Project, U.S. Geological Survey), 2020 Census"
+methods: "One layout for 28 years of tables, county codes of 2020, amount per land area, national ranks, comparison with published state totals"
+tools: "Python, pandas, JavaScript, GitHub Actions"
+---
+
+## Why it is useful
+
+Studies of cancer, Parkinson's disease and birth outcomes often ask how much of a pesticide was used where a participant lived. For the United States, the public estimates that cover every county and every year are those of the U.S. Geological Survey (USGS). They are published as separate tables for single years and groups of years, with one row for each pesticide and county, more than 9 million rows in all.
+
+This tool puts the 28 years into one layout. A county, a pesticide and a year give the low and the high estimate at once, and a list of participants with places and years receives the amounts of the pesticides that a study needs.
+
+## What it does
+
+- Shows the estimated use of any of 527 pesticides in any county of the lower 48 states, with the change over the years, a map of the country and the most used pesticides of the county.
+- Attaches the use of up to 10 pesticides to a list of counties, census tracts or ZIP codes with years. It can use the same year or the average of the preceding 1, 3, 5 or 10 years.
+- Reports the low and the high estimate, the amount per square kilometer of land and the share of counties with less, and writes a paragraph for the methods section.
+- Provides all of the data as downloadable files with a data dictionary and a read-me.
+- Keeps the list private, because all processing happens in the browser and the rows are never uploaded.
+
+## How it was checked
+
+- All 9,562,214 rows of the USGS tables were read. After the rows in which both estimates are zero were left out and the two names of one ingredient were joined, 9,455,682 rows remain, and every county code matched a county of 2020.
+- The county amounts were added up by state and compared with the state totals that USGS publishes separately. Of 215,836 state totals, 98.18% agree within 1 kilogram or 0.1%, and all of them together differ by 0.0003%. This confirms that the tables were read completely, and it is not a test of the estimates themselves.
+- All 533 names of pesticides in the tables were read one by one, and 6 pairs that are the same ingredient under two names were joined.
+- The web page and the Python version are tested against each other every time the site is updated.
+
+The checks and the limitations are described [in more detail](../pesticide-use/index.qmd#how-it-was-checked) on the tool's page.
+
+## What it shows
+
+By the high estimate, the use of glyphosate on crops in the lower 48 states rose from 7.9 million kilograms in 1992 to 130 million in 2012, a factor of 16, and it has stayed near that level since. In 1992 atrazine was the most used pesticide in 777 counties, more than any other pesticide. In 2017 glyphosate was the most used pesticide in 1,892 of the 3,108 counties. The use of atrazine itself changed little, from 38 million kilograms in 1992 to 34 million in 2017.
+
+Not every change in the tables is a change in the fields. The estimate of imidacloprid fell from 1.05 million kilograms in 2014 to 468,000 kilograms in 2015, because the surveys stopped counting seed treatments in that year.
+
+The estimates describe counties and not people. USGS made them for regions and watersheds, and a census tract or a ZIP code receives the numbers of its whole county.
+
+This is an independent project. The U.S. Geological Survey, which makes the estimates, did not make or review it.

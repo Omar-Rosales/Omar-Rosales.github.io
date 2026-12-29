@@ -10,7 +10,8 @@ export const density = v => { const r = sig(v, 2); return r === 0 ? '0' : r < .0
 const percent = r => r >= 99.5 ? 'More than 99%' : r < .5 ? 'Fewer than 1%' : `${Math.round(r)}%`;
 // Two estimates as one phrase. USGS publishes some low estimates that are larger than the high ones, so the smaller number goes first.
 export const span = (low, high) => { const [a, b] = [Math.min(low, high), Math.max(low, high)]; return kg(a) === kg(b) ? `${kg(b)} ${kg(b) === '1' ? 'kilogram' : 'kilograms'}` : `${kg(a)} to ${kg(b)} kilograms`; };
-export const rankText = r => String(Math.round(r));
+// The share of counties with less, for a cell of the table: 99.97 is more than 99 and not 100
+export const rankText = r => r >= 99.5 ? 'more than 99' : r > 0 && r < .5 ? 'less than 1' : String(Math.round(r));
 
 // s: what read.js says about the county and the pesticide in that year
 export const answer = (county, pesticide, year, s) => !s || !s.used ? `The U.S. Geological Survey has no estimate of ${pesticide} for ${year}.`

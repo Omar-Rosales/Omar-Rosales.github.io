@@ -26,7 +26,7 @@ from pack import write_gz  # noqa: E402
 from share import dictionary, write_zip  # noqa: E402
 
 FIRST, LAST = 1992, 2019
-PRELIMINARY = [2018, 2019]          # USGS calls these two years preliminary. The final ones are announced for March 2027
+PRELIMINARY = [2018, 2019]          # USGS calls these two years preliminary and has announced final estimates for 2018 to 2022
 YEARLY = "https://water.usgs.gov/nawqa/pnsp/usage/maps/county-level/PesticideUseEstimates/EPest.county.estimates.{}.txt"       # 1992 to 2012
 ITEMS = {"2013-2017": "5e95c12282ce172707f2524e", "2018": "6081a706d34e8564d686618e"}      # data releases on ScienceBase
 DOIS = {"2019": "https://doi.org/10.5066/P9EDTHQL"}
