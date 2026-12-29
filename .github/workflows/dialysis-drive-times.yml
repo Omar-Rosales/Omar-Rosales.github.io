@@ -1,0 +1,84 @@
+# Computes the drive from where people live to the closest dialysis facility that was open in each year, over every street of the
+# United States, writes the files of the dialysis drive time finder, renews the files to download and then updates the site.
+# It takes one to three hours, nearly all of it for the download of the streets.
+# It runs when the model changes, and you can also start it by hand from the Actions tab.
+# When Medicare's files of a new year are complete, run facilities.py as its first lines say, set the last year in facilities.py and
+# route.py, and save the new facilities.csv. That starts this job.
+name: Update the dialysis drive times
+
+on:
+  push:
+    branches: [main]
+    paths: ["dialysis-drive-times/model/facilities.csv", "dialysis-drive-times/model/route.py", "dialysis-drive-times/model/build.py", "dialysis-drive-times/model/streets.sh", "drive-times/model/roads.cpp", ".github/workflows/dialysis-drive-times.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: dialysis-drive-times
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: dialysis-drive-times/model/requirements.txt
+
+      # The streets take hours, so the router's answer is kept with the files to download. A later run uses it again if the facilities,
+      # the router and the scripts around it are the same as then, for example when only the page's files are packed in another way.
+      # The router stops if the search for the closest of many facilities and the search for one facility at a time disagree.
+      - name: Download the streets and find the closest facility of every year
+        run: |
+          pip install --quiet -r dialysis-drive-times/model/requirements.txt
+          mkdir -p "$RUNNER_TEMP/drives" "$RUNNER_TEMP/last"
+          python dialysis-drive-times/model/route.py before "$RUNNER_TEMP/drives"
+          mark=$(cat "$RUNNER_TEMP/drives/places.csv" "$RUNNER_TEMP/drives/sets.txt" dialysis-drive-times/model/route.py dialysis-drive-times/model/streets.sh drive-times/model/roads.cpp | sha256sum | cut -c1-64)
+          if gh release download dialysis --pattern dialysis-drive-times-router.zip --dir "$RUNNER_TEMP/last" 2> /dev/null && unzip -q -o "$RUNNER_TEMP/last/dialysis-drive-times-router.zip" -d "$RUNNER_TEMP/last" && [ "$(cat "$RUNNER_TEMP/last/mark.txt" 2> /dev/null)" = "$mark" ]; then
+            echo "The facilities, the router and its scripts are those of the last run, so its drives are used again."
+            cp "$RUNNER_TEMP"/last/near.npz "$RUNNER_TEMP"/last/origins.csv.gz "$RUNNER_TEMP"/last/check.json "$RUNNER_TEMP"/last/streets.txt "$RUNNER_TEMP/drives/"
+          else
+            sudo mkdir -p /mnt/roads; sudo chown "$USER" /mnt/roads
+            WORK=/mnt/roads bash dialysis-drive-times/model/streets.sh "$RUNNER_TEMP/drives"
+            date -u "+%B %Y" > "$RUNNER_TEMP/drives/streets.txt"; echo "$mark" > "$RUNNER_TEMP/drives/mark.txt"
+            printf '%s\n' "The router's answer behind the dialysis drive time finder, https://omar-rosales.github.io/dialysis-drive-times/" "near.npz has, for every year from 1985 to 2025 and every row of origins.csv.gz, the drive to the closest facility in tenths of a minute and of a mile, and its row in places.csv. 65535 means that no road leads to a facility." "License: Open Database License, https://opendatacommons.org/licenses/odbl/1-0/. The streets are from OpenStreetMap contributors, https://www.openstreetmap.org/copyright" > "$RUNNER_TEMP/drives/README.txt"
+            (cd "$RUNNER_TEMP/drives" && zip -q "$RUNNER_TEMP/dialysis-drive-times-router.zip" near.npz origins.csv.gz places.csv sets.txt check.json streets.txt mark.txt README.txt)
+            gh release view dialysis > /dev/null 2>&1 || gh release create dialysis --target main --title "Drive times to dialysis facilities, 1985 to 2025" --notes-file dialysis-drive-times/model/notes.md
+            gh release upload dialysis "$RUNNER_TEMP/dialysis-drive-times-router.zip" --clobber
+          fi
+
+      - name: Write the files of the page and the files to download
+        run: |
+          rm -rf dialysis-drive-times/data
+          python dialysis-drive-times/model/build.py "$RUNNER_TEMP/drives" dialysis-drive-times/data "$RUNNER_TEMP/downloads"
+
+      # Nothing goes online if the page and the Python version disagree, or if the page quotes a check that the new numbers do not give
+      - name: Check it
+        run: |
+          python dialysis-drive-times/tests/make_cases.py
+          node --test dialysis-drive-times/tests/*.test.mjs
+
+      - name: Renew the files to download
+        run: |
+          gh release view dialysis > /dev/null 2>&1 || gh release create dialysis --target main --title "Drive times to dialysis facilities, 1985 to 2025" --notes-file dialysis-drive-times/model/notes.md
+          gh release upload dialysis "$RUNNER_TEMP"/downloads/*.zip --clobber
+
+      - name: Save it and update the site
+        run: |
+          git add dialysis-drive-times/data dialysis-drive-times/tests/cases.json
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Update the dialysis drive times through $(node -p 'require("./dialysis-drive-times/data/index.json").last')"
+          for k in 1 2 3 4 5; do git pull --quiet --rebase && git push --quiet && break; sleep 5; done
+          gh workflow run publish.yml

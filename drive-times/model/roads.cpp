@@ -1,9 +1,14 @@
-// Drive times from where people live to every cancer center, over the streets of OpenStreetMap.
+// Drive times from where people live to every cancer center, or to the closest of many places, over the streets of OpenStreetMap.
 //
-//   roads <roads.osm.pbf, with the places of the nodes on the ways> <origins.csv> <centers.csv> <out.bin> [threads]
+//   roads <roads.osm.pbf, with the places of the nodes on the ways> <origins.csv> <centers.csv> <out.bin> [threads] [sets.txt]
 //
 // origins.csv and centers.csv have a title row and the columns lat,lon. out.bin gets two tables of numbers, origins x centers:
 // seconds and meters as 32-bit floats, -1 where no road leads there.
+//
+// With sets.txt, the question is another one: which of many places is the closest. Each line of sets.txt is one set of places, as the
+// numbers of their rows in centers.csv, counted from 0 and divided by spaces. A set can be the dialysis facilities that were open in one
+// year. out.bin then gets three tables, sets x origins: seconds and meters as 32-bit floats and the row of the closest place as a 32-bit
+// whole number, all -1 where no road leads to any place of the set. One search per set finds this, starting from all of its places at once.
 // A street between two junctions is one edge. Long streets also get a point every 400 m, so that a trip can begin close to a house in the
 // country. Speeds follow the posted limits, and the kind of street and how dense the streets are where there is none. The search is Dijkstra's, backwards from each center, so that one-way streets count in the direction of the trip.
 #include <algorithm>
@@ -176,6 +181,28 @@ int main(int argc, char** argv) {
     vector<vector<Near>> starts(N); { std::atomic<size_t> k{0}; vector<std::thread> t; for (int w = 0; w < threads; w++) t.emplace_back([&] { for (size_t i; (i = k++) < N;) starts[i] = near(from[i].first, from[i].second, 6); }); for (auto& x : t) x.join(); }
     { vector<float> d; for (auto& s : starts) d.push_back(s.empty() ? 1e9 : s[0].m); std::sort(d.begin(), d.end()); std::printf("places are %.0f m from a street in the middle, %.0f m at 99%%, %.0f m at most\n", d[N / 2], d[N * 99 / 100], d[N - 1]); std::fflush(stdout); }
     constexpr float LAST = 1 / (20 * 0.44704f), BENT = 1.3f;       // the way to the street at 20 mph, a little longer than the straight line
+    if (argc > 6) {
+        // The closest place of each set. The search starts from every place of the set at once and carries along which place a point belongs to.
+        vector<vector<uint32_t>> sets; { std::ifstream in(argv[6]); string line; while (std::getline(in, line)) { std::stringstream s(line); vector<uint32_t> v; uint32_t x; while (s >> x) { if (x >= M) { std::cerr << "sets.txt names a row that centers.csv does not have\n"; return 1; } v.push_back(x); } sets.push_back(v); } }
+        size_t S = sets.size();
+        vector<vector<Near>> ends(M); { std::atomic<size_t> k{0}; vector<std::thread> t; for (int w = 0; w < threads; w++) t.emplace_back([&] { for (size_t j; (j = k++) < M;) ends[j] = near(to[j].first, to[j].second, 6); }); for (auto& x : t) x.join(); }
+        { vector<float> d; for (auto& s : ends) d.push_back(s.empty() ? 1e9 : s[0].m); std::sort(d.begin(), d.end()); if (M) std::printf("the places to drive to are %.0f m from a street in the middle, %.0f m at 99%%, %.0f m at most\n", d[M / 2], d[M * 99 / 100], d[M - 1]); std::fflush(stdout); }
+        vector<float> seconds(S * N, -1), length(S * N, -1); vector<int32_t> which(S * N, -1); std::atomic<size_t> k{0};
+        auto work = [&] {
+            vector<float> d(n), l(n); vector<uint32_t> own(n); using Item = std::pair<float, uint32_t>;
+            for (size_t s; (s = k++) < S;) {
+                std::fill(d.begin(), d.end(), INFINITY); std::priority_queue<Item, vector<Item>, std::greater<Item>> q;
+                for (uint32_t j : sets[s]) for (const Near& e : ends[j]) { float t = e.m * BENT * LAST; if (t < d[e.p]) { d[e.p] = t; l[e.p] = e.m * BENT; own[e.p] = j; q.push({t, e.p}); } }
+                size_t seen = 0; while (!q.empty()) { auto [t, p] = q.top(); q.pop(); if (t > d[p]) continue; seen++; for (uint32_t a = first[p]; a < first[p + 1]; a++) { const Arc& e = arcs[a]; float v = t + e.seconds; if (v < d[e.to]) { d[e.to] = v; l[e.to] = l[p] + e.meters; own[e.to] = own[p]; q.push({v, e.to}); } } }
+                for (size_t i = 0; i < N; i++) { float best = INFINITY, far = -1; int32_t at = -1; for (const Near& b : starts[i]) { float v = d[b.p] + b.m * BENT * LAST; if (v < best) { best = v; far = l[b.p] + b.m * BENT; at = (int32_t)own[b.p]; } } if (best < INFINITY) { seconds[s * N + i] = best; length[s * N + i] = far; which[s * N + i] = at; } }
+                std::printf("set %zu with %zu places: %zu points reached\n", s, sets[s].size(), seen); std::fflush(stdout);
+            }
+        };
+        vector<std::thread> t; for (int w = 0; w < std::min<int>(threads, S); w++) t.emplace_back(work); for (auto& x : t) x.join();
+        std::ofstream out(argv[4], std::ios::binary); out.write((char*)seconds.data(), seconds.size() * 4); out.write((char*)length.data(), length.size() * 4); out.write((char*)which.data(), which.size() * 4);
+        std::printf("%zu sets x %zu origins, the closest of %zu places\n", S, N, M);
+        return 0;
+    }
     vector<float> seconds(N * M, -1), length(N * M, -1); std::atomic<size_t> k{0};
     auto work = [&] {
         vector<float> d(n), l(n); using Item = std::pair<float, uint32_t>;

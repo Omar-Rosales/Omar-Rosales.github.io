@@ -24,7 +24,7 @@ export class TractMap {
   // paint gives the color of what values holds
   constructor(canvas, paint = v => v ? PAINT[v.rank] : '#5c6880') { Object.assign(this, { canvas, paint }); }
   // state comes from unpackOutlines, county is the code without the state, and values gives { rank } for the code of a tract.
-  // over can hold the outlines of another census, whose borders go on top as white lines. this.marks can hold points [longitude, latitude].
+  // over can hold the outlines of another census, whose borders go on top as white lines. this.marks can hold points [longitude, latitude], and this.markSize their radius when it is not 6.
   show(state, county, values, over = null) { const same = this.state === state && this.county === county && this.over === over; Object.assign(this, { state, county, values, over }); if (!same) this.fitted = null; this.draw(); }
   fit(width, height) {
     if (this.fitted?.width === width && this.fitted.height === height) return this.fitted;
@@ -49,7 +49,7 @@ export class TractMap {
     for (const mine of [false, true]) { pen.globalAlpha = mine ? 1 : .26; for (const s of seen) if (s.mine === mine) { pen.fillStyle = this.paint(this.values.get(s.id)); pen.fill(s.path, 'evenodd'); pen.stroke(s.path); } }
     pen.globalAlpha = 1; if (older) { pen.strokeStyle = '#fff'; pen.lineWidth = count > 600 ? .6 : count > 150 ? .9 : 1.3; pen.stroke(older); }
     pen.strokeStyle = '#0d1016'; pen.lineWidth = 4; pen.stroke(border); pen.strokeStyle = '#fff'; pen.lineWidth = 1.8; pen.stroke(border);
-    for (const [lon, lat] of this.marks ?? []) { pen.beginPath(); pen.arc(this.fitted.X(lon), this.fitted.Y(lat), 6, 0, 7); pen.fillStyle = '#ffb238'; pen.fill(); pen.strokeStyle = '#0d1016'; pen.lineWidth = 2; pen.stroke(); }
+    for (const [lon, lat] of this.marks ?? []) { pen.beginPath(); pen.arc(this.fitted.X(lon), this.fitted.Y(lat), this.markSize ?? 6, 0, 7); pen.fillStyle = '#ffb238'; pen.fill(); pen.strokeStyle = '#0d1016'; pen.lineWidth = this.markSize ? 1.4 : 2; pen.stroke(); }
     const on = this.chosen && seen.find(s => s.id === this.chosen); if (on) { pen.strokeStyle = '#0d1016'; pen.lineWidth = 6; pen.stroke(on.path); pen.strokeStyle = '#fff'; pen.lineWidth = 3; pen.stroke(on.path); }
   }
   // The tract under a point of the page: { id, mine, middle }
