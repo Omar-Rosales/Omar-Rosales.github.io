@@ -1,0 +1,5 @@
+183 airports have a square
+2010-11: 151 days, 15 s
+2011-12: 152 days, 16 s
+2012-13: 151 days, 16 s
+2026-27: 48 days, 5 s

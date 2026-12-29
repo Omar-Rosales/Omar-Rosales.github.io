@@ -1,0 +1,42 @@
+          row      col      km
+count  183.00   183.00  183.00
+mean   353.54   784.17    1.59
+std    115.67   354.46    0.66
+min     49.00    32.00    0.09
+25%    263.50   546.50    1.17
+50%    363.00   826.00    1.54
+75%    436.00  1070.00    2.08
+max    582.00  1365.00    4.02
+2011 {'low': ((151, 3108), -387, 770, 270.9), 'high': ((151, 3108), -104, 995, 479.5), 'point_low': ((151, 183), -390, 734, 267.1), 'point_high': ((151, 183), -86, 934, 467.8)}
+2012 {'low': ((152, 3108), -278, 768, 327.9), 'high': ((152, 3108), -136, 964, 544.8), 'point_low': ((152, 183), -228, 729, 318.4), 'point_high': ((152, 183), -75, 919, 530.3)}
+2013 {'low': ((151, 3108), -327, 762, 287.8), 'high': ((151, 3108), -130, 1013, 497.2), 'point_low': ((151, 183), -332, 709, 283.4), 'point_high': ((151, 183), -231, 930, 484.7)}
+2027 {'low': ((48, 3108), -97, 797, 363.2), 'high': ((48, 3108), 122, 936, 567.3)}
+17031 Cook County coldest low -7.4 on day 101 mean of the winter 30.1
+08031 Denver County coldest low -14.5 on day 93 mean of the winter 36.1
+48201 Harris County coldest low 21.1 on day 93 mean of the winter 57.9
+27053 Hennepin County coldest low -21.6 on day 82 mean of the winter 20.8
+06037 Los Angeles County coldest low 35.8 on day 61 mean of the winter 57.3
+12086 Miami-Dade County coldest low 35.5 on day 44 mean of the winter 68.3
+bytes of January 2020: 64313367
+{'time': ((31,), 'int32', 'days since 1800-01-01 00:00:00'), 'lat': ((596,), 'float32', 'degrees_north'), 'lon': ((1385,), 'float32', 'degrees_east'), 'tmax': ((31, 596, 1385), 'float64', 'degree_Celsius'), 'tmin': ((31, 596, 1385), 'float64', 'degree_Celsius'), 'prcp': ((31, 596, 1385), 'float64', 'millimeter'), 'tavg': ((31, 596, 1385), 'float64', 'degree_Celsius')}
+{'date_created': '2022-09-02 07:57:18.245530', 'date_modified': '2022-09-02 07:57:18.245988', 'Conventions': 'CF-1.7, ACDD-1.3', 'ncei_template_version': 'NCEI_NetCDF_Grid_Template_v2.0', 'title': 'nClimGrid-Daily, Gridded Fields', 'source': 'GHCN-Daily, nClimGrid-Monthly', 'product_version': 'v1-0-0 20220829', 'keywords': 'Earth Science > Atmosphere > Atmospheric Temperature > Surface Temperature > Maximum/Minimum Temperature > 24 Hour Maximum Temperature, Earth Science > Atmosphere > Atmospheric Temperature > Surface Temperature > Maximum/Minimum Temperature > 24 Hour Minimum Temperature, Earth Science > Atmosphere > Atmospheric Temperature > Surface Temperature > Air Temperature, Earth Science > Atmosphere > Precipitation > Precipitation Amount > 24 Hour Precipitation Amount> Sensor Counts', 'keywords_vocabulary': 'NASA Global Change Master Directory (GCMD) Earth Science Keywords', 'standard_name_vocabulary': 'Standard Name Table v72', 'institution': 'NOAA National Centers for Environmental Information (NCEI)', 'summary': "This file is part of NCEI's nClimGrid-Daily product and contains one month of daily gridded fields of daily maximum, minimum, and average temperatures as well as 24-hour precipitation for the contiguous United States. The full period of record is 1951-present, and there is one NetCDF file per year/month. The resolution of the grid is 1/24th of a degree, or 0.04167 degrees, latitude and longitude, yielding 24 pixels per degree.", 'license': 'no restrictions', 'creator_name': 'NOAA National Centers for Environmental Information (NCEI)', 'creator_type': 'institution', 'creator_institution': 'NOAA National Centers for Environmental Information (NCEI)', 'creator_url': 'https://www.ncei.noaa.gov', 'publisher_name': 'NOAA National Centers for Environmental Information (NCEI)', 'publisher_type': 'institution', 'publisher_url': 'https://www.ncei.noaa.gov', 'geospatial_lat_min': np.float32(24.5625), 'geospatial_lat_max': np.float32(49.354168), 'geospatial_lon_min': np.float32(-124.6875), 'geospatial_lon_max': np.float32(-67.020836), 'geospatial_lat_units': 'degrees_north', 'geospatial_lon_units': 'degrees_east', 'time_coverage_resolution': 'P1D', 'time_coverage_start': '2020-01-01', 'time_coverage_end': '2020-01-31', 'program': 'Center for Weather and Climate/Climate Science Branch/Products Section', 'geospatial_lat_resolution': '0.04167 degrees', 'geospatial_lon_resolution': '0.04167 degrees', 'platform': 'station'}
+CO (3532, 5) ['station', 'day', 'max_temp_f', 'min_temp_f', 'network']
+  station         day  max_temp_f  min_temp_f  network
+0     AKO  2010-11-01        63.0        38.0  CO_ASOS
+1     BKF  2010-11-01        57.2        39.2  CO_ASOS
+2     COS  2010-11-01        58.0        33.0  CO_ASOS
+station
+AKO    883
+BKF    883
+COS    883
+LHX    883
+IL (3532, 5) ['station', 'day', 'max_temp_f', 'min_temp_f', 'network']
+  station         day  max_temp_f  min_temp_f  network
+0     MDW  2010-11-01        53.6        39.9  IL_ASOS
+1     MLI  2010-11-01        55.4        30.9  IL_ASOS
+2     PIA  2010-11-01        55.0        35.0  IL_ASOS
+station
+MDW    883
+MLI    883
+PIA    883
+SPI    883
