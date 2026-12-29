@@ -1,0 +1,198 @@
+{
+ "1998": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_1995_1999_dbf.zip",
+  "bytes": 45943611,
+  "archivo": "defunciones_base_datos_1998_dbf/DEFUN98.dbf",
+  "filas": 444665,
+  "cancer": 52670
+ },
+ "1999": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_1995_1999_dbf.zip",
+  "bytes": 45943611,
+  "archivo": "defunciones_base_datos_1999_dbf/DEFUN99.DBF",
+  "filas": 443950,
+  "cancer": 53662
+ },
+ "2000": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2000_2004_dbf.zip",
+  "bytes": 60459601,
+  "archivo": "defunciones_base_datos_2000_dbf/DEFUN00.dbf",
+  "filas": 437667,
+  "cancer": 54996
+ },
+ "2001": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2000_2004_dbf.zip",
+  "bytes": 60459601,
+  "archivo": "defunciones_base_datos_2001_dbf/DEFUN01.dbf",
+  "filas": 443127,
+  "cancer": 56201
+ },
+ "2002": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2000_2004_dbf.zip",
+  "bytes": 60459601,
+  "archivo": "defunciones_base_datos_2002_dbf/DEFUN02.dbf",
+  "filas": 459687,
+  "cancer": 58599
+ },
+ "2003": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2000_2004_dbf.zip",
+  "bytes": 60459601,
+  "archivo": "defunciones_base_datos_2003_dbf/DEFUN03.dbf",
+  "filas": 472140,
+  "cancer": 60046
+ },
+ "2004": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2000_2004_dbf.zip",
+  "bytes": 60459601,
+  "archivo": "defunciones_base_datos_2004_dbf/DEFUN04.dbf",
+  "filas": 473417,
+  "cancer": 61248
+ },
+ "2005": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2005_2009_dbf.zip",
+  "bytes": 72856934,
+  "archivo": "defunciones_base_datos_2005_dbf/DEFUN05.dbf",
+  "filas": 495240,
+  "cancer": 63128
+ },
+ "2006": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2005_2009_dbf.zip",
+  "bytes": 72856934,
+  "archivo": "defunciones_base_datos_2006_dbf/DEFUN06.dbf",
+  "filas": 494471,
+  "cancer": 63888
+ },
+ "2007": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2005_2009_dbf.zip",
+  "bytes": 72856934,
+  "archivo": "defunciones_base_datos_2007_dbf/DEFUN07.dbf",
+  "filas": 514420,
+  "cancer": 65112
+ },
+ "2008": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2005_2009_dbf.zip",
+  "bytes": 72856934,
+  "archivo": "defunciones_base_datos_2008_dbf/DEFUN08.dbf",
+  "filas": 539530,
+  "cancer": 67048
+ },
+ "2009": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2005_2009_dbf.zip",
+  "bytes": 72856934,
+  "archivo": "defunciones_base_datos_2009_dbf/DEFUN09.dbf",
+  "filas": 564673,
+  "cancer": 68454
+ },
+ "2010": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2010_2014_dbf.zip",
+  "bytes": 94456752,
+  "archivo": "defunciones_base_datos_2010_dbf/DEFUN10.dbf",
+  "filas": 592018,
+  "cancer": 70240
+ },
+ "2011": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2010_2014_dbf.zip",
+  "bytes": 94456752,
+  "archivo": "defunciones_base_datos_2011_dbf/DEFUN11.dbf",
+  "filas": 590693,
+  "cancer": 71350
+ },
+ "2012": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2010_2014_dbf.zip",
+  "bytes": 94456752,
+  "archivo": "defunciones_base_datos_2012_dbf/DEFUN12.dbf",
+  "filas": 602354,
+  "cancer": 73240
+ },
+ "2013": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2010_2014_dbf.zip",
+  "bytes": 94456752,
+  "archivo": "defunciones_base_datos_2013_dbf/DEFUN13.DBF",
+  "filas": 623599,
+  "cancer": 75240
+ },
+ "2014": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2010_2014_dbf.zip",
+  "bytes": 94456752,
+  "archivo": "defunciones_base_datos_2014_dbf/DEFUN14.dbf",
+  "filas": 633641,
+  "cancer": 77091
+ },
+ "2015": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2015_2019_dbf.zip",
+  "bytes": 116617815,
+  "archivo": "defunciones_base_datos_2015/DEFUN15.DBF",
+  "filas": 655688,
+  "cancer": 79514
+ },
+ "2016": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2015_2019_dbf.zip",
+  "bytes": 116617815,
+  "archivo": "defunciones_base_datos_2016/DEFUN16.dbf",
+  "filas": 685766,
+  "cancer": 82502
+ },
+ "2017": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2015_2019_dbf.zip",
+  "bytes": 116617815,
+  "archivo": "defunciones_base_datos_2017/DEFUN17.dbf",
+  "filas": 703047,
+  "cancer": 84142
+ },
+ "2018": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2015_2019_dbf.zip",
+  "bytes": 116617815,
+  "archivo": "defunciones_base_datos_2018/DEFUN18.DBF",
+  "filas": 722611,
+  "cancer": 85754
+ },
+ "2019": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2015_2019_dbf.zip",
+  "bytes": 116617815,
+  "archivo": "defunciones_base_datos_2019/DEFUN19.DBF",
+  "filas": 747784,
+  "cancer": 88683
+ },
+ "2020": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2020/defunciones_base_datos_2020_dbf.zip",
+  "bytes": 32344612,
+  "archivo": "defun20.dbf",
+  "filas": 1086743,
+  "cancer": 90603
+ },
+ "2021": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2021/defunciones_base_datos_2021_dbf.zip",
+  "bytes": 31035888,
+  "archivo": "defun21.dbf",
+  "filas": 1122249,
+  "cancer": 90123
+ },
+ "2022": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2022/defunciones_base_datos_2022_dbf.zip",
+  "bytes": 25864505,
+  "archivo": "DEFUN22.dbf",
+  "filas": 847716,
+  "cancer": 89574
+ },
+ "2023": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2023/defunciones_base_datos_2023_dbf.zip",
+  "bytes": 28755241,
+  "archivo": "DEFUN23.dbf",
+  "filas": 799869,
+  "cancer": 91562
+ },
+ "2024": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2024/defunciones_base_datos_2024_dbf.zip",
+  "bytes": 28238311,
+  "archivo": "DEFUN24.dbf",
+  "filas": 819672,
+  "cancer": 95108
+ },
+ "2025": {
+  "direccion": "https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones_base_datos_2025_dbf.zip",
+  "bytes": 27200911,
+  "archivo": "DEFUN25.dbf",
+  "filas": 792187,
+  "cancer": 95362
+ }
+}
