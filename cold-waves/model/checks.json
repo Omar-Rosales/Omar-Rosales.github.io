@@ -1,0 +1,87 @@
+{
+ "airports": 183,
+ "first": 1952,
+ "last": 2026,
+ "all_days": 1916914,
+ "left_out": 137,
+ "since": 2011,
+ "days": 441288,
+ "mean": {
+  "within3": 79.1,
+  "within5": 93.9,
+  "bias": -0.41
+ },
+ "low": {
+  "within3": 61.2,
+  "within5": 81.3,
+  "bias": -0.86
+ },
+ "high": {
+  "within3": 80.4,
+  "within5": 92.6,
+  "bias": 0.05
+ },
+ "filed": {
+  "mean": {
+   "within3": 71.0,
+   "within5": 88.2,
+   "bias": -0.41
+  },
+  "low": {
+   "within3": 50.7,
+   "within5": 69.0,
+   "bias": -0.86
+  }
+ },
+ "early": {
+  "days": 476376,
+  "airports": 177,
+  "mean": {
+   "within3": 66.7,
+   "within5": 86.4,
+   "bias": -1.08
+  }
+ },
+ "hard": {
+  "days": 44954,
+  "mean": {
+   "within3": 70.7,
+   "within5": 89.0,
+   "bias": 1.0
+  }
+ },
+ "lowest": {
+  "winters": 2896,
+  "bias": 2.0,
+  "within5": 85.7
+ },
+ "cold": {
+  "airports": 169,
+  "airport_days": 18769,
+  "here_days": 19452,
+  "of_airport": 86.3,
+  "of_here": 83.3,
+  "within_a_day": 92.2
+ },
+ "winters": {
+  "n": 11855,
+  "correlation": 0.918,
+  "difference": 1.87
+ },
+ "long": {
+  "airports": 132,
+  "early": [
+   1952,
+   1971
+  ],
+  "late": [
+   2007,
+   2026
+  ],
+  "correlation": 0.996,
+  "air_early": 10.7,
+  "here_early": 11.6,
+  "air_late": 7.3,
+  "here_late": 7.5
+ }
+}

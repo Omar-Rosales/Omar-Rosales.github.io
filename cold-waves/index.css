@@ -1,0 +1,6 @@
+/* What the cold wave finder adds to the styles that it shares with the heat wave finder */
+.answer b { color: #1a47c4; }
+#winters { touch-action: pan-y; min-height: 300px; cursor: pointer; }
+.k-wave { background: #1d4fd7; } .k-cold { background: #86b6f6; } .k-other { background: #ced4de; } .k-night { background: #0e7c86; }
+#limit { min-height: 10.5em; }
+@media (max-width: 760px) { #limit { min-height: 0; } }

@@ -1,0 +1,241 @@
+---
+pagetitle: "Cold wave finder"
+description: "Every cold wave since the winter of 1951-52 in any county of the lower 48 states. Look up a county or attach cold exposure to your own list of places and dates. The tool is free, and your data stays in your browser."
+image: ../assets/img/cold-waves-card.png
+image-alt: "Map of the United States made of glowing dots that show the days each county spent in a cold wave in one winter."
+html-math-method: plain
+html-table-processing: none
+css:
+  - ../heat-waves/heat.css
+  - index.css
+include-in-header:
+  - text: |
+      <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <link rel="modulepreload" href="data.js"><link rel="modulepreload" href="exposure.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="add.js"><link rel="modulepreload" href="table.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="../heat-waves/map.js"><link rel="modulepreload" href="../heat-waves/list.js"><link rel="modulepreload" href="../heat-waves/add.js"><link rel="modulepreload" href="../heat-waves/exposure.js"><link rel="modulepreload" href="../heat-waves/data.js"><link rel="modulepreload" href="../heat-waves/figure.js"><link rel="modulepreload" href="../heat-waves/save.js"><link rel="modulepreload" href="../places/page.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/words.js"><link rel="modulepreload" href="../assets/ask.js"><link rel="modulepreload" href="../assets/download.js">
+---
+
+```{=html}
+<header class="quarto-title-block band sea toolband"><div class="wrap">
+<div class="toolhead">
+<h1>Cold wave finder</h1>
+<p class="lede">Every cold wave since the winter of 1951-52 for any county in the lower 48 states. Look up a county, or <a href="#add">attach cold exposure to your own list</a> of places and dates. It is the winter counterpart of the <a href="../heat-waves/">heat wave finder</a>.</p>
+</div>
+<noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
+
+<div class="heat" id="heat">
+<section class="sheet" aria-labelledby="h-county">
+<h2 id="h-county"><label for="county">Find a county</label></h2>
+<div class="pick"><input id="county" type="text" role="combobox" aria-expanded="false" aria-controls="options" aria-autocomplete="list" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="County name or ZIP code"><ul id="options" role="listbox" aria-label="Counties" hidden></ul></div>
+<!-- The hidden text holds the room that the first answer takes, so the page does not jump when the numbers arrive. The page replaces it. -->
+<p class="answer" id="answer" role="status"><span class="hold" aria-hidden="true">Cook County now has <b>7 days</b> in a cold wave in an average winter. From 1951-52 to 1970-71 it had <b>10</b>.</span></p>
+<p id="records"><span class="hold" aria-hidden="true">The winter of 2025-26 had 9. The most was 33, in 1962-63. This winter has had none so far.</span></p>
+<table class="weeks">
+<thead><tr id="spans"><th scope="col">An average winter</th><th scope="col"><span class="hold" aria-hidden="true">1951-52 to 1970-71</span></th><th scope="col"><span class="hold" aria-hidden="true">2006-07 to 2025-26</span></th></tr></thead>
+<tbody id="numbers">
+<tr data-measure="days"><th scope="row">Days in a cold wave</th><td><span class="hold" aria-hidden="true">10.2</span></td><td><span class="hold" aria-hidden="true">6.7</span></td></tr>
+<tr data-measure="waves"><th scope="row">Cold waves</th><td><span class="hold" aria-hidden="true">2.8</span></td><td><span class="hold" aria-hidden="true">2.0</span></td></tr>
+<tr data-measure="night"><th scope="row">Cold nights</th><td><span class="hold" aria-hidden="true">11.6</span></td><td><span class="hold" aria-hidden="true">8.3</span></td></tr>
+<tr data-measure="ice"><th scope="row">Days that stayed at 32&nbsp;°F or colder</th><td><span class="hold" aria-hidden="true">44.8</span></td><td><span class="hold" aria-hidden="true">37.6</span></td></tr>
+<tr data-measure="lowest"><th scope="row">Lowest temperature</th><td><span class="hold" aria-hidden="true">−7.3 °F</span></td><td><span class="hold" aria-hidden="true">−6.6 °F</span></td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="country" aria-labelledby="h-map">
+<div class="maphead">
+<h2 id="h-map">Winter of <span id="mapyear"></span></h2>
+<p class="drop"><label for="measure">Show</label><select id="measure"><option>Days in a cold wave</option></select></p>
+</div>
+<div class="mapbox"><canvas id="map" role="img" aria-label="Map of the lower 48 states. Each dot has the color of the county under it. The search box gives the same numbers in words."></canvas><div class="tip" id="maptip" hidden></div></div>
+<div class="scale" id="scale" aria-hidden="true"><i></i><ol></ol></div>
+<p id="mapsay" role="status"></p>
+<div class="years"><button type="button" class="btn-line" id="play" aria-label="Play all winters">Play</button>
+<div class="strip"><svg id="strip" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="year" min="0" max="75" value="75" step="1" aria-label="Winter"><p aria-hidden="true"><span id="firstyear">1951-52</span><span id="lastyear">2026-27</span></p></div></div>
+</section>
+
+<section class="paper" aria-label="Charts of the county">
+<div class="one">
+<h2 id="h-winters">Days in a cold wave</h2>
+<p class="soft">Every bar represents a winter, and the year under it is the one in which the winter ended. Select one to see it on the map and day by day below.</p>
+<div class="plot"><div id="winters" role="img" aria-label="Every winter since 1951-52"></div><div class="tip" id="yeartip" hidden></div></div>
+<p class="save"><button type="button" id="savewinters">Save the picture</button><button type="button" id="winternumbers">Save the numbers</button></p>
+</div>
+<div class="one">
+<h2 id="h-days">Day by day</h2>
+<p class="soft" id="daysay" role="status"></p>
+<p class="legend"><span><i class="k-wave"></i>Cold wave</span><span><i class="k-cold"></i>Cold day on its own</span><span><i class="k-other"></i>Other day</span><span><i class="k-night"></i>Cold night</span></p>
+<div class="plot"><div id="days" role="img" aria-label="One winter, day by day"></div><div class="tip" id="daytip" hidden></div></div>
+<p class="soft">Each line runs from the low to the high of the day. A day is cold when the middle of its line is under the dashed limit.</p>
+<p class="save"><button type="button" id="savedays">Save the picture</button><button type="button" id="daynumbers">Save the numbers</button></p>
+</div>
+</section>
+
+<section class="rules" aria-labelledby="h-rules">
+<h2 id="h-rules">What counts as cold</h2>
+<p id="limit"></p>
+<p class="ask" id="ask-level">A day is cold when it is among</p>
+<div class="chips" id="level" role="group" aria-labelledby="ask-level"><button type="button" value="5" aria-pressed="true">The coldest 5%</button><button type="button" value="10" aria-pressed="false">The coldest 10%</button></div>
+<p class="ask" id="ask-shortest">A cold wave lasts at least</p>
+<div class="chips" id="shortest" role="group" aria-labelledby="ask-shortest"><button type="button" value="2" aria-pressed="true">2 days</button><button type="button" value="3" aria-pressed="false">3 days</button></div>
+<p class="fresh">The data runs through <span id="through">the last update</span>. It is updated every week in winter and every month for the rest of the year.</p>
+</section>
+</div>
+</div></header>
+
+<section class="band deep adder" id="add" aria-labelledby="h-add"><div class="wrap">
+<div class="say">
+<h2 id="h-add">Add cold to your own data</h2>
+<p>If you have births, hospital visits, deaths or study sites, each with a place and a date, paste the list here. Every row receives the cold days, the cold waves and the lowest temperature of its county in that period.</p>
+<p>The place can be a county with its state, a ZIP code, or the code of a county, a census tract or a block group. A census tract receives the numbers of its county.</p>
+<p>Your list stays in this browser, and the page requests only the files for the states and winters that it contains.</p>
+</div>
+<div class="work">
+<p class="top"><label for="list">Your list, with the titles in the first row</label><button type="button" id="example">Try an example</button></p>
+<textarea id="list" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="id, county, start, end&#10;1, &quot;Cook County, IL&quot;, 2018-11-02, 2019-03-28"></textarea>
+<p class="open"><button type="button" class="second" id="open">Open a CSV file</button><input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden><span id="opened"></span></p>
+<p id="listsay" role="status"></p>
+<div id="columns" hidden>
+<div class="fields">
+<p><label for="place">Place</label><select id="place"></select></p>
+<p><label for="start">First day</label><select id="start"></select></p>
+<p><label for="end">Last day</label><select id="end"></select></p>
+<p id="window"><label for="before">Days to add before the date</label><input type="number" id="before" min="0" max="365" value="6" inputmode="numeric"></p>
+<p><label for="coldness">A cold day is among</label><select id="coldness" data-like="level"><option value="5">the coldest 5% of winter days</option><option value="10">the coldest 10% of winter days</option></select></p>
+<p><label for="length">A cold wave lasts at least</label><select id="length" data-like="shortest"><option value="2">2 days</option><option value="3">3 days</option></select></p>
+</div>
+<p class="tick" id="order" hidden><label><input type="checkbox" id="dayfirst"> The day comes before the month in my dates</label></p>
+<p><button type="button" class="go" id="go">Add the cold</button></p>
+</div>
+<div id="result" hidden>
+<h3 id="resultsay" role="status"></h3>
+<div class="scroll"><table id="preview"><thead></thead><tbody></tbody></table></div>
+<p id="more"></p>
+<p><button type="button" class="go" id="take">Download the file</button></p>
+<h3>For your methods section</h3>
+<p id="methods"></p>
+<p><button type="button" class="second" id="copy">Copy this text</button></p>
+</div>
+</div>
+</div></section>
+<script type="module" src="page.js"></script>
+```
+
+## How it works
+
+1. **The temperature** comes from NOAA. Its daily grid covers the lower 48 states in cells less than 3 miles wide, and it is homogenized so that early and recent winters can be compared.
+2. **Each day has a low and a high.** NOAA's day ends in the morning, so the low of a date is the low of that morning, and the high of its afternoon is recorded under the next date. The tool moves each high back to its own day. The mean temperature of a day is halfway between its low and its high.
+3. **Each county counts where its people live.** Its value is the population-weighted average of the grid cells around its census tracts, so that an empty mountain range does not represent a city.
+4. **Each county is compared with itself.** A day is cold when its mean temperature is under a limit that only 5% of the county's winter days stayed under from 1991 to 2020. That is 11.6 °F in Chicago and 59.1 °F in Miami.
+5. **The limit is fixed,** so a harsh winter has more cold days than a mild one. Two consecutive cold days constitute a cold wave. Winter runs from November 1 to March 31.
+
+Cold nights are defined in the same way from the daily low. Three further counts use the same threshold in every county, which makes places comparable. They are the nights at 32 °F or colder, the days that stayed at 32 °F or colder and the nights at 0 °F or colder.
+
+## Why this definition
+
+A cold wave has no single definition. The National Weather Service describes it as a rapid fall in temperature within 24 hours that calls for much more protection of people, farms and businesses, and its local offices issue their [cold weather alerts](https://www.weather.gov/news/243009-cold-hazard-simplification) by regional criteria. A health study needs a rule that works the same way in every county and every year, so most studies compare each place with its own climate.
+
+- A [systematic review of 26 studies](https://doi.org/10.1289/ehp.1408104) by Ryti and others defines a cold spell as temperatures under a threshold for at least two consecutive days.
+- A [study of 99 U.S. cities](https://doi.org/10.1016/j.envres.2011.12.010) by Barnett and others used the 1st to the 5th percentile of the daily mean temperature for two or more days.
+- A [study of 66 communities in China](https://doi.org/10.1038/srep38380) by Wang and others used the 5th percentile of the daily mean temperature of the cold season, November to March, in each community for at least two days.
+- A [study of 31 Chinese cities](https://doi.org/10.1016/j.envint.2019.04.049) by Chen and others compared 19 definitions, and the same rule fitted the deaths best.
+
+The tool follows that rule, and it offers the 10th percentile and three days as alternatives. The counts at 32 °F and at 0 °F follow the thresholds that NOAA uses in its climate summaries.
+
+## How it was checked
+
+Airports record the temperature every hour, and their daily records follow the calendar day, which makes them a good benchmark for a tool that is linked to other data by date. At 183 airports, every winter day since November 2010 was compared with the airport's own record, which is 441,288 days. The mean temperature of the day was within 3 °F of the airport on 79.1% of the days and within 5 °F on 93.9%. The daily high was within 3 °F on 80.4% of the days, and the daily low on 61.2%.
+
+The comparison also shaped the method. NOAA files each day under the morning on which it ends, so a calendar day lies across two of its files. With each low under the date that NOAA gives it, the low was within 3 °F of the airport on only 50.7% of the days and the mean on 71.0%. The average of the lows in the two files raised these shares to 61.2% and 79.1%, and the tool therefore uses it.
+
+A cold day should fall on the same date in both records. At 169 airports with nearly complete records from 1991 to 2020, the limit was set once from the airport's numbers and once from the tool's numbers. Of the 18,769 cold days at these airports since November 2010, 86.3% were cold days here on the same date, and 92.2% were within one day. Counted winter by winter, the two numbers of cold days differ by 1.9 days on average, and their correlation across 11,855 airport winters is 0.92.
+
+The decline since the 1950s was checked at 132 airports that have at least 18 of the first 20 winters and 18 of the last 20. From 1951-52 to 1970-71 these airports had 10.7 cold days per winter, and the tool has 11.6 for the same places. From 2006-07 to 2025-26 the figures are 7.3 and 7.5. The winter averages of the two series have a correlation of 0.996.
+
+Three differences remain.
+
+- The early winters are less certain. From 1951-52 to 1970-71 the mean temperature of the day was within 3 °F of the airport on 66.7% of the days.
+- On the coldest days, with an airport mean of 20 °F or less, the tool is 1.0 °F warmer than the airports on average.
+- The lowest temperature of a whole winter is 2.0 °F higher here than at the airports, because each low is an average of two of NOAA's days.
+
+The web page and the Python version are tested against each other every time the data is updated.
+
+## What it cannot tell you
+
+- It provides one value for a whole county. Cold air settles in valleys and cities stay warmer than the land around them, so a single neighborhood can differ by several degrees.
+- Wind chill is not included. The numbers are air temperatures in the shade, and wind makes the same temperature more dangerous.
+- It does not know how warm a home is, or whether the power was out.
+- NOAA's day ends in the morning. When a cold front arrives in the evening, the cold can appear here one day later than in a record that follows the calendar day.
+- The most recent weeks are preliminary. NOAA revises them for about two months.
+- Alaska, Hawaii and Puerto Rico are not included, because NOAA’s grid does not cover them.
+- A ZIP code can cross a county line, in which case it is assigned the county where most of its population lives.
+
+This is an independent project. It is not a NOAA product, and it is not medical advice.
+
+## I can fit this to your study {#adapt}
+
+The method is not tied to counties or to this definition. If your study has different requirements, I can adapt it in the following ways.
+
+- **Wind chill.** Hourly temperature and wind from airports or from a reanalysis give the wind chill that the National Weather Service reports.
+- **Other places.** Values for individual grid cells, census tracts, addresses or the sites in your study.
+- **Other rules.** A different season, a different percentile, a longer run of days, or a sudden drop in temperature within 24 hours.
+- **Other measures.** Heating degree days, freeze and thaw cycles, or the first and the last freeze of a winter.
+
+[Write to me](mailto:omar.rosales@cuanschutz.edu?subject=Cold%20wave%20finder) with a brief description of your study. Please leave patient data out of the message.
+
+## Every county in one file
+
+This table has every county and every winter since 1951-52, using the page’s default definition of a cold wave, which is two or more consecutive days among the coldest 5%. It is provided as a zip file with a data dictionary, which explains every column, and a read-me with the sources and how to cite them.
+
+```{=html}
+<p class="save"><button type="button" id="whole">Download the table</button><span class="soft" id="wholesay" role="status">Zip file, 3.2 MB</span></p>
+<details class="dictionary"><summary>See the data dictionary</summary><dl id="dictionary"></dl></details>
+```
+
+## The same thing in Python
+
+Use the Python version for very long lists, or when your data may not be opened in a browser. Save [cold_exposure.py](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/cold-waves/model/cold_exposure.py) next to your script. It requires NumPy and pandas, and it returns the same numbers as this page.
+
+```python
+import pandas as pd
+from cold_exposure import add_cold
+
+births = pd.read_csv("births.csv", dtype={"county": str})
+
+# From conception to birth, with the codes of counties or census tracts
+births = add_cold(births, place="county", start="conception", end="birth")
+
+# The day of a visit and the six days before it, with ZIP codes
+visits = pd.read_csv("visits.csv", dtype={"zip": str})
+visits = add_cold(visits, place="zip", start="date", before=6, zip_codes=True)
+```
+
+It downloads the files of the states and winters in your table, and nothing about your table leaves your computer. If that computer has no internet access, copy the [data folder](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/cold-waves/data) to it once and add `source="path/to/data"`.
+
+The code that makes the numbers is [in the same place](https://github.com/Omar-Rosales/omar-rosales.github.io/tree/main/cold-waves/model).
+
+## Data and credit
+
+- Temperature: NOAA nClimGrid-Daily, by [Durre and others, 2022](https://doi.org/10.1175/JTECH-D-22-0024.1).
+- People and places: 2020 Census, with centers of population for census tracts.
+- Airport records for the checks: [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/).
+- The definition of a cold wave: [Ryti and others, 2016](https://doi.org/10.1289/ehp.1408104), [Barnett and others, 2012](https://doi.org/10.1016/j.envres.2011.12.010), [Wang and others, 2016](https://doi.org/10.1038/srep38380) and [Chen and others, 2019](https://doi.org/10.1016/j.envint.2019.04.049).
+
+The [heat wave finder](../heat-waves/index.qmd) does the same for summers, with the heat index in place of the temperature.
+
+## Cite this tool {#cite}
+
+If the tool contributed to a paper, a poster or a grant, please cite it, because citations are how I can show that the work is useful. Please also cite the climate data, which is listed under [Data and credit](#data-and-credit).
+
+You may use, modify and share the data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [MIT license](https://github.com/Omar-Rosales/omar-rosales.github.io/blob/main/LICENSE). Both require attribution.
+
+```{=html}
+<div class="citing" data-title="Cold wave finder" data-path="cold-waves/" data-year="2026" data-key="rosales-cold-wave-finder">
+<div class="chips onwhite" role="group" aria-label="Citation style"><button type="button" value="first" aria-pressed="true">AMA</button><button type="button" value="apa" aria-pressed="false">APA</button><button type="button" value="bibtex" aria-pressed="false">BibTeX</button></div>
+<p class="ref">Rosales O. Cold wave finder. 2026. https://omar-rosales.github.io/cold-waves/</p>
+<p class="links"><button type="button" class="more" data-copy=".ref">Copy</button><button type="button" class="more" data-ris>File for Zotero or EndNote</button></p>
+<h3>For your acknowledgments</h3>
+<p class="thanks">We thank Omar Rosales, MPH, MS, for the cold wave finder used in this study.</p>
+<p class="links"><button type="button" class="more" data-copy=".thanks">Copy</button></p>
+</div>
+<script type="module" src="../assets/cite.js"></script>
+```

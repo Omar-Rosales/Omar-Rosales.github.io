@@ -1,0 +1,5 @@
+# The versions that the numbers were made with
+netCDF4==1.7.6
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
