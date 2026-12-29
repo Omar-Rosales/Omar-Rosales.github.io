@@ -1,0 +1,82 @@
+
+==================== INEGI: all deaths by town of residence ====================
+
+defunciones_base_datos_2025_dbf.zip | 200 application/x-zip-compressed 27200911 | 27,200,911 bytes
+2025: 357,139 deaths in 11,927 towns of 12 states
+
+defunciones/2024/defunciones_base_datos_2024_dbf.zip | 200 application/x-zip-compressed 28238311 | 28,238,311 bytes
+2024: 367,192 deaths in 11,750 towns of 12 states
+
+defunciones/2023/defunciones_base_datos_2023_dbf.zip | 200 application/x-zip-compressed 28755241 | 28,755,241 bytes
+2023: 357,947 deaths in 11,774 towns of 12 states
+
+defunciones/2022/defunciones_base_datos_2022_dbf.zip | 200 application/x-zip-compressed 25864505 | 25,864,505 bytes
+2022: 376,142 deaths in 12,528 towns of 12 states
+
+defunciones/2021/defunciones_base_datos_2021_dbf.zip | 200 application/x-zip-compressed 31035888 | 31,035,888 bytes
+2021: 507,259 deaths in 14,340 towns of 12 states
+
+defunciones/2020/defunciones_base_datos_2020_dbf.zip | 200 application/x-zip-compressed 32344612 | 32,344,612 bytes
+2020: 489,218 deaths in 12,849 towns of 12 states
+
+defunciones/datos/defunciones_generales_base_datos_2015_2019_dbf.zip | 200 application/x-zip-compressed 116617815 | 116,617,815 bytes
+2015: 297,670 deaths in 11,748 towns of 12 states
+2016: 311,640 deaths in 12,018 towns of 12 states
+2017: 314,126 deaths in 11,984 towns of 12 states
+2018: 319,567 deaths in 10,942 towns of 12 states
+2019: 334,413 deaths in 11,441 towns of 12 states
+
+defunciones/datos/defunciones_generales_base_datos_2010_2014_dbf.zip | 200 application/x-zip-compressed 94456752 | 94,456,752 bytes
+2010: 261,293 deaths in 10,732 towns of 12 states
+2011: 263,550 deaths in 10,823 towns of 12 states
+2012: 270,504 deaths in 10,867 towns of 12 states
+2013: 280,862 deaths in 11,272 towns of 12 states
+2014: 284,633 deaths in 11,196 towns of 12 states
+
+defunciones/datos/defunciones_generales_base_datos_2005_2009_dbf.zip | 200 application/x-zip-compressed 72856934 | 72,856,934 bytes
+2008: 237,919 deaths in 10,032 towns of 12 states
+2009: 249,958 deaths in 10,211 towns of 12 states
+2005: 216,553 deaths in 9,219 towns of 12 states
+2006: 216,904 deaths in 9,160 towns of 12 states
+2007: 226,440 deaths in 9,695 towns of 12 states
+
+defunciones/datos/defunciones_generales_base_datos_2000_2004_dbf.zip | 200 application/x-zip-compressed 60459601 | 60,459,601 bytes
+2003: 207,240 deaths in 8,925 towns of 12 states
+2004: 208,440 deaths in 9,111 towns of 12 states
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look.py", line 43, in safely
+    return work(*a)
+           ^^^^^^^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look3.py", line 16, in towns
+    assert "loc_resid" in d.columns, cols
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['ent_regis', 'mun_regis', 'ent_resid', 'mun_resid', 'tloc_resid', 'ent_ocurr', 'mun_ocurr', 'causa_def', 'lista_mex', 'sexo', 'edad', 'dia_ocurr', 'mes_ocurr', 'anio_ocur', 'mes_regis', 'anio_regis', 'dia_nacim', 'mes_nacim', 'anio_nacim', 'ocupacion', 'escolarida', 'edo_civil', 'presunto', 'ocurr_trab', 'lugar_ocur', 'necropsia', 'asist_medi', 'sitio_ocur', 'cond_cert', 'cert_nomed', 'nacionalid', 'derechohab', 'embarazo', 'rel_emba', 'horas', 'minutos', 'capitulo', 'grupo', 'lista1', 'gr_lismex', 'vio_fami', 'edad_agru', 'maternas', 'dis_re_oax']
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look.py", line 43, in safely
+    return work(*a)
+           ^^^^^^^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look3.py", line 16, in towns
+    assert "loc_resid" in d.columns, cols
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['ent_regis', 'mun_regis', 'ent_resid', 'mun_resid', 'tloc_resid', 'ent_ocurr', 'mun_ocurr', 'causa_def', 'lista_mex', 'sexo', 'edad', 'dia_ocurr', 'mes_ocurr', 'anio_ocur', 'mes_regis', 'anio_regis', 'dia_nacim', 'mes_nacim', 'anio_nacim', 'ocupacion', 'escolarida', 'edo_civil', 'presunto', 'ocurr_trab', 'lugar_ocur', 'necropsia', 'asist_medi', 'sitio_ocur', 'cond_cert', 'cert_nomed', 'nacionalid', 'derechohab', 'embarazo', 'rel_emba', 'horas', 'minutos', 'capitulo', 'grupo', 'lista1', 'gr_lismex', 'vio_fami', 'edad_agru', 'maternas', 'dis_re_oax']
+2002: 200,543 deaths in 8,784 towns of 12 states
+
+defunciones/datos/defunciones_generales_base_datos_1995_1999_dbf.zip | 200 application/x-zip-compressed 45943611 | 45,943,611 bytes
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look.py", line 43, in safely
+    return work(*a)
+           ^^^^^^^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look3.py", line 16, in towns
+    assert "loc_resid" in d.columns, cols
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['ent_regis', 'mun_regis', 'ent_resid', 'mun_resid', 'tloc_resid', 'ent_ocurr', 'mun_ocurr', 'causa_def', 'lista_mex', 'sexo', 'edad', 'dia_ocurr', 'mes_ocurr', 'anio_ocur', 'mes_regis', 'anio_regis', 'dia_nacim', 'mes_nacim', 'anio_nacim', 'ocupacion', 'escolarida', 'edo_civil', 'presunto', 'ocurr_trab', 'lugar_ocur', 'necropsia', 'asist_medi', 'sitio_ocur', 'cond_cert', 'cert_nomed', 'nacionalid', 'derechohab', 'embarazo', 'rel_emba', 'horas', 'minutos', 'capitulo', 'grupo', 'lista1', 'gr_lismex', 'edad_agru', 'maternas', 'dis_re_oax']
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look.py", line 43, in safely
+    return work(*a)
+           ^^^^^^^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look3.py", line 16, in towns
+    assert "loc_resid" in d.columns, cols
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ['ent_regis', 'mun_regis', 'ent_resid', 'mun_resid', 'tloc_resid', 'ent_ocurr', 'mun_ocurr', 'causa_def', 'lista_mex', 'sexo', 'edad', 'dia_ocurr', 'mes_ocurr', 'anio_ocur', 'mes_regis', 'anio_regis', 'dia_nacim', 'mes_nacim', 'anio_nacim', 'ocupacion', 'escolarida', 'edo_civil', 'presunto', 'ocurr_trab', 'lugar_ocur', 'necropsia', 'asist_medi', 'sitio_ocur', 'cond_cert', 'cert_nomed', 'nacionalid', 'derechohab', 'embarazo', 'rel_emba', 'horas', 'minutos', 'capitulo', 'grupo', 'lista1', 'gr_lismex', 'edad_agru', 'maternas', 'dis_re_oax']
+
+done
