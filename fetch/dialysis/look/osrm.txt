@@ -1,0 +1,49 @@
+ghcr.io/project-osrm/osrm-backend:v5.27.1
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+colorado: 1,439 census tracts and 80 facilities that were open at the end of 2025
+1 sets x 1439 origins, the closest of 80 places
+[2026-12-29T05:10:58.183104215] [info] RAM: peak bytes used: 2373095424
+[2026-12-29T05:11:28.947783407] [info] RAM: peak bytes used: 853024768
+[2026-12-29T05:11:41.299507062] [info] RAM: peak bytes used: 934694912
+colorado: 1,439 of 1,439 tracts with a drive in both; correlation of the minutes 0.9935, of the miles 0.9957; same closest facility for 92.8% of the people; where it is another one, OSRM's drive to this tool's choice is 0.6 minutes longer in the middle
+   OSRM 0 to 5 min:   370 tracts, difference in the middle +0.2 min (-0.6 to +1.3), miles 1.00 times OSRM's
+   OSRM 5 to 10 min:   530 tracts, difference in the middle +0.6 min (-0.9 to +1.9), miles 1.00 times OSRM's
+   OSRM 10 to 20 min:   267 tracts, difference in the middle +0.3 min (-2.8 to +2.7), miles 1.00 times OSRM's
+   OSRM 20 to 40 min:    89 tracts, difference in the middle -4.0 min (-11.0 to +0.6), miles 1.00 times OSRM's
+   OSRM 40 to 999 min:   183 tracts, difference in the middle -12.6 min (-36.2 to -5.7), miles 1.00 times OSRM's
+oklahoma: 1,204 census tracts and 81 facilities that were open at the end of 2025
+1 sets x 1204 origins, the closest of 81 places
+[2026-12-29T05:13:44.759533121] [info] RAM: peak bytes used: 2142404608
+[2026-12-29T05:14:21.861465197] [info] RAM: peak bytes used: 969216000
+[2026-12-29T05:14:37.827398136] [info] RAM: peak bytes used: 1211838464
+oklahoma: 1,204 of 1,204 tracts with a drive in both; correlation of the minutes 0.9923, of the miles 0.9964; same closest facility for 92.1% of the people; where it is another one, OSRM's drive to this tool's choice is 0.6 minutes longer in the middle
+   OSRM 0 to 5 min:   328 tracts, difference in the middle +0.4 min (-0.5 to +1.4), miles 1.01 times OSRM's
+   OSRM 5 to 10 min:   342 tracts, difference in the middle +0.8 min (-1.1 to +2.0), miles 1.00 times OSRM's
+   OSRM 10 to 20 min:   200 tracts, difference in the middle -0.3 min (-2.6 to +2.0), miles 1.01 times OSRM's
+   OSRM 20 to 40 min:   217 tracts, difference in the middle -2.9 min (-8.7 to +0.9), miles 1.00 times OSRM's
+   OSRM 40 to 999 min:   117 tracts, difference in the middle -8.3 min (-27.4 to -1.1), miles 1.00 times OSRM's
+texas: 6,868 census tracts and 705 facilities that were open at the end of 2025
+1 sets x 6868 origins, the closest of 705 places
+[2026-12-29T05:22:43.765683498] [info] RAM: peak bytes used: 8190803968
+[2026-12-29T05:27:01.331553374] [info] RAM: peak bytes used: 3982471168
+[2026-12-29T05:28:04.129578538] [info] RAM: peak bytes used: 4478312448
+texas: 6,868 of 6,868 tracts with a drive in both; correlation of the minutes 0.9807, of the miles 0.9957; same closest facility for 85.7% of the people; where it is another one, OSRM's drive to this tool's choice is 0.6 minutes longer in the middle
+   OSRM 0 to 5 min:  2316 tracts, difference in the middle +0.3 min (-0.9 to +1.3), miles 0.99 times OSRM's
+   OSRM 5 to 10 min:  2590 tracts, difference in the middle +0.7 min (-1.2 to +2.4), miles 0.99 times OSRM's
+   OSRM 10 to 20 min:  1084 tracts, difference in the middle -0.0 min (-3.7 to +3.1), miles 1.00 times OSRM's
+   OSRM 20 to 40 min:   651 tracts, difference in the middle -3.4 min (-9.4 to +1.2), miles 1.00 times OSRM's
+   OSRM 40 to 999 min:   227 tracts, difference in the middle -8.0 min (-18.4 to -1.4), miles 1.00 times OSRM's
+{"year": 2025, "states": "Colorado, Oklahoma and Texas", "tracts": 9511, "correlation_minutes": 0.988, "correlation_miles": 0.996, "difference_middle": 0.2, "difference_5": -7.2, "difference_95": 2.0, "within_2_minutes": 79.6, "within_5_minutes": 92.2, "same_facility_people": 87.4, "other_facility_longer_middle": 0.6, "other_facility_within_2_minutes": 87.6, "mean_ours": 10.7, "mean_osrm": 11.1, "miles_ours": 6.4, "miles_osrm": 6.4, "bands": [{"from": 0, "to": 5, "tracts": 3014, "difference_middle": 0.3}, {"from": 5, "to": 10, "tracts": 3462, "difference_middle": 0.7}, {"from": 10, "to": 20, "tracts": 1551, "difference_middle": 0.0}, {"from": 20, "to": 40, "tracts": 957, "difference_middle": -3.3}, {"from": 40, "to": 999, "tracts": 527, "difference_middle": -9.4}]}
+all: 1572 s

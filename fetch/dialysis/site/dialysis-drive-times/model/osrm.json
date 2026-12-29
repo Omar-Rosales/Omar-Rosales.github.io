@@ -1,0 +1,51 @@
+{
+ "year": 2025,
+ "states": "Colorado, Oklahoma and Texas",
+ "tracts": 9511,
+ "correlation_minutes": 0.988,
+ "correlation_miles": 0.996,
+ "difference_middle": 0.2,
+ "difference_5": -7.2,
+ "difference_95": 2.0,
+ "within_2_minutes": 79.6,
+ "within_5_minutes": 92.2,
+ "same_facility_people": 87.4,
+ "other_facility_longer_middle": 0.6,
+ "other_facility_within_2_minutes": 87.6,
+ "mean_ours": 10.7,
+ "mean_osrm": 11.1,
+ "miles_ours": 6.4,
+ "miles_osrm": 6.4,
+ "bands": [
+  {
+   "from": 0,
+   "to": 5,
+   "tracts": 3014,
+   "difference_middle": 0.3
+  },
+  {
+   "from": 5,
+   "to": 10,
+   "tracts": 3462,
+   "difference_middle": 0.7
+  },
+  {
+   "from": 10,
+   "to": 20,
+   "tracts": 1551,
+   "difference_middle": 0.0
+  },
+  {
+   "from": 20,
+   "to": 40,
+   "tracts": 957,
+   "difference_middle": -3.3
+  },
+  {
+   "from": 40,
+   "to": 999,
+   "tracts": 527,
+   "difference_middle": -9.4
+  }
+ ]
+}
