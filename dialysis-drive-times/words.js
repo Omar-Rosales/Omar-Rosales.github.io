@@ -12,7 +12,7 @@ export const since = p => `certified in ${day(p.certified)}`;
 export const there = (p, year) => p.from <= year && year <= p.to;
 export const where = p => `${p.name} in ${p.city}, ${p.state}`;
 
-export const answer = (name, measure, year, value) => value === null ? `At the end of ${year}, no road inside the United States led from ${name} to a dialysis facility.` : `At the end of ${year}, the average person in ${name} lived <b>${measure === 'miles' ? `${distance(value)} by road` : `${time(value)} by car`}</b> from the closest dialysis facility.`;
+export const answer = (name, measure, year, value) => value === null ? `At the end of ${year}, no road or car ferry on the map led from ${name} to a dialysis facility in the United States.` : `At the end of ${year}, the average person in ${name} lived <b>${measure === 'miles' ? `${distance(value)} by road` : `${time(value)} by car`}</b> from the closest dialysis facility.`;
 // list: the facilities that are the closest for somebody in the county: [{ place, share }], the largest share first. open: how many facilities the county itself had
 export function records(list, year, national, measure, open) {
   const country = `The national average was ${measure === 'miles' ? distance(national) : time(national)}.`, own = open === null || open === undefined ? '' : open === 0 ? ' The county had no facility of its own.' : ` The county had ${many(open)} of its own.`;

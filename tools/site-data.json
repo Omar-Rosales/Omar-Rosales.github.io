@@ -23,6 +23,7 @@
     "light-at-night",
     "deprivation-index",
     "drive-times",
+    "dialysis-drive-times",
     "tract-converter",
     "rurality",
     "social-vulnerability",
@@ -183,6 +184,23 @@
         "ZIP codes"
       ],
       "temporalCoverage": "1985/..",
+      "spatialCoverage": "United States",
+      "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "dialysis-drive-times": {
+      "name": "Drive times to the closest dialysis facility, for every year from 1985 to 2025",
+      "description": "Minutes and miles to the closest dialysis facility of each year from 1985 to 2025, for every county, census tract and ZIP code of the 50 states and D.C., counting only the facilities that Medicare had certified by the end of that year and whose certification had not ended. The file with the counties also lists the facilities, with their addresses, their coordinates and the dates of their certification. Each zip file has the data, a data dictionary and a read-me with the sources, the license and how to cite the data.",
+      "keywords": [
+        "drive time",
+        "travel time",
+        "access to dialysis",
+        "dialysis facilities",
+        "end-stage kidney disease",
+        "counties",
+        "census tracts",
+        "ZIP codes"
+      ],
+      "temporalCoverage": "1985/2025",
       "spatialCoverage": "United States",
       "license": "https://opendatacommons.org/licenses/odbl/1-0/"
     },

@@ -67,7 +67,7 @@ test('every tool and data set in the list has a page, and what search engines as
   }
   // Mexico's index belongs to CONAPO, so it is not offered as a data set of this site
   assert.equal(data.datasets['indice-de-marginacion'], undefined);
-  assert.equal(data.datasets['drive-times'].license, 'https://opendatacommons.org/licenses/odbl/1-0/');
+  for (const tool of ['drive-times', 'dialysis-drive-times']) assert.equal(data.datasets[tool].license, 'https://opendatacommons.org/licenses/odbl/1-0/');
 });
 
 test('a built site is finished in place', () => {

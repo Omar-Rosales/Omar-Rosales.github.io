@@ -208,6 +208,17 @@ Across 9,511 census tracts in three states, the distances also agree within a fe
 
 ::: {.job}
 ::: {.when}
+[Dialysis drive time finder](projects/dialysis-drive-times.qmd#how-it-was-checked)
+:::
+::: {.what}
+### 1,383 facilities at the end of 1985, where the federal survey of the time counted 1,392
+
+Of the 7,471 facilities on Medicare's public listing of October 22, 2026, 7,434 are open in the list on that day. Across 9,511 census tracts in three states, another widely used routing engine chooses the same facility for 87% of the population.
+:::
+:::
+
+::: {.job}
+::: {.when}
 [Cancer pattern explorer](projects/cancer-patterns.qmd#how-it-was-checked)
 :::
 ::: {.what}
@@ -312,6 +323,7 @@ A check is most valuable when it fails. The comparisons revealed the following f
 - **One pesticide under two names.** The county tables of pesticide use spell five pesticides in two ways, each in different years, and they list a sixth, IBA, under two names that the state tables of the same agency treat as one. Left as they are, each of these series is split in two. The [pesticide use finder](projects/pesticide-use.qmd) joins the six pairs and lists every original name in its downloads.
 - **A suppression rule that is easy to overlook.** The Census Bureau suppresses a median that is smaller than its own margin of error, although its older files still contain it. In the [deprivation index](projects/deprivation-index.qmd), those medians are now treated as missing in every period.
 - **A source that proved unreliable.** Medicare's annual hospital files were evaluated as a way to identify every facility with radiation therapy. They proved too unreliable, so the [drive time finder](projects/drive-times.qmd) does not use them.
+- **A summer camp among the dialysis facilities.** Medicare certifies a few facilities for a special purpose and for at most eight months of a year, such as dialysis at a summer camp. Its files list a camp on an island in Washington as open since 2010, which would make it the nearest facility for the island in every year since. The [dialysis drive time finder](projects/dialysis-drive-times.qmd) leaves out the 12 facilities of this kind.
 - **A popular method that underperformed.** AutoTS, a package that searches automatically for the best forecasting model, had about twice the error of CDC's combined forecast for the flu in each of four configurations. The [flu forecast](projects/flu-forecast.qmd) uses the model that performed best on the same weeks.
 :::
 

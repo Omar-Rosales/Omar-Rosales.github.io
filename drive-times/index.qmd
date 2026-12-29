@@ -158,7 +158,7 @@ Every zip file has the data, a data dictionary that explains every column, and a
 
 The page covers the designated cancer centers. The routing engine behind it can calculate drives to any other destination as well, so I can run it for your study in the following ways.
 
-- **Other destinations.** Trial sites, dialysis centers, trauma centers or the clinics of your own network.
+- **Other destinations.** Trial sites, trauma centers or the clinics of your own network. Dialysis facilities have their own [dialysis drive time finder](../dialysis-drive-times/index.qmd).
 - **Other origins.** Block groups or addresses instead of census tracts.
 - **Other questions.** The second nearest center, for example, or how many people live within an hour of a new site.
 

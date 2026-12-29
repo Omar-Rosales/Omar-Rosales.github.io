@@ -54,6 +54,7 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | The pesticide use finder | the folder `pesticide-use/`, described below with the tools about places |
 | The light at night finder | the folder `light-at-night/`, described below |
 | The drive time finder | the folder `drive-times/`, described below |
+| The dialysis drive time finder | the folder `dialysis-drive-times/`, described below |
 | The hot spot tracker | the folder `hot-spots/`, described below |
 | The cancer pattern explorer | the folder `cancer-patterns/`, described below |
 | The census tract converter | the folder `tract-converter/`, described below |
@@ -247,7 +248,7 @@ After changing `deprivation.py`, run `python deprivation-index/tests/make_exampl
 
 ## The tools about places
 
-The smoke day finder, the light at night finder and the drive time finder look and work alike, so what they have in common is in `places/`. A fix there reaches all of them.
+The smoke day finder, the light at night finder and the two drive time finders look and work alike, so what they have in common is in `places/`. A fix there reaches all of them.
 
 | File in `places/` | What it does |
 |---|---|
@@ -268,7 +269,7 @@ Each tool has its own folder with the same parts.
 | `index.qmd`, `index.css` | the words on the page and how it looks |
 | `page.js`, `words.js`, `match.js` | what is special about this tool, its sentences, and how numbers are added to a list |
 | `dictionary.js` | the data dictionary that the page and the Tools page show |
-| `smoke_days.py`, `air_pollution.py`, `pesticide_use.py`, `light_at_night.py`, `drive_times.py` | the Python versions, made by `places/model/make_python.py` from `model/tool.py` |
+| `smoke_days.py`, `air_pollution.py`, `pesticide_use.py`, `light_at_night.py`, `drive_times.py`, `dialysis_drive_times.py` | the Python versions, made by `places/model/make_python.py` from `model/tool.py` |
 | `model/build.py`, `model/finish.py` | get the source files, work out the numbers, and write `data/` and the downloads |
 | `tests/` | the page against the Python version. `make_cases.py` renews the answers after a change of the Python |
 
@@ -289,11 +290,28 @@ The pesticide use finder has a job too, `.github/workflows/pesticide-use.yml`, w
 | `centers.csv` | the cancer centers, where they are, and from when to when each was designated |
 | `centers.py`, `geocode.py` | make that list from the grants in NIH RePORTER, and find the coordinates |
 | `origins.py` | the middle of the people of every census tract and ZIP code |
-| `roads.cpp` | the router: it reads the streets of OpenStreetMap and finds the fastest drive from every place to every center |
+| `roads.cpp` | the router: it reads the streets of OpenStreetMap and finds the fastest drive from every place to every center. For the dialysis drive time finder it looks for the closest of many places and follows rules for islands, which its first lines describe |
 | `streets.sh` | gets the streets and runs the router. It takes up to three hours, nearly all of it for the download |
 | `build.py` | picks the closest center of each year, and writes `data/` and the downloads, which are in the release `drive` |
 
 When a new center is designated, or a designation ends, change `centers.csv` and, where a date does not come from the grant, the list in `centers.py`. If the center is at a new place, run `streets.sh` again. Otherwise the drives to every center are already in `drive-times-router.zip` in the release `drive`. Then run `build.py` with them, and `tests/make_cases.py`. To add a year, change `LAST` in `build.py`.
+
+## The dialysis drive time finder
+
+`dialysis-drive-times/` has the parts of a tool about places from the table above, and these. It uses the router and the population centers of the drive time finder.
+
+| File in `dialysis-drive-times/model/` | What it does |
+|---|---|
+| `facilities.py` | makes the list of facilities from Medicare's public files: when each was certified, when that ended, where it was in each year, and what it offers. Its first lines say how to run it |
+| `facilities.csv` | that list. A facility that moved has one row for each address |
+| `geocodes.csv` | where each address was found, so that no address is asked twice |
+| `checks.json`, `reports.csv.gz`, `second-geocoder.csv` | the comparisons of the list with other public sources, which the page quotes |
+| `route.py`, `streets.sh` | get the streets and ask the router for the closest facility of every year. It takes half an hour to three hours, nearly all of it for the download |
+| `islands.py` | tries the router's rules for islands on a made-up map before the real streets are routed |
+| `osrm.sh`, `osrm.py`, `osrm.json` | the comparison of the drives with another routing engine in three states |
+| `build.py` | writes `data/` and the downloads, which are in the release `dialysis` |
+
+The job `.github/workflows/dialysis-drive-times.yml` runs `streets.sh` and `build.py` when one of these files changes. It does not run on a schedule, because the streets take hours to download and the web addresses of Medicare's yearly files change. The router's answer stays in the release as `dialysis-drive-times-router.zip`, and the job uses it again when only `build.py` has changed. When Medicare's files of a new year are complete, add the address of the new file to `facilities.py`, set the last year in `facilities.py` and `route.py`, run the steps in the first lines of `facilities.py`, and save the new `facilities.csv`.
 
 ## The hot spot tracker
 
@@ -377,6 +395,7 @@ The download is made from `cv.qmd`, which reuses the text and lists above. It is
 | The code | [MIT](LICENSE). Anyone may use, change and share it, also in commercial work, as long as the copyright notice stays in it |
 | The data in this repository and in its [releases](https://github.com/Omar-Rosales/omar-rosales.github.io/releases) | [CC BY 4.0](LICENSE-DATA). Anyone may use, change and share them, also in commercial work, with credit and a note of what changed. The read-me of each download says how to cite it |
 | The drive times in `drive-times/data/` and in the release `drive` | [Open Database License](drive-times/LICENSE-DATA), because the streets come from OpenStreetMap. Credit goes to both, and whoever publishes a database made from them keeps the same license |
+| The drive times in `dialysis-drive-times/data/` and in the release `dialysis` | the same [Open Database License](dialysis-drive-times/LICENSE-DATA), for the same reason |
 
 These licenses do not cover the following.
 

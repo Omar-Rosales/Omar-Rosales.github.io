@@ -38,11 +38,11 @@ test('every tool says what people may do with it', () => {
   for (const folder of folders) {
     const page = read(`${folder}/index.qmd`), cite = page.slice(page.indexOf('{#cite}'));
     assert.ok(cite.includes(`](${repo}LICENSE)`), `${folder} names the license of the code`);
-    if (page.includes('/releases/download/')) assert.match(cite, folder === 'drive-times' ? /opendatacommons\.org\/licenses\/odbl/ : /creativecommons\.org\/licenses\/by\/4\.0/, `${folder} names the license of the data`);
+    if (page.includes('/releases/download/')) assert.match(cite, ['drive-times', 'dialysis-drive-times'].includes(folder) ? /opendatacommons\.org\/licenses\/odbl/ : /creativecommons\.org\/licenses\/by\/4\.0/, `${folder} names the license of the data`);
   }
   assert.match(read('LICENSE'), /^MIT License\n\nCopyright \(c\) 2026 Omar Rosales\n/);
   assert.match(read('LICENSE-DATA'), /^Attribution 4\.0 International\n/);
-  assert.match(read('drive-times/LICENSE-DATA'), /^## ODC Open Database License \(ODbL\)\n/);
+  for (const folder of ['drive-times', 'dialysis-drive-times']) assert.match(read(`${folder}/LICENSE-DATA`), /^## ODC Open Database License \(ODbL\)\n/);
 });
 
 test('every Python file that people save has its copyright line', () => {
