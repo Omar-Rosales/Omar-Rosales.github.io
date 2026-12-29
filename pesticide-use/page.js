@@ -20,6 +20,9 @@ const state = { book: null, land: null, counties: [], where: new Map(), county: 
 let line, nation, dots, years, picked = [];
 
 const compoundOf = id => { if (!files.has(id)) files.set(id, store.bytes(`compounds/${id}.gz`).then(readCompound).catch(e => { files.delete(id); throw e; })); return files.get(id); };
+// The largest files of the first view are asked for at once, beside the small ones: the pesticide and the county of the link, or those that the page opens with
+const [linkedCounty = '', linkedPesticide = ''] = location.hash.slice(1).split('/'), quiet = () => {};
+compoundOf(/^[a-z0-9-]+$/.test(linkedPesticide) ? linkedPesticide : FIRST).catch(quiet); countryMap().catch(quiet); store.bytes(`top/${(/^\d{5}$/.test(linkedCounty) ? linkedCounty : HOME).slice(0, 2)}.gz`).catch(quiet);
 const sum = (c = state.county, y = state.year) => summary(state.compound, c.fips, [y, y], state.land);
 const national = y => { const f = state.compound, i = y - f.first; return { low: f.low[i] ?? 0, high: f.high[i] ?? 0 }; };
 const named = () => state.pesticide.name, paint = v => Math.sqrt(Math.min(1, v / (state.pesticide.top || 1)));
