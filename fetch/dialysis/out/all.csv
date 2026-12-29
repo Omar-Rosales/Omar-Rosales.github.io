@@ -404,22 +404,22 @@ ccn,name,begin,end,last_file,hemodialysis,listed,in_center,state
 032643,East Tucson (FMC),2015-10-01,,2025,yes,True,True,AZ
 032644,DaVita Edge River Dialysis,2015-10-14,,2025,yes,True,True,AZ
 032645,DaVita Fountain Hills Dialysis,2016-03-04,,2025,yes,True,True,AZ
-032646,032646-FMC-Glendale Town Center,2016-08-29,,2025,yes,True,True,AZ
-032647,032647-FMC North Mountain,2016-10-12,,2025,yes,True,True,AZ
-032648,032648-FMC Old Town Scottsdale,2017-05-12,,2025,yes,True,True,AZ
+032646,FMC-Glendale Town Center,2016-08-29,,2025,yes,True,True,AZ
+032647,FMC North Mountain,2016-10-12,,2025,yes,True,True,AZ
+032648,FMC Old Town Scottsdale,2017-05-12,,2025,yes,True,True,AZ
 032649,Pediatric Dialysis Center of Phoenix,2017-08-07,2021-02-15,2025,no,False,False,AZ
 032650,Fresenius Kidney Care Desert Sage,2017-09-11,,2025,yes,True,True,AZ
 032651,DaVita Swan Dialysis,2018-01-10,,2025,yes,True,True,AZ
 032652,DaVita Oro Valley Dialysis,2018-10-22,,2025,yes,True,True,AZ
-032653,032653-Fresenius Kidney Care Westgate Home,2019-04-05,,2025,no,True,False,AZ
-032654,032654-Fresenius Kidney Care Canyon Vista,2019-08-01,2026-05-01,2025,yes,True,True,AZ
+032653,Fresenius Kidney Care Westgate Home,2019-04-05,,2025,no,True,False,AZ
+032654,Fresenius Kidney Care Canyon Vista,2019-08-01,2026-05-01,2025,yes,True,True,AZ
 032655,DaVita Evergreen Park Dialysis,2019-08-14,,2025,yes,True,True,AZ
-032656,032656-Fresenius Kidney Care Westgate,2019-07-31,,2025,yes,True,True,AZ
+032656,Fresenius Kidney Care Westgate,2019-07-31,,2025,yes,True,True,AZ
 032657,Fresenius Kidney Care Tangerine Crossing,2019-09-06,,2025,yes,True,True,AZ
 032658,DaVita Dialysis Care at Palm Valley,2019-11-06,,2025,yes,True,True,AZ
 032659,Fresenius Kidney Care Prescott Valley East,2019-11-26,,2025,yes,True,True,AZ
 032660,"Scottsdale Kidney Center, LLC",2019-12-24,,2025,yes,True,True,AZ
-032661,032661-Fresenius Kidney Care Gateway,2020-04-01,,2025,yes,True,True,AZ
+032661,Fresenius Kidney Care Gateway,2020-04-01,,2025,yes,True,True,AZ
 032662,DaVita Stonebrook Dialysis,2020-04-27,,2025,yes,True,True,AZ
 032663,DaVita Desert Dunes Dialysis,2020-04-06,,2025,yes,True,True,AZ
 032664,Fresenius Kidney Care Cottonwood,2021-03-25,2026-04-01,2025,yes,False,True,AZ
@@ -1139,7 +1139,7 @@ ccn,name,begin,end,last_file,hemodialysis,listed,in_center,state
 062575,Pavilion Dialysis (FMC),2012-05-02,,2025,yes,True,True,CO
 062576,DaVita Sable Dialysis,2012-05-04,,2025,yes,True,True,CO
 062577,DaVita Northeastern Colorado Diaysis,2012-02-01,,2025,yes,True,True,CO
-062578,- West Hampden Dialysis (FMC),2012-12-14,,2025,yes,True,True,CO
+062578,West Hampden Dialysis (FMC),2012-12-14,,2025,yes,True,True,CO
 062579,DaVita Loveland Central Dialysis,2013-01-28,,2025,yes,True,True,CO
 062580,Northern Colorado Home Therapy Dialysis (FMC),2013-06-12,,2025,no,True,False,CO
 062581,Kidney Center of Northridge (ARA),2013-08-23,,2025,yes,True,True,CO
@@ -1150,13 +1150,13 @@ ccn,name,begin,end,last_file,hemodialysis,listed,in_center,state
 062586,DaVita Greeley Dialysis,2014-10-24,,2025,yes,True,True,CO
 062587,Kidney Center of Wheat Ridge (ARA),2015-07-31,,2025,yes,True,True,CO
 062588,DaVita Fort Collins Dialysis,2017-10-06,,2025,yes,True,True,CO
-062589,062589-Kidney Center of the Rockies,2017-09-22,,2025,yes,True,True,CO
-062590,062590-Kidney Center of Frederick,2017-11-13,,2025,yes,True,True,CO
+062589,Kidney Center of the Rockies,2017-09-22,,2025,yes,True,True,CO
+062590,Kidney Center of Frederick,2017-11-13,,2025,yes,True,True,CO
 062591,DaVita Platte Valley Dialysis,2018-01-02,,2025,yes,True,True,CO
 062592,DaVita Montbello Dialysis,2018-06-15,,2025,yes,True,True,CO
-062593,062593-Fresenius Kidney Care Poudre Valley Dialysis,2019-10-04,,2025,yes,True,True,CO
-062594,062594-Liberty Dialysis-Colorado Springs West,2020-03-31,,2025,yes,True,True,CO
-062595,062595-Fresenius Kidney Care Castle Rock Dialysis,2020-04-10,,2025,yes,True,True,CO
+062593,Fresenius Kidney Care Poudre Valley Dialysis,2019-10-04,,2025,yes,True,True,CO
+062594,Liberty Dialysis-Colorado Springs West,2020-03-31,,2025,yes,True,True,CO
+062595,Fresenius Kidney Care Castle Rock Dialysis,2020-04-10,,2025,yes,True,True,CO
 062596,Fresenius Kidney Care Sloans Lake,2020-10-09,,2025,yes,True,True,CO
 062597,USRC Altitude Dialysis,2021-09-17,,2025,yes,True,True,CO
 062598,USRC Lone Tree,2022-02-23,,2025,yes,True,True,CO
@@ -5105,7 +5105,7 @@ ccn,name,begin,end,last_file,hemodialysis,listed,in_center,state
 292553,DaVita Lake Mead Dialysis,2017-06-21,,2025,yes,True,True,NV
 292554,DaVita East Sunrise Dialysis,2017-09-21,,2025,yes,True,True,NV
 292555,DaVita The District Dialysis NV,2018-09-21,,2025,yes,True,True,NV
-292556,292556-American Dialysis Centers North Las Vegas LLC,2019-07-17,,2025,yes,True,True,NV
+292556,American Dialysis Centers North Las Vegas LLC,2019-07-17,,2025,yes,True,True,NV
 292557,DaVita Sahara Dialysis Center,2019-12-18,,2025,yes,True,True,NV
 292558,Fresenius Kidney Care Warm Springs Dialysis,2020-04-07,,2025,yes,True,True,NV
 292559,FKC Union Village,2020-11-03,,2025,yes,True,True,NV
@@ -5464,21 +5464,21 @@ ccn,name,begin,end,last_file,hemodialysis,listed,in_center,state
 322543,Cuba Dialysis (DCI),2014-05-30,,2025,yes,True,True,NM
 322544,Mesilla Valley Dialysis,2015-03-20,2023-02-12,2025,yes,False,True,NM
 322545,Jicarilla Apache Nation Dialysis Treatment Center,2015-03-19,,2025,yes,True,True,NM
-322546,- Liberty Albuquerque Dialysis (FMC),2015-11-25,,2025,yes,True,True,NM
-322547,322547-Kidney Care Center-Hobbs,2016-03-18,,2025,yes,True,True,NM
-322548,- Liberty Rio Rancho (FMC),2015-11-25,,2025,yes,True,True,NM
+322546,Liberty Albuquerque Dialysis (FMC),2015-11-25,,2025,yes,True,True,NM
+322547,Kidney Care Center-Hobbs,2016-03-18,,2025,yes,True,True,NM
+322548,Liberty Rio Rancho (FMC),2015-11-25,,2025,yes,True,True,NM
 322549,DaVita Del Norte Dialysis,2016-07-18,,2025,yes,True,True,NM
 322550,USRC Clovis Dialysis,2016-08-16,,2025,yes,True,True,NM
-322551,322551-FMC- Albuquerque Westside,2016-08-12,,2025,yes,True,True,NM
-322552,322552-FMC Sandhill,2017-03-29,,2025,yes,True,True,NM
-322553,322553-Fresenius Kidney Care-Clovis High Plains,2017-04-12,,2025,yes,True,True,NM
+322551,FMC- Albuquerque Westside,2016-08-12,,2025,yes,True,True,NM
+322552,FMC Sandhill,2017-03-29,,2025,yes,True,True,NM
+322553,Fresenius Kidney Care-Clovis High Plains,2017-04-12,,2025,yes,True,True,NM
 322554,USRC Solid Rock Dialysis,2017-03-08,,2025,yes,True,True,NM
 322555,Los Alamos Dialysis,2017-06-28,2019-09-30,2025,yes,False,True,NM
 322556,DaVita Sandia Peak Dialysis,2018-04-23,,2025,yes,True,True,NM
-322557,"322557-Home Dialysis of Santa Fe,LLC",2018-04-24,,2025,yes,True,True,NM
-322558,322558-Albuquerque Southwest Mesa,2018-08-08,,2025,yes,True,True,NM
+322557,"Home Dialysis of Santa Fe,LLC",2018-04-24,,2025,yes,True,True,NM
+322558,Albuquerque Southwest Mesa,2018-08-08,,2025,yes,True,True,NM
 322559,USRC Las Cruces,2019-03-01,,2025,yes,True,True,NM
-322560,322560-Fresenius Kidney Care Turquoise Trail,2019-08-14,,2025,yes,True,True,NM
+322560,Fresenius Kidney Care Turquoise Trail,2019-08-14,,2025,yes,True,True,NM
 322561,DaVita San Juan Dialysis,2020-02-28,,2025,yes,True,True,NM
 322562,Valley Home Dialysis,2020-09-16,2023-05-17,2025,no,False,False,NM
 322563,USRC Albuquerque Home,2021-11-08,,2025,no,True,False,NM
@@ -8682,12 +8682,12 @@ ccn,name,begin,end,last_file,hemodialysis,listed,in_center,state
 462545,Liberty Dialysis West Jordan (FMC),2010-09-08,,2025,yes,True,True,UT
 462546,FMC-Riverton LLC,2016-08-03,,2025,yes,True,True,UT
 462547,Liberty Dialysis South Ogden Home,2016-08-24,,2025,no,True,False,UT
-462548,462548-FMC-Cedar City,2016-09-21,,2025,yes,True,True,UT
-462549,462549-Fresenius Kidney Care West Salt Lake,2017-05-15,,2025,yes,True,True,UT
-462550,462550-Fresenius Kidney Care-Pleasant View,2017-10-11,,2025,yes,True,True,UT
+462548,FMC-Cedar City,2016-09-21,,2025,yes,True,True,UT
+462549,Fresenius Kidney Care West Salt Lake,2017-05-15,,2025,yes,True,True,UT
+462550,Fresenius Kidney Care-Pleasant View,2017-10-11,,2025,yes,True,True,UT
 462551,DaVita Mt. Nebo Dialysis,2018-03-12,,2025,yes,True,True,UT
-462552,462552-Fresenius Kidney Care Utah Valley,2018-03-14,,2025,yes,True,True,UT
-462553,462553-Bridge Dialysis,2019-06-12,,2025,no,True,True,UT
+462552,Fresenius Kidney Care Utah Valley,2018-03-14,,2025,yes,True,True,UT
+462553,Bridge Dialysis,2019-06-12,,2025,no,True,True,UT
 462554,DaVita Traverse Point Dialysis,2019-12-02,,2025,yes,True,True,UT
 462555,DaVita Orem Dialysis,2020-04-07,,2025,no,True,True,UT
 462556,USRC Ogden Dialysis,2021-01-29,,2025,yes,True,True,UT

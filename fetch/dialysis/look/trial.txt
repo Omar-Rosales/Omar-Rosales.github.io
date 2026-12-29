@@ -1,0 +1,54 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+colorado: osmosis_replication_timestamp=2026-12-28T21:21:02Z
+10,689 places of 9,809 facilities; open at the end of 1985: 1,365, of 2025: 7,012
+297416 streets
+688579 edges, 0 nodes without a place
+574367 points
+1 networks with 1,000 points or more, the largest: 567461
+points in the country 233460, in towns 93675, in cities 247232
+1278251 arcs
+places are 70 m from a street in the middle, 2164 m at 99%, 10521 m at most
+the places to drive to are 1000000000 m from a street in the middle, 1000000000 m at 99%, 1000000000 m at most
+41 sets x 4287 origins, the closest of 10689 places
+to route again: 1,439 census tracts and 83 facilities
+1439 origins x 83 centers
+routed again one facility at a time: {'state': 'Colorado', 'year': 2025, 'tracts': 1439, 'facilities': 83, 'same_time': 1439, 'same_miles': 1439, 'none_closer': 1439, 'largest_difference_seconds': 0.0}
+41 years x 4,287 origins; without a road in the last year: 0; middle of the last year 8.8 minutes
+streets and drives: 118 s
+/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/dialysis/site/dialysis-drive-times/model/build.py:74: Pandas4Warning: Constructing a Categorical with a dtype and values containing non-null entries not in that dtype's categories is deprecated and will raise in a future version.
+  here = np.stack([np.bincount(pd.Categorical(f.county[there[:, j]], categories=fips).codes[pd.Categorical(f.county[there[:, j]], categories=fips).codes >= 0], minlength=len(fips)) for j in range(len(YEARS))], 1)
+10,689 places of 9,809 facilities; open at the end of the year: {1985: 1365, 1990: 1963, 1995: 2746, 2000: 3806, 2005: 4548, 2010: 5359, 2015: 6174, 2020: 7222, 2025: 7012}
+1985 facilities 1365 average 32.6 min, 23.34 miles; middle 23.0 ; within 10 min 13.8 % ; more than 30 min 33.87 % ; more than an hour 11.38 % ; no road 0.0 %
+1995 facilities 2746 average 24.59 min, 17.25 miles; middle 14.4 ; within 10 min 30.3 % ; more than 30 min 17.88 % ; more than an hour 9.84 % ; no road 0.0 %
+2005 facilities 4548 average 17.56 min, 11.77 miles; middle 11.6 ; within 10 min 42.6 % ; more than 30 min 11.72 % ; more than an hour 5.41 % ; no road 0.0 %
+2011 facilities 5508 average 15.98 min, 10.99 miles; middle 9.0 ; within 10 min 56.0 % ; more than 30 min 10.44 % ; more than an hour 5.64 % ; no road 0.0 %
+2015 facilities 6174 average 15.6 min, 10.73 miles; middle 8.6 ; within 10 min 58.1 % ; more than 30 min 10.38 % ; more than an hour 5.61 % ; no road 0.0 %
+2020 facilities 7222 average 13.51 min, 8.55 miles; middle 8.2 ; within 10 min 61.0 % ; more than 30 min 9.3 % ; more than an hour 3.51 % ; no road 0.0 %
+2025 facilities 7012 average 13.76 min, 8.82 miles; middle 8.3 ; within 10 min 60.4 % ; more than 30 min 9.89 % ; more than an hour 3.62 % ; no road 0.0 %
+{'tracts': 0.1} MB; {'counties.gz': 2733, 'facilities.gz': 259431, 'zips.gz': 16124, 'index.json': 3062}
+dialysis-drive-times-tracts-2020 59,081 rows, 0.8 MB
+dialysis-drive-times-tracts-2010 51,004 rows, 0.7 MB
+dialysis-drive-times-tracts-2000 43,501 rows, 0.6 MB
+dialysis-drive-times-zip-codes 22,181 rows, 0.3 MB
+dialysis-drive-times-counties 2,706 rows, 0.5 MB
+total 2808
+drwxr-xr-x 2 runner runner   4096 Dec 29 05:04 .
+drwxr-xr-x 4 runner root     4096 Dec 29 05:04 ..
+-rw-r--r-- 1 runner runner 506502 Dec 29 05:04 dialysis-drive-times-counties.zip
+-rw-r--r-- 1 runner runner 590299 Dec 29 05:04 dialysis-drive-times-tracts-2000.zip
+-rw-r--r-- 1 runner runner 677359 Dec 29 05:04 dialysis-drive-times-tracts-2010.zip
+-rw-r--r-- 1 runner runner 773781 Dec 29 05:04 dialysis-drive-times-tracts-2020.zip
+-rw-r--r-- 1 runner runner 308720 Dec 29 05:04 dialysis-drive-times-zip-codes.zip
+with the files: 120 s

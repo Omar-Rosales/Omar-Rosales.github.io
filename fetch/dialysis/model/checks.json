@@ -2,15 +2,15 @@
  "first": 1985,
  "last": 2025,
  "facilities": 10665,
- "rows": 11618,
+ "rows": 11617,
  "in_center": 9809,
  "special_purpose": 12,
  "home_only": 845,
  "closed": 2901,
  "located": {
-  "address": 9964,
-  "ZIP code area": 416,
-  "street": 298,
+  "address": 9974,
+  "ZIP code area": 397,
+  "street": 306,
   "city": 12
  },
  "open": {
@@ -326,7 +326,7 @@
   ]
  },
  "zip_center_km": {
-  "addresses": 10696,
+  "addresses": 10708,
   "middle": 1.9,
   "nine_in_ten_within": 4.2
  },

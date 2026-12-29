@@ -1,0 +1,8 @@
+19,318 addresses, 19,257 known, 61 to find
+   61 of 61 asked
+as written: 0 found, 0 with several places
+after the addresses with several places: 0 found
+   29 of 29 asked
+after 29 other spellings: 0 found
+after OpenStreetMap (65 requests): 43 found of 61; 2 not asked because the same facility has the same house number found; 0 left for the next run
+{'osm-street': 24, 'osm': 19, 'none': 18}
