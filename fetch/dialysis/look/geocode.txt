@@ -1,10 +1,12 @@
-14,214 addresses, 0 already asked, 14,214 to ask
-   2,000 of 14,214: {'Match': 1764, 'No_Match': 223, 'Tie': 13}
-   4,000 of 14,214: {'Match': 1797, 'No_Match': 184, 'Tie': 19}
-   6,000 of 14,214: {'Match': 1772, 'No_Match': 201, 'Tie': 27}
-   8,000 of 14,214: {'Match': 1731, 'No_Match': 247, 'Tie': 22}
-   10,000 of 14,214: {'Match': 1617, 'No_Match': 368, 'Tie': 15}
-   12,000 of 14,214: {'Match': 1714, 'No_Match': 251, 'Tie': 35}
-   14,000 of 14,214: {'Match': 1750, 'No_Match': 240, 'Tie': 10}
-   14,214 of 14,214: {'Match': 192, 'No_Match': 21, 'Tie': 1}
-all addresses: {'Match': 12337, 'No_Match': 1735, 'Tie': 142} | kinds of matches: {'Exact': 8954, 'Non_Exact': 3383, '': 1877}
+19,318 addresses, 11,992 known, 7,326 to find
+   2,000 of 7,326 asked
+   4,000 of 7,326 asked
+   6,000 of 7,326 asked
+   7,326 of 7,326 asked
+as written: 5,153 found, 174 with several places
+after the addresses with several places: 5,293 found
+   627 of 627 asked
+after 627 other spellings: 5,325 found
+after OpenStreetMap (2,000 requests): 6,461 found of 7,326; 90 not asked because the same facility has the same house number found; 61 left for the next run
+{'census': 4445, 'none': 804, 'census-near': 708, 'osm': 635, 'osm-street': 501, 'census-tie': 140, 'census-spelling': 32}
+second opinion: 190 of 300 found; km apart, all: {'count': 190.0, 'mean': 0.135, 'std': 0.301, 'min': 0.001, '50%': 0.039, '90%': 0.27, 'max': 1.977}; at the level of a house (173): {'count': 173.0, 'mean': 0.085, 'std': 0.183, 'min': 0.001, '50%': 0.034, '90%': 0.194, 'max': 1.481}; of a street (17): {'count': 17.0, 'mean': 0.651, 'std': 0.633, 'min': 0.01, '50%': 0.523, '90%': 1.681, 'max': 1.977}
