@@ -67,6 +67,8 @@ test('every tool and data set in the list has a page, and what search engines as
   }
   // Mexico's index belongs to CONAPO, so it is not offered as a data set of this site
   assert.equal(data.datasets['indice-de-marginacion'], undefined);
+  // Mexico's deaths come from INEGI under its own terms and the population from CONAPO, so that tool offers no data set of this site either
+  assert.equal(data.datasets['mortalidad-por-cancer'], undefined);
   for (const tool of ['drive-times', 'dialysis-drive-times']) assert.equal(data.datasets[tool].license, 'https://opendatacommons.org/licenses/odbl/1-0/');
 });
 

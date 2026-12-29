@@ -29,6 +29,7 @@ include-in-header:
 Son gratuitas y funcionan en tu navegador. Tus datos no salen de tu computadora.
 
 - **[Índice de marginación](../indice-de-marginacion/index.qmd).** El índice de CONAPO para cada municipio, localidad y AGEB urbana de México. Busca un lugar o agrega el índice a tu propia lista.
+- **[Mortalidad por cáncer en los municipios](../mortalidad-por-cancer/index.qmd).** Las defunciones por cáncer de cada municipio de México de 2000 a 2024, comparadas con las esperadas para su edad y sexo, por tipo de cáncer.
 - **[Calculadora de tasas ajustadas por edad](../calculadora-de-tasas/index.qmd).** Pega los casos y la población por edad y obtén las tasas ajustadas con sus intervalos de confianza.
 - **[Gráficas de tendencias joinpoint](../graficas-de-tendencias/index.qmd).** Encuentra los años en que cambió una tendencia y descarga una gráfica lista para un artículo.
 

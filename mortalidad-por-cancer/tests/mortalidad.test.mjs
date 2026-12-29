@@ -51,6 +51,10 @@ test('las revisiones que la página cita salieron bien', () => {
   const r = book.revision; assert.deepEqual(r.inegi.map(y => y.anio), [2022, 2023, 2024, 2025]); for (const y of r.inegi) { assert.equal(y.defunciones, y.publicadas); if (y.cancer_publicado !== null) assert.equal(y.cancer, y.cancer_publicado); }
   assert.equal(r.oms.distintas, 0); assert.ok(r.oms.celdas >= 270 && r.oms.de === 2015); assert.equal(r.tasas.probadas, 400); assert.ok(r.tasas.mayor_diferencia < 1e-9 && r.tasas.mayor_diferencia_razones < 1e-9);
   assert.equal(book.cuentas.sin_tasa_por_edad, 0); assert.ok(book.cuentas.todas > 1.8e6);
+  // El censo, que es del INEGI, frente a la población de CONAPO: casi todos los municipios a menos de 5%, y CONAPO un poco arriba
+  for (const y of ['2010', '2020']) { const c = r.censo.anios[y]; assert.ok(c.dentro_de_5 > 99 && c.conapo > c.censo && c.conapo < 1.03 * c.censo && c.municipios > 2450, y); }
+  // De los municipios de origen que nombran los documentos, solo aquel con el que se cuenta el municipio nuevo perdió gente
+  const origen = r.censo.origen; assert.ok(new Set(origen.map(o => o.nuevo)).size >= 19); for (const o of origen) { assert.equal(d.nuevos[o.nuevo][o.unido ? 'padres' : 'otros'].includes(o.de), true, o.nuevo); if (!o.unido) assert.ok(o.perdio < 3, `${o.nuevo} ${o.de}`); else assert.ok(o.perdio > 1, `${o.nuevo} ${o.de}`); }
 });
 
 test('las clases del mapa siguen al intervalo', async () => {
@@ -120,6 +124,8 @@ test('la página cita los números de los archivos', { skip: !!process.env.SOLO_
   assert.ok(page.includes(`en las ${book.pares.length * book.periodos.length} combinaciones de tipo de cáncer, sexo y periodo`)); assert.ok(page.includes(`${r.tasas.probadas} tasas elegidas al azar`));
   const fall = r.siguiente.estados, name = d.estados[fall[0].estado]; assert.equal(r.siguiente.anio, book.ultimo + 1); assert.ok(page.includes(`bajan ${Math.abs(fall[0].cambio)}% en ${name} frente a ${book.ultimo}, y más de 12% en otros ${['', 'un', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete'][fall.length - 1]} estados`));
   assert.ok(page.includes(`Cerca de ${Math.round(r.tarde)}% de las defunciones por cáncer se registran en un año posterior`));
+  const c = r.censo.anios['2020'], otros = r.censo.origen.filter(o => !o.unido); assert.ok(page.includes(`está a menos de 5% del conteo del Censo de Población y Vivienda 2020 del INEGI en ${c.dentro_de_5}% de los ${num(c.municipios)} municipios`)); assert.ok(page.includes(`CONAPO da ${((c.conapo / c.censo - 1) * 100).toFixed(1)}% más personas`));
+  assert.ok(page.includes(`En los ${new Set(r.censo.origen.map(o => o.nuevo)).size} municipios nuevos en que se pueden comparar las dos cifras`)); assert.ok(page.includes(`perdieron a lo más ${Math.max(...otros.map(o => o.perdio))}% de la suya`));
   const capa = await store.pack(archivo('todos', 'a')), sum = { poca: [0, 0], mucha: [0, 0] }; for (const i of solas(DIEZ)) { const { r: share } = calidad(q, i, DIEZ), m = deMunicipio(capa, i, DIEZ), s = share >= di.MUCHAS ? sum.mucha : share < 2 ? sum.poca : null; if (s) { s[0] += m.d; s[1] += m.e; } }
   assert.ok(page.includes(`fueron ${Math.round((1 - sum.mucha[0] / sum.mucha[1]) * 100)}% menos que las esperadas. Donde ese porcentaje es menor de 2%, fueron ${Math.round((sum.poca[0] / sum.poca[1] - 1) * 100)}% más.`));
   // The texts that hold the room for the first answer are the first answer

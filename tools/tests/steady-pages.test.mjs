@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 const root = new URL('../../', import.meta.url), read = name => readFileSync(new URL(name, root), 'utf8');
-const TOOLS = ['heat-waves', 'heat-waves/tracts', 'cold-waves', 'smoke-days', 'air-pollution', 'pesticide-use', 'light-at-night', 'deprivation-index', 'drive-times', 'dialysis-drive-times', 'tract-converter', 'indice-de-marginacion'];
+const TOOLS = ['heat-waves', 'heat-waves/tracts', 'cold-waves', 'smoke-days', 'air-pollution', 'pesticide-use', 'light-at-night', 'deprivation-index', 'drive-times', 'dialysis-drive-times', 'tract-converter', 'indice-de-marginacion', 'mortalidad-por-cancer'];
 
 test('each tool holds the room for its first answer', () => {
   // The hidden text is what the tool shows first. When its first place or its wording changes, change the text in the page too.

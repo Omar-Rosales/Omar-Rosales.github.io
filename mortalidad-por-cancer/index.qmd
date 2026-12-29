@@ -5,7 +5,7 @@ lang: es-MX
 open-graph:
   locale: es_MX
 image: ../assets/img/mortalidad-por-cancer-card.png
-image-alt: "Mapa de los municipios de México con el color de su mortalidad por cáncer frente al país. Hay más defunciones que las esperadas en el norte y en la costa de Chiapas, y menos en Guerrero y en las sierras de Oaxaca."
+image-alt: "Mapa de los municipios de México con el color de sus defunciones por cáncer de pulmón en hombres frente a las esperadas. En el norte hay más que las esperadas, en naranja, y en el centro y el sur hay menos."
 html-math-method: plain
 html-table-processing: none
 css:
@@ -15,6 +15,7 @@ css:
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <script>var early = new Map(['data/municipios.gz', 'data/index.json'].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
       <link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="../deprivation-index/map.js"><link rel="modulepreload" href="../sir-calculator/sir.js"><link rel="modulepreload" href="palabras.js"><link rel="modulepreload" href="datos.js"><link rel="modulepreload" href="figura.js">
 ---
 
@@ -111,7 +112,9 @@ Las defunciones son las de las [Estadísticas de Defunciones Registradas del INE
 
 - **La lectura de los archivos.** Los archivos de 2022, 2023 y 2024 dan exactamente las defunciones totales y las defunciones por tumores malignos que el INEGI publicó para esos años, que en 2024 fueron 819,672 y 95,108. Esta comparación comprueba que los archivos se leyeron bien, pero no es una fuente independiente, porque los comunicados del INEGI salen de los mismos registros.
 - **La base de mortalidad de la OMS.** La OMS cuenta cada defunción en el año en que ocurrió. De 2015 a 2023, sus números para México son iguales a los de las defunciones que se registraron el mismo año en que ocurrieron, en las 270 combinaciones de año, tipo de cáncer y sexo, que suman 766,295 defunciones. Tampoco es una fuente independiente, porque México entrega a la OMS estos mismos registros.
-- **La población.** La tabla de municipios de CONAPO suma lo mismo que la tabla por estado que CONAPO publica aparte, en las 58,752 combinaciones de estado, año, sexo y grupo de edad.
+- **La población frente al censo.** La población de CONAPO a mitad de 2020 está a menos de 5% del conteo del Censo de Población y Vivienda 2020 del INEGI en 99.7% de los 2,469 municipios que el censo cuenta. En todo el país CONAPO da 1.7% más personas, porque corrige a las que un censo no alcanza a contar. Esta es la única revisión con una fuente que no viene de los mismos registros.
+- **La tabla de población.** La tabla de municipios de CONAPO suma lo mismo que la tabla por estado que CONAPO publica aparte, en las 58,752 combinaciones de estado, año, sexo y grupo de edad.
+- **Los municipios nuevos.** El censo contaba a la gente de un municipio nuevo en su municipio de origen, y la población de CONAPO, que usa los límites de hoy, ya no. En los 19 municipios nuevos en que se pueden comparar las dos cifras, el municipio con el que se cuentan es el que perdió a esa gente, y los otros municipios que los documentos nombran como origen perdieron a lo más 2.1% de la suya.
 - **Las cuentas.** En cada tipo de cáncer, sexo y periodo, las defunciones esperadas de todos los municipios suman las defunciones del país. La versión de Python, que parte de los archivos de descarga, da los mismos números que esta página en las 246 combinaciones de tipo de cáncer, sexo y periodo. Además, 400 tasas elegidas al azar se calcularon de nuevo con la calculadora de tasas de este sitio, y los intervalos de las razones con su [calculadora de razones estandarizadas](../sir-calculator/index.qmd).
 - **El año 2025.** Los archivos de 2025 ya son definitivos y se leyeron, pero la página todavía no los usa. En ese año las defunciones registradas por todas las causas bajan 41.6% en Campeche frente a 2024, y más de 12% en otros cinco estados, lo que apunta a registros que faltan y no a un descenso real.
 

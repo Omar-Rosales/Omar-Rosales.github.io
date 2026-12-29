@@ -59,7 +59,7 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | The cancer pattern explorer | the folder `cancer-patterns/`, described below |
 | The census tract converter | the folder `tract-converter/`, described below |
 | What these and other tools about places share | the folder `places/`, described below |
-| The tools in Spanish | `calculadora-de-tasas/index.qmd`, `graficas-de-tendencias/index.qmd` and the folder `indice-de-marginacion/`, described below |
+| The tools in Spanish | `calculadora-de-tasas/index.qmd`, `graficas-de-tendencias/index.qmd` and the folders `indice-de-marginacion/` and `mortalidad-por-cancer/`, described below |
 | Papers | `data/publications.yml` |
 | Conference presentations | `data/presentations.yml` |
 | Name and credentials at the top of every page | `title` under `navbar` in `_quarto.yml`. The CV has its own copy at the top of `cv.qmd` |
@@ -370,6 +370,23 @@ After the next census, add its year to `places/model/blocks.py` and `pairs.py`, 
 | `model/get.py`, `model/mapa.py`, `model/build.py` | get the tables from CONAPO and the outlines from INEGI, and write `data/` and the downloads, which are in the release `marginacion` |
 | `tests/` | the page against the Python version. `hacer_casos.py` renews the answers after a change of the Python |
 
+`mortalidad-por-cancer/` is only in Spanish as well. It compares the cancer deaths of every municipality of Mexico with the deaths that the country's rates by age and sex would give.
+
+| File in `mortalidad-por-cancer/` | What it does |
+|---|---|
+| `index.qmd`, `index.css` | the words on the page and how it looks |
+| `datos.js` | reads the deaths, the expected deaths and the rates from the files, and computes the ratio, its exact limits and the class of the map |
+| `page.js`, `palabras.js`, `figura.js`, `diccionario.js` | what people press, the sentences, the two charts, and the data dictionary |
+| `mortalidad_por_cancer.py` | the Python version. It starts from the yearly download, so it also works for other periods, ages and standard populations |
+| `model/get.py` | reads INEGI's registered deaths of 1998 to 2025 and Mexico's rows of the WHO Mortality Database |
+| `model/build.py` | does the calculation for 2000 to 2024, runs the checks, and writes `data/` and the downloads, which are in the release `mortalidad` |
+| `model/poblacion.csv.gz`, `model/municipios.csv` | CONAPO's population by municipality, sex and age, and the names of the municipalities |
+| `model/unidades.csv`, `model/origen.py`, `model/evidencia.csv` | the municipalities created since 2000, the municipality that each is counted with at first, and what the death records by town show about it |
+| `model/LEEME.md` | the sources and their terms, the decisions, and what to do when INEGI publishes a new year |
+| `tests/` | the page against the Python version. `hacer_casos.py` holds the Python version against every file of the page and renews the answers |
+
+The job `.github/workflows/mortalidad-por-cancer.yml` runs `get.py`, `build.py` and the checks when one of the model files changes, which takes about ten minutes. It has no schedule. INEGI adds one year a year, and `model/LEEME.md` says what to look at first. The year 2025 is read and checked but not used, because several states registered far fewer deaths in it than in 2024.
+
 The menu and the footer of the pages in Spanish are translated in `templates/menu-es.html`.
 
 ## How people cite the tools
@@ -402,6 +419,7 @@ These licenses do not cover the following.
 - The texts and pictures about projects and experience, the photo, the CV and the papers
 - The Colorado dashboard in `dashboards/`, which was made for the University of Colorado Cancer Center
 - The marginalization index itself, which belongs to CONAPO. Only the quintiles and the way the files are put together are from here
+- Mexico's registered deaths, which come from INEGI and follow its [terms of free use](https://www.inegi.org.mx/inegi/terminos.html), and CONAPO's population estimates, which CONAPO publishes under CC BY 4.0. The expected deaths, the ratios and the rates in `mortalidad-por-cancer/data/` and in the release `mortalidad` were calculated here and are under CC BY 4.0. INEGI and CONAPO did not make or review them
 - What comes from others and keeps its own license, such as the fonts in `assets/fonts/` (SIL Open Font License) and the outlines of the counties from us-atlas (ISC, in `hot-spots/data/us-atlas-license.txt`)
 
 ## Credits

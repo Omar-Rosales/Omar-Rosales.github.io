@@ -305,6 +305,17 @@ The tool does not recalculate the index. It reports the values that CONAPO publi
 :::
 :::
 
+::: {.job}
+::: {.when}
+[Cancer mortality in Mexico's municipalities](projects/mortalidad-por-cancer.qmd#how-it-was-checked)
+:::
+::: {.what}
+### Within 5% of the 2020 census in 99.7% of municipalities
+
+The census is an independent source for the population, which comes from CONAPO. For the deaths no independent source exists, because Mexico has a single record of them. INEGI's published totals and the WHO Mortality Database agree with the tool in all 270 comparisons, but both come from the same certificates and show only that the files were read correctly.
+:::
+:::
+
 :::::
 
 ::::: {.wrap .xsec}
@@ -324,6 +335,8 @@ A check is most valuable when it fails. The comparisons revealed the following f
 - **A suppression rule that is easy to overlook.** The Census Bureau suppresses a median that is smaller than its own margin of error, although its older files still contain it. In the [deprivation index](projects/deprivation-index.qmd), those medians are now treated as missing in every period.
 - **A source that proved unreliable.** Medicare's annual hospital files were evaluated as a way to identify every facility with radiation therapy. They proved too unreliable, so the [drive time finder](projects/drive-times.qmd) does not use them.
 - **A summer camp among the dialysis facilities.** Medicare certifies a few facilities for a special purpose and for at most eight months of a year, such as dialysis at a summer camp. Its files list a camp on an island in Washington as open since 2010, which would make it the nearest facility for the island in every year since. The [dialysis drive time finder](projects/dialysis-drive-times.qmd) leaves out the 12 facilities of this kind.
+- **A final year with missing records.** INEGI's death files for 2025 are final, yet registered deaths from all causes fall by 41.6% in Campeche from 2024 and by more than 12% in five other states. The tool for [cancer mortality in Mexico](projects/mortalidad-por-cancer.qmd) reads that year and waits before it uses it.
+- **Fewer cancer deaths where causes are ill-defined.** In the Mexican municipalities where 10% or more of all deaths have an ill-defined cause, registered cancer deaths were 28% below the expected number. The same tool therefore shows that share beside every result.
 - **A popular method that underperformed.** AutoTS, a package that searches automatically for the best forecasting model, had about twice the error of CDC's combined forecast for the flu in each of four configurations. The [flu forecast](projects/flu-forecast.qmd) uses the model that performed best on the same weeks.
 :::
 

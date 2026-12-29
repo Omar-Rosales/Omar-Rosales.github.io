@@ -40,7 +40,8 @@
     "rsv-forecast",
     "calculadora-de-tasas",
     "graficas-de-tendencias",
-    "indice-de-marginacion"
+    "indice-de-marginacion",
+    "mortalidad-por-cancer"
   ],
   "datasets": {
     "heat-waves": {

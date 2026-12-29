@@ -268,7 +268,7 @@ def main(source, page, downloads=None):
     new = {u.clave: {"aparece": int(u.aparece), "propio": int(u.propio) if u.propio else None, "padres": u.padres.split(), "otros": u.otros.split()} for u in units.itertuples()}
     write_gz(page / "municipios.gz", {"claves": claves, "nombres": [name[c] for c in claves], "estados": dict(sorted(states.items())), "pob": [int(v) for v in last],
                                       "juntos": together, "nuevos": new})
-    checks = review(source, d, every, town, loose, pop, claves, units, layers, tops, spans, pairs, standard, age_adjust)
+    checks = review(source, d, every, town, loose, pop, claves, units, layers, tops, spans, pairs, standard, age_adjust, people)
     index = {"primero": PRIMERO, "ultimo": ULTIMO, "periodos": [list(s) for s in spans], "minimo": MINIMO,
              "grupos": [{"clave": key, "nombre": label, "cie": text, "sexo": {None: None, 1: "h", 2: "m"}[only], "frase": phrase} for key, label, text, only, phrase in GRUPOS],
              "pares": order, "municipios": M, "cuentas": notes, "revision": checks}
@@ -423,10 +423,43 @@ def write_downloads(folder, claves, name, states, layers, tops, spans, pairs, to
     return sizes
 
 
-def review(source, d, every, town, loose, pop, claves, units, layers, tops, spans, pairs, standard, age_adjust):
+def census(people, units):
+    """CONAPO's population at the middle of a census year against the count of that census, which INEGI made and which the tables
+    of the marginalization index on this site carry. It is the one check with a source that does not come from the same records.
+
+    It also shows where the people of a new municipality came from. CONAPO draws today's borders in every year, so the municipality
+    that lost a part has fewer people in CONAPO's table than in the census before the split. The difference has to be the people
+    of the new municipality, and the other municipalities that a document names must not have lost any to speak of."""
+    table = json.loads(gzip.decompress((ROOT / "indice-de-marginacion" / "data" / "municipios.gz").read_bytes()))
+    total = people.assign(n=people.filter(regex=r"^e\d\d$").sum(axis=1)).groupby(["anio", "clave"]).n.sum().unstack("anio")
+    count = {y: pd.Series(table["pob"][k], index=table["claves"], dtype=float) for k, y in enumerate(table["anios"])}
+    out, usual = {"anios": {}, "origen": []}, {}
+    for y, c in count.items():
+        c = c.dropna()
+        ratio = total[y].reindex(c.index) / c
+        usual[y] = float(ratio.median())              # CONAPO adds the people that a census misses
+        out["anios"][str(y)] = {"municipios": int(len(c)), "censo": int(c.sum()), "conapo": int(total[y].reindex(c.index).sum()), "mediana": round(100 * (usual[y] - 1), 2),
+                                "dentro_de_5": round(float(100 * ((ratio - 1).abs() <= .05).mean()), 1), "dentro_de_10": round(float(100 * ((ratio - 1).abs() <= .10).mean()), 1)}
+    for u in units.itertuples():
+        before = [y for y in count if pd.isna(count[y].get(u.clave, np.nan))]      # the counts that do not have the new municipality yet
+        if not before or u.clave not in total.index:
+            continue
+        y = max(before)
+        for joined, donors in ((1, u.padres.split()), (0, u.otros.split())):
+            for donor in donors:
+                lost = 1 - total.loc[donor, y] / count[y][donor] / usual[y]
+                out["origen"].append({"nuevo": u.clave, "de": donor, "unido": joined, "anio": y, "perdio": round(float(100 * lost), 1), "personas": int(round(count[y][donor] * lost)), "poblacion_del_nuevo": int(total.loc[u.clave, y])})
+    rows = pd.DataFrame(out["origen"])
+    assert (rows[rows.unido == 0].perdio < 3).all(), rows[(rows.unido == 0) & (rows.perdio >= 3)]
+    for donor, t in rows[(rows.unido == 1) & (rows.perdio >= 10)].groupby("de"):       # what it lost is what its new municipalities have
+        assert abs(t.personas.iloc[0] / t.poblacion_del_nuevo.sum() - 1) < .3, t
+    return out
+
+
+def review(source, d, every, town, loose, pop, claves, units, layers, tops, spans, pairs, standard, age_adjust, people):
     """The checks whose numbers the pages quote"""
     from sir_calculator import count_limits
-    out = {}
+    out = {"censo": census(people, units)}
     read = json.loads((source / "leidos.json").read_text(encoding="utf-8"))
     # 1. what INEGI published for the same years
     by_year = d.groupby("anio").n.sum()

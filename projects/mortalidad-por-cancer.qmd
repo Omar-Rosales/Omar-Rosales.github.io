@@ -1,0 +1,57 @@
+---
+title: "Cancer mortality in Mexico's municipalities"
+short: "Cancer mortality in Mexico"
+description: "A tool in Spanish that compares the cancer deaths of every municipality of Mexico from 2000 to 2024 with the number expected for its age and sex, by type of cancer."
+order: 0.136
+tool: true
+still: "../assets/img/mortalidad-por-cancer.webp"
+still-alt: "Map of the municipalities of Mexico. Municipalities with more lung cancer deaths among men than expected, in orange, fill the north of the country, and those with fewer lie in the center and the south."
+live: "mortalidad-por-cancer/index.html"
+live-label: "Open the tool in Spanish"
+image: ../assets/img/mortalidad-por-cancer-card.png
+image-alt: "Map of the municipalities of Mexico. Municipalities with more lung cancer deaths among men than expected, in orange, fill the north of the country, and those with fewer lie in the center and the south."
+place: "Mexico"
+number: "2,478"
+number-label: "municipalities"
+themes: [Maps, Registries, Informatics]
+data: "INEGI registered deaths 2000 to 2024, CONAPO municipal population estimates, WHO Mortality Database, INEGI geostatistical framework"
+methods: "Indirect standardization, exact Poisson confidence intervals, direct age adjustment with gamma intervals, small-count rules, record quality indicators"
+tools: "Python, pandas, SciPy, JavaScript"
+---
+
+## Why it is useful
+
+Mexico does not yet have a cancer registry that covers the whole country, so the death certificate is the only record of cancer that exists for every municipality. INEGI publishes every registered death and CONAPO publishes the population of every municipality, but a researcher has to combine the two before a study can start. The files are large, the municipal codes change over time, and a count of deaths means little without the number that the age of the population would lead one to expect.
+
+This tool performs that work in the browser, in Spanish, for all 2,478 municipalities.
+
+## What it does
+
+- Shows the cancer deaths of any municipality for 17 types of cancer, by sex, in five periods of five years and in the last ten years.
+- Compares them with the deaths that the national rates by age and sex would produce in the same population, and gives the ratio with an exact confidence interval.
+- Adds the age-adjusted rate with the WHO world standard population when a municipality has 20 deaths or more.
+- Maps every state and the whole country, and colors a municipality only when its interval excludes the national level.
+- Reports, next to every result, the share of all deaths in that municipality that have an ill-defined cause, because a low ratio often reflects incomplete records.
+- Provides the results and the annual counts by age as downloadable files with a data dictionary in Spanish, and a Python version that repeats the calculation for other periods, ages or standard populations.
+
+## How it was checked
+
+- All registered deaths and all deaths from malignant tumors in the files of 2022, 2023 and 2024 equal the totals that INEGI published, which were 819,672 and 95,108 in 2024. This confirms that the files were read correctly. It is not an independent source, because INEGI's reports come from the same records.
+- The WHO Mortality Database counts a death in the year in which it occurred. From 2015 to 2023 its numbers for Mexico equal the deaths that were registered in the year in which they occurred, in all 270 combinations of year, type of cancer and sex, which hold 766,295 deaths. This is not an independent source either, because Mexico reports these same certificates to the WHO.
+- CONAPO's population for the middle of 2020 is within 5% of the count of INEGI's 2020 census in 99.7% of the 2,469 municipalities that the census counted. This is the only check against a source that does not come from the same records.
+- CONAPO's table of municipalities adds up to the table by state that CONAPO publishes separately, in all 58,752 combinations of state, year, sex and age group.
+- The expected deaths of all municipalities add up to the deaths of the country for every type of cancer, sex and period.
+- The Python version, which starts from the downloadable files, gives the same numbers as the page in all 246 combinations of type of cancer, sex and period. Another 400 rates were recomputed with the rate calculator of this site.
+- For each of the 43 municipalities created since 2000, the municipality that its residents came from was identified from official documents. It was confirmed with the death records by town and, for 19 of them, with the census, which still counted those residents in the older municipality.
+
+The checks appear in Spanish on the [page of the tool](../mortalidad-por-cancer/index.qmd#revision).
+
+## Good to know
+
+A low ratio does not always mean less cancer. In the municipalities where 10% or more of all deaths have an ill-defined cause, the registered cancer deaths from 2015 to 2024 were 28% below the expected number, and where that share is under 2% they were 1% above it. The tool therefore shows that share for every municipality and says so when it is high.
+
+INEGI's files for 2025 are final, but the tool does not use them yet. Registered deaths from all causes fall by 41.6% in Campeche from 2024 to 2025 and by more than 12% in five other states, which points to missing records.
+
+A new municipality is counted together with the municipality that most of its residents came from until the death records have used its code for two years, because CONAPO's population follows today's boundaries in every year and the death records do not.
+
+This is an independent project. INEGI and CONAPO did not make or review it.
