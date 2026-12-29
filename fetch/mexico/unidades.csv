@@ -1,0 +1,44 @@
+clave,nombre,aparece,propio,padres,otros,fuente
+02006,San Quintín,2021,2023,02001,,INSP
+02007,San Felipe,2021,2023,02002,02001,registros
+04012,Seybaplaya,2021,2023,04004,04002,INSP
+04013,Dzitbalché,2021,2023,04001,,registros
+07113,Aldama,2000,2002,07026,,Peláez Herreros
+07114,Benemérito de las Américas,2000,2002,07059,,Peláez Herreros
+07115,Maravilla Tenejapa,2000,2002,07052,,Peláez Herreros
+07116,Marqués de Comillas,2000,2002,07059,,Peláez Herreros
+07117,Montecristo de Guerrero,2000,2002,07008,,Peláez Herreros
+07118,San Andrés Duraznal,2000,2002,07081,,Peláez Herreros
+07119,Santiago el Pinar,2000,2002,07049,,Peláez Herreros
+07120,Capitán Luis Ángel Vidal,2018,2020,07080,,INSP
+07121,Rincón Chamula San Pedro,2018,2020,07072,07047 07073 07091,INSP
+07122,El Parral,2018,2020,07107,07108,INSP
+07123,Emiliano Zapata,2018,2020,07002,07027 07106,INSP
+07124,Mezcalapa,2018,2020,07092,07061 07062,INSP
+07125,Honduras de la Sierra,2021,2023,07080,,INSP
+12077,Marquelia,2002,2004,12013,12023,INSP
+12078,Cochoapa el Grande,2005,2007,12043,,INSP
+12079,José Joaquín de Herrera,2004,2006,12028,12010,INSP
+12080,Juchitán,2005,2007,12013,,INSP
+12081,Iliatenco,2005,2007,12041,12052,INSP
+12082,Las Vigas,2022,,12053,,Congreso de Guerrero
+12083,Ñuu Savi,2022,,12012,,Congreso de Guerrero
+12084,Santa Cruz del Rincón,2022,,12041,,Congreso de Guerrero
+12085,San Nicolás,2022,,12023,,Congreso de Guerrero
+14125,San Ignacio Cerro Gordo,2007,2009,14008,,INSP
+15123,Luvianos,2002,2004,15082,,INSP
+15124,San José del Rincón,2002,2004,15074,,INSP
+15125,Tonanitla,2005,2007,15044,,INSP
+17034,Coatetelco,2020,2022,17015,,INSP
+17035,Xoxocotla,2020,2022,17017,,INSP
+17036,Hueyapan,2021,2023,17022,,INSP
+23009,Tulum,2008,2010,23008,,INSP
+23010,Bacalar,2011,2013,23004,,INSP
+23011,Puerto Morelos,2016,2018,23005,,INSP
+24059,Villa de Pozos,2024,,24028,,Decreto 1074
+25019,Eldorado,2024,,25006,,Congreso de Sinaloa
+25020,Juan José Ríos,2024,,25011,25001 25010 25017,Congreso de Sinaloa
+30211,San Rafael,2004,2006,30102,,registros
+30212,Santiago Sochiapan,2004,2006,30130,,INSP
+32057,Trancoso,2000,2002,32017,,Wikipedia
+32058,Santa María de la Paz,2005,2007,32047,32001 32003 32004 32019 32023 32045,INSP
