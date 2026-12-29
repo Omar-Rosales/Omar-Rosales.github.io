@@ -71,7 +71,8 @@ def main(source, page, downloads=None):
         c = (both // len(f))[order]
         top = np.r_[True, c[1:] != c[:-1]]
         most[c[top], j] = (both % len(f))[order][top]
-    here = np.stack([np.bincount(pd.Categorical(f.county[there[:, j]], categories=fips).codes[pd.Categorical(f.county[there[:, j]], categories=fips).codes >= 0], minlength=len(fips)) for j in range(len(YEARS))], 1)
+    home = pd.Index(fips).get_indexer(f.county)                               # the county of each facility, as its row among the counties
+    here = np.stack([np.bincount(home[there[:, j] & (home >= 0)], minlength=len(fips)) for j in range(len(YEARS))], 1)
     county = {"minutes": mean(best), "miles": mean(far), "at": most, "road": total / people[:, None] * 100, "far": by((m > FAR).astype(float)) / people[:, None] * 100, "facilities": here}
     write_gz(page / "counties.gz", pack(list(fips), {"minutes": (FIRST, 10, county["minutes"]), "miles": (FIRST, 10, county["miles"]), "at": (FIRST, 1, most), "facilities": (FIRST, 1, here.astype(float))}))
     # The whole country
