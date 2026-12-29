@@ -117,9 +117,10 @@ def find_airports():
 def one_winter(winter, airports=False):
     """County low and high of every day of a winter, in tenths of °F
 
-    NOAA's day ends in the morning of its date, as it does for the volunteers who read most of the thermometers. A
-    calendar day therefore lies across two of NOAA's days: its first hours are in the file of its own date, and the rest
-    of it is in the file of the next date.
+    NOAA's day ends in the morning of its date. Its grid joins the readings that observers take in the morning of a date
+    with the readings that other stations take at midnight for the day before (Durre and others, 2022). A calendar day
+    therefore lies across two of NOAA's days: its first hours are in the file of its own date, and the rest of it is in
+    the file of the next date.
 
     The high of January 5 is nearly always reached in the afternoon, which NOAA files under January 6. So each high is
     moved to the day before. The low of January 5 can be the cold of its morning, which is filed under January 5, or the

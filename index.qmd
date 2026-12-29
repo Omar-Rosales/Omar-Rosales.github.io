@@ -118,6 +118,11 @@ include-in-header:
 {{< include templates/flu-chart.html >}}
 </div><div class="wrap few">
 <div>
+<h3>Find every cold wave since 1951</h3>
+<p>Cold days, cold nights and cold waves in every county of the lower 48 states since the winter of 1951-&#8288;52, for a single county or for your own list of places and dates.</p>
+<p class="links"><a class="more" href="cold-waves/index.html">Open the cold wave finder</a></p>
+</div>
+<div>
 <h3>Count days of wildfire smoke</h3>
 <p>Days of wildfire smoke over every county and census tract since 2011, for a single place or for your own list of places and dates.</p>
 <p class="links"><a class="more" href="smoke-days/index.html">Open the smoke day finder</a></p>

@@ -8,9 +8,12 @@ html-table-processing: none
 css:
   - ../heat-waves/heat.css
   - index.css
+filters:
+  - ../tools/winters.lua
 include-in-header:
   - text: |
       <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'">
+      <script>var early = new Map(['data/index.json', '../heat-waves/map.json'].map(f => [new URL(f, document.baseURI).href, fetch(f).catch(() => null)]))</script>
       <link rel="modulepreload" href="data.js"><link rel="modulepreload" href="exposure.js"><link rel="modulepreload" href="figure.js"><link rel="modulepreload" href="add.js"><link rel="modulepreload" href="table.js"><link rel="modulepreload" href="words.js"><link rel="modulepreload" href="../heat-waves/map.js"><link rel="modulepreload" href="../heat-waves/list.js"><link rel="modulepreload" href="../heat-waves/add.js"><link rel="modulepreload" href="../heat-waves/exposure.js"><link rel="modulepreload" href="../heat-waves/data.js"><link rel="modulepreload" href="../heat-waves/figure.js"><link rel="modulepreload" href="../heat-waves/save.js"><link rel="modulepreload" href="../places/page.js"><link rel="modulepreload" href="../places/store.js"><link rel="modulepreload" href="../places/ui.js"><link rel="modulepreload" href="../places/words.js"><link rel="modulepreload" href="../assets/ask.js"><link rel="modulepreload" href="../assets/download.js">
 ---
 
@@ -18,7 +21,7 @@ include-in-header:
 <header class="quarto-title-block band sea toolband"><div class="wrap">
 <div class="toolhead">
 <h1>Cold wave finder</h1>
-<p class="lede">Every cold wave since the winter of 1951-52 for any county in the lower 48 states. Look up a county, or <a href="#add">attach cold exposure to your own list</a> of places and dates. It is the winter counterpart of the <a href="../heat-waves/">heat wave finder</a>.</p>
+<p class="lede">Every cold wave since the winter of 1951-&#8288;52 for any county in the lower 48 states. Look up a county, or <a href="#add">attach cold exposure to your own list</a> of places and dates. It is the winter counterpart of the <a href="../heat-waves/">heat wave finder</a>.</p>
 </div>
 <noscript><p class="lede">This tool needs JavaScript. Turn it on in this browser to use it.</p></noscript>
 
@@ -123,7 +126,7 @@ include-in-header:
 ## How it works
 
 1. **The temperature** comes from NOAA. Its daily grid covers the lower 48 states in cells less than 3 miles wide, and it is homogenized so that early and recent winters can be compared.
-2. **Each day has a low and a high.** NOAA's day ends in the morning, so the low of a date is the low of that morning, and the high of its afternoon is recorded under the next date. The tool moves each high back to its own day. The mean temperature of a day is halfway between its low and its high.
+2. **Each day has a low and a high.** NOAA's day ends in the morning, so a calendar day lies across two of NOAA's days. The high of an afternoon is recorded under the next date, and the tool moves it back to its own day. The low of a day is the average of the lows that NOAA records under that date and under the next one, which came closest to the calendar day at airports. The mean temperature of a day is halfway between its low and its high.
 3. **Each county counts where its people live.** Its value is the population-weighted average of the grid cells around its census tracts, so that an empty mountain range does not represent a city.
 4. **Each county is compared with itself.** A day is cold when its mean temperature is under a limit that only 5% of the county's winter days stayed under from 1991 to 2020. That is 11.6 °F in Chicago and 59.1 °F in Miami.
 5. **The limit is fixed,** so a harsh winter has more cold days than a mild one. Two consecutive cold days constitute a cold wave. Winter runs from November 1 to March 31.
@@ -164,7 +167,7 @@ The web page and the Python version are tested against each other every time the
 - It provides one value for a whole county. Cold air settles in valleys and cities stay warmer than the land around them, so a single neighborhood can differ by several degrees.
 - Wind chill is not included. The numbers are air temperatures in the shade, and wind makes the same temperature more dangerous.
 - It does not know how warm a home is, or whether the power was out.
-- NOAA's day ends in the morning. When a cold front arrives in the evening, the cold can appear here one day later than in a record that follows the calendar day.
+- NOAA's day ends in the morning, so the tool estimates each calendar day from two of NOAA's days. A sudden change can therefore appear a day earlier or later than in a record that follows the calendar day, and the sharpest lows are smoothed.
 - The most recent weeks are preliminary. NOAA revises them for about two months.
 - Alaska, Hawaii and Puerto Rico are not included, because NOAA’s grid does not cover them.
 - A ZIP code can cross a county line, in which case it is assigned the county where most of its population lives.

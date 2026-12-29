@@ -16,6 +16,7 @@
     "exposures",
     "heat-waves",
     "heat-waves/tracts",
+    "cold-waves",
     "smoke-days",
     "air-pollution",
     "pesticide-use",
@@ -69,6 +70,22 @@
         "environmental epidemiology"
       ],
       "temporalCoverage": "1980/..",
+      "spatialCoverage": "Contiguous United States",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "cold-waves": {
+      "name": "Cold waves by U.S. county, every winter since 1951-52",
+      "description": "Cold days, cold nights, cold waves, the nights and days at 32 °F or colder, the nights at 0 °F or colder and the lowest temperature for 3,108 counties of the lower 48 states, in every winter since 1951-52. A winter runs from November 1 to March 31. The numbers come from NOAA's daily temperature grid, nClimGrid-Daily, which is in the public domain, averaged over each county with weights for where people live. The zip file has the data, a data dictionary that explains each column, and a read-me with the sources, the license and how to cite the data.",
+      "keywords": [
+        "cold waves",
+        "cold spells",
+        "extreme cold",
+        "winter temperature",
+        "counties",
+        "climate and health",
+        "environmental epidemiology"
+      ],
+      "temporalCoverage": "1951/..",
       "spatialCoverage": "Contiguous United States",
       "license": "https://creativecommons.org/licenses/by/4.0/"
     },

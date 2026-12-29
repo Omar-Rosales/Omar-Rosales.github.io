@@ -9,9 +9,10 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-for folder in ("smoke-days", "air-pollution", "pesticide-use", "light-at-night", "drive-times", "tract-converter", "indice-de-marginacion", "heat-waves/model"):
+for folder in ("smoke-days", "air-pollution", "pesticide-use", "light-at-night", "drive-times", "tract-converter", "indice-de-marginacion", "heat-waves/model", "cold-waves/model"):
     sys.path.insert(0, str(ROOT / folder))
 import air_pollution  # noqa: E402
+import cold_exposure  # noqa: E402
 import pesticide_use  # noqa: E402
 import drive_times  # noqa: E402
 import heat_exposure  # noqa: E402
@@ -58,11 +59,11 @@ book = dict(codes=codes, years=[[t, None if np.isnan(s._year(t)) else int(s._yea
 (HERE / "odd.json").write_text(json.dumps(book, separators=(",", ":"), ensure_ascii=False))
 print(len(codes), "columns of codes,", len(years), "years,", len(dates), "dates")
 
-# The three files that stand alone read years and dates in the same way
+# The four files that stand alone read years and dates in the same way
 for t in years:
     assert np.array_equal(s._year(t), indice_marginacion._anio(t), equal_nan=True), t
 for t in dates:
-    assert all(iso(s._day(t, first)) == iso(heat_exposure._day(t, first)) for first in (False, True)), t
+    assert all(iso(s._day(t, first)) == iso(heat_exposure._day(t, first)) == iso(cold_exposure._day(t, first)) for first in (False, True)), t
 
 # A table whose index repeats, as after pd.concat, gets the same numbers as one with a clean index, and keeps its index
 index = [0, 1, 2, 0, 1, 2]
@@ -70,10 +71,12 @@ t = pd.DataFrame({"fips": [pick(of(2020, c), 1)[0] for c in ("08031", "48201", "
 county = t.assign(fips=["08031", "48201", "06037", "08123", "01001", "09110"])
 example = ROOT / "heat-waves/tests/example"
 heat = pd.DataFrame({"fips": ["08001", "08005", "08031", "08013", "08001", "08031"], "dx": ["2019-07-04", "2020-07-10", "2021-06-02", "2019-08-01", "2020-06-30", "2021-07-20"], "days": range(6)})
+cold = pd.DataFrame({"fips": ["08001", "08005", "08031", "08013", "08001", "08031"], "dx": ["2019-01-04", "2020-01-10", "2021-02-02", "2019-12-01", "2020-11-30", "2021-01-20"], "days": range(6)})
 mexico = pd.DataFrame({"clave": ["19039", "07078", "20067", "14039", "12028", "02004"], "dx": ["2019", "2012-01-03", "03/02/2016", "2021", "2010", "2014"]})
 for what, table, add in (("smoke", t, lambda d: s.add_smoke(d, "fips", "dx", (1, 30), source=ROOT)), ("smoke by county", county, lambda d: s.add_smoke(d, "fips", "dx", (0, 2), source=ROOT)),
                          ("light", t, lambda d: light_at_night.add_light(d, "fips", "dx", 5, source=ROOT)), ("fine particles", t, lambda d: air_pollution.add_pm25(d, "fips", "dx", 5, source=ROOT)), ("pesticides", t, lambda d: pesticide_use.add_pesticides(d, "fips", "dx", ["Glyphosate", "Atrazine"], 5, source=ROOT)), ("drive times", t, lambda d: drive_times.add_drive_time(d, "fips", "dx", source=ROOT)),
                          ("tracts", t, lambda d: tract_converter.add_tract(d, "fips", 2010, source=ROOT)), ("heat", heat, lambda d: heat_exposure.add_heat(d, "fips", "dx", before=30, source=example)),
+                         ("cold", cold, lambda d: cold_exposure.add_cold(d, "fips", "dx", before=30, source=ROOT / "cold-waves/data")),
                          ("marginación", mexico, lambda d: indice_marginacion.agregar_marginacion(d, "clave", "dx", fuente=ROOT))):
     clean, odd = add(table), add(table.set_axis(index))
     assert list(odd.index) == index and len(odd) == 6, what

@@ -47,6 +47,7 @@ These are the source files for the site. It is built with [Quarto](https://quart
 | The flu forecast | the folder `flu-forecast/`, described below. It updates itself each week |
 | The COVID-19 and RSV forecasts | the folders `covid-forecast/` and `rsv-forecast/`. They use the model, the page scripts and the weekly job of the flu forecast, which take the illness as a setting. `python flu-forecast/model/backtest.py HUB covid` tests one on past weeks, with a copy of its own folder of CDC |
 | The heat wave finder | the folder `heat-waves/`, described below. It updates itself too |
+| The cold wave finder | the folder `cold-waves/`, described below. It updates itself too |
 | The deprivation index | the folder `deprivation-index/`, described below. It adds new years by itself |
 | The smoke day finder | the folder `smoke-days/`, described below. It updates itself each week |
 | The air pollution finder | the folder `air-pollution/`, described below with the tools about places |
@@ -198,6 +199,28 @@ The version on a grid of 1 kilometer is in `heat-waves/tracts/`. Its files are t
 | `tests/` | the page against the Python version, and `whole.mjs`, which looks at all files before they go online |
 
 To try the page on your own computer, download `heat-tracts-site.zip` from the release and unzip it into `heat-waves/tracts/data`.
+
+## The cold wave finder
+
+Everything is in `cold-waves/`. It is the winter counterpart of the heat wave finder and uses its map, its list reader and its styles. A job on GitHub, `.github/workflows/cold-waves.yml`, renews the current winter every Friday from November to May and on the first Friday of the other months. It checks the numbers, saves them and publishes the site. You can also start it by hand from the Actions tab, under Update the cold waves.
+
+A winter runs from November 1 to March 31 and has the number of the year in which it ends, so the winter of 2025-26 is 2026.
+
+| File | What it does |
+|---|---|
+| `index.qmd`, `index.css` | the words on the page and how it looks, on top of the styles of the heat wave finder |
+| `model/cold.py` | what a winter and a cold wave are |
+| `model/build.py` | gets NOAA's daily temperatures and works out the low and the high of every county and day. NOAA's day ends in the morning, so a high belongs to the day before, and a low is the average of the files of its own date and of the next one |
+| `model/finish.py` | finds the limits, the cold days and the cold waves, and writes `data/` |
+| `model/update.py` | the weekly job |
+| `model/check.py`, `model/compare.py` | hold the numbers against the daily records of 183 airports and write `model/checks.json`, which the pages quote. They ran once, and `python check.py fetch` gets the airport records again |
+| `model/cold_exposure.py` | the Python version, for adding cold to a table |
+| `data/` | what the page and the Python version read. The job writes it |
+| `data.js`, `exposure.js`, `add.js`, `table.js` | read the files, find the cold waves, add cold to a pasted list, and make the file with every county |
+| `figure.js`, `words.js`, `page.js` | the charts, the sentences and what people press |
+| `tests/` | the page against the Python version, the files against each other, and the numbers that the pages quote |
+
+The places come from `heat-waves/model/places/`. After changing `cold_exposure.py`, run `python cold-waves/tests/make_cases.py` and make the same change in `exposure.js` and `add.js` until the tests pass. To build every winter again, run `python build.py 1952 2027` and `python finish.py` in `cold-waves/model/`, with the year after the current one as the second number. It downloads about 30 GB. The pages `cold-waves/index.qmd` and `projects/cold-waves.qmd` ask for `tools/winters.lua`, which keeps the two years of a winter, as in 1951-52, on one line.
 
 ## The deprivation index
 

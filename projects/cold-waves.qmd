@@ -1,0 +1,63 @@
+---
+title: "Cold wave finder"
+pagetitle: "Cold wave finder, how it was made"
+short: "Cold wave finder"
+description: "Every cold wave since November 1951 for any county in the lower 48 states. Look up a single county or attach cold exposure to your own list of places and dates."
+order: 0.102
+tool: true
+still: "../assets/img/cold-waves.webp"
+still-alt: "Map of the lower 48 states made of dots, colored by the days each county spent in a cold wave in the winter of 1978-79. The Great Plains from the Dakotas to Texas and the Northwest are bright, and the Southeast and Florida are dark."
+live: "cold-waves/index.html"
+live-label: "Open the cold wave finder"
+image: ../assets/img/cold-waves-card.png
+image-alt: "Map of the lower 48 states made of dots, colored by the days each county spent in a cold wave in the winter of 1978-79. The Great Plains from the Dakotas to Texas and the Northwest are bright, and the Southeast and Florida are dark."
+area: "us"
+place: "Lower 48 states"
+number: "3,108"
+number-label: "counties, for every winter day since November 1951"
+themes: [Maps, Informatics, Modeling]
+data: "Daily temperature from NOAA nClimGrid-Daily, airport weather records, 2020 Census"
+methods: "Local percentile limits, population weighting, matching of observation days to calendar days, comparison with airport weather stations"
+tools: "Python, netCDF, JavaScript, GitHub Actions"
+filters:
+  - ../tools/winters.lua
+---
+
+## Why it is useful
+
+Death rates are higher during cold spells. A [systematic review of 26 studies](https://doi.org/10.1289/ehp.1408104) reached that conclusion, and its pooled estimate from nine of them was an increase of 10% over comparable periods. Studying such effects requires the temperature of each place on each day over many winters, which usually means downloading many gigabytes of gridded climate data and writing code to process it.
+
+This tool returns that information directly for a county that you enter or a list that you paste. It is the winter counterpart of the [heat wave finder](heat-wave-finder.qmd), and its record goes back to November 1951.
+
+## What it does
+
+- Shows every winter since 1951-52 for any of 3,108 counties, alongside a national map.
+- Displays any winter day by day, with its cold days, cold nights and longest cold wave marked.
+- Compares each county with its own climate, so that a cold day is defined for Miami as well as for Minneapolis. It also counts the nights at 32\ °F or colder, the days that stayed at 32\ °F or colder and the nights at 0\ °F or colder, which use the same threshold everywhere.
+- Attaches cold exposure to a list of places and dates. Each row receives its cold days, cold waves and lowest temperature, together with a paragraph for the methods section.
+- Keeps the list private, because all processing happens in the browser and the rows are never uploaded.
+- Lets you define a cold wave as the coldest 5% or 10% of winter days, for two or three days in a row.
+- Exports the charts as images and all numbers as tables, and provides every county and winter in one file with a data dictionary.
+
+## How it was checked
+
+- At 183 airports, the mean temperature of the day was within 3\ °F of the airport on 79.1% of 441,288 days since November 2010, and within 5\ °F on 93.9%.
+- The comparison changed the method. NOAA files each day under the morning on which it ends, so a calendar day lies across two of its days. Averaging the lows of those two days raised the share of daily lows within 3\ °F of the airport from 50.7% to 61.2%, and the tool uses that average.
+- A cold day falls on the same date in both records in most cases. Of the 18,769 cold days at 169 airports with nearly complete records, 86.3% were cold days in the tool on the same date and 92.2% within one day.
+- The decline since the 1950s is also present in the airport records. At 132 airports with long records, cold days per winter went from 10.7 to 7.3, compared with 11.6 to 7.5 in the tool for the same places.
+- The early winters are the least certain part of the record. From 1951-52 to 1970-71 the mean temperature of the day was within 3\ °F of the airport on 66.7% of the days. The lowest temperature of a whole winter is 2.0\ °F higher in the tool than at the airports, because each low is an average of two of NOAA's days.
+- The web page and the Python version are tested against each other every time the data is updated.
+
+The checks and the limitations are described [in more detail](../cold-waves/index.qmd#how-it-was-checked) on the tool's page.
+
+## What it shows
+
+For the average person in the lower 48 states, the days in a cold wave fell from 11.0 per winter in the 20 winters from 1951-52 to 1970-71 to 6.2 in the 20 winters from 2006-07 to 2025-26. In 99.0% of the counties the recent figure is the lower one.
+
+The decline was not steady. Of the 75 winters through 2025-26, the winter of 1978-79 had the most, with 22.1 days for the average person, followed by 1977-78 with 19.6 and 1976-77 with 19.4. The winter of 2019-20 had the fewest, with 1.0.
+
+Cook County, which includes Chicago, went from 10.2 days to 6.7 between the same two periods, and its highest count was 33 days in the winter of 1962-63. A cold day there has a mean temperature under 11.6\ °F. In Miami-Dade County the limit is 59.1\ °F, because each county is compared with its own climate.
+
+The counts with a fixed threshold changed by less. Between the same two periods, nights at 32\ °F or colder went from 75.9 to 64.0 per winter for the average person, and the mean temperature from November to March rose from 41.7\ °F to 44.5\ °F.
+
+This is an independent project and not a NOAA product.

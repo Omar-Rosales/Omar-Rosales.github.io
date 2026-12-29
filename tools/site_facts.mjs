@@ -37,6 +37,7 @@ export function facts(before = {}) {
     jobs: jobs.length,
     'flu-through': day(flu.through),
     'heat-through': day(json('heat-waves/data/now.json').through),
+    'cold-through': day(json('cold-waves/data/now.json').through),
     'smoke-through': day(smoke.through),
     'deprivation-last': `${last - 4} to ${last}`,
     'light-last': json('light-at-night/data/index.json').last,

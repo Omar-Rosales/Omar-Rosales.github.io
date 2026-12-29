@@ -24,6 +24,7 @@ project:
     - "light-at-night/index.qmd"
     - "air-pollution/index.qmd"
     - "pesticide-use/index.qmd"
+    - "cold-waves/index.qmd"
     - "drive-times/index.qmd"
     - "hot-spots/index.qmd"
     - "cancer-patterns/index.qmd"
@@ -87,6 +88,8 @@ project:
     - air-pollution/data/**
     - pesticide-use/*.js
     - pesticide-use/data/**
+    - cold-waves/*.js
+    - cold-waves/data/**
     - drive-times/*.js
     - drive-times/data/**
     - indice-de-marginacion/*.js
