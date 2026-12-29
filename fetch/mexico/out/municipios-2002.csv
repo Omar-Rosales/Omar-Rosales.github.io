@@ -1,0 +1,2544 @@
+ent,mun,nom_loc,bann
+01,000,Aguascalientes,1
+01,001,Aguascalientes,1
+01,002,Asientos,1
+01,003,Calvillo,1
+01,004,Cos¡o,1
+01,005,Jess Mar­a,1
+01,006,Pabell¢n de Arteaga,1
+01,007,Rinc¢n de Romos,1
+01,008,"San Jos, de Gracia",1
+01,009,Tepezal,1
+01,010,El Llano,1
+01,011,San Francisco de los Romo,1
+01,999,Municipio no especificado,1
+02,000,Baja California,1
+02,001,Ensenada,1
+02,002,Mexicali,1
+02,003,Tecate,1
+02,004,Tijuana,1
+02,005,Playas de Rosarito,1
+02,999,Municipio no especificado,1
+03,000,Baja California Sur,1
+03,001,Comond,1
+03,002,"Muleg,",1
+03,003,La Paz,1
+03,008,Los Cabos,1
+03,009,Loreto,1
+03,999,Municipio no especificado,1
+04,000,Campeche,1
+04,001,Calkin¡,1
+04,002,Campeche,1
+04,003,Carmen,1
+04,004,Champot¢n,1
+04,005,Hecelchak n,1
+04,006,"Hopelch,n",1
+04,007,Palizada,1
+04,008,Tenabo,1
+04,009,Esc rcega,1
+04,010,Calakmul,1
+04,011,Candelaria,1
+04,999,Municipio no especificado,1
+05,000,Coahuila de Zaragoza,1
+05,001,Abasolo,1
+05,002,Acu¤a,1
+05,003,Allende,1
+05,004,Arteaga,1
+05,005,Candela,1
+05,006,Casta¤os,1
+05,007,"Cuatro Ci,negas",1
+05,008,Escobedo,1
+05,009,Francisco I. Madero,1
+05,010,Frontera,1
+05,011,General Cepeda,1
+05,012,Guerrero,1
+05,013,Hidalgo,1
+05,014,"Jim,nez",1
+05,015,Ju rez,1
+05,016,Lamadrid,1
+05,017,Matamoros,1
+05,018,Monclova,1
+05,019,Morelos,1
+05,020,Mzquiz,1
+05,021,Nadadores,1
+05,022,Nava,1
+05,023,Ocampo,1
+05,024,Parras,1
+05,025,Piedras Negras,1
+05,026,Progreso,1
+05,027,Ramos Arizpe,1
+05,028,Sabinas,1
+05,029,Sacramento,1
+05,030,Saltillo,1
+05,031,San Buenaventura,1
+05,032,San Juan de Sabinas,1
+05,033,San Pedro,1
+05,034,Sierra Mojada,1
+05,035,Torre¢n,1
+05,036,Viesca,1
+05,037,Villa Uni¢n,1
+05,038,Zaragoza,1
+06,000,Colima,1
+06,001,Armer¡a,1
+06,002,Colima,1
+06,003,Comala,1
+06,004,Coquimatl n,1
+06,005,"Cuauht,moc",1
+06,006,Ixtlahuac n,1
+06,007,Manzanillo,1
+06,008,Minatitl n,1
+06,009,Tecom n,1
+06,010,Villa de µlvarez,1
+06,999,Municipio no especificado,1
+07,000,Chiapas,1
+07,001,Acacoyagua,1
+07,002,Acala,1
+07,003,Acapetahua,1
+07,004,Altamirano,1
+07,005,Amat n,1
+07,006,Amatenango de la Frontera,1
+07,007,Amatenango del Valle,1
+07,008,Angel Albino Corzo,1
+07,009,Arriaga,1
+07,010,Bejucal de Ocampo,1
+07,011,Bella Vista,1
+07,012,Berrioz bal,1
+07,013,Bochil,1
+07,014,El Bosque,1
+07,015,Cacahoat n,1
+07,016,Catazaj,1
+07,017,Cintalapa,1
+07,018,Coapilla,1
+07,019,Comit n de Dom¡nguez,1
+07,020,La Concordia,1
+07,021,Copainal,1
+07,022,Chalchihuit n,1
+07,023,Chamula,1
+07,024,Chanal,1
+07,025,Chapultenango,1
+07,026,Chenalh¢,1
+07,027,Chiapa de Corzo,1
+07,028,Chiapilla,1
+07,029,"Chicoas,n",1
+07,030,Chicomuselo,1
+07,031,Chil¢n,1
+07,032,Escuintla,1
+07,033,Francisco Le¢n,1
+07,034,Frontera Comalapa,1
+07,035,Frontera Hidalgo,1
+07,036,La Grandeza,1
+07,037,Huehuet n,1
+07,038,Huixt n,1
+07,039,Huitiup n,1
+07,040,Huixtla,1
+07,041,La Independencia,1
+07,042,Ixhuat n,1
+07,043,Ixtacomit n,1
+07,044,Ixtapa,1
+07,045,Ixtapangajoya,1
+07,046,Jiquipilas,1
+07,047,Jitotol,1
+07,048,Ju rez,1
+07,049,Larr inzar,1
+07,050,La Libertad,1
+07,051,Mapastepec,1
+07,052,Las Margaritas,1
+07,053,Mazapa de Madero,1
+07,054,Mazat n,1
+07,055,Metapa,1
+07,056,Mitontic,1
+07,057,Motozintla,1
+07,058,Nicol s Ru¡z,1
+07,059,Ocosingo,1
+07,060,Ocotepec,1
+07,061,Ocozocoautla de Espinosa,1
+07,062,Ostuac n,1
+07,063,Osumacinta,1
+07,064,Oxchuc,1
+07,065,Palenque,1
+07,066,Pantelh¢,1
+07,067,Pantepec,1
+07,068,Pichucalco,1
+07,069,Pijijiapan,1
+07,070,El Porvenir,1
+07,071,Villa Comaltitl n,1
+07,072,Pueblo Nuevo Solistahuac n,1
+07,073,Ray¢n,1
+07,074,Reforma,1
+07,075,Las Rosas,1
+07,076,Sabanilla,1
+07,077,Salto de Agua,1
+07,078,San Crist¢bal de las Casas,1
+07,079,San Fernando,1
+07,080,Siltepec,1
+07,081,Simojovel,1
+07,082,Sital,1
+07,083,Socoltenango,1
+07,084,Solosuchiapa,1
+07,085,Soyal¢,1
+07,086,Suchiapa,1
+07,087,Suchiate,1
+07,088,Sunuapa,1
+07,089,Tapachula,1
+07,090,Tapalapa,1
+07,091,Tapilula,1
+07,092,Tecpat n,1
+07,093,Tenejapa,1
+07,094,Teopisca,1
+07,096,Tila,1
+07,097,Tonal,1
+07,098,Totolapa,1
+07,099,La Trinitaria,1
+07,100,Tumbal,1
+07,101,"Tuxtla Guti,rrez",1
+07,102,Tuxtla Chico,1
+07,103,Tuzant n,1
+07,104,Tzimol,1
+07,105,Uni¢n Ju rez,1
+07,106,Venustiano Carranza,1
+07,107,Villa Corzo,1
+07,108,Villaflores,1
+07,109,Yajal¢n,1
+07,110,San Lucas,1
+07,111,Zinacant n,1
+07,112,San Juan Cancuc,1
+07,113,Aldama,1
+07,114,"Benem,rito de las Am,ricas",1
+07,115,Maravilla Tenejapa,1
+07,116,"Marqu,s de Comillas",1
+07,117,Montecristo de Guerrero,1
+07,118,"San Andr,s Duraznal",1
+07,119,Santiago el Pinar,1
+07,999,Municipio no especificado,1
+08,000,Chihuahua,1
+08,001,Ahumada,1
+08,002,Aldama,1
+08,003,Allende,1
+08,004,Aquiles Serd n,1
+08,005,Ascensi¢n,1
+08,006,Bach¡niva,1
+08,007,Balleza,1
+08,008,Batopilas,1
+08,009,Bocoyna,1
+08,010,Buenaventura,1
+08,011,Camargo,1
+08,012,Carich¡,1
+08,013,Casas Grandes,1
+08,014,Coronado,1
+08,015,Coyame del Sotol,1
+08,016,La Cruz,1
+08,017,"Cuauht,moc",1
+08,018,Cusihuiriachi,1
+08,019,Chihuahua,1
+08,020,Ch¡nipas,1
+08,021,Delicias,1
+08,022,Dr. Belisario Dom¡nguez,1
+08,023,Galeana,1
+08,024,Santa Isabel,1
+08,025,G¢mez Far¡as,1
+08,026,Gran Morelos,1
+08,027,Guachochi,1
+08,028,Guadalupe,1
+08,029,Guadalupe y Calvo,1
+08,030,Guazapares,1
+08,031,Guerrero,1
+08,032,Hidalgo del Parral,1
+08,033,Huejotit n,1
+08,034,Ignacio Zaragoza,1
+08,035,Janos,1
+08,036,"Jim,nez",1
+08,037,Ju rez,1
+08,038,Julimes,1
+08,039,L¢pez,1
+08,040,Madera,1
+08,041,Maguarichi,1
+08,042,Manuel Benavides,1
+08,043,Matach¡,1
+08,044,Matamoros,1
+08,045,Meoqui,1
+08,046,Morelos,1
+08,047,Moris,1
+08,048,Namiquipa,1
+08,049,Nonoava,1
+08,050,Nuevo Casas Grandes,1
+08,051,Ocampo,1
+08,052,Ojinaga,1
+08,053,Praxedis G. Guerrero,1
+08,054,Riva Palacio,1
+08,055,Rosales,1
+08,056,Rosario,1
+08,057,San Francisco de Borja,1
+08,058,San Francisco de Conchos,1
+08,059,San Francisco del Oro,1
+08,060,Santa B rbara,1
+08,061,Satev¢,1
+08,062,Saucillo,1
+08,063,Tem¢sachic,1
+08,064,El Tule,1
+08,065,Urique,1
+08,066,Uruachi,1
+08,067,Valle de Zaragoza,1
+08,999,Municipio no especificado,1
+09,000,Distrito Federal,1
+09,002,Azcapotzalco,1
+09,003,Coyoac n,1
+09,004,Cuajimalpa de Morelos,1
+09,005,Gustavo A. Madero,1
+09,006,Iztacalco,1
+09,007,Iztapalapa,1
+09,008,La Magdalena Contreras,1
+09,009,Milpa Alta,1
+09,010,µlvaro Obreg¢n,1
+09,011,Tl huac,1
+09,012,Tlalpan,1
+09,013,Xochimilco,1
+09,014,Benito Ju rez,1
+09,015,"Cuauht,moc",1
+09,016,Miguel Hidalgo,1
+09,017,Venustiano Carranza,1
+09,999,Municipio no especificado,1
+10,000,Durango,1
+10,001,Canatl n,1
+10,002,Canelas,1
+10,003,Coneto de Comonfort,1
+10,004,"Cuencam,",1
+10,005,Durango,1
+10,006,General Sim¢n Bol¡var,1
+10,007,G¢mez Palacio,1
+10,008,Guadalupe Victoria,1
+10,009,Guanacev¡,1
+10,010,Hidalgo,1
+10,011,"Ind,",1
+10,012,Lerdo,1
+10,013,Mapim¡,1
+10,014,Mezquital,1
+10,015,Nazas,1
+10,016,Nombre de Dios,1
+10,017,Ocampo,1
+10,018,El Oro,1
+10,019,Ot ez,1
+10,020,P nuco de Coronado,1
+10,021,Pe¤¢n Blanco,1
+10,022,Poanas,1
+10,023,Pueblo Nuevo,1
+10,024,Rodeo,1
+10,025,San Bernardo,1
+10,026,San Dimas,1
+10,027,San Juan de Guadalupe,1
+10,028,San Juan del R¡o,1
+10,029,San Luis del Cordero,1
+10,030,San Pedro del Gallo,1
+10,031,Santa Clara,1
+10,032,Santiago Papasquiaro,1
+10,033,Schil,1
+10,034,Tamazula,1
+10,035,Tepehuanes,1
+10,036,Tlahualilo,1
+10,037,Topia,1
+10,038,Vicente Guerrero,1
+10,039,Nuevo Ideal,1
+10,999,Municipio no especificado,1
+11,000,Guanajuato,1
+11,001,Abasolo,1
+11,002,Ac mbaro,1
+11,003,San Miguel de Allende,1
+11,004,Apaseo el Alto,1
+11,005,Apaseo el Grande,1
+11,006,Atarjea,1
+11,007,Celaya,1
+11,008,Manuel Doblado,1
+11,009,Comonfort,1
+11,010,Coroneo,1
+11,011,Cortazar,1
+11,012,Cuer maro,1
+11,013,Doctor Mora,1
+11,014,Dolores Hidalgo Cuna de la Independencia Nacional,1
+11,015,Guanajuato,1
+11,016,Huan¡maro,1
+11,017,Irapuato,1
+11,018,Jaral del Progreso,1
+11,019,"Jer,cuaro",1
+11,020,Le¢n,1
+11,021,Morole¢n,1
+11,022,Ocampo,1
+11,023,"P,njamo",1
+11,024,Pueblo Nuevo,1
+11,025,Pur¡sima del Rinc¢n,1
+11,026,Romita,1
+11,027,Salamanca,1
+11,028,Salvatierra,1
+11,029,San Diego de la Uni¢n,1
+11,030,San Felipe,1
+11,031,San Francisco del Rinc¢n,1
+11,032,"San Jos, Iturbide",1
+11,033,San Luis de la Paz,1
+11,034,Santa Catarina,1
+11,035,Santa Cruz de Juventino Rosas,1
+11,036,Santiago Maravat¡o,1
+11,037,Silao,1
+11,038,Tarandacuao,1
+11,039,Tarimoro,1
+11,040,Tierra Blanca,1
+11,041,Uriangato,1
+11,042,Valle de Santiago,1
+11,043,Victoria,1
+11,044,Villagr n,1
+11,045,Xich,1
+11,046,Yuriria,1
+11,999,Municipio no especificado,1
+12,000,Guerrero,1
+12,001,Acapulco de Ju rez,1
+12,002,Ahuacuotzingo,1
+12,003,Ajuchitl n del Progreso,1
+12,004,Alcozauca de Guerrero,1
+12,005,Alpoyeca,1
+12,006,Apaxtla,1
+12,007,Arcelia,1
+12,008,Atenango del R¡o,1
+12,009,Atlamajalcingo del Monte,1
+12,010,Atlixtac,1
+12,011,Atoyac de µlvarez,1
+12,012,Ayutla de los Libres,1
+12,013,Azoy,1
+12,014,Benito Ju rez,1
+12,015,"Buenavista de Cu,llar",1
+12,016,"Coahuayutla de Jos, Mar­a Izazaga",1
+12,017,Cocula,1
+12,018,Copala,1
+12,019,Copalillo,1
+12,020,Copanatoyac,1
+12,021,Coyuca de Ben¡tez,1
+12,022,Coyuca de Catal n,1
+12,023,Cuajinicuilapa,1
+12,024,Cual c,1
+12,025,Cuautepec,1
+12,026,Cuetzala del Progreso,1
+12,027,Cutzamala de Pinz¢n,1
+12,028,Chilapa de µlvarez,1
+12,029,Chilpancingo de los Bravo,1
+12,030,Florencio Villarreal,1
+12,031,General Canuto A. Neri,1
+12,032,General Heliodoro Castillo,1
+12,033,Huamuxtitl n,1
+12,034,Huitzuco de los Figueroa,1
+12,035,Iguala de la Independencia,1
+12,036,Igualapa,1
+12,037,"Ixcateopan de Cuauht,moc",1
+12,038,Zihuatanejo de Azueta,1
+12,039,Juan R. Escudero,1
+12,040,Leonardo Bravo,1
+12,041,Malinaltepec,1
+12,042,M rtir de Cuilapan,1
+12,043,Metlat¢noc,1
+12,044,Mochitl n,1
+12,045,Olinal,1
+12,046,Ometepec,1
+12,047,Pedro Ascencio Alquisiras,1
+12,048,Petatl n,1
+12,049,Pilcaya,1
+12,050,Pungarabato,1
+12,051,Quechultenango,1
+12,052,San Luis Acatl n,1
+12,053,San Marcos,1
+12,054,San Miguel Totolapan,1
+12,055,Taxco de Alarc¢n,1
+12,056,Tecoanapa,1
+12,057,"T,cpan de Galeana",1
+12,058,Teloloapan,1
+12,059,Tepecoacuilco de Trujano,1
+12,060,Tetipac,1
+12,061,Tixtla de Guerrero,1
+12,062,Tlacoachistlahuaca,1
+12,063,Tlacoapa,1
+12,064,Tlalchapa,1
+12,065,Tlalixtaquilla de Maldonado,1
+12,066,Tlapa de Comonfort,1
+12,067,Tlapehuala,1
+12,068,La Uni¢n de Isidoro Montes de Oca,1
+12,069,Xalpatl huac,1
+12,070,Xochihuehuetl n,1
+12,071,Xochistlahuaca,1
+12,072,Zapotitl n Tablas,1
+12,073,Zir ndaro,1
+12,074,Zitlala,1
+12,075,Eduardo Neri,1
+12,076,Acatepec,1
+12,077,Marquelia,1
+12,999,Municipio no especificado,1
+13,000,Hidalgo,1
+13,001,Acatl n,1
+13,002,Acaxochitl n,1
+13,003,Actopan,1
+13,004,Agua Blanca de Iturbide,1
+13,005,Ajacuba,1
+13,006,Alfajayucan,1
+13,007,Almoloya,1
+13,008,Apan,1
+13,009,El Arenal,1
+13,010,Atitalaquia,1
+13,011,Atlapexco,1
+13,012,Atotonilco el Grande,1
+13,013,Atotonilco de Tula,1
+13,014,Calnali,1
+13,015,Cardonal,1
+13,016,Cuautepec de Hinojosa,1
+13,017,Chapantongo,1
+13,018,Chapulhuac n,1
+13,019,Chilcuautla,1
+13,020,Eloxochitl n,1
+13,021,Emiliano Zapata,1
+13,022,Epazoyucan,1
+13,023,Francisco I. Madero,1
+13,024,Huasca de Ocampo,1
+13,025,Huautla,1
+13,026,Huazalingo,1
+13,027,Huehuetla,1
+13,028,Huejutla de Reyes,1
+13,029,Huichapan,1
+13,030,Ixmiquilpan,1
+13,031,Jacala de Ledezma,1
+13,032,Jaltoc n,1
+13,033,Ju rez Hidalgo,1
+13,034,Lolotla,1
+13,035,Metepec,1
+13,036,San Agust¡n Metzquititl n,1
+13,037,Metztitl n,1
+13,038,Mineral del Chico,1
+13,039,Mineral del Monte,1
+13,040,La Misi¢n,1
+13,041,Mixquiahuala de Ju rez,1
+13,042,Molango de Escamilla,1
+13,043,Nicol s Flores,1
+13,044,Nopala de Villagr n,1
+13,045,Omitl n de Ju rez,1
+13,046,San Felipe Orizatl n,1
+13,047,Pacula,1
+13,048,Pachuca de Soto,1
+13,049,Pisaflores,1
+13,050,Progreso de Obreg¢n,1
+13,051,Mineral de la Reforma,1
+13,052,San Agust¡n Tlaxiaca,1
+13,053,San Bartolo Tutotepec,1
+13,054,San Salvador,1
+13,055,Santiago de Anaya,1
+13,056,Santiago Tulantepec de Lugo Guerrero,1
+13,057,Singuilucan,1
+13,058,Tasquillo,1
+13,059,Tecozautla,1
+13,060,Tenango de Doria,1
+13,061,Tepeapulco,1
+13,062,Tepehuac n de Guerrero,1
+13,063,Tepeji del R¡o de Ocampo,1
+13,064,Tepetitl n,1
+13,065,Tetepango,1
+13,066,Villa de Tezontepec,1
+13,067,Tezontepec de Aldama,1
+13,068,Tianguistengo,1
+13,069,Tizayuca,1
+13,070,Tlahuelilpan,1
+13,071,Tlahuiltepa,1
+13,072,Tlanalapa,1
+13,073,Tlanchinol,1
+13,074,Tlaxcoapan,1
+13,075,Tolcayuca,1
+13,076,Tula de Allende,1
+13,077,Tulancingo de Bravo,1
+13,078,Xochiatipan,1
+13,079,Xochicoatl n,1
+13,080,Yahualica,1
+13,081,Zacualtip n de µngeles,1
+13,082,Zapotl n de Ju rez,1
+13,083,Zempoala,1
+13,084,Zimap n,1
+13,999,Municipio no especificado,1
+14,000,Jalisco,1
+14,001,Acatic,1
+14,002,Acatl n de Ju rez,1
+14,003,Ahualulco de Mercado,1
+14,004,Amacueca,1
+14,005,Amatit n,1
+14,006,Ameca,1
+14,007,San Juanito de Escobedo,1
+14,008,Arandas,1
+14,009,El Arenal,1
+14,010,Atemajac de Brizuela,1
+14,011,Atengo,1
+14,012,Atenguillo,1
+14,013,Atotonilco el Alto,1
+14,014,Atoyac,1
+14,015,Autl n de Navarro,1
+14,016,Ayotl n,1
+14,017,Ayutla,1
+14,018,La Barca,1
+14,019,Bola¤os,1
+14,020,Cabo Corrientes,1
+14,021,Casimiro Castillo,1
+14,022,Cihuatl n,1
+14,023,Zapotl n el Grande,1
+14,024,Cocula,1
+14,025,Colotl n,1
+14,026,Concepci¢n de Buenos Aires,1
+14,027,Cuautitl n de Garc¡a Barrag n,1
+14,028,Cuautla,1
+14,029,Cuqu¡o,1
+14,030,Chapala,1
+14,031,Chimaltit n,1
+14,032,Chiquilistl n,1
+14,033,Degollado,1
+14,034,Ejutla,1
+14,035,Encarnaci¢n de D¡az,1
+14,036,Etzatl n,1
+14,037,El Grullo,1
+14,038,Guachinango,1
+14,039,Guadalajara,1
+14,040,Hostotipaquillo,1
+14,041,Huejcar,1
+14,042,Huejuquilla el Alto,1
+14,043,La Huerta,1
+14,044,Ixtlahuac n de los Membrillos,1
+14,045,Ixtlahuac n del R¡o,1
+14,046,Jalostotitl n,1
+14,047,Jamay,1
+14,048,Jess Mar­a,1
+14,049,Jilotl n de los Dolores,1
+14,050,Jocotepec,1
+14,051,Juanacatl n,1
+14,052,Juchitl n,1
+14,053,Lagos de Moreno,1
+14,054,El Lim¢n,1
+14,055,Magdalena,1
+14,056,Santa Mar¡a del Oro,1
+14,057,La Manzanilla de la Paz,1
+14,058,Mascota,1
+14,059,Mazamitla,1
+14,060,Mexticac n,1
+14,061,Mezquitic,1
+14,062,Mixtl n,1
+14,063,Ocotl n,1
+14,064,Ojuelos de Jalisco,1
+14,065,Pihuamo,1
+14,066,Poncitl n,1
+14,067,Puerto Vallarta,1
+14,068,Villa Purificaci¢n,1
+14,069,Quitupan,1
+14,070,El Salto,1
+14,071,San Crist¢bal de la Barranca,1
+14,072,San Diego de Alejandr¡a,1
+14,073,San Juan de los Lagos,1
+14,074,San Juli n,1
+14,075,San Marcos,1
+14,076,San Mart¡n de Bola¤os,1
+14,077,San Mart¡n Hidalgo,1
+14,078,San Miguel el Alto,1
+14,079,G¢mez Far¡as,1
+14,080,San Sebasti n del Oeste,1
+14,081,Santa Mar¡a de los µngeles,1
+14,082,Sayula,1
+14,083,Tala,1
+14,084,Talpa de Allende,1
+14,085,Tamazula de Gordiano,1
+14,086,Tapalpa,1
+14,087,Tecalitl n,1
+14,088,Tecolotl n,1
+14,089,Techaluta de Montenegro,1
+14,090,Tenamaxtl n,1
+14,091,Teocaltiche,1
+14,092,Teocuitatl n de Corona,1
+14,093,Tepatitl n de Morelos,1
+14,094,Tequila,1
+14,095,Teuchitl n,1
+14,096,Tizap n el Alto,1
+14,097,Tlajomulco de ZÏiga,1
+14,098,Tlaquepaque,1
+14,099,Tolim n,1
+14,100,Tomatl n,1
+14,101,Tonal,1
+14,102,Tonaya,1
+14,103,Tonila,1
+14,104,Totatiche,1
+14,105,Tototl n,1
+14,106,Tuxcacuesco,1
+14,107,Tuxcueca,1
+14,108,Tuxpan,1
+14,109,Uni¢n de San Antonio,1
+14,110,Uni¢n de Tula,1
+14,111,Valle de Guadalupe,1
+14,112,Valle de Ju rez,1
+14,113,San Gabriel,1
+14,114,Villa Corona,1
+14,115,Villa Guerrero,1
+14,116,Villa Hidalgo,1
+14,117,Ca¤adas de Obreg¢n,1
+14,118,Yahualica de Gonz lez Gallo,1
+14,119,Zacoalco de Torres,1
+14,120,Zapopan,1
+14,121,Zapotiltic,1
+14,122,Zapotitl n de Vadillo,1
+14,123,Zapotl n del Rey,1
+14,124,Zapotlanejo,1
+14,999,Municipio no especificado,1
+15,000,"M,xico",1
+15,001,Acambay,1
+15,002,Acolman,1
+15,003,Aculco,1
+15,004,Almoloya de Alquisiras,1
+15,005,Almoloya de Ju rez,1
+15,006,Almoloya del R¡o,1
+15,007,Amanalco,1
+15,008,Amatepec,1
+15,009,Amecameca,1
+15,010,Apaxco,1
+15,011,Atenco,1
+15,012,Atizap n,1
+15,013,Atizap n de Zaragoza,1
+15,014,Atlacomulco,1
+15,015,Atlautla,1
+15,016,Axapusco,1
+15,017,Ayapango,1
+15,018,Calimaya,1
+15,019,Capulhuac,1
+15,020,Coacalco de Berrioz bal,1
+15,021,Coatepec Harinas,1
+15,022,Cocotitl n,1
+15,023,Coyotepec,1
+15,024,Cuautitl n,1
+15,025,Chalco,1
+15,026,Chapa de Mota,1
+15,027,Chapultepec,1
+15,028,Chiautla,1
+15,029,Chicoloapan,1
+15,030,Chiconcuac,1
+15,031,Chimalhuac n,1
+15,032,Donato Guerra,1
+15,033,Ecatepec de Morelos,1
+15,034,Ecatzingo,1
+15,035,Huehuetoca,1
+15,036,Hueypoxtla,1
+15,037,Huixquilucan,1
+15,038,Isidro Fabela,1
+15,039,Ixtapaluca,1
+15,040,Ixtapan de la Sal,1
+15,041,Ixtapan del Oro,1
+15,042,Ixtlahuaca,1
+15,043,Xalatlaco,1
+15,044,Jaltenco,1
+15,045,Jilotepec,1
+15,046,Jilotzingo,1
+15,047,Jiquipilco,1
+15,048,Jocotitl n,1
+15,049,Joquicingo,1
+15,050,Juchitepec,1
+15,051,Lerma,1
+15,052,Malinalco,1
+15,053,Melchor Ocampo,1
+15,054,Metepec,1
+15,055,Mexicaltzingo,1
+15,056,Morelos,1
+15,057,Naucalpan de Ju rez,1
+15,058,Nezahualc¢yotl,1
+15,059,Nextlalpan,1
+15,060,Nicol s Romero,1
+15,061,Nopaltepec,1
+15,062,Ocoyoacac,1
+15,063,Ocuilan,1
+15,064,El Oro,1
+15,065,Otumba,1
+15,066,Otzoloapan,1
+15,067,Otzolotepec,1
+15,068,Ozumba,1
+15,069,Papalotla,1
+15,070,La Paz,1
+15,071,Polotitl n,1
+15,072,Ray¢n,1
+15,073,San Antonio la Isla,1
+15,074,San Felipe del Progreso,1
+15,075,San Mart¡n de las Pir mides,1
+15,076,San Mateo Atenco,1
+15,077,San Sim¢n de Guerrero,1
+15,078,Santo Tom s,1
+15,079,Soyaniquilpan de Ju rez,1
+15,080,Sultepec,1
+15,081,Tec mac,1
+15,082,Tejupilco,1
+15,083,Temamatla,1
+15,084,Temascalapa,1
+15,085,Temascalcingo,1
+15,086,Temascaltepec,1
+15,087,Temoaya,1
+15,088,Tenancingo,1
+15,089,Tenango del Aire,1
+15,090,Tenango del Valle,1
+15,091,Teoloyucan,1
+15,092,Teotihuac n,1
+15,093,Tepetlaoxtoc,1
+15,094,Tepetlixpa,1
+15,095,Tepotzotl n,1
+15,096,Tequixquiac,1
+15,097,Texcaltitl n,1
+15,098,Texcalyacac,1
+15,099,Texcoco,1
+15,100,Tezoyuca,1
+15,101,Tianguistenco,1
+15,102,Timilpan,1
+15,103,Tlalmanalco,1
+15,104,Tlalnepantla de Baz,1
+15,105,Tlatlaya,1
+15,106,Toluca,1
+15,107,Tonatico,1
+15,108,Tultepec,1
+15,109,Tultitl n,1
+15,110,Valle de Bravo,1
+15,111,Villa de Allende,1
+15,112,Villa del Carb¢n,1
+15,113,Villa Guerrero,1
+15,114,Villa Victoria,1
+15,115,Xonacatl n,1
+15,116,Zacazonapan,1
+15,117,Zacualpan,1
+15,118,Zinacantepec,1
+15,119,Zumpahuac n,1
+15,120,Zumpango,1
+15,121,Cuautitl n Izcalli,1
+15,122,Valle de Chalco Solidaridad,1
+15,123,Luvianos,1
+15,124,"San Jos, del Rinc½n",1
+15,999,Municipio no especificado,1
+16,000,Michoac n de Ocampo,1
+16,001,Acuitzio,1
+16,002,Aguililla,1
+16,003,µlvaro Obreg¢n,1
+16,004,Angamacutiro,1
+16,005,Angangueo,1
+16,006,Apatzing n,1
+16,007,Aporo,1
+16,008,Aquila,1
+16,009,Ario,1
+16,010,Arteaga,1
+16,011,Brise¤as,1
+16,012,Buenavista,1
+16,013,Car cuaro,1
+16,014,Coahuayana,1
+16,015,Coalcom n de V zquez Pallares,1
+16,016,Coeneo,1
+16,017,Contepec,1
+16,018,Cop ndaro,1
+16,019,Cotija,1
+16,020,Cuitzeo,1
+16,021,Charapan,1
+16,022,Charo,1
+16,023,Chavinda,1
+16,024,Cher n,1
+16,025,Chilchota,1
+16,026,Chinicuila,1
+16,027,Chuc ndiro,1
+16,028,Churintzio,1
+16,029,Churumuco,1
+16,030,Ecuandureo,1
+16,031,Epitacio Huerta,1
+16,032,Erongar¡cuaro,1
+16,033,Gabriel Zamora,1
+16,034,Hidalgo,1
+16,035,La Huacana,1
+16,036,Huandacareo,1
+16,037,Huaniqueo,1
+16,038,Huetamo,1
+16,039,Huiramba,1
+16,040,Indaparapeo,1
+16,041,Irimbo,1
+16,042,Ixtl n,1
+16,043,Jacona,1
+16,044,"Jim,nez",1
+16,045,Jiquilpan,1
+16,046,Ju rez,1
+16,047,Jungapeo,1
+16,048,Lagunillas,1
+16,049,Madero,1
+16,050,Maravat¡o,1
+16,051,Marcos Castellanos,1
+16,052,L zaro C rdenas,1
+16,053,Morelia,1
+16,054,Morelos,1
+16,055,Mgica,1
+16,056,Nahuatzen,1
+16,057,"Nocup,taro",1
+16,058,Nuevo Parangaricutiro,1
+16,059,Nuevo Urecho,1
+16,060,Numar n,1
+16,061,Ocampo,1
+16,062,Pajacuar n,1
+16,063,Panind¡cuaro,1
+16,064,Par cuaro,1
+16,065,Paracho,1
+16,066,P tzcuaro,1
+16,067,Penjamillo,1
+16,068,Perib n,1
+16,069,La Piedad,1
+16,070,"Pur,pero",1
+16,071,Puru ndiro,1
+16,072,"Quer,ndaro",1
+16,073,Quiroga,1
+16,074,Cojumatl n de Rgules,1
+16,075,Los Reyes,1
+16,076,Sahuayo,1
+16,077,San Lucas,1
+16,078,Santa Ana Maya,1
+16,079,Salvador Escalante,1
+16,080,Senguio,1
+16,081,Susupuato,1
+16,082,Tac mbaro,1
+16,083,Tanc¡taro,1
+16,084,Tangamandapio,1
+16,085,Tanganc¡cuaro,1
+16,086,Tanhuato,1
+16,087,Taretan,1
+16,088,Tar¡mbaro,1
+16,089,Tepalcatepec,1
+16,090,Tingambato,1
+16,091,Tingind¡n,1
+16,092,Tiquicheo de Nicol s Romero,1
+16,093,Tlalpujahua,1
+16,094,Tlazazalca,1
+16,095,Tocumbo,1
+16,096,Tumbiscat¡o,1
+16,097,Turicato,1
+16,098,Tuxpan,1
+16,099,Tuzantla,1
+16,100,Tzintzuntzan,1
+16,101,Tzitzio,1
+16,102,Uruapan,1
+16,103,Venustiano Carranza,1
+16,104,Villamar,1
+16,105,Vista Hermosa,1
+16,106,"Yur,cuaro",1
+16,107,Zacapu,1
+16,108,Zamora,1
+16,109,Zin paro,1
+16,110,"Zinap,cuaro",1
+16,111,Ziracuaretiro,1
+16,112,Zit cuaro,1
+16,113,"Jos, Sixto Verduzco",1
+16,999,Municipio no especificado,1
+17,000,Morelos,1
+17,001,Amacuzac,1
+17,002,Atlatlahucan,1
+17,003,Axochiapan,1
+17,004,Ayala,1
+17,005,Coatl n del R¡o,1
+17,006,Cuautla,1
+17,007,Cuernavaca,1
+17,008,Emiliano Zapata,1
+17,009,Huitzilac,1
+17,010,Jantetelco,1
+17,011,Jiutepec,1
+17,012,Jojutla,1
+17,013,Jonacatepec,1
+17,014,Mazatepec,1
+17,015,Miacatl n,1
+17,016,Ocuituco,1
+17,017,Puente de Ixtla,1
+17,018,Temixco,1
+17,019,Tepalcingo,1
+17,020,Tepoztl n,1
+17,021,Tetecala,1
+17,022,Tetela del Volc n,1
+17,023,Tlalnepantla,1
+17,024,Tlaltizap n de Zapata,1
+17,025,Tlaquiltenango,1
+17,026,Tlayacapan,1
+17,027,Totolapan,1
+17,028,Xochitepec,1
+17,029,Yautepec,1
+17,030,Yecapixtla,1
+17,031,Zacatepec,1
+17,032,Zacualpan,1
+17,033,Temoac,1
+17,999,Municipio no especificado,1
+18,000,Nayarit,1
+18,001,Acaponeta,1
+18,002,Ahuacatl n,1
+18,003,Amatl n de Ca¤as,1
+18,004,Compostela,1
+18,005,Huajicori,1
+18,006,Ixtl n del R¡o,1
+18,007,Jala,1
+18,008,Xalisco,1
+18,009,Del Nayar,1
+18,010,Rosamorada,1
+18,011,Ru¡z,1
+18,012,San Blas,1
+18,013,San Pedro Lagunillas,1
+18,014,Santa Mar¡a del Oro,1
+18,015,Santiago Ixcuintla,1
+18,016,Tecuala,1
+18,017,Tepic,1
+18,018,Tuxpan,1
+18,019,La Yesca,1
+18,020,Bah¡a de Banderas,1
+18,999,Municipio no especificado,1
+19,000,Nuevo Le¢n,1
+19,001,Abasolo,1
+19,002,Agualeguas,1
+19,003,Los Aldamas,1
+19,004,Allende,1
+19,005,An huac,1
+19,006,Apodaca,1
+19,007,Aramberri,1
+19,008,Bustamante,1
+19,009,"Cadereyta Jim,nez",1
+19,010,Carmen,1
+19,011,Cerralvo,1
+19,012,"Ci,nega de Flores",1
+19,013,China,1
+19,014,Dr. Arroyo,1
+19,015,Dr. Coss,1
+19,016,Dr. Gonz lez,1
+19,017,Galeana,1
+19,018,Garc¡a,1
+19,019,San Pedro Garza Garc¡a,1
+19,020,Gral. Bravo,1
+19,021,Gral. Escobedo,1
+19,022,Gral. Ter n,1
+19,023,Gral. Trevi¤o,1
+19,024,Gral. Zaragoza,1
+19,025,Gral. Zuazua,1
+19,026,Guadalupe,1
+19,027,Los Herreras,1
+19,028,Higueras,1
+19,029,Hualahuises,1
+19,030,Iturbide,1
+19,031,Ju rez,1
+19,032,Lampazos de Naranjo,1
+19,033,Linares,1
+19,034,Mar¡n,1
+19,035,Melchor Ocampo,1
+19,036,Mier y Noriega,1
+19,037,Mina,1
+19,038,Montemorelos,1
+19,039,Monterrey,1
+19,040,Par s,1
+19,041,Pesquer¡a,1
+19,042,Los Ramones,1
+19,043,Rayones,1
+19,044,Sabinas Hidalgo,1
+19,045,Salinas Victoria,1
+19,046,San Nicol s de los Garza,1
+19,047,Hidalgo,1
+19,048,Santa Catarina,1
+19,049,Santiago,1
+19,050,Vallecillo,1
+19,051,Villaldama,1
+19,999,Municipio no especificado,1
+20,000,Oaxaca,1
+20,001,Abejones,1
+20,002,Acatl n de Prez Figueroa,1
+20,003,Asunci¢n Cacalotepec,1
+20,004,Asunci¢n Cuyotepeji,1
+20,005,Asunci¢n Ixtaltepec,1
+20,006,Asunci¢n Nochixtl n,1
+20,007,Asunci¢n Ocotl n,1
+20,008,Asunci¢n Tlacolulita,1
+20,009,Ayotzintepec,1
+20,010,El Barrio de la Soledad,1
+20,011,Calihual,1
+20,012,Candelaria Loxicha,1
+20,013,"Ci,nega de Zimatlÿn",1
+20,014,Ciudad Ixtepec,1
+20,015,Coatecas Altas,1
+20,016,Coicoy n de las Flores,1
+20,017,La Compa¤¡a,1
+20,018,Concepci¢n Buenavista,1
+20,019,Concepci¢n P palo,1
+20,020,Constancia del Rosario,1
+20,021,Cosolapa,1
+20,022,Cosoltepec,1
+20,023,Cuil pam de Guerrero,1
+20,024,Cuyamecalco Villa de Zaragoza,1
+20,025,Chahuites,1
+20,026,Chalcatongo de Hidalgo,1
+20,027,Chiquihuitl n de Benito Ju rez,1
+20,028,Heroica Ciudad de Ejutla de Crespo,1
+20,029,Eloxochitl n de Flores Mag¢n,1
+20,030,El Espinal,1
+20,031,Tamazul pam del Esp¡ritu Santo,1
+20,032,Fresnillo de Trujano,1
+20,033,Guadalupe Etla,1
+20,034,Guadalupe de Ram¡rez,1
+20,035,Guelatao de Ju rez,1
+20,036,Guevea de Humboldt,1
+20,037,Mesones Hidalgo,1
+20,038,Villa Hidalgo,1
+20,039,Heroica Ciudad de Huajuapan de Le¢n,1
+20,040,Huautepec,1
+20,041,"Huautla de Jim,nez",1
+20,042,Ixtl n de Ju rez,1
+20,043,Heroica Ciudad de Juchit n de Zaragoza,1
+20,044,Loma Bonita,1
+20,045,Magdalena Apasco,1
+20,046,Magdalena Jaltepec,1
+20,047,Santa Magdalena Jicotl n,1
+20,048,Magdalena Mixtepec,1
+20,049,Magdalena Ocotl n,1
+20,050,Magdalena Pe¤asco,1
+20,051,Magdalena Teitipac,1
+20,052,Magdalena Tequisistl n,1
+20,053,Magdalena Tlacotepec,1
+20,054,Magdalena Zahuatl n,1
+20,055,Mariscala de Ju rez,1
+20,056,M rtires de Tacubaya,1
+20,057,Mat¡as Romero Avenda¤o,1
+20,058,Mazatl n Villa de Flores,1
+20,059,Miahuatl n de Porfirio D¡az,1
+20,060,Mixistl n de la Reforma,1
+20,061,Monjas,1
+20,062,Natividad,1
+20,063,Nazareno Etla,1
+20,064,Nejapa de Madero,1
+20,065,Ixpantepec Nieves,1
+20,066,Santiago Niltepec,1
+20,067,Oaxaca de Ju rez,1
+20,068,Ocotl n de Morelos,1
+20,069,La Pe,1
+20,070,Pinotepa de Don Luis,1
+20,071,Pluma Hidalgo,1
+20,072,"San Jos, del Progreso",1
+20,073,Putla Villa de Guerrero,1
+20,074,Santa Catarina Quioquitani,1
+20,075,Reforma de Pineda,1
+20,076,La Reforma,1
+20,077,Reyes Etla,1
+20,078,"Rojas de Cuauht,moc",1
+20,079,Salina Cruz,1
+20,080,San Agust¡n Amatengo,1
+20,081,San Agust¡n Atenango,1
+20,082,San Agust¡n Chayuco,1
+20,083,San Agust¡n de las Juntas,1
+20,084,San Agust¡n Etla,1
+20,085,San Agust¡n Loxicha,1
+20,086,San Agust¡n Tlacotepec,1
+20,087,San Agust¡n Yatareni,1
+20,088,"San Andr,s Cabecera Nueva",1
+20,089,"San Andr,s Dinicuiti",1
+20,090,"San Andr,s Huaxpaltepec",1
+20,091,"San Andr,s Huayÿpam",1
+20,092,"San Andr,s Ixtlahuaca",1
+20,093,"San Andr,s Lagunas",1
+20,094,"San Andr,s NuxiÏo",1
+20,095,"San Andr,s Paxtlÿn",1
+20,096,"San Andr,s Sinaxtla",1
+20,097,"San Andr,s Solaga",1
+20,098,"San Andr,s Teotilÿlpam",1
+20,099,"San Andr,s Tepetlapa",1
+20,100,"San Andr,s Yaÿ",1
+20,101,"San Andr,s Zabache",1
+20,102,"San Andr,s Zautla",1
+20,103,San Antonino Castillo Velasco,1
+20,104,San Antonino el Alto,1
+20,105,San Antonino Monte Verde,1
+20,106,San Antonio Acutla,1
+20,107,San Antonio de la Cal,1
+20,108,San Antonio Huitepec,1
+20,109,San Antonio Nanahuat¡pam,1
+20,110,San Antonio Sinicahua,1
+20,111,San Antonio Tepetlapa,1
+20,112,San Baltazar Chichic pam,1
+20,113,San Baltazar Loxicha,1
+20,114,San Baltazar Yatzachi el Bajo,1
+20,115,San Bartolo Coyotepec,1
+20,116,"San Bartolom, Ayautla",1
+20,117,"San Bartolom, Loxicha",1
+20,118,"San Bartolom, Quialana",1
+20,119,"San Bartolom, YucuaÏe",1
+20,120,"San Bartolom, Zoogocho",1
+20,121,San Bartolo Soyaltepec,1
+20,122,San Bartolo Yautepec,1
+20,123,San Bernardo Mixtepec,1
+20,124,San Blas Atempa,1
+20,125,San Carlos Yautepec,1
+20,126,San Crist¢bal Amatl n,1
+20,127,San Crist¢bal Amoltepec,1
+20,128,San Crist¢bal Lachirioag,1
+20,129,San Crist¢bal Suchixtlahuaca,1
+20,130,San Dionisio del Mar,1
+20,131,San Dionisio Ocotepec,1
+20,132,San Dionisio Ocotl n,1
+20,133,San Esteban Atatlahuca,1
+20,134,San Felipe Jalapa de D¡az,1
+20,135,San Felipe Tejal pam,1
+20,136,San Felipe Usila,1
+20,137,San Francisco Cahuacu,1
+20,138,San Francisco Cajonos,1
+20,139,San Francisco Chapulapa,1
+20,140,San Francisco Chinda,1
+20,141,San Francisco del Mar,1
+20,142,San Francisco Huehuetl n,1
+20,143,San Francisco Ixhuat n,1
+20,144,San Francisco Jaltepetongo,1
+20,145,San Francisco Lachigol¢,1
+20,146,San Francisco Logueche,1
+20,147,San Francisco Nuxa¤o,1
+20,148,San Francisco Ozolotepec,1
+20,149,San Francisco Sola,1
+20,150,San Francisco Telixtlahuaca,1
+20,151,San Francisco Teopan,1
+20,152,San Francisco Tlapancingo,1
+20,153,San Gabriel Mixtepec,1
+20,154,San Ildefonso Amatl n,1
+20,155,San Ildefonso Sola,1
+20,156,San Ildefonso Villa Alta,1
+20,157,San Jacinto Amilpas,1
+20,158,San Jacinto Tlacotepec,1
+20,159,San Jer¢nimo Coatl n,1
+20,160,San Jer¢nimo Silacayoapilla,1
+20,161,San Jer¢nimo Sosola,1
+20,162,San Jer¢nimo Taviche,1
+20,163,San Jer¢nimo Tec¢atl,1
+20,164,San Jorge Nuchita,1
+20,165,"San Jos, Ayuquila",1
+20,166,"San Jos, Chiltepec",1
+20,167,"San Jos, del PeÏasco",1
+20,168,"San Jos, Estancia Grande",1
+20,169,"San Jos, Independencia",1
+20,170,"San Jos, Lachiguiri",1
+20,171,"San Jos, Tenango",1
+20,172,San Juan Achiutla,1
+20,173,San Juan Atepec,1
+20,174,µnimas Trujano,1
+20,175,San Juan Bautista Atatlahuca,1
+20,176,San Juan Bautista Coixtlahuaca,1
+20,177,San Juan Bautista Cuicatl n,1
+20,178,San Juan Bautista Guelache,1
+20,179,San Juan Bautista Jayacatl n,1
+20,180,San Juan Bautista Lo de Soto,1
+20,181,San Juan Bautista Suchitepec,1
+20,182,San Juan Bautista Tlacoatzintepec,1
+20,183,San Juan Bautista Tlachichilco,1
+20,184,San Juan Bautista Tuxtepec,1
+20,185,San Juan Cacahuatepec,1
+20,186,San Juan Cieneguilla,1
+20,187,San Juan Coatz¢spam,1
+20,188,San Juan Colorado,1
+20,189,San Juan Comaltepec,1
+20,190,San Juan Cotzoc¢n,1
+20,191,San Juan Chicomezchil,1
+20,192,San Juan Chilateca,1
+20,193,San Juan del Estado,1
+20,194,San Juan del R¡o,1
+20,195,San Juan Diuxi,1
+20,196,San Juan Evangelista Analco,1
+20,197,San Juan Guelav¡a,1
+20,198,San Juan Guichicovi,1
+20,199,San Juan Ihualtepec,1
+20,200,San Juan Juquila Mixes,1
+20,201,San Juan Juquila Vijanos,1
+20,202,San Juan Lachao,1
+20,203,San Juan Lachigalla,1
+20,204,San Juan Lajarcia,1
+20,205,San Juan Lalana,1
+20,206,"San Juan de los Cu,s",1
+20,207,San Juan Mazatl n,1
+20,208,San Juan Mixtepec -Dto. 08 -,1
+20,209,San Juan Mixtepec -Dto. 26 -,1
+20,210,San Juan ¥um¡,1
+20,211,San Juan Ozolotepec,1
+20,212,San Juan Petlapa,1
+20,213,San Juan Quiahije,1
+20,214,San Juan Quiotepec,1
+20,215,San Juan Sayultepec,1
+20,216,San Juan Taba,1
+20,217,San Juan Tamazola,1
+20,218,San Juan Teita,1
+20,219,San Juan Teitipac,1
+20,220,San Juan Tepeuxila,1
+20,221,San Juan Teposcolula,1
+20,222,"San Juan Yae,",1
+20,223,San Juan Yatzona,1
+20,224,San Juan Yucuita,1
+20,225,San Lorenzo,1
+20,226,San Lorenzo Albarradas,1
+20,227,San Lorenzo Cacaotepec,1
+20,228,San Lorenzo Cuaunecuiltitla,1
+20,229,San Lorenzo Texmelcan,1
+20,230,San Lorenzo Victoria,1
+20,231,San Lucas Camotl n,1
+20,232,San Lucas Ojitl n,1
+20,233,San Lucas Quiavin¡,1
+20,234,San Lucas Zoqui pam,1
+20,235,San Luis Amatl n,1
+20,236,San Marcial Ozolotepec,1
+20,237,San Marcos Arteaga,1
+20,238,San Mart¡n de los Cansecos,1
+20,239,San Mart¡n Huamel£lpam,1
+20,240,San Mart¡n Itunyoso,1
+20,241,San Mart¡n Lachil,1
+20,242,San Mart¡n Peras,1
+20,243,San Mart¡n Tilcajete,1
+20,244,San Mart¡n Toxpalan,1
+20,245,San Mart¡n Zacatepec,1
+20,246,San Mateo Cajonos,1
+20,247,Capul lpam de Mndez,1
+20,248,San Mateo del Mar,1
+20,249,San Mateo Yoloxochitl n,1
+20,250,San Mateo Etlatongo,1
+20,251,San Mateo Nej pam,1
+20,252,San Mateo Pe¤asco,1
+20,253,San Mateo Pi¤as,1
+20,254,San Mateo R¡o Hondo,1
+20,255,San Mateo Sindihui,1
+20,256,San Mateo Tlapiltepec,1
+20,257,San Melchor Betaza,1
+20,258,San Miguel Achiutla,1
+20,259,San Miguel Ahuehuetitl n,1
+20,260,San Miguel Alo pam,1
+20,261,San Miguel Amatitl n,1
+20,262,San Miguel Amatl n,1
+20,263,San Miguel Coatl n,1
+20,264,San Miguel Chicahua,1
+20,265,San Miguel Chimalapa,1
+20,266,San Miguel del Puerto,1
+20,267,San Miguel del R¡o,1
+20,268,San Miguel Ejutla,1
+20,269,San Miguel el Grande,1
+20,270,San Miguel Huautla,1
+20,271,San Miguel Mixtepec,1
+20,272,San Miguel Panixtlahuaca,1
+20,273,San Miguel Peras,1
+20,274,San Miguel Piedras,1
+20,275,San Miguel Quetzaltepec,1
+20,276,San Miguel Santa Flor,1
+20,277,Villa Sola de Vega,1
+20,278,San Miguel Soyaltepec,1
+20,279,San Miguel Suchixtepec,1
+20,280,Villa Talea de Castro,1
+20,281,San Miguel Tecomatl n,1
+20,282,San Miguel Tenango,1
+20,283,San Miguel Tequixtepec,1
+20,284,San Miguel Tilqui pam,1
+20,285,San Miguel Tlacamama,1
+20,286,San Miguel Tlacotepec,1
+20,287,San Miguel Tulancingo,1
+20,288,San Miguel Yotao,1
+20,289,San Nicol s,1
+20,290,San Nicol s Hidalgo,1
+20,291,San Pablo Coatl n,1
+20,292,San Pablo Cuatro Venados,1
+20,293,San Pablo Etla,1
+20,294,San Pablo Huitzo,1
+20,295,San Pablo Huixtepec,1
+20,296,San Pablo Macuiltianguis,1
+20,297,San Pablo Tijaltepec,1
+20,298,San Pablo Villa de Mitla,1
+20,299,San Pablo Yaganiza,1
+20,300,San Pedro Amuzgos,1
+20,301,San Pedro Ap¢stol,1
+20,302,San Pedro Atoyac,1
+20,303,San Pedro Cajonos,1
+20,304,San Pedro Coxcaltepec C ntaros,1
+20,305,San Pedro Comitancillo,1
+20,306,San Pedro el Alto,1
+20,307,San Pedro Huamelula,1
+20,308,San Pedro Huilotepec,1
+20,309,San Pedro Ixcatl n,1
+20,310,San Pedro Ixtlahuaca,1
+20,311,San Pedro Jaltepetongo,1
+20,312,San Pedro Jicay n,1
+20,313,San Pedro Jocotipac,1
+20,314,San Pedro Juchatengo,1
+20,315,San Pedro M rtir,1
+20,316,San Pedro M rtir Quiechapa,1
+20,317,San Pedro M rtir Yucuxaco,1
+20,318,San Pedro Mixtepec -Dto. 22 -,1
+20,319,San Pedro Mixtepec -Dto. 26 -,1
+20,320,San Pedro Molinos,1
+20,321,San Pedro Nopala,1
+20,322,San Pedro Ocopetatillo,1
+20,323,San Pedro Ocotepec,1
+20,324,San Pedro Pochutla,1
+20,325,San Pedro Quiatoni,1
+20,326,San Pedro Sochi pam,1
+20,327,San Pedro Tapanatepec,1
+20,328,San Pedro Taviche,1
+20,329,San Pedro Teozacoalco,1
+20,330,San Pedro Teutila,1
+20,331,San Pedro Tida,1
+20,332,San Pedro Topiltepec,1
+20,333,San Pedro Totol pam,1
+20,334,Villa de Tututepec de Melchor Ocampo,1
+20,335,San Pedro Yaneri,1
+20,336,San Pedro Y¢lox,1
+20,337,San Pedro y San Pablo Ayutla,1
+20,338,Villa de Etla,1
+20,339,San Pedro y San Pablo Teposcolula,1
+20,340,San Pedro y San Pablo Tequixtepec,1
+20,341,San Pedro Yucunama,1
+20,342,San Raymundo Jalpan,1
+20,343,San Sebasti n Abasolo,1
+20,344,San Sebasti n Coatl n,1
+20,345,San Sebasti n Ixcapa,1
+20,346,San Sebasti n Nicananduta,1
+20,347,San Sebasti n R¡o Hondo,1
+20,348,San Sebasti n Tecomaxtlahuaca,1
+20,349,San Sebasti n Teitipac,1
+20,350,San Sebasti n Tutla,1
+20,351,San Sim¢n Almolongas,1
+20,352,San Sim¢n Zahuatl n,1
+20,353,Santa Ana,1
+20,354,Santa Ana Ateixtlahuaca,1
+20,355,"Santa Ana Cuauht,moc",1
+20,356,Santa Ana del Valle,1
+20,357,Santa Ana Tavela,1
+20,358,Santa Ana Tlapacoyan,1
+20,359,Santa Ana Yareni,1
+20,360,Santa Ana Zegache,1
+20,361,Santa Catalina Quier¡,1
+20,362,Santa Catarina Cuixtla,1
+20,363,Santa Catarina Ixtepeji,1
+20,364,Santa Catarina Juquila,1
+20,365,Santa Catarina Lachatao,1
+20,366,Santa Catarina Loxicha,1
+20,367,Santa Catarina Mechoac n,1
+20,368,Santa Catarina Minas,1
+20,369,"Santa Catarina Quian,",1
+20,370,Santa Catarina Tayata,1
+20,371,Santa Catarina Ticu,1
+20,372,Santa Catarina Yosonot,1
+20,373,Santa Catarina Zapoquila,1
+20,374,Santa Cruz Acatepec,1
+20,375,Santa Cruz Amilpas,1
+20,376,Santa Cruz de Bravo,1
+20,377,Santa Cruz Itundujia,1
+20,378,Santa Cruz Mixtepec,1
+20,379,Santa Cruz Nundaco,1
+20,380,Santa Cruz Papalutla,1
+20,381,Santa Cruz Tacache de Mina,1
+20,382,Santa Cruz Tacahua,1
+20,383,Santa Cruz Tayata,1
+20,384,Santa Cruz Xitla,1
+20,385,Santa Cruz Xoxocotl n,1
+20,386,Santa Cruz Zenzontepec,1
+20,387,Santa Gertrudis,1
+20,388,"Santa In,s del Monte",1
+20,389,"Santa In,s Yatzeche",1
+20,390,Santa Luc¡a del Camino,1
+20,391,Santa Luc¡a Miahuatl n,1
+20,392,Santa Luc¡a Monteverde,1
+20,393,Santa Luc¡a Ocotl n,1
+20,394,Santa Mar¡a Alotepec,1
+20,395,Santa Mar¡a Apazco,1
+20,396,Santa Mar¡a la Asunci¢n,1
+20,397,Heroica Ciudad de Tlaxiaco,1
+20,398,Ayoquezco de Aldama,1
+20,399,Santa Mar¡a Atzompa,1
+20,400,Santa Mar¡a Camotl n,1
+20,401,Santa Mar¡a Colotepec,1
+20,402,Santa Mar¡a Cortijo,1
+20,403,Santa Mar¡a Coyotepec,1
+20,404,Santa Mar¡a Chacho pam,1
+20,405,Villa de Chilapa de D¡az,1
+20,406,Santa Mar¡a Chilchotla,1
+20,407,Santa Mar¡a Chimalapa,1
+20,408,Santa Mar¡a del Rosario,1
+20,409,Santa Mar¡a del Tule,1
+20,410,Santa Mar¡a Ecatepec,1
+20,411,Santa Mar¡a Guelac,1
+20,412,Santa Mar¡a Guienagati,1
+20,413,Santa Mar¡a Huatulco,1
+20,414,Santa Mar¡a Huazolotitl n,1
+20,415,Santa Mar¡a Ipalapa,1
+20,416,Santa Mar¡a Ixcatl n,1
+20,417,Santa Mar¡a Jacatepec,1
+20,418,Santa Mar¡a Jalapa del Marqus,1
+20,419,Santa Mar¡a Jaltianguis,1
+20,420,Santa Mar¡a Lachix¡o,1
+20,421,Santa Mar¡a Mixtequilla,1
+20,422,Santa Mar¡a Nativitas,1
+20,423,Santa Mar¡a Nduayaco,1
+20,424,Santa Mar¡a Ozolotepec,1
+20,425,Santa Mar¡a P palo,1
+20,426,Santa Mar¡a Pe¤oles,1
+20,427,Santa Mar¡a Petapa,1
+20,428,Santa Mar¡a Quiegolani,1
+20,429,Santa Mar¡a Sola,1
+20,430,Santa Mar¡a Tataltepec,1
+20,431,Santa Mar¡a Tecomavaca,1
+20,432,Santa Mar¡a Temaxcalapa,1
+20,433,Santa Mar¡a Temaxcaltepec,1
+20,434,Santa Mar¡a Teopoxco,1
+20,435,Santa Mar¡a Tepantlali,1
+20,436,Santa Mar¡a Texcatitl n,1
+20,437,Santa Mar¡a Tlahuitoltepec,1
+20,438,Santa Mar¡a Tlalixtac,1
+20,439,Santa Mar¡a Tonameca,1
+20,440,Santa Mar¡a Totolapilla,1
+20,441,Santa Mar¡a Xadani,1
+20,442,Santa Mar¡a Yalina,1
+20,443,Santa Mar¡a Yaves¡a,1
+20,444,Santa Mar¡a Yolotepec,1
+20,445,Santa Mar¡a Yosoy£a,1
+20,446,Santa Mar¡a Yucuhiti,1
+20,447,Santa Mar¡a Zacatepec,1
+20,448,Santa Mar¡a Zaniza,1
+20,449,Santa Mar¡a Zoquitl n,1
+20,450,Santiago Amoltepec,1
+20,451,Santiago Apoala,1
+20,452,Santiago Ap¢stol,1
+20,453,Santiago Astata,1
+20,454,Santiago Atitl n,1
+20,455,Santiago Ayuquililla,1
+20,456,Santiago Cacaloxtepec,1
+20,457,Santiago Camotl n,1
+20,458,Santiago Comaltepec,1
+20,459,Santiago Chazumba,1
+20,460,Santiago Cho pam,1
+20,461,Santiago del R¡o,1
+20,462,Santiago Huajolotitl n,1
+20,463,Santiago Huauclilla,1
+20,464,Santiago Ihuitl n Plumas,1
+20,465,Santiago Ixcuintepec,1
+20,466,Santiago Ixtayutla,1
+20,467,Santiago Jamiltepec,1
+20,468,Santiago Jocotepec,1
+20,469,Santiago Juxtlahuaca,1
+20,470,Santiago Lachiguiri,1
+20,471,Santiago Lalopa,1
+20,472,Santiago Laollaga,1
+20,473,Santiago Laxopa,1
+20,474,Santiago Llano Grande,1
+20,475,Santiago Matatl n,1
+20,476,Santiago Miltepec,1
+20,477,Santiago Minas,1
+20,478,Santiago Nacaltepec,1
+20,479,Santiago Nejapilla,1
+20,480,Santiago Nundiche,1
+20,481,Santiago Nuyo¢,1
+20,482,Santiago Pinotepa Nacional,1
+20,483,Santiago Suchilquitongo,1
+20,484,Santiago Tamazola,1
+20,485,Santiago Tapextla,1
+20,486,Villa Tejpam de la Uni½n,1
+20,487,Santiago Tenango,1
+20,488,Santiago Tepetlapa,1
+20,489,Santiago Tetepec,1
+20,490,Santiago Texcalcingo,1
+20,491,Santiago Textitl n,1
+20,492,Santiago Tilantongo,1
+20,493,Santiago Tillo,1
+20,494,Santiago Tlazoyaltepec,1
+20,495,Santiago Xanica,1
+20,496,Santiago Xiacu¡,1
+20,497,Santiago Yaitepec,1
+20,498,Santiago Yaveo,1
+20,499,"Santiago Yolom,catl",1
+20,500,Santiago Yosonda,1
+20,501,Santiago Yucuyachi,1
+20,502,Santiago Zacatepec,1
+20,503,Santiago Zoochila,1
+20,504,Nuevo Zoqui pam,1
+20,505,Santo Domingo Ingenio,1
+20,506,Santo Domingo Albarradas,1
+20,507,Santo Domingo Armenta,1
+20,508,Santo Domingo Chihuit n,1
+20,509,Santo Domingo de Morelos,1
+20,510,Santo Domingo Ixcatl n,1
+20,511,Santo Domingo Nuxa,1
+20,512,Santo Domingo Ozolotepec,1
+20,513,Santo Domingo Petapa,1
+20,514,Santo Domingo Roayaga,1
+20,515,Santo Domingo Tehuantepec,1
+20,516,Santo Domingo Teojomulco,1
+20,517,Santo Domingo Tepuxtepec,1
+20,518,Santo Domingo Tlatay pam,1
+20,519,Santo Domingo Tomaltepec,1
+20,520,Santo Domingo Tonal,1
+20,521,Santo Domingo Tonaltepec,1
+20,522,Santo Domingo Xagac¡a,1
+20,523,Santo Domingo Yanhuitl n,1
+20,524,Santo Domingo Yodohino,1
+20,525,Santo Domingo Zanatepec,1
+20,526,Santos Reyes Nopala,1
+20,527,Santos Reyes P palo,1
+20,528,Santos Reyes Tepejillo,1
+20,529,Santos Reyes Yucun,1
+20,530,Santo Tom s Jalieza,1
+20,531,Santo Tom s Mazaltepec,1
+20,532,Santo Tom s Ocotepec,1
+20,533,Santo Tom s Tamazulapan,1
+20,534,San Vicente Coatl n,1
+20,535,San Vicente Lachix¡o,1
+20,536,San Vicente Nu¤£,1
+20,537,Silacayo pam,1
+20,538,Sitio de Xitlapehua,1
+20,539,Soledad Etla,1
+20,540,Villa de Tamazul pam del Progreso,1
+20,541,Tanetze de Zaragoza,1
+20,542,Taniche,1
+20,543,"Tataltepec de Vald,s",1
+20,544,"Teococuilco de Marcos P,rez",1
+20,545,Teotitl n de Flores Mag¢n,1
+20,546,Teotitl n del Valle,1
+20,547,Teotongo,1
+20,548,Tepelmeme Villa de Morelos,1
+20,549,Tezoatl n de Segura y Luna,1
+20,550,San Jer¢nimo Tlacochahuaya,1
+20,551,Tlacolula de Matamoros,1
+20,552,Tlacotepec Plumas,1
+20,553,Tlalixtac de Cabrera,1
+20,554,Totontepec Villa de Morelos,1
+20,555,Trinidad Zaachila,1
+20,556,La Trinidad Vista Hermosa,1
+20,557,Uni¢n Hidalgo,1
+20,558,Valerio Trujano,1
+20,559,San Juan Bautista Valle Nacional,1
+20,560,Villa D¡az Ordaz,1
+20,561,Yaxe,1
+20,562,Magdalena Yodocono de Porfirio D¡az,1
+20,563,Yogana,1
+20,564,Yutanduchi de Guerrero,1
+20,565,Villa de Zaachila,1
+20,566,San Mateo Yucutind¢,1
+20,567,Zapotitl n Lagunas,1
+20,568,Zapotitl n Palmas,1
+20,569,"Santa In,s de Zaragoza",1
+20,570,Zimatl n de µlvarez,1
+20,999,Municipio no especificado,1
+21,000,Puebla,1
+21,001,Acajete,1
+21,002,Acateno,1
+21,003,Acatl n,1
+21,004,Acatzingo,1
+21,005,Acteopan,1
+21,006,Ahuacatl n,1
+21,007,Ahuatl n,1
+21,008,Ahuazotepec,1
+21,009,Ahuehuetitla,1
+21,010,Ajalpan,1
+21,011,Albino Zertuche,1
+21,012,Aljojuca,1
+21,013,Altepexi,1
+21,014,Amixtl n,1
+21,015,Amozoc,1
+21,016,Aquixtla,1
+21,017,Atempan,1
+21,018,Atexcal,1
+21,019,Atlixco,1
+21,020,Atoyatempan,1
+21,021,Atzala,1
+21,022,Atzitzihuac n,1
+21,023,Atzitzintla,1
+21,024,Axutla,1
+21,025,Ayotoxco de Guerrero,1
+21,026,Calpan,1
+21,027,Caltepec,1
+21,028,Camocuautla,1
+21,029,Caxhuacan,1
+21,030,Coatepec,1
+21,031,Coatzingo,1
+21,032,Cohetzala,1
+21,033,Cohuecan,1
+21,034,Coronango,1
+21,035,Coxcatl n,1
+21,036,Coyomeapan,1
+21,037,Coyotepec,1
+21,038,Cuapiaxtla de Madero,1
+21,039,Cuautempan,1
+21,040,Cuautinch n,1
+21,041,Cuautlancingo,1
+21,042,Cuayuca de Andrade,1
+21,043,Cuetzalan del Progreso,1
+21,044,Cuyoaco,1
+21,045,Chalchicomula de Sesma,1
+21,046,Chapulco,1
+21,047,Chiautla,1
+21,048,Chiautzingo,1
+21,049,Chiconcuautla,1
+21,050,Chichiquila,1
+21,051,Chietla,1
+21,052,Chigmecatitl n,1
+21,053,Chignahuapan,1
+21,054,Chignautla,1
+21,055,Chila,1
+21,056,Chila de la Sal,1
+21,057,Honey,1
+21,058,Chilchotla,1
+21,059,Chinantla,1
+21,060,Domingo Arenas,1
+21,061,Eloxochitl n,1
+21,062,Epatl n,1
+21,063,Esperanza,1
+21,064,Francisco Z. Mena,1
+21,065,General Felipe µngeles,1
+21,066,Guadalupe,1
+21,067,Guadalupe Victoria,1
+21,068,Hermenegildo Galeana,1
+21,069,Huaquechula,1
+21,070,Huatlatlauca,1
+21,071,Huauchinango,1
+21,072,Huehuetla,1
+21,073,Huehuetl n el Chico,1
+21,074,Huejotzingo,1
+21,075,Hueyapan,1
+21,076,Hueytamalco,1
+21,077,Hueytlalpan,1
+21,078,Huitzilan de Serd n,1
+21,079,Huitziltepec,1
+21,080,Atlequizayan,1
+21,081,Ixcamilpa de Guerrero,1
+21,082,Ixcaquixtla,1
+21,083,Ixtacamaxtitl n,1
+21,084,Ixtepec,1
+21,085,Izcar de Matamoros,1
+21,086,Jalpan,1
+21,087,Jolalpan,1
+21,088,Jonotla,1
+21,089,Jopala,1
+21,090,Juan C. Bonilla,1
+21,091,Juan Galindo,1
+21,092,"Juan N. M,ndez",1
+21,093,Lafragua,1
+21,094,Libres,1
+21,095,La Magdalena Tlatlauquitepec,1
+21,096,Mazapiltepec de Ju rez,1
+21,097,Mixtla,1
+21,098,Molcaxac,1
+21,099,Ca¤ada Morelos,1
+21,100,Naupan,1
+21,101,Nauzontla,1
+21,102,Nealtican,1
+21,103,Nicol s Bravo,1
+21,104,Nopalucan,1
+21,105,Ocotepec,1
+21,106,Ocoyucan,1
+21,107,Olintla,1
+21,108,Oriental,1
+21,109,Pahuatl n,1
+21,110,Palmar de Bravo,1
+21,111,Pantepec,1
+21,112,Petlalcingo,1
+21,113,Piaxtla,1
+21,114,Puebla,1
+21,115,Quecholac,1
+21,116,Quimixtl n,1
+21,117,Rafael Lara Grajales,1
+21,118,Los Reyes de Ju rez,1
+21,119,"San Andr,s Cholula",1
+21,120,San Antonio Ca¤ada,1
+21,121,San Diego la Mesa Tochimiltzingo,1
+21,122,San Felipe Teotlalcingo,1
+21,123,San Felipe Tepatl n,1
+21,124,San Gabriel Chilac,1
+21,125,San Gregorio Atzompa,1
+21,126,San Jer¢nimo Tecuanipan,1
+21,127,San Jer¢nimo Xayacatl n,1
+21,128,"San Jos, Chiapa",1
+21,129,"San Jos, Miahuatlÿn",1
+21,130,San Juan Atenco,1
+21,131,San Juan Atzompa,1
+21,132,San Mart¡n Texmelucan,1
+21,133,San Mart¡n Totoltepec,1
+21,134,San Mat¡as Tlalancaleca,1
+21,135,San Miguel Ixitl n,1
+21,136,San Miguel Xoxtla,1
+21,137,San Nicol s Buenos Aires,1
+21,138,San Nicol s de los Ranchos,1
+21,139,San Pablo Anicano,1
+21,140,San Pedro Cholula,1
+21,141,San Pedro Yeloixtlahuaca,1
+21,142,San Salvador el Seco,1
+21,143,San Salvador el Verde,1
+21,144,San Salvador Huixcolotla,1
+21,145,San Sebasti n Tlacotepec,1
+21,146,Santa Catarina Tlaltempan,1
+21,147,"Santa In,s Ahuatempan",1
+21,148,Santa Isabel Cholula,1
+21,149,Santiago Miahuatl n,1
+21,150,Huehuetl n el Grande,1
+21,151,Santo Tom s Hueyotlipan,1
+21,152,Soltepec,1
+21,153,Tecali de Herrera,1
+21,154,Tecamachalco,1
+21,155,Tecomatl n,1
+21,156,Tehuac n,1
+21,157,Tehuitzingo,1
+21,158,Tenampulco,1
+21,159,Teopantl n,1
+21,160,Teotlalco,1
+21,161,Tepanco de L¢pez,1
+21,162,Tepango de Rodr¡guez,1
+21,163,Tepatlaxco de Hidalgo,1
+21,164,Tepeaca,1
+21,165,Tepemaxalco,1
+21,166,Tepeojuma,1
+21,167,Tepetzintla,1
+21,168,Tepexco,1
+21,169,Tepexi de Rodr¡guez,1
+21,170,Tepeyahualco,1
+21,171,"Tepeyahualco de Cuauht,moc",1
+21,172,Tetela de Ocampo,1
+21,173,Teteles de Avila Castillo,1
+21,174,Teziutl n,1
+21,175,Tianguismanalco,1
+21,176,Tilapa,1
+21,177,Tlacotepec de Benito Ju rez,1
+21,178,Tlacuilotepec,1
+21,179,Tlachichuca,1
+21,180,Tlahuapan,1
+21,181,Tlaltenango,1
+21,182,Tlanepantla,1
+21,183,Tlaola,1
+21,184,Tlapacoya,1
+21,185,Tlapanal,1
+21,186,Tlatlauquitepec,1
+21,187,Tlaxco,1
+21,188,Tochimilco,1
+21,189,Tochtepec,1
+21,190,Totoltepec de Guerrero,1
+21,191,Tulcingo,1
+21,192,Tuzamapan de Galeana,1
+21,193,Tzicatlacoyan,1
+21,194,Venustiano Carranza,1
+21,195,Vicente Guerrero,1
+21,196,Xayacatl n de Bravo,1
+21,197,Xicotepec,1
+21,198,Xicotl n,1
+21,199,Xiutetelco,1
+21,200,Xochiapulco,1
+21,201,Xochiltepec,1
+21,202,Xochitl n de Vicente Su rez,1
+21,203,Xochitl n Todos Santos,1
+21,204,Yaon huac,1
+21,205,Yehualtepec,1
+21,206,Zacapala,1
+21,207,Zacapoaxtla,1
+21,208,Zacatl n,1
+21,209,Zapotitl n,1
+21,210,Zapotitl n de Mndez,1
+21,211,Zaragoza,1
+21,212,Zautla,1
+21,213,Zihuateutla,1
+21,214,Zinacatepec,1
+21,215,Zongozotla,1
+21,216,Zoquiapan,1
+21,217,Zoquitl n,1
+21,999,Municipio no especificado,1
+22,000,"Quer,taro",1
+22,001,Amealco de Bonfil,1
+22,002,Pinal de Amoles,1
+22,003,Arroyo Seco,1
+22,004,Cadereyta de Montes,1
+22,005,Col¢n,1
+22,006,Corregidora,1
+22,007,Ezequiel Montes,1
+22,008,Huimilpan,1
+22,009,Jalpan de Serra,1
+22,010,Landa de Matamoros,1
+22,011,"El Marqu,s",1
+22,012,Pedro Escobedo,1
+22,013,Pe¤amiller,1
+22,014,"Quer,taro",1
+22,015,San Joaqu¡n,1
+22,016,San Juan del R¡o,1
+22,017,Tequisquiapan,1
+22,018,Tolim n,1
+22,999,Municipio no especificado,1
+23,000,Quintana Roo,1
+23,001,Cozumel,1
+23,002,Felipe Carrillo Puerto,1
+23,003,Isla Mujeres,1
+23,004,Oth¢n P. Blanco,1
+23,005,Benito Ju rez,1
+23,006,"Jos, Mar­a Morelos",1
+23,007,L zaro C rdenas,1
+23,008,Solidaridad,1
+23,999,Municipio no especificado,1
+24,000,San Luis Potos¡,1
+24,001,Ahualulco,1
+24,002,Alaquines,1
+24,003,Aquism¢n,1
+24,004,Armadillo de los Infante,1
+24,005,C rdenas,1
+24,006,Catorce,1
+24,007,Cedral,1
+24,008,Cerritos,1
+24,009,Cerro de San Pedro,1
+24,010,Ciudad del Ma¡z,1
+24,011,Ciudad Fern ndez,1
+24,012,Tancanhuitz,1
+24,013,Ciudad Valles,1
+24,014,Coxcatl n,1
+24,015,Charcas,1
+24,016,Ebano,1
+24,017,Guadalc zar,1
+24,018,Huehuetl n,1
+24,019,Lagunillas,1
+24,020,Matehuala,1
+24,021,Mexquitic de Carmona,1
+24,022,Moctezuma,1
+24,023,Ray¢n,1
+24,024,Rioverde,1
+24,025,Salinas,1
+24,026,San Antonio,1
+24,027,San Ciro de Acosta,1
+24,028,San Luis Potos¡,1
+24,029,San Mart¡n Chalchicuautla,1
+24,030,San Nicol s Tolentino,1
+24,031,Santa Catarina,1
+24,032,Santa Mar¡a del R¡o,1
+24,033,Santo Domingo,1
+24,034,San Vicente Tancuayalab,1
+24,035,Soledad de Graciano S nchez,1
+24,036,Tamasopo,1
+24,037,Tamazunchale,1
+24,038,Tampac n,1
+24,039,Tampamol¢n Corona,1
+24,040,Tamu¡n,1
+24,041,Tanlaj s,1
+24,042,Tanqui n de Escobedo,1
+24,043,Tierra Nueva,1
+24,044,Vanegas,1
+24,045,Venado,1
+24,046,Villa de Arriaga,1
+24,047,Villa de Guadalupe,1
+24,048,Villa de la Paz,1
+24,049,Villa de Ramos,1
+24,050,Villa de Reyes,1
+24,051,Villa Hidalgo,1
+24,052,Villa Ju rez,1
+24,053,Axtla de Terrazas,1
+24,054,Xilitla,1
+24,055,Zaragoza,1
+24,056,Villa de Arista,1
+24,057,Matlapa,1
+24,058,El Naranjo,1
+24,999,Municipio no especificado,1
+25,000,Sinaloa,1
+25,001,Ahome,1
+25,002,Angostura,1
+25,003,Badiraguato,1
+25,004,Concordia,1
+25,005,Cosal,1
+25,006,Culiac n,1
+25,007,Choix,1
+25,008,Elota,1
+25,009,Escuinapa,1
+25,010,El Fuerte,1
+25,011,Guasave,1
+25,012,Mazatl n,1
+25,013,Mocorito,1
+25,014,Rosario,1
+25,015,Salvador Alvarado,1
+25,016,San Ignacio,1
+25,017,Sinaloa,1
+25,018,Navolato,1
+25,999,Municipio no especificado,1
+26,000,Sonora,1
+26,001,Aconchi,1
+26,002,Agua Prieta,1
+26,003,Alamos,1
+26,004,Altar,1
+26,005,Arivechi,1
+26,006,Arizpe,1
+26,007,Atil,1
+26,008,"Bacad,huachi",1
+26,009,Bacanora,1
+26,010,Bacerac,1
+26,011,Bacoachi,1
+26,012,B cum,1
+26,013,Ban michi,1
+26,014,Bavi cora,1
+26,015,Bavispe,1
+26,016,Benjam¡n Hill,1
+26,017,Caborca,1
+26,018,Cajeme,1
+26,019,Cananea,1
+26,020,Carb¢,1
+26,021,La Colorada,1
+26,022,Cucurpe,1
+26,023,Cumpas,1
+26,024,Divisaderos,1
+26,025,Empalme,1
+26,026,Etchojoa,1
+26,027,Fronteras,1
+26,028,Granados,1
+26,029,Guaymas,1
+26,030,Hermosillo,1
+26,031,Huachinera,1
+26,032,Hu sabas,1
+26,033,Huatabampo,1
+26,034,"Hu,pac",1
+26,035,Imuris,1
+26,036,Magdalena,1
+26,037,Mazat n,1
+26,038,Moctezuma,1
+26,039,Naco,1
+26,040,N cori Chico,1
+26,041,Nacozari de Garc¡a,1
+26,042,Navojoa,1
+26,043,Nogales,1
+26,044,Onavas,1
+26,045,Opodepe,1
+26,046,Oquitoa,1
+26,047,Pitiquito,1
+26,048,Puerto Pe¤asco,1
+26,049,Quiriego,1
+26,050,Ray¢n,1
+26,051,Rosario,1
+26,052,Sahuaripa,1
+26,053,San Felipe de Jess,1
+26,055,San Luis R¡o Colorado,1
+26,056,San Miguel de Horcasitas,1
+26,057,San Pedro de la Cueva,1
+26,058,Santa Ana,1
+26,059,Santa Cruz,1
+26,060,S ric,1
+26,061,Soyopa,1
+26,062,Suaqui Grande,1
+26,063,Tepache,1
+26,064,Trincheras,1
+26,065,Tubutama,1
+26,066,Ures,1
+26,067,Villa Hidalgo,1
+26,068,Villa Pesqueira,1
+26,069,"Y,cora",1
+26,070,General Plutarco El¡as Calles,1
+26,071,Benito Ju rez,1
+26,072,San Ignacio R¡o Muerto,1
+26,999,Municipio no especificado,1
+27,000,Tabasco,1
+27,001,Balanc n,1
+27,002,C rdenas,1
+27,003,Centla,1
+27,004,Centro,1
+27,005,Comalcalco,1
+27,006,Cunduac n,1
+27,007,Emiliano Zapata,1
+27,008,Huimanguillo,1
+27,009,Jalapa,1
+27,010,"Jalpa de M,ndez",1
+27,011,Jonuta,1
+27,012,Macuspana,1
+27,013,Nacajuca,1
+27,014,Para¡so,1
+27,015,Tacotalpa,1
+27,016,Teapa,1
+27,017,Tenosique,1
+28,000,Tamaulipas,1
+28,001,Abasolo,1
+28,002,Aldama,1
+28,003,Altamira,1
+28,004,Antiguo Morelos,1
+28,005,Burgos,1
+28,006,Bustamante,1
+28,007,Camargo,1
+28,008,Casas,1
+28,009,Ciudad Madero,1
+28,010,Cruillas,1
+28,011,G¢mez Far¡as,1
+28,012,Gonz lez,1
+28,013,"G,mez",1
+28,014,Guerrero,1
+28,015,Gustavo D¡az Ordaz,1
+28,016,Hidalgo,1
+28,017,Jaumave,1
+28,018,"Jim,nez",1
+28,019,Llera,1
+28,020,Mainero,1
+28,021,El Mante,1
+28,022,Matamoros,1
+28,023,"M,ndez",1
+28,024,Mier,1
+28,025,Miguel Alem n,1
+28,026,Miquihuana,1
+28,027,Nuevo Laredo,1
+28,028,Nuevo Morelos,1
+28,029,Ocampo,1
+28,030,Padilla,1
+28,031,Palmillas,1
+28,032,Reynosa,1
+28,033,R¡o Bravo,1
+28,034,San Carlos,1
+28,035,San Fernando,1
+28,036,San Nicol s,1
+28,037,Soto la Marina,1
+28,038,Tampico,1
+28,039,Tula,1
+28,040,Valle Hermoso,1
+28,041,Victoria,1
+28,042,Villagr n,1
+28,043,"Xicot,ncatl",1
+28,999,Municipio no especificado,1
+29,000,Tlaxcala,1
+29,001,Amaxac de Guerrero,1
+29,002,Apetatitl n de Antonio Carvajal,1
+29,003,Atlangatepec,1
+29,004,Atltzayanca,1
+29,005,Apizaco,1
+29,006,Calpulalpan,1
+29,007,El Carmen Tequexquitla,1
+29,008,Cuapiaxtla,1
+29,009,Cuaxomulco,1
+29,010,Chiautempan,1
+29,011,Mu¤oz de Domingo Arenas,1
+29,012,Espa¤ita,1
+29,013,Huamantla,1
+29,014,Hueyotlipan,1
+29,015,Ixtacuixtla de Mariano Matamoros,1
+29,016,Ixtenco,1
+29,017,"Mazatecochco de Jos, Mar­a Morelos",1
+29,018,Contla de Juan Cuamatzi,1
+29,019,Tepetitla de Lardiz bal,1
+29,020,Sanct¢rum de L zaro C rdenas,1
+29,021,Nanacamilpa de Mariano Arista,1
+29,022,Acuamanala de Miguel Hidalgo,1
+29,023,Nat¡vitas,1
+29,024,Panotla,1
+29,025,San Pablo del Monte,1
+29,026,Santa Cruz Tlaxcala,1
+29,027,Tenancingo,1
+29,028,Teolocholco,1
+29,029,Tepeyanco,1
+29,030,Terrenate,1
+29,031,Tetla de la Solidaridad,1
+29,032,Tetlatlahuca,1
+29,033,Tlaxcala,1
+29,034,Tlaxco,1
+29,035,Tocatl n,1
+29,036,Totolac,1
+29,037,"Ziltlalt,pec de Trinidad Sÿnchez Santos",1
+29,038,Tzompantepec,1
+29,039,Xaloztoc,1
+29,040,Xaltocan,1
+29,041,"Papalotla de Xicoht,ncatl",1
+29,042,Xicohtzinco,1
+29,043,Yauhquemehcan,1
+29,044,Zacatelco,1
+29,045,Benito Ju rez,1
+29,046,Emiliano Zapata,1
+29,047,L zaro C rdenas,1
+29,048,La Magdalena Tlaltelulco,1
+29,049,San Dami n Tex¢loc,1
+29,050,San Francisco Tetlanohcan,1
+29,051,San Jer¢nimo Zacualpan,1
+29,052,"San Jos, Teacalco",1
+29,053,San Juan Huactzinco,1
+29,054,San Lorenzo Axocomanitla,1
+29,055,San Lucas Tecopilco,1
+29,056,Santa Ana Nopalucan,1
+29,057,Santa Apolonia Teacalco,1
+29,058,Santa Catarina Ayometla,1
+29,059,Santa Cruz Quilehtla,1
+29,060,Santa Isabel Xiloxoxtla,1
+29,999,Municipio no especificado,1
+30,000,Veracruz de Ignacio de la Llave,1
+30,001,Acajete,1
+30,002,Acatl n,1
+30,003,Acayucan,1
+30,004,Actopan,1
+30,005,Acula,1
+30,006,Acultzingo,1
+30,007,Camar¢n de Tejeda,1
+30,008,Alpatl huac,1
+30,009,"Alto Lucero de Guti,rrez Barrios",1
+30,010,Altotonga,1
+30,011,Alvarado,1
+30,012,Amatitl n,1
+30,013,Naranjos Amatl n,1
+30,014,Amatl n de los Reyes,1
+30,015,Angel R. Cabada,1
+30,016,La Antigua,1
+30,017,Apazapan,1
+30,018,Aquila,1
+30,019,Astacinga,1
+30,020,Atlahuilco,1
+30,021,Atoyac,1
+30,022,Atzacan,1
+30,023,Atzalan,1
+30,024,Tlaltetela,1
+30,025,Ayahualulco,1
+30,026,Banderilla,1
+30,027,Benito Ju rez,1
+30,028,Boca del R¡o,1
+30,029,Calcahualco,1
+30,030,Camerino Z. Mendoza,1
+30,031,Carrillo Puerto,1
+30,032,Catemaco,1
+30,033,Cazones de Herrera,1
+30,034,Cerro Azul,1
+30,035,"Citlalt,petl",1
+30,036,Coacoatzintla,1
+30,037,Coahuitl n,1
+30,038,Coatepec,1
+30,039,Coatzacoalcos,1
+30,040,Coatzintla,1
+30,041,Coetzala,1
+30,042,Colipa,1
+30,043,Comapa,1
+30,044,C¢rdoba,1
+30,045,Cosamaloapan de Carpio,1
+30,046,Cosautl n de Carvajal,1
+30,047,Coscomatepec,1
+30,048,Cosoleacaque,1
+30,049,Cotaxtla,1
+30,050,Coxquihui,1
+30,051,Coyutla,1
+30,052,Cuichapa,1
+30,053,Cuitl huac,1
+30,054,Chacaltianguis,1
+30,055,Chalma,1
+30,056,Chiconamel,1
+30,057,Chiconquiaco,1
+30,058,Chicontepec,1
+30,059,Chinameca,1
+30,060,Chinampa de Gorostiza,1
+30,061,Las Choapas,1
+30,062,Chocam n,1
+30,063,Chontla,1
+30,064,Chumatl n,1
+30,065,Emiliano Zapata,1
+30,066,Espinal,1
+30,067,Filomeno Mata,1
+30,068,Fort¡n,1
+30,069,"Guti,rrez Zamora",1
+30,070,Hidalgotitl n,1
+30,071,Huatusco,1
+30,072,Huayacocotla,1
+30,073,Hueyapan de Ocampo,1
+30,074,"Huiloapan de Cuauht,moc",1
+30,075,Ignacio de la Llave,1
+30,076,Ilamatl n,1
+30,077,Isla,1
+30,078,Ixcatepec,1
+30,079,Ixhuac n de los Reyes,1
+30,080,Ixhuatl n del Caf,1
+30,081,Ixhuatlancillo,1
+30,082,Ixhuatl n del Sureste,1
+30,083,Ixhuatl n de Madero,1
+30,084,Ixmatlahuacan,1
+30,085,Ixtaczoquitl n,1
+30,086,Jalacingo,1
+30,087,Xalapa,1
+30,088,Jalcomulco,1
+30,089,J ltipan,1
+30,090,Jamapa,1
+30,091,Jess Carranza,1
+30,092,Xico,1
+30,093,Jilotepec,1
+30,094,Juan Rodr¡guez Clara,1
+30,095,Juchique de Ferrer,1
+30,096,Landero y Coss,1
+30,097,Lerdo de Tejada,1
+30,098,Magdalena,1
+30,099,Maltrata,1
+30,100,Manlio Fabio Altamirano,1
+30,101,Mariano Escobedo,1
+30,102,Mart¡nez de la Torre,1
+30,103,Mecatl n,1
+30,104,Mecayapan,1
+30,105,Medell¡n,1
+30,106,Miahuatl n,1
+30,107,Las Minas,1
+30,108,Minatitl n,1
+30,109,Misantla,1
+30,110,Mixtla de Altamirano,1
+30,111,Moloac n,1
+30,112,Naolinco,1
+30,113,Naranjal,1
+30,114,Nautla,1
+30,115,Nogales,1
+30,116,Oluta,1
+30,117,Omealca,1
+30,118,Orizaba,1
+30,119,Otatitl n,1
+30,120,Oteapan,1
+30,121,Ozuluama de Mascare¤as,1
+30,122,Pajapan,1
+30,123,P nuco,1
+30,124,Papantla,1
+30,125,Paso del Macho,1
+30,126,Paso de Ovejas,1
+30,127,La Perla,1
+30,128,Perote,1
+30,129,Plat¢n S nchez,1
+30,130,Playa Vicente,1
+30,131,Poza Rica de Hidalgo,1
+30,132,Las Vigas de Ram¡rez,1
+30,133,Pueblo Viejo,1
+30,134,Puente Nacional,1
+30,135,Rafael Delgado,1
+30,136,Rafael Lucio,1
+30,137,Los Reyes,1
+30,138,R¡o Blanco,1
+30,139,Saltabarranca,1
+30,140,"San Andr,s Tenejapan",1
+30,141,"San Andr,s Tuxtla",1
+30,142,San Juan Evangelista,1
+30,143,Santiago Tuxtla,1
+30,144,Sayula de Alem n,1
+30,145,Soconusco,1
+30,146,Sochiapa,1
+30,147,Soledad Atzompa,1
+30,148,Soledad de Doblado,1
+30,149,Soteapan,1
+30,150,Tamal¡n,1
+30,151,Tamiahua,1
+30,152,Tampico Alto,1
+30,153,Tancoco,1
+30,154,Tantima,1
+30,155,Tantoyuca,1
+30,156,Tatatila,1
+30,157,Castillo de Teayo,1
+30,158,Tecolutla,1
+30,159,Tehuipango,1
+30,160,µlamo Temapache,1
+30,161,Tempoal,1
+30,162,Tenampa,1
+30,163,Tenochtitl n,1
+30,164,Teocelo,1
+30,165,Tepatlaxco,1
+30,166,Tepetl n,1
+30,167,Tepetzintla,1
+30,168,Tequila,1
+30,169,"Jos, Azueta",1
+30,170,Texcatepec,1
+30,171,Texhuac n,1
+30,172,Texistepec,1
+30,173,Tezonapa,1
+30,174,Tierra Blanca,1
+30,175,Tihuatl n,1
+30,176,Tlacojalpan,1
+30,177,Tlacolulan,1
+30,178,Tlacotalpan,1
+30,179,Tlacotepec de Mej¡a,1
+30,180,Tlachichilco,1
+30,181,Tlalixcoyan,1
+30,182,Tlalnelhuayocan,1
+30,183,Tlapacoyan,1
+30,184,Tlaquilpa,1
+30,185,Tlilapan,1
+30,186,Tomatl n,1
+30,187,Tonay n,1
+30,188,Totutla,1
+30,189,Tuxpan,1
+30,190,Tuxtilla,1
+30,191,Ursulo Galv n,1
+30,192,Vega de Alatorre,1
+30,193,Veracruz,1
+30,194,Villa Aldama,1
+30,195,Xoxocotla,1
+30,196,Yanga,1
+30,197,Yecuatla,1
+30,198,Zacualpan,1
+30,199,Zaragoza,1
+30,200,Zentla,1
+30,201,Zongolica,1
+30,202,Zontecomatl n de L¢pez y Fuentes,1
+30,203,Zozocolco de Hidalgo,1
+30,204,Agua Dulce,1
+30,205,El Higo,1
+30,206,Nanchital de L zaro C rdenas del R¡o,1
+30,207,Tres Valles,1
+30,208,Carlos A. Carrillo,1
+30,209,Tatahuicapan de Ju rez,1
+30,210,Uxpanapa,1
+30,999,Municipio no especificado,1
+31,000,Yucat n,1
+31,001,Abal,1
+31,002,Acanceh,1
+31,003,Akil,1
+31,004,Baca,1
+31,005,Bokob,1
+31,006,Buctzotz,1
+31,007,"Cacalch,n",1
+31,008,Calotmul,1
+31,009,Cansahcab,1
+31,010,Cantamayec,1
+31,011,Celestn,1
+31,012,Cenotillo,1
+31,013,Conkal,1
+31,014,Cuncunul,1
+31,015,Cuzam,1
+31,016,Chacsink¡n,1
+31,017,Chankom,1
+31,018,Chapab,1
+31,019,Chemax,1
+31,020,Chicxulub Pueblo,1
+31,021,Chichimil,1
+31,022,Chikindzonot,1
+31,023,Chochol,1
+31,024,Chumayel,1
+31,025,Dz n,1
+31,026,Dzemul,1
+31,027,Dzidzantn,1
+31,028,Dzilam de Bravo,1
+31,029,Dzilam Gonz lez,1
+31,030,Dzit s,1
+31,031,Dzoncauich,1
+31,032,Espita,1
+31,033,Halach¢,1
+31,034,Hocab,1
+31,035,Hoctn,1
+31,036,Homn,1
+31,037,Huh¡,1
+31,038,Hunucm,1
+31,039,Ixil,1
+31,040,Izamal,1
+31,041,Kanas¡n,1
+31,042,Kantunil,1
+31,043,Kaua,1
+31,044,Kinchil,1
+31,045,Kopom,1
+31,046,Mama,1
+31,047,Man¡,1
+31,048,Maxcan,1
+31,049,Mayap n,1
+31,050,"M,rida",1
+31,051,Mococh,1
+31,052,Motul,1
+31,053,Muna,1
+31,054,Muxupip,1
+31,055,"Opich,n",1
+31,056,Oxkutzcab,1
+31,057,Panab,1
+31,058,Peto,1
+31,059,Progreso,1
+31,060,Quintana Roo,1
+31,061,R¡o Lagartos,1
+31,062,Sacalum,1
+31,063,Samahil,1
+31,064,Sanahcat,1
+31,065,San Felipe,1
+31,066,Santa Elena,1
+31,067,"Sey,",1
+31,068,"Sinanch,",1
+31,069,Sotuta,1
+31,070,Sucil,1
+31,071,Sudzal,1
+31,072,Suma,1
+31,073,Tahdzi,1
+31,074,Tahmek,1
+31,075,Teabo,1
+31,076,Tecoh,1
+31,077,Tekal de Venegas,1
+31,078,Tekant¢,1
+31,079,Tekax,1
+31,080,Tekit,1
+31,081,Tekom,1
+31,082,Telchac Pueblo,1
+31,083,Telchac Puerto,1
+31,084,Temax,1
+31,085,Temoz¢n,1
+31,086,Tepak n,1
+31,087,Tetiz,1
+31,088,Teya,1
+31,089,Ticul,1
+31,090,Timucuy,1
+31,091,Tinum,1
+31,092,Tixcacalcupul,1
+31,093,Tixkokob,1
+31,094,Tixmehuac,1
+31,095,"Tixp,hual",1
+31,096,Tizim¡n,1
+31,097,Tunk s,1
+31,098,Tzucacab,1
+31,099,Uayma,1
+31,100,Uc,1
+31,101,Um n,1
+31,102,Valladolid,1
+31,103,Xocchel,1
+31,104,Yaxcab,1
+31,105,Yaxkukul,1
+31,106,Yoba¡n,1
+31,999,Municipio no especificado,1
+32,000,Zacatecas,1
+32,001,Apozol,1
+32,002,Apulco,1
+32,003,Atolinga,1
+32,004,Benito Ju rez,1
+32,005,Calera,1
+32,006,Ca¤itas de Felipe Pescador,1
+32,007,Concepci¢n del Oro,1
+32,008,"Cuauht,moc",1
+32,009,Chalchihuites,1
+32,010,Fresnillo,1
+32,011,Trinidad Garc¡a de la Cadena,1
+32,012,Genaro Codina,1
+32,013,General Enrique Estrada,1
+32,014,General Francisco R. Murgu¡a,1
+32,015,El Plateado de Joaqu¡n Amaro,1
+32,016,General P nfilo Natera,1
+32,017,Guadalupe,1
+32,018,Huanusco,1
+32,019,Jalpa,1
+32,020,Jerez,1
+32,021,"Jim,nez del Teul",1
+32,022,Juan Aldama,1
+32,023,Juchipila,1
+32,024,Loreto,1
+32,025,Luis Moya,1
+32,026,Mazapil,1
+32,027,Melchor Ocampo,1
+32,028,Mezquital del Oro,1
+32,029,Miguel Auza,1
+32,030,Momax,1
+32,031,Monte Escobedo,1
+32,032,Morelos,1
+32,033,Moyahua de Estrada,1
+32,034,Nochistl n de Mej¡a,1
+32,035,Noria de µngeles,1
+32,036,Ojocaliente,1
+32,037,P nuco,1
+32,038,Pinos,1
+32,039,R¡o Grande,1
+32,040,Sain Alto,1
+32,041,El Salvador,1
+32,042,Sombrerete,1
+32,043,Susticac n,1
+32,044,Tabasco,1
+32,045,Tepechitl n,1
+32,046,Tepetongo,1
+32,047,Tel de Gonzÿlez Ortega,1
+32,048,Tlaltenango de S nchez Rom n,1
+32,049,Valpara¡so,1
+32,050,Vetagrande,1
+32,051,Villa de Cos,1
+32,052,Villa Garc¡a,1
+32,053,Villa Gonz lez Ortega,1
+32,054,Villa Hidalgo,1
+32,055,Villanueva,1
+32,056,Zacatecas,1
+32,057,Trancoso,1
+32,999,Municipio no especificado,1
+33,000,"Estados unidos de Am,rica",1
+33,999,Municipio no especificado,1
+34,000,Otros pa¡ses de Latinoamrica,1
+34,999,Municipio no especificado,1
+35,000,Otros pa¡ses,1
+35,999,Municipio no especificado,1
+20,901,Silacayoapam,
+20,902,Huajuapam,
+20,903,Coixtlahuaca,
+20,904,Teotitl n,
+20,905,Cuicatl n,
+20,906,Tuxtepec,
+20,907,Choapam,
+20,908,Juxtlahuaca,
+20,909,Teposcolula,
+20,910,Nochixtl n,
+20,911,Etla,
+20,912,B. Distr. de Ixtl n de Ju rez,
+20,913,Villa Alta,
+20,914,Mixe,
+20,915,Putla,
+20,916,Tlaxiaco,
+20,917,Zaachila,
+20,918,Zimatl n,
+20,919,Centro,
+20,920,Tlacolula,
+20,921,Jamiltepec,
+20,922,Juquila,
+20,923,Sola de Vega,
+20,924,Ejutla,
+20,925,Ocotl n,
+20,926,Miahuatl n,
+20,927,Yautepec,
+20,928,Tehuantepec,
+20,929,Juchit n,
+20,930,Pochutla,

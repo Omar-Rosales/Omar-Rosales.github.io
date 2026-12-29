@@ -1,293 +1,384 @@
 
-==================== CONAPO: where the files are ====================
-datos.gob.mx API: HTTP 403 0
-https://www.datos.gob.mx/dataset/proyecciones-de-poblacion | HTTP 403 0 | links: 0
-   title: None
-https://www.gob.mx/conapo/documentos/reconstruccion-y-proyecciones-de-la-poblacion-de-los-municipios-de-mexico-1990-2040 | 200 text/html; charset=utf-8 68714 68714 | links: 2
-   title: Reconstrucción y proyecciones de la población de los municipios de México 1990-2040 | Consejo Nacional de Población | Go
-   https://conapo.segob.gob.mx/work/models/CONAPO/pry23/proypob_metod_municipios.pdf
-   https://conapo.segob.gob.mx/work/models/CONAPO/pry23/proypob_resultados_municipios.pdf
-https://www.gob.mx/conapo/documentos/bases-de-datos-de-la-conciliacion-demografica-1950-a-2019-y-proyecciones-de-la-poblacion-de-mexico-2020-a-2070 | 200 text/html; charset=utf-8 62965 62965 | links: 1
-   title: Bases de datos de la Conciliación Demográfica 1950 a 2019 y  Proyecciones de la población de México 2020 a 2070 | Consej
-   https://conapo.segob.gob.mx/work/models/CONAPO/pry23/DB/ConDem50a19_ProyPob20a70.zip
-https://www.gob.mx/conapo/acciones-y-programas/conciliacion-demografica-de-1950-a-2019-y-proyecciones-de-la-poblacion-de-mexico-y-de-las-entidades-federativas-2020-a-2070 | 200 text/html; charset=utf-8 58447 58447 | links: 0
-   title: Conciliación Demográfica de 1950 a 2019 y Proyecciones de la población  de México y de las entidades federativas 2020 a 
-https://www.gob.mx/conapo/articulos/reconstruccion-y-proyecciones-de-la-poblacion-de-los-municipios-de-mexico-1990-2040 | HTTP 404 0 | links: 0
-   title: None
-
 ==================== CONAPO: the population by municipality ====================
-1 files to look at
+https://repodatos.atdt.gob.mx/api_update/conapo/proyecciones-de-poblacion/pobproy_quinq1.csv | HTTP 403 0 b''
 
- https://conapo.segob.gob.mx/work/models/CONAPO/pry23/DB/ConDem50a19_ProyPob20a70.zip | 200 application/zip 80454093 80454093
-  in the zip: [('ConDem50a19_ProyPob20a70/', 0), ('ConDem50a19_ProyPob20a70/0_Pob_Inicio_1950_2070.xlsx', 27281684), ('ConDem50a19_ProyPob20a70/0_Pob_Mitad_1950_2070.xlsx', 27018371), ('ConDem50a19_ProyPob20a70/1_Defunciones_1950_2070.xlsx', 26164751), ('ConDem50a19_ProyPob20a70/2_mig_inter_quinquen_proyecciones.xlsx', 1019339), ('ConDem50a19_ProyPob20a70/3_mig_interest_quinquenal_proyecciones.xlsx', 1020147), ('ConDem50a19_ProyPob20a70/4_Tasas_Especificas_Fecundidad_proyecciones.xlsx', 1192376), ('ConDem50a19_ProyPob20a70/5_Indicadores_demográficos_proyecciones.xlsx', 2220708), ('ConDem50a19_ProyPob20a70/6_Esperanza_Vida_Nacer_1950_2070.xlsx', 399309)]
-
-==================== INSP: notes on the death files of 1990 to 2024 (municipalities that changed) ====================
-200 application/octet-stream 269521 269521 b'%PDF-1.4'
-66 pages, 100544 characters
+==================== CONAPO: the population by state ====================
+https://repodatos.atdt.gob.mx/CONAPO/proyecciones/00_Pob_Mitad_1950_2070.csv | HTTP 403 0 b''
 
 ==================== INEGI: the registered deaths, year by year ====================
-2025 NOT FOUND in any of the ways
 
-2024: way 9 https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2024/defunciones_base_datos_2024_dbf.zip | 200 application/x-zip-compressed 28238311 | 28,238,311 bytes | 13 files | main DEFUN24.dbf 135,248,282
-      CAPGPO.dbf 64662
-      CATEMLDE24.dbf 3391336
-      CATMINDE.dbf 2609005
-      COD_ADICIO.dbf 355705
-      DEFUN24.dbf 135248282
-      GPOLIMEX.dbf 9183
-      LENGUAS.dbf 3456
-      LISTA1.dbf 26672
-      LISTAMEX.dbf 65508
-      OCUPACIONES.dbf 7907
-      PAISES.dbf 16610
-      PARENTESCO.dbf 6248
-      Descripcion_BD_Defunciones_2024.pdf 2089447
-2024: 819,672 deaths, 95,108 from cancer, 66,099 rows kept, 2,500 places of residence, lag {'same': 92945, 'one': 1798, 'more': 363, 'other': 2}
-2023: 799,869 deaths, 91,562 from cancer, 64,209 rows kept, 2,501 places of residence, lag {'same': 89594, 'one': 1638, 'more': 329, 'other': 1}
-2022: 847,716 deaths, 89,574 from cancer, 63,087 rows kept, 2,509 places of residence, lag {'same': 87473, 'one': 1749, 'more': 349, 'other': 3}
-2021: 1,122,249 deaths, 90,123 from cancer, 63,547 rows kept, 2,504 places of residence, lag {'same': 87979, 'one': 1874, 'more': 268, 'other': 2}
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones_base_datos_2025_dbf.zip | 200 application/x-zip-compressed 27200911 | 27,200,911 bytes
+      CATMINDE.dbf 1,046,348
+      COD_ADICIO.dbf 355,705
+      DEFUN25.dbf 130,713,257
+      Descripcion_BD_Defunciones_2025.pdf 1,509,439
+      GPOLIMEX.dbf 9,183
+      LENGUAS.dbf 3,456
+      LISTA1.dbf 26,672
+      LISTAMEX.dbf 65,508
+      OCUPACIONES.dbf 7,907
+      PAISES.dbf 16,610
+      PARENTESCO.dbf 6,248
+      CAPGPO.dbf 66,880
+      CATEMLDE25.dbf 3,443,578
+2025: DEFUN25.dbf | 792,187 deaths, 95,362 from cancer, 66,341 rows kept, 2,506 places of residence, lag {'same': 93390, 'one': 1668, 'more': 304, 'other': 0}, registered in {'2025': 792187}
+   list of places: CATEMLDE25.dbf (28936, 5) ['cvegeo', 'cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+      cvegeo cve_ent cve_mun cve_loc         nom_loc
+0  010000000      01     000    0000  Aguascalientes
+1  010010000      01     001    0000  Aguascalientes
+2  010010001      01     001    0001  Aguascalientes
+3  010010106      01     001    0106        Arellano
+   municipalities named: 2576 | states: 35
 
-2020: way 9 https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2020/defunciones_base_datos_2020_dbf.zip | 200 application/x-zip-compressed 32344612 | 32,344,612 bytes | 10 files | main defun20.dbf 142,365,254
-      GPOLIMEX.dbf 7591
-      LISTA1.dbf 16114
-      LISTAMEX.dbf 64470
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2024/defunciones_base_datos_2024_dbf.zip | 200 application/x-zip-compressed 28238311 | 28,238,311 bytes
+      CAPGPO.dbf 64,662
+      CATEMLDE24.dbf 3,391,336
+      CATMINDE.dbf 2,609,005
+      COD_ADICIO.dbf 355,705
+      DEFUN24.dbf 135,248,282
+      GPOLIMEX.dbf 9,183
+      LENGUAS.dbf 3,456
+      LISTA1.dbf 26,672
+      LISTAMEX.dbf 65,508
+      OCUPACIONES.dbf 7,907
+      PAISES.dbf 16,610
+      PARENTESCO.dbf 6,248
+      Descripcion_BD_Defunciones_2024.pdf 2,089,447
+2024: DEFUN24.dbf | 819,672 deaths, 95,108 from cancer, 66,099 rows kept, 2,500 places of residence, lag {'same': 92945, 'one': 1798, 'more': 363, 'other': 2}, registered in {'2024': 819672}
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2023/defunciones_base_datos_2023_dbf.zip | 200 application/x-zip-compressed 28755241 | 28,755,241 bytes
+      CAPGPO.dbf 63,879
+      CATEMLDE23.dbf 3,111,292
+      CATMINDE.dbf 1,029,848
+      COD_ADICIO.DBF 213,998
+      DEFUN23.dbf 131,980,787
+      Descripcion_BD_Defunciones_2023.pdf 1,554,184
+      GPOLIMEX.dbf 9,183
+      LENGUAS.dbf 3,456
+      LISTA1.dbf 16,422
+      LISTAMEX.dbf 65,508
+      OCUPACIONES.dbf 7,907
+      PAISES.dbf 16,610
+      PARENTESCO.dbf 6,248
+2023: DEFUN23.dbf | 799,869 deaths, 91,562 from cancer, 64,209 rows kept, 2,501 places of residence, lag {'same': 89594, 'one': 1638, 'more': 329, 'other': 1}, registered in {'2023': 799869}
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2022/defunciones_base_datos_2022_dbf.zip | 200 application/x-zip-compressed 25864505 | 25,864,505 bytes
+      CAPGPO.dbf 64,662
+      CATEMLDE22.dbf 3,275,962
+      CATMINDE.dbf 1,027,848
+      COD_ADICIO.dbf 209,967
+      DEFUN22.dbf 139,027,793
+      Descripcion_BD_Defunciones_2022.pdf 1,558,606
+      GPOLIMEX.dbf 7,591
+      LENGUAS.dbf 3,456
+      LISTA1.DBF 16,422
+      LISTAMEX.dbf 65,508
+      nota_base_datos_defunciones_registradas_2022.txt 830
+      OCUPACIONES.dbf 7,907
+      PAISES.dbf 16,610
+      PARENTESCO.dbf 3,279
+2022: DEFUN22.dbf | 847,716 deaths, 89,574 from cancer, 63,087 rows kept, 2,509 places of residence, lag {'same': 87473, 'one': 1749, 'more': 349, 'other': 3}, registered in {'2022': 847716}
+   note in the file: Nota: 
+El 10 de noviembre de 2023, para identificar la Condición de violencia familiar en la base de datos de la edición 2022 de las estadísticas de defunciones registradas, se deben considerar los registros que tengan en el campo Causa de defunción (CAUSA_DEF) el rango de X850-Y099, así como el Parentesco del presunto agresor (PAR_AGRE). El campo PAR_AGRE permite identificar la condición de violencia familiar en las defunciones por presunto homicidio; los códigos del 01 al 26 y del 37 al 52 corresponden a Sí hubo violencia familiar; los códigos del 27 al 36 y del 53 al 71 a No hubo violencia familiar; y los códigos 72 y 99 a condición de violencia familiar No especificada.
+
+El 12 de abril de 2024, se reemplazó la base de datos, debido a que se eliminó el campo id_inegi, que carecía de información estadística.
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2021/defunciones_base_datos_2021_dbf.zip | 200 application/x-zip-compressed 31035888 | 31,035,888 bytes
+      CAPGPO.dbf 64,662
+      CATEMLDE21.DBF 3,950,922
+      CATMINDE.DBF 997,348
+      defun21.dbf 147,016,540
+      Descripcion_BD_Defunciones_2021.pdf 1,698,631
+      GPOLIMEX.dbf 7,591
+      LISTA1.dbf 16,113
+      LISTAMEX.dbf 65,508
+      PARENTESCO.dbf 3,279
+2021: defun21.dbf | 1,122,249 deaths, 90,123 from cancer, 63,547 rows kept, 2,504 places of residence, lag {'same': 87979, 'one': 1874, 'more': 268, 'other': 2}, registered in {'2021': 1122249}
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2020/defunciones_base_datos_2020_dbf.zip | 200 application/x-zip-compressed 32344612 | 32,344,612 bytes
+      GPOLIMEX.dbf 7,591
+      LISTA1.dbf 16,114
+      LISTAMEX.dbf 64,470
       nota_bases_datos_defunciones_registradas_2020.txt 834
-      PARENTESCO.dbf 3279
-      CAPGPO.dbf 64662
-      CATEMLDE20.dbf 3677442
-      CATMINDE.DBF 999529
-      defun20.dbf 142365254
-      Descripcion_BD_Defunciones_2020.pdf 2032742
-2020: 1,086,743 deaths, 90,603 from cancer, 63,789 rows kept, 2,497 places of residence, lag {'same': 88954, 'one': 1488, 'more': 161, 'other': 0}
+      PARENTESCO.dbf 3,279
+      CAPGPO.dbf 64,662
+      CATEMLDE20.dbf 3,677,442
+      CATMINDE.DBF 999,529
+      defun20.dbf 142,365,254
+      Descripcion_BD_Defunciones_2020.pdf 2,032,742
+   note in the file: El 24 de febrero de 2022, se reemplazó el archivo de Base de datos debido a que la Dirección General de Información en Salud, de la Secretaría de Salud, como resultado de las aportaciones de otras instituciones del sector salud, rectificó 5 registros como muertes maternas. Así mismo, se reclasificaron 14 registros vinculados a COVID-19, de código U09.9 a U07.1, en consecuencia, se ajustaron las variables Defunciones maternas totales (maternas) y Causa de la defunción (causa_def), los catálogos CATEMLDE20 y CATMINDE, así como el Descriptor de la base de datos.
 
-2019: way 0 https://www.inegi.org.mx/contenidos/programas/mortalidad/datosabiertos/defunciones/2019/conjunto_de_datos_defunciones_registradas_2019_csv.zip | 200 application/x-zip-compressed 27968923 | 27,968,923 bytes | 41 files | main conjunto_de_datos/conjunto_de_datos_defunciones_registradas_2019.CSV 167,662,822
-      catalogos/año.csv 2133
-      catalogos/area_urbana_rural.csv 51
-      catalogos/asistencia_medica.csv 84
-      catalogos/capitulo_grupo.CSV 16663
-      catalogos/causa_defuncion.csv 263465
-      catalogos/certificante.csv 147
-      catalogos/complicaron_embarazo.csv 106
-      catalogos/condicion_actividad.csv 73
-      catalogos/condicion_embarazo.csv 261
-      catalogos/decatcausa.CSV 276401
-      catalogos/derechohabiencia.csv 133
-      catalogos/dia.csv 593
-      catalogos/edad.csv 7284
-      catalogos/edad_agrupada.csv 614
-      catalogos/entidad_municipio_localidad_2019.CSV 1233673
-      catalogos/escolaridad.csv 303
-      catalogos/estado_civil.csv 159
-      catalogos/grupo_lista_mexicana.csv 3376
-      catalogos/hora.csv 439
-      catalogos/lengua_indigena.csv 73
-      catalogos/lista_mexicana.csv 18997
-      catalogos/lista1.CSV 4442
-      catalogos/lugar_ocurrencia.csv 311
-      catalogos/mes.csv 161
-      catalogos/minuto.csv 1479
-      catalogos/nacionalidad.csv 58
-      catalogos/necropsia.csv 45
-      catalogos/ocupacion.csv 631
-      catalogos/ocurrio_trabajo.csv 100
-      catalogos/parentesco_agresor.csv 2940
-      catalogos/presunta_defuncion_violenta.csv 132
-      catalogos/razon_materna.csv 54
-      catalogos/relacion_con_embarazo.csv 117
-      catalogos/sexo.csv 51
-      catalogos/sitio_ocurrencia.csv 257
-      catalogos/tamaño_localidad.csv 549
-      catalogos/violencia_familiar.csv 125
-      conjunto_de_datos/conjunto_de_datos_defunciones_registradas_2019.CSV 167662822
-      diccionario_de_datos/diccionario_datos_defunciones_registradas_2019.csv 7883
-      metadatos/metadatos_defunciones_registradas_2019.txt 1999
-      modelo_entidad_relacion/modelo_er_defunciones_registradas_2019.jpg 90572
-2019: 747,784 deaths, 88,683 from cancer, 63,059 rows kept, 2,495 places of residence, lag {'same': 86791, 'one': 1658, 'more': 232, 'other': 2}
-   list: catalogos/capitulo_grupo.CSV 16663 | CAP,GPO,DESCRIP ## 1,,Ciertas enfermedades infecciosas y parasitarias ## 1,1,Enfermedades infecciosas intestinales (A00-A09) ## 1,2,Tuberculosis  (A15-A19) ## 1,3,Ciertas zoonosis bacterianas (A20-A28) ## 1,4,Otras enfermedades bacterianas (A30-A49) ... 20,34,Secuelas de causas externas de morbilidad y de mortalidad (Y85-Y89) ## 20,35,Factores suplementarios relacionados con causas de morbilidad y de mortalidad clasificadas  en otra parte (Y90-Y98) ## 22,1,AsignaciÃ³n provisionaria de nuevas afecciones de etiologÃ­a incierta o de uso emergente (U00-U49)
-   list: catalogos/edad.csv 7284 | CVE,DESCRIP ## 1001,Una hora                        ## 1002,Dos horas                       ## 1003,Tres horas                      ## 1004,Cuatro horas                    ## 1005,Cinco horas                     ... 4119,Ciento diecinueve aÃ±os          ## 4120,Ciento veinte aÃ±os              ## 4998,AÃ±os no especificados   
-   list: catalogos/edad_agrupada.csv 614 | CVE,DESCRIP ## 1,Menores de un aÃ±o ## 2,De un aÃ±o ## 3,De 2 aÃ±os ## 4,De 3 aÃ±os ## 5,De 4 aÃ±os ... 28,De 115 a 119 aÃ±os ## 29,De 120 aÃ±os ## 30,No  especificada
-   list of places: catalogos/entidad_municipio_localidad_2019.CSV (27967, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+El 28 de septiembre de 2022, se reemplazó el archivo de Base de datos, debido a que la Dirección General de Epidemiología, de la Secretaría de Salud, rectificó la fecha de defunción de un registro, en consecuencia, se ajustó la variable Mes de registro (Mes_regis).
+2020: defun20.dbf | 1,086,743 deaths, 90,603 from cancer, 63,789 rows kept, 2,497 places of residence, lag {'same': 88954, 'one': 1488, 'more': 161, 'other': 0}, registered in {'2020': 1086743}
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2015_2019_dbf.zip | 200 application/x-zip-compressed 116617815 | 116,617,815 bytes
+      defunciones_base_datos_2015/CAPGPO.dbf 64,403
+      defunciones_base_datos_2015/CATEMLDE15.dbf 3,406,002
+      defunciones_base_datos_2015/CATMINDE.DBF 2,665,848
+      defunciones_base_datos_2015/DEFUN15.DBF 85,897,049
+      defunciones_base_datos_2015/Descripcion BD_Defunciones 2015_LOC_.pdf 2,513,755
+      defunciones_base_datos_2015/GPOLIMEX.DBF 7,591
+      defunciones_base_datos_2015/LISTA1.DBF 15,960
+      defunciones_base_datos_2015/LISTAMEX.DBF 64,315
+      defunciones_base_datos_2015/PARENTESCO.dbf 3,279
+      defunciones_base_datos_2016/CAPGPO.dbf 64,662
+      defunciones_base_datos_2016/CATEMLDE16.dbf 3,346,842
+      defunciones_base_datos_2016/CATMINDE.dbf 2,666,098
+      defunciones_base_datos_2016/DEFUN16.dbf 89,837,267
+      defunciones_base_datos_2016/Descripcion BD_Defunciones 2016(LOC).pdf 1,732,328
+      defunciones_base_datos_2016/GPOLIMEX.dbf 7,591
+      defunciones_base_datos_2016/LISTA1.dbf 16,114
+      defunciones_base_datos_2016/LISTAMEX.dbf 64,470
+      defunciones_base_datos_2016/nota_bases_datos_edr_2016.txt 196
+      defunciones_base_datos_2016/PARENTESCO.dbf 3,279
+      defunciones_base_datos_2017/CAPGPO.dbf 64,662
+      defunciones_base_datos_2017/CATEMLDE17.dbf 3,471,282
+      defunciones_base_datos_2017/CATMINDE.dbf 2,665,848
+      defunciones_base_datos_2017/DEFUN17.dbf 92,101,078
+      defunciones_base_datos_2017/Descripcion BD_Defunciones 2017(LOC).pdf 2,315,427
+      defunciones_base_datos_2017/GPOLIMEX.dbf 7,591
+      defunciones_base_datos_2017/LISTA1.dbf 16,114
+      defunciones_base_datos_2017/LISTAMEX.dbf 64,470
+      defunciones_base_datos_2017/PARENTESCO.dbf 3,279
+      defunciones_base_datos_2018/CAPGPO.dbf 64,662
+      defunciones_base_datos_2018/CATEMLDE18.dbf 3,190,722
+      defunciones_base_datos_2018/CATMINDE.DBF 753,147
+      defunciones_base_datos_2018/DEFUN18.DBF 94,663,962
+      defunciones_base_datos_2018/Descripcion BD_Defunciones 2018.pdf 1,646,281
+      defunciones_base_datos_2018/GPOLIMEX.dbf 7,591
+      defunciones_base_datos_2018/LISTA1.dbf 16,114
+      defunciones_base_datos_2018/LISTAMEX.dbf 64,470
+      defunciones_base_datos_2018/PARENTESCO.dbf 3,279
+      defunciones_base_datos_2019/CAPGPO.dbf 64,662
+      defunciones_base_datos_2019/CATEMLDE19.dbf 3,356,202
+      defunciones_base_datos_2019/CATMINDE.DBF 1,004,348
+      defunciones_base_datos_2019/DEFUN19.DBF 97,961,625
+      defunciones_base_datos_2019/Descripcion BD_Defunciones 2019.pdf 1,682,044
+      defunciones_base_datos_2019/GPOLIMEX.dbf 7,591
+      defunciones_base_datos_2019/LISTA1.dbf 16,114
+      defunciones_base_datos_2019/LISTAMEX.dbf 64,470
+      defunciones_base_datos_2019/nota_bases_datos_edr_2019.txt 196
+      defunciones_base_datos_2019/PARENTESCO.dbf 3,279
+2015: defunciones_base_datos_2015/DEFUN15.DBF | 655,688 deaths, 79,514 from cancer, 57,608 rows kept, 2,490 places of residence, lag {'same': 78009, 'one': 1287, 'more': 218, 'other': 0}, registered in {'2015': 655688}
+2016: defunciones_base_datos_2016/DEFUN16.dbf | 685,766 deaths, 82,502 from cancer, 59,157 rows kept, 2,489 places of residence, lag {'same': 80954, 'one': 1304, 'more': 244, 'other': 0}, registered in {'2016': 685766}
+   note in the file: El 26 de junio de 2024 se reemplazó el catálogo Causas de la defunción (CATMINDE.dbf), debido a que se agregaron descripciones de códigos de causa básica de muerte presentes en la Base de datos.
+   2017: the open-data csv of the first look and this dBase file give the same table (60,093 and 60,093 rows, 84,142 and 84,142 deaths)
+2017: defunciones_base_datos_2017/DEFUN17.dbf | 703,047 deaths, 84,142 from cancer, 60,093 rows kept, 2,490 places of residence, lag {'same': 82492, 'one': 1416, 'more': 234, 'other': 0}, registered in {'2017': 703047}
+   2018: the open-data csv of the first look and this dBase file give the same table (60,975 and 60,975 rows, 85,754 and 85,754 deaths)
+2018: defunciones_base_datos_2018/DEFUN18.DBF | 722,611 deaths, 85,754 from cancer, 60,975 rows kept, 2,494 places of residence, lag {'same': 84066, 'one': 1468, 'more': 218, 'other': 2}, registered in {'2018': 722611}
+   2019: the open-data csv of the first look and this dBase file give the same table (63,059 and 63,059 rows, 88,683 and 88,683 deaths)
+2019: defunciones_base_datos_2019/DEFUN19.DBF | 747,784 deaths, 88,683 from cancer, 63,059 rows kept, 2,495 places of residence, lag {'same': 86791, 'one': 1658, 'more': 232, 'other': 2}, registered in {'2019': 747784}
+   note in the file: El 26 de junio de 2024 se reemplazó el catálogo Causas de la defunción (CATMINDE.dbf), debido a que se agregaron descripciones de códigos de causa básica de muerte presentes en la Base de datos.
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2010_2014_dbf.zip | 200 application/x-zip-compressed 94456752 | 94,456,752 bytes
+      defunciones_base_datos_2010_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2010_dbf/CATEMLDE10.dbf 3,152,202
+      defunciones_base_datos_2010_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2010_dbf/DEFUN10.dbf 71,043,889
+      defunciones_base_datos_2010_dbf/descripcion_bd_defunciones_2010.pdf 1,946,070
+      defunciones_base_datos_2010_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2010_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2010_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2011_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2011_dbf/CATEMLDE11.dbf 3,175,122
+      defunciones_base_datos_2011_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2011_dbf/DEFUN11.dbf 70,884,889
+      defunciones_base_datos_2011_dbf/descripcion_bd_defunciones_2011.pdf 1,592,404
+      defunciones_base_datos_2011_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2011_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2011_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2012_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2012_dbf/CATEMLDE12.dbf 3,190,242
+      defunciones_base_datos_2012_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2012_dbf/DEFUN12.dbf 78,307,909
+      defunciones_base_datos_2012_dbf/descripcion_bd_defunciones_2012.pdf 1,863,069
+      defunciones_base_datos_2012_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2012_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2012_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2012_dbf/PARENTESCO.dbf 3,279
+      defunciones_base_datos_2013_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2013_dbf/CATEMLDE13.DBF 6,732,042
+      defunciones_base_datos_2013_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2013_dbf/DEFUN13.DBF 81,693,390
+      defunciones_base_datos_2013_dbf/descripcion_bd_defunciones_2013.pdf 1,647,617
+      defunciones_base_datos_2013_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2013_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2013_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2013_dbf/PARENTESCO.dbf 3,279
+      defunciones_base_datos_2014_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2014_dbf/CATEMLDE14.dbf 3,296,562
+      defunciones_base_datos_2014_dbf/CATMINDE.dbf 2,750,159
+      defunciones_base_datos_2014_dbf/DEFUN14.dbf 83,008,892
+      defunciones_base_datos_2014_dbf/descripcion_bd_defunciones_2014.pdf 2,563,230
+      defunciones_base_datos_2014_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2014_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2014_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2014_dbf/nota_bases_datos_edr_2014.txt 196
+      defunciones_base_datos_2014_dbf/PARENTESCO.dbf 3,279
+   list of places: defunciones_base_datos_2010_dbf/CATEMLDE10.dbf (26267, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
   cve_ent cve_mun cve_loc         nom_loc
-0    01\t   000\t  0000\t  Aguascalientes
-1    01\t   001\t  0000\t  Aguascalientes
-2    01\t   001\t  0001\t  Aguascalientes
-   list: catalogos/grupo_lista_mexicana.csv 3376 | CVE,DESCRIP ## 1,Enfermedades infecciosas intestinales ## 2,Tuberculosis ## 3,Otras enfermedades bacterianas ## 4,Infecciones con modo de transmisiÃ³n predominantemente sexual ## 5,Otras enfermedades infecciosas y parasitarias y efectos tardÃ­os de las enfermedades infecciosas y parasitarias ... E57,"Drogas, medicamentos y sustancias biolÃ³gicas causantes de efectos adversos en su uso terapÃ©utico" ## E58,"Contratiempos durante la atenciÃ³n medica, reacciones anormales y complicaciones ulteriores" ## E59,"Secuelas de lesiones autoinfligidas, agresiones y eventos de intenciÃ³n no determinada, de atenciÃ³n medica y quirÃºrgica y de"
-   list: catalogos/lista_mexicana.csv 18997 | CVE,DESCRIP ## 1,Enfermedades infecciosas intestinales ## 01A,CÃ³lera ## 01B,Fiebre tifoidea ## 01C,Fiebre paratifoidea ## 01D,Shigelosis ... 57,"Drogas, medicamentos y sustancias biolÃ³gicas causantes de efectos adversos en su uso terapÃ©utico" ## 58,"Contratiempos durante la atenciÃ³n mÃ©dica, reacciones anormales y complicaciones ulteriores" ## 59,"Secuelas de lesiones autoinfligidas, agresiones y eventos de intenciÃ³n no determinada, de atenciÃ³n mÃ©dica y quirÃºrgica y de otras causas externas"
-   list: catalogos/sexo.csv 51 | CVE,DESCRIP ## 1,Hombre ## 2,Mujer ## 9,No especificado ... 1,Hombre ## 2,Mujer ## 9,No especificado
-   dictionary: Entidad de residencia habitual del (la) fallecido (a),2,C,ent_resid,entidad_municipio_localidad_2019,"01..35,99                                                               "
-   dictionary: Municipio o alcaldÃ­a de residencia habitual del (la) fallecido (a),3,C,mun_resid,entidad_municipio_localidad_2019,"001..570,999                                                            "
-   dictionary: TamaÃ±o de localidad de residencia habitual del (la) fallecido (a),2,N,tloc_resid,tamaÃ±o_localidad,"01..17,99                                                                "
-   dictionary: Localidad de residencia habitual del (la) fallecido (a),4,C,loc_resid,entidad_municipio_localidad_2019,"0001..6999,777,9999                                                       "
-   dictionary: Causa de la defunciÃ³n (lista detallada),4,C,causa_def,decatcausa,"A010..Y883, Y899                                                                   "
-   dictionary: Causa de la defunciÃ³n (lista mexicana),3,C,lista_mex,lista_mexicana,01..59
-   dictionary: Sexo del (la) fallecido (a),1,N,sexo,sexo,"1,2,9                                                                   "
-   dictionary: Edad del (la) fallecido (a),4,N,edad,edad,"1001..1023,1097,1098,2001..2029,2098,3001..3011,3098,4001..4120,4998   "
-   dictionary: AÃ±o de ocurrencia,4,N,anio_ocur,aÃ±o," AÃ±o de estadÃ­stica menos 1, AÃ±o de estadÃ­stica"
-   dictionary: AÃ±o de registro,4,N,anio_regis,aÃ±o,AÃ±o estadÃ­stica                                                           
-   dictionary: AÃ±o de nacimiento del (la) fallecido (a),4,N,anio_nacim,aÃ±o," AÃ±o de estadÃ­stica menos 1, AÃ±o de estadÃ­stica"
-   dictionary: Lista de tabulaciÃ³n 1 para mortalidad de la CIE,3,C,lista1,lista1,"001..103,902"
-   dictionary: Lista mexicana de enfermedades (grupo),3,C,gr_lismex,grupo_lista_mexicana,"01..48,E49..E59"
-   dictionary: Edad (agrupada) del (la) fallecido (a),2,C,edad_agru,edad_agrupada,"01..30	"
-   dictionary: AÃ±o de certificaciÃ³n,4,N,anio_cert,aÃ±o,"AÃ±o de estadÃ­stica menos 1, AÃ±o de estadÃ­stica                                              "
-   dictionary: Defunciones maternas totales,4,C,maternas,causa_defuncion,"A34X,F53,M830, causas que comienzan con O,B20..B24 y complicaron =1,C58X,D392,E230"
-2018: 722,611 deaths, 85,754 from cancer, 60,975 rows kept, 2,494 places of residence, lag {'same': 84066, 'one': 1468, 'more': 218, 'other': 2}
+0      01     000    0000  Aguascalientes
+1      01     001    0000  Aguascalientes
+2      01     001    0001  Aguascalientes
+3      01     001    0106        Arellano
+   municipalities named: 2553 | states: 35
+2010: defunciones_base_datos_2010_dbf/DEFUN10.dbf | 592,018 deaths, 70,240 from cancer, 52,659 rows kept, 2,485 places of residence, lag {'same': 69073, 'one': 960, 'more': 207, 'other': 0}, registered in {'2010': 592018}
+2011: defunciones_base_datos_2011_dbf/DEFUN11.dbf | 590,693 deaths, 71,350 from cancer, 53,311 rows kept, 2,489 places of residence, lag {'same': 70032, 'one': 1074, 'more': 244, 'other': 0}, registered in {'2011': 590693}
+2012: defunciones_base_datos_2012_dbf/DEFUN12.dbf | 602,354 deaths, 73,240 from cancer, 54,505 rows kept, 2,489 places of residence, lag {'same': 71834, 'one': 1140, 'more': 265, 'other': 1}, registered in {'2012': 602354}
+2013: defunciones_base_datos_2013_dbf/DEFUN13.DBF | 623,599 deaths, 75,240 from cancer, 55,739 rows kept, 2,489 places of residence, lag {'same': 73716, 'one': 1312, 'more': 212, 'other': 0}, registered in {'2013': 623599}
+2014: defunciones_base_datos_2014_dbf/DEFUN14.dbf | 633,641 deaths, 77,091 from cancer, 56,046 rows kept, 2,489 places of residence, lag {'same': 75653, 'one': 1248, 'more': 190, 'other': 0}, registered in {'2014': 633641}
+   note in the file: El 26 de junio de 2024 se reemplazó el catálogo Causas de la defunción (CATMINDE.dbf), debido a que se agregaron descripciones de códigos de causa básica de muerte presentes en la Base de datos.
 
-2017: way 2 https://www.inegi.org.mx/contenidos/programas/mortalidad/datosabiertos/defunciones/2017/conjunto_de_datos_defunciones_generales_2017_csv.zip | 200 application/x-zip-compressed 21165875 | 21,165,875 bytes | 48 files | main conjunto_de_datos/conjunto_de_datos_defunciones_generales_2017.CSV 157,609,661
-      catalogos/ 0
-      catalogos/deasismed.csv 84
-      catalogos/deaño.csv 1928
-      catalogos/decapgpo.csv 16503
-      catalogos/decapitulo.csv 1056
-      catalogos/decatcausa.csv 739118
-      catalogos/decateml.csv 1217915
-      catalogos/decertif.csv 147
-      catalogos/decomplicaemba.csv 105
-      catalogos/decondact.csv 72
-      catalogos/decondemba.csv 261
-      catalogos/dederech.csv 155
-      catalogos/dedias.csv 594
-      catalogos/deedad.csv 7322
-      catalogos/deedadagrup.csv 619
-      catalogos/deedocony.csv 152
-      catalogos/deesco.csv 303
-      catalogos/degpolisme.csv 3380
-      catalogos/dehoradef.csv 439
-      catalogos/delengindi.csv 72
-      catalogos/delista1.csv 4380
-      catalogos/delistamex.csv 18997
-      catalogos/demeses.csv 165
-      catalogos/demindef.csv 1490
-      catalogos/denacion.csv 71
-      catalogos/denecrop.csv 44
-      catalogos/deocupa.csv 655
-      catalogos/deocutrab.csv 108
-      catalogos/deparenagresor.csv 2940
-      catalogos/depresunto.csv 157
-      catalogos/derazonm.csv 48
-      catalogos/derelemba.csv 117
-      catalogos/desexo.csv 59
-      catalogos/desitiodefun.csv 262
-      catalogos/desitiolesion.csv 321
-      catalogos/detamloc.csv 393
-      catalogos/deurbrur.csv 51
-      catalogos/deviofam.csv 181
-      conjunto_de_datos/ 0
-      conjunto_de_datos/conjunto_de_datos_defunciones_generales_2017.CSV 157609661
-      diccionario_de_datos/ 0
-      diccionario_de_datos/diccionario_datos_defunciones_generales_2017.csv 6833
-      indice_tablas_defunciones_generales_2017.csv 179
-      metadatos/ 0
-      metadatos/metadatos_defunciones_generales_2017.txt 1821
-      modelo_entidad_relacion/ 0
-      modelo_entidad_relacion/modelo_er_defunciones_generales_2017.jpg 39854
-      modelo_entidad_relacion/Thumbs.db 29184
-2017: 703,047 deaths, 84,142 from cancer, 60,093 rows kept, 2,490 places of residence, lag {'same': 82492, 'one': 1416, 'more': 234, 'other': 0}
-   list: catalogos/decapitulo.csv 1056 | CVE,DESCRIP ## 1,Ciertas enfermedades infecciosas y parasitarias ## 2,Tumores (neoplasias) ## 3,"Enfermedades de la sangre y de los Ã³rganos hematopoyÃ©ticos, y ciertos trastornos que afectan el mecanismo de la inmunidad" ## 4,"Enfermedades endocrinas, nutricionales y metabÃ³licas" ## 5,Trastornos mentales y del comportamiento ... 17,"Malformaciones  congÃ©nitas, deformidades y anomalÃ­as cromosÃ³micas" ## 18,"SÃ­ntomas, signos y hallazgos anormales clÃ­nicos y de laboratorio, no clasificados en otra parte" ## 20,Causas externas de morbilidad y de mortalidad
-   list: catalogos/deedad.csv 7322 | CVE,DESCRIP ## 1001,Una hora                        ## 1002,Dos horas                       ## 1003,Tres horas                      ## 1004,Cuatro horas                    ## 1005,Cinco horas                     ... 4119,Ciento diecinueve aÃ±os          ## 4120,Ciento veinte aÃ±os              ## 4998,Edad en aÃ±os no especificada   
-   list: catalogos/deedadagrup.csv 619 | CVE,DESCRIP ## 1,Menores de un aÃ±o ## 2,De un aÃ±o ## 3,De 2 aÃ±os ## 4,De 3 aÃ±os ## 5,De 4 aÃ±os ... 28,De 115 a 119 aÃ±os ## 29,De 120 aÃ±os ## 30,Edad no  especificada
-   list: catalogos/desexo.csv 59 | CVE,DESCRIP ## 1,Hombres ## 2,Mujeres ## 9,Sexo no especificado ... 1,Hombres ## 2,Mujeres ## 9,Sexo no especificado
-   dictionary: Entidad Residencia,2,N,ent_resid,decateml,"01-35, 99                                                               "
-   dictionary: Municipio Residencia,3,N,mun_resid,decateml,"001-570, 999                                                            "
-   dictionary: TamaÃ±o Localidad Residencia,2,N,tloc_resid,detamloc,"01-17,99                                                                "
-   dictionary: Clave Localidad de Residencia,4,N,loc_resid,decateml,"0001 - 6999, 9999                                                       "
-   dictionary: Causa DefunciÃ³n (Lista Detallada),4,A,causa_def,decatcausa,                                                                          
-   dictionary: Causa DefunciÃ³n (Lista Mexicana),3,A,lista_mex,delistamex,                                                                          
-   dictionary: Sexo,1,N,sexo,desexo,"1-2,9                                                                   "
-   dictionary: Edad,4,N,edad,deedad,"1001-1023, 1097,1098, 2001-2029,2098, 3001-3011,3098, 4001-4120, 4998   "
-   dictionary: AÃ±o DefunciÃ³n,4,N,anio_ocur,deaÃ±o,"1900-AÃ±o estadÃ­stica, 9999                                              "
-   dictionary: AÃ±o Registro,4,N,anio_regis,deaÃ±o,AÃ±o estadÃ­stica                                                           
-   dictionary: AÃ±o Nacimiento,4,N,anio_nacim,deaÃ±o,"1900-AÃ±o estadÃ­stica, 9999                                              "
-   dictionary: Lista1,3,A,lista1,delista1,                                                                          
-   dictionary: Grupos lista mexicana,3,A,gr_lismex,degpolisme,                                                                          
-   dictionary: Edad agrupada,2,C,edad_agru,deedadagrup,"01-30	"
-   dictionary: AÃ±o de CertificaciÃ³n,4,N,anio_cert,deaÃ±o,"AE* -1, AE*, 9999                                                       "
-2016 NOT FOUND in any of the ways
-2015 NOT FOUND in any of the ways
-2014 NOT FOUND in any of the ways
-2013 NOT FOUND in any of the ways
-2012 NOT FOUND in any of the ways
-2011 NOT FOUND in any of the ways
-2010 NOT FOUND in any of the ways
-2009 NOT FOUND in any of the ways
-2008 NOT FOUND in any of the ways
-2007 NOT FOUND in any of the ways
-2006 NOT FOUND in any of the ways
-2005 NOT FOUND in any of the ways
-2004 NOT FOUND in any of the ways
-2003 NOT FOUND in any of the ways
-2002 NOT FOUND in any of the ways
-2001 NOT FOUND in any of the ways
-2000 NOT FOUND in any of the ways
-1999 NOT FOUND in any of the ways
-1998 NOT FOUND in any of the ways
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2005_2009_dbf.zip | 200 application/x-zip-compressed 72856934 | 72,856,934 bytes
+      defunciones_base_datos_2008_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2008_dbf/CATEMLDE08.dbf 2,996,922
+      defunciones_base_datos_2008_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2008_dbf/DEFUN08.dbf 64,745,329
+      defunciones_base_datos_2008_dbf/descripcion_bd_defunciones_2008.pdf 1,536,134
+      defunciones_base_datos_2008_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2008_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2008_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2009_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2009_dbf/CATEMLDE09.dbf 3,125,442
+      defunciones_base_datos_2009_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2009_dbf/DEFUN09.dbf 67,762,489
+      defunciones_base_datos_2009_dbf/descripcion_bd_defunciones_2009.pdf 1,509,059
+      defunciones_base_datos_2009_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2009_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2009_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2005_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2005_dbf/CATEMLDE05.DBF 2,804,202
+      defunciones_base_datos_2005_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2005_dbf/DEFUN05.dbf 59,430,529
+      defunciones_base_datos_2005_dbf/descripcion_bd_defunciones_2005.pdf 1,389,726
+      defunciones_base_datos_2005_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2005_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2005_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2006_dbf/CAPGPO.dbf 63,625
+      defunciones_base_datos_2006_dbf/CATEMLDE06.DBF 2,788,602
+      defunciones_base_datos_2006_dbf/CATMINDE.dbf 2,638,348
+      defunciones_base_datos_2006_dbf/DEFUN06.dbf 59,338,249
+      defunciones_base_datos_2006_dbf/descripcion_bd_defunciones_2006.pdf 1,388,318
+      defunciones_base_datos_2006_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2006_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2006_dbf/LISTAMEX.dbf 64,316
+      defunciones_base_datos_2007_dbf/CAPGPO.dbf 63,625
+      defunciones_base_datos_2007_dbf/CATEMLDE07.dbf 2,899,962
+      defunciones_base_datos_2007_dbf/CATMINDE.dbf 2,638,348
+      defunciones_base_datos_2007_dbf/DEFUN07.dbf 61,732,129
+      defunciones_base_datos_2007_dbf/descripcion_bd_defunciones_2007.pdf 1,507,342
+      defunciones_base_datos_2007_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2007_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2007_dbf/LISTAMEX.dbf 64,316
+2008: defunciones_base_datos_2008_dbf/DEFUN08.dbf | 539,530 deaths, 67,048 from cancer, 50,247 rows kept, 2,484 places of residence, lag {'same': 65812, 'one': 984, 'more': 252, 'other': 0}, registered in {'2008': 539530}
+2009: defunciones_base_datos_2009_dbf/DEFUN09.dbf | 564,673 deaths, 68,454 from cancer, 51,628 rows kept, 2,486 places of residence, lag {'same': 67190, 'one': 979, 'more': 281, 'other': 4}, registered in {'2009': 564673}
+2005: defunciones_base_datos_2005_dbf/DEFUN05.dbf | 495,240 deaths, 63,128 from cancer, 47,453 rows kept, 2,483 places of residence, lag {'same': 61992, 'one': 862, 'more': 274, 'other': 0}, registered in {'2005': 495240}
+2006: defunciones_base_datos_2006_dbf/DEFUN06.dbf | 494,471 deaths, 63,888 from cancer, 48,193 rows kept, 2,483 places of residence, lag {'same': 62629, 'one': 949, 'more': 310, 'other': 0}, registered in {'2006': 494471}
+2007: defunciones_base_datos_2007_dbf/DEFUN07.dbf | 514,420 deaths, 65,112 from cancer, 49,242 rows kept, 2,486 places of residence, lag {'same': 63908, 'one': 950, 'more': 254, 'other': 0}, registered in {'2007': 514420}
 
-years read: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
-missing: [1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2025]
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_2000_2004_dbf.zip | 200 application/x-zip-compressed 60459601 | 60,459,601 bytes
+      defunciones_base_datos_2003_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2003_dbf/CATEMLDE03.dbf 1,427,930
+      defunciones_base_datos_2003_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2003_dbf/DEFUN03.dbf 50,048,441
+      defunciones_base_datos_2003_dbf/descripcion_bd_defunciones_2003.pdf 2,131,386
+      defunciones_base_datos_2003_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2003_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2003_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2004_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2004_dbf/CATEMLDE04.DBF 2,745,882
+      defunciones_base_datos_2004_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2004_dbf/DEFUN04.dbf 56,811,769
+      defunciones_base_datos_2004_dbf/descripcion_bd_defunciones_2004.pdf 1,398,332
+      defunciones_base_datos_2004_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2004_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2004_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2000_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2000_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2000_dbf/DEFUN00.dbf 40,704,472
+      defunciones_base_datos_2000_dbf/descripcion_bd_defunciones_2000.pdf 1,388,092
+      defunciones_base_datos_2000_dbf/ENTMUN.dbf 194,614
+      defunciones_base_datos_2000_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2000_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2000_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2001_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2001_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2001_dbf/DEFUN01.dbf 41,212,252
+      defunciones_base_datos_2001_dbf/descripcion_bd_defunciones_2001.pdf 2,885,796
+      defunciones_base_datos_2001_dbf/ENTMUN.dbf 194,614
+      defunciones_base_datos_2001_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2001_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2001_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_2002_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_2002_dbf/CATEMLDE02.dbf 1,440,002
+      defunciones_base_datos_2002_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_2002_dbf/DEFUN02.dbf 48,728,423
+      defunciones_base_datos_2002_dbf/descripcion_bd_defunciones_2002.pdf 1,500,214
+      defunciones_base_datos_2002_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_2002_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_2002_dbf/LISTAMEX.dbf 64,315
+2003: defunciones_base_datos_2003_dbf/DEFUN03.dbf | 472,140 deaths, 60,046 from cancer, 45,429 rows kept, 2,475 places of residence, lag {'same': 58950, 'one': 869, 'more': 227, 'other': 0}, registered in {'2003': 472140}
+2004: defunciones_base_datos_2004_dbf/DEFUN04.dbf | 473,417 deaths, 61,248 from cancer, 46,417 rows kept, 2,480 places of residence, lag {'same': 60202, 'one': 806, 'more': 240, 'other': 0}, registered in {'2004': 473417}
+2000: defunciones_base_datos_2000_dbf/DEFUN00.dbf | 437,667 deaths, 54,996 from cancer, 42,016 rows kept, 2,471 places of residence, lag {'same': 54088, 'one': 726, 'more': 182, 'other': 0}, registered in {'2000': 437667}
+2001: defunciones_base_datos_2001_dbf/DEFUN01.dbf | 443,127 deaths, 56,201 from cancer, 42,954 rows kept, 2,463 places of residence, lag {'same': 55101, 'one': 872, 'more': 228, 'other': 0}, registered in {'2001': 443127}
+2002: defunciones_base_datos_2002_dbf/DEFUN02.dbf | 459,687 deaths, 58,599 from cancer, 44,642 rows kept, 2,476 places of residence, lag {'same': 57485, 'one': 925, 'more': 188, 'other': 1}, registered in {'2002': 459687}
+
+https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/datos/defunciones_generales_base_datos_1995_1999_dbf.zip | 200 application/x-zip-compressed 45943611 | 45,943,611 bytes
+      defunciones_base_datos_1995_dbf/DEFUN95.dbf 28,399,437
+      defunciones_base_datos_1995_dbf/descripcion_bd_defunciones_1995.pdf 951,278
+      defunciones_base_datos_1995_dbf/DETALLADA.dbf 923,677
+      defunciones_base_datos_1995_dbf/ENTMUN.dbf 194,614
+      defunciones_base_datos_1995_dbf/LISBASMIN.dbf 49,531
+      defunciones_base_datos_1996_dbf/DEFUN96.dbf 28,798,275
+      defunciones_base_datos_1996_dbf/descripcion_bd_defunciones_1996.pdf 3,433,561
+      defunciones_base_datos_1996_dbf/DETALLADA.dbf 923,677
+      defunciones_base_datos_1996_dbf/ENTMUN.dbf 194,614
+      defunciones_base_datos_1996_dbf/LISBASMIN.dbf 49,531
+      defunciones_base_datos_1997_dbf/DEFUN97.dbf 29,069,931
+      defunciones_base_datos_1997_dbf/descripcion_bd_defunciones_1997.pdf 1,194,443
+      defunciones_base_datos_1997_dbf/DETALLADA.dbf 923,677
+      defunciones_base_datos_1997_dbf/ENTMUN.dbf 194,614
+      defunciones_base_datos_1997_dbf/LISBASMIN.dbf 49,531
+      defunciones_base_datos_1998_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_1998_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_1998_dbf/DEFUN98.dbf 40,910,589
+      defunciones_base_datos_1998_dbf/descripcion_bd_defunciones_1998.pdf 1,746,965
+      defunciones_base_datos_1998_dbf/ENTMUN.dbf 194,614
+      defunciones_base_datos_1998_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_1998_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_1998_dbf/LISTAMEX.dbf 64,315
+      defunciones_base_datos_1999_dbf/CAPGPO.dbf 63,624
+      defunciones_base_datos_1999_dbf/CATMINDE.dbf 2,638,347
+      defunciones_base_datos_1999_dbf/DEFUN99.DBF 40,844,809
+      defunciones_base_datos_1999_dbf/descripcion_bd_defunciones_1999.pdf 782,921
+      defunciones_base_datos_1999_dbf/ENTMUN.dbf 194,614
+      defunciones_base_datos_1999_dbf/GPOLIMEX.dbf 9,184
+      defunciones_base_datos_1999_dbf/LISTA1.dbf 15,960
+      defunciones_base_datos_1999_dbf/LISTAMEX.dbf 64,315
+1995: defunciones_base_datos_1995_dbf/DEFUN95.dbf | 430,278 deaths, 0 from cancer, 0 rows kept, 2,442 places of residence, lag {'same': 0, 'one': 0, 'more': 0, 'other': 0}, registered in {'95': 430278}
+1996: defunciones_base_datos_1996_dbf/DEFUN96.dbf | 436,321 deaths, 0 from cancer, 0 rows kept, 2,457 places of residence, lag {'same': 0, 'one': 0, 'more': 0, 'other': 0}, registered in {'96': 436321}
+1997: defunciones_base_datos_1997_dbf/DEFUN97.dbf | 440,437 deaths, 0 from cancer, 0 rows kept, 2,463 places of residence, lag {'same': 0, 'one': 0, 'more': 0, 'other': 0}, registered in {'97': 440437}
+1998: defunciones_base_datos_1998_dbf/DEFUN98.dbf | 444,665 deaths, 52,670 from cancer, 40,515 rows kept, 2,465 places of residence, lag {'same': 51798, 'one': 623, 'more': 249, 'other': 0}, registered in {'1998': 444665}
+1999: defunciones_base_datos_1999_dbf/DEFUN99.DBF | 443,950 deaths, 53,662 from cancer, 40,914 rows kept, 2,462 places of residence, lag {'same': 52820, 'one': 632, 'more': 207, 'other': 3}, registered in {'1999': 443950}
+
+years read: [1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+missing: []
 
 ==================== WHO Mortality Database: Mexico's deaths as the country reported them ====================
-200 text/html; charset=utf-8  200307 | links: 33
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_availability.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_availability.zip?sfvrsn=23261e11_33
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip?sfvrsn=800faac2_5&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_documentation71f9e29d-7e3f-41e6-aafc-c4c1775c7aa3.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_documentation71f9e29d-7e3f-41e6-aafc-c4c1775c7aa3.zip?sfvrsn=40cce9be_42
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_notes.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_notes.zip?sfvrsn=2020c859_19&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_pop.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_pop.zip?sfvrsn=937039fc_26&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd07.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd07.zip?sfvrsn=c1ebfbb2_3&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd08.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd08.zip?sfvrsn=6e1eba55_7&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd09.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd09.zip?sfvrsn=cfa97ceb_3&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_add.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_add.zip?sfvrsn=47111c9f_4
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part1.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part1.zip?sfvrsn=e2a4f93a_19&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part2.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part2.zip?sfvrsn=6e55000b_6&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part3.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part3.zip?sfvrsn=9f1111a2_14&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part4.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part4.zip?sfvrsn=259c5c23_30&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part5.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part5.zip?sfvrsn=ad970d0b_34&amp;ua=1
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part6.zip
-   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part6.zip?sfvrsn=ec801a61_4
-   https://cdn.who.int/media/images/default-source/ddi-department/world-health-data-platform/dataset-thumbnails/mortility-highlight-tile-16x9.tmb-1920v.jpg?sfvrsn=3d2e609d_4
-   https://platform.who.int/mortality
-   https://www.who.int/data/data-collection-tools/who-mortality-database
-https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip | 200 application/x-zip-compressed 2153 2153 b'PK'
-   country_codes ['country', 'name'] [{'country': '2310', 'name': 'Mexico'}]
-https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip?sfvrsn=800faac2_5&amp;ua=1 | 200 application/x-zip-compressed 2153 2153 b'PK'
-   country_codes ['country', 'name'] [{'country': '2310', 'name': 'Mexico'}]
-https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_add.zip | 200 application/x-zip-compressed 1908788 1908788 b'PK'
-Traceback (most recent call last):
-  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look.py", line 43, in safely
-    return work(*a)
-           ^^^^^^^^
-  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look.py", line 319, in who
-    t = pd.read_csv(io.BytesIO(body), dtype=str, low_memory=False)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1876, in read_csv
-    return _read(filepath_or_buffer, kwds)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 425, in _read
-    parser = TextFileReader(filepath_or_buffer, **kwds)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 2731, in __init__
-    self._engine = self._make_engine(f, self.engine)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 3016, in _make_engine
-    return mapping[engine](f, **self.options)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 107, in __init__
-    self._reader = parsers.TextReader(src, **kwds)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "pandas/_libs/parsers.pyx", line 724, in pandas._libs.parsers.TextReader.__cinit__
-  File "pandas/_libs/parsers.pyx", line 909, in pandas._libs.parsers.TextReader._get_header
-UnicodeDecodeError: 'utf-8' codec can't decode byte 0xde in position 16: invalid continuation byte
+https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part1.zip | 200 application/x-zip-compressed 11295304 11,295,304 b'PK'
+   Morticd10_part1 1,022,017 rows, 29,995 of Mexico, years ['1998'] ['2002'] lists {'104': 29995} age formats {'00': 29995}
+https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part2.zip | 200 application/x-zip-compressed 10645249 10,645,249 b'PK'
+   Morticd10_part2 958,647 rows, 30,352 of Mexico, years ['2003'] ['2007'] lists {'104': 30352} age formats {'00': 30352}
+https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part3.zip | 200 application/x-zip-compressed 11595974 11,595,974 b'PK'
+   Morticd10_part3 1,045,687 rows, 30,553 of Mexico, years ['2008'] ['2012'] lists {'104': 30553} age formats {'00': 30553}
+https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part4.zip | 200 application/x-zip-compressed 8956670 8,956,670 b'PK'
+   Morticd10_part4 889,005 rows, 25,462 of Mexico, years ['2013'] ['2016'] lists {'104': 25462} age formats {'00': 25462}
+https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part5.zip | 200 application/x-zip-compressed 8947466 8,947,466 b'PK'
+   Morticd10_part5 899,540 rows, 25,961 of Mexico, years ['2017'] ['2020'] lists {'104': 25961} age formats {'00': 25961}
+https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part6.zip | 200 application/x-zip-compressed 6825637 6,825,637 b'PK'
+   Morticd10_part6 685,216 rows, 20,068 of Mexico, years ['2021'] ['2023'] lists {'104': 20068} age formats {'00': 20068}
+saved (14920, 39) | years ['1998', '1999', '2000', '2001', '2002', '2003', '2004', '2005', '2006', '2007', '2008', '2009', '2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023']
+cancer deaths by year: {'1998': 52670, '1999': 53662, '2000': 54996, '2001': 55891, '2002': 58328, '2003': 59873, '2004': 61042, '2005': 62981, '2006': 63777, '2007': 63767, '2008': 66660, '2009': 67095, '2010': 68962, '2011': 70042, '2012': 71841, '2013': 71916, '2014': 75652, '2015': 78009, '2016': 80954, '2017': 82492, '2018': 84066, '2019': 86791, '2020': 88954, '2021': 87979, '2022': 87473, '2023': 89594}
+all deaths by year: {'1998': 444665, '1999': 443950, '2000': 437667, '2001': 441004, '2002': 457680, '2003': 470692, '2004': 471679, '2005': 493957, '2006': 493296, '2007': 502075, '2008': 536335, '2009': 550946, '2010': 578572, '2011': 576662, '2012': 587826, '2013': 596129, '2014': 618097, '2015': 640890, '2016': 671536, '2017': 688468, '2018': 705149, '2019': 729057, '2020': 1069958, '2021': 1098301, '2022': 825830, '2023': 779239}
 
 done
