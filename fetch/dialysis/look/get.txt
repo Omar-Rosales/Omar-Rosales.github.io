@@ -1,0 +1,49 @@
+2011: 125,364,015 bytes, 138,586 rows, 7,605 dialysis facilities, 5,755 active, columns missing: ['HMDLYS_SRVC_SW', 'SP_HOME_TRNG_SPRT_PD_SW', 'SP_HOME_TRNG_SPRT_HD_SW', 'HOME_TRNG_SPRT_ONLY_SRVC_SW']
+2012: 126,448,970 bytes, 141,342 rows, 7,803 dialysis facilities, 5,891 active, columns missing: ['HMDLYS_SRVC_SW', 'SP_HOME_TRNG_SPRT_PD_SW', 'SP_HOME_TRNG_SPRT_HD_SW', 'HOME_TRNG_SPRT_ONLY_SRVC_SW']
+2013: 109,611,134 bytes, 133,879 rows, 8,057 dialysis facilities, 6,102 active, columns missing: ['HMDLYS_SRVC_SW', 'SP_HOME_TRNG_SPRT_PD_SW', 'SP_HOME_TRNG_SPRT_HD_SW', 'HOME_TRNG_SPRT_ONLY_SRVC_SW']
+2014: 98,972,266 bytes, 136,502 rows, 8,396 dialysis facilities, 6,343 active, columns missing: []
+2015: 100,611,981 bytes, 138,803 rows, 8,662 dialysis facilities, 6,546 active, columns missing: []
+2016: 102,389,369 bytes, 141,557 rows, 8,984 dialysis facilities, 6,810 active, columns missing: []
+2017: 104,560,738 bytes, 144,110 rows, 9,290 dialysis facilities, 7,055 active, columns missing: []
+2018: 105,755,126 bytes, 146,696 rows, 9,719 dialysis facilities, 7,407 active, columns missing: []
+2019: 106,699,918 bytes, 149,206 rows, 10,012 dialysis facilities, 7,594 active, columns missing: []
+2020: 108,606,306 bytes, 152,080 rows, 10,249 dialysis facilities, 7,757 active, columns missing: []
+2021: 111,021,635 bytes, 155,262 rows, 10,451 dialysis facilities, 7,854 active, columns missing: []
+2022: 112,543,496 bytes, 157,649 rows, 10,604 dialysis facilities, 7,815 active, columns missing: []
+2023: 82,941,399 bytes, 114,047 rows, 10,709 dialysis facilities, 7,675 active, columns missing: []
+2024: 83,978,787 bytes, 115,647 rows, 10,806 dialysis facilities, 7,614 active, columns missing: []
+2025: 51,436,939 bytes, 77,522 rows, 10,872 dialysis facilities, 7,606 active, columns missing: []
+newer file: 238,101,556 bytes, 100,334 rows; kinds of the rows with renal provider numbers: {'7': 8659}; rows of kind 7 without such a number: 0
+columns filled for dialysis facilities in the newer file: ['prvdr_num', 'fac_name', 'mdcd_vndr_num', 'orgnl_prtcptn_dt', 'prvdr_type_id', 'st_adr', 'city_name', 'ssa_cnty_cd', 'zip_cd', 'phne_num', 'crtfctn_dt', 'trmntn_exprtn_dt', 'state_cd', 'ssa_state_cd', 'state_rgn_cd', 'rgn_cd', 'fips_state_cd', 'fips_cnty_cd', 'cbsa_cd', 'cbsa_urbn_rrl_ind', 'acrdtn_type_cd', 'intrmdry_carr_cd', 'acptbl_poc_sw', 'fy_end_mo_day_cd', 'cmplnc_stus_cd', 'crtfctn_actn_type_cd', 'chow_dt', 'prsnel_othr_cnt', 'rn_cnt', 'dietn_cnt', 'scl_workr_cnt', 'fed_crtfctn_stus_id', 'fed_crtfctn_stus_name', 'pgm_trmntn_cd', 'control_type', 'processing_date', 'elgblty_sw', 'fax_phne_num', 'intrmdry_carr_prior_cd', 'mlt_fac_org_name', 'mlt_ownd_fac_org_sw', 'esrd_ntwrk_num', 'home_trng_sprt_only_srvc_sw', 'incntr_nctrnl_srvc_sw', 'sp_home_trng_sprt_hd_sw', 'hmdlys_srvc_sw', 'sp_home_trng_sprt_pd_sw', 'prtnl_dlys_srvc_sw', 'lpn_cnt', 'tchncl_stf_num', 'tchncn_cnt', 'dlys_stn_cnt']
+   prvdr_type_id: {'7': 8659}
+   acrdtn_type_cd: {'Not Available': 7695, '16': 865, '7': 99}
+   acptbl_poc_sw: {'No': 5092, 'Yes': 3361, 'Not Available': 206}
+   crtfctn_actn_type_cd: {'Recertification': 7351, 'Initial': 824, 'Not Available': 208, 'Complaint': 116, 'Other': 103, 'Termination': 36, 'CHOW': 13, 'Onsite Visit': 8}
+   control_type: {'For Profit': 7655, 'Not for Profit': 702, 'FOR PROFIT': 160, 'Public': 90, 'Not Available': 27, 'NOT FOR PROFIT': 23, 'PUBLIC': 2}
+   elgblty_sw: {'Yes': 8417, 'Not Available': 204, 'No': 38}
+   mlt_ownd_fac_org_sw: {'Yes': 7411, 'No': 1036, 'Not Available': 212}
+   home_trng_sprt_only_srvc_sw: {'No': 5360, 'Yes': 3087, 'Not Available': 212}
+   incntr_nctrnl_srvc_sw: {'No': 8435, 'Not Available': 212, 'Yes': 12}
+   sp_home_trng_sprt_hd_sw: {'No': 6342, 'Yes': 2105, 'Not Available': 212}
+   hmdlys_srvc_sw: {'Yes': 7746, 'No': 701, 'Not Available': 212}
+   sp_home_trng_sprt_pd_sw: {'No': 4669, 'Yes': 3778, 'Not Available': 212}
+   prtnl_dlys_srvc_sw: {'No': 7941, 'Yes': 506, 'Not Available': 212}
+today's list: 7,471 facilities, modified 2026-10-22
+report of 2009: 63,313,318 bytes, column 'provfs', 5,278 facilities, first ['012306', '012500', '012501']
+report of 2010: 68,881,899 bytes, column 'provfs', 5,506 facilities, first ['012306', '012500', '012501']
+report of 2011: 98,413,808 bytes, column 'provfs', 5,702 facilities, first ['012306', '012500', '012501']
+report of 2012: 107,614,560 bytes, column 'provfs', 5,876 facilities, first ['012500', '012501', '012502']
+report of 2013: 115,304,849 bytes, column 'provfs', 6,052 facilities, first ['012500', '012501', '012502']
+report of 2014: 117,756,284 bytes, column 'provfs', 6,207 facilities, first ['012500', '012501', '012502']
+report of 2015: 135,528,979 bytes, column 'provfs', 6,371 facilities, first ['012500', '012501', '012502']
+report of 2016: 144,356,005 bytes, column 'provfs', 6,620 facilities, first ['012500', '012501', '012502']
+report of 2017: 134,706,215 bytes, column 'provfs', 6,783 facilities, first ['012500', '012501', '012502']
+report of 2018: 150,233,625 bytes, column 'provfs', 7,063 facilities, first ['012500', '012501', '012502']
+report of 2019: 150,308,299 bytes, column 'provfs', 7,346 facilities, first ['012500', '012501', '012502']
+report of 2020: 2,106,838,728 bytes, column 'provfs', 7,674 facilities, first ['012306', '012500', '012501']
+report of 2021: 2,049,757,274 bytes, column 'CCN', 7,920 facilities, first ['012306', '012500', '012501']
+report of 2022: 2,516,331,880 bytes, column 'CCN', 8,079 facilities, first ['012306', '012500', '012501']
+report of 2023: 2,730,185,533 bytes, column 'CCN', 8,220 facilities, first ['012306', '012500', '012501']
+report of 2024: 2,712,787,523 bytes, column 'CCN', 8,247 facilities, first ['012306', '012500', '012501']
+report of 2025: 2,611,622,025 bytes, column 'CCN', 8,223 facilities, first ['012306', '012500', '012501']
+report of 2026: 2,748,744,137 bytes, column 'CCN', 8,241 facilities, first ['012306', '012500', '012501']

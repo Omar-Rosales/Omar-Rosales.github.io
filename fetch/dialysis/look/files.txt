@@ -1,0 +1,15 @@
+total 11644
+drwxr-xr-x 2 runner runner    4096 Dec 29 03:35 .
+drwxr-xr-x 5 runner runner    4096 Dec 29 03:24 ..
+-rw-r--r-- 1 runner runner  903760 Dec 29 03:35 addresses.csv
+-rw-r--r-- 1 runner runner    1113 Dec 29 03:35 counts.json
+-rw-r--r-- 1 runner runner 1086394 Dec 29 03:35 facilities.csv
+-rw-r--r-- 1 runner runner 1176275 Dec 29 03:36 geocodes.csv
+-rw-r--r-- 1 runner runner  680267 Dec 29 03:25 iqies.csv.gz
+-rw-r--r-- 1 runner runner  375880 Dec 29 03:24 listing-today.csv.gz
+-rw-r--r-- 1 runner runner  375874 Dec 29 03:25 listing.csv.gz
+-rw-r--r-- 1 runner runner     205 Dec 29 03:25 listing.json
+-rw-r--r-- 1 runner runner  632429 Dec 29 03:24 pos-2019-12.csv.gz
+-rw-r--r-- 1 runner runner  680706 Dec 29 03:24 pos-2024-12.csv.gz
+-rw-r--r-- 1 runner runner 4844343 Dec 29 03:25 pos.csv.gz
+-rw-r--r-- 1 runner runner 1128835 Dec 29 03:35 reports.json

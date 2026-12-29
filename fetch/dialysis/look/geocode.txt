@@ -1,0 +1,10 @@
+14,214 addresses, 0 already asked, 14,214 to ask
+   2,000 of 14,214: {'Match': 1764, 'No_Match': 223, 'Tie': 13}
+   4,000 of 14,214: {'Match': 1797, 'No_Match': 184, 'Tie': 19}
+   6,000 of 14,214: {'Match': 1772, 'No_Match': 201, 'Tie': 27}
+   8,000 of 14,214: {'Match': 1731, 'No_Match': 247, 'Tie': 22}
+   10,000 of 14,214: {'Match': 1617, 'No_Match': 368, 'Tie': 15}
+   12,000 of 14,214: {'Match': 1714, 'No_Match': 251, 'Tie': 35}
+   14,000 of 14,214: {'Match': 1750, 'No_Match': 240, 'Tie': 10}
+   14,214 of 14,214: {'Match': 192, 'No_Match': 21, 'Tie': 1}
+all addresses: {'Match': 12337, 'No_Match': 1735, 'Tie': 142} | kinds of matches: {'Exact': 8954, 'Non_Exact': 3383, '': 1877}
