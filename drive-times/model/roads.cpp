@@ -1,6 +1,6 @@
 // Drive times from where people live to every cancer center, or to the closest of many places, over the streets of OpenStreetMap.
 //
-//   roads <roads.osm.pbf, with the places of the nodes on the ways> <origins.csv> <centers.csv> <out.bin> [threads] [sets.txt]
+//   roads <roads.osm.pbf, with the places of the nodes on the ways> <origins.csv> <centers.csv> <out.bin> [threads] [sets.txt or -]
 //
 // origins.csv and centers.csv have a title row and the columns lat,lon. out.bin gets two tables of numbers, origins x centers:
 // seconds and meters as 32-bit floats, -1 where no road leads there.
@@ -9,6 +9,15 @@
 // numbers of their rows in centers.csv, counted from 0 and divided by spaces. A set can be the dialysis facilities that were open in one
 // year. out.bin then gets three tables, sets x origins: seconds and meters as 32-bit floats and the row of the closest place as a 32-bit
 // whole number, all -1 where no road leads to any place of the set. One search per set finds this, starting from all of its places at once.
+//
+// With sets.txt, or with - in its place for the table of all drives, three rules for islands hold as well. Without either, a trip begins
+// on the closest street of a network with 1,000 points or more, however far that is, which is what the drive time finder for cancer
+// centers was made with. The rules:
+//   1. A network with 50 to 999 points is used too if one of the places to drive to is within 300 m of it. An island with a clinic of
+//      its own is such a network.
+//   2. A place whose own streets, within 3 km, belong to a network that is not used, and that is more than 10 km from a large network,
+//      has no road. Otherwise its people would cross the water in a straight line.
+//   3. The way to the first street is at most 25 km long.
 // A street between two junctions is one edge. Long streets also get a point every 400 m, so that a trip can begin close to a house in the
 // country. Speeds follow the posted limits, and the kind of street and how dense the streets are where there is none. The search is Dijkstra's, backwards from each center, so that one-way streets count in the direction of the trip.
 #include <algorithm>
@@ -168,25 +177,50 @@ int main(int argc, char** argv) {
     struct Arc { uint32_t to; float seconds, meters; }; vector<Arc> arcs(first[n]); { vector<uint32_t> next(first.begin(), first.end() - 1); for (const Edge& e : edges) { float s = seconds_of(e); if (e.ways & 1) arcs[next[e.b]++] = {(uint32_t)e.a, s, e.meters}; if (e.ways & 2) arcs[next[e.a]++] = {(uint32_t)e.b, s, e.meters}; } }
     edges = {}; std::printf("%zu arcs\n", arcs.size()); std::fflush(stdout);
     // The closest points of a place, with a grid of 0.01 degrees
-    vector<std::pair<int64_t, uint32_t>> grid; for (uint32_t i = 0; i < n; i++) if (points[i].enter && size[root(i)] >= 1000) grid.push_back({cell(points[i].lat, points[i].lon), i}); std::sort(grid.begin(), grid.end());
+    using Grid = vector<std::pair<int64_t, uint32_t>>;
+    Grid grid; for (uint32_t i = 0; i < n; i++) if (points[i].enter && size[root(i)] >= 1000) grid.push_back({cell(points[i].lat, points[i].lon), i}); std::sort(grid.begin(), grid.end());
     struct Near { uint32_t p; float m; };
-    auto near = [&](double lat, double lon, size_t most) {
-        vector<Near> out; for (int r = 1; r <= 60; r++) {
-            out.clear(); for (int i = -r; i <= r; i++) for (int j = -r; j <= r; j++) { int64_t c = cell(lat, lon) + i * 40000 + j; for (auto k = std::lower_bound(grid.begin(), grid.end(), std::make_pair(c, 0u)); k != grid.end() && k->first == c; ++k) out.push_back({k->second, (float)meters(lat, lon, points[k->second].lat, points[k->second].lon)}); }
+    auto closest = [&](const Grid& g, double lat, double lon, size_t most, int rings) {
+        vector<Near> out; for (int r = 1; r <= rings; r++) {
+            out.clear(); for (int i = -r; i <= r; i++) for (int j = -r; j <= r; j++) { int64_t c = cell(lat, lon) + i * 40000 + j; for (auto k = std::lower_bound(g.begin(), g.end(), std::make_pair(c, 0u)); k != g.end() && k->first == c; ++k) out.push_back({k->second, (float)meters(lat, lon, points[k->second].lat, points[k->second].lon)}); }
             std::sort(out.begin(), out.end(), [](const Near& a, const Near& b) { return a.m < b.m; }); if (out.size() >= most && out[most - 1].m < r * 700) break;
         }
         if (out.size() > most) out.resize(most); return out;
     };
+    auto near = [&](double lat, double lon, size_t most) { return closest(grid, lat, lon, most, 60); };
     auto from = table(argv[2]), to = table(argv[3]); size_t N = from.size(), M = to.size();
-    vector<vector<Near>> starts(N); { std::atomic<size_t> k{0}; vector<std::thread> t; for (int w = 0; w < threads; w++) t.emplace_back([&] { for (size_t i; (i = k++) < N;) starts[i] = near(from[i].first, from[i].second, 6); }); for (auto& x : t) x.join(); }
-    { vector<float> d; for (auto& s : starts) d.push_back(s.empty() ? 1e9 : s[0].m); std::sort(d.begin(), d.end()); std::printf("places are %.0f m from a street in the middle, %.0f m at 99%%, %.0f m at most\n", d[N / 2], d[N * 99 / 100], d[N - 1]); std::fflush(stdout); }
+    // The rules for islands (see the top). local: the points of the networks with 50 to 999 points. lives: 1 for a point of such a
+    // network if a place to drive to is on it.
+    const bool islands = argc > 6; constexpr float OWN = 3000, AWAY = 10000, REACH = 25000, ON = 300;
+    Grid local; vector<uint8_t> lives(islands ? n : 0);
+    if (islands) {
+        for (uint32_t i = 0; i < n; i++) { uint32_t s = size[root(i)]; if (points[i].enter && s >= 50 && s < 1000) local.push_back({cell(points[i].lat, points[i].lon), i}); }
+        std::sort(local.begin(), local.end());
+        vector<uint8_t> has(n); for (const auto& p : to) for (const Near& e : closest(local, p.first, p.second, 6, 1)) if (e.m <= ON) has[root(e.p)] = 1;
+        size_t nets = 0; for (uint8_t h : has) nets += h; for (const auto& g : local) lives[g.second] = has[root(g.second)];
+        std::printf("%zu small networks have a place to drive to and are used\n", nets);
+    }
+    std::atomic<size_t> alone{0};
+    auto joins = [&](double lat, double lon, bool count) {
+        vector<Near> big = near(lat, lon, 6); if (!islands) return big;
+        while (!big.empty() && big.back().m > REACH) big.pop_back();
+        vector<Near> own = closest(local, lat, lon, 6, 6); while (!own.empty() && own.back().m > OWN) own.pop_back();
+        const bool cut = !own.empty() && (big.empty() || big[0].m > AWAY);      // its own streets lead to no large network, and none is near
+        vector<Near> out; if (!cut) out = big; for (const Near& e : own) if (lives[e.p]) out.push_back(e);
+        if (count && cut && out.empty()) alone++;
+        return out;
+    };
+    vector<vector<Near>> starts(N); { std::atomic<size_t> k{0}; vector<std::thread> t; for (int w = 0; w < threads; w++) t.emplace_back([&] { for (size_t i; (i = k++) < N;) starts[i] = joins(from[i].first, from[i].second, true); }); for (auto& x : t) x.join(); }
+    auto least = [](const vector<Near>& s) { float m = 1e9; for (const Near& e : s) m = std::min(m, e.m); return m; };
+    { vector<float> d; for (auto& s : starts) d.push_back(least(s)); std::sort(d.begin(), d.end()); std::printf("places are %.0f m from a street in the middle, %.0f m at 99%%, %.0f m at most\n", d[N / 2], d[N * 99 / 100], d[N - 1]); std::fflush(stdout); }
+    if (islands) { size_t none = 0; for (auto& s : starts) none += s.empty(); std::printf("%zu origins have no street to start from, %zu of them because their own streets lead nowhere\n", none, alone.load()); std::fflush(stdout); }
     constexpr float LAST = 1 / (20 * 0.44704f), BENT = 1.3f;       // the way to the street at 20 mph, a little longer than the straight line
-    if (argc > 6) {
+    if (argc > 6 && string(argv[6]) != "-") {
         // The closest place of each set. The search starts from every place of the set at once and carries along which place a point belongs to.
         vector<vector<uint32_t>> sets; { std::ifstream in(argv[6]); string line; while (std::getline(in, line)) { std::stringstream s(line); vector<uint32_t> v; uint32_t x; while (s >> x) { if (x >= M) { std::cerr << "sets.txt names a row that centers.csv does not have\n"; return 1; } v.push_back(x); } sets.push_back(v); } }
         size_t S = sets.size();
-        vector<vector<Near>> ends(M); { std::atomic<size_t> k{0}; vector<std::thread> t; for (int w = 0; w < threads; w++) t.emplace_back([&] { for (size_t j; (j = k++) < M;) ends[j] = near(to[j].first, to[j].second, 6); }); for (auto& x : t) x.join(); }
-        { vector<float> d; for (auto& s : ends) d.push_back(s.empty() ? 1e9 : s[0].m); std::sort(d.begin(), d.end()); if (M) std::printf("the places to drive to are %.0f m from a street in the middle, %.0f m at 99%%, %.0f m at most\n", d[M / 2], d[M * 99 / 100], d[M - 1]); std::fflush(stdout); }
+        vector<vector<Near>> ends(M); { std::atomic<size_t> k{0}; vector<std::thread> t; for (int w = 0; w < threads; w++) t.emplace_back([&] { for (size_t j; (j = k++) < M;) ends[j] = joins(to[j].first, to[j].second, false); }); for (auto& x : t) x.join(); }
+        { vector<float> d; for (auto& s : ends) d.push_back(least(s)); std::sort(d.begin(), d.end()); if (M) std::printf("the places to drive to are %.0f m from a street in the middle, %.0f m at 99%%, %.0f m at most\n", d[M / 2], d[M * 99 / 100], d[M - 1]); std::fflush(stdout); }
         vector<float> seconds(S * N, -1), length(S * N, -1); vector<int32_t> which(S * N, -1); std::atomic<size_t> k{0};
         auto work = [&] {
             vector<float> d(n), l(n); vector<uint32_t> own(n); using Item = std::pair<float, uint32_t>;
@@ -208,7 +242,7 @@ int main(int argc, char** argv) {
         vector<float> d(n), l(n); using Item = std::pair<float, uint32_t>;
         for (size_t j; (j = k++) < M;) {
             std::fill(d.begin(), d.end(), INFINITY); std::priority_queue<Item, vector<Item>, std::greater<Item>> q;
-            for (const Near& s : near(to[j].first, to[j].second, 6)) { float t = s.m * BENT * LAST; if (t < d[s.p]) { d[s.p] = t; l[s.p] = s.m * BENT; q.push({t, s.p}); } }
+            for (const Near& s : joins(to[j].first, to[j].second, false)) { float t = s.m * BENT * LAST; if (t < d[s.p]) { d[s.p] = t; l[s.p] = s.m * BENT; q.push({t, s.p}); } }
             size_t seen = 0; while (!q.empty()) { auto [t, p] = q.top(); q.pop(); if (t > d[p]) continue; seen++; for (uint32_t a = first[p]; a < first[p + 1]; a++) { const Arc& e = arcs[a]; float v = t + e.seconds; if (v < d[e.to]) { d[e.to] = v; l[e.to] = l[p] + e.meters; q.push({v, e.to}); } } }
             for (size_t i = 0; i < N; i++) { float best = INFINITY, far = -1; for (const Near& s : starts[i]) { float v = d[s.p] + s.m * BENT * LAST; if (v < best) { best = v; far = l[s.p] + s.m * BENT; } } if (best < INFINITY) { seconds[i * M + j] = best; length[i * M + j] = far; } }
             std::printf("center %zu: %zu points reached\n", j, seen); std::fflush(stdout);

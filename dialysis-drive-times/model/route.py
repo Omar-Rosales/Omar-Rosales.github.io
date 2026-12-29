@@ -7,7 +7,7 @@
 
 A facility counts in a year if its certification by Medicare had begun by December 31 of that year and had not ended by then, if it
 offers hemodialysis in the facility, and if it is not one for a special purpose, such as a summer camp. A facility that moved has one row
-for each address, with the years that it was there.
+for each address, with the years that it was there. A trip of more than eight hours counts as no road.
 """
 import json
 import sys
@@ -18,6 +18,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 FIRST, LAST = 1985, 2025
+LONGEST = 8 * 3600      # seconds: a longer trip counts as no road. Only chains of ferries in Alaska take that long.
 
 
 def places():
@@ -80,11 +81,11 @@ def same(folder, work):
 
 def after(folder):
     n, size, seconds, meters, place = read(folder)
-    none = seconds < 0
+    none = (seconds < 0) | (seconds > LONGEST)
     whole = lambda v: np.where(none, 65535, np.rint(np.where(none, 0, v) * 10)).clip(0, 65534 + none).astype(np.uint16)
     assert place.max() < 65535 and (place[~none] >= 0).all()
     np.savez_compressed(folder / "near.npz", minutes=whole(seconds / 60), miles=whole(meters / 1609.344), place=np.where(none, 65535, place).astype(np.uint16))
-    print(f"{n} years x {size:,} origins; without a road in the last year: {int(none[-1].sum()):,}; middle of the last year {np.median(seconds[-1][~none[-1]]) / 60:.1f} minutes")
+    print(f"{n} years x {size:,} origins; without a road in the last year: {int(none[-1].sum()):,}, of which {int((seconds[-1] > LONGEST).sum()):,} with a trip of more than {LONGEST // 3600} hours; middle of the last year {np.median(seconds[-1][~none[-1]]) / 60:.1f} minutes")
 
 
 if __name__ == "__main__":
