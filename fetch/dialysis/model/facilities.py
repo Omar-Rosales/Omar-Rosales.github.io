@@ -1,25 +1,26 @@
-"""The dialysis facilities that Medicare has certified, when each was open, and where it was.
+"""The dialysis facilities that Medicare has certified: when each was open, where it was, and how sure its place is.
 
-    python facilities.py get        reads Medicare's files and keeps their rows of dialysis facilities
-    python facilities.py list       one row for each facility, and its addresses over the years
-    python facilities.py geocode    finds the place of every address with the geocoder of the Census Bureau
-    python facilities.py places     where each facility was in each year, for the router
+    python facilities.py get <work>       reads Medicare's files and keeps their rows of dialysis facilities (1.5 GB to download)
+    python facilities.py reports <work>   the facilities in Medicare's yearly Dialysis Facility Reports, for a check (17 GB to download)
+    python facilities.py list <work>      one row for each facility, and its addresses over the years
+    python facilities.py geocode <work>   finds the place of every address that geocodes.csv does not have yet
+    python facilities.py places <work>    writes facilities.csv, the list that the drive times use, and checks.json
 
 Sources, all public files of the Centers for Medicare & Medicaid Services (CMS) on data.cms.gov:
 - Provider of Services File, Hospital & Non-Hospital Facilities, December of 2011 to 2024 and the fourth quarter of 2025. It keeps
-  facilities that have closed, with the day on which their certification ended, so the newest file has the whole history.
+  the facilities that have closed, with the day on which their certification ended, so the newest file has the whole history.
 - Provider of Services File of the Internet Quality Improvement and Evaluation System, third quarter of 2026, to which the dialysis
-  facilities moved in 2026.
-- Dialysis Facility - Listing by Facility, the list behind Medicare's Care Compare, of October 2026.
+  facilities moved in 2026. It adds the facilities that are new and the endings that were recorded late.
+- Dialysis Facility - Listing by Facility, the list behind Medicare's Care Compare, of October 2026: what each open facility offers.
+Addresses are located with the geocoder of the U.S. Census Bureau, and what it does not find with Nominatim of OpenStreetMap.
 """
-import csv, gzip, io, json, re, sys, time, urllib.request, zipfile
+import csv, gzip, hashlib, io, json, re, sys, time, urllib.parse, urllib.request, zipfile
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / "out"
 AGENT = {"User-Agent": "omar-rosales.github.io research tools (https://omar-rosales.github.io)"}
 CMS = "https://data.cms.gov/sites/default/files/"
 POS = {2011: "2021-01/POS_OTHER_DEC11.csv", 2012: "2021-01/POS_OTHER_DEC12_0.csv", 2013: "2021-01/POS_OTHER_DEC13.csv", 2014: "2021-01/POS_OTHER_DEC14.csv", 2015: "2021-01/POS_OTHER_DEC15.csv",
@@ -32,15 +33,22 @@ REPORTS = {2009: "2021-07/dfr_data_2009.zip", 2010: "2021-07/dfr_data_2010.zip",
            2015: "2021-07/dfr_data_2015.zip", 2016: "2021-07/dfr_data_2016.zip", 2017: "2021-07/dfr_data_2017.zip", 2018: "2021-07/dfr_data_2018.zip", 2019: "2021-07/dfr_data_2019.zip", 2020: "2020-12/7q25-ht2t.csv",
            2021: "2021-01/FY_2021_Facility_Level_Dialysis_Facility_Reports.csv", 2022: "2022-02/48802694-7450-47c3-a61f-dad7d392037c/dfr_facility_socrata_fy2022.csv", 2023: "2023-02/2eeb2aa7-05cd-4b7a-a4b2-62e82da03b96/dfr_facility_socrata_fy2023.csv",
            2024: "2024-02/b2c2658d-e19d-48db-8b3b-9d343a4d395f/dfr_facility_socrata_fy2024.csv", 2025: "2025-04/94d61c1e-b20f-47a9-b236-521016b54b0f/dfr_facility_socrata_fy2025_resubmit.csv", 2026: "2026-01/ed154ad0-6a9c-4a7b-9272-c86191971742/dfr_facility_socrata_fy2026.csv"}
-KEEP = ["PRVDR_NUM", "FAC_NAME", "ST_ADR", "CITY_NAME", "STATE_CD", "ZIP_CD", "ORGNL_PRTCPTN_DT", "TRMNTN_EXPRTN_DT", "PGM_TRMNTN_CD", "HMDLYS_SRVC_SW", "SP_HOME_TRNG_SPRT_PD_SW", "SP_HOME_TRNG_SPRT_HD_SW",
-        "HOME_TRNG_SPRT_ONLY_SRVC_SW", "FIPS_STATE_CD", "FIPS_CNTY_CD", "GNRL_CNTL_TYPE_CD", "MLT_FAC_ORG_NAME"]
-FIRST, LAST = 1985, 2025
+ROUTER = "https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/download/drive/drive-times-router.zip"     # where people live, from the drive time finder
+KEEP = ["PRVDR_NUM", "FAC_NAME", "ST_ADR", "CITY_NAME", "STATE_CD", "ZIP_CD", "ORGNL_PRTCPTN_DT", "TRMNTN_EXPRTN_DT", "PGM_TRMNTN_CD", "HMDLYS_SRVC_SW", "FIPS_STATE_CD", "FIPS_CNTY_CD"]
+FIRST, LAST = 1985, 2025          # the years of the tool. Addresses are known by year from 2011 on
+LISTED, NEWER = 2027, 2026        # how the two sources without a year of their own are numbered among the files
+STATES = set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split())
+# What the federal surveys of the time counted, to hold against this list
+# Outpatient dialysis units: Rettig and Levinsky (editors), Kidney Failure and the Federal Government, National Academy Press 1991, table 6-1
+UNITS = {1980: 1004, 1981: 1124, 1982: 1155, 1983: 1217, 1984: 1307, 1985: 1392, 1986: 1507, 1987: 1618, 1988: 1740}
+# All approved providers and, of them, hospitals that only transplant: End Stage Renal Disease Program Highlights of 1996, 2000 and 2003, HCFA and CMS
+PROVIDERS = {1990: (2072, 53), 1991: (2202, 60), 1992: (2344, 65), 1993: (2506, 64), 1994: (2640, 68), 1995: (2863, 73), 1996: (3082, 81), 1997: (3423, 84), 1998: (3586, 87), 1999: (3917, 92), 2000: (4153, 96), 2001: (4223, 101), 2002: (4441, 104), 2003: (4584, 104)}
 
 
-def get(url, tries=4):
+def get(url, tries=4, wait=900):
     for n in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=900) as a:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=wait) as a:
                 return a.read()
         except Exception as problem:
             if n == tries - 1:
@@ -48,8 +56,8 @@ def get(url, tries=4):
             time.sleep(10 * 2**n)
 
 
-def fetch():
-    OUT.mkdir(exist_ok=True)
+def fetch(work):
+    work.mkdir(parents=True, exist_ok=True)
     parts = []
     for year, name in POS.items():
         raw = get(CMS + name)
@@ -57,58 +65,50 @@ def fetch():
         for chunk in pd.read_csv(io.BytesIO(raw), dtype=str, chunksize=40000, encoding="latin-1", keep_default_na=False):
             chunk.columns = [c.upper().strip() for c in chunk.columns]
             total += len(chunk)
-            rows.append(chunk[chunk.PRVDR_CTGRY_CD.str.strip().str.zfill(2) == "09"])
+            rows.append(chunk[chunk.PRVDR_CTGRY_CD.str.strip().str.zfill(2) == "09"])       # 09 is the category of the dialysis facilities
         t = pd.concat(rows)
         t = t[[c for c in KEEP if c in t]].apply(lambda c: c.str.strip())
         t.insert(0, "file", year)
         parts.append(t)
-        print(f"{year}: {len(raw):,} bytes, {total:,} rows, {len(t):,} dialysis facilities, {int((t.PGM_TRMNTN_CD == '00').sum()):,} active, columns missing: {[c for c in KEEP if c not in t]}", flush=True)
-    pd.concat(parts).to_csv(OUT / "pos.csv.gz", index=False)
-    # The newer file. Its kinds of providers have other numbers, so the dialysis facilities are found by their provider numbers:
-    # the third and fourth digits are 23 to 29 or 35 to 37.
-    raw = get(CMS + IQIES)
-    t = pd.read_csv(io.BytesIO(raw), dtype=str, encoding="latin-1", keep_default_na=False)
+        print(f"{year}: {total:,} rows, {len(t):,} dialysis facilities, {int((t.PGM_TRMNTN_CD == '00').sum()):,} active", flush=True)
+    pd.concat(parts).to_csv(work / "pos.csv.gz", index=False)
+    t = pd.read_csv(io.BytesIO(get(CMS + IQIES)), dtype=str, encoding="latin-1", keep_default_na=False)
     t.columns = [c.lower().strip() for c in t.columns]
-    kind = t.prvdr_num.str.strip().str[2:4]
-    renal = kind.isin(["23", "24", "25", "26", "27", "28", "29", "35", "36", "37"])
-    print(f"newer file: {len(raw):,} bytes, {len(t):,} rows; kinds of the rows with renal provider numbers: {t.prvdr_type_id[renal].value_counts().to_dict()}; rows of kind 7 without such a number: {int(((t.prvdr_type_id.str.strip() == '7') & ~renal).sum())}")
-    r = t[t.prvdr_type_id.str.strip() == "7"]
-    filled = [c for c in r.columns if ((r[c].str.strip() != "") & (r[c].str.strip() != "Not Available") & (r[c].str.strip() != "Not Applicable")).mean() > .02]
-    print("columns filled for dialysis facilities in the newer file:", filled)
-    r[filled].apply(lambda c: c.str.strip()).to_csv(OUT / "iqies.csv.gz", index=False)
-    for c in filled:
-        if re.search(r"dlys|esrd|trng|srvc|stn|type|sw$", c) and r[c].nunique() <= 12:
-            print(f"   {c}: {r[c].str.strip().value_counts().head(8).to_dict()}")
-    # Today's list
+    r = t[t.prvdr_type_id.str.strip() == "7"]                                                 # 7 is the kind of the dialysis facilities there
+    r[["prvdr_num", "fac_name", "st_adr", "city_name", "state_cd", "zip_cd", "orgnl_prtcptn_dt", "trmntn_exprtn_dt", "hmdlys_srvc_sw"]].apply(lambda c: c.str.strip()).to_csv(work / "iqies.csv.gz", index=False)
+    print(f"newer file: {len(t):,} rows, {len(r):,} dialysis facilities")
     d = json.loads(get(LISTING))
-    raw = get(d["distribution"][0]["downloadURL"])
-    t = pd.read_csv(io.BytesIO(raw), dtype=str, keep_default_na=False)
-    t.iloc[:, :26].to_csv(OUT / "listing.csv.gz", index=False)
-    (OUT / "listing.json").write_text(json.dumps({"modified": d.get("modified"), "released": d.get("released"), "rows": len(t), "file": d["distribution"][0]["downloadURL"]}))
+    t = pd.read_csv(io.BytesIO(get(d["distribution"][0]["downloadURL"])), dtype=str, keep_default_na=False)
+    t.iloc[:, :26].to_csv(work / "listing.csv.gz", index=False)
+    (work / "listing.json").write_text(json.dumps({"modified": d.get("modified"), "rows": len(t)}))
     print(f"today's list: {len(t):,} facilities, modified {d.get('modified')}")
-    # The yearly reports about every facility, for a count from a second source: only their provider numbers
-    reports = {}
+
+
+def reports(work):
+    """Which facilities each yearly report has. Only the first column of each file is kept."""
+    seen = {}
     for year, name in REPORTS.items():
-        try:
-            raw = get(CMS + name)
-            if raw[:2] == b"PK":
-                z = zipfile.ZipFile(io.BytesIO(raw)); raw = z.read([n for n in z.namelist() if n.lower().endswith(".csv")][0])
-            first = raw[:20000].decode("latin-1").splitlines()[0]
-            head = next(csv.reader([first]))
-            k = next(i for i, h in enumerate(head) if h.strip().lower() in ("provfs", "ccn", "provider number", "cms certification number (ccn)"))
-            ccns = sorted({re.sub(r'[="\s]', "", row[k]) for row in csv.reader(io.StringIO(raw.decode("latin-1"))) if len(row) > k} - {head[k], ""})
-            reports[year] = ccns
-            print(f"report of {year}: {len(raw):,} bytes, column {head[k]!r}, {len(ccns):,} facilities, first {ccns[:3]}", flush=True)
-        except Exception as problem:
-            print(f"report of {year}: {type(problem).__name__} {str(problem)[:200]}", flush=True)
-    (OUT / "reports.json").write_text(json.dumps(reports, separators=(",", ":")))
+        raw = get(CMS + name, wait=3600)
+        if raw[:2] == b"PK":
+            z = zipfile.ZipFile(io.BytesIO(raw))
+            raw = z.read([n for n in z.namelist() if n.lower().endswith(".csv")][0])
+        text = raw.decode("latin-1")
+        head = next(csv.reader([text[:20000].splitlines()[0]]))
+        k = next(i for i, h in enumerate(head) if h.strip().lower() in ("provfs", "ccn"))
+        for row in csv.reader(io.StringIO(text)):
+            c = re.sub(r'[="\s]', "", row[k]) if len(row) > k else ""
+            if re.fullmatch(r"\d{6}", c):
+                seen.setdefault(c, []).append(year)
+        print(f"report of {year}: {sum(year in v for v in seen.values()):,} facilities", flush=True)
+    with gzip.GzipFile(HERE / "reports.csv.gz", "wb", mtime=0) as f:
+        f.write(("ccn,fiscal_years\n" + "".join(f"{c},{' '.join(map(str, v))}\n" for c, v in sorted(seen.items()))).encode())
 
 
-WORDS = {"STREET": "ST", "AVENUE": "AVE", "ROAD": "RD", "DRIVE": "DR", "BOULEVARD": "BLVD", "HIGHWAY": "HWY", "PARKWAY": "PKWY", "LANE": "LN", "COURT": "CT", "PLACE": "PL", "CIRCLE": "CIR", "TERRACE": "TER",
+WORDS = {"STREET": "ST", "AVENUE": "AVE", "AV": "AVE", "ROAD": "RD", "DRIVE": "DR", "BOULEVARD": "BLVD", "HIGHWAY": "HWY", "PARKWAY": "PKWY", "LANE": "LN", "COURT": "CT", "PLACE": "PL", "CIRCLE": "CIR", "TERRACE": "TER",
          "NORTH": "N", "SOUTH": "S", "EAST": "E", "WEST": "W", "NORTHEAST": "NE", "NORTHWEST": "NW", "SOUTHEAST": "SE", "SOUTHWEST": "SW", "SAINT": "ST", "MOUNT": "MT", "FORT": "FT", "FIRST": "1ST", "SECOND": "2ND",
          "THIRD": "3RD", "FOURTH": "4TH", "FIFTH": "5TH", "SIXTH": "6TH", "SEVENTH": "7TH", "EIGHTH": "8TH", "NINTH": "9TH", "TENTH": "10TH", "TRAIL": "TRL", "SQUARE": "SQ", "PLAZA": "PLZ", "CENTER": "CTR", "EXPRESSWAY": "EXPY",
-         "FREEWAY": "FWY", "TURNPIKE": "TPKE", "ROUTE": "RTE", "POINT": "PT", "HEIGHTS": "HTS", "JUNCTION": "JCT", "SPRINGS": "SPGS", "RIDGE": "RDG", "VALLEY": "VLY", "CROSSING": "XING", "PIKE": "PIKE", "WAY": "WAY"}
-UNIT = re.compile(r"\b(SUITE|STE|UNIT|APT|BLDG|BUILDING|FLOOR|FL|RM|ROOM|LOT|SPACE|SPC|DEPT|LEVEL|WING|TOWER|PAVILION|#)\b.*$")
+         "FREEWAY": "FWY", "TURNPIKE": "TPKE", "ROUTE": "RTE", "POINT": "PT", "HEIGHTS": "HTS", "JUNCTION": "JCT", "SPRINGS": "SPGS", "RIDGE": "RDG", "VALLEY": "VLY", "CROSSING": "XING"}
+UNIT = re.compile(r"\b(SUITES?|STE|UNIT|APT|BLDG|BUILDING|FLOOR|FL|FLR|RM|ROOM|LOT|SPACE|SPC|DEPT|LEVEL|WING|TOWER|PAVILION|BOX|P ?O ?BOX|#)\b.*$")
 
 
 def plain(street):
@@ -118,135 +118,388 @@ def plain(street):
     return " ".join(WORDS.get(w, w) for w in s.split())
 
 
-def table():
+def title(text):
+    """Names, streets and cities that the files have in capital letters, as one would write them"""
+    text = re.sub(r"^\d{6}\s+", "", " ".join(str(text).split()))
+    if text != text.upper():
+        return text
+    keep = {"DCI", "BMA", "FMC", "FMCNA", "FMS", "FKC", "RAI", "USRC", "RCG", "ARA", "NRA", "LLC", "II", "III", "IV", "US", "USA", "UAB", "UCLA", "UCSF", "UCSD", "UNC", "UVA", "VA", "NW", "NE", "SW", "SE", "PD", "ESRD", "RRI", "PO", "FM", "CR", "SR"}
+    small = {"OF", "AND", "THE", "AT", "IN", "FOR", "ON"}
+    def word(m):
+        w = m[0]
+        if re.fullmatch(r"\d+(ST|ND|RD|TH)", w):
+            return w.lower()
+        if w in keep:
+            return w
+        if w in small and m.start() > 0:
+            return w.lower()
+        if "'" in w:
+            a, b = w.split("'", 1)
+            return a.capitalize() + "'" + (b.lower() if len(b) < 2 else b.capitalize() if len(a) == 1 else b.lower())
+        return {"DAVITA": "DaVita", "NXSTAGE": "NxStage"}.get(w) or ("Mc" + w[2:].capitalize() if re.fullmatch(r"MC[A-Z]{3,}", w) else w.capitalize())
+    return re.sub(r"[A-Z0-9]+(?:'[A-Z]+)?", word, text)
+
+
+def table(work):
     """One row for each facility, and one for each address that it has had in the files"""
-    pos = pd.read_csv(OUT / "pos.csv.gz", dtype=str, keep_default_na=False)
+    pos = pd.read_csv(work / "pos.csv.gz", dtype=str, keep_default_na=False)
     pos["file"] = pos.file.astype(int)
-    new = pd.read_csv(OUT / "iqies.csv.gz", dtype=str, keep_default_na=False)
-    now = pd.read_csv(OUT / "listing.csv.gz", dtype=str, keep_default_na=False)
-    now = now.rename(columns={now.columns[0]: "ccn"})
+    new = pd.read_csv(work / "iqies.csv.gz", dtype=str, keep_default_na=False).set_index("prvdr_num")
+    now = pd.read_csv(work / "listing.csv.gz", dtype=str, keep_default_na=False)
+    now = now.rename(columns={now.columns[0]: "ccn"}).set_index("ccn")
     day = lambda s, f: pd.to_datetime(s.where(s.str.match(r"^[\d/]+$"), ""), format=f, errors="coerce")
-    last = pos[pos.file == pos.file.max()].set_index("PRVDR_NUM")
     newest = pos.sort_values("file").groupby("PRVDR_NUM").last()          # a few numbers are missing from the newest file
-    lost = sorted(set(newest.index) - set(last.index))
-    print(f"{len(newest):,} facilities in all files, {len(last):,} in the newest one; in an older file only: {len(lost)}, of them active there: {int((newest.loc[lost].PGM_TRMNTN_CD == '00').sum())}, by last file {newest.loc[lost].file.value_counts().sort_index().to_dict()}")
-    f = pd.DataFrame({"name": newest.FAC_NAME, "begin": day(newest.ORGNL_PRTCPTN_DT, "%Y%m%d"), "end": day(newest.TRMNTN_EXPRTN_DT, "%Y%m%d"), "code": newest.PGM_TRMNTN_CD, "last_file": newest.file,
-                      "hemodialysis": newest.HMDLYS_SRVC_SW, "home_pd": newest.SP_HOME_TRNG_SPRT_PD_SW, "home_hd": newest.SP_HOME_TRNG_SPRT_HD_SW, "state": newest.STATE_CD})
+    f = pd.DataFrame({"name": newest.FAC_NAME, "begin": day(newest.ORGNL_PRTCPTN_DT, "%Y%m%d"), "end": day(newest.TRMNTN_EXPRTN_DT, "%Y%m%d"), "last_file": newest.file, "hemodialysis": newest.HMDLYS_SRVC_SW.map({"Y": "yes", "N": "no"}).fillna("")})
     f.index.name = "ccn"
-    # A facility that is missing from the newest file but was active in its last one: its end is not known. It counts as open
-    # through the year of its last file.
-    gone = f.index.isin(lost) & f.end.isna()
+    # A facility that left the files while it was active: its end is not known. It counts as open through the year of its last file.
+    gone = (f.last_file < pos.file.max()) & f.end.isna()
     f.loc[gone, "end"] = pd.to_datetime(f.loc[gone, "last_file"].astype(str) + "-12-31") + pd.Timedelta(days=1)
-    f["end_known"] = ~gone
-    # The newer file: later ends, and facilities that were certified after the last older file
-    new = new.set_index("prvdr_num")
+    # The newer file: endings that were recorded late, and facilities that were certified after the last older file
     nb, ne = day(new.orgnl_prtcptn_dt, "%m/%d/%Y"), day(new.trmntn_exprtn_dt, "%m/%d/%Y")
     both = f.index.intersection(new.index)
     later = both[(f.loc[both, "end"].isna() & ne[both].notna()).values]
-    earlier = both[(f.loc[both, "end"].notna() & ne[both].isna() & f.loc[both, "end_known"]).values]
-    differ = both[(f.loc[both, "end"].notna() & ne[both].notna() & (f.loc[both, "end"] != ne[both])).values]
-    begin_differs = both[(f.loc[both, "begin"] != nb[both]).values]
-    print(f"newer file: {len(new):,} dialysis facilities, {len(both):,} also in the older files, {len(new.index.difference(f.index)):,} new. Ended only in the newer file: {len(later)}. Ended in the older files but open in the newer: {len(earlier)}. Another day of ending: {len(differ)}. Another first day: {len(begin_differs)}")
-    print("   ends that only the newer file has, by year:", ne[later].dt.year.value_counts().sort_index().to_dict())
     f.loc[later, "end"] = ne[later]
     add = new.index.difference(f.index)
-    extra = pd.DataFrame({"name": new.fac_name[add], "begin": nb[add], "end": ne[add], "code": "", "last_file": 2026, "hemodialysis": "", "home_pd": "", "home_hd": "", "state": new.state_cd[add], "end_known": True})
-    print("   new in the newer file, by first year:", nb[add].dt.year.value_counts().sort_index().to_dict(), "| without a first day:", int(nb[add].isna().sum()))
-    f = pd.concat([f, extra[extra.begin.notna()]])
-    # Today's list says what each open facility offers. For the others the last file says it.
-    now = now.set_index("ccn")
+    add = add[nb[add].notna().values]
+    f = pd.concat([f, pd.DataFrame({"name": new.fac_name[add], "begin": nb[add], "end": ne[add], "last_file": NEWER, "hemodialysis": new.hmdlys_srvc_sw[add].str.lower().where(new.hmdlys_srvc_sw[add].isin(["Yes", "No"]), "")})])
+    print(f"{len(newest):,} facilities in the yearly files, {len(add)} more in the newer file, {len(later)} endings only there, {int(gone.sum())} that left the files while active")
+    # What each facility offers: today's list for the open ones, the last file for the others. Not known counts as yes.
     listed = f.index.intersection(now.index)
     f["listed"] = f.index.isin(listed)
-    f["in_center"] = f.hemodialysis.map({"Y": True, "N": False})
-    f.loc[listed, "in_center"] = (now.loc[listed, "Offers in-center hemodialysis"] == "Yes").values
-    f["peritoneal_today"] = ""; f.loc[listed, "peritoneal_today"] = now.loc[listed, "Offers peritoneal dialysis"].values
-    f["home_hemodialysis_today"] = ""; f.loc[listed, "home_hemodialysis_today"] = now.loc[listed, "Offers home hemodialysis training"].values
-    f["chain"] = ""; f.loc[listed, "chain"] = now.loc[listed, "Chain Organization"].values
+    f["in_center"] = f.hemodialysis
+    f.loc[listed, "in_center"] = now.loc[listed, "Offers in-center hemodialysis"].str.lower().values
+    print("hemodialysis in the facility:", f.in_center.value_counts().to_dict(), "| the files and today's list say the same for", int((f.hemodialysis[listed] == f.in_center[listed]).sum()), "of", len(listed))
+    f["in_center"] = f.in_center != "no"
     f.loc[listed, "name"] = now.loc[listed, "Facility Name"].values
-    print(f"today's list: {len(now):,} facilities, {len(listed):,} of them in the files; not in the files: {sorted(now.index.difference(f.index))[:10]} ({len(now.index.difference(f.index))}), by state {now.loc[now.index.difference(f.index), 'State'].value_counts().head(8).to_dict()}")
-    unknown = f.in_center.isna()
-    print(f"in-center hemodialysis: yes {int((f.in_center == True).sum()):,}, no {int((f.in_center == False).sum()):,}, not known {int(unknown.sum())} (counted as yes)")
-    f["in_center"] = f.in_center.fillna(True).astype(bool)
-    listed_open = f.listed & f.end.isna()
-    print(f"open by the files and on today's list: {int(listed_open.sum()):,}. Open by the files but not on the list: {int((f.end.isna() & ~f.listed).sum()):,}. On the list but ended by the files: {int((f.listed & f.end.notna()).sum()):,}")
-
-    # Addresses: the one in each file, then today's
-    a = pos[["PRVDR_NUM", "file", "ST_ADR", "CITY_NAME", "STATE_CD", "ZIP_CD"]].rename(columns={"PRVDR_NUM": "ccn", "ST_ADR": "street", "CITY_NAME": "city", "STATE_CD": "state", "ZIP_CD": "zip"})
-    b = new.reset_index().rename(columns={"prvdr_num": "ccn", "st_adr": "street", "city_name": "city", "state_cd": "state", "zip_cd": "zip"})[["ccn", "street", "city", "state", "zip"]].assign(file=2026)
-    c = now.reset_index().rename(columns={"Address Line 1": "street", "City/Town": "city", "State": "state", "ZIP Code": "zip"})[["ccn", "street", "city", "state", "zip"]].assign(file=2027)
+    f["name"] = f.name.map(title)
+    # Addresses: the one in each file, then the newer file's and today's
+    a = pos[["PRVDR_NUM", "file", "ST_ADR", "CITY_NAME", "STATE_CD", "ZIP_CD"]].set_axis(["ccn", "file", "street", "city", "state", "zip"], axis=1)
+    b = new.reset_index()[["prvdr_num", "st_adr", "city_name", "state_cd", "zip_cd"]].set_axis(["ccn", "street", "city", "state", "zip"], axis=1).assign(file=NEWER)
+    c = now.reset_index()[["ccn", "Address Line 1", "City/Town", "State", "ZIP Code"]].set_axis(["ccn", "street", "city", "state", "zip"], axis=1).assign(file=LISTED)
     a = pd.concat([a, b, c], ignore_index=True)
     a = a[a.ccn.isin(f.index)]
-    a["zip"] = a.zip.str[:5]
-    a["key"] = a.street.map(plain) + "|" + a.zip
-    a = a.sort_values(["ccn", "file"])
-    spans = a.groupby(["ccn", "key"], sort=False).agg(first=("file", "min"), last=("file", "max"), street=("street", "last"), city=("city", "last"), state=("state", "last"), zip=("zip", "last")).reset_index()
-    spans.insert(0, "id", np.arange(len(spans)))
-    print(f"{len(spans):,} addresses of {spans.ccn.nunique():,} facilities; addresses for each facility: {spans.groupby('ccn').size().value_counts().sort_index().to_dict()}")
-    # How often a facility that was open at the end of 2011 and of 2025 has another ZIP code in the two files
-    y1, y2 = (pos[pos.file == y].set_index("PRVDR_NUM") for y in (2011, 2025))
-    stay = y1.index[(y1.PGM_TRMNTN_CD == "00")].intersection(y2.index[y2.PGM_TRMNTN_CD == "00"])
-    print(f"open in the files of 2011 and of 2025: {len(stay):,}; another ZIP code: {int((y1.ZIP_CD[stay].str[:5] != y2.ZIP_CD[stay].str[:5]).sum())}; another street after cleaning: {int((y1.ST_ADR[stay].map(plain) != y2.ST_ADR[stay].map(plain)).sum())}; another city: {int((y1.CITY_NAME[stay] != y2.CITY_NAME[stay]).sum())}")
-    f.reset_index().rename(columns={"index": "ccn"}).to_csv(OUT / "facilities.csv", index=False)
-    spans.drop(columns="key").to_csv(OUT / "addresses.csv", index=False)
-    # How many were open at the end of each year, all of them and those with hemodialysis in the facility
-    f = pd.read_csv(OUT / "facilities.csv", dtype={"ccn": str}, parse_dates=["begin", "end"])
-    count = {}
-    for y in range(1976, 2027):
-        last_day = pd.Timestamp(y, 12, 31)
-        is_open = (f.begin <= last_day) & (f.end.isna() | (f.end > last_day))
-        count[y] = [int(is_open.sum()), int((is_open & f.in_center).sum())]
-    print("open on December 31 (all, with hemodialysis in the facility):", count)
-    reports = json.loads((OUT / "reports.json").read_text())
-    print("the yearly reports and the files: facilities in a report, of them open at the end of the year before by the files, at the end of two years before, three years before; and open then by the files but not in the report")
-    for y, ccns in sorted(reports.items(), key=lambda kv: int(kv[0])):
-        y, ccns = int(y), set(ccns)
-        line = [len(ccns)]
-        for back in (0, 1, 2, 3):
-            d = pd.Timestamp(y - back, 12, 31)
-            is_open = set(f.ccn[(f.begin <= d) & (f.end.isna() | (f.end > d))])
-            line.append((y - back, len(ccns & is_open), len(is_open - ccns)))
-        print(f"   {y}: {line} | in the report but never in the files: {len(ccns - set(f.ccn))}")
-    (OUT / "counts.json").write_text(json.dumps(count))
+    a["street"], a["city"], a["zip"] = a.street.str.split().str.join(" "), a.city.str.split().str.join(" ").str.upper(), a.zip.str[:5]
+    f["state"] = a.sort_values("file").groupby("ccn").state.last()
+    f.rename_axis("ccn").reset_index().to_csv(work / "all.csv", index=False)
+    a.sort_values(["ccn", "file"]).to_csv(work / "addresses.csv", index=False)
+    print(f"{len(f):,} facilities, {int(f.state.isin(STATES).sum()):,} of them in the 50 states and Washington, D.C.; {len(a.drop_duplicates(['street', 'city', 'state', 'zip'])):,} different addresses")
 
 
-def geocode(size=2000):
-    """The place of every address, from the geocoder of the Census Bureau. What it has found is kept, so a second run only asks for the rest."""
+# ---- where the addresses are ----
+def km(a, b, c, d):
+    p = np.pi / 180
+    x = np.sin((np.asarray(c, float) - a) * p / 2) ** 2 + np.cos(np.asarray(a, float) * p) * np.cos(np.asarray(c, float) * p) * np.sin((np.asarray(d, float) - b) * p / 2) ** 2
+    return 2 * 6371.0088 * np.arcsin(np.sqrt(x))
+
+
+def zip_centers(work):
+    """The middle of the people of every ZIP code area, from the drive time finder"""
+    file = work / "origins.csv.gz"
+    if not file.exists():
+        z = zipfile.ZipFile(io.BytesIO(get(ROUTER)))
+        file.write_bytes(z.read("origins.csv.gz"))
+    o = pd.read_csv(file, dtype={"id": str})
+    return o[o.kind == "zip"].set_index("id")[["lat", "lon"]]
+
+
+def clean(street):
+    """An address as the geocoder wants it: without its suite, floor or post office box"""
+    s = str(street).upper()
+    if re.match(r"^\s*\d+[A-Z]?\s+\S+\s+\S+.*?,", s):             # what follows the comma after a whole address is a suite or a floor
+        s = s.split(",")[0]
+    s = re.sub(r"\s#.*$", "", re.sub(r"[^A-Z0-9#/\- ]", " ", s))
+    return " ".join(UNIT.sub("", " " + s + " ").split()).strip(" -") or " ".join(s.split())
+
+
+def spellings(street):
+    """Other ways to write an address that the geocoder did not find: without what follows the street, without a name in front of the number, and with the highway named in full"""
+    s = re.sub(r"\(.*?\)", " ", str(street).upper())
+    s = re.split(r",|;| - |\bP\.? ?O\.? ?BOX\b", s)[0] if re.match(r"^\s*\d", s) else s
+    s = " ".join(re.sub(r"[^A-Z0-9#/ ]", " ", s).split())
+    s = re.sub(r"^(ONE|TWO|THREE|FOUR|FIVE)\b", lambda m: {"ONE": "1", "TWO": "2", "THREE": "3", "FOUR": "4", "FIVE": "5"}[m[1]], s)
+    if not re.match(r"^\d", s):                                   # a name in front: the address begins at the first number that words follow
+        m = re.search(r"\b\d+[A-Z]? (?:[NSEW] )?[A-Z]{2,}.*", s)
+        s = m[0] if m else ""
+    s = " ".join(UNIT.sub("", " " + re.sub(r"\s#.*$", "", s) + " ").split())
+    if not re.match(r"^\d+[A-Z]? \S+ \S", s):
+        return []
+    out = [s]
+    road = re.search(r"\b(US|STATE|ST|S|COUNTY|CO)? ?(HIGHWAY|HWY|HIWAY|ROUTE|RTE|RT|ROAD|RD|SR|CR|FM|LOOP) (\d+[A-Z]?)\b", s)
+    if road:
+        before, after, kind = s[:road.start()].strip(), s[road.end():].strip(), road[2]
+        names = (["US HIGHWAY", "STATE HIGHWAY", "HIGHWAY", "STATE ROUTE"] if kind in ("HIGHWAY", "HWY", "HIWAY") else ["STATE ROUTE", "US ROUTE", "ROUTE", "STATE HIGHWAY"] if kind in ("ROUTE", "RTE", "RT", "SR") else
+                 ["COUNTY ROAD"] if kind == "CR" or (kind in ("ROAD", "RD") and road[1] in ("COUNTY", "CO")) else ["FM", "FARM TO MARKET ROAD"] if kind == "FM" else ["LOOP", "STATE LOOP"] if kind == "LOOP" else [])
+        out += [" ".join(f"{before} {n} {road[3]} {after}".split()) for n in names]
+    return [v for v in dict.fromkeys(out) if v != clean(street)][:5]
+
+
+def census_batch(rows, size=2000):
+    """rows: [(id, street, city, state, zip)]. Gives {id: (match, kind, found, lat, lon)} from the batch geocoder of the Census Bureau."""
     import requests
-    a = pd.read_csv(OUT / "addresses.csv", dtype=str, keep_default_na=False)
-    done = OUT / "geocodes.csv"
-    have = pd.read_csv(done, dtype=str, keep_default_na=False) if done.exists() else pd.DataFrame(columns=["id", "match", "kind", "found", "lon", "lat"])
-    todo = a[~a.id.isin(have.id)]
-    print(f"{len(a):,} addresses, {len(have):,} already asked, {len(todo):,} to ask", flush=True)
-    url = "https://geocoding.geo.census.gov/geocoder/locations/addressbatch"
-    for start in range(0, len(todo), size):
-        part = todo.iloc[start:start + size]
-        text = io.StringIO(); w = csv.writer(text)
-        for r in part.itertuples():
-            w.writerow([r.id, UNIT.sub("", " " + re.sub(r"[^A-Za-z0-9#/\- ]", " ", r.street) + " ").strip() or r.street, r.city, r.state, r.zip])
+    out = {}
+    for start in range(0, len(rows), size):
+        part = rows[start:start + size]
+        text = io.StringIO()
+        csv.writer(text).writerows(part)
         answer = None
         for n in range(4):
             try:
-                answer = requests.post(url, files={"addressFile": ("addresses.csv", text.getvalue(), "text/csv")}, data={"benchmark": "Public_AR_Current"}, headers=AGENT, timeout=1200)
+                answer = requests.post("https://geocoding.geo.census.gov/geocoder/locations/addressbatch", files={"addressFile": ("addresses.csv", text.getvalue(), "text/csv")}, data={"benchmark": "Public_AR_Current"}, headers=AGENT, timeout=1200)
                 if answer.status_code == 200 and answer.text.count("\n") >= len(part) * .9:
                     break
-                print(f"   answer {answer.status_code} with {answer.text.count(chr(10))} lines: {answer.text[:200]!r}", flush=True)
+                print(f"   answer {answer.status_code}: {answer.text[:120]!r}", flush=True)
             except Exception as problem:
-                print(f"   {type(problem).__name__} {str(problem)[:200]}", flush=True)
+                print(f"   {type(problem).__name__} {str(problem)[:160]}", flush=True)
+            answer = None
             time.sleep(30 * (n + 1))
-        if answer is None or answer.status_code != 200:
-            print("   this part is left for the next run", flush=True)
+        if answer is None:
             continue
-        rows = []
         for row in csv.reader(io.StringIO(answer.text)):
             if len(row) >= 3:
                 lon, lat = (row[5].split(",") + [""])[:2] if len(row) > 5 and row[5] else ("", "")
-                rows.append({"id": row[0], "match": row[2], "kind": row[3] if len(row) > 3 else "", "found": row[4] if len(row) > 4 else "", "lon": lon, "lat": lat})
-        have = pd.concat([have, pd.DataFrame(rows)], ignore_index=True).drop_duplicates("id", keep="last")
-        have.to_csv(done, index=False)
-        got = pd.DataFrame(rows)
-        print(f"   {start + len(part):,} of {len(todo):,}: {got.match.value_counts().to_dict() if len(got) else 'no rows'}", flush=True)
-    print("all addresses:", have.match.value_counts().to_dict(), "| kinds of matches:", have.kind.value_counts().to_dict())
+                out[row[0]] = (row[2], row[3] if len(row) > 3 else "", row[4] if len(row) > 4 else "", lat, lon)
+        print(f"   {min(start + size, len(rows)):,} of {len(rows):,} asked", flush=True)
+    return out
+
+
+def census_one(street, city, state, zipcode):
+    """Every place that the geocoder of the Census Bureau offers for one address: [(found, zip, lat, lon)]"""
+    q = urllib.parse.urlencode({"street": street, "city": city, "state": state, "zip": zipcode, "benchmark": "Public_AR_Current", "format": "json"})
+    try:
+        d = json.loads(get("https://geocoding.geo.census.gov/geocoder/locations/address?" + q, tries=2, wait=60))
+        return [(m["matchedAddress"], m["addressComponents"].get("zip", ""), m["coordinates"]["y"], m["coordinates"]["x"]) for m in d["result"]["addressMatches"]]
+    except Exception as problem:
+        print("   ", str(problem)[:120], flush=True)
+        return []
+
+
+class Osm:
+    """Nominatim, the geocoder of OpenStreetMap: at most one request every 1.2 seconds, within the one per second that its rules allow, and no more after it refuses"""
+    def __init__(self):
+        self.last, self.failed, self.asked = 0, 0, 0
+
+    def find(self, street, city, state, zipcode):
+        if self.failed >= 5:
+            return None
+        time.sleep(max(0, 1.2 - (time.time() - self.last)))
+        q = urllib.parse.urlencode({"q": f"{street}, {city}, {state} {zipcode}", "format": "jsonv2", "countrycodes": "us", "limit": 1, "addressdetails": 1})
+        try:
+            self.asked += 1
+            with urllib.request.urlopen(urllib.request.Request("https://nominatim.openstreetmap.org/search?" + q, headers=AGENT), timeout=60) as a:
+                d = json.loads(a.read())
+            self.last, self.failed = time.time(), 0
+        except Exception as problem:
+            self.last, self.failed = time.time(), self.failed + 1
+            print("    Nominatim:", str(problem)[:120], flush=True)
+            return None
+        if not d:
+            return ()
+        r = d[0]
+        return (r.get("display_name", ""), r.get("address", {}).get("postcode", "")[:5], float(r["lat"]), float(r["lon"]), int(r.get("place_rank", 0)), f'{r.get("category", "")}/{r.get("type", "")}')
+
+
+def geocode(work):
+    """Fills geocodes.csv: street, city, state, zip, how, lat, lon, found. Nothing is asked twice."""
+    a = pd.read_csv(work / "addresses.csv", dtype=str, keep_default_na=False)
+    a = a[a.state.isin(STATES)].drop_duplicates(["street", "city", "state", "zip"])
+    names = ["street", "city", "state", "zip", "how", "lat", "lon", "found"]
+    file = HERE / "geocodes.csv"
+    have = pd.read_csv(file, dtype=str, keep_default_na=False) if file.exists() else pd.DataFrame(columns=names)
+    key = lambda t: t.street + "|" + t.city + "|" + t.state + "|" + t.zip
+    todo = a[~key(a).isin(set(key(have)))].reset_index(drop=True)
+    print(f"{len(a):,} addresses, {len(have):,} known, {len(todo):,} to find", flush=True)
+    if not len(todo):
+        return
+    centers = zip_centers(work)
+    def fits(r, lat, lon, zipcode, found):
+        """A found place counts if its ZIP code is the address's, or it is in the same city, or within 15 km of the middle of that ZIP code area"""
+        if not (17 < lat < 72 and -180 < lon < -64):
+            return False
+        town = found.upper().split(",")[-3].strip() if found.count(",") >= 3 else ""
+        return zipcode == r.zip or f" {r.city}," in f" {found.upper()}" or (len(town) > 3 and (town in r.city or r.city in town)) or (r.zip in centers.index and km(lat, lon, centers.lat[r.zip], centers.lon[r.zip]) <= 15)
+    found = {}
+    # 1. As written
+    first = census_batch([(i, clean(r.street), r.city, r.state, r.zip) for i, r in todo.iterrows()])
+    ties = []
+    for i, r in todo.iterrows():
+        m = first.get(str(i))
+        if m and m[0] == "Match" and fits(r, float(m[3]), float(m[4]), m[2].rsplit(",", 1)[-1].strip(), m[2]):
+            found[i] = ("census" if m[1] == "Exact" else "census-near", m[3], m[4], m[2])
+        elif m and m[0] == "Tie":
+            ties.append(i)
+    print(f"as written: {len(found):,} found, {len(ties)} with several places", flush=True)
+    # 2. Several places for one address: the one in the right ZIP code, else the one closest to the middle of that ZIP code area
+    for i in ties:
+        r = todo.loc[i]
+        options = [o for o in census_one(clean(r.street), r.city, r.state, r.zip) if fits(r, o[2], o[3], o[1], o[0])]
+        if options:
+            same = [o for o in options if o[1] == r.zip] or options
+            best = min(same, key=lambda o: km(o[2], o[3], centers.lat[r.zip], centers.lon[r.zip])) if r.zip in centers.index else same[0]
+            found[i] = ("census-tie", str(best[2]), str(best[3]), best[0])
+        time.sleep(.3)
+    print(f"after the addresses with several places: {len(found):,} found", flush=True)
+    # 3. Other spellings
+    rows, of = [], {}
+    for i, r in todo.iterrows():
+        if i not in found:
+            for k, s in enumerate(spellings(r.street)):
+                rows.append((f"{i}-{k}", s, r.city, r.state, r.zip))
+    again = census_batch(rows) if rows else {}
+    for name, m in sorted(again.items(), key=lambda kv: [int(v) for v in kv[0].split("-")]):
+        i = int(name.split("-")[0])
+        if i not in found and m[0] == "Match" and fits(todo.loc[i], float(m[3]), float(m[4]), m[2].rsplit(",", 1)[-1].strip(), m[2]):
+            found[i] = ("census-spelling", m[3], m[4], m[2])
+    print(f"after {len(rows):,} other spellings: {len(found):,} found", flush=True)
+    # 4. OpenStreetMap for the rest. A result at the level of a house or a named place counts as an address, one at the level of a street as a street.
+    house = lambda s: (re.match(r"^\s*(\d+)", s) or [0, ""])[1]
+    whole = pd.read_csv(work / "addresses.csv", dtype=str, keep_default_na=False)
+    whole["house"], whole["k"] = whole.street.map(house), key(whole)
+    known = set(key(have[have.how != "none"])) | {key(todo.loc[[i]]).iloc[0] for i in found}
+    twins = set(whole[whole.k.isin(known) & (whole.house != "")].pipe(lambda t: t.ccn + "|" + t.zip + "|" + t.house))
+    owners = whole.groupby("k").apply(lambda t: set(t.ccn + "|" + t.zip + "|" + t.house), include_groups=False)
+    osm, later, twin = Osm(), set(), 0
+    for i, r in todo.iterrows():
+        if i in found:
+            continue
+        if house(r.street) and owners[key(todo.loc[[i]]).iloc[0]] & twins:
+            twin += 1
+            continue
+        if osm.asked >= 2000 or osm.failed >= 5:
+            later.add(i)
+            continue
+        for s in ([clean(r.street)] + spellings(r.street))[:2]:
+            o = osm.find(s, r.city, r.state, r.zip)
+            if o and o[4] >= 26 and fits(r, o[2], o[3], o[1], o[0]):
+                found[i] = ("osm" if o[4] >= 28 else "osm-street", str(o[2]), str(o[3]), f"{o[0]} [{o[5]}]")
+                break
+            if o is None:
+                later.add(i)
+                break
+    print(f"after OpenStreetMap ({osm.asked:,} requests{', which then refused' if osm.failed >= 5 else ''}): {len(found):,} found of {len(todo):,}; {twin:,} not asked because the same facility has the same house number found; {len(later):,} left for the next run", flush=True)
+    new = pd.DataFrame([{**{k: todo.loc[i, k] for k in names[:4]}, "how": found[i][0] if i in found else "none", "lat": found[i][1] if i in found else "", "lon": found[i][2] if i in found else "", "found": found[i][3] if i in found else ""} for i in todo.index if i not in later])
+    pd.concat([have, new], ignore_index=True).sort_values(names[:4]).to_csv(file, index=False)
+    print(new.how.value_counts().to_dict())
+    # A second opinion on the first geocoder: 300 of its exact matches, asked of OpenStreetMap
+    every = pd.concat([have, new], ignore_index=True)
+    sample = every[every.how == "census"].sample(min(300, int((every.how == "census").sum())), random_state=11) if osm.failed < 5 else every.iloc[:0]
+    rows = []
+    for r in sample.itertuples():
+        o = osm.find(r.street, r.city, r.state, r.zip)
+        if o:
+            rows.append({"street": r.street, "city": r.city, "state": r.state, "zip": r.zip, "lat": r.lat, "lon": r.lon, "osm_lat": o[2], "osm_lon": o[3], "osm_level": o[4], "osm_kind": o[5], "km": round(float(km(float(r.lat), float(r.lon), o[2], o[3])), 3)})
+    if rows:
+        pd.DataFrame(rows).to_csv(HERE / "second-geocoder.csv", index=False)
+        d = pd.DataFrame(rows)
+        print(f"second opinion: {len(d)} of {len(sample)} found; km apart, all: {d.km.describe(percentiles=[.5, .9]).round(3).to_dict()}; at the level of a house ({int((d.osm_level >= 28).sum())}): {d.km[d.osm_level >= 28].describe(percentiles=[.5, .9]).round(3).to_dict()}; of a street ({int((d.osm_level < 28).sum())}): {d.km[d.osm_level < 28].describe(percentiles=[.5, .9]).round(3).to_dict()}")
+
+
+# ---- the list that the drive times use ----
+def places(work):
+    f = pd.read_csv(work / "all.csv", dtype={"ccn": str}, parse_dates=["begin", "end"], keep_default_na=False, na_values=[""]).set_index("ccn")
+    a = pd.read_csv(work / "addresses.csv", dtype=str, keep_default_na=False)
+    a["file"] = a.file.astype(int)
+    g = pd.read_csv(HERE / "geocodes.csv", dtype=str, keep_default_na=False)
+    centers = zip_centers(work)
+    years = np.arange(FIRST, LAST + 1)
+    ends = pd.to_datetime([f"{y}-12-31" for y in years])
+    is_open = (f.begin.values[:, None] <= ends.values[None]) & (f.end.isna().values[:, None] | (f.end.values[:, None] > ends.values[None]))
+    f["years"] = is_open.sum(1)
+    counts = {int(y): [int(is_open[:, j].sum()), int((is_open[:, j] & f.in_center.values).sum())] for j, y in enumerate(years)}
+    early = {y: [int(((f.begin <= f"{y}-12-31") & (f.end.isna() | (f.end > f"{y}-12-31"))).sum()), int(((f.begin <= f"{y}-12-31") & (f.end.isna() | (f.end > f"{y}-12-31")) & f.in_center).sum())] for y in range(1977, FIRST)}
+    use = f[(f.years > 0) & f.state.isin(STATES)]
+    print(f"{len(f):,} facilities; open at the end of a year from {FIRST} to {LAST}: {int((f.years > 0).sum()):,}; of them in the 50 states and Washington, D.C.: {len(use):,}; of them with hemodialysis in the facility: {int(use.in_center.sum()):,}")
+    a = a[a.ccn.isin(use.index)].merge(g, on=["street", "city", "state", "zip"], how="left")
+    a["how"] = a.how.fillna("none")
+    a["lat"], a["lon"] = pd.to_numeric(a.lat, errors="coerce"), pd.to_numeric(a.lon, errors="coerce")
+    a["house"] = a.street.str.extract(r"^\s*(\d+)")[0].fillna("")
+    rank = {"census": 0, "census-near": 1, "census-tie": 2, "census-spelling": 2, "osm": 3, "osm-street": 4, "none": 9}
+    rows, moved, located = [], [], {}
+    for ccn, mine in a.groupby("ccn", sort=True):
+        # The addresses of one facility that are one place: the same ZIP code and house number, or found within 250 m of each other
+        spots = []
+        for r in mine.drop_duplicates(["street", "city", "zip"]).itertuples():
+            for s in spots:
+                if any((r.zip == q.zip and r.house and r.house == q.house) or (r.how != "none" and q.how != "none" and km(r.lat, r.lon, q.lat, q.lon) < .25) for q in s):
+                    s.append(r)
+                    break
+            else:
+                spots.append([r])
+        spot_of = {(r.street, r.city, r.zip): k for k, s in enumerate(spots) for r in s}
+        by_file = {r.file: spot_of[r.street, r.city, r.zip] for r in mine.itertuples()}
+        files = sorted(by_file)
+        p = f.loc[ccn]
+        mine_years = years[is_open[f.index.get_loc(ccn)]]
+        # The address of a year is the one in the file of that year, else in the next later file, else in the last one before
+        pick = lambda y: by_file[next((v for v in files if v >= y), files[-1])]
+        runs = []
+        for y in mine_years:
+            k = pick(int(y))
+            if runs and runs[-1][0] == k and runs[-1][2] == y - 1:
+                runs[-1][2] = int(y)
+            else:
+                runs.append([k, int(y), int(y)])
+        for k, first, last in runs:
+            best = min(spots[k], key=lambda r: (rank[r.how], -r.file))
+            newest = max(spots[k], key=lambda r: r.file)
+            if best.how == "none":
+                same = a[(a.city == newest.city) & (a.state == newest.state) & (a.how != "none")]
+                lat, lon, how = (centers.lat[newest.zip], centers.lon[newest.zip], "ZIP code area") if newest.zip in centers.index else (same.lat.median(), same.lon.median(), "city") if len(same) else (np.nan, np.nan, "")
+            else:
+                lat, lon, how = best.lat, best.lon, "street" if best.how == "osm-street" else "address"
+            located[best.how if best.how != "none" else how or "nowhere"] = located.get(best.how if best.how != "none" else how or "nowhere", 0) + 1
+            rows.append({"ccn": ccn, "name": p["name"], "street": title(newest.street), "city": title(newest.city), "state": newest.state, "zip": newest.zip, "certified": p.begin.date().isoformat(), "ended": "" if pd.isna(p.end) else p.end.date().isoformat(),
+                         "in_center_hemodialysis": "yes" if p.in_center else "no", "from_year": first, "to_year": last, "latitude": round(float(lat), 5) if lat == lat else "", "longitude": round(float(lon), 5) if lon == lon else "", "located_by": how})
+        if len(runs) > 1 or True:
+            at = {y: k for k, first, last in runs for y in range(first, last + 1)}
+            if 2011 in at and LAST in at:
+                r1, r2 = (min(spots[at[y]], key=lambda r: (rank[r.how], -r.file)) for y in (2011, LAST))
+                moved.append((ccn, at[2011] != at[LAST], float(km(r1.lat, r1.lon, r2.lat, r2.lon)) if at[2011] != at[LAST] and r1.how != "none" and r2.how != "none" else 0 if at[2011] == at[LAST] else np.nan))
+    d = pd.DataFrame(rows)
+    lost = d[d.located_by == ""]
+    d = d[d.located_by != ""]
+    d.to_csv(HERE / "facilities.csv", index=False)
+    m = pd.DataFrame(moved, columns=["ccn", "other", "km"])
+    use_rows = d[d.in_center_hemodialysis == "yes"]
+    print(f"{len(d):,} rows for {d.ccn.nunique():,} facilities; without a place and left out: {len(lost)}; rows by how they were located: {d.located_by.value_counts().to_dict()}; in detail {located}")
+    print(f"open at the ends of 2011 and of {LAST}: {len(m):,}; another address by then: {int(m.other.sum()):,}; more than 1 km away: {int((m.km > 1).sum()):,}; more than 5 km: {int((m.km > 5).sum()):,}; not measured: {int(m.km.isna().sum())}")
+    # ---- how the list holds against other sources ----
+    check = {"first": FIRST, "last": LAST, "facilities": int(d.ccn.nunique()), "rows": len(d), "in_center": int(use_rows.ccn.nunique()), "located": {k: int(v) for k, v in use_rows.located_by.value_counts().items()},
+             "open": {int(y): int(((use_rows.from_year <= y) & (use_rows.to_year >= y)).sum()) for y in years}, "all_open": counts,
+             "moved": {"both": len(m), "other_address": int(m.other.sum()), "over_1_km": int((m.km > 1).sum()), "over_5_km": int((m.km > 5).sum())}}
+    check["units"] = {y: [n, {**early, **counts}[y][1]] for y, n in UNITS.items()}
+    check["providers"] = {y: [n - t, {**early, **counts}[y][0]] for y, (n, t) in PROVIDERS.items()}
+    print("outpatient dialysis units in the federal survey, and facilities with hemodialysis here:", check["units"])
+    print("approved providers without the hospitals that only transplant, and all facilities here:", check["providers"], "| largest difference", max(abs(b / a - 1) for a, b in check["providers"].values()))
+    file = HERE / "reports.csv.gz"
+    if file.exists():
+        r = pd.read_csv(file, dtype=str)
+        seen = {c: set(map(int, v.split())) for c, v in zip(r.ccn, r.fiscal_years)}
+        own = lambda c: c[2:4] in ("25", "26", "27", "28", "29")          # facilities that are not part of a hospital have their own numbers in every report
+        out = {}
+        for y in sorted({v for s in seen.values() for v in s}):
+            if y - 2 < FIRST or y - 2 > LAST:
+                continue
+            j = y - 2 - FIRST
+            mine = set(f.index[is_open[:, j]])
+            theirs = {c for c, s in seen.items() if y in s}
+            ever = set(f.index[(f.begin <= f"{y - 1}-12-31") & (f.end.isna() | (f.end > f"{y - 5}-01-01"))])
+            a_, b_ = {c for c in mine if own(c)}, {c for c in theirs if own(c)}
+            out[y] = {"report": len(theirs), "own_number": len(b_), "open_here": len(a_), "both": len(a_ & b_), "report_known_here": len(b_ & ever)}
+            print(f"report of fiscal year {y}: {len(theirs):,} facilities, {len(b_):,} with a number of their own; open here at the end of {y - 2} with such a number: {len(a_):,}, of them in the report {len(a_ & b_):,} ({len(a_ & b_) / len(a_):.1%}); of the report's, open here at some time from {y - 5} to {y - 1}: {len(b_ & ever):,} ({len(b_ & ever) / len(b_):.1%})")
+        check["reports"] = out
+    now = pd.read_csv(work / "listing.csv.gz", dtype=str, keep_default_na=False)
+    today = pd.Timestamp(json.loads((work / "listing.json").read_text())["modified"])
+    listed, open_now = set(now.iloc[:, 0]), set(f.index[(f.begin <= today) & (f.end.isna() | (f.end > today))])
+    check["listing"] = {"day": today.date().isoformat(), "listed": len(listed), "open_here": len(open_now), "both": len(listed & open_now)}
+    print("today's list:", check["listing"])
+    second = HERE / "second-geocoder.csv"
+    if second.exists():
+        s = pd.read_csv(second)
+        house = s[s.osm_level >= 28]
+        check["second_geocoder"] = {"asked": 300, "found": len(s), "at_a_house": len(house), "median_m": round(float(house.km.median() * 1000)), "within_250_m": round(float((house.km <= .25).mean() * 100), 1), "within_1_km": round(float((house.km <= 1).mean() * 100), 1)}
+        print("second geocoder:", check["second_geocoder"])
+    (HERE / "checks.json").write_text(json.dumps(check, indent=1))
 
 
 if __name__ == "__main__":
-    {"get": fetch, "list": table, "geocode": geocode}[sys.argv[1]]()
+    {"get": fetch, "reports": reports, "list": table, "geocode": geocode, "places": places}[sys.argv[1]](Path(sys.argv[2]))

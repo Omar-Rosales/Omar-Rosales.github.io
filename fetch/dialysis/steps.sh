@@ -1,8 +1,9 @@
-# Dialysis facilities by year: Medicare's files, the list of facilities with their addresses, and the places of the addresses
+# Dialysis facilities by year: the list of facilities with their addresses, the places of the addresses, and the list that the drive times use
 set -eo pipefail
-mkdir -p look out
+mkdir -p look
 pip install --quiet pandas requests
-[ -f out/pos.csv.gz ] && [ -f out/reports.json ] || python model/facilities.py get 2>&1 | tee look/get.txt
-python model/facilities.py list 2>&1 | tee look/list.txt
-python model/facilities.py geocode 2>&1 | tee look/geocode.txt
-ls -la out | tee look/files.txt
+[ -f out/pos.csv.gz ] || python model/facilities.py get out 2>&1 | tee look/get.txt
+python model/facilities.py list out 2>&1 | tee look/list.txt
+python model/facilities.py geocode out 2>&1 | tee look/geocode.txt
+python model/facilities.py places out 2>&1 | tee look/places.txt
+rm -f out/origins.csv.gz
