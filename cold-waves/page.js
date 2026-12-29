@@ -195,7 +195,7 @@ async function runList() {
 }
 function showResult() {
   const good = done.rows.filter(r => r.cold), n = good.length, hit = good.filter(r => r.cold.waveDays).length;
-  $('resultsay').textContent = `${say.count(n, 'row')} got the cold. ${hit === n && n > 1 ? 'All of them' : hit || 'None'} had at least one day in a cold wave.`;
+  $('resultsay').textContent = `The cold was added to ${say.count(n, 'row')}. ${hit === n && n > 1 ? 'All of them' : hit || 'None'} had at least one day in a cold wave.`;
   const head = ['Place', 'Period', 'Cold days', 'Cold waves', 'Days in a cold wave', 'Lowest temperature'], cell = (tag, text) => Object.assign(document.createElement(tag), { textContent: text }), row = (tag, list) => { const r = document.createElement('tr'); r.append(...list.map(t => cell(tag, t))); return r; };
   $('preview').tHead.replaceChildren(row('th', head));
   $('preview').tBodies[0].replaceChildren(...done.rows.slice(0, 8).map(r => row('td', [r.county === undefined ? 'Not found' : say.full(book.counties[r.county]), spanText(r) || NOTES[r.note], ...(r.cold ? [r.cold.coldDays, r.cold.waves, r.cold.waveDays, r.cold.known ? `${say.degrees(r.cold.lowest)} °F` : 'no winter days'] : ['', '', '', NOTES[r.note]])])));
