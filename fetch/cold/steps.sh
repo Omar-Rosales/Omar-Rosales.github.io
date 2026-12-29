@@ -42,9 +42,10 @@ for state in ("CO", "IL"):
 PY
 else
   python check.py fetch 1952 2026 > ../../../look/airports.txt 2>&1 &
+  asking=$!
   python build.py 1952 2027 airports 2>&1 | tee ../../../look/build.txt
   python finish.py 2>&1 | tee -a ../../../look/build.txt
-  wait || echo "The airport records did not all arrive" | tee -a ../../../look/build.txt
+  wait $asking || echo "The airport records did not all arrive" | tee -a ../../../look/build.txt
   tail -3 ../../../look/airports.txt
   python - <<'PY'
 import numpy as np, pandas as pd

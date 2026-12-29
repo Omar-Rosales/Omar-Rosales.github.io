@@ -21,7 +21,7 @@ from build import PLACES, WORK, get
 from cold import first_day, length
 
 ARCHIVE = "https://mesonet.agron.iastate.edu/cgi-bin/request/daily.py?sts={}-11-01&ets={}-04-01&network={}_ASOS{}&var=max_temp_f&var=min_temp_f&format=csv"
-SPAN = 19      # winters in one request
+SPAN = 38      # winters in one request
 
 
 def fetch(first, last):

@@ -69,7 +69,7 @@ def one_winter(mean, low, high, limits):
 
 def likeness(k, winters):
     """Chains the counties of a state so that each follows the one whose days look most like its own"""
-    x = np.concatenate([v[:, k] for w in winters for v in days(w)[:2]]).astype("f4")
+    x = np.concatenate([v[:, k] for w in winters for v in days(w)[1:]]).astype("f4")
     apart = np.array([np.abs(x - x[:, [i]]).mean(0) for i in range(len(k))])
     if len(k) == 1:
         return [0], [-1]
@@ -94,11 +94,11 @@ def zip_codes(counties):
     (OUT / "zips.json").write_text(json.dumps(dict(zip=steps(z.zip.astype(int).values), county=steps(county)), separators=(",", ":")))
 
 
-def write_days(winter, mean, low, bits, states):
-    """The daily numbers of a winter, one file for each state: the mean, the low and the marks of every day so far"""
+def write_days(winter, low, high, bits, states):
+    """The daily numbers of a winter, one file for each state: the low, the high and the marks of every day so far"""
     for state, s in states.items():
         k = np.arange(s["first"], s["first"] + len(s["order"]))
-        save(OUT / "days" / str(winter) / f"{state}.gz", pack(mean[:, k], s["order"], s["parent"]) + pack(low[:, k], s["order"], s["parent"]) + bits[:, k].T.tobytes())
+        save(OUT / "days" / str(winter) / f"{state}.gz", pack(low[:, k], s["order"], s["parent"]) + pack(high[:, k], s["order"], s["parent"]) + bits[:, k].T.tobytes())
 
 
 def write_winters(table, states):
@@ -133,7 +133,7 @@ def everything():
     for w in winters:
         mean, low, high = days(w)
         found, bits = one_winter(mean, low, high, limits)
-        write_days(w, mean, low, bits, chain)
+        write_days(w, low, high, bits, chain)
         if len(mean) == length(w):
             if last is not None and w != last + 1:
                 raise ValueError(f"{name(w)} is whole but the winter before it is not")
@@ -159,7 +159,7 @@ def renew(winter):
     limits = np.array([c[4:8] for c in book["counties"]])
     mean, low, high = days(winter)
     found, bits = one_winter(mean, low, high, limits)
-    write_days(winter, mean, low, bits, book["states"])
+    write_days(winter, low, high, bits, book["states"])
     closed = len(mean) == length(winter)
     if closed:
         n, have = len(limits), book["last"] - book["first"] + 1
