@@ -1,0 +1,868 @@
+
+===== archives of the provider data
+   did not work: HTTPError HTTP Error 404: Not Found
+
+===== catalog of data.cms.gov
+   data sets in the catalog: 3593
+
+   -- Comprehensive End-Stage Renal Disease Care Model Data : 2016-12-01 | modified 2026-03-25 | license None | 2 files
+       The Comprehensive End Stage Renal Disease (ESRD) Care (CEC) Model dataset includes summarized information on attributed beneficiary populations, affiliated providers, and financial performance for each ESRD Seamless Care Organization (ESCO), including measures such as beneficiary counts, provider participation, expenditure benchmarks, and shared savings or losses.
+       Comprehensive End-Stage Renal Disease Care Model Data : 2016-12-01 | text/csv | https://data.cms.gov/sites/default/files/2026-03/ec81fad4-dac0-4d45-ba33-7155274c6a98/CEC_ESCO_PUF_PY1.csv
+
+   -- Comprehensive End-Stage Renal Disease Care Model Data : 2017-12-01 | modified 2026-03-25 | license None | 3 files
+       The Comprehensive End Stage Renal Disease (ESRD) Care (CEC) Model dataset includes summarized information on attributed beneficiary populations, affiliated providers, and financial performance for each ESRD Seamless Care Organization (ESCO), including measures such as beneficiary counts, provider participation, expenditure benchmarks, and shared savings or losses.
+       Comprehensive End-Stage Renal Disease Care Model Data : 2017-12-01 | text/csv | https://data.cms.gov/sites/default/files/2026-03/1db305ec-2ffb-4581-9c0d-7ede218bd1b0/CEC_ESCO_PUF_PY2.csv
+
+   -- End-Stage Renal Disease Facility Aggregation Group Performance : 2021-12-31 | modified 2023-11-30 | license None | 2 files
+       The End-Stage Renal Disease (ESRD) Facility Aggregation Group Performance dataset provides performance information in the End-Stage Renal Disease (ESRD) Treatment Choices (ETC) Model. The dataset includes information on Performance Payment Adjustment (PPA), Modality Performance Score (MPS), home dialysis rate, and transplant rate, as well as the individual components of each rate for each model pa
+       End-Stage Renal Disease Facility Aggregation Group Performance : 2021-12-31 | text/csv | https://data.cms.gov/sites/default/files/2023-09/ETC-MY1-DF-ModelDetailedResults.csv
+
+   -- End-Stage Renal Disease Facility Aggregation Group Performance : 2022-06-30 | modified 2023-11-30 | license None | 2 files
+       The End-Stage Renal Disease (ESRD) Facility Aggregation Group Performance dataset provides performance information in the End-Stage Renal Disease (ESRD) Treatment Choices (ETC) Model. The dataset includes information on Performance Payment Adjustment (PPA), Modality Performance Score (MPS), home dialysis rate, and transplant rate, as well as the individual components of each rate for each model pa
+       End-Stage Renal Disease Facility Aggregation Group Performance : 2022-06-30 | text/csv | https://data.cms.gov/sites/default/files/2023-10/edfa49cc-2565-4180-a418-87853dc650f1/ETC-MY2-DF-ModelDetailedResults.csv
+
+   -- End-Stage Renal Disease Facility Aggregation Group Performance : 2022-12-31 | modified 2024-02-20 | license None | 2 files
+       The End-Stage Renal Disease (ESRD) Facility Aggregation Group Performance dataset provides performance information in the End-Stage Renal Disease (ESRD) Treatment Choices (ETC) Model. The dataset includes information on Performance Payment Adjustment (PPA), Modality Performance Score (MPS), home dialysis rate, and transplant rate, as well as the individual components of each rate for each model pa
+       End-Stage Renal Disease Facility Aggregation Group Performance : 2022-12-31 | text/csv | https://data.cms.gov/sites/default/files/2024-02/de6e1f2d-3744-4959-ac06-befff5370f9f/ETC-MY3-DF-ModelDetailedResults.csv
+
+   -- End-Stage Renal Disease Facility Aggregation Group Performance : 2023-06-01 | modified 2024-08-09 | license None | 2 files
+       The End-Stage Renal Disease (ESRD) Facility Aggregation Group Performance dataset provides performance information in the End-Stage Renal Disease (ESRD) Treatment Choices (ETC) Model. The dataset includes information on Performance Payment Adjustment (PPA), Modality Performance Score (MPS), home dialysis rate, and transplant rate, as well as the individual components of each rate for each model pa
+       End-Stage Renal Disease Facility Aggregation Group Performance : 2023-06-01 | text/csv | https://data.cms.gov/sites/default/files/2024-07/245da9ee-780e-41d3-8262-55a3c93c7f4a/ETC-MY4-DF-ModelDetailedResults.csv
+
+   -- End-Stage Renal Disease Facility Aggregation Group Performance : 2023-12-01 | modified 2025-06-09 | license None | 2 files
+       The End-Stage Renal Disease (ESRD) Facility Aggregation Group Performance dataset provides performance information in the End-Stage Renal Disease (ESRD) Treatment Choices (ETC) Model. The dataset includes information on Performance Payment Adjustment (PPA), Modality Performance Score (MPS), home dialysis rate, and transplant rate, as well as the individual components of each rate for each model pa
+       End-Stage Renal Disease Facility Aggregation Group Performance : 2023-12-01 | text/csv | https://data.cms.gov/sites/default/files/2025-01/59d86a73-5804-4bf6-8ae7-49edf04eb301/ETC-MY5-DF-ModelDetailedResults.csv
+
+   -- End-Stage Renal Disease Facility Aggregation Group Performance : 2024-06-01 | modified 2025-07-01 | license None | 2 files
+       The End-Stage Renal Disease (ESRD) Facility Aggregation Group Performance dataset provides performance information in the End-Stage Renal Disease (ESRD) Treatment Choices (ETC) Model. The dataset includes information on Performance Payment Adjustment (PPA), Modality Performance Score (MPS), home dialysis rate, and transplant rate, as well as the individual components of each rate for each model pa
+       End-Stage Renal Disease Facility Aggregation Group Performance : 2024-06-01 | text/csv | https://data.cms.gov/sites/default/files/2025-06/03d06752-b9b7-4d7a-982b-cc7f8133234f/ETC-MY6-DF-ModelDetailedResults.csv
+
+   -- End-Stage Renal Disease Facility Aggregation Group Performance : 2024-12-01 | modified 2025-12-22 | license None | 3 files
+       The End-Stage Renal Disease (ESRD) Facility Aggregation Group Performance dataset provides performance information in the End-Stage Renal Disease (ESRD) Treatment Choices (ETC) Model. The dataset includes information on Performance Payment Adjustment (PPA), Modality Performance Score (MPS), home dialysis rate, and transplant rate, as well as the individual components of each rate for each model pa
+       End-Stage Renal Disease Facility Aggregation Group Performance : 2024-12-01 | text/csv | https://data.cms.gov/sites/default/files/2025-12/ed7f688a-f5d1-4cce-b6e0-538b3ddc2bac/ETC-MY7-DF-ModelDetailedResults.csv
+
+   -- Medicare Dialysis Facilities : 2009-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2009-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2009.zip
+
+   -- Medicare Dialysis Facilities : 2010-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2010-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2010.zip
+
+   -- Medicare Dialysis Facilities : 2011-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2011-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2011.zip
+
+   -- Medicare Dialysis Facilities : 2012-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2012-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2012.zip
+
+   -- Medicare Dialysis Facilities : 2013-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2013-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2013.zip
+
+   -- Medicare Dialysis Facilities : 2014-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2014-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2014.zip
+
+   -- Medicare Dialysis Facilities : 2015-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2015-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2015.zip
+
+   -- Medicare Dialysis Facilities : 2016-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2016-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2016.zip
+
+   -- Medicare Dialysis Facilities : 2017-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2017-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2017.zip
+
+   -- Medicare Dialysis Facilities : 2018-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2018-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2018.zip
+
+   -- Medicare Dialysis Facilities : 2019-12-31 | modified 2021-07-21 | license None | 1 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2019-12-31 | application/zip | https://data.cms.gov/sites/default/files/2021-07/dfr_data_2019.zip
+
+   -- Medicare Dialysis Facilities : 2020-12-30 | modified 2024-09-06 | license None | 2 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2020-12-30 | text/csv | https://data.cms.gov/sites/default/files/2020-12/7q25-ht2t.csv
+
+   -- Medicare Dialysis Facilities : 2021-12-30 | modified 2024-09-06 | license None | 2 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2021-12-30 | text/csv | https://data.cms.gov/sites/default/files/2021-01/FY_2021_Facility_Level_Dialysis_Facility_Reports.csv
+
+   -- Medicare Dialysis Facilities : 2022-12-31 | modified 2022-02-10 | license None | 2 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2022-12-31 | text/csv | https://data.cms.gov/sites/default/files/2022-02/48802694-7450-47c3-a61f-dad7d392037c/dfr_facility_socrata_fy2022.csv
+
+   -- Medicare Dialysis Facilities : 2023-01-01 | modified 2023-03-06 | license None | 2 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2023-01-01 | text/csv | https://data.cms.gov/sites/default/files/2023-02/2eeb2aa7-05cd-4b7a-a4b2-62e82da03b96/dfr_facility_socrata_fy2023.csv
+
+   -- Medicare Dialysis Facilities : 2024-01-01 | modified 2024-02-29 | license None | 2 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2024-01-01 | text/csv | https://data.cms.gov/sites/default/files/2024-02/b2c2658d-e19d-48db-8b3b-9d343a4d395f/dfr_facility_socrata_fy2024.csv
+
+   -- Medicare Dialysis Facilities : 2025-01-01 | modified 2025-09-10 | license None | 2 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2025-01-01 | text/csv | https://data.cms.gov/sites/default/files/2025-04/94d61c1e-b20f-47a9-b236-521016b54b0f/dfr_facility_socrata_fy2025_resubmit.csv
+
+   -- Medicare Dialysis Facilities : 2026-01-01 | modified 2026-01-27 | license None | 3 files
+       The Medicare Dialysis Facilities data provides information on clinical and patient measures for Medicare-certified ESRD facilities, also known as dialysis facilities. It contains data on patient characteristics, treatment patterns, hospitalization, mortality, and transplantation patterns in Medicare-certified dialysis facilities. The following four data files are available for download each year, 
+       Medicare Dialysis Facilities : 2026-01-01 | text/csv | https://data.cms.gov/sites/default/files/2026-01/ed154ad0-6a9c-4a7b-9272-c86191971742/dfr_facility_socrata_fy2026.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2023-12-31 | modified 2024-10-15 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2023-12-31 | text/csv | https://data.cms.gov/sites/default/files/2024-03/dd671b87-e70b-47f2-86e1-efd5c372848f/Provider_of_Services_File_HHA_ASC_Hospices_iQiES_2023_Q4.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2024-03-24 | modified 2024-10-15 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2024-03-24 | text/csv | https://data.cms.gov/sites/default/files/2024-04/07df1751-1412-48a9-b912-d43d35a8b958/ProviderOfService_iQIES_Mar24.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2024-04-01 | modified 2024-10-15 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2024-04-01 | text/csv | https://data.cms.gov/sites/default/files/2024-07/b90d4c1c-f829-4a99-ae4d-9455ac737d73/iQIES%20HHA_HOSPICE_ASC_data%20Q2%202024.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2024-09-01 | modified 2024-10-15 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2024-09-01 | text/csv | https://data.cms.gov/sites/default/files/2024-10/3dc6c654-92d0-43e9-af6c-71cc0ea871a4/iQIES%20HHA_HOSPICE_ASC_data%20Q3%202024.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2024-12-02 | modified 2025-01-16 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2024-12-02 | text/csv | https://data.cms.gov/sites/default/files/2025-01/bb6fa48f-a739-4655-b956-62c20d24cc34/iQIES%20HHA_HOSPICE_ASC_data%20Q4%202024.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-01-02 | modified 2025-05-08 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2025-01-02 | text/csv | https://data.cms.gov/sites/default/files/2025-05/39af6920-e19d-4a0d-94bf-9a56a0c8a565/ProviderOfService_iQIES_May2025.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-04-01 | modified 2025-07-16 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2025-04-01 | text/csv | https://data.cms.gov/sites/default/files/2025-07/960cbc13-d444-4227-9ff3-028a2a168999/POS_File_iQIES_HHA_ASC_and_Hospice_Providers_Q2_2025.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-07-01 | modified 2025-12-10 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-07-01 | text/csv | https://data.cms.gov/sites/default/files/2025-12/4b384fb0-1682-4b17-b548-20257b15750d/ProviderOfService_iQIES_Oct2025.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-10-01 | modified 2026-08-14 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-10-01 | text/csv | https://data.cms.gov/sites/default/files/2026-01/ae2f97b6-19d8-4d61-9f46-60c383369d64/POS_File_iQIES_Q4_2025.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-01-01 | modified 2026-04-15 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-01-01 | text/csv | https://data.cms.gov/sites/default/files/2026-04/90983850-6dfe-4886-9dfa-1a3890a655b3/POS_File_iQIES_Q1_2026.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-04-01 | modified 2026-08-10 | license None | 2 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-04-01 | text/csv | https://data.cms.gov/sites/default/files/2026-08/9f345e2d-5199-4630-a08b-9b45581a9a2a/POS_iQIES.DATA.Q2_2026.csv
+
+   -- Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-07-01 | modified 2026-10-16 | license None | 3 files
+       The Internet Quality Improvement and Evaluation System (iQIES) Provider of Services File (POS) includes provider demographic and associated certification information for Home Health Agency, Ambulatory Surgical Center, Hospice, Nursing Home, Organ Procurement Organization, Portable X-ray, End-Stage Renal Disease, Intermediate Care Facilities for Individuals with Intellectual Disabilities, Outpatien
+       Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-07-01 | text/csv | https://data.cms.gov/sites/default/files/2026-10/d7e32873-6bf0-4719-9048-376972900d5c/POS_iQIES.DATA.Q3_2026.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2011-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2011-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/c7dc088b-c0ed-40d0-9cfa-653f9313008f/POS_CLIA_Q4_2011.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2012-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2012-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/3ea4f3db-9090-455a-b8fe-95f297cfac93/POS_CLIA_Q4_2012.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2013-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2013-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/ab7744c5-7a27-40e8-9f2f-9735772c9af7/POS_CLIA_Q4_2013.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2014-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2014-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/dd507d82-98b0-4a6b-a005-4fefc90a8d23/POS_CLIA_Q4_2014.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2015-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2015-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/e1b49404-7909-4d53-a46c-27fbc07fcc84/POS_CLIA_Q4_2015.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2016-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2016-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/b709cf37-2df2-4553-a2f1-90bfff21deaf/POS_CLIA_Q4_2016.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2017-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2017-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/b99b98c3-4f6b-494e-8784-e0253b6d78ad/POS_CLIA_Q4_2017.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2018-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2018-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/d7de707e-36f2-481d-b6e3-0555b702f341/POS_CLIA_Q4_2018.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2019-03-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2019-03-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/46d63ef5-b8de-454b-89fe-ecfe1a442cc4/POS_CLIA_Q1_2019.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2019-06-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2019-06-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/316152a2-c2dc-4307-8cbc-ee5b40782696/POS_CLIA_Q2_2019.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2019-09-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2019-09-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/556d5ca8-59e7-4898-9399-7781b8f06858/POS_CLIA_Q3_2019.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2019-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2019-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/532a0cfb-ab4f-422b-b633-eed9dd854214/POS_CLIA_Q4_2019.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2020-03-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2020-03-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/f0cf7954-88e5-44a1-9635-d53223db7474/POS_CLIA_Q1_2020.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2020-06-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2020-06-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/99407f19-aaa2-4298-a02b-a20c33794349/POS_CLIA_Q2_2020.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2020-09-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2020-09-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/828adaf6-0b1c-455c-bb27-f969d96f815d/POS_CLIA_Q3_2020.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2020-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2020-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/d663ab62-595f-4e48-a954-348104de31d7/POS_CLIA_Q4_2020.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2021-03-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2021-03-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/ef7a5746-24fb-4209-a7b9-378ba6358b64/POS_CLIA_Q1_2021.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2021-06-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2021-06-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/90df9c64-9a86-4dbb-b61f-29b336a9e72e/POS_CLIA_Q2_2021.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2021-09-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2021-09-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/0f08c700-434e-4a95-a6c3-d4aea2811872/POS_CLIA_Q3_2021.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2021-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2021-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/bb53565c-758d-4a04-bb5d-83d87fcb68b4/POS_CLIA_Q4_2021.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2022-03-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2022-03-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/3af541c5-4a5e-48d7-8e15-a9d927972d61/POS_CLIA_Q1_2022.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2022-06-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2022-06-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/da1d4b97-648d-40d0-bf0e-7241e525fe10/POS_CLIA_Q2_2022.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2022-09-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2022-09-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/be65f021-16f4-4367-9838-467959e3c6e8/POS_CLIA_Q3_2022.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2022-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2022-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/4d38d050-1df1-4dac-9545-7b0aa08eccf6/POS_CLIA_Q4_2022.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2023-03-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2023-03-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/0caeaf48-a878-4f55-acb7-271590cd848b/POS_CLIA_Q1_2023.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2023-06-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2023-06-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/ae0cba34-15b9-4d01-bf4f-b336ceb796d6/POS_CLIA_Q2_2023.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2023-09-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2023-09-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/cf1ecddc-d73b-4369-88eb-db03c00eb053/POS_CLIA_Q3_2023.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2023-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2023-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/51fbe9b5-9320-42d0-a84e-779ae34605f6/POS_CLIA_Q4_2023.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2024-03-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2024-03-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/3e6751f8-d76f-44fb-a37f-461176126c08/POS_CLIA_Q1_2024.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2024-04-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2024-04-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/1f3a244b-6117-4a7d-9bba-7950ab8312b3/POS_CLIA_Q2_2024.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2024-09-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2024-09-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/96b6a5e3-e988-458c-8b90-f421202ff794/POS_CLIA_Q3_2024.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2024-12-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2024-12-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/83eb4a6c-1ce7-4b40-915f-b37c5dc78fd4/POS_CLIA_Q4_2024.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2025-01-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2025-01-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/9d78766f-948f-4b2c-9f75-fca7bddfa07d/POS_CLIA_Q1_2025.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2025-04-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2025-04-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/240643e6-b6e6-44ee-80be-8c9a03397b33/POS_CLIA_Q2_2025.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2025-07-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2025-07-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/6b89bc5b-bc6a-4051-9e84-5d4e1ae508e7/POS_CLIA_Q3_2025.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2025-10-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2025-10-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/6d3223d7-b015-4400-8e38-34f4d596e7d8/POS_CLIA_Q4_2025.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2026-01-02 | modified 2026-07-06 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2026-01-02 | text/csv | https://data.cms.gov/sites/default/files/2026-06/0c33e40b-2941-4653-979d-658b28afb523/POS_CLIA_Q1_2026.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2026-04-01 | modified 2026-07-16 | license None | 2 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2026-04-01 | text/csv | https://data.cms.gov/sites/default/files/2026-07/633ce84d-b9ba-4ef2-aff5-d5cde49db4c6/Clia_DATA.Q2_2026.csv
+
+   -- Provider of Services File - Clinical Laboratories : 2026-07-01 | modified 2026-10-16 | license None | 3 files
+       The Provider of Services (POS) File - Clinical Laboratories (CLIA) data provides demographic and types of testing services the lab provides along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating laboratories.
+       Provider of Services File - Clinical Laboratories : 2026-07-01 | text/csv | https://data.cms.gov/sites/default/files/2026-10/fb46beda-9e19-4141-882e-7da5fd35b6da/Clia_Data.Q3_2026.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2011-12-31 | modified 2021-05-20 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2011-12-31 | text/csv | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC11.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2012-12-31 | modified 2021-05-20 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2012-12-31 | text/csv | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC12_0.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2013-12-31 | modified 2021-05-20 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2013-12-31 | text/csv | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC13.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2014-12-31 | modified 2021-05-20 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2014-12-31 | text/csv | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC14.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2015-12-31 | modified 2021-05-20 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2015-12-31 | text/csv | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC15.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2016-12-31 | modified 2021-05-20 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2016-12-31 | text/csv | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC16.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2017-12-31 | modified 2021-01-11 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2017-12-31 | text/csv | https://data.cms.gov/sites/default/files/2019-12/pos_other_dec17.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2018-12-31 | modified 2021-01-11 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2018-12-31 | text/csv | https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_DEC18.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2019-03-31 | modified 2021-01-11 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2019-03-31 | text/csv | https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_MAR19.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2019-06-30 | modified 2021-01-11 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2019-06-30 | text/csv | https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_JUN19.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2019-09-30 | modified 2022-01-04 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2019-09-30 | text/csv | https://data.cms.gov/sites/default/files/2022-01/POS_OTHER_SEP19.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2019-12-31 | modified 2021-01-11 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2019-12-31 | text/csv | https://data.cms.gov/sites/default/files/2020-01/POS_OTHER_DEC19.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2020-03-31 | modified 2020-12-21 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2020-03-31 | text/csv | https://data.cms.gov/sites/default/files/2020-09/POS_OTHER_MAR20.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2020-06-30 | modified 2020-12-21 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2020-06-30 | text/csv | https://data.cms.gov/sites/default/files/2020-12/Provider_of_Services_File_-_OTHER_-_June_2020.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2020-09-30 | modified 2021-05-20 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2020-09-30 | text/csv | https://data.cms.gov/sites/default/files/2020-12/pos_other_sep20.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2020-12-30 | modified 2021-05-20 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2020-12-30 | text/csv | https://data.cms.gov/sites/default/files/2021-01/pos_other_Dec20.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2021-03-31 | modified 2021-07-20 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2021-03-31 | text/csv | https://data.cms.gov/sites/default/files/2021-07/provider_of_services_file_-_other_-_march_2021-2.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2021-06-30 | modified 2021-07-23 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2021-06-30 | text/csv | https://data.cms.gov/sites/default/files/2021-07/provider_of_services_file_hospital_non_hospital_facilities_2021_06_30.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2021-09-30 | modified 2021-10-29 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2021-09-30 | text/csv | https://data.cms.gov/sites/default/files/2021-10/316748e9-631b-4a66-8768-0b26f26e2a1f/POS_OTHER_SEP21.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2021-12-31 | modified 2022-01-10 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2021-12-31 | text/csv | https://data.cms.gov/sites/default/files/2022-01/7c42638e-cbe1-4b03-ada2-ab8d2879308d/POS_OTHER_DEC21.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2022-03-31 | modified 2022-04-14 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2022-03-31 | text/csv | https://data.cms.gov/sites/default/files/2022-04/c8185a9d-9746-456b-a376-1cb093adaadd/POS_OTHER_MAR22_0.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2022-06-30 | modified 2022-09-19 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2022-06-30 | text/csv | https://data.cms.gov/sites/default/files/2022-07/cda4a332-4b06-4286-8fb8-09c05ca89002/OTHER_Q2Y22.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2022-09-30 | modified 2022-10-25 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2022-09-30 | text/csv | https://data.cms.gov/sites/default/files/2022-10/34be422b-af0d-4375-ae06-9faaaae1d2a9/OTHER_Q3Y22.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2022-12-31 | modified 2023-03-07 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2022-12-31 | text/csv | https://data.cms.gov/sites/default/files/2023-01/77f97345-7163-4c5d-befd-f01935192b6d/POS_OTHER_DEC22.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2023-03-31 | modified 2023-05-11 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2023-03-31 | text/csv | https://data.cms.gov/sites/default/files/2023-05/fc2836ec-8ef5-4a19-b0d5-d41465659723/POS_OTHER_MAR23.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2023-06-01 | modified 2023-07-26 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2023-06-01 | text/csv | https://data.cms.gov/sites/default/files/2023-07/5dd04a75-c10c-4fe9-a63b-ad8192d5c5b4/POS_OTHER_JUN23.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2023-09-01 | modified 2023-10-17 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2023-09-01 | text/csv | https://data.cms.gov/sites/default/files/2023-10/d31888c4-2059-4283-9c6c-fd15a72c433a/POS_OTHER_Sep23.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2023-12-31 | modified 2024-02-27 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2023-12-31 | text/csv | https://data.cms.gov/sites/default/files/2024-01/910b39e6-b254-4c60-821c-03e783764d94/other_data_yr23.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2024-03-31 | modified 2024-04-11 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2024-03-31 | text/csv | https://data.cms.gov/sites/default/files/2024-04/771e0262-586e-44db-9364-fda207504088/other_data_mar24.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2024-04-01 | modified 2024-07-18 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2024-04-01 | text/csv | https://data.cms.gov/sites/default/files/2024-07/33f48309-0441-48c1-81d2-b21e70090bcb/other_data_Q2%202024.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2024-09-01 | modified 2024-10-15 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2024-09-01 | text/csv | https://data.cms.gov/sites/default/files/2024-10/4f4eeaac-2766-4eec-a905-7ca6fe9866a3/other_data_Q3%202024.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2024-12-02 | modified 2025-01-31 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2024-12-02 | text/csv | https://data.cms.gov/sites/default/files/2025-01/b5fb8b31-8e6e-41d0-8d73-8da1e2185ee2/PQWB.POSQ.OTHER.DATA.DEC24.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2025-01-01 | modified 2025-04-25 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2025-01-01 | text/csv | https://data.cms.gov/sites/default/files/2025-04/52ac594d-c42d-4377-9c03-309d6a783dc4/PQWB.POSQ.CLIA.DATA.MAR25.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2025-04-02 | modified 2025-08-07 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Hospital & Non-Hospital Facilities : 2025-04-02 | text/csv | https://data.cms.gov/sites/default/files/2025-08/ab6b6f06-c7e6-49f1-a93d-c4564dfa394f/Hospital_and_Other_data_Q2_2025.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2025-07-01 | modified 2025-12-10 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Quality Improvement and Evaluation System : 2025-07-01 | text/csv | https://data.cms.gov/sites/default/files/2025-12/bba35b60-e5ba-4660-8d0a-c9703192eca3/Hospital_and_other.DATA.Q3_2025.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2025-10-01 | modified 2026-01-12 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Quality Improvement and Evaluation System : 2025-10-01 | text/csv | https://data.cms.gov/sites/default/files/2026-01/c500f848-83b3-4f29-a677-562243a2f23b/Hospital_and_other.DATA.Q4_2025.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2026-01-01 | modified 2026-04-15 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Quality Improvement and Evaluation System : 2026-01-01 | text/csv | https://data.cms.gov/sites/default/files/2026-04/8ff9bcf4-032e-4a6f-b1c1-d8f1c2e96885/Hospital_and_other.DATA.Q1_2026.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2026-04-01 | modified 2026-07-16 | license None | 2 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Quality Improvement and Evaluation System : 2026-04-01 | text/csv | https://data.cms.gov/sites/default/files/2026-07/7780b4e3-4c4b-4811-8884-65ca23b7a4e8/Hospital_and_other.DATA.Q2_2026.csv
+
+   -- Provider of Services File - Quality Improvement and Evaluation System : 2026-07-01 | modified 2026-10-16 | license None | 3 files
+       The Provider of Services File (POS) - Quality Improvement and Evaluation System (QIES) data provides provider demographic and associated certification information for hospital & non-hospital facilities along with the provider number (CMS Certification Number), name, address, and other characteristics of the participating providers.
+       Provider of Services File - Quality Improvement and Evaluation System : 2026-07-01 | text/csv | https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv
+
+===== NBER https://data.nber.org/pos/
+   200, 8,434 bytes, 87 links
+      1984/
+      1985/
+      1986/
+      1987/
+      1988/
+      1989/
+      1990/
+      1991-04/
+      1991/
+      1992-04/
+      1992/
+      1993-04/
+      1993/
+      1994-04/
+      1994/
+      1995-04/
+      1995/
+      1996-04/
+      1996/
+      1997-04/
+      1997/
+      1998/
+      1999-04/
+      1999/
+      2000-04/
+      2000/
+      2001/
+      2002/
+      2003/
+      2004/
+      2005/
+      2006/
+      2007-04/
+      2007/
+      2008/
+      2009/
+      2010/
+      2011/
+      2012/
+      2013/
+      2014/
+      2015/
+      2016/
+      2017/
+      2018/
+      2019/
+      2019bad/
+      2019broke/
+      2019new/
+      2022/
+      CMS1539.pdf
+      DEC05.zip
+      DEC06.zip
+      POS1984_90/
+      POS_MOVED_TO__homes_data_cms_pos_20240718
+      PUFOrderFormSept2009.zip
+      PUFOrderFormWorksheet.zip
+      PUF_REQUEST_WORKSHEET_092409.csv
+      PUF_REQUEST_WORKSHEET_102512.xls
+      pos-prov-to-2011-suggested-crosswalk.txt
+      pos.html
+      pos1991_2008.dta
+
+===== NBER https://data.nber.org/pos/2010/
+   200, 7,112 bytes, 45 links
+      /pos/
+      DEC10_CLIA_CSV.zip
+      DEC10_CLIA_FLAT.zip
+      DEC10_OTHER_CSV.zip
+      DEC10_OTHER_FLAT.zip
+      EXTRACT.POSY.CLIA.YR10.zip
+      EXTRACT.POSY.OTHER.YR10.zip
+      POS2010.html
+      POS_CLIA_DEC10.csv
+      POS_OTHER_DEC10.csv
+      desc_pos2010.txt
+      desc_posclia2010.txt
+      pos2010.csv
+      pos2010.csv.zip
+      pos2010.dta
+      pos2010.dta.bz2
+      pos2010.dta.zip
+      pos2010.log
+      pos2010.lst
+      pos2010.sas
+      pos2010.sas7bdat
+      pos2010.sas7bdat.bz2
+      pos2010.sas7bdat.zip
+      pos2010clia.dta.bz2
+      pos2010clia.sas7bdat.bz2
+      posclia2010.csv
+      posclia2010.csv.zip
+      posclia2010.dta
+      posclia2010.dta.zip
+      posclia2010.sas7bdat
+      posclia2010.sas7bdat.zip
+
+===== NBER https://data.nber.org/pos/1995/
+   200, 5,704 bytes, 24 links
+      /pos/
+      desc_pos1995.txt
+      from_layout1995.txt
+      pos1995.csv
+      pos1995.csv.zip
+      pos1995.dta
+      pos1995.dta.bz2
+      pos1995.dta.zip
+      pos1995.log
+      pos1995.lst
+      pos1995.rdata
+      pos1995.sas
+      pos1995.sas7bdat
+      pos1995.sas7bdat.bz2
+      pos1995.sas7bdat.zip
+      pos1995a.sas
+      pos95data.txt
+      pos95data.txt.zip
+      poscobol95.txt
+      poslayout95.txt
+      possas95.txt
+
+===== NBER https://www.nber.org/research/data/provider-services-files
+   200, 136,060 bytes, 688 links
+      /calls-papers-and-proposals
+      /career-resources/postdoctoral-and-graduate-fellows-academic-year-2026-27
+      /career-resources/research-assistant-positions-nber
+      /career-resources/research-assistant-positions-not-nber
+      /career-resources/staff-positions-nber
+      /core/modules/system/css/components/position-container.module.css?tqs37a
+      /research/videos/2026-18th-annual-feldstein-lecture-mark-duggan-social-security-reform-era-fiscal-deficits
+      /research/videos/2026-methods-lecture-melissa-dell-and-ashesh-rambachan-estimation-and-inference-ai-generated-data
+      /research/videos/2026-si-household-finance-paul-goldsmith-pinkham-using-ai-household-finance-research-practical-guide
+      /taxonomy/term/4708
+      /themes/custom/nber/assets/fonts/TiemposHeadlineWeb-Bold.woff2
+      /themes/custom/nber/assets/fonts/TiemposHeadlineWeb-Medium.woff2
+      /themes/custom/nber/assets/fonts/TiemposHeadlineWeb-Regular.woff2
+      http://www.cms.gov/Medicare/CMS-Forms/CMS-Forms/Downloads/CMS1539.pdf
+      https://bsky.app/intent/compose?text=Provider%20of%20Services%20Files+https://www.nber.org/research/data/provider-services-files
+      https://data.nber.org/cms/pos/csv
+      https://data.nber.org/cms/pos/docs
+      https://data.nber.org/cms/pos/dta/
+      https://data.nber.org/cms/pos/raw/
+      https://data.nber.org/cms/pos/sas/
+      https://data.nber.org/pos/1984/1-29-82Dated_POS.pdf
+      https://data.nber.org/pos/1984/desc/pos1984
+      https://data.nber.org/pos/1984/pos1984.csv.zip
+      https://data.nber.org/pos/1984/pos1984.dta.zip
+      https://data.nber.org/pos/1984/pos1984.sas
+      https://data.nber.org/pos/1984/pos1984.sas7bdat.zip
+      https://data.nber.org/pos/1984/wm.provider.cy84.us100.zip
+      https://data.nber.org/pos/1985/desc/pos1985
+      https://data.nber.org/pos/1985/pos1985.csv.zip
+      https://data.nber.org/pos/1985/pos1985.dta.zip
+      https://data.nber.org/pos/1985/pos1985.sas
+      https://data.nber.org/pos/1985/pos1985.sas7bdat.zip
+      https://data.nber.org/pos/1985/wm.provider.cy85.us100.zip
+      https://data.nber.org/pos/1986/desc/pos1986
+      https://data.nber.org/pos/1986/pos1986.csv.zip
+      https://data.nber.org/pos/1986/pos1986.dta.zip
+      https://data.nber.org/pos/1986/pos1986.sas
+      https://data.nber.org/pos/1986/pos1986.sas7bdat.zip
+      https://data.nber.org/pos/1986/wm.provider.cy86.us100.zip
+      https://data.nber.org/pos/1987/desc/pos1987
+      https://data.nber.org/pos/1987/pos1987.csv.zip
+      https://data.nber.org/pos/1987/pos1987.dta.zip
+      https://data.nber.org/pos/1987/pos1987.sas
+      https://data.nber.org/pos/1987/pos1987.sas7bdat.zip
+      https://data.nber.org/pos/1987/wm.provider.cy87.us100.zip
+      https://data.nber.org/pos/1988/desc/pos1988
+      https://data.nber.org/pos/1988/pos1988.csv.zip
+      https://data.nber.org/pos/1988/pos1988.dta.zip
+      https://data.nber.org/pos/1988/pos1988.sas
+      https://data.nber.org/pos/1988/pos1988.sas7bdat.zip
+      https://data.nber.org/pos/1988/wm.provider.cy88.us100.zip
+      https://data.nber.org/pos/1989/desc/pos1989
+      https://data.nber.org/pos/1989/pos1989.csv.zip
+      https://data.nber.org/pos/1989/pos1989.dta.zip
+      https://data.nber.org/pos/1989/pos1989.sas
+      https://data.nber.org/pos/1989/pos1989.sas7bdat.zip
+      https://data.nber.org/pos/1989/wm.provider.cy89.us100.zip
+      https://data.nber.org/pos/1990/desc/pos1990
+      https://data.nber.org/pos/1990/pos1990.csv.zip
+      https://data.nber.org/pos/1990/pos1990.dta.zip
+      https://data.nber.org/pos/1990/pos1990.sas
+      https://data.nber.org/pos/1990/pos1990.sas7bdat.zip
+      https://data.nber.org/pos/1990/wm.provider.cy90.us100.zip
+      https://data.nber.org/pos/1991/POS1991Data.zip
+      https://data.nber.org/pos/1991/desc/pos1991
+      https://data.nber.org/pos/1991/pos1991.csv.zip
+      https://data.nber.org/pos/1991/pos1991.dta.zip
+      https://data.nber.org/pos/1991/pos1991.sas
+      https://data.nber.org/pos/1991/pos1991.sas7bdat.zip
+      https://data.nber.org/pos/1991/poscobol91.txt
+      https://data.nber.org/pos/1991/poslayout91.txt
+      https://data.nber.org/pos/1991/possas91.txt
+      https://data.nber.org/pos/1992/POS1992Data.zip
+      https://data.nber.org/pos/1992/desc/pos1992
+      https://data.nber.org/pos/1992/pos1992.csv.zip
+      https://data.nber.org/pos/1992/pos1992.dta.zip
+      https://data.nber.org/pos/1992/pos1992.sas
+      https://data.nber.org/pos/1992/pos1992.sas7bdat.zip
+      https://data.nber.org/pos/1992/poscobol92.txt
+      https://data.nber.org/pos/1992/poslayout92.txt
+      https://data.nber.org/pos/1992/possas92.txt
+      https://data.nber.org/pos/1993/POS1993Data.zip
+      https://data.nber.org/pos/1993/desc/pos1993
+      https://data.nber.org/pos/1993/pos1993.csv.zip
+      https://data.nber.org/pos/1993/pos1993.dta.zip
+      https://data.nber.org/pos/1993/pos1993.sas
+      https://data.nber.org/pos/1993/pos1993.sas7bdat.zip
+      https://data.nber.org/pos/1993/poscobol93.txt
+      https://data.nber.org/pos/1993/poslayout93.txt
+      https://data.nber.org/pos/1993/possas93.txt
+      https://data.nber.org/pos/1994/desc/pos1994
+      https://data.nber.org/pos/1994/pos1994.csv.zip
+      https://data.nber.org/pos/1994/pos1994.dta.zip
+      https://data.nber.org/pos/1994/pos1994.sas
+      https://data.nber.org/pos/1994/pos1994.sas7bdat.zip
+      https://data.nber.org/pos/1994/pos94data.txt.zip
+      https://data.nber.org/pos/1994/poscobol94.txt
+      https://data.nber.org/pos/1994/poslayout94.txt
+      https://data.nber.org/pos/1994/possas94.txt
+      https://data.nber.org/pos/1995/desc/pos1995
+      https://data.nber.org/pos/1995/pos1995.csv.zip
+      https://data.nber.org/pos/1995/pos1995.dta.zip
+      https://data.nber.org/pos/1995/pos1995.sas
+      https://data.nber.org/pos/1995/pos1995.sas7bdat.zip
+      https://data.nber.org/pos/1995/pos95data.txt.zip
+      https://data.nber.org/pos/1995/poscobol95.txt
+      https://data.nber.org/pos/1995/poslayout95.txt
+      https://data.nber.org/pos/1995/possas95.txt
+      https://data.nber.org/pos/1996/POS96DATA.TXT.zip
+      https://data.nber.org/pos/1996/desc/pos1996
+      https://data.nber.org/pos/1996/pos1996.csv.zip
+      https://data.nber.org/pos/1996/pos1996.dta.zip
+      https://data.nber.org/pos/1996/pos1996.sas
+      https://data.nber.org/pos/1996/pos1996.sas7bdat.zip
+      https://data.nber.org/pos/1996/poscobol96.txt
+      https://data.nber.org/pos/1996/poslayout96.txt
+      https://data.nber.org/pos/1996/possas96.txt
+      https://data.nber.org/pos/1997/POS97CLEA.TXT.zip
+      https://data.nber.org/pos/1997/POS97OTHER.TXT.zip
+      https://data.nber.org/pos/1997/desc/pos1997
+
+===== CMS page of ESRD files
+   200, 199,847 bytes
+      /covidvax-provider
+      /files/document/agent/broker-help-desks.pdf
+      /files/zip/esrd-provider-puf-01dec2019.zip
+      /files/zip/esrd-provider-puf-01feb2020.zip
+      /files/zip/esrd-provider-puf-01jan2020.zip
+      /medicare/coding-billing/provider-customer-service-program
+      /medicare/coordination-benefits-recovery/provider-services
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/e20180601-esrd-provider-puf-01jun2018.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/e20180701-esrd-provider-puf-01july2018.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01apr2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01aug2018.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01aug2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01dec2018.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01feb2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01jan2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01jul2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01jun2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01mar2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01may2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01nov2018.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01oct2018.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01sep2018.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-01sep2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-as-of-01nov2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-as-of-01oct2019.zip
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd-provider-puf-specification-04aug2005.pdf
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd_pop_puf_datadesc_may2019%60.pdf
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd_pop_puf_summary_oct2018.pdf
+      /medicare/end-stage-renal-disease/esrdgeneralinformation/downloads/esrd_pop_puf_tech_factsheet_revoct2018.pdf
+      /medicare/enrollment-renewal/providers-suppliers
+      /medicare/health-drug-plans/provider-complaints-form
+      /medicare/payment/fee-for-service-providers/part-b-drugs/average-drug-sales-price
+      /medicare/regulations-guidance/provider-reimbursement-review-board
+      /training-education/find-provider-type/employers-unions
+      /training-education/find-provider-type/facilities
+      /training-education/find-provider-type/health-drug-plans
+      /training-education/find-provider-type/physicians-other-health-professionals
+      https://downloads.cms.gov/files/admit_treatment.zip
+      https://downloads.cms.gov/files/cl_anemia_mgt.zip
+      https://downloads.cms.gov/files/cl_esa.zip
+      https://downloads.cms.gov/files/cl_fluid_wt_mgt.zip
+      https://downloads.cms.gov/files/cl_hd_adqcy.zip
+      https://downloads.cms.gov/files/cl_hd_infection.zip
+      https://downloads.cms.gov/files/cl_hd_va.zip
+      https://downloads.cms.gov/files/cl_hospitalization.zip
+      https://downloads.cms.gov/files/cl_iron.zip
+      https://downloads.cms.gov/files/cl_mineralmet.zip
+      https://downloads.cms.gov/files/cl_pd_adqcy.zip
+      https://downloads.cms.gov/files/cl_pd_infection.zip
+      https://downloads.cms.gov/files/cl_va_infection.zip
+      https://downloads.cms.gov/files/cl_vaccination.zip
+      https://downloads.cms.gov/files/form_2728.zip
+      https://downloads.cms.gov/files/patient_summary.zip
+
+===== today's list of dialysis facilities
+    Dialysis Facility - Listing by Facility | modified 2026-10-22 | released 2026-10-28 | license None | https://data.cms.gov/provider-data/sites/default/files/resources/610e4ab03db86f9cfac93530c3ba5a7c_1792706819/DFC_FACILITY_2.csv
+   rows 7471 columns 146
+   first columns: ['CMS Certification Number (CCN)', 'Network', 'Facility Name', 'Five Star Date', 'Five Star', 'Five Star Data Availability Code', 'Address Line 1', 'Address Line 2', 'City/Town', 'State', 'ZIP Code', 'County/Parish', 'Telephone Number', 'Profit or Non-Profit', 'Chain Owned', 'Chain Organization', 'Late Shift', '# of Dialysis Stations', 'Offers in-center hemodialysis', 'Offers peritoneal dialysis', 'Offers home hemodialysis training', 'Certification Date', 'Claims Date', 'EQRS Date', 'SMR Date', 'Patient Survival Category Text']
+   did not work: KeyError 'Certification or Recertification Date'
+
+===== which Provider of Services files there are
+   sets: ['Provider of Services File - Internet Quality Improvement and Evaluation System : 2023-12-31', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2024-03-24', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2024-04-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2024-09-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2024-12-02', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-01-02', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-04-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-07-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-10-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-01-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-04-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-07-01', 'Provider of Services File - Clinical Laboratories : 2011-12-02', 'Provider of Services File - Clinical Laboratories : 2012-12-02', 'Provider of Services File - Clinical Laboratories : 2013-12-02', 'Provider of Services File - Clinical Laboratories : 2014-12-02', 'Provider of Services File - Clinical Laboratories : 2015-12-02', 'Provider of Services File - Clinical Laboratories : 2016-12-02', 'Provider of Services File - Clinical Laboratories : 2017-12-02', 'Provider of Services File - Clinical Laboratories : 2018-12-02', 'Provider of Services File - Clinical Laboratories : 2019-03-02', 'Provider of Services File - Clinical Laboratories : 2019-06-02', 'Provider of Services File - Clinical Laboratories : 2019-09-02', 'Provider of Services File - Clinical Laboratories : 2019-12-02', 'Provider of Services File - Clinical Laboratories : 2020-03-02', 'Provider of Services File - Clinical Laboratories : 2020-06-02', 'Provider of Services File - Clinical Laboratories : 2020-09-02', 'Provider of Services File - Clinical Laboratories : 2020-12-02', 'Provider of Services File - Clinical Laboratories : 2021-03-02', 'Provider of Services File - Clinical Laboratories : 2021-06-02', 'Provider of Services File - Clinical Laboratories : 2021-09-02', 'Provider of Services File - Clinical Laboratories : 2021-12-02', 'Provider of Services File - Clinical Laboratories : 2022-03-02', 'Provider of Services File - Clinical Laboratories : 2022-06-02', 'Provider of Services File - Clinical Laboratories : 2022-09-02', 'Provider of Services File - Clinical Laboratories : 2022-12-02', 'Provider of Services File - Clinical Laboratories : 2023-03-02', 'Provider of Services File - Clinical Laboratories : 2023-06-02', 'Provider of Services File - Clinical Laboratories : 2023-09-02', 'Provider of Services File - Clinical Laboratories : 2023-12-02', 'Provider of Services File - Clinical Laboratories : 2024-03-02', 'Provider of Services File - Clinical Laboratories : 2024-04-02', 'Provider of Services File - Clinical Laboratories : 2024-09-02', 'Provider of Services File - Clinical Laboratories : 2024-12-02', 'Provider of Services File - Clinical Laboratories : 2025-01-02', 'Provider of Services File - Clinical Laboratories : 2025-04-02', 'Provider of Services File - Clinical Laboratories : 2025-07-02', 'Provider of Services File - Clinical Laboratories : 2025-10-02', 'Provider of Services File - Clinical Laboratories : 2026-01-02', 'Provider of Services File - Clinical Laboratories : 2026-04-01', 'Provider of Services File - Clinical Laboratories : 2026-07-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2011-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2012-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2013-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2014-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2015-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2016-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2017-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2018-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2019-03-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2019-06-30', 'Provider of Services File - Quality Improvement and Evaluation System : 2019-09-30', 'Provider of Services File - Quality Improvement and Evaluation System : 2019-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2020-03-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2020-06-30', 'Provider of Services File - Quality Improvement and Evaluation System : 2020-09-30', 'Provider of Services File - Quality Improvement and Evaluation System : 2020-12-30', 'Provider of Services File - Quality Improvement and Evaluation System : 2021-03-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2021-06-30', 'Provider of Services File - Quality Improvement and Evaluation System : 2021-09-30', 'Provider of Services File - Quality Improvement and Evaluation System : 2021-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2022-03-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2022-06-30', 'Provider of Services File - Quality Improvement and Evaluation System : 2022-09-30', 'Provider of Services File - Quality Improvement and Evaluation System : 2022-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2023-03-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2023-06-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2023-09-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2023-12-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2024-03-31', 'Provider of Services File - Quality Improvement and Evaluation System : 2024-04-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2024-09-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2024-12-02', 'Provider of Services File - Quality Improvement and Evaluation System : 2025-01-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2025-04-02', 'Provider of Services File - Quality Improvement and Evaluation System : 2025-07-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2025-10-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2026-01-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2026-04-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2026-07-01']
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2023-12-31 | 7-e70b-47f2-86e1-efd5c372848f/Provider_of_Services_File_HHA_ASC_Hospices_iQiES_2023_Q4.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2024-03-24 | fault/files/2024-04/07df1751-1412-48a9-b912-d43d35a8b958/ProviderOfService_iQIES_Mar24.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2024-04-01 | /2024-07/b90d4c1c-f829-4a99-ae4d-9455ac737d73/iQIES%20HHA_HOSPICE_ASC_data%20Q2%202024.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2024-09-01 | /2024-10/3dc6c654-92d0-43e9-af6c-71cc0ea871a4/iQIES%20HHA_HOSPICE_ASC_data%20Q3%202024.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2024-12-02 | /2025-01/bb6fa48f-a739-4655-b956-62c20d24cc34/iQIES%20HHA_HOSPICE_ASC_data%20Q4%202024.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2025-01-02 | ult/files/2025-05/39af6920-e19d-4a0d-94bf-9a56a0c8a565/ProviderOfService_iQIES_May2025.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System - Home Health Agency, Ambulatory Surgical Center, and Hospice Providers : 2025-04-01 | cbc13-d444-4227-9ff3-028a2a168999/POS_File_iQIES_HHA_ASC_and_Hospice_Providers_Q2_2025.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-07-01 | ult/files/2025-12/4b384fb0-1682-4b17-b548-20257b15750d/ProviderOfService_iQIES_Oct2025.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-10-01 | ites/default/files/2026-01/ae2f97b6-19d8-4d61-9f46-60c383369d64/POS_File_iQIES_Q4_2025.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-01-01 | ites/default/files/2026-04/90983850-6dfe-4886-9dfa-1a3890a655b3/POS_File_iQIES_Q1_2026.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-04-01 | ites/default/files/2026-08/9f345e2d-5199-4630-a08b-9b45581a9a2a/POS_iQIES.DATA.Q2_2026.csv
+      candidate: Provider of Services File - Internet Quality Improvement and Evaluatio | Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-07-01 | ites/default/files/2026-10/d7e32873-6bf0-4719-9048-376972900d5c/POS_iQIES.DATA.Q3_2026.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2011-12-31 | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC11.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2012-12-31 | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC12_0.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2013-12-31 | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC13.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2014-12-31 | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC14.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2015-12-31 | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC15.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2016-12-31 | https://data.cms.gov/sites/default/files/2021-01/POS_OTHER_DEC16.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2017-12-31 | https://data.cms.gov/sites/default/files/2019-12/pos_other_dec17.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2018-12-31 | https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_DEC18.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2019-03-31 | https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_MAR19.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2019-06-30 | https://data.cms.gov/sites/default/files/2019-12/POS_OTHER_JUN19.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2019-09-30 | https://data.cms.gov/sites/default/files/2022-01/POS_OTHER_SEP19.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2019-12-31 | https://data.cms.gov/sites/default/files/2020-01/POS_OTHER_DEC19.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2020-03-31 | https://data.cms.gov/sites/default/files/2020-09/POS_OTHER_MAR20.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2020-06-30 | data.cms.gov/sites/default/files/2020-12/Provider_of_Services_File_-_OTHER_-_June_2020.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2020-09-30 | https://data.cms.gov/sites/default/files/2020-12/pos_other_sep20.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2020-12-30 | https://data.cms.gov/sites/default/files/2021-01/pos_other_Dec20.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2021-03-31 | a.cms.gov/sites/default/files/2021-07/provider_of_services_file_-_other_-_march_2021-2.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2021-06-30 | lt/files/2021-07/provider_of_services_file_hospital_non_hospital_facilities_2021_06_30.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2021-09-30 | s.gov/sites/default/files/2021-10/316748e9-631b-4a66-8768-0b26f26e2a1f/POS_OTHER_SEP21.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2021-12-31 | s.gov/sites/default/files/2022-01/7c42638e-cbe1-4b03-ada2-ab8d2879308d/POS_OTHER_DEC21.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2022-03-31 | gov/sites/default/files/2022-04/c8185a9d-9746-456b-a376-1cb093adaadd/POS_OTHER_MAR22_0.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2022-06-30 | a.cms.gov/sites/default/files/2022-07/cda4a332-4b06-4286-8fb8-09c05ca89002/OTHER_Q2Y22.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2022-09-30 | a.cms.gov/sites/default/files/2022-10/34be422b-af0d-4375-ae06-9faaaae1d2a9/OTHER_Q3Y22.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2022-12-31 | s.gov/sites/default/files/2023-01/77f97345-7163-4c5d-befd-f01935192b6d/POS_OTHER_DEC22.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2023-03-31 | s.gov/sites/default/files/2023-05/fc2836ec-8ef5-4a19-b0d5-d41465659723/POS_OTHER_MAR23.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2023-06-01 | s.gov/sites/default/files/2023-07/5dd04a75-c10c-4fe9-a63b-ad8192d5c5b4/POS_OTHER_JUN23.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2023-09-01 | s.gov/sites/default/files/2023-10/d31888c4-2059-4283-9c6c-fd15a72c433a/POS_OTHER_Sep23.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2023-12-31 | s.gov/sites/default/files/2024-01/910b39e6-b254-4c60-821c-03e783764d94/other_data_yr23.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2024-03-31 | .gov/sites/default/files/2024-04/771e0262-586e-44db-9364-fda207504088/other_data_mar24.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2024-04-01 | /sites/default/files/2024-07/33f48309-0441-48c1-81d2-b21e70090bcb/other_data_Q2%202024.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2024-09-01 | /sites/default/files/2024-10/4f4eeaac-2766-4eec-a905-7ca6fe9866a3/other_data_Q3%202024.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2024-12-02 | /default/files/2025-01/b5fb8b31-8e6e-41d0-8d73-8da1e2185ee2/PQWB.POSQ.OTHER.DATA.DEC24.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2025-01-01 | s/default/files/2025-04/52ac594d-c42d-4377-9c03-309d6a783dc4/PQWB.POSQ.CLIA.DATA.MAR25.csv
+      candidate: Provider of Services File - Quality Improvement and Evaluation System  | Provider of Services File - Hospital & Non-Hospital Facilities : 2025-04-02 | ult/files/2025-08/ab6b6f06-c7e6-49f1-a93d-c4564dfa394f/Hospital_and_Other_data_Q2_2025.csv
+
+===== the newest Provider of Services file
+      ('2025-10-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2025-10-01', 'https://data.cms.gov/sites/default/files/2026-01/ae2f97b6-19d8-4d61-9f46-60c383369d64/POS_File_iQIES_Q4_2025.csv')
+      ('2025-10-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2025-10-01', 'https://data.cms.gov/sites/default/files/2026-01/c500f848-83b3-4f29-a677-562243a2f23b/Hospital_and_other.DATA.Q4_2025.csv')
+      ('2025-10-02', 'Provider of Services File - Clinical Laboratories : 2025-10-02', 'https://data.cms.gov/sites/default/files/2026-06/6d3223d7-b015-4400-8e38-34f4d596e7d8/POS_CLIA_Q4_2025.csv')
+      ('2026-01-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-01-01', 'https://data.cms.gov/sites/default/files/2026-04/90983850-6dfe-4886-9dfa-1a3890a655b3/POS_File_iQIES_Q1_2026.csv')
+      ('2026-01-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2026-01-01', 'https://data.cms.gov/sites/default/files/2026-04/8ff9bcf4-032e-4a6f-b1c1-d8f1c2e96885/Hospital_and_other.DATA.Q1_2026.csv')
+      ('2026-01-02', 'Provider of Services File - Clinical Laboratories : 2026-01-02', 'https://data.cms.gov/sites/default/files/2026-06/0c33e40b-2941-4653-979d-658b28afb523/POS_CLIA_Q1_2026.csv')
+      ('2026-04-01', 'Provider of Services File - Clinical Laboratories : 2026-04-01', 'https://data.cms.gov/sites/default/files/2026-07/633ce84d-b9ba-4ef2-aff5-d5cde49db4c6/Clia_DATA.Q2_2026.csv')
+      ('2026-04-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-04-01', 'https://data.cms.gov/sites/default/files/2026-08/9f345e2d-5199-4630-a08b-9b45581a9a2a/POS_iQIES.DATA.Q2_2026.csv')
+      ('2026-04-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2026-04-01', 'https://data.cms.gov/sites/default/files/2026-07/7780b4e3-4c4b-4811-8884-65ca23b7a4e8/Hospital_and_other.DATA.Q2_2026.csv')
+      ('2026-07-01', 'Provider of Services File - Clinical Laboratories : 2026-07-01', 'https://data.cms.gov/sites/default/files/2026-10/fb46beda-9e19-4141-882e-7da5fd35b6da/Clia_Data.Q3_2026.csv')
+      ('2026-07-01', 'Provider of Services File - Internet Quality Improvement and Evaluation System : 2026-07-01', 'https://data.cms.gov/sites/default/files/2026-10/d7e32873-6bf0-4719-9048-376972900d5c/POS_iQIES.DATA.Q3_2026.csv')
+      ('2026-07-01', 'Provider of Services File - Quality Improvement and Evaluation System : 2026-07-01', 'https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv')
+   taking: 2026-07-01 Provider of Services File - Quality Improvement and Evaluation System : 2026-07-01
+   reading https://data.cms.gov/sites/default/files/2026-10/e5a8afbb-a1f4-4d3b-bdb9-3968e194da0e/Hospital_and_other.DATA.Q3_2026.csv
+   10,757,357 bytes (said None)
+   columns: 473
+   category column: PRVDR_CTGRY_CD | columns about places, dates and dialysis: ['PRVDR_CTGRY_SBTYP_CD', 'PRVDR_CTGRY_CD', 'CHOW_DT', 'CITY_NAME', 'CROSS_REF_PROVIDER_NUMBER', 'CRTFCTN_DT', 'FAC_NAME', 'ORGNL_PRTCPTN_DT', 'CHOW_PRIOR_DT', 'PRVDR_NUM', 'STATE_CD', 'SSA_STATE_CD', 'STATE_RGN_CD', 'ST_ADR', 'PGM_TRMNTN_CD', 'TRMNTN_EXPRTN_DT', 'CRTFCTN_ACTN_TYPE_CD', 'ZIP_CD', 'FIPS_STATE_CD', 'FIPS_CNTY_CD', 'ACRDTN_EFCTV_DT', 'ACRDTN_EXPRTN_DT', 'TOT_AFLTD_ESRD_CNT', 'ASC_BGN_SRVC_DT', 'FREESTNDNG_ASC_SW', 'DLYS_BED_CNT', 'ESRD_NTWRK_NUM', 'LTC_CROSS_REF_PROVIDER_NUMBER', 'MEDICARE_MEDICAID_PRVDR_NUMBER', 'MLT_FAC_ORG_NAME', 'NCRY_PRVDR_DSGNTD_DT', 'NCRY_PRVDR_LOST_DT', 'MDCR_PRTCPTN_OP_PT_SPCH_SW', 'PGM_PRTCPTN_CD', 'PSYCH_UNIT_EFCTV_DT', 'PSYCH_UNIT_TRMNTN_CD', 'PSYCH_UNIT_TRMNTN_DT', 'REHAB_UNIT_EFCTV_DT', 'REHAB_UNIT_TRMNTN_CD', 'REHAB_UNIT_TRMNTN_DT', 'RELATED_PROVIDER_NUMBER', 'ACUTE_RNL_DLYS_SRVC_CD', 'HMDLYS_SRVC_SW', 'PRTNL_DLYS_SRVC_SW', 'OT_ASTNT_CNTRCT_CNT', 'OT_ASTNT_FLTM_CNT', 'OT_ASTNT_PRTM_CNT', 'PHYSN_ASTNT_CNT', 'PT_ASTNT_CNTRCT_CNT', 'PT_ASTNT_FLTM_CNT', 'PT_ASTNT_PRTM_CNT', 'DLYS_STN_CNT']
+   13,598 rows in the file, 0 of dialysis facilities
+   columns that are filled for dialysis facilities: 0 []
+
+===== what the dialysis rows say
+   ORGNL_PRTCPTN_DT: {}
+   TRMNTN_EXPRTN_DT: {}
+   PGM_TRMNTN_CD: {}
+   PRVDR_CTGRY_SBTYP_CD: {}
+   STATE_CD: {}
+   GNRL_CNTL_TYPE_CD: {}
+   first certified: missing 0 | earliest NaT | latest NaT
+   ended: with a date 0 | earliest NaT | latest NaT
+   ended by decade: {}
+   active by its code: 0 | without an end date: 0 | active with an end date: 0 | ended without a date: 0
+   open on December 31, by the two dates: {1975: 0, 1976: 0, 1977: 0, 1978: 0, 1979: 0, 1980: 0, 1981: 0, 1982: 0, 1983: 0, 1984: 0, 1985: 0, 1986: 0, 1987: 0, 1988: 0, 1989: 0, 1990: 0, 1991: 0, 1992: 0, 1993: 0, 1994: 0, 1995: 0, 1996: 0, 1997: 0, 1998: 0, 1999: 0, 2000: 0, 2001: 0, 2002: 0, 2003: 0, 2004: 0, 2005: 0, 2006: 0, 2007: 0, 2008: 0, 2009: 0, 2010: 0, 2011: 0, 2012: 0, 2013: 0, 2014: 0, 2015: 0, 2016: 0, 2017: 0, 2018: 0, 2019: 0, 2020: 0, 2021: 0, 2022: 0, 2023: 0, 2024: 0, 2025: 0, 2026: 0}
+Empty DataFrame
+Columns: []
+Index: [PRVDR_CTGRY_SBTYP_CD, PRVDR_CTGRY_CD, CHOW_CNT, CHOW_DT, CITY_NAME, ACPTBL_POC_SW, CMPLNC_STUS_CD, SSA_CNTY_CD, CROSS_REF_PROVIDER_NUMBER, CRTFCTN_DT, ELGBLTY_SW, FAC_NAME, INTRMDRY_CARR_CD, MDCD_VNDR_NUM, ORGNL_PRTCPTN_DT, CHOW_PRIOR_DT, INTRMDRY_CARR_PRIOR_CD, PRVDR_NUM, RGN_CD, SKLTN_REC_SW, STATE_CD, SSA_STATE_CD, STATE_RGN_CD, ST_ADR, PHNE_NUM, PGM_TRMNTN_CD, TRMNTN_EXPRTN_DT, CRTFCTN_ACTN_TYPE_CD, GNRL_CNTL_TYPE_CD, ZIP_CD, FIPS_STATE_CD, FIPS_CNTY_CD, CBSA_URBN_RRL_IND, CBSA_CD, ACRDTN_EFCTV_DT, ACRDTN_EXPRTN_DT, ACRDTN_TYPE_CD, TOT_AFLTD_AMBLNC_SRVC_CNT, TOT_AFLTD_ASC_CNT, TOT_COLCTD_HOSP_CNT, TOT_AFLTD_ESRD_CNT, TOT_AFLTD_FQHC_CNT, TOT_AFLTD_HHA_CNT, TOT_AFLTD_HOSPC_CNT, TOT_AFLTD_OPO_CNT, TOT_AFLTD_PRTF_CNT, TOT_AFLTD_RHC_CNT, TOT_AFLTD_SNF_CNT, AFLTD_PRVDR_CNT, RSDNT_PGM_ALPTHC_SW, RSDNT_PGM_DNTL_SW, RSDNT_PGM_OSTPTHC_SW, RSDNT_PGM_OTHR_SW, RSDNT_PGM_PDTRC_SW, LAB_SRVC_CD, PHRMCY_SRVC_CD, RDLGY_SRVC_CD, ASC_BGN_SRVC_DT, FREESTNDNG_ASC_SW, OVRRD_BED_CNT_SW, CRTFD_BED_CNT, ICFIID_BED_CNT, MDCD_NF_BED_CNT, MDCR_SNF_BED_CNT, MDCR_MDCD_SNF_BED_CNT, AIDS_BED_CNT, ALZHMR_BED_CNT, DLYS_BED_CNT, DSBL_CHLDRN_BED_CNT, HEAD_TRMA_BED_CNT, HOSPC_BED_CNT, HNTGTN_DEASE_BED_CNT, REHAB_BED_CNT, VNTLTR_BED_CNT, BED_CNT, BRNCH_CNT, BRNCH_OPRTN_SW, CAH_PSYCH_DPU_SW, CAH_REHAB_DPU_SW, CAH_SB_SW, CRDC_CTHRTZTN_PRCDR_ROOMS_CNT, GNRL_FAC_TYPE_CD, CHOW_SW, CLIA_ID_NUMBER_1, CLIA_ID_NUMBER_2, CLIA_ID_NUMBER_3, CLIA_ID_NUMBER_4, CLIA_ID_NUMBER_5, COLCTN_STUS_SW, RN_24_HR_WVR_SW, RN_7_DAY_WVR_SW, BED_PER_ROOM_WVR_SW, LSC_WVR_SW, ROOM_SIZE_WVR_SW, ENDSCPY_PRCDR_ROOMS_CNT, ESRD_NTWRK_NUM, EXPRMT_RSRCH_CNDCTD_SW, FAX_PHNE_NUM, FY_END_MO_DAY_CD, FQHC_APPROVED_RHC_PROVIDER_NUM, ...]
