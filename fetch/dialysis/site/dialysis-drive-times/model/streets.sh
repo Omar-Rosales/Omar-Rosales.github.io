@@ -4,7 +4,8 @@
 #
 #   WORK=/mnt/roads bash streets.sh <folder for the results>
 #
-# The streets are the same download as for the drive time finder, and the router is its roads.cpp, which here looks for the closest of many places.
+# The streets are the same download as for the drive time finder, and the router is its roads.cpp, which here looks for the closest of many places
+# and follows its rules for islands: an island with a facility of its own uses its own streets, and an island without one has no road.
 # For a trial, REGIONS can name other downloads of Geofabrik and BOX the part of the country that they cover, as the lowest and highest
 # latitude and longitude: REGIONS="us/colorado" BOX="36.9 41.1 -109.2 -101.9". Only the people inside the box then get a drive.
 set -e -o pipefail
@@ -28,6 +29,8 @@ done
 osmium merge -O -o "$W/us.pbf" "$W"/*-streets.pbf; rm "$W"/*-streets.pbf
 osmium add-locations-to-ways -O -i sparse_mmap_array -o "$W/ways.pbf" "$W/us.pbf"; rm "$W/us.pbf"
 g++ -O3 -march=native -std=c++17 "$here/../../drive-times/model/roads.cpp" -o "$W/roads" -lz -lpthread
+# The rules for islands are tried on a made-up map first, which takes a few seconds
+python3 "$here/islands.py" "$W/roads" "$W/islands"
 # Where people live: the population centers of the census tracts and ZIP code areas that the drive time finder made from the census blocks
 curl -sSL --fail --retry 5 -o "$W/router.zip" https://github.com/Omar-Rosales/Omar-Rosales.github.io/releases/download/drive/drive-times-router.zip
 unzip -o -q "$W/router.zip" origins.csv.gz -d "$out"
@@ -40,6 +43,6 @@ python3 "$here/route.py" before "$out"
 "$W/roads" "$W/ways.pbf" "$W/origins.csv" "$out/places.csv" "$out/near.bin" 4 "$out/sets.txt" | { grep -v "^set " || true; }
 # The same drives again for Colorado, one facility at a time, to see that the two ways of searching agree
 python3 "$here/route.py" check "$out" "$W"
-"$W/roads" "$W/ways.pbf" "$W/check-origins.csv" "$W/check-places.csv" "$W/check.bin" 4 | tail -1
+"$W/roads" "$W/ways.pbf" "$W/check-origins.csv" "$W/check-places.csv" "$W/check.bin" 4 - | tail -1
 python3 "$here/route.py" same "$out" "$W"
 python3 "$here/route.py" after "$out"; rm "$out/near.bin"
