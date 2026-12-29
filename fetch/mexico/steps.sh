@@ -1,5 +1,6 @@
-# A look at Mexico's public death records (INEGI), for a tool about cancer mortality.
-# Nothing here is kept on the website: it only saves small counts and notes to this side branch.
+# Runs the script that the cancer mortality tool will use on the main branch, to try it and to save what it makes.
+# Nothing here is kept on the website.
 pip install --quiet pandas numpy > /dev/null
-mkdir -p out look
-python -u look3.py 2>&1 | tee look/log3.txt
+mkdir -p real look
+python -u get.py real 2>&1 | tee look/log4.txt
+ls -la real
