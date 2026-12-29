@@ -1,0 +1,293 @@
+
+==================== CONAPO: where the files are ====================
+datos.gob.mx API: HTTP 403 0
+https://www.datos.gob.mx/dataset/proyecciones-de-poblacion | HTTP 403 0 | links: 0
+   title: None
+https://www.gob.mx/conapo/documentos/reconstruccion-y-proyecciones-de-la-poblacion-de-los-municipios-de-mexico-1990-2040 | 200 text/html; charset=utf-8 68714 68714 | links: 2
+   title: Reconstrucción y proyecciones de la población de los municipios de México 1990-2040 | Consejo Nacional de Población | Go
+   https://conapo.segob.gob.mx/work/models/CONAPO/pry23/proypob_metod_municipios.pdf
+   https://conapo.segob.gob.mx/work/models/CONAPO/pry23/proypob_resultados_municipios.pdf
+https://www.gob.mx/conapo/documentos/bases-de-datos-de-la-conciliacion-demografica-1950-a-2019-y-proyecciones-de-la-poblacion-de-mexico-2020-a-2070 | 200 text/html; charset=utf-8 62965 62965 | links: 1
+   title: Bases de datos de la Conciliación Demográfica 1950 a 2019 y  Proyecciones de la población de México 2020 a 2070 | Consej
+   https://conapo.segob.gob.mx/work/models/CONAPO/pry23/DB/ConDem50a19_ProyPob20a70.zip
+https://www.gob.mx/conapo/acciones-y-programas/conciliacion-demografica-de-1950-a-2019-y-proyecciones-de-la-poblacion-de-mexico-y-de-las-entidades-federativas-2020-a-2070 | 200 text/html; charset=utf-8 58447 58447 | links: 0
+   title: Conciliación Demográfica de 1950 a 2019 y Proyecciones de la población  de México y de las entidades federativas 2020 a 
+https://www.gob.mx/conapo/articulos/reconstruccion-y-proyecciones-de-la-poblacion-de-los-municipios-de-mexico-1990-2040 | HTTP 404 0 | links: 0
+   title: None
+
+==================== CONAPO: the population by municipality ====================
+1 files to look at
+
+ https://conapo.segob.gob.mx/work/models/CONAPO/pry23/DB/ConDem50a19_ProyPob20a70.zip | 200 application/zip 80454093 80454093
+  in the zip: [('ConDem50a19_ProyPob20a70/', 0), ('ConDem50a19_ProyPob20a70/0_Pob_Inicio_1950_2070.xlsx', 27281684), ('ConDem50a19_ProyPob20a70/0_Pob_Mitad_1950_2070.xlsx', 27018371), ('ConDem50a19_ProyPob20a70/1_Defunciones_1950_2070.xlsx', 26164751), ('ConDem50a19_ProyPob20a70/2_mig_inter_quinquen_proyecciones.xlsx', 1019339), ('ConDem50a19_ProyPob20a70/3_mig_interest_quinquenal_proyecciones.xlsx', 1020147), ('ConDem50a19_ProyPob20a70/4_Tasas_Especificas_Fecundidad_proyecciones.xlsx', 1192376), ('ConDem50a19_ProyPob20a70/5_Indicadores_demográficos_proyecciones.xlsx', 2220708), ('ConDem50a19_ProyPob20a70/6_Esperanza_Vida_Nacer_1950_2070.xlsx', 399309)]
+
+==================== INSP: notes on the death files of 1990 to 2024 (municipalities that changed) ====================
+200 application/octet-stream 269521 269521 b'%PDF-1.4'
+66 pages, 100544 characters
+
+==================== INEGI: the registered deaths, year by year ====================
+2025 NOT FOUND in any of the ways
+
+2024: way 9 https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2024/defunciones_base_datos_2024_dbf.zip | 200 application/x-zip-compressed 28238311 | 28,238,311 bytes | 13 files | main DEFUN24.dbf 135,248,282
+      CAPGPO.dbf 64662
+      CATEMLDE24.dbf 3391336
+      CATMINDE.dbf 2609005
+      COD_ADICIO.dbf 355705
+      DEFUN24.dbf 135248282
+      GPOLIMEX.dbf 9183
+      LENGUAS.dbf 3456
+      LISTA1.dbf 26672
+      LISTAMEX.dbf 65508
+      OCUPACIONES.dbf 7907
+      PAISES.dbf 16610
+      PARENTESCO.dbf 6248
+      Descripcion_BD_Defunciones_2024.pdf 2089447
+2024: 819,672 deaths, 95,108 from cancer, 66,099 rows kept, 2,500 places of residence, lag {'same': 92945, 'one': 1798, 'more': 363, 'other': 2}
+2023: 799,869 deaths, 91,562 from cancer, 64,209 rows kept, 2,501 places of residence, lag {'same': 89594, 'one': 1638, 'more': 329, 'other': 1}
+2022: 847,716 deaths, 89,574 from cancer, 63,087 rows kept, 2,509 places of residence, lag {'same': 87473, 'one': 1749, 'more': 349, 'other': 3}
+2021: 1,122,249 deaths, 90,123 from cancer, 63,547 rows kept, 2,504 places of residence, lag {'same': 87979, 'one': 1874, 'more': 268, 'other': 2}
+
+2020: way 9 https://www.inegi.org.mx/contenidos/programas/edr/microdatos/defunciones/2020/defunciones_base_datos_2020_dbf.zip | 200 application/x-zip-compressed 32344612 | 32,344,612 bytes | 10 files | main defun20.dbf 142,365,254
+      GPOLIMEX.dbf 7591
+      LISTA1.dbf 16114
+      LISTAMEX.dbf 64470
+      nota_bases_datos_defunciones_registradas_2020.txt 834
+      PARENTESCO.dbf 3279
+      CAPGPO.dbf 64662
+      CATEMLDE20.dbf 3677442
+      CATMINDE.DBF 999529
+      defun20.dbf 142365254
+      Descripcion_BD_Defunciones_2020.pdf 2032742
+2020: 1,086,743 deaths, 90,603 from cancer, 63,789 rows kept, 2,497 places of residence, lag {'same': 88954, 'one': 1488, 'more': 161, 'other': 0}
+
+2019: way 0 https://www.inegi.org.mx/contenidos/programas/mortalidad/datosabiertos/defunciones/2019/conjunto_de_datos_defunciones_registradas_2019_csv.zip | 200 application/x-zip-compressed 27968923 | 27,968,923 bytes | 41 files | main conjunto_de_datos/conjunto_de_datos_defunciones_registradas_2019.CSV 167,662,822
+      catalogos/año.csv 2133
+      catalogos/area_urbana_rural.csv 51
+      catalogos/asistencia_medica.csv 84
+      catalogos/capitulo_grupo.CSV 16663
+      catalogos/causa_defuncion.csv 263465
+      catalogos/certificante.csv 147
+      catalogos/complicaron_embarazo.csv 106
+      catalogos/condicion_actividad.csv 73
+      catalogos/condicion_embarazo.csv 261
+      catalogos/decatcausa.CSV 276401
+      catalogos/derechohabiencia.csv 133
+      catalogos/dia.csv 593
+      catalogos/edad.csv 7284
+      catalogos/edad_agrupada.csv 614
+      catalogos/entidad_municipio_localidad_2019.CSV 1233673
+      catalogos/escolaridad.csv 303
+      catalogos/estado_civil.csv 159
+      catalogos/grupo_lista_mexicana.csv 3376
+      catalogos/hora.csv 439
+      catalogos/lengua_indigena.csv 73
+      catalogos/lista_mexicana.csv 18997
+      catalogos/lista1.CSV 4442
+      catalogos/lugar_ocurrencia.csv 311
+      catalogos/mes.csv 161
+      catalogos/minuto.csv 1479
+      catalogos/nacionalidad.csv 58
+      catalogos/necropsia.csv 45
+      catalogos/ocupacion.csv 631
+      catalogos/ocurrio_trabajo.csv 100
+      catalogos/parentesco_agresor.csv 2940
+      catalogos/presunta_defuncion_violenta.csv 132
+      catalogos/razon_materna.csv 54
+      catalogos/relacion_con_embarazo.csv 117
+      catalogos/sexo.csv 51
+      catalogos/sitio_ocurrencia.csv 257
+      catalogos/tamaño_localidad.csv 549
+      catalogos/violencia_familiar.csv 125
+      conjunto_de_datos/conjunto_de_datos_defunciones_registradas_2019.CSV 167662822
+      diccionario_de_datos/diccionario_datos_defunciones_registradas_2019.csv 7883
+      metadatos/metadatos_defunciones_registradas_2019.txt 1999
+      modelo_entidad_relacion/modelo_er_defunciones_registradas_2019.jpg 90572
+2019: 747,784 deaths, 88,683 from cancer, 63,059 rows kept, 2,495 places of residence, lag {'same': 86791, 'one': 1658, 'more': 232, 'other': 2}
+   list: catalogos/capitulo_grupo.CSV 16663 | CAP,GPO,DESCRIP ## 1,,Ciertas enfermedades infecciosas y parasitarias ## 1,1,Enfermedades infecciosas intestinales (A00-A09) ## 1,2,Tuberculosis  (A15-A19) ## 1,3,Ciertas zoonosis bacterianas (A20-A28) ## 1,4,Otras enfermedades bacterianas (A30-A49) ... 20,34,Secuelas de causas externas de morbilidad y de mortalidad (Y85-Y89) ## 20,35,Factores suplementarios relacionados con causas de morbilidad y de mortalidad clasificadas  en otra parte (Y90-Y98) ## 22,1,AsignaciÃ³n provisionaria de nuevas afecciones de etiologÃ­a incierta o de uso emergente (U00-U49)
+   list: catalogos/edad.csv 7284 | CVE,DESCRIP ## 1001,Una hora                        ## 1002,Dos horas                       ## 1003,Tres horas                      ## 1004,Cuatro horas                    ## 1005,Cinco horas                     ... 4119,Ciento diecinueve aÃ±os          ## 4120,Ciento veinte aÃ±os              ## 4998,AÃ±os no especificados   
+   list: catalogos/edad_agrupada.csv 614 | CVE,DESCRIP ## 1,Menores de un aÃ±o ## 2,De un aÃ±o ## 3,De 2 aÃ±os ## 4,De 3 aÃ±os ## 5,De 4 aÃ±os ... 28,De 115 a 119 aÃ±os ## 29,De 120 aÃ±os ## 30,No  especificada
+   list of places: catalogos/entidad_municipio_localidad_2019.CSV (27967, 4) ['cve_ent', 'cve_mun', 'cve_loc', 'nom_loc']
+  cve_ent cve_mun cve_loc         nom_loc
+0    01\t   000\t  0000\t  Aguascalientes
+1    01\t   001\t  0000\t  Aguascalientes
+2    01\t   001\t  0001\t  Aguascalientes
+   list: catalogos/grupo_lista_mexicana.csv 3376 | CVE,DESCRIP ## 1,Enfermedades infecciosas intestinales ## 2,Tuberculosis ## 3,Otras enfermedades bacterianas ## 4,Infecciones con modo de transmisiÃ³n predominantemente sexual ## 5,Otras enfermedades infecciosas y parasitarias y efectos tardÃ­os de las enfermedades infecciosas y parasitarias ... E57,"Drogas, medicamentos y sustancias biolÃ³gicas causantes de efectos adversos en su uso terapÃ©utico" ## E58,"Contratiempos durante la atenciÃ³n medica, reacciones anormales y complicaciones ulteriores" ## E59,"Secuelas de lesiones autoinfligidas, agresiones y eventos de intenciÃ³n no determinada, de atenciÃ³n medica y quirÃºrgica y de"
+   list: catalogos/lista_mexicana.csv 18997 | CVE,DESCRIP ## 1,Enfermedades infecciosas intestinales ## 01A,CÃ³lera ## 01B,Fiebre tifoidea ## 01C,Fiebre paratifoidea ## 01D,Shigelosis ... 57,"Drogas, medicamentos y sustancias biolÃ³gicas causantes de efectos adversos en su uso terapÃ©utico" ## 58,"Contratiempos durante la atenciÃ³n mÃ©dica, reacciones anormales y complicaciones ulteriores" ## 59,"Secuelas de lesiones autoinfligidas, agresiones y eventos de intenciÃ³n no determinada, de atenciÃ³n mÃ©dica y quirÃºrgica y de otras causas externas"
+   list: catalogos/sexo.csv 51 | CVE,DESCRIP ## 1,Hombre ## 2,Mujer ## 9,No especificado ... 1,Hombre ## 2,Mujer ## 9,No especificado
+   dictionary: Entidad de residencia habitual del (la) fallecido (a),2,C,ent_resid,entidad_municipio_localidad_2019,"01..35,99                                                               "
+   dictionary: Municipio o alcaldÃ­a de residencia habitual del (la) fallecido (a),3,C,mun_resid,entidad_municipio_localidad_2019,"001..570,999                                                            "
+   dictionary: TamaÃ±o de localidad de residencia habitual del (la) fallecido (a),2,N,tloc_resid,tamaÃ±o_localidad,"01..17,99                                                                "
+   dictionary: Localidad de residencia habitual del (la) fallecido (a),4,C,loc_resid,entidad_municipio_localidad_2019,"0001..6999,777,9999                                                       "
+   dictionary: Causa de la defunciÃ³n (lista detallada),4,C,causa_def,decatcausa,"A010..Y883, Y899                                                                   "
+   dictionary: Causa de la defunciÃ³n (lista mexicana),3,C,lista_mex,lista_mexicana,01..59
+   dictionary: Sexo del (la) fallecido (a),1,N,sexo,sexo,"1,2,9                                                                   "
+   dictionary: Edad del (la) fallecido (a),4,N,edad,edad,"1001..1023,1097,1098,2001..2029,2098,3001..3011,3098,4001..4120,4998   "
+   dictionary: AÃ±o de ocurrencia,4,N,anio_ocur,aÃ±o," AÃ±o de estadÃ­stica menos 1, AÃ±o de estadÃ­stica"
+   dictionary: AÃ±o de registro,4,N,anio_regis,aÃ±o,AÃ±o estadÃ­stica                                                           
+   dictionary: AÃ±o de nacimiento del (la) fallecido (a),4,N,anio_nacim,aÃ±o," AÃ±o de estadÃ­stica menos 1, AÃ±o de estadÃ­stica"
+   dictionary: Lista de tabulaciÃ³n 1 para mortalidad de la CIE,3,C,lista1,lista1,"001..103,902"
+   dictionary: Lista mexicana de enfermedades (grupo),3,C,gr_lismex,grupo_lista_mexicana,"01..48,E49..E59"
+   dictionary: Edad (agrupada) del (la) fallecido (a),2,C,edad_agru,edad_agrupada,"01..30	"
+   dictionary: AÃ±o de certificaciÃ³n,4,N,anio_cert,aÃ±o,"AÃ±o de estadÃ­stica menos 1, AÃ±o de estadÃ­stica                                              "
+   dictionary: Defunciones maternas totales,4,C,maternas,causa_defuncion,"A34X,F53,M830, causas que comienzan con O,B20..B24 y complicaron =1,C58X,D392,E230"
+2018: 722,611 deaths, 85,754 from cancer, 60,975 rows kept, 2,494 places of residence, lag {'same': 84066, 'one': 1468, 'more': 218, 'other': 2}
+
+2017: way 2 https://www.inegi.org.mx/contenidos/programas/mortalidad/datosabiertos/defunciones/2017/conjunto_de_datos_defunciones_generales_2017_csv.zip | 200 application/x-zip-compressed 21165875 | 21,165,875 bytes | 48 files | main conjunto_de_datos/conjunto_de_datos_defunciones_generales_2017.CSV 157,609,661
+      catalogos/ 0
+      catalogos/deasismed.csv 84
+      catalogos/deaño.csv 1928
+      catalogos/decapgpo.csv 16503
+      catalogos/decapitulo.csv 1056
+      catalogos/decatcausa.csv 739118
+      catalogos/decateml.csv 1217915
+      catalogos/decertif.csv 147
+      catalogos/decomplicaemba.csv 105
+      catalogos/decondact.csv 72
+      catalogos/decondemba.csv 261
+      catalogos/dederech.csv 155
+      catalogos/dedias.csv 594
+      catalogos/deedad.csv 7322
+      catalogos/deedadagrup.csv 619
+      catalogos/deedocony.csv 152
+      catalogos/deesco.csv 303
+      catalogos/degpolisme.csv 3380
+      catalogos/dehoradef.csv 439
+      catalogos/delengindi.csv 72
+      catalogos/delista1.csv 4380
+      catalogos/delistamex.csv 18997
+      catalogos/demeses.csv 165
+      catalogos/demindef.csv 1490
+      catalogos/denacion.csv 71
+      catalogos/denecrop.csv 44
+      catalogos/deocupa.csv 655
+      catalogos/deocutrab.csv 108
+      catalogos/deparenagresor.csv 2940
+      catalogos/depresunto.csv 157
+      catalogos/derazonm.csv 48
+      catalogos/derelemba.csv 117
+      catalogos/desexo.csv 59
+      catalogos/desitiodefun.csv 262
+      catalogos/desitiolesion.csv 321
+      catalogos/detamloc.csv 393
+      catalogos/deurbrur.csv 51
+      catalogos/deviofam.csv 181
+      conjunto_de_datos/ 0
+      conjunto_de_datos/conjunto_de_datos_defunciones_generales_2017.CSV 157609661
+      diccionario_de_datos/ 0
+      diccionario_de_datos/diccionario_datos_defunciones_generales_2017.csv 6833
+      indice_tablas_defunciones_generales_2017.csv 179
+      metadatos/ 0
+      metadatos/metadatos_defunciones_generales_2017.txt 1821
+      modelo_entidad_relacion/ 0
+      modelo_entidad_relacion/modelo_er_defunciones_generales_2017.jpg 39854
+      modelo_entidad_relacion/Thumbs.db 29184
+2017: 703,047 deaths, 84,142 from cancer, 60,093 rows kept, 2,490 places of residence, lag {'same': 82492, 'one': 1416, 'more': 234, 'other': 0}
+   list: catalogos/decapitulo.csv 1056 | CVE,DESCRIP ## 1,Ciertas enfermedades infecciosas y parasitarias ## 2,Tumores (neoplasias) ## 3,"Enfermedades de la sangre y de los Ã³rganos hematopoyÃ©ticos, y ciertos trastornos que afectan el mecanismo de la inmunidad" ## 4,"Enfermedades endocrinas, nutricionales y metabÃ³licas" ## 5,Trastornos mentales y del comportamiento ... 17,"Malformaciones  congÃ©nitas, deformidades y anomalÃ­as cromosÃ³micas" ## 18,"SÃ­ntomas, signos y hallazgos anormales clÃ­nicos y de laboratorio, no clasificados en otra parte" ## 20,Causas externas de morbilidad y de mortalidad
+   list: catalogos/deedad.csv 7322 | CVE,DESCRIP ## 1001,Una hora                        ## 1002,Dos horas                       ## 1003,Tres horas                      ## 1004,Cuatro horas                    ## 1005,Cinco horas                     ... 4119,Ciento diecinueve aÃ±os          ## 4120,Ciento veinte aÃ±os              ## 4998,Edad en aÃ±os no especificada   
+   list: catalogos/deedadagrup.csv 619 | CVE,DESCRIP ## 1,Menores de un aÃ±o ## 2,De un aÃ±o ## 3,De 2 aÃ±os ## 4,De 3 aÃ±os ## 5,De 4 aÃ±os ... 28,De 115 a 119 aÃ±os ## 29,De 120 aÃ±os ## 30,Edad no  especificada
+   list: catalogos/desexo.csv 59 | CVE,DESCRIP ## 1,Hombres ## 2,Mujeres ## 9,Sexo no especificado ... 1,Hombres ## 2,Mujeres ## 9,Sexo no especificado
+   dictionary: Entidad Residencia,2,N,ent_resid,decateml,"01-35, 99                                                               "
+   dictionary: Municipio Residencia,3,N,mun_resid,decateml,"001-570, 999                                                            "
+   dictionary: TamaÃ±o Localidad Residencia,2,N,tloc_resid,detamloc,"01-17,99                                                                "
+   dictionary: Clave Localidad de Residencia,4,N,loc_resid,decateml,"0001 - 6999, 9999                                                       "
+   dictionary: Causa DefunciÃ³n (Lista Detallada),4,A,causa_def,decatcausa,                                                                          
+   dictionary: Causa DefunciÃ³n (Lista Mexicana),3,A,lista_mex,delistamex,                                                                          
+   dictionary: Sexo,1,N,sexo,desexo,"1-2,9                                                                   "
+   dictionary: Edad,4,N,edad,deedad,"1001-1023, 1097,1098, 2001-2029,2098, 3001-3011,3098, 4001-4120, 4998   "
+   dictionary: AÃ±o DefunciÃ³n,4,N,anio_ocur,deaÃ±o,"1900-AÃ±o estadÃ­stica, 9999                                              "
+   dictionary: AÃ±o Registro,4,N,anio_regis,deaÃ±o,AÃ±o estadÃ­stica                                                           
+   dictionary: AÃ±o Nacimiento,4,N,anio_nacim,deaÃ±o,"1900-AÃ±o estadÃ­stica, 9999                                              "
+   dictionary: Lista1,3,A,lista1,delista1,                                                                          
+   dictionary: Grupos lista mexicana,3,A,gr_lismex,degpolisme,                                                                          
+   dictionary: Edad agrupada,2,C,edad_agru,deedadagrup,"01-30	"
+   dictionary: AÃ±o de CertificaciÃ³n,4,N,anio_cert,deaÃ±o,"AE* -1, AE*, 9999                                                       "
+2016 NOT FOUND in any of the ways
+2015 NOT FOUND in any of the ways
+2014 NOT FOUND in any of the ways
+2013 NOT FOUND in any of the ways
+2012 NOT FOUND in any of the ways
+2011 NOT FOUND in any of the ways
+2010 NOT FOUND in any of the ways
+2009 NOT FOUND in any of the ways
+2008 NOT FOUND in any of the ways
+2007 NOT FOUND in any of the ways
+2006 NOT FOUND in any of the ways
+2005 NOT FOUND in any of the ways
+2004 NOT FOUND in any of the ways
+2003 NOT FOUND in any of the ways
+2002 NOT FOUND in any of the ways
+2001 NOT FOUND in any of the ways
+2000 NOT FOUND in any of the ways
+1999 NOT FOUND in any of the ways
+1998 NOT FOUND in any of the ways
+
+years read: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+missing: [1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2025]
+
+==================== WHO Mortality Database: Mexico's deaths as the country reported them ====================
+200 text/html; charset=utf-8  200307 | links: 33
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_availability.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_availability.zip?sfvrsn=23261e11_33
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip?sfvrsn=800faac2_5&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_documentation71f9e29d-7e3f-41e6-aafc-c4c1775c7aa3.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_documentation71f9e29d-7e3f-41e6-aafc-c4c1775c7aa3.zip?sfvrsn=40cce9be_42
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_notes.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_notes.zip?sfvrsn=2020c859_19&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_pop.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_pop.zip?sfvrsn=937039fc_26&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd07.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd07.zip?sfvrsn=c1ebfbb2_3&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd08.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd08.zip?sfvrsn=6e1eba55_7&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd09.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd09.zip?sfvrsn=cfa97ceb_3&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_add.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_add.zip?sfvrsn=47111c9f_4
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part1.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part1.zip?sfvrsn=e2a4f93a_19&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part2.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part2.zip?sfvrsn=6e55000b_6&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part3.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part3.zip?sfvrsn=9f1111a2_14&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part4.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part4.zip?sfvrsn=259c5c23_30&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part5.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part5.zip?sfvrsn=ad970d0b_34&amp;ua=1
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part6.zip
+   https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_part6.zip?sfvrsn=ec801a61_4
+   https://cdn.who.int/media/images/default-source/ddi-department/world-health-data-platform/dataset-thumbnails/mortility-highlight-tile-16x9.tmb-1920v.jpg?sfvrsn=3d2e609d_4
+   https://platform.who.int/mortality
+   https://www.who.int/data/data-collection-tools/who-mortality-database
+https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip | 200 application/x-zip-compressed 2153 2153 b'PK'
+   country_codes ['country', 'name'] [{'country': '2310', 'name': 'Mexico'}]
+https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/mort_country_codes.zip?sfvrsn=800faac2_5&amp;ua=1 | 200 application/x-zip-compressed 2153 2153 b'PK'
+   country_codes ['country', 'name'] [{'country': '2310', 'name': 'Mexico'}]
+https://cdn.who.int/media/docs/default-source/world-health-data-platform/mortality-raw-data/morticd10_add.zip | 200 application/x-zip-compressed 1908788 1908788 b'PK'
+Traceback (most recent call last):
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look.py", line 43, in safely
+    return work(*a)
+           ^^^^^^^^
+  File "/home/runner/work/Omar-Rosales.github.io/Omar-Rosales.github.io/fetch/mexico/look.py", line 319, in who
+    t = pd.read_csv(io.BytesIO(body), dtype=str, low_memory=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1876, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 425, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 2731, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 3016, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 107, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 724, in pandas._libs.parsers.TextReader.__cinit__
+  File "pandas/_libs/parsers.pyx", line 909, in pandas._libs.parsers.TextReader._get_header
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xde in position 16: invalid continuation byte
+
+done
