@@ -41,7 +41,7 @@ This tool returns that information directly for a county that you enter or a lis
 
 ## How it was checked
 
-- At 183 airports, the mean temperature of the day was within 3\ °F of the airport on 79.1% of 441,288 days since November 2010, and within 5\ °F on 93.9%.
+- At 183 airports, the mean temperature of the day was within 3\ °F of the airport on 79.1% of 441,288 days since November 2010, and within 5\ °F on 93.9%. NOAA makes its grid from station records that include airports, so this tests whether the tool recovers the calendar day more than it tests the grid.
 - The comparison changed the method. NOAA files each day under the morning on which it ends, so a calendar day lies across two of its days. Averaging the lows of those two days raised the share of daily lows within 3\ °F of the airport from 50.7% to 61.2%, and the tool uses that average.
 - A cold day falls on the same date in both records in most cases. Of the 18,769 cold days at 169 airports with nearly complete records, 86.3% were cold days in the tool on the same date and 92.2% within one day.
 - The decline since the 1950s is also present in the airport records. At 132 airports with long records, cold days per winter went from 10.7 to 7.3, compared with 11.6 to 7.5 in the tool for the same places.

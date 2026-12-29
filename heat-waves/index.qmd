@@ -133,6 +133,8 @@ Hot nights are defined in the same way from the daily minimum temperature, which
 
 Airports record temperature and humidity every hour, which makes them a good benchmark. At 183 airports, every summer day since 2010 was compared with the airport's own records. On the 300,000 days with a heat index of 80 °F or more, the value here was within 3 °F of the airport 80% of the time and within 5 °F 94% of the time. Days with a heat index of 100 °F or more are about 1.4 °F too low.
 
+NOAA makes its temperature grid from station records, and airports are among them, so for temperature this comparison is not an independent test of the grid.
+
 The number of hot days was checked at 39 airports with records since 1979. From 1999 onward, the two agree closely summer by summer. Before that, the tool counts about one fewer hot day per summer. Most airports received new instruments in the 1990s, and NOAA adjusts its temperatures for such changes, so the increase is larger here than in the airports' own records. From 1979 to 1998 the tool has 6.6 hot days per summer and the airports have 7.6. From 2007 to 2026 the figures are 9.9 and 9.5. (The archive of the airport records changed how it calculates the daily maximum in 2009, 2020 and 2026, and those changes were harmonized first.)
 
 Hot nights track the airports less closely. From June to August, the daily minimum is within 3 °F of the airport on 70% of the days. At the 39 airports, hot nights increased from 6.2 per summer to 8.7 over the same years, compared with 5.1 to 10.4 in the tool.

@@ -39,7 +39,7 @@ include-in-header:
 <tr data-measure="waves"><th scope="row">Cold waves</th><td><span class="hold" aria-hidden="true">2.8</span></td><td><span class="hold" aria-hidden="true">2.0</span></td></tr>
 <tr data-measure="night"><th scope="row">Cold nights</th><td><span class="hold" aria-hidden="true">11.6</span></td><td><span class="hold" aria-hidden="true">8.3</span></td></tr>
 <tr data-measure="ice"><th scope="row">Days that stayed at 32&nbsp;°F or colder</th><td><span class="hold" aria-hidden="true">44.8</span></td><td><span class="hold" aria-hidden="true">37.6</span></td></tr>
-<tr data-measure="lowest"><th scope="row">Lowest temperature</th><td><span class="hold" aria-hidden="true">−7.3 °F</span></td><td><span class="hold" aria-hidden="true">−6.6 °F</span></td></tr>
+<tr data-measure="lowest"><th scope="row">Lowest temperature</th><td><span class="hold" aria-hidden="true">−7.3 °F</span></td><td><span class="hold" aria-hidden="true">−6.6 °F</span></td></tr>
 </tbody>
 </table>
 </section>
@@ -128,10 +128,10 @@ include-in-header:
 1. **The temperature** comes from NOAA. Its daily grid covers the lower 48 states in cells less than 3 miles wide, and it is homogenized so that early and recent winters can be compared.
 2. **Each day has a low and a high.** NOAA's day ends in the morning, so a calendar day lies across two of NOAA's days. The high of an afternoon is recorded under the next date, and the tool moves it back to its own day. The low of a day is the average of the lows that NOAA records under that date and under the next one, which came closest to the calendar day at airports. The mean temperature of a day is halfway between its low and its high.
 3. **Each county counts where its people live.** Its value is the population-weighted average of the grid cells around its census tracts, so that an empty mountain range does not represent a city.
-4. **Each county is compared with itself.** A day is cold when its mean temperature is under a limit that only 5% of the county's winter days stayed under from 1991 to 2020. That is 11.6 °F in Chicago and 59.1 °F in Miami.
+4. **Each county is compared with itself.** A day is cold when its mean temperature is under a limit that only 5% of the county's winter days stayed under from 1991 to 2020. That is 11.6 °F in Chicago and 59.1 °F in Miami.
 5. **The limit is fixed,** so a harsh winter has more cold days than a mild one. Two consecutive cold days constitute a cold wave. Winter runs from November 1 to March 31.
 
-Cold nights are defined in the same way from the daily low. Three further counts use the same threshold in every county, which makes places comparable. They are the nights at 32 °F or colder, the days that stayed at 32 °F or colder and the nights at 0 °F or colder.
+Cold nights are defined in the same way from the daily low. Three further counts use the same threshold in every county, which makes places comparable. They are the nights at 32 °F or colder, the days that stayed at 32 °F or colder and the nights at 0 °F or colder.
 
 ## Why this definition
 
@@ -142,13 +142,15 @@ A cold wave has no single definition. The National Weather Service describes it 
 - A [study of 66 communities in China](https://doi.org/10.1038/srep38380) by Wang and others used the 5th percentile of the daily mean temperature of the cold season, November to March, in each community for at least two days.
 - A [study of 31 Chinese cities](https://doi.org/10.1016/j.envint.2019.04.049) by Chen and others compared 19 definitions, and the same rule fitted the deaths best.
 
-The tool follows that rule, and it offers the 10th percentile and three days as alternatives. The counts at 32 °F and at 0 °F follow the thresholds that NOAA uses in its climate summaries.
+The tool follows that rule, and it offers the 10th percentile and three days as alternatives. The counts at 32 °F and at 0 °F follow the thresholds that NOAA uses in its climate summaries.
 
 ## How it was checked
 
-Airports record the temperature every hour, and their daily records follow the calendar day, which makes them a good benchmark for a tool that is linked to other data by date. At 183 airports, every winter day since November 2010 was compared with the airport's own record, which is 441,288 days. The mean temperature of the day was within 3 °F of the airport on 79.1% of the days and within 5 °F on 93.9%. The daily high was within 3 °F on 80.4% of the days, and the daily low on 61.2%.
+Airports record the temperature every hour, and their daily records follow the calendar day, which makes them a good benchmark for a tool that is linked to other data by date. At 183 airports, every winter day since November 2010 was compared with the airport's own record, which is 441,288 days. The mean temperature of the day was within 3 °F of the airport on 79.1% of the days and within 5 °F on 93.9%. The daily high was within 3 °F on 80.4% of the days, and the daily low on 61.2%.
 
-The comparison also shaped the method. NOAA files each day under the morning on which it ends, so a calendar day lies across two of its files. With each low under the date that NOAA gives it, the low was within 3 °F of the airport on only 50.7% of the days and the mean on 71.0%. The average of the lows in the two files raised these shares to 61.2% and 79.1%, and the tool therefore uses it.
+NOAA makes its grid from station records, and airports are among them, so this comparison is not an independent test of the grid. What it tests is whether the tool recovers the calendar day, which is the day that health records use.
+
+The comparison also shaped the method. NOAA files each day under the morning on which it ends, so a calendar day lies across two of its files. With each low under the date that NOAA gives it, the low was within 3 °F of the airport on only 50.7% of the days and the mean on 71.0%. The average of the lows in the two files raised these shares to 61.2% and 79.1%, and the tool therefore uses it.
 
 A cold day should fall on the same date in both records. At 169 airports with nearly complete records from 1991 to 2020, the limit was set once from the airport's numbers and once from the tool's numbers. Of the 18,769 cold days at these airports since November 2010, 86.3% were cold days here on the same date, and 92.2% were within one day. Counted winter by winter, the two numbers of cold days differ by 1.9 days on average, and their correlation across 11,855 airport winters is 0.92.
 
@@ -156,9 +158,9 @@ The decline since the 1950s was checked at 132 airports that have at least 18 of
 
 Three differences remain.
 
-- The early winters are less certain. From 1951-52 to 1970-71 the mean temperature of the day was within 3 °F of the airport on 66.7% of the days.
-- On the coldest days, with an airport mean of 20 °F or less, the tool is 1.0 °F warmer than the airports on average.
-- The lowest temperature of a whole winter is 2.0 °F higher here than at the airports, because each low is an average of two of NOAA's days.
+- The early winters are less certain. From 1951-52 to 1970-71 the mean temperature of the day was within 3 °F of the airport on 66.7% of the days.
+- On the coldest days, with an airport mean of 20 °F or less, the tool is 1.0 °F warmer than the airports on average.
+- The lowest temperature of a whole winter is 2.0 °F higher here than at the airports, because each low is an average of two of NOAA's days.
 
 The web page and the Python version are tested against each other every time the data is updated.
 
